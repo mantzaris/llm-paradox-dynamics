@@ -54,12 +54,14 @@ def verify(stage, archive, record_batch=False):
     def ids(group):
         return sorted(p.name[:-12] for p in (archive / group).glob("*.json.sha256"))
     batch = None
-    if stage == "entry-batch":
+    if stage in ("entry-batch", "entry-family"):
         schedule = read(manifest / "confirmation-schedule.json")
         frozen = read(ROOT / "configs/frozen.json")
         encoded = json.dumps(schedule, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
         require(digest(encoded) == frozen["confirmation_schedule_sha256"], "Registration changed")
-        structures = sorted({r["structure"] for r in schedule})[:3]
+        structures = sorted({r["structure"] for r in schedule})
+        if stage == "entry-batch":
+            structures = structures[:3]
         selected = [r for r in schedule if r["model"] == "qwen" and r["structure"] in structures]
         signatures = set()
         for planned in selected:
@@ -67,7 +69,8 @@ def verify(stage, archive, record_batch=False):
             require(row["cap"] == planned["cap"] and row["answer"] == planned["answer"], "Registered condition")
             require(digest(row["scenario"]["prompt"].encode()) == planned["prompt_sha256"], "Registered prompt")
             signatures.add((row["parent_source_commit"], row["source_hash"]))
-        require(len(selected) == 48 and len(signatures) == 1, "First three complete Qwen blocks")
+        expected = 48 if stage == "entry-batch" else SPLIT_COUNTS["confirmation"]["qwen"]
+        require(len(selected) == expected and len(signatures) == 1, "Complete registered Qwen batch")
         commit, source = signatures.pop()
         batch = dict(phase=3, unit="registered confirmation trajectory", completed=len(selected),
                      planned=156, structures=structures, family="qwen", freeze_commit=commit,
@@ -211,7 +214,7 @@ def verify(stage, archive, record_batch=False):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("stage",choices=("device-profile","first-review","calibration","entry-batch","entry","fork-batch","forks","mine","recover","test","regularization"))
+    p.add_argument("stage",choices=("device-profile","first-review","calibration","entry-batch","entry-family","entry","fork-batch","forks","mine","recover","test","regularization"))
     p.add_argument("--archive",type=Path,required=True)
     p.add_argument("--record-batch",action="store_true")
     a=p.parse_args()

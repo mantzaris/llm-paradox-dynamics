@@ -39,8 +39,8 @@
     "unresolved": 0
   },
   {
-    "attempted": 48,
-    "completed": 48,
+    "attempted": 84,
+    "completed": 84,
     "eligible": null,
     "evidence": "results/manifests/acquisition-batches.json",
     "invalid": 0,

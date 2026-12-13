@@ -55,6 +55,16 @@ def wrap(s,w,limit=None):
     return "\n".join(textwrap.wrap(s,w,break_long_words=True,break_on_hyphens=False))
 
 
+def excerpt_label(quote,width,limit):
+    raw=quote["text"]
+    cut=min(limit,len(raw))
+    if cut<len(raw):
+        boundary=max(raw.rfind(" ",0,cut+1),raw.rfind("\n",0,cut+1))
+        if boundary>0:cut=boundary
+    shown=wrap(raw[:cut],width)+(" …" if cut<len(raw) else "")
+    return shown,f"{quote['start']}–{quote['start']+cut}"
+
+
 def finish(fig,name):
     OUT.mkdir(exist_ok=True)
     fig.savefig(OUT/(name+".pdf"),metadata={"Title":name,"CreationDate":None,"ModDate":None})
@@ -257,18 +267,24 @@ def draw_passage():
     title(f,"What did the passage contribute?","Sibling continuations receive the same answer allowance. Fresh work also receives the original span allowance.")
     a=f.add_axes([.055,.15,.48,.65]);a.axis("off")
     if case:
-        display=[b for arm in ("keep","condense","rollback","fresh") for b in case["branches"] if b["arm"]==arm]
+        display=[b for arm in ("keep","neutral","condense","rollback","fresh") for b in case["branches"] if b["arm"]==arm]
         text(a,0,1,wrap(case["scene"].capitalize()+".  "+case["rule_text"],71,150),10,weight="bold")
-        for i,b in enumerate(display[:4]):
-            y=.77-i*.17
+        for i,b in enumerate(display[:5]):
+            y=.78-i*.139
             a.plot([.025,.025,.08],[y+.045,y-.025,y-.025],transform=a.transAxes,color=SOFT,lw=1.4)
-            text(a,.095,y,ARM[b["arm"]],10,weight="bold",color=TEAL if b["valid"] else RUST)
+            label="Neutral text" if b["arm"]=="neutral" else ARM[b["arm"]]
+            text(a,.095,y,label,10,weight="bold",color=TEAL if b["valid"] else RUST)
             novel=next((j for j,v in enumerate(b.get("slot_judgments",[])) if v["confirmed_novel"]),None)
-            if novel is not None:
-                text(a,.33,y,wrap(b["slots"][novel]["text"],46,76),8.8)
-                text(a,.095,y-.055,"Origin "+b["slot_judgments"][novel]["first_part"],7.5,color=MUTED)
-            else:text(a,.33,y,wrap(b["quote"]["text"],47,84),9)
-        text(a,0,.055,case["parent"]+"  /  "+SOURCE[display[0]["source"]] if display else case["parent"],8.2,color=MUTED)
+            q=b["slots"][novel] if novel is not None else b["quote"]
+            shown,offsets=excerpt_label(q,44,78)
+            text(a,.335,y,shown,8.8)
+            tag="Origin "+b["slot_judgments"][novel]["first_part"]+" · " if novel is not None else ""
+            text(a,.095,y-.058,tag+offsets,7.25,color=MUTED)
+        identity=case["parent"]
+        if display:
+            first=display[0]
+            identity+=f"   ·   {SOURCE[first['source']]}   ·   {first['depth']}   ·   draw {first['rep']+1}"
+        text(a,0,.046,identity,7.6,color=MUTED)
     else:text(a,0,.9,"Complete paired case pool 0.",11)
     b=f.add_axes([.665,.26,.275,.46]);panel(b,"Intact minus neutral")
     for i,src in enumerate(("natural","progressing","controlled")):
@@ -317,10 +333,10 @@ def draw_facts():
 
 
 def draw_training():
-    d=read("training");f=plt.figure(figsize=(11,8))
+    d=read("training");f=plt.figure(figsize=(11,9.6))
     title(f,"What did training change?","Each seed is evaluated on the same unseen prompt structures and replay frames. Points can coincide on this small test set.")
     cond="natural" if any(x["condition"]=="natural" and x["n"] for x in d["fits"]) else "controlled"
-    a=f.add_axes([.075,.51,.36,.27]);panel(a,"Recovery and ordinary accuracy")
+    a=f.add_axes([.10,.605,.33,.195]);panel(a,"Recovery and ordinary accuracy")
     cols={"base":INK,"cue":GRAY,"placebo":BLUE,"onset":GOLD,"supervised":RUST,"combined":TEAL}
     markers=["X","P","s","^","D","o"]
     cleanbase=next((z for z in d["fits"] if z["arm"]=="base" and z["condition"]=="clean"),None)
@@ -337,7 +353,7 @@ def draw_training():
                             edgecolors=color,linewidths=1.5,label=arm,zorder=3+k*.1)
     a.set(xlim=(-.06,1.06),ylim=(-.06,1.06),xlabel="Clean decision validity",ylabel=SOURCE[cond]+" validity");grid(a)
     a.legend(loc="upper left",bbox_to_anchor=(0,-.28),ncol=3,fontsize=7.2,frameon=False,handlelength=.9,columnspacing=.8)
-    b=f.add_axes([.60,.51,.34,.27]);panel(b,"Disjoint tuning task")
+    b=f.add_axes([.59,.605,.35,.195]);panel(b,"Disjoint tuning task")
     for i,arm in enumerate(("task-clean","task-dropout","task-loop")):
         for j,kind in enumerate(("unrelated","controlled","progressing")):
             xs=[r for r in d["fits"] if r["arm"]==arm and r["condition"]==kind]
@@ -345,13 +361,44 @@ def draw_training():
                             marker=("s","o","^")[j],label=kind if i==0 else None)
     b.set_xticks(range(3),["Clean","Dropout","Loop term"]);b.set_ylim(-.06,1.06);b.set_ylabel("Valid fraction")
     b.legend(loc="upper left",bbox_to_anchor=(0,-.2),frameon=False,ncol=3,fontsize=7,handlelength=.7)
-    c=f.add_axes([.075,.145,.36,.19]);panel(c,"Predicting held-out validity")
+    p=f.add_axes([.10,.328,.33,.175]);panel(p,"Retaining a checked advance")
+    progressing=[r for r in d["fits"] if r["condition"]=="progressing"]
+    base=next((r for r in progressing if r["arm"]=="base"),None)
+    arms=["cue","placebo","onset","supervised","combined"]
+    if base:
+        p.axvspan(-.10,1,fc="#e6f1eb",zorder=0)
+        p.axvline(0,color=GRAY,lw=.8)
+        for i,arm in enumerate(arms):
+            values=[r for r in progressing if r["arm"]==arm]
+            for j,r in enumerate(sorted(values,key=lambda v:v["seed"])):
+                delta=r["retained_progress"]/r["n"]-base["retained_progress"]/base["n"]
+                p.plot(delta,len(arms)-1-i+.1*(j-(len(values)-1)/2),"o",color=cols[arm],ms=4)
+        p.text(.97,.045,f"{base['n']} common progressing frames",ha="right",va="bottom",
+               fontsize=7,color=MUTED,transform=p.transAxes)
+    else:p.text(.5,.5,"0 eligible progressing frames",ha="center",transform=p.transAxes,color=MUTED)
+    p.set(yticks=range(len(arms)),yticklabels=[v.capitalize() for v in reversed(arms)],xlim=(-1.04,1.04),
+          ylim=(-.55,len(arms)-.45),xlabel="Change in observed fraction from the base");grid(p)
+    m=f.add_axes([.59,.328,.35,.175]);panel(m,"Which fits had eligible training data?")
+    labels=["placebo","onset","supervised","combined","task-clean","task-dropout","task-loop"]
+    seeds=[17,41,73]
+    for r in d["fit_manifest"]:
+        x=labels.index(r["arm"]);y=seeds.index(r["seed"])
+        m.scatter(x,y,marker="s" if r["status"]=="fit" else "x",
+                  color=TEAL if r["status"]=="fit" else RUST,s=44)
+    m.set(xticks=range(7),xticklabels=["Placebo","Onset","SFT","Both","Clean","Dropout","Loop"],
+          yticks=range(3),yticklabels=seeds,ylabel="Fit seed",xlim=(-.45,6.45),ylim=(-.5,2.5))
+    m.tick_params(length=0,labelsize=7.5);m.axvline(3.5,color=SOFT,lw=1)
+    m.legend(handles=[Line2D([],[],marker="s",ls="",color=TEAL,label="Fit completed"),
+                      Line2D([],[],marker="x",ls="",color=RUST,label="No eligible examples")],
+             loc="upper left",bbox_to_anchor=(0,-.16),ncol=2,frameon=False,fontsize=7,handlelength=.8)
+    c=f.add_axes([.10,.088,.33,.135]);panel(c,"Predicting held-out validity")
     for j,(key,col) in enumerate((("baseline",GRAY),("hidden",BLUE))):
         r=d["predictions"].get("all",{}).get(key,{})
         if r:
             c.barh(j,r["brier"],height=.45,color=col);c.text(r["brier"]+.006,j,f"{r['brier']:.3f}",va="center",fontsize=8)
     c.set_yticks([0,1],["Text / length","Plus hidden layers"]);c.set_xlabel("Brier score");c.set_xlim(0,max([.32]+[v.get("brier",0)*1.25 for v in d["predictions"].get("all",{}).values() if isinstance(v,dict)]));grid(c)
-    e=f.add_axes([.60,.145,.34,.19]);panel(e,"Fixed decision readout")
+    if not d["predictions"]:c.text(.5,.5,"Readout phase pending",ha="center",transform=c.transAxes,color=MUTED)
+    e=f.add_axes([.59,.088,.35,.135]);panel(e,"Fixed decision readout")
     for j,kind in enumerate(("direction","random")):
         rr=[r for r in d["perturb"] if r["kind"]==kind]
         for i,x in enumerate(rr):
@@ -360,7 +407,9 @@ def draw_training():
             if x["lo"] is not None:e.plot([xx,xx],[x["lo"],x["hi"]],color=(TEAL,GRAY)[j],lw=1.4)
             e.plot(xx,x["estimate"],("o","s")[j],color=(TEAL,GRAY)[j],ms=5)
     e.set_xticks(range(3),["Embedding","Layer 9","Layer 27"]);e.set_ylabel("Mean absolute Δp")
-    f.text(.055,.045,"The shaded band meets the clean-validity tolerance. Bottom right compares a training-set direction (circles) with equal-norm random perturbations (squares).",fontsize=8.2,color=MUTED)
+    if not any(r["n"] for r in d["perturb"]):
+        e.text(.5,.5,"0 eligible perturbation readouts",ha="center",transform=e.transAxes,color=MUTED)
+    f.text(.055,.018,"Shading marks the clean-validity or checked-progress tolerance. Bottom right compares a training-set direction (circles) with equal-norm random directions (squares).",fontsize=8.1,color=MUTED)
     finish(f,"training-transfer")
 
 

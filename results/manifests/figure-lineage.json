@@ -12,7 +12,7 @@
     ],
     "figure": "figures/pilot-monitor.pdf",
     "input": "results/metrics/generation-progress.json",
-    "sha256": "a866a8ecd989731f52c65eafa5e865ed9ca88e61ef9269705bb5f2990f6c1f9c"
+    "sha256": "dd3f433ce5fce7c6ad0905aa372444926c384cd0cfc8de353665fca51639fc1b"
   },
   "review-calibration": {
     "figure": "figures/review-calibration.pdf",

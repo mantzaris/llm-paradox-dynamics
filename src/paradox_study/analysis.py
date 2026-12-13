@@ -111,7 +111,7 @@ def natural_table():
 
 
 def incidence(table,reviews):
-    rows_out=[];effects=[];first_sample=[r for r in table if r["split"]=="confirmation"]
+    rows_out=[];effects=[];block_events=[];first_sample=[r for r in table if r["split"]=="confirmation"]
     structures=[s["structure"] for s in as_json(ROOT/"results/manifests/structures.json") if s["split"]=="confirmation"]
     contrasts={"mixed-neutral":{"11":1,"00":-1},"logical-neutral":{"10":1,"00":-1},
                "affective-neutral":{"01":1,"00":-1},"interaction":{"11":1,"10":-1,"01":-1,"00":1}}
@@ -121,6 +121,11 @@ def incidence(table,reviews):
             group=[r for r in first_sample if r["model"]==model and r["arm"]==arm]
             ids=structures if arm=="ordinary" else structures[:3]
             by={(r["structure"],r["cell"]):r for r in group}
+            statuses=[[by.get((sid,cell),{}).get("status") for cell in CELLS] for sid in ids]
+            events=nsum("event" in outcomes for outcomes in statuses)
+            unresolved=nsum("event" not in outcomes and any(v!="no_event" for v in outcomes) for outcomes in statuses)
+            block_events.append(dict(model=model,arm=arm,structures=len(ids),any_confirmed_event=events,
+                        unresolved_structures=unresolved,zero_event_upper=zero_upper(len(ids)) if not events else None))
             for cell in CELLS:
                 g=[r for r in group if r["cell"]==cell]
                 pos=nsum(r["status"]=="event" for r in g);neg=nsum(r["status"]=="no_event" for r in g)
@@ -196,7 +201,7 @@ def incidence(table,reviews):
                  corroborated_first_alarm=nsum(r["confirmed_alarm"] for r in g),
                  votes={key:{v:nsum(r[key+"_entry"]==v for r in g) for v in ("event","no_event","unresolved")}
                         for key in ("forward","reverse","majority")}))
-    res=dict(device=str(DEVICE),cells=rows_out,contrasts=effects,audit=audit,other_conditions=extra,
+    res=dict(device=str(DEVICE),cells=rows_out,contrasts=effects,block_events=block_events,audit=audit,other_conditions=extra,
              dynamics=trajectories,social=social,sensitivity=sensitivity)
     dialogs=[]
     for t in rows("dialogue"):
@@ -384,6 +389,8 @@ def forks(table):
                 tests.append(record)
             matching.append(dict(model=m,depth=depth,candidates=tests,matched=nsum(r["matched"] for r in tests),
                                  estimates={k:boot(vals) for k,vals in diffs.items()}))
+    for effect in effects:
+        effect["interval_half_width"]=None if effect["lo"] is None else float(vec([effect["lo"],effect["hi"]]).diff()[0]/2)
     res=dict(device=str(DEVICE),effects=effects,facts=facts,routes=routes,novelty=novel,transfer=transfer,
              matched_progress=matching,priority=priority)
     save_json(DEST/"fork-summary.json",res)
