@@ -1,0 +1,23 @@
+{
+  "phase": 1,
+  "status": "in progress",
+  "sampling": "discovery",
+  "planned": 352,
+  "attempted_and_closed": 42,
+  "completed": 42,
+  "invalid": 0,
+  "unit": "registered native trajectories in the first independently restored progress snapshot",
+  "evidence": "results/metrics/generation-progress.json",
+  "next": "complete both checkpoint blocks and device profile",
+  "implementation_checks": {
+    "on_assigned_gpu": true,
+    "tests_passed": 4,
+    "coverage": [
+      "44 disjoint structure pairs and 176 distinct prompts",
+      "parallel and per-option GPU witnesses",
+      "exact terminal key parsing",
+      "interrupted and corrupted shard handling",
+      "disjoint detector fixture pools"
+    ]
+  }
+}

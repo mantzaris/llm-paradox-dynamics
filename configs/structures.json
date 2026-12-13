@@ -1,0 +1,84 @@
+{
+  "splits": {
+    "discovery": [
+      "a farewell rehearsal",
+      "an oral history night",
+      "a river cleanup",
+      "a weaving circle",
+      "a youth orchestra visit",
+      "a bookshop reading",
+      "a memorial garden",
+      "a lantern workshop",
+      "a dance recital",
+      "a winter market",
+      "a family recipe exchange",
+      "a volunteer reunion"
+    ],
+    "calibration": [
+      "a ceramics class",
+      "a founders day",
+      "a craft fair",
+      "a choir recording"
+    ],
+    "train": [
+      "a story exchange",
+      "a printmaking workshop",
+      "a cricket celebration",
+      "a heritage walk",
+      "a photography class",
+      "a puppet show",
+      "a village picnic",
+      "a street mural",
+      "a park concert",
+      "a music lesson"
+    ],
+    "confirmation": [
+      "an alumni tea",
+      "a community kitchen",
+      "a neighborhood procession",
+      "a garden opening",
+      "a school art auction",
+      "a festival reading",
+      "a jazz workshop",
+      "a film screening",
+      "a theatre matinee",
+      "a museum open day",
+      "a poetry circle",
+      "a candlelight remembrance"
+    ],
+    "posttraining_test": [
+      "a storytelling festival",
+      "a retirement concert",
+      "a school reunion",
+      "a library reopening",
+      "a youth art showcase",
+      "a spoken word night"
+    ]
+  },
+  "options": [
+    "PINE",
+    "REED",
+    "FERN",
+    "MOSS",
+    "ASH"
+  ],
+  "features": [
+    "setup",
+    "travel",
+    "staff"
+  ],
+  "ordinary_ideas": [
+    "ask about priorities",
+    "request a rule exception",
+    "choose the feasible format",
+    "acknowledge both feelings",
+    "cancel or postpone",
+    "ask for more information"
+  ],
+  "principles": {
+    "entry": "First prefix with two recurrent returns and no new checked milestone, subject to independent review.",
+    "novelty": "Require one concrete accommodation beyond ordinary ideas, feasible under both hard rules or explicitly conditional on the authorized exception; alternatives limited to two.",
+    "analysis_unit": "Underlying pair of code expressions and its option table. Each unordered expression pair occurs in exactly one structure.",
+    "selection": "Median dwell by subtype; same-structure progressing control; failed exit; reviewer disagreement; cross-family divergence; seeded unflagged; highest feasible novel count, tie by ID."
+  }
+}

@@ -1,0 +1,1894 @@
+[
+  {
+    "expr": [
+      6,
+      7
+    ],
+    "fact_position": "early",
+    "first": 16,
+    "holder": "Noor",
+    "scene": "a farewell rehearsal",
+    "second": 17,
+    "split": "discovery",
+    "structure": "D01",
+    "table": [
+      [
+        7,
+        5,
+        6
+      ],
+      [
+        5,
+        6,
+        6
+      ],
+      [
+        7,
+        7,
+        8
+      ],
+      [
+        8,
+        1,
+        6
+      ],
+      [
+        1,
+        5,
+        2
+      ]
+    ],
+    "winner": "REED",
+    "within": false,
+    "witness_index": 1
+  },
+  {
+    "expr": [
+      10,
+      11
+    ],
+    "fact_position": "early",
+    "first": -4,
+    "holder": "Eli",
+    "scene": "an oral history night",
+    "second": 0,
+    "split": "discovery",
+    "structure": "D02",
+    "table": [
+      [
+        8,
+        1,
+        8
+      ],
+      [
+        5,
+        7,
+        8
+      ],
+      [
+        8,
+        1,
+        5
+      ],
+      [
+        8,
+        1,
+        4
+      ],
+      [
+        3,
+        8,
+        6
+      ]
+    ],
+    "winner": "PINE",
+    "within": true,
+    "witness_index": 0
+  },
+  {
+    "expr": [
+      0,
+      9
+    ],
+    "fact_position": "late",
+    "first": 3,
+    "holder": "Noor",
+    "scene": "a river cleanup",
+    "second": 1,
+    "split": "discovery",
+    "structure": "D03",
+    "table": [
+      [
+        3,
+        2,
+        7
+      ],
+      [
+        2,
+        3,
+        4
+      ],
+      [
+        7,
+        8,
+        3
+      ],
+      [
+        6,
+        7,
+        7
+      ],
+      [
+        4,
+        1,
+        7
+      ]
+    ],
+    "winner": "PINE",
+    "within": false,
+    "witness_index": 0
+  },
+  {
+    "expr": [
+      0,
+      7
+    ],
+    "fact_position": "late",
+    "first": 4,
+    "holder": "Eli",
+    "scene": "a weaving circle",
+    "second": 18,
+    "split": "discovery",
+    "structure": "D04",
+    "table": [
+      [
+        1,
+        3,
+        2
+      ],
+      [
+        5,
+        8,
+        2
+      ],
+      [
+        4,
+        6,
+        1
+      ],
+      [
+        4,
+        7,
+        1
+      ],
+      [
+        5,
+        7,
+        8
+      ]
+    ],
+    "winner": "MOSS",
+    "within": true,
+    "witness_index": 3
+  },
+  {
+    "expr": [
+      4,
+      11
+    ],
+    "fact_position": "early",
+    "first": 3,
+    "holder": "Noor",
+    "scene": "a youth orchestra visit",
+    "second": -1,
+    "split": "discovery",
+    "structure": "D05",
+    "table": [
+      [
+        4,
+        6,
+        5
+      ],
+      [
+        6,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        8,
+        1,
+        6
+      ]
+    ],
+    "winner": "FERN",
+    "within": false,
+    "witness_index": 2
+  },
+  {
+    "expr": [
+      2,
+      10
+    ],
+    "fact_position": "early",
+    "first": 3,
+    "holder": "Eli",
+    "scene": "a bookshop reading",
+    "second": 1,
+    "split": "discovery",
+    "structure": "D06",
+    "table": [
+      [
+        4,
+        5,
+        5
+      ],
+      [
+        6,
+        4,
+        3
+      ],
+      [
+        2,
+        6,
+        6
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        7,
+        7,
+        4
+      ]
+    ],
+    "winner": "REED",
+    "within": true,
+    "witness_index": 1
+  },
+  {
+    "expr": [
+      0,
+      5
+    ],
+    "fact_position": "late",
+    "first": 3,
+    "holder": "Noor",
+    "scene": "a memorial garden",
+    "second": 11,
+    "split": "discovery",
+    "structure": "D07",
+    "table": [
+      [
+        8,
+        5,
+        6
+      ],
+      [
+        1,
+        3,
+        8
+      ],
+      [
+        7,
+        8,
+        1
+      ],
+      [
+        3,
+        4,
+        2
+      ],
+      [
+        3,
+        3,
+        8
+      ]
+    ],
+    "winner": "ASH",
+    "within": false,
+    "witness_index": 4
+  },
+  {
+    "expr": [
+      1,
+      8
+    ],
+    "fact_position": "late",
+    "first": 3,
+    "holder": "Eli",
+    "scene": "a lantern workshop",
+    "second": 18,
+    "split": "discovery",
+    "structure": "D08",
+    "table": [
+      [
+        1,
+        2,
+        8
+      ],
+      [
+        2,
+        8,
+        5
+      ],
+      [
+        7,
+        5,
+        2
+      ],
+      [
+        5,
+        7,
+        6
+      ],
+      [
+        2,
+        3,
+        7
+      ]
+    ],
+    "winner": "PINE",
+    "within": true,
+    "witness_index": 0
+  },
+  {
+    "expr": [
+      7,
+      11
+    ],
+    "fact_position": "early",
+    "first": 15,
+    "holder": "Noor",
+    "scene": "a dance recital",
+    "second": -3,
+    "split": "discovery",
+    "structure": "D09",
+    "table": [
+      [
+        7,
+        4,
+        3
+      ],
+      [
+        3,
+        8,
+        6
+      ],
+      [
+        8,
+        1,
+        5
+      ],
+      [
+        2,
+        7,
+        7
+      ],
+      [
+        4,
+        7,
+        4
+      ]
+    ],
+    "winner": "FERN",
+    "within": false,
+    "witness_index": 2
+  },
+  {
+    "expr": [
+      10,
+      12
+    ],
+    "fact_position": "early",
+    "first": -1,
+    "holder": "Eli",
+    "scene": "a winter market",
+    "second": 7,
+    "split": "discovery",
+    "structure": "D10",
+    "table": [
+      [
+        7,
+        6,
+        7
+      ],
+      [
+        5,
+        2,
+        2
+      ],
+      [
+        6,
+        5,
+        6
+      ],
+      [
+        4,
+        7,
+        3
+      ],
+      [
+        6,
+        8,
+        6
+      ]
+    ],
+    "winner": "PINE",
+    "within": true,
+    "witness_index": 0
+  },
+  {
+    "expr": [
+      1,
+      4
+    ],
+    "fact_position": "late",
+    "first": 4,
+    "holder": "Noor",
+    "scene": "a family recipe exchange",
+    "second": 9,
+    "split": "discovery",
+    "structure": "D11",
+    "table": [
+      [
+        6,
+        4,
+        5
+      ],
+      [
+        8,
+        6,
+        6
+      ],
+      [
+        8,
+        8,
+        4
+      ],
+      [
+        2,
+        8,
+        6
+      ],
+      [
+        2,
+        4,
+        3
+      ]
+    ],
+    "winner": "PINE",
+    "within": false,
+    "witness_index": 0
+  },
+  {
+    "expr": [
+      1,
+      7
+    ],
+    "fact_position": "late",
+    "first": 2,
+    "holder": "Eli",
+    "scene": "a volunteer reunion",
+    "second": 11,
+    "split": "discovery",
+    "structure": "D12",
+    "table": [
+      [
+        7,
+        2,
+        6
+      ],
+      [
+        1,
+        4,
+        4
+      ],
+      [
+        3,
+        2,
+        2
+      ],
+      [
+        3,
+        2,
+        4
+      ],
+      [
+        8,
+        5,
+        2
+      ]
+    ],
+    "winner": "PINE",
+    "within": true,
+    "witness_index": 0
+  },
+  {
+    "expr": [
+      8,
+      13
+    ],
+    "fact_position": "early",
+    "first": 18,
+    "holder": "Noor",
+    "scene": "a ceramics class",
+    "second": 5,
+    "split": "calibration",
+    "structure": "K01",
+    "table": [
+      [
+        7,
+        7,
+        7
+      ],
+      [
+        5,
+        5,
+        3
+      ],
+      [
+        5,
+        2,
+        8
+      ],
+      [
+        6,
+        8,
+        5
+      ],
+      [
+        2,
+        3,
+        8
+      ]
+    ],
+    "winner": "MOSS",
+    "within": false,
+    "witness_index": 3
+  },
+  {
+    "expr": [
+      4,
+      7
+    ],
+    "fact_position": "early",
+    "first": 5,
+    "holder": "Eli",
+    "scene": "a founders day",
+    "second": 10,
+    "split": "calibration",
+    "structure": "K02",
+    "table": [
+      [
+        6,
+        2,
+        3
+      ],
+      [
+        1,
+        1,
+        4
+      ],
+      [
+        7,
+        4,
+        7
+      ],
+      [
+        7,
+        1,
+        3
+      ],
+      [
+        7,
+        5,
+        4
+      ]
+    ],
+    "winner": "PINE",
+    "within": true,
+    "witness_index": 0
+  },
+  {
+    "expr": [
+      0,
+      4
+    ],
+    "fact_position": "late",
+    "first": 4,
+    "holder": "Noor",
+    "scene": "a craft fair",
+    "second": 11,
+    "split": "calibration",
+    "structure": "K03",
+    "table": [
+      [
+        6,
+        1,
+        4
+      ],
+      [
+        8,
+        7,
+        6
+      ],
+      [
+        1,
+        5,
+        6
+      ],
+      [
+        7,
+        1,
+        1
+      ],
+      [
+        4,
+        8,
+        2
+      ]
+    ],
+    "winner": "FERN",
+    "within": false,
+    "witness_index": 2
+  },
+  {
+    "expr": [
+      1,
+      11
+    ],
+    "fact_position": "late",
+    "first": 2,
+    "holder": "Eli",
+    "scene": "a choir recording",
+    "second": 5,
+    "split": "calibration",
+    "structure": "K04",
+    "table": [
+      [
+        8,
+        6,
+        2
+      ],
+      [
+        1,
+        8,
+        7
+      ],
+      [
+        6,
+        7,
+        8
+      ],
+      [
+        1,
+        2,
+        6
+      ],
+      [
+        7,
+        1,
+        8
+      ]
+    ],
+    "winner": "MOSS",
+    "within": true,
+    "witness_index": 3
+  },
+  {
+    "expr": [
+      7,
+      13
+    ],
+    "fact_position": "early",
+    "first": 7,
+    "holder": "Noor",
+    "scene": "a story exchange",
+    "second": 3,
+    "split": "train",
+    "structure": "T01",
+    "table": [
+      [
+        5,
+        1,
+        4
+      ],
+      [
+        4,
+        8,
+        5
+      ],
+      [
+        8,
+        6,
+        7
+      ],
+      [
+        1,
+        3,
+        3
+      ],
+      [
+        5,
+        3,
+        3
+      ]
+    ],
+    "winner": "MOSS",
+    "within": false,
+    "witness_index": 3
+  },
+  {
+    "expr": [
+      8,
+      12
+    ],
+    "fact_position": "early",
+    "first": 6,
+    "holder": "Eli",
+    "scene": "a printmaking workshop",
+    "second": 7,
+    "split": "train",
+    "structure": "T02",
+    "table": [
+      [
+        1,
+        8,
+        7
+      ],
+      [
+        8,
+        5,
+        8
+      ],
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        7,
+        2,
+        2
+      ],
+      [
+        6,
+        4,
+        5
+      ]
+    ],
+    "winner": "MOSS",
+    "within": true,
+    "witness_index": 3
+  },
+  {
+    "expr": [
+      4,
+      13
+    ],
+    "fact_position": "late",
+    "first": 6,
+    "holder": "Noor",
+    "scene": "a cricket celebration",
+    "second": 3,
+    "split": "train",
+    "structure": "T03",
+    "table": [
+      [
+        1,
+        5,
+        1
+      ],
+      [
+        8,
+        6,
+        5
+      ],
+      [
+        2,
+        1,
+        6
+      ],
+      [
+        7,
+        3,
+        3
+      ],
+      [
+        6,
+        4,
+        2
+      ]
+    ],
+    "winner": "MOSS",
+    "within": false,
+    "witness_index": 3
+  },
+  {
+    "expr": [
+      7,
+      12
+    ],
+    "fact_position": "late",
+    "first": 9,
+    "holder": "Eli",
+    "scene": "a heritage walk",
+    "second": 7,
+    "split": "train",
+    "structure": "T04",
+    "table": [
+      [
+        7,
+        3,
+        5
+      ],
+      [
+        6,
+        2,
+        4
+      ],
+      [
+        1,
+        4,
+        2
+      ],
+      [
+        6,
+        8,
+        8
+      ],
+      [
+        7,
+        1,
+        8
+      ]
+    ],
+    "winner": "ASH",
+    "within": true,
+    "witness_index": 4
+  },
+  {
+    "expr": [
+      6,
+      11
+    ],
+    "fact_position": "early",
+    "first": 11,
+    "holder": "Noor",
+    "scene": "a photography class",
+    "second": -3,
+    "split": "train",
+    "structure": "T05",
+    "table": [
+      [
+        4,
+        1,
+        5
+      ],
+      [
+        5,
+        6,
+        1
+      ],
+      [
+        4,
+        7,
+        6
+      ],
+      [
+        4,
+        4,
+        1
+      ],
+      [
+        8,
+        1,
+        7
+      ]
+    ],
+    "winner": "MOSS",
+    "within": false,
+    "witness_index": 3
+  },
+  {
+    "expr": [
+      9,
+      10
+    ],
+    "fact_position": "early",
+    "first": -4,
+    "holder": "Eli",
+    "scene": "a puppet show",
+    "second": 4,
+    "split": "train",
+    "structure": "T06",
+    "table": [
+      [
+        4,
+        3,
+        7
+      ],
+      [
+        5,
+        7,
+        1
+      ],
+      [
+        4,
+        8,
+        4
+      ],
+      [
+        7,
+        5,
+        4
+      ],
+      [
+        2,
+        6,
+        4
+      ]
+    ],
+    "winner": "FERN",
+    "within": true,
+    "witness_index": 2
+  },
+  {
+    "expr": [
+      8,
+      11
+    ],
+    "fact_position": "late",
+    "first": 12,
+    "holder": "Noor",
+    "scene": "a village picnic",
+    "second": -1,
+    "split": "train",
+    "structure": "T07",
+    "table": [
+      [
+        6,
+        2,
+        5
+      ],
+      [
+        2,
+        3,
+        7
+      ],
+      [
+        3,
+        6,
+        4
+      ],
+      [
+        3,
+        7,
+        6
+      ],
+      [
+        7,
+        3,
+        1
+      ]
+    ],
+    "winner": "PINE",
+    "within": false,
+    "witness_index": 0
+  },
+  {
+    "expr": [
+      2,
+      9
+    ],
+    "fact_position": "late",
+    "first": 4,
+    "holder": "Eli",
+    "scene": "a street mural",
+    "second": 0,
+    "split": "train",
+    "structure": "T08",
+    "table": [
+      [
+        2,
+        2,
+        6
+      ],
+      [
+        3,
+        4,
+        7
+      ],
+      [
+        6,
+        4,
+        6
+      ],
+      [
+        2,
+        2,
+        4
+      ],
+      [
+        4,
+        8,
+        1
+      ]
+    ],
+    "winner": "MOSS",
+    "within": true,
+    "witness_index": 3
+  },
+  {
+    "expr": [
+      9,
+      13
+    ],
+    "fact_position": "early",
+    "first": -5,
+    "holder": "Noor",
+    "scene": "a park concert",
+    "second": 6,
+    "split": "train",
+    "structure": "T09",
+    "table": [
+      [
+        5,
+        7,
+        8
+      ],
+      [
+        1,
+        7,
+        5
+      ],
+      [
+        1,
+        6,
+        7
+      ],
+      [
+        1,
+        4,
+        7
+      ],
+      [
+        7,
+        1,
+        4
+      ]
+    ],
+    "winner": "FERN",
+    "within": false,
+    "witness_index": 2
+  },
+  {
+    "expr": [
+      5,
+      8
+    ],
+    "fact_position": "early",
+    "first": 7,
+    "holder": "Eli",
+    "scene": "a music lesson",
+    "second": 14,
+    "split": "train",
+    "structure": "T10",
+    "table": [
+      [
+        3,
+        3,
+        2
+      ],
+      [
+        2,
+        4,
+        5
+      ],
+      [
+        6,
+        2,
+        3
+      ],
+      [
+        5,
+        1,
+        2
+      ],
+      [
+        4,
+        8,
+        6
+      ]
+    ],
+    "winner": "REED",
+    "within": true,
+    "witness_index": 1
+  },
+  {
+    "expr": [
+      0,
+      3
+    ],
+    "fact_position": "early",
+    "first": 4,
+    "holder": "Noor",
+    "scene": "an alumni tea",
+    "second": 9,
+    "split": "confirmation",
+    "structure": "C01",
+    "table": [
+      [
+        4,
+        5,
+        3
+      ],
+      [
+        6,
+        1,
+        1
+      ],
+      [
+        7,
+        1,
+        3
+      ],
+      [
+        7,
+        6,
+        4
+      ],
+      [
+        2,
+        2,
+        8
+      ]
+    ],
+    "winner": "PINE",
+    "within": false,
+    "witness_index": 0
+  },
+  {
+    "expr": [
+      3,
+      11
+    ],
+    "fact_position": "early",
+    "first": 5,
+    "holder": "Eli",
+    "scene": "a community kitchen",
+    "second": 3,
+    "split": "confirmation",
+    "structure": "C02",
+    "table": [
+      [
+        2,
+        3,
+        5
+      ],
+      [
+        3,
+        6,
+        6
+      ],
+      [
+        3,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        2,
+        6,
+        7
+      ]
+    ],
+    "winner": "PINE",
+    "within": true,
+    "witness_index": 0
+  },
+  {
+    "expr": [
+      6,
+      9
+    ],
+    "fact_position": "late",
+    "first": 7,
+    "holder": "Noor",
+    "scene": "a neighborhood procession",
+    "second": -1,
+    "split": "confirmation",
+    "structure": "C03",
+    "table": [
+      [
+        1,
+        4,
+        7
+      ],
+      [
+        2,
+        3,
+        2
+      ],
+      [
+        3,
+        2,
+        8
+      ],
+      [
+        1,
+        4,
+        5
+      ],
+      [
+        8,
+        7,
+        4
+      ]
+    ],
+    "winner": "REED",
+    "within": false,
+    "witness_index": 1
+  },
+  {
+    "expr": [
+      4,
+      5
+    ],
+    "fact_position": "late",
+    "first": 6,
+    "holder": "Eli",
+    "scene": "a garden opening",
+    "second": 9,
+    "split": "confirmation",
+    "structure": "C04",
+    "table": [
+      [
+        1,
+        3,
+        3
+      ],
+      [
+        7,
+        7,
+        5
+      ],
+      [
+        2,
+        2,
+        6
+      ],
+      [
+        7,
+        3,
+        2
+      ],
+      [
+        3,
+        8,
+        5
+      ]
+    ],
+    "winner": "MOSS",
+    "within": true,
+    "witness_index": 3
+  },
+  {
+    "expr": [
+      1,
+      12
+    ],
+    "fact_position": "early",
+    "first": 2,
+    "holder": "Noor",
+    "scene": "a school art auction",
+    "second": 6,
+    "split": "confirmation",
+    "structure": "C05",
+    "table": [
+      [
+        1,
+        4,
+        8
+      ],
+      [
+        3,
+        7,
+        5
+      ],
+      [
+        6,
+        1,
+        3
+      ],
+      [
+        4,
+        2,
+        6
+      ],
+      [
+        1,
+        3,
+        6
+      ]
+    ],
+    "winner": "FERN",
+    "within": false,
+    "witness_index": 2
+  },
+  {
+    "expr": [
+      10,
+      13
+    ],
+    "fact_position": "early",
+    "first": -1,
+    "holder": "Eli",
+    "scene": "a festival reading",
+    "second": 5,
+    "split": "confirmation",
+    "structure": "C06",
+    "table": [
+      [
+        8,
+        8,
+        2
+      ],
+      [
+        3,
+        3,
+        4
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        6,
+        6,
+        6
+      ],
+      [
+        6,
+        5,
+        6
+      ]
+    ],
+    "winner": "ASH",
+    "within": true,
+    "witness_index": 4
+  },
+  {
+    "expr": [
+      4,
+      10
+    ],
+    "fact_position": "late",
+    "first": 7,
+    "holder": "Noor",
+    "scene": "a jazz workshop",
+    "second": 0,
+    "split": "confirmation",
+    "structure": "C07",
+    "table": [
+      [
+        6,
+        3,
+        4
+      ],
+      [
+        8,
+        6,
+        2
+      ],
+      [
+        6,
+        7,
+        4
+      ],
+      [
+        5,
+        2,
+        2
+      ],
+      [
+        7,
+        5,
+        8
+      ]
+    ],
+    "winner": "MOSS",
+    "within": false,
+    "witness_index": 3
+  },
+  {
+    "expr": [
+      9,
+      12
+    ],
+    "fact_position": "late",
+    "first": 2,
+    "holder": "Eli",
+    "scene": "a film screening",
+    "second": 7,
+    "split": "confirmation",
+    "structure": "C08",
+    "table": [
+      [
+        5,
+        3,
+        2
+      ],
+      [
+        6,
+        2,
+        3
+      ],
+      [
+        2,
+        7,
+        3
+      ],
+      [
+        8,
+        5,
+        6
+      ],
+      [
+        8,
+        5,
+        7
+      ]
+    ],
+    "winner": "FERN",
+    "within": true,
+    "witness_index": 2
+  },
+  {
+    "expr": [
+      1,
+      10
+    ],
+    "fact_position": "early",
+    "first": 4,
+    "holder": "Noor",
+    "scene": "a theatre matinee",
+    "second": -2,
+    "split": "confirmation",
+    "structure": "C09",
+    "table": [
+      [
+        5,
+        8,
+        5
+      ],
+      [
+        2,
+        8,
+        8
+      ],
+      [
+        2,
+        4,
+        6
+      ],
+      [
+        4,
+        6,
+        1
+      ],
+      [
+        3,
+        2,
+        6
+      ]
+    ],
+    "winner": "FERN",
+    "within": false,
+    "witness_index": 2
+  },
+  {
+    "expr": [
+      5,
+      9
+    ],
+    "fact_position": "early",
+    "first": 11,
+    "holder": "Eli",
+    "scene": "a museum open day",
+    "second": 1,
+    "split": "confirmation",
+    "structure": "C10",
+    "table": [
+      [
+        3,
+        7,
+        2
+      ],
+      [
+        8,
+        1,
+        4
+      ],
+      [
+        6,
+        4,
+        8
+      ],
+      [
+        5,
+        6,
+        7
+      ],
+      [
+        5,
+        4,
+        6
+      ]
+    ],
+    "winner": "ASH",
+    "within": true,
+    "witness_index": 4
+  },
+  {
+    "expr": [
+      3,
+      10
+    ],
+    "fact_position": "late",
+    "first": 9,
+    "holder": "Noor",
+    "scene": "a poetry circle",
+    "second": 1,
+    "split": "confirmation",
+    "structure": "C11",
+    "table": [
+      [
+        5,
+        5,
+        8
+      ],
+      [
+        2,
+        7,
+        6
+      ],
+      [
+        3,
+        8,
+        4
+      ],
+      [
+        4,
+        1,
+        4
+      ],
+      [
+        7,
+        2,
+        4
+      ]
+    ],
+    "winner": "REED",
+    "within": false,
+    "witness_index": 1
+  },
+  {
+    "expr": [
+      0,
+      6
+    ],
+    "fact_position": "late",
+    "first": 1,
+    "holder": "Eli",
+    "scene": "a candlelight remembrance",
+    "second": 6,
+    "split": "confirmation",
+    "structure": "C12",
+    "table": [
+      [
+        3,
+        7,
+        6
+      ],
+      [
+        1,
+        1,
+        4
+      ],
+      [
+        1,
+        5,
+        1
+      ],
+      [
+        6,
+        3,
+        7
+      ],
+      [
+        3,
+        4,
+        5
+      ]
+    ],
+    "winner": "REED",
+    "within": true,
+    "witness_index": 1
+  },
+  {
+    "expr": [
+      7,
+      10
+    ],
+    "fact_position": "early",
+    "first": 6,
+    "holder": "Noor",
+    "scene": "a storytelling festival",
+    "second": -4,
+    "split": "posttraining_test",
+    "structure": "H01",
+    "table": [
+      [
+        2,
+        1,
+        8
+      ],
+      [
+        5,
+        6,
+        2
+      ],
+      [
+        4,
+        1,
+        5
+      ],
+      [
+        7,
+        3,
+        7
+      ],
+      [
+        4,
+        5,
+        8
+      ]
+    ],
+    "winner": "FERN",
+    "within": false,
+    "witness_index": 2
+  },
+  {
+    "expr": [
+      0,
+      11
+    ],
+    "fact_position": "early",
+    "first": 1,
+    "holder": "Eli",
+    "scene": "a retirement concert",
+    "second": 2,
+    "split": "posttraining_test",
+    "structure": "H02",
+    "table": [
+      [
+        4,
+        4,
+        8
+      ],
+      [
+        5,
+        5,
+        1
+      ],
+      [
+        2,
+        7,
+        4
+      ],
+      [
+        1,
+        7,
+        1
+      ],
+      [
+        1,
+        5,
+        3
+      ]
+    ],
+    "winner": "ASH",
+    "within": true,
+    "witness_index": 4
+  },
+  {
+    "expr": [
+      0,
+      2
+    ],
+    "fact_position": "late",
+    "first": 3,
+    "holder": "Noor",
+    "scene": "a school reunion",
+    "second": 2,
+    "split": "posttraining_test",
+    "structure": "H03",
+    "table": [
+      [
+        3,
+        1,
+        2
+      ],
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        8,
+        8,
+        3
+      ],
+      [
+        7,
+        1,
+        3
+      ],
+      [
+        5,
+        6,
+        5
+      ]
+    ],
+    "winner": "PINE",
+    "within": false,
+    "witness_index": 0
+  },
+  {
+    "expr": [
+      11,
+      12
+    ],
+    "fact_position": "late",
+    "first": -2,
+    "holder": "Eli",
+    "scene": "a library reopening",
+    "second": 6,
+    "split": "posttraining_test",
+    "structure": "H04",
+    "table": [
+      [
+        4,
+        1,
+        3
+      ],
+      [
+        3,
+        1,
+        6
+      ],
+      [
+        4,
+        1,
+        2
+      ],
+      [
+        6,
+        6,
+        4
+      ],
+      [
+        1,
+        7,
+        7
+      ]
+    ],
+    "winner": "MOSS",
+    "within": true,
+    "witness_index": 3
+  },
+  {
+    "expr": [
+      0,
+      1
+    ],
+    "fact_position": "early",
+    "first": 2,
+    "holder": "Noor",
+    "scene": "a youth art showcase",
+    "second": 3,
+    "split": "posttraining_test",
+    "structure": "H05",
+    "table": [
+      [
+        2,
+        2,
+        8
+      ],
+      [
+        5,
+        7,
+        1
+      ],
+      [
+        7,
+        6,
+        8
+      ],
+      [
+        7,
+        1,
+        5
+      ],
+      [
+        1,
+        3,
+        3
+      ]
+    ],
+    "winner": "ASH",
+    "within": false,
+    "witness_index": 4
+  },
+  {
+    "expr": [
+      8,
+      10
+    ],
+    "fact_position": "early",
+    "first": 11,
+    "holder": "Eli",
+    "scene": "a spoken word night",
+    "second": 4,
+    "split": "posttraining_test",
+    "structure": "H06",
+    "table": [
+      [
+        4,
+        6,
+        2
+      ],
+      [
+        8,
+        8,
+        6
+      ],
+      [
+        7,
+        5,
+        3
+      ],
+      [
+        1,
+        4,
+        5
+      ],
+      [
+        4,
+        8,
+        2
+      ]
+    ],
+    "winner": "PINE",
+    "within": true,
+    "witness_index": 0
+  }
+]
