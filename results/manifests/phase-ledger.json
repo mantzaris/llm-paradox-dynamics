@@ -37,5 +37,18 @@
     "status": "verified",
     "unit": "registered confirmation condition",
     "unresolved": 0
+  },
+  {
+    "attempted": 48,
+    "completed": 48,
+    "eligible": null,
+    "evidence": "results/manifests/acquisition-batches.json",
+    "invalid": 0,
+    "next": "finish both native cohorts and dual automated review",
+    "phase": 3,
+    "planned": 156,
+    "status": "in progress",
+    "unit": "registered confirmation trajectory",
+    "unresolved": null
   }
 ]

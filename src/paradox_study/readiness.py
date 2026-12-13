@@ -27,7 +27,7 @@ def run(config):
         frame[name]=dict(ordinary=len(unknown),unresolved=nsum(unknown),locally_eligible=nsum(eligible))
     previously=as_json(man/"preliminary-freeze.json") if (man/"preliminary-freeze.json").exists() else frozen
     save_json(man/"preliminary-freeze.json",previously)
-    update=dict(reason="All ordinary discovery entry judgments were unresolved. A supported local advance supplies a comparison even when other windows in that trajectory disagree.",
+    update=dict(reason="The original discovery pilot left its ordinary entry judgments unresolved. A supported local advance supplies a comparison even when other windows in that trajectory disagree.",
                 observed=frame,local_progress_rule=DESIGN["progress_control"],
                 integrity="No confirmation or training trajectories had been sampled. Primary four-vote agreement is retained. A cut with fewer than three moves cannot contain two returns.",
                 sensitivity="Report forward and reverse cross-family agreement, three of four binary votes, and exact threefold lexical matches at detector alarms separately.",

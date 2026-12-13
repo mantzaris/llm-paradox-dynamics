@@ -36,6 +36,7 @@ def audit(archive=None):
             must(len(b)==int(r["bytes"]) and digest(b)==r["sha256"],"Failed archive restore "+r["path"])
             z=json.loads(gzip.decompress(b))
             must(z["id"]==r["id"] and z["group"]==r["group"],"Misidentified restored row")
+            must(digest(canonical(z))==r["record_sha256"],"Canonical record digest")
             if r["raw_sha256"]:must(digest(z["raw"].encode())==r["raw_sha256"],"Output integrity")
         for z in read(manifest/"fits.json"):
             if z["status"]=="fit":
@@ -60,6 +61,11 @@ def audit(archive=None):
         must(c["event"]==sum(r["status"]=="event" for r in g),"Inconsistent entry count")
         must(c["scheduled"]==c["scorable"]+c["unresolved"]+c["missing"] and c["completed"]==len(g),"Bad scheduled denominator")
     with (RES/"metrics/forks.csv").open() as f:forks=list(csv.DictReader(f))
+    coverage=read(RES/"metrics/branch-coverage.json")
+    for field in ("planned","generated","eligible"):
+        must(coverage["totals"][field]==sum(r[field] for r in coverage["cells"]),"Branch coverage " + field)
+    must(coverage["totals"]["generated"]==len(forks) and
+         coverage["totals"]["eligible"]==sum(r["edit_accepted"]=="True" for r in forks),"Eligible branch denominator")
     for x in forks:
         must(("forks",x["id"]) in ids and native[x["parent"]]["structure"]==x["structure"],"Broken prefix lineage")
     book=json.loads(gzip.decompress((RES/"cases/records.json.gz").read_bytes()))
@@ -73,6 +79,7 @@ def audit(archive=None):
             ref=original.pop(field+"_ref",None)
             if ref:original[field]=book["token_sequences"][ref]
         if "scenario_ref" in original:original["scenario"]=book["scenarios"][original.pop("scenario_ref")]
+        must(digest(canonical(original))==entry["record_sha256"],"Complete selected-record checksum "+key)
         if "raw" in r:must(digest(r["raw"].encode())==entry["raw_sha256"],"Raw output mismatch")
         if archive:
             restored=json.loads(gzip.decompress((archive/entry["path"]).read_bytes()))
@@ -91,6 +98,33 @@ def audit(archive=None):
         for b in c["branches"]:
             checkq(b["quote"])
             for q in b["slots"]:checkq(q)
+    inputs=RES/"figure_data"
+    atlas=read(inputs/"atlas.json")
+    must(atlas["cells"]==inc["cells"] and atlas["effects"]==inc["contrasts"],"Atlas/result mismatch")
+    members={r["id"]:r for r in cards}
+    anatomy=read(inputs/"anatomy.json")
+    for station in anatomy["cases"]:
+        card=station["case"];must(card==members[card["id"]],"Anatomy case link")
+        matrix=book["records"]["detected/"+card["parent"]]["matrix"]
+        lo=station["first_move"]-1;hi=lo+len(station["matrix"])
+        must(station["matrix"]==[v[lo:hi] for v in matrix[lo:hi]],"Anatomy recurrence matrix")
+    fs=read(RES/"metrics/fork-summary.json");passage=read(inputs/"passage.json")
+    if passage["case"]:must(passage["case"]==members[passage["case"]["id"]],"Passage case link")
+    must(passage["effects"]==[v for v in fs["effects"] if v["depth"]=="early" and v["arm"]=="keep"],"Passage paired estimates")
+    must(read(inputs/"facts.json")["facts"]==fs["facts"],"Fact-swap curve data")
+    routes=read(inputs/"routes.json");pop=routes["population"]
+    must(routes["curves"]==[r for r in fs["routes"] if pop and [r["model"],r["source"]]==pop and r["depth"]=="early"],"Competing-endpoint curve data")
+    must(sum(v["n"] for v in routes["paths"])==routes["n"],"Flow denominator")
+    if routes.get("failed_example"):
+        b=routes["failed_example"]["branch"]
+        checkq(b["quote"]);must(not b["valid"] and b["arm"]=="reframe","Failed comparison selection")
+    ft=read(inputs/"training.json");tr=read(RES/"metrics/training.json")
+    must(ft["fits"]==tr["fits"] and ft["contrasts"]==tr["contrasts"],"Training figure/input estimates")
+    cal=read(inputs/"calibration.json");known=read(manifest/"calibration.json")
+    must({r["id"] for r in cal["cases"]}=={r["id"] for r in known["keyed_records"]},"Calibration fixture split")
+    for cell in cal["groups"]:
+        g=[r for r in cal["cases"] if r["kind"]==cell["kind"]]
+        must(len(g)==cell["n"] and all(cell["cycles"][k]==sum(r["predictions"][k] for r in g) for k in cell["cycles"]),"Keyed figure count")
     for fit in read(manifest/"fits.json"):
         if fit["status"]=="fit" and fit["arm"]=="combined" and fit["seed"]==17:
             for fn,m in fit["files"].items():

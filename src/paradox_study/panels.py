@@ -26,6 +26,7 @@ def run(config):
         for kind in ("literal","alternating","paraphrase","productive","impasse","valid","wrong","polarity"):
             group=[r for r in controls if r["kind"]==kind]
             strata.append(dict(kind=kind,n=len(group),target=group[0]["expected"],
+                               unanimous_review_cycles=nsum(all(r["predictions"][k] for k in levels if k!="detector") for r in group),
                                cycles={k:nsum(r["predictions"][k] for r in group) for k in levels}))
         accuracy=[]
         for k in levels:

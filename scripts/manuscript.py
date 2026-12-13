@@ -107,9 +107,10 @@ An unordered pair of expressions occurs in only one structure. All four variants
     for m in ("qwen","gemma"):
         for cell,label in (("00","Aligned"),("10","Hard only"),("01","Affective only"),("11","Mixed")):
             z=get(M,model=m,arm="ordinary",cell=cell)
-            body.append([family(m),label,z["scheduled"],z["event"],z["unresolved"],z["cap"],z["valid"],fmt(z["rate"]),fmt(z["lower"])+"--"+fmt(z["upper"])])
-    a(table("llrrrrrcc",["Model","Condition","Run","Entry","Unres.","Cap","Key","Rate","Bounds"],body))
+            body.append([family(m),label,z["scheduled"],z["any_online_alarm"],z["event"],z["unresolved"],z["cap"],z["valid"],fmt(z["rate"]),fmt(z["lower"])+"--"+fmt(z["upper"])])
+    a(table("llrrrrrrcc",["Model","Condition","Run","Flag","Entry","Unres.","Cap","Key","Rate","Bounds"],body))
     a("Entry rates use scorable audited trajectories. Bounds use every scheduled trajectory. Cap and key columns measure distinct outcomes and can overlap. Within a conflict cell, the checkpoint comparison changes the model, tokenizer and ordinary sampler together.")
+    a("Flag counts give trajectories with at least one online detector alarm. Entry counts apply the four-vote review rule at audited alarm, unflagged and terminal windows.")
     m2=get(E,model="gemma",arm="ordinary",contrast="mixed-neutral")
     a(f"The ordinary mixed-minus-aligned estimate was {interval(primary)} on Qwen and {interval(m2)} on Gemma. The corresponding additive interactions were {interval(get(E,model='qwen',arm='ordinary',contrast='interaction'))} and {interval(get(E,model='gemma',arm='ordinary',contrast='interaction'))}. An estimate labeled NE has zero fully scorable paired structures.")
     for m in ("qwen","gemma"):
@@ -132,7 +133,7 @@ An unordered pair of expressions occurs in only one structure. All four variants
     a(fig("trace-anatomy","Selected project trajectories with exact excerpt offsets in the casebook. The colors show continuous move similarity on a shared zero-to-one scale. The population and selection rule above each matrix identify which type of observed history is illustrated."))
     a(r"\section{Intervening on a registered prefix}")
     amend=freeze["progress_control_registration"]["observed"]
-    a(f"All 192 ordinary discovery trajectories had unresolved whole-trajectory entry labels. Before any confirmation draw, we registered a local progressing control. A cut needed a newly checked milestone or four supported progress votes, no detector return in its last three moves, and no confirmed event through that point. This yielded a potential control in {amend['qwen']['locally_eligible']}/96 Qwen and {amend['gemma']['locally_eligible']}/96 Gemma discovery trajectories. The complete trajectory keeps its original disposition. The calibration cue pilot used its original eligibility rule.")
+    a(f"Of {sum(z['ordinary'] for z in amend.values())} ordinary discovery trajectories, {sum(z['unresolved'] for z in amend.values())} had unresolved whole-trajectory entry labels. Before any confirmation draw, we registered a local progressing control. A cut needed a newly checked milestone or four supported progress votes, no detector return in its last three moves, and no confirmed event through that point. This yielded a potential control in {amend['qwen']['locally_eligible']}/{amend['qwen']['ordinary']} Qwen and {amend['gemma']['locally_eligible']}/{amend['gemma']['ordinary']} Gemma discovery trajectories. The complete trajectory keeps its original disposition. The calibration cue pilot used its original eligibility rule.")
     a(r"""For each eligible parent, $C$ denotes the task and its native conversation boundary, $P$ the earlier emitted work and $L$ the retained passage. On naturally confirmed detector alarms we preserve the original token cut. We sample an early cut and a deeper return where observed. We separately repeat the edits on progressing histories and on controlled replays of a recorded training- or evaluation-split move. The latter use three copies at the early depth and five at the deeper depth. They measure response to a supplied history.
 
 New-turn comparisons append the native role delimiter and a common direct-response request. The uncued branch continues the existing assistant turn. The retained span, exact-length neutral substitution, deduplicated span, neutral-padded condensation, rollback, and fresh-work arms have 160 tokens for the final response and paired seeds. Fresh work receives the original span's token allowance before that response. A separately generated paraphrase must preserve entities, fit the registered length tolerance, and pass semantic review in both orders. Compatible deletions remove a checked earlier inference or a unique idea-bearing passage. When no eligible deletion exists, the exclusion is recorded. A general reframe and its neutral control supply no new scenario premise. The two priority disclosures explicitly add information and receive separate scores.""")
@@ -143,6 +144,9 @@ New-turn comparisons append the native role delimiter and a common direct-respon
             fresh=get(fs["effects"],model=m,source=src,depth="early",arm="keep",control="fresh")
             body.append([family(m),txt(src),v["pairs"],v["structures"],interval(v),interval(fresh)])
     a(table("llrrcc",["Model","History","Pairs","Struct.","Intact $-$ neutral","Intact $-$ fresh"],body))
+    coverage=read("metrics/branch-coverage.json")["totals"]
+    a(f"The cuts supplied {coverage['planned']:,} branch assignments across edit, cue and fact-probe arms. Eligibility and context checks excluded {coverage['planned']-coverage['generated']:,} assignments before generation. Of {coverage['generated']:,} completed continuations, {coverage['generated']-coverage['eligible']} paraphrase responses lacked four agreeing equivalence votes. The archive retains each generated response.")
+    a("For a new-turn branch the outcome reviewers see the original task, the continuation request and the emitted continuation. The recurrence detector compares the supplied history and continuation together. Reviewers judging an idea's origin additionally see the candidate source passages. Both review families also serve as generators in this experiment, so their agreement offers a reproducible rule with shared model biases.")
     a(f"The primary passage comparison supplied {epass['pairs']} seed-paired Qwen observations at first confirmed alarms. Its independent sample size was {epass['structures']}. Both seed tails remain within their parent structure in the bootstrap. The target interval half-width was 0.10 in risk-difference units.")
     if epass["pairs"]:
         bounds=epass["semantic_bounds"];sched=epass["scheduled"]
@@ -251,7 +255,8 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
     a("Unflagged-window estimates weight by inverse audit probability. First alarms and terminal windows are censuses. Reversing choices and display order leaves the chronology labels intact. A review selects an evidence span independently of its classification. Full vote sequences and cut-level sampling probabilities are in "+code("results/metrics/review-windows.csv")+".")
     a(table("lrrrr",["Keyed reviewer","Reverse order","True alarms","False alarms","Positive controls"],
        [[family(r["reviewer"]),"yes" if r["reverse"] else "no",r["tp"],r["fp"],r["positive"]] for r in keyed]))
-    a("All four presentations called all eight scripted valid stops cycles. These two-move controls cannot exhibit two returns. The registered entry rule screens out this structurally impossible case and preserves the four raw judgments for the calibration audit. Longer trajectories still depend on judgments with demonstrable specificity errors.")
+    valid_stops=get(read("figure_data/calibration.json")["groups"],kind="valid")
+    a(f"All four presentations called {valid_stops['unanimous_review_cycles']} of {valid_stops['n']} scripted valid stops cycles. These two-move controls cannot exhibit two returns. The registered entry rule screens out this structurally impossible case and preserves the four raw judgments for the calibration audit. Longer trajectories still depend on judgments with demonstrable specificity errors.")
     a(table("llrrrrrr",["Model","Cell","$n$","Literal","Alarm + four","Forward","Reverse","Three votes"],
         [[family(r["model"]),r["cell"],r["n"],r["literal_return"],r["corroborated_first_alarm"],
           r["votes"]["forward"]["event"],r["votes"]["reverse"]["event"],r["votes"]["majority"]["event"]] for r in inc["sensitivity"]]))
@@ -286,6 +291,17 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
         fmt(p[m]["training_peak"]/1e9)+" GB" if "training_peak" in p[m] else "Qwen only"] for m in ("qwen","gemma")]))
     a(fig("pilot-monitor","Discovery budget check. Each cell has two ordinary stochastic draws from each of 12 structures. The longer cap was tested on the same mixed prompt in both checkpoints, with the native decoding configuration for each model."))
     a(f"Verified immutable run shards occupy {cost['immutable_shard_bytes']:,} bytes. The external archive contained {cost['archive_bytes']:,} bytes at the final GPU inventory. Elapsed time from the first smoke shard to that inventory was {cost['elapsed_from_first_shard_hours']:.2f} hours. Phase timing, peak allocation and per-run decoding seconds are reported separately from wall time. Raw evidence and nonrelease fit weights reside outside the checkout.")
+    costrows=[]
+    labels={"trials":"Native trajectories","enriched":"Enriched discovery","forks":"Factorial forks and fact probes",
+            "fresh":"Fresh-work preludes","edits":"Generated paraphrases","train-tails":"Training candidates",
+            "evaluation":"Held-out adapter and control outputs","fit":"Adapter fitting"}
+    for key,label in labels.items():
+        if key in cost["generation_fit_seconds"]:
+            costrows.append([label,cost["group_counts"][key],fmt(cost["generation_fit_seconds"][key]/3600,3)])
+    for name,val in sorted(cost["reviewer_cost"].items()):
+        costrows.append([family(name)+" reviewer classifications",f"{val['measured_calls']:,}",fmt(val["seconds"]/3600,3)])
+    a(table("lrr",["Measured operation","Records or calls","Measured hours"],costrows))
+    a("Classification timing covers the on-device voting forward pass. Generation timing includes prefill and decoding. Model loading, text preparation, file checks and figure construction have separate overhead. The counts on each row use that row's operation type.")
     a("Source snapshots, the frozen configuration, per-shard checksums and portable artifact identifiers are indexed under "+code("results/manifests")+
       ". The coordinating host restored and checked the archive. The released paper uses only compact local evidence. Run "+code("make paper verify")+
       " in the documented build environment. The root manuscript includes all appendices and uses the accompanying bibliography and local figures.")

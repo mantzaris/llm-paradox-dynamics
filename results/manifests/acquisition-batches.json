@@ -1,0 +1,20 @@
+{
+  "entry-batch": {
+    "completed": 48,
+    "family": "qwen",
+    "freeze_commit": "d56b07b125156aba052143451d435f533b121861",
+    "next": "finish both native cohorts and dual automated review",
+    "phase": 3,
+    "planned": 156,
+    "schedule_sha256": "ca082cf3f1e31015f73c6f28956e3faacc0f90b9c41da3e68528531903a4adde",
+    "structures": [
+      "C01",
+      "C02",
+      "C03"
+    ],
+    "unit": "registered confirmation trajectory",
+    "verified_index_sha256": "0c9db77f6a150427b84690bbf57235ac1ddf412e9c358cba0bd1b3a4715af862",
+    "verified_shards": 48,
+    "worker_source_sha256": "7d2d575551c66e340b8d42aac70ed683bcee158e857e5c1c3a1d04eb1ba32474"
+  }
+}

@@ -30,7 +30,7 @@ def require(value, message):
         raise ValueError(message)
 
 
-def verify(stage, archive):
+def verify(stage, archive, record_batch=False):
     manifest = RESULTS / "manifests"
     config = read(ROOT / "configs/study.json")
     evidence = {}
@@ -53,6 +53,48 @@ def verify(stage, archive):
         return row
     def ids(group):
         return sorted(p.name[:-12] for p in (archive / group).glob("*.json.sha256"))
+    batch = None
+    if stage == "entry-batch":
+        schedule = read(manifest / "confirmation-schedule.json")
+        frozen = read(ROOT / "configs/frozen.json")
+        encoded = json.dumps(schedule, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+        require(digest(encoded) == frozen["confirmation_schedule_sha256"], "Registration changed")
+        structures = sorted({r["structure"] for r in schedule})[:3]
+        selected = [r for r in schedule if r["model"] == "qwen" and r["structure"] in structures]
+        signatures = set()
+        for planned in selected:
+            row = load("trials", planned["id"])
+            require(row["cap"] == planned["cap"] and row["answer"] == planned["answer"], "Registered condition")
+            require(digest(row["scenario"]["prompt"].encode()) == planned["prompt_sha256"], "Registered prompt")
+            signatures.add((row["parent_source_commit"], row["source_hash"]))
+        require(len(selected) == 48 and len(signatures) == 1, "First three complete Qwen blocks")
+        commit, source = signatures.pop()
+        batch = dict(phase=3, unit="registered confirmation trajectory", completed=len(selected),
+                     planned=156, structures=structures, family="qwen", freeze_commit=commit,
+                     worker_source_sha256=source, schedule_sha256=digest(encoded),
+                     next="finish both native cohorts and dual automated review")
+    elif stage == "fork-batch":
+        frame = read(manifest / "fork-eligibility.json")["qwen"]
+        parents = {p["parent"]:load("trials", p["parent"]) for p in frame["cuts"]}
+        active = {(p["parent"], p["source"], p["depth"]) for p in frame["cuts"]}
+        checked = set()
+        for uid in ids("forks"):
+            if "-qwen-" not in uid:
+                continue
+            row = load("forks", uid)
+            parent = parents[row["parent"]]
+            require(row["source_sha256"] == parent["raw_sha256"], "Branch parent content " + uid)
+            require(row["prefix_sha256"] == digest(json.dumps(row["prefix"], separators=(",", ":")).encode()), "Prefix " + uid)
+            if (row["parent"], row["source"], row["depth"]) in active and row["arm"] == "keep":
+                checked.add((row["parent"], row["source"], row["depth"], row["rep"]))
+        for parent, source, depth in active:
+            for rep in range(2):
+                if (parent, source, depth, rep) not in checked:
+                    excluded = load("exclude-forks", f"{parent}-{source}-{depth}-keep")
+                    require(excluded["reason"] == "context exceeds frozen horizon", "Unaccounted intact branch")
+        batch = dict(phase=4, unit="generated branch response", completed=sum(k.startswith("forks/") for k in evidence),
+                     planned=None, family="qwen", eligible_cuts=len(active), distinct_parents=len(parents),
+                     next="finish Gemma prefix replays and both automated reviewers")
     split = {"device-profile": "discovery", "calibration": "calibration", "entry": "confirmation",
              "mine": "train", "test": "posttraining_test"}.get(stage)
     if stage=="first-review":
@@ -150,11 +192,27 @@ def verify(stage, archive):
     # The digest identifies the exact set of integrity checks performed for this milestone.
     b=json.dumps(evidence,sort_keys=True,separators=(",",":")).encode()
     print(stage,"verified",len(evidence),"unique returned shards, SHA-256",digest(b))
+    if record_batch:
+        require(batch is not None, "Only a partial acquisition uses this receipt")
+        receipt_path = manifest / "acquisition-batches.json"
+        receipts = read(receipt_path) if receipt_path.exists() else {}
+        receipts[stage] = dict(batch, verified_shards=len(evidence), verified_index_sha256=digest(b))
+        receipt_path.write_text(json.dumps(receipts, indent=2, sort_keys=True) + "\n")
+        ledger_path = manifest / "phase-ledger.json"
+        ledger = read(ledger_path)
+        previous = [r for r in ledger if r["phase"] == batch["phase"]]
+        require(not previous or previous[0]["status"] == "in progress", "A later phase receipt already exists")
+        updated = [r for r in ledger if r["phase"] != batch["phase"]]
+        updated.append(dict(phase=batch["phase"], unit=batch["unit"], planned=batch["planned"], attempted=batch["completed"],
+                            completed=batch["completed"], invalid=0, unresolved=None, eligible=None, status="in progress",
+                            evidence="results/manifests/acquisition-batches.json", next=batch["next"]))
+        ledger_path.write_text(json.dumps(sorted(updated, key=lambda r:r["phase"]), indent=2, sort_keys=True) + "\n")
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("stage",choices=("device-profile","first-review","calibration","entry","forks","mine","recover","test","regularization"))
+    p.add_argument("stage",choices=("device-profile","first-review","calibration","entry-batch","entry","fork-batch","forks","mine","recover","test","regularization"))
     p.add_argument("--archive",type=Path,required=True)
+    p.add_argument("--record-batch",action="store_true")
     a=p.parse_args()
-    verify(a.stage,a.archive)
+    verify(a.stage,a.archive,a.record_batch)

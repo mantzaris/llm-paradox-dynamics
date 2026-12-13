@@ -126,6 +126,7 @@ def incidence(table,reviews):
                 pos=nsum(r["status"]=="event" for r in g);neg=nsum(r["status"]=="no_event" for r in g)
                 n=len(ids);amb=n-pos-neg
                 rows_out.append(dict(model=model,arm=arm,cell=cell,scheduled=n,completed=len(g),scorable=pos+neg,event=pos,
+                    any_online_alarm=nsum(r["alarm"] for r in g),productive_revisit=nsum(bool(r["productive"]) for r in g),
                     unresolved=len(g)-pos-neg,missing=n-len(g),lower=float(vec([pos])[0]/n),upper=float(vec([pos+amb])[0]/n),rate=mean([1]*pos+[0]*neg),
                     scorable_wilson=wilson(pos,pos+neg),structure_zero_upper=zero_upper(n) if not pos else None,
                     cap=nsum(r["stop"]=="cap" for r in g),valid=nsum(r["correct"] for r in g),

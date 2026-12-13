@@ -39,6 +39,16 @@ def run(config):
     panels(config)
     data=data_root()
     entries=[];groups=Counter();seconds=defaultdict(list);mem=defaultdict(list);sources=set()
+    review_times=defaultdict(list);overlength=Counter()
+    def collect_times(obj,name):
+        if isinstance(obj,dict):
+            if "seconds" in obj and "n_input" in obj:review_times[name].append(obj["seconds"])
+            if obj.get("reason")=="over context limit":overlength[name]+=1
+            for v in obj.values():
+                if isinstance(v,(list,dict)):collect_times(v,name)
+        elif isinstance(obj,list):
+            for v in obj:
+                if isinstance(v,(list,dict)):collect_times(v,name)
     for marker in sorted(data.glob("*/*.json.sha256")):
         group=marker.parent.name;uid=marker.name[:-12]
         r=restore(group,uid);p=record_path(group,uid)
@@ -48,11 +58,12 @@ def run(config):
         if "device" in r and r["device"]!="cuda:0":raise ValueError("Off-device record "+uid)
         if r.get("peak_reserved_bytes",0)>config["ceiling_bytes"]:raise ValueError("Resource limit exceeded")
         entries.append([str(p.relative_to(data)),group,uid,r.get("parent",""),marker.read_text().strip(),p.stat().st_size,
-                        r.get("raw_sha256",""),r["source_hash"]])
+                        r.get("raw_sha256",""),r["source_hash"],digest(canonical(r)),r["parent_source_commit"]])
         if "seconds" in r:seconds[group].append(r["seconds"])
         if "peak_alloc_bytes" in r:mem[group].append(r["peak_alloc_bytes"])
+        if "reviewer" in r:collect_times(r,r["reviewer"])
     b=io.StringIO();w=csv.writer(b,lineterminator="\n")
-    w.writerow(["path","group","id","parent","sha256","bytes","raw_sha256","source_hash"]);w.writerows(entries)
+    w.writerow(["path","group","id","parent","sha256","bytes","raw_sha256","source_hash","record_sha256","source_commit"]);w.writerows(entries)
     atomic(MAN/"archive-index.csv.gz",gzip.compress(b.getvalue().encode(),compresslevel=9,mtime=0))
     pack_sources(data,sources)
     metrics=as_json(MET/"incidence.json");ft=as_json(MET/"fork-summary.json");training=as_json(MET/"training.json")
@@ -92,6 +103,7 @@ def run(config):
     costs=dict(device=str(DEVICE),archive_bytes=storage,immutable_shard_bytes=nsum(x[5] for x in entries),
                group_counts=dict(groups),generation_fit_seconds={g:float(vec(v).sum()) for g,v in seconds.items()},
                peaks={g:int(vec(v).max()) for g,v in mem.items()},splits=slices,source_hashes=sorted(sources),
+               reviewer_cost={m:dict(measured_calls=len(v),seconds=float(vec(v).sum()),over_context=overlength[m]) for m,v in review_times.items()},
                elapsed_from_first_shard_hours=(time.time()-min(p.stat().st_mtime for p in (data/"smoke").glob("*.json.sha256")))/3600,
                workload_seconds=[dict(phase=r["workload"],stage=r["stage"],seconds=r["end_unix"]-r["start_unix"],exit_code=r["exit_code"]) for r in workload])
     save_json(MET/"cost-and-coverage.json",costs)
@@ -113,6 +125,15 @@ def run(config):
          sum(c["parent"] is None for c in book["choices"]),"cases/selection.json")]
     ledger=[dict(phase=p,unit=u,planned=n,attempted=m,completed=m,invalid=i,unresolved_or_empty=v,eligible=m-i,
                  evidence="results/"+e,status="measured",next="release reconstruction" if p==7 else f"phase {p+1}") for p,u,n,m,i,v,e in rows_by_phase]
+    from .coverage import branch_coverage
+    counts=branch_coverage()
+    ledger[3]["eligible"]=ledger[3]["completed"]-unresolved
+    ledger[4].update(unit="branch assignment at a selected cut",planned=counts["planned"],attempted=counts["planned"],
+                     completed=counts["generated"],eligible=counts["eligible"],
+                     excluded_before_generation=counts["planned"]-counts["generated"],
+                     excluded_by_semantic_review=counts["generated"]-counts["eligible"],evidence="results/metrics/branch-coverage.json")
+    for phase in (5,6,7):
+        ledger[phase]["eligible"]=ledger[phase]["completed"]-ledger[phase]["unresolved_or_empty"]
     save_json(MAN/"phase-ledger.json",ledger)
     keys={"entry_primary":{"file":"results/metrics/incidence.json","select":{"model":"qwen","arm":"ordinary","contrast":"mixed-neutral"}},
           "passage_primary":{"file":"results/metrics/fork-summary.json","select":{"model":"qwen","source":"natural","depth":"early","arm":"keep","control":"neutral"}},

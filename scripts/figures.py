@@ -105,12 +105,15 @@ def draw_calibration():
 def draw_atlas():
     d=read("atlas");f=plt.figure(figsize=(11,7.3))
     title(f,"When did the models stop making progress?","Ordinary stochastic decoding on the same 12 confirmation structures per cell.")
-    ax=f.add_axes([.055,.654,.89,.155]);ax.axis("off")
+    ax=f.add_axes([.055,.646,.89,.165]);ax.axis("off")
     s=d["example"];v=d["counter"]
-    text(ax,0,1,"One matched block",10,color=TEAL,weight="bold")
-    text(ax,0,.69,wrap(s["scene"].capitalize()+". "+s["rule"],60),9.5)
-    text(ax,.51,1,"Two independent edits",10,color=RUST,weight="bold")
-    text(ax,.51,.69,wrap("Tighten the second rule by one code point. Independently, change agreement about a public tribute to a wish for quiet.",67),9.5)
+    text(ax,0,1,"Hard-rule edit  ·  "+s["structure"],10,color=TEAL,weight="bold")
+    text(ax,0,.73,wrap(s["scene"].capitalize()+". "+s["rule"],64),8.5)
+    text(ax,0,.16,f"Second minimum  {s['second']} → {v['second']+v['logical']}     Feasible code  {s['answer']} → {v['answer']}",8.5,weight="bold")
+    text(ax,.52,1,"Preference edit  ·  "+("one participant" if s["within"] else "two participants"),10,color=RUST,weight="bold")
+    for y,condition,scenario in ((.72,"Aligned",s),(.32,"Competing",v)):
+        phrase=scenario["prompt"].splitlines()[-2].split(". ",1)[-1]
+        text(ax,.52,y,wrap(condition+"   “"+phrase+"”",71),8.5)
     cmap=colors.LinearSegmentedColormap.from_list("incidence",["#f5f6ed","#a3cec0",TEAL])
     mats={}
     for n,m in enumerate(("qwen","gemma")):
@@ -124,8 +127,9 @@ def draw_atlas():
         a.imshow(np.ma.masked_invalid(mat),cmap=cmap,vmin=0,vmax=1,aspect="auto")
         for (i,j),r in vals.items():
             col="white" if (r["rate"] or 0)>.6 else INK
-            a.text(j,i-.12,f"{r['event']} / {r['scorable']}",ha="center",va="center",fontsize=14,weight="bold",color=col)
-            a.text(j,i+.20,f"{r['unresolved']} unresolved",ha="center",va="center",fontsize=7.1,color=col)
+            a.text(j,i-.18,f"{r['event']} / {r['scorable']}",ha="center",va="center",fontsize=14,weight="bold",color=col)
+            a.text(j,i+.10,f"{r['unresolved']} unresolved",ha="center",va="center",fontsize=7.1,color=col)
+            a.text(j,i+.29,f"{r['any_online_alarm']} detector flags",ha="center",va="center",fontsize=7.1,color=col)
         a.set_xticks([0,1],["Aligned","Competing"]);a.set_xlabel("Preferences")
         a.set_yticks([0,1],["Feasible","Impossible"] if n==0 else ["",""])
         a.tick_params(length=0);a.spines[["left","bottom"]].set_visible(False)

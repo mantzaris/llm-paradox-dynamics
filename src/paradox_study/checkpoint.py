@@ -23,9 +23,20 @@ def run(config):
         c=[r for r in trials if r["split"]=="confirmation"]
         if c:add(3,"confirmation trajectory",156,len(c),"results/metrics/incidence.json",nsum(r["unresolved"] for r in inc["cells"]))
     if (ROOT/"results/metrics/fork-summary.json").exists():
-        n=len(rows("forks"));add(4,"eligible branch response",n,n,"results/metrics/fork-summary.json")
+        from .coverage import branch_coverage
+        coverage_file=ROOT/"results/metrics/branch-coverage.json"
+        counts=branch_coverage() if st=="forks" or not coverage_file.exists() else as_json(coverage_file)["totals"]
+        add(4,"branch assignment at a selected cut",counts["planned"],counts["generated"],
+            "results/metrics/branch-coverage.json",eligible=counts["eligible"])
+        out[-1].update(attempted=counts["planned"],excluded_before_generation=counts["planned"]-counts["generated"],
+                       excluded_by_semantic_review=counts["generated"]-counts["eligible"])
     fits=rows("fit")
     rec=[r for r in fits if not r["arm"].startswith("task-")]
+    if not rec and (m/"training-pairs.json").exists():
+        pairs=as_json(m/"training-pairs.json")
+        add(5,"native training trajectory",40,sum(r["split"]=="train" for r in trials),
+            "results/manifests/training-pairs.json",status="mining verified, recovery fits pending")
+        out[-1].update(sampled_tails=pairs["attempted_tails"],eligible_preference_pairs=len(pairs["pairs"]))
     if rec:add(5,"recovery fit dispositions",12,len(rec),"results/manifests/fits.json",sum(r["status"]!="fit" for r in rec),
                status="verified" if (ROOT/"results/metrics/training.json").exists() else "held-out evaluation pending")
     reg=[r for r in fits if r["arm"].startswith("task-")]
