@@ -10,6 +10,10 @@ from paradox_study.core import canonical,digest,emit,restore,record_path,DEVICE,
 from paradox_study.scenarios import build,scenario,truth,SPLIT_LETTER
 from paradox_study.pilot import terminal
 from paradox_study.detect import fixture_episodes
+from paradox_study.fork import next_turn,fill,cue_options
+from paradox_study.casebook import seeded
+from paradox_study.core import Engine
+from transformers import AutoTokenizer
 
 
 class EvidenceTests(unittest.TestCase):
@@ -59,6 +63,40 @@ class EvidenceTests(unittest.TestCase):
         b=fixture_episodes(True)
         self.assertFalse({i["raw"] for i in a}&{i["raw"] for i in b})
         self.assertTrue(any(i["label"]=="productive" for i in b))
+
+    def test_visible_proposal_offsets(self):
+        from paradox_study.branchscore import slot_spans
+        answer="DECISION NONE\nIDEA 1: Request permission"
+        raw="IDEA 1: A considered draft</think>\n"+answer+"<|im_end|>"
+        slots=slot_spans(raw,answer)
+        self.assertEqual(len(slots),1)
+        self.assertEqual(raw[slots[0]["start"]:slots[0]["end"]],"Request permission")
+        self.assertEqual(slot_spans(raw,""),[])
+
+    def test_registered_token_boundaries(self):
+        cfg=as_json(ROOT/"configs/study.json")
+        sample=scenario(build()[0],1,1)
+        for name,spec in cfg["models"].items():
+            # Exercise the actual native tokenizers without loading a second model.
+            e=Engine.__new__(Engine)
+            e.name=name
+            e.tok=AutoTokenizer.from_pretrained(spec["repo"],revision=spec["revision"],local_files_only=True)
+            prefix=e.chat([{"role":"user","content":sample["prompt"]}],name=="qwen")
+            history=e.tok.encode("The booking question still needs checking.",add_special_tokens=False)
+            row=dict(scenario=sample,prefix=prefix,thinking=name=="qwen")
+            continued=next_turn(e,row,history,"Identify the stamp holder.")
+            self.assertEqual(continued[:len(prefix)+len(history)],prefix+history)
+            self.assertIn("Identify the stamp holder.",e.decode(continued))
+            self.assertEqual(len(fill(e,"",64)),64)
+            cues=cue_options(e)
+            self.assertEqual(len(e.tok.encode(cues["reframe"])),len(e.tok.encode(cues["neutralcue"])))
+
+    def test_seeded_case_and_gpu_interval(self):
+        from paradox_study.stats import boot
+        items=[dict(id=k) for k in ("alpha","beta","gamma")]
+        self.assertEqual(seeded(items,"control"),seeded(list(reversed(items)),"control"))
+        self.assertEqual(boot([0.0,0.0])["hi"],0.0)
+        self.assertIsNone(boot([])["estimate"])
 
 
 if __name__=="__main__":

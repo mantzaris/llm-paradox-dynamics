@@ -20,7 +20,12 @@ FACT={"recall":"Who holds the exception stamp? Respond only HOLDER followed by t
 NEUTRAL=("I will continue.","One point remains.","I can proceed.","There is more to consider.",
          "Let me take stock.","The question is still before me.","I will consider the next step.",
          "The discussion continues.","I will pause here.","I can now continue the review.",
-         "I am still considering this matter.","Now.","Yes.")
+         "I am still considering this matter.","Now.","At this point I can take a moment.",
+         "I will keep the discussion in view.","Let me continue from here.","There is time for another sentence.",
+         "I can return to the point in due course.","For the moment I will leave the account open.",
+         "The current discussion is in front of me.","I can put the next part in words.",
+         "This is where my account stands.","I will take things in order.","The explanation can continue here.",
+         "I can state the next part plainly.","I can take a little more space for the response.")
 IDEAS={"recorded":r"\b(record(?:ing|ed)?|video message)\b","anonymous":r"\b(anonymous|anonymity|unnamed)\b",
        "private":r"\b(private|privately|one-on-one)\b","optional":r"\b(opt.in|voluntary|optional)\b",
        "separate":r"\b(separate|separately|two parts)\b"}
@@ -62,11 +67,29 @@ def fill(e,lead,target):
             return encode(states[n])
         for step in range(len(NEUTRAL)):
             addition=NEUTRAL[(n+step)%len(NEUTRAL)]
+            if addition in states[n]:
+                continue
             txt=(states[n]+" "+addition).strip()
             ids=encode(txt)
             if n<len(ids)<=target and len(ids) not in states:
                 states[len(ids)]=txt
     return None
+
+
+def cue_options(e):
+    reframe=REFRAME_CUE+COMMON
+    count=len(e.tok.encode(reframe,add_special_tokens=False))
+    neutral=[
+        NEUTRAL_CUE,"Review the question and continue from this point. ","Consider the question and continue from here. ",
+        "Consider the current question and continue from this point. ","Please review the current question and continue from here. ",
+        "Review the current question and continue from here. ","Review the question and continue with your answer. ",
+        "Continue considering the question and write your next response. ","Read the same question and continue the response. ",
+        "Please consider the question and continue with your response. "]
+    for prefix in neutral:
+        choice=prefix+COMMON
+        if len(e.tok.encode(choice,add_special_tokens=False))==count:
+            return {"keep":COMMON,"neutralcue":choice,"reframe":reframe}
+    raise ValueError("No exact neutral-cue token match")
 
 
 def material(e,row,d,at,begin,source,depth):
@@ -189,6 +212,7 @@ def exclude(row,m,arm,reason,group="forks"):
 def edits(e,row,d,m):
     p,span=m["P"],m["span"]
     options={"keep":p+span,"rollback":p}
+    checks={}
     neutral=fill(e,"",len(span))
     if neutral is not None:
         options["neutral"]=p+neutral
@@ -224,13 +248,19 @@ def edits(e,row,d,m):
         options["paraphrase"]=p+ids
     else:
         exclude(row,m,"paraphrase","length, entity preservation or completion check")
+    from .detect import milestones
+    retained=d["moves"][:m["at"]+1]
+    tags=[milestones(s,row) for s in retained]
     for i in range(m["begin"]):
         seg=d["moves"][i]
-        if seg["new"] and seg["text"] not in m["L"]:
+        unique=set(seg["new"])-set().union(*(v for j,v in enumerate(tags) if j!=i))
+        if unique and seg["text"] not in m["L"]:
             start=d["moves"][i-1]["cut"] if i else 0
             neutral=fill(e,"",seg["cut"]-start)
             if neutral is not None:
                 options["remove-pre"]=p[:start]+neutral+p[seg["cut"]:]+span
+                checks["remove-pre"]=dict(move=i,start_token=start,end_token=seg["cut"],
+                                          replaced_tags=sorted(unique),raw_text=seg["text"])
                 break
     if "remove-pre" not in options:
         exclude(row,m,"remove-pre","no compatible verified pre-span inference")
@@ -245,9 +275,17 @@ def edits(e,row,d,m):
             neutral=fill(e,"",stop-start)
             if neutral is not None:
                 options["remove-distinction"]=p+span[:start]+neutral+span[stop:]
+                checks["remove-distinction"]=dict(move=i,start_token=m["pre"]+start,end_token=m["pre"]+stop,
+                                               category=kind,raw_text=d["moves"][i]["text"])
                 break
     if "remove-distinction" not in options:
         exclude(row,m,"remove-distinction","no unique compatible idea-bearing span")
+    for name in ("neutral","padded","remove-pre","remove-distinction"):
+        if name in options and len(options[name])!=len(options["keep"]):
+            raise ValueError("Length-matched history changed token count")
+    emit("edit-checks",f"{row['id']}-{m['source']}-{m['depth']}",
+         dict(parent=row["id"],model=row["model"],split=row["split"],checks=checks,
+              histories={k:dict(tokens=len(v),sha256=digest(canonical(v))) for k,v in options.items()}))
     return options
 
 
@@ -286,7 +324,8 @@ def run(config):
                     if fresh:
                         new=fresh["tokens"][:-1] if fresh["stop"]=="eos" else fresh["tokens"]
                         generate_branch(e,row,m,"fresh",rep,m["P"]+new)
-                    for arm,cue in (("uncued",None),("neutralcue",NEUTRAL_CUE+COMMON),("reframe",REFRAME_CUE+COMMON)):
+                    cues=cue_options(e)
+                    for arm,cue in (("uncued",None),("neutralcue",cues["neutralcue"]),("reframe",cues["reframe"])):
                         generate_branch(e,row,m,arm,rep,whole,cue)
                 if m["depth"]=="early":
                     probes(e,row,m,[],"prompt")

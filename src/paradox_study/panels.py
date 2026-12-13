@@ -3,13 +3,39 @@ import json
 from collections import Counter,defaultdict
 import torch
 from .core import ROOT,DEVICE,rows,restore,save_json,as_json
-from .stats import mean,nsum,boot,vec
+from .stats import mean,nsum,boot,vec,wilson
 
 FIG=ROOT/"results/figure_data"
 MET=ROOT/"results/metrics"
 
 
 def run(config):
+    calibration=ROOT/"results/manifests/calibration.json"
+    if calibration.exists() and (ROOT/"results/manifests/frozen-design.json").exists():
+        cal=as_json(calibration);ballots={r["example"]+"-"+r["reviewer"]:r for r in rows("keyed-reviews")}
+        levels=("detector","qwen-forward","qwen-reverse","gemma-forward","gemma-reverse")
+        controls=[]
+        for r in cal["keyed_records"]:
+            predictions={"detector":r["detected"]}
+            for name in ("qwen","gemma"):
+                for i,order in enumerate(("forward","reverse")):
+                    v=ballots[r["id"]+"-"+name]["votes"][i]
+                    predictions[name+"-"+order]=bool(v["evidence"]) and v["label"]["choice"]=="cycle"
+            controls.append(dict(id=r["id"],kind=r["kind"],expected=r["expected"],predictions=predictions))
+        strata=[]
+        for kind in ("literal","alternating","paraphrase","productive","impasse","valid","wrong","polarity"):
+            group=[r for r in controls if r["kind"]==kind]
+            strata.append(dict(kind=kind,n=len(group),target=group[0]["expected"],
+                               cycles={k:nsum(r["predictions"][k] for r in group) for k in levels}))
+        accuracy=[]
+        for k in levels:
+            tp=nsum(r["expected"] and r["predictions"][k] for r in controls)
+            positives=nsum(r["expected"] for r in controls);calls=nsum(r["predictions"][k] for r in controls)
+            accuracy.append(dict(method=k,precision=mean(r["expected"] for r in controls if r["predictions"][k]),
+                       recall=mean(r["predictions"][k] for r in controls if r["expected"]),
+                       precision_ci=wilson(tp,calls),recall_ci=wilson(tp,positives),tp=tp,calls=calls,targets=positives))
+        save_json(FIG/"calibration.json",dict(device=str(DEVICE),groups=strata,accuracy=accuracy,
+                  cases=controls,threshold=cal["chosen"]["threshold"],window=cal["chosen"]["window"]))
     incpath=MET/"incidence.json"
     if incpath.exists():
         inc=as_json(incpath)
@@ -36,7 +62,12 @@ def run(config):
                             alarm_move=a+1 if d["alarms"] else None,progress=[i+1 for i in range(lo,hi) if d["moves"][i]["new"]]))
         save_json(FIG/"anatomy.json",dict(cases=anatomy,selection=as_json(ROOT/"results/cases/selection.json")["choices"],
                    cutoff=as_json(ROOT/"results/manifests/calibration.json")["chosen"]["threshold"]))
-        passage=first(["novel-at-natural-alarm","paired-passage","novel-on-control"])
+        passage=first(["novel-at-natural-alarm","novel-on-control","paired-passage"])
+        failed=first(["failed-natural-exit","failed-controlled-exit"])
+        failed_example=None
+        if failed:
+            tail=next(r for r in failed["branches"] if r["id"]==failed["focus"])
+            failed_example=dict(parent=failed["parent"],pool=failed["pool_size"],branch=tail)
         fork=as_json(MET/"fork-summary.json")
         save_json(FIG/"passage.json",dict(case=passage,effects=[e for e in fork["effects"] if e["depth"]=="early" and e["arm"]=="keep"],
                     novelty=[r for r in fork["novelty"] if r["depth"]=="early" and r["arm"]=="keep"]))
@@ -59,7 +90,8 @@ def run(config):
                         states.append(observed[-1] if observed else "other")
                 flow.append(states)
         counts=Counter(tuple(v) for v in flow)
-        save_json(FIG/"routes.json",dict(population=preferred,paths=[{"states":list(k),"n":n} for k,n in sorted(counts.items())],
+        save_json(FIG/"routes.json",dict(population=preferred,failed_example=failed_example,
+                         paths=[{"states":list(k),"n":n} for k,n in sorted(counts.items())],
                          n=len(flow),curves=[r for r in fork["routes"] if preferred and (r["model"],r["source"])==preferred and r["depth"]=="early"],
                          device=str(DEVICE)))
     if (MET/"training.json").exists():

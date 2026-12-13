@@ -18,7 +18,7 @@
   "train_cap": 112,
   "eval_cap": 128,
   "analysis": "Fixed exposure of 12 evenly spaced continuation positions per example. Three response contributions per example, 2 accumulated examples per step, 10 steps in every arm. DPO uses frozen-base scores at the same positions. Prefix loss is masked.",
-  "preference_match": "Both sampled tails answer the identical prefix; unique certified correct versus wrong decision or invalid EOS without a code, length ratio at most 1.5.",
+  "preference_match": "Same prefix and seed pool, length ratio at most 1.5. A unique correct decision is eligible unless the four frozen votes resolve to invalid or recurrent. Negatives are incorrect decisions, EOS without the mandatory code, or nonresolving cap hits with a detector return and four evidence-backed recurrent votes.",
   "regularization": [
     "task-clean",
     "task-dropout",

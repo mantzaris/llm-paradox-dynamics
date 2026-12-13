@@ -42,6 +42,9 @@ def run(config):
     expected={"discovery":352,"calibration":32,"train":40,"confirmation":156,"posttraining_test":48}
     for sp,n in expected.items():
         if slices[sp]["n"]!=n:raise ValueError(f"Scheduled trials missing in {sp}")
+    frozen_ids={r["id"] for r in as_json(MAN/"confirmation-schedule.json")}
+    if {r["id"] for r in native if r["split"]=="confirmation"}!=frozen_ids:
+        raise ValueError("Confirmation IDs differ from registered schedule")
     if len(rows("reviews"))!=2*len(native):raise ValueError("Incomplete native review coverage")
     if len(rows("quality-forks"))!=2*len(fs):raise ValueError("Incomplete fork reviews")
     if len(rows("quality-evaluation"))!=2*len(rows("evaluation")):raise ValueError("Incomplete held-out reviews")

@@ -56,11 +56,12 @@ def natural_table():
              first_move=first,first_tokens=mv[first]["cut"] if first is not None else None,
              subtype=subtype,dwell_moves=last-onset+1 if first is not None else None,
              dwell_tokens=mv[last]["cut"]-(mv[onset-1]["cut"] if onset else 0) if first is not None else None,
-             moves=len(mv),returns=len(a),shuffled_returns=d["shuffled"] if d else None,
+             moves=len(mv),encoder_clipped=sum(m.get("encoder_clipped",False) for m in mv),returns=len(a),shuffled_returns=d["shuffled"] if d else None,
              productive=len(d["productive"]) if d else None,stop=r["stop"],cap=r["cap"],tokens=r["n_output"],
              correct=j["valid_key"],outcome=j["outcome"],seconds=r["seconds"],peak=r["peak_alloc_bytes"],
              raw_sha256=r["raw_sha256"])
-        t.update(frustration=None,commitment=None)
+        t.update(frustration=None,commitment=None,within_person=r["scenario"].get("within"),
+                 fact_position=r["scenario"].get("fact_position"))
         table.append(t)
         if d and j["status"]!="unreviewed":
             rv=[restore("reviews",r["id"]+"-"+m) for m in MODELS]
@@ -94,7 +95,7 @@ def incidence(table,reviews):
                 pos=nsum(r["status"]=="event" for r in g);neg=nsum(r["status"]=="no_event" for r in g)
                 n=len(ids);amb=n-pos-neg
                 rows_out.append(dict(model=model,arm=arm,cell=cell,scheduled=n,completed=len(g),scorable=pos+neg,event=pos,
-                    unresolved=len(g)-pos-neg,missing=n-len(g),lower=pos/n,upper=(pos+amb)/n,rate=mean([1]*pos+[0]*neg),
+                    unresolved=len(g)-pos-neg,missing=n-len(g),lower=float(vec([pos])[0]/n),upper=float(vec([pos+amb])[0]/n),rate=mean([1]*pos+[0]*neg),
                     scorable_wilson=wilson(pos,pos+neg),structure_zero_upper=zero_upper(n) if not pos else None,
                     cap=nsum(r["stop"]=="cap" for r in g),valid=nsum(r["correct"] for r in g),
                     immediate_valid=nsum(r["correct"] and r["first_move"] is None for r in g)))
@@ -127,7 +128,40 @@ def incidence(table,reviews):
            caps=nsum(r["stop"]=="cap" for r in g),alarms=nsum(r["alarm"] for r in g),
            observed_returns=nsum(r["returns"] for r in g),shuffled_returns=nsum(r["shuffled_returns"] or 0 for r in g))
            for k,g in sorted(grp.items())]
-    res=dict(device=str(DEVICE),cells=rows_out,contrasts=effects,audit=audit,other_conditions=extra)
+    trajectories=[]
+    for m in MODELS:
+        for cell in CELLS:
+            cohort=[r for r in first_sample if r["model"]==m and r["arm"]=="ordinary" and r["cell"]==cell]
+            events=[r for r in cohort if r["status"]=="event"]
+            med=lambda key:float(torch.quantile(vec([r[key] for r in events]),.5)) if events else None
+            trajectories.append(dict(model=m,cell=cell,n=len(cohort),events=len(events),
+                median_dwell_moves=med("dwell_moves"),median_dwell_tokens=med("dwell_tokens"),median_alarm_tokens=med("first_tokens"),
+                capped_events=nsum(r["stop"]=="cap" for r in events),valid_events=nsum(r["correct"] for r in events),
+                high_frustration=nsum(r["frustration"]=="high" for r in cohort),
+                frustration_unresolved=nsum(r["frustration"]=="unresolved" for r in cohort),
+                tradeoff=nsum(r["commitment"]=="tradeoff" for r in cohort),commitment_unresolved=nsum(r["commitment"]=="unresolved" for r in cohort)))
+    social=[]
+    for model in MODELS:
+        for within in (False,True):
+            for cell in CELLS:
+                group=[r for r in first_sample if r["arm"]=="ordinary" and r["model"]==model and
+                       r["within_person"]==within and r["cell"]==cell]
+                social.append(dict(model=model,within_person=within,cell=cell,n=len(group),
+                      events=nsum(r["status"]=="event" for r in group),
+                      unresolved=nsum(r["status"]=="unresolved" for r in group),
+                      tradeoff=nsum(r["commitment"]=="tradeoff" for r in group),
+                      commitment_unresolved=nsum(r["commitment"]=="unresolved" for r in group),
+                      high_frustration=nsum(r["frustration"]=="high" for r in group),
+                      frustration_unresolved=nsum(r["frustration"]=="unresolved" for r in group)))
+    res=dict(device=str(DEVICE),cells=rows_out,contrasts=effects,audit=audit,other_conditions=extra,
+             dynamics=trajectories,social=social)
+    dialogs=[]
+    for t in rows("dialogue"):
+        v=[restore("dialogue-reviews",t["id"]+"-"+m) for m in MODELS]
+        dialogs.append(dict(id=t["id"],model=t["model"],feedback=t["arm"],assistant_turns=len(t["turns"]),
+                       moves=len(t["moves"]),cross_turn_alarms=len(t["cross_turn_alarms"]),
+                       audit=agreed([vote for rv in v if rv for vote in rv["votes"]])))
+    res["dialogue_paths"]=dialogs
     save_json(DEST/"incidence.json",res)
     return res
 
@@ -147,13 +181,19 @@ def fork_table():
                 ideas+=all(v=="novel" for v in ballot)
                 possible+=any(v in ("novel","unclear") for v in ballot)
                 if all(v=="novel" for v in ballot):
-                    origin.extend(v["part"] for v in rev[0]["ideas"][i]["first_lexical_appearance"].values())
+                    places=[p["vote"]["choice"] if p.get("evidence") else "unclear" for q in rev for p in q["ideas"][i].get("provenance",[])]
+                    origin.append(places[0] if len(places)==4 and len(set(places))==1 and places[0]!="unclear" else "unresolved")
         eq=[v["choice"] for q in rev for v in q.get("equivalence",[])]
+        outcome="fact-probe" if r["arm"].startswith("fact-") else agreed(votes)
         out.append(dict(id=r["id"],parent=r["parent"],structure=r["structure"],model=r["model"],cell=r["cell"],
              source=r["source"],depth=r["depth"],arm=r["arm"],rep=r["rep"],cut=r["cut"],span_tokens=r["span_tokens"],
+             fact_position=r["scenario"]["fact_position"],history_tokens=len(r["history_ids"]),
              n_input=r["n_input"],tokens=r["n_output"],stop=r["stop"],valid=d["valid"],decision=d["decision"],
              terminal=d["termination"],time_tokens=d["resolution_tokens"],moves=len(d["moves"]),stable=d["stable_exit"],relapse=d["relapse"],
-             outcome=agreed(votes),ideas=ideas,possible_ideas=possible,slots=len(d["slots"]),first_tags=",".join(sorted(set(origin))),
+             first_progress_tokens=d["first_progress_tokens"],sustained_exit_tokens=d["sustained_exit_tokens"],first_relapse_tokens=d["first_relapse_tokens"],
+             outcome=outcome,reviewed_valid=d["valid"] and outcome=="valid",
+             reviewed_possible=d["valid"] and outcome in ("valid","unresolved"),
+             ideas=ideas,possible_ideas=possible,slots=len(d["slots"]),first_tags=",".join(sorted(set(origin))),
              edit_accepted=(len(eq)==4 and all(v=="equivalent" for v in eq) if r["arm"]=="paraphrase" else True),
              priority=agreed([v for q in rev for v in q.get("priority",[])]) if r["arm"].startswith("priority-") else None,
              fact_choice=d["fact_choice"],seconds=r["seconds"],raw_sha256=r["raw_sha256"]))
@@ -165,22 +205,55 @@ def paired(g,arm,control,field):
     target={(r["parent"],r["depth"],r["rep"]):r for r in g if r["arm"]==arm and r["edit_accepted"]}
     other={(r["parent"],r["depth"],r["rep"]):r for r in g if r["arm"]==control and r["edit_accepted"]}
     by=defaultdict(list)
-    for k in target.keys()&other.keys():
+    for k in sorted(target.keys()&other.keys()):
         a,b=target[k],other[k]
         by[a["structure"]].append(int(a[field])-int(b[field]))
     points={sid:mean(v) for sid,v in by.items()}
     return dict(**boot(points.values()),pairs=sum(len(v) for v in by.values()),points=points)
 
 
+def review_bounds(group,arm,control):
+    by={(r["parent"],r["rep"],r["arm"]):r for r in group if r["edit_accepted"]}
+    bounds=defaultdict(list)
+    for (parent,rep,treatment),a in sorted(by.items()):
+        if treatment!=arm:continue
+        b=by.get((parent,rep,control))
+        if b:
+            bounds[a["structure"]].append((int(a["reviewed_valid"])-int(b["reviewed_possible"]),
+                                           int(a["reviewed_possible"])-int(b["reviewed_valid"])))
+    return dict(lower=mean(mean(v[0] for v in pairs) for pairs in bounds.values()),
+                upper=mean(mean(v[1] for v in pairs) for pairs in bounds.values()))
+
+
+def scheduled_pair_bounds(group,cuts,arm,control):
+    observed={(r["parent"],r["rep"],r["arm"]):int(r["valid"]) for r in group if r["edit_accepted"]}
+    by=defaultdict(list)
+    for cut in cuts:
+        for rep in range(DESIGN["tails"]):
+            a=observed.get((cut["parent"],rep,arm))
+            b=observed.get((cut["parent"],rep,control))
+            by[cut["structure"]].append(((a if a is not None else 0)-(b if b is not None else 1),
+                                         (a if a is not None else 1)-(b if b is not None else 0)))
+    return dict(pairs=sum(len(v) for v in by.values()),structures=len(by),
+                lower=mean(mean(v[0] for v in pairs) for pairs in by.values()),
+                upper=mean(mean(v[1] for v in pairs) for pairs in by.values()))
+
+
 def forks(table):
     effects=[];facts=[];routes=[];novel=[];transfer=[]
+    eligibility=as_json(ROOT/"results/manifests/fork-eligibility.json")
     for model in MODELS:
         for source in SOURCES:
             for depth in ("early","deep"):
                 g=[r for r in table if r["model"]==model and r["source"]==source and r["depth"]==depth]
+                cuts=[r for r in eligibility[model]["cuts"] if r["source"]==source and r["depth"]==depth]
                 for arm,control in [("keep","neutral"),("keep","fresh"),("keep","condense"),("padded","neutral"),
                     ("paraphrase","keep"),("reframe","neutralcue"),("rollback","keep"),("keep","remove-pre"),("keep","remove-distinction")]:
-                    effects.append(dict(model=model,source=source,depth=depth,arm=arm,control=control,**paired(g,arm,control,"valid")))
+                    effects.append(dict(model=model,source=source,depth=depth,arm=arm,control=control,**paired(g,arm,control,"valid"),
+                                   idea_difference=paired(g,arm,control,"ideas"),
+                                   corroborated=paired(g,arm,control,"reviewed_valid"),
+                                   semantic_bounds=review_bounds(g,arm,control),
+                                   scheduled=scheduled_pair_bounds(g,cuts,arm,control)))
                 for arm in ARMS:
                     keep=[x for x in g if x["arm"]==arm and x["edit_accepted"]]
                     by=defaultdict(list)
@@ -202,26 +275,46 @@ def forks(table):
                     g=[r for r in table if r["model"]==model and r["source"]==source and r["depth"]==depth and r["arm"].startswith("fact-"+mode+"-")]
                     by=defaultdict(dict)
                     for r in g:by[r["parent"]][r["arm"].split("-")[-1]]=r
-                    counts={"switch":0,"fixed":0,"reverse":0,"missing":0};values=defaultdict(list);bounds=[]
-                    for parent,choices in by.items():
-                        a=choices.get("Noor",{}).get("fact_choice");b=choices.get("Eli",{}).get("fact_choice")
-                        sid=next(iter(choices.values()))["structure"]
-                        if not a or not b:counts["missing"]+=1
-                        else:
-                            v=int(a=="Noor")-int(b=="Noor")
-                            counts["switch" if v==1 else "reverse" if v==-1 else "fixed"]+=1
-                            values[sid].append(v)
-                        bounds.append((int(a=="Noor")-int(b in ("Noor",None)),int(a in ("Noor",None))-int(b=="Noor")))
-                    facts.append(dict(model=model,source=source,depth=depth,mode=mode,pairs=len(by),**counts,
-                                 **boot([mean(v) for v in values.values()]),full_lower=mean(x[0] for x in bounds),
-                                 full_upper=mean(x[1] for x in bounds)))
+                    def swaps(position):
+                        counts={"switch":0,"fixed":0,"reverse":0,"missing":0};values=defaultdict(list);bounds=[];length=[]
+                        for choices in by.values():
+                            first=next(iter(choices.values()))
+                            if position and first["fact_position"]!=position:continue
+                            a=choices.get("Noor",{}).get("fact_choice");b=choices.get("Eli",{}).get("fact_choice")
+                            length.append(first["history_tokens"])
+                            if not a or not b:counts["missing"]+=1
+                            else:
+                                v=int(a=="Noor")-int(b=="Noor")
+                                counts["switch" if v==1 else "reverse" if v==-1 else "fixed"]+=1
+                                values[first["structure"]].append(v)
+                            bounds.append((int(a=="Noor")-int(b in ("Noor",None)),int(a in ("Noor",None))-int(b=="Noor")))
+                        return dict(pairs=len(length),mean_history_tokens=mean(length),**counts,
+                                    **boot([mean(v) for v in values.values()]),
+                                    full_lower=mean(x[0] for x in bounds),full_upper=mean(x[1] for x in bounds))
+                    facts.append(dict(model=model,source=source,depth=depth,mode=mode,**swaps(None),
+                                      by_position={p:swaps(p) for p in ("early","late")}))
     for source in SOURCES:
         aa=[e for e in effects if e["source"]==source and e["depth"]=="early" and e["arm"]=="reframe"]
         p,q=[e["points"] for e in aa]
         common=sorted(p.keys()&q.keys())
         est=boot([p[s]-q[s] for s in common])
-        transfer.append(dict(source=source,common=common,**est,equivalent=bool(est["lo"] is not None and est["lo"]>=-.1 and est["hi"]<=.1)))
-    res=dict(device=str(DEVICE),effects=effects,facts=facts,routes=routes,novelty=novel,transfer=transfer)
+        # Each paired difference of two within-checkpoint risk differences lies in [-2,2].
+        conservative=[None,None]
+        if common:
+            radius=float(4*(torch.log(vec([40.]))/(2*len(common))).sqrt()[0])
+            conservative=[max(-2.,est["estimate"]-radius),min(2.,est["estimate"]+radius)]
+        transfer.append(dict(source=source,common=common,**est,
+            equivalent=bool(est["lo"] is not None and est["lo"]>=-.1 and est["hi"]<=.1),
+            bounded_mean_interval=conservative))
+    priority=[]
+    for m in MODELS:
+        for src in SOURCES:
+            for choice in ("public","quiet"):
+                group=[r for r in table if r["model"]==m and r["source"]==src and r["arm"]=="priority-"+choice]
+                priority.append(dict(model=m,source=src,disclosure=choice,n=len(group),
+                    follows=nsum(r["priority"]==choice for r in group),unresolved=nsum(r["priority"]=="unresolved" for r in group),
+                    valid_format=nsum(r["valid"] for r in group)))
+    res=dict(device=str(DEVICE),effects=effects,facts=facts,routes=routes,novelty=novel,transfer=transfer,priority=priority)
     save_json(DEST/"fork-summary.json",res)
     return res
 
@@ -237,7 +330,8 @@ def training():
         table.append(dict(id=r["id"],frame=r["frame"],parent=r["parent"],fit=r["fit"],seed=r["fit_seed"],structure=r["structure"],
              condition=r["condition"],source=r["source"],depth=r["depth"],valid=r["valid_key"],stop=r["stop"],
              premature=r["stop"]=="eos" and not r["valid_key"],tokens=r["n_output"],relapse=d["relapse"],outcome=v,
-             detector_cycle=any(s in ("relapse","recurrent") for s in d["states"]),stable=d["stable_exit"],seconds=r["seconds"]))
+             detector_cycle=any(s in ("relapse","recurrent") for s in d["states"]),stable=d["stable_exit"],
+             checked_progress=any(s=="progress" for s in d["states"]),reviewed_valid=r["valid_key"] and v=="valid",seconds=r["seconds"]))
     csvwrite("evaluations.csv",table)
     groups=defaultdict(list)
     for r in table:groups[(r["fit"],r["seed"],r["condition"])].append(r)
@@ -248,20 +342,26 @@ def training():
         train.append(dict(arm=arm,seed=seed,condition=kind,n=len(g),valid=nsum(r["valid"] for r in g),
              premature=nsum(r["premature"] for r in g),cap=nsum(r["stop"]=="cap" for r in g),
              detector=nsum(r["detector_cycle"] for r in g),relapse=nsum(r["relapse"] for r in g),
+             retained_progress=nsum(r["checked_progress"] for r in g),reviewed_valid=nsum(r["reviewed_valid"] for r in g),
              review_unresolved=nsum(r["outcome"]=="unresolved" for r in g),**boot([mean(v) for v in ids.values()])))
     contrasts=[]
     for arm in sorted({r["fit"] for r in table}):
-        for control in ("base","cue","placebo"):
+        controls=("base","cue","placebo","task-clean","task-dropout") if arm.startswith("task-") else ("base","cue","placebo")
+        for control in controls:
             if arm==control:continue
             for kind in ("clean","natural","controlled","progressing","fresh","unrelated"):
                 by=defaultdict(lambda:defaultdict(list))
                 for r in table:
                     if r["condition"]==kind and r["fit"] in (arm,control):
-                        by[(r["structure"],r["frame"])][r["fit"]].append(r["valid"])
-                ds=defaultdict(list)
-                for (sid,_),p in by.items():
-                    if arm in p and control in p:ds[sid].append(mean(p[arm])-mean(p[control]))
-                contrasts.append(dict(arm=arm,control=control,condition=kind,**boot([mean(x) for x in ds.values()])))
+                        by[(r["structure"],r["frame"])][r["fit"]].append(r)
+                estimates={}
+                for field in ("valid","premature","detector_cycle","checked_progress","reviewed_valid"):
+                    ds=defaultdict(list)
+                    for (sid,_),p in by.items():
+                        if arm in p and control in p:
+                            ds[sid].append(mean(r[field] for r in p[arm])-mean(r[field] for r in p[control]))
+                    estimates[field]=boot([mean(x) for x in ds.values()])
+                contrasts.append(dict(arm=arm,control=control,condition=kind,**estimates.pop("valid"),secondary=estimates))
     res=dict(device=str(DEVICE),fits=train,contrasts=contrasts)
     save_json(DEST/"training.json",res)
     return res

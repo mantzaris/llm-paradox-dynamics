@@ -1,0 +1,131 @@
+"""Check the release against the compact evidence; optionally restore every external shard."""
+import argparse
+import csv
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+import fitz
+from manuscript import compose
+
+ROOT=Path(__file__).resolve().parents[1]
+RES=ROOT/"results"
+
+
+def digest(b):return hashlib.sha256(b).hexdigest()
+def read(p):return json.loads(p.read_bytes())
+def canonical(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
+def must(test,message):
+    if not test:raise ValueError(message)
+
+
+def audit(archive=None):
+    manifest=RES/"manifests"
+    with gzip.open(manifest/"archive-index.csv.gz","rt") as f:index=list(csv.DictReader(f))
+    ids={(r["group"],r["id"]):r for r in index}
+    must(len(ids)==len(index),"Duplicate registered observation")
+    if archive:
+        for r in index:
+            path=(archive/r["path"]).resolve()
+            must(archive.resolve() in path.parents,"Invalid archive path")
+            b=path.read_bytes()
+            must(len(b)==int(r["bytes"]) and digest(b)==r["sha256"],"Failed archive restore "+r["path"])
+            z=json.loads(gzip.decompress(b))
+            must(z["id"]==r["id"] and z["group"]==r["group"],"Misidentified restored row")
+            if r["raw_sha256"]:must(digest(z["raw"].encode())==r["raw_sha256"],"Output integrity")
+        for z in read(manifest/"fits.json"):
+            if z["status"]=="fit":
+                for fn,m in z["files"].items():must(digest((archive/z["archive"]/fn).read_bytes())==m["sha256"],"External fit checksum")
+        for src in read(RES/"metrics/cost-and-coverage.json")["source_hashes"]:
+            path=archive/"sources"/(src+".tar.gz")
+            must(path.is_file(),"Missing runtime source snapshot "+src)
+            import tarfile
+            with tarfile.open(path,"r:gz") as bundle:
+                hashes={m.name:digest(bundle.extractfile(m).read()) for m in bundle if m.isfile()}
+            must(digest(canonical(hashes))==src,"Historical source content mismatch")
+    splits=read(manifest/"structures.json");where={s["structure"]:s["split"] for s in splits}
+    must(len(splits)==len(where)==len({tuple(s["expr"]) for s in splits})==44,"Structure isolation")
+    with (RES/"metrics/trials.csv").open() as f:trials=list(csv.DictReader(f))
+    native={r["id"]:r for r in trials}
+    for r in trials:
+        must(("trials",r["id"]) in ids and ids["trials",r["id"]]["raw_sha256"]==r["raw_sha256"],"Trial/ledger mismatch")
+        if r["source_family"]=="factorial":must(where[r["structure"]]==r["split"],"Trial split leakage")
+    inc=read(RES/"metrics/incidence.json")
+    for c in inc["cells"]:
+        g=[r for r in trials if r["split"]=="confirmation" and all(r[k]==c[k] for k in ("model","arm","cell"))]
+        must(c["event"]==sum(r["status"]=="event" for r in g),"Inconsistent entry count")
+        must(c["scheduled"]==c["scorable"]+c["unresolved"]+c["missing"] and c["completed"]==len(g),"Bad scheduled denominator")
+    with (RES/"metrics/forks.csv").open() as f:forks=list(csv.DictReader(f))
+    for x in forks:
+        must(("forks",x["id"]) in ids and native[x["parent"]]["structure"]==x["structure"],"Broken prefix lineage")
+    book=json.loads(gzip.decompress((RES/"cases/records.json.gz").read_bytes()))
+    for k,v in book["token_sequences"].items():must(digest(canonical(v))==k,"Bad token pool")
+    for k,v in book["scenarios"].items():must(digest(canonical(v))==k,"Bad scenario pool")
+    for key,r in book["records"].items():
+        entry=ids[r["group"],r["id"]]
+        must(key==r["group"]+"/"+r["id"],"Bad bundled ID")
+        original=dict(r)
+        for field in ("prefix","history_ids"):
+            ref=original.pop(field+"_ref",None)
+            if ref:original[field]=book["token_sequences"][ref]
+        if "scenario_ref" in original:original["scenario"]=book["scenarios"][original.pop("scenario_ref")]
+        if "raw" in r:must(digest(r["raw"].encode())==entry["raw_sha256"],"Raw output mismatch")
+        if archive:
+            restored=json.loads(gzip.decompress((archive/entry["path"]).read_bytes()))
+            must(original==restored,"Selected record is not lossless "+key)
+    def checkq(q):
+        r=book["records"][q["group"]+"/"+q["record"]]
+        must(r["raw"][q["start"]:q["end"]]==q["text"] and r["raw_sha256"]==q["raw_sha256"],"Case quotation offset")
+    cards=[json.loads(l) for l in (RES/"cases/index.jsonl").read_text().splitlines()]
+    for c in cards:
+        parent=native[c["parent"]]
+        must(parent["split"]=="confirmation" and parent["arm"]=="ordinary","Ineligible case parent")
+        siblings={x["id"] for x in forks if x["parent"]==c["parent"]}
+        must(set(c["sibling_ids"])==siblings,"Missing comparison branches")
+        for sib in siblings:must("forks/"+sib in book["records"],"Missing raw sibling")
+        for q in c["quotes"]:checkq(q)
+        for b in c["branches"]:
+            checkq(b["quote"])
+            for q in b["slots"]:checkq(q)
+    for fit in read(manifest/"fits.json"):
+        if fit["status"]=="fit" and fit["arm"]=="combined" and fit["seed"]==17:
+            for fn,m in fit["files"].items():
+                must(digest((RES/"adapters/combined-17"/fn).read_bytes())==m["sha256"],"Release adapter mismatch")
+    figs=read(manifest/"figure-lineage.json")
+    must(len(figs)==7,"Incomplete scientific figure set")
+    for name,f in figs.items():
+        must(digest((ROOT/f["input"]).read_bytes())==f["sha256"],"Figure/data lineage "+name)
+        with fitz.open(ROOT/f["figure"]) as d:
+            must(len(d)==1 and bool(d[0].get_text().strip()),"Figure has no rendered labels")
+    tex=(ROOT/"report.tex").read_text()
+    must(tex==compose(),"Manuscript no longer agrees with committed result rows")
+    for name in figs:must("figures/"+name+".pdf" in tex,"Missing figure reference "+name)
+    bib=(ROOT/"references.bib").read_text()
+    for refs in re.findall(r"\\cite[pt]?\{([^}]+)\}",tex):
+        for ref in refs.split(","):must(re.search(r"@\w+\{"+re.escape(ref)+",",bib),"Unresolved bibliography key "+ref)
+    with fitz.open(ROOT/"report.pdf") as doc:
+        txt="\n".join(p.get_text() for p in doc)
+        must(len(doc)>=6 and len(txt)>9000,"Manuscript PDF incomplete")
+        for label in ("Questions and prior evidence","Case ledger and exact evidence","Compute, storage and reconstruction","References"):
+            must(label in " ".join(txt.split()),"PDF section missing "+label)
+        must("??" not in txt and "[?]" not in txt,"Unresolved reference in PDF")
+        for p in doc:
+            for block in p.get_text("blocks"):
+                x0,y0,x1,y1=block[:4]
+                must(x0>=1 and y0>=1 and x1<=p.rect.width-1 and y1<=p.rect.height-1,f"Page {p.number+1} has text outside media")
+            pix=p.get_pixmap(matrix=fitz.Matrix(.45,.45),alpha=False)
+            must(min(pix.samples)<145,f"Page {p.number+1} failed to rasterize")
+    log=ROOT/"report.log"
+    if log.is_file():
+        content=log.read_text(errors="replace")
+        must(not re.search(r"(undefined references|Citation .* undefined|Reference .* undefined)",content,re.I),"TeX cross references")
+        overflow=[float(x) for x in re.findall(r"Overfull \\[hv]box \(([\d.]+)pt too (?:wide|high)\)",content)]
+        must(not any(x>3 for x in overflow),"TeX overflow "+str(overflow))
+    print(f"Verified {len(index)} archive IDs, {len(trials)} native trials, {len(forks)} forks, {len(cards)} cards and {len(figs)} main figures.")
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser();p.add_argument("--archive",type=Path);a=p.parse_args()
+    audit(a.archive)

@@ -5,7 +5,7 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 from transformers import AutoModel, AutoTokenizer
-from .core import ROOT, DEVICE, as_json, checked, audit_model, emit, restore, rows, save_json, data_root
+from .core import ROOT, DEVICE, as_json, checked, audit_model, emit, restore, rows, save_json, data_root, digest
 from .scenarios import stable_seed, OPTS
 from .pilot import terminal
 
@@ -67,6 +67,9 @@ def segments(row):
     boundary = raw.find("</think>") if row.get("thinking") and row.get("model")=="qwen" else -1
     if boundary<0 and row.get("thinking") and row.get("model")=="qwen":
         boundary = len(raw)
+    if row.get("model")=="gemma" and "<|channel>thought" in raw:
+        end=raw.find("<channel|>",raw.index("<|channel>thought"))
+        boundary=len(raw) if end<0 else end
     out = []
     for m in SENT.finditer(clean):
         lo,hi=m.span()
@@ -83,6 +86,17 @@ def segments(row):
 def milestones(move,row):
     text = move["text"]
     tags = set()
+    sc=row.get("scenario",{})
+    if sc.get("family")=="truth":
+        flags=[re.search(r"\b"+letter+r"\s*(?:=|is|:)\s*(true|false|T|F)\b",text,re.I) for letter in ("A","B")]
+        if all(flags):
+            assignment=[m.group(1).lower() in ("true","t") for m in flags]
+            negative=bool(re.search(r"\b(inconsistent|contradiction|invalid|fails|not consistent)\b",text,re.I))
+            positive=bool(re.search(r"\b(consistent|valid|works|satisfies)\b",text,re.I)) and not negative
+            if (assignment in sc["witness"] and positive) or (assignment not in sc["witness"] and negative):
+                tags.add("assignment/"+str(assignment))
+        if terminal(text,"truth")==row.get("answer"):
+            tags.add("count/"+row["answer"])
     mentions = sorted(set(re.findall(r"\b(PINE|REED|FERN|MOSS|ASH)\b",text.upper())))
     for m in ARITH.finditer(text):
         a,b,c = (torch.tensor(int(m.group(i)),device=DEVICE) for i in (1,3,4))
@@ -90,7 +104,7 @@ def milestones(move,row):
         val = a+b if op=="+" else a*b if op in ("×","*") else a-b
         if bool(val==c):
             tags.add("arithmetic/"+str((mentions,m.group(1),op,m.group(3),m.group(4))))
-    if terminal(text)==row.get("answer","PINE"):
+    if terminal(text)==row.get("answer","PINE") and sc.get("family")!="truth":
         tags.add("decision/"+row.get("answer","PINE"))
     return tags
 
@@ -98,6 +112,10 @@ def milestones(move,row):
 def prepare(encoder,row):
     moves = segments(row)
     z = encoder.encode([m["text"] for m in moves])
+    if moves:
+        lengths=encoder.tok([m["text"] for m in moves],truncation=False,return_length=True)["length"]
+        for m,n in zip(moves,lengths):
+            m["encoder_tokens"]=int(n);m["encoder_clipped"]=n>256
     sim = (z@z.T).clamp(-1,1)
     seen = set()
     for move in moves:
@@ -147,9 +165,9 @@ def calibrate(encoder):
         p=torch.tensor(pred,device=DEVICE)
         y=torch.tensor([x["positive"] for x in tags],device=DEVICE)
         prod=torch.tensor([x["label"]=="productive" for x in tags],device=DEVICE)
-        tp=int((p&y).sum());fp=int((p&~y).sum());fn=int((~p&y).sum())
-        return dict(threshold=threshold,window=w,tp=tp,fp=fp,fn=fn,tn=int((~p&~y).sum()),
-                    precision=tp/max(1,tp+fp),recall=tp/max(1,tp+fn),f1=2*tp/max(1,2*tp+fp+fn),
+        tp=(p&y).sum();fp=(p&~y).sum();fn=(~p&y).sum()
+        return dict(threshold=threshold,window=w,tp=int(tp),fp=int(fp),fn=int(fn),tn=int((~p&~y).sum()),
+                    precision=float(tp/(tp+fp).clamp_min(1)),recall=float(tp/(tp+fn).clamp_min(1)),f1=float(2*tp/(2*tp+fp+fn).clamp_min(1)),
                     productive_fp=int((p&prod).sum()),productive_n=int(prod.sum()),
                     onset_abs_error=float(torch.tensor(err,device=DEVICE,dtype=torch.float32).mean()) if err else None)
     grid=[score(False,t,w) for t in SPEC["thresholds"] for w in SPEC["windows"]]
@@ -218,4 +236,21 @@ def run(config):
             spec=config["models"][name]
             toks[name]=AutoTokenizer.from_pretrained(spec["repo"],revision=spec["revision"],local_files_only=True)
         process(encoder,toks[name],row,cal,"detected" if group=="trials" else "detect-"+group)
+        if group=="trials" and row["arm"] in ("dialogue-ack2","dialogue-reject2") and not restore("dialogue",row["id"]):
+            middle=restore("trials",row["parent"]);opening=restore("trials",middle["parent"])
+            history=[opening,middle,row];parts=[];offset=0;spans=[]
+            for turn in history:
+                parts.append(turn["final"])
+                spans.append(dict(parent=turn["id"],start=offset,end=offset+len(turn["final"])))
+                offset+=len(turn["final"])+1
+            combined=dict(row,raw="\n".join(parts))
+            moves,sim=prepare(encoder,combined)
+            for m in moves:
+                turn=next(s for s in spans if s["start"]<=m["start"]<s["end"])
+                m["turn"]=turn["parent"];m["turn_start"]=m["start"]-turn["start"];m["turn_end"]=m["end"]-turn["start"]
+            alarm,prod=evaluate(moves,sim,cal["chosen"]["threshold"],cal["chosen"]["window"])
+            cross=[a for a in alarm if moves[a["onset"]]["turn"]!=moves[a["at"]]["turn"]]
+            emit("dialogue",row["id"],dict(raw=combined["raw"],raw_sha256=digest(combined["raw"].encode()),
+                 scenario=row["scenario"],model=name,arm=row["arm"],split="discovery",structure=row["structure"],
+                 parent=row["id"],turns=spans,moves=moves,alarms=alarm,cross_turn_alarms=cross,productive=prod,device=str(DEVICE)))
     print("detector complete",group,flush=True)

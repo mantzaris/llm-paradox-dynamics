@@ -1,30 +1,38 @@
 {
-  "phase": 1,
-  "status": "in progress",
-  "sampling": "discovery",
-  "planned": 352,
-  "attempted_and_closed": 182,
-  "completed": 182,
-  "invalid": 0,
-  "unit": "verified discovery trajectories in the completed Qwen block",
+  "attempted_and_closed": 352,
+  "completed": 352,
   "evidence": "results/metrics/generation-progress.json",
-  "next": "complete both checkpoint blocks and device profile",
   "implementation_checks": {
-    "on_assigned_gpu": true,
-    "tests_passed": 4,
     "coverage": [
       "44 disjoint structure pairs and 176 distinct prompts",
       "parallel and per-option GPU witnesses",
       "exact terminal key parsing",
       "interrupted and corrupted shard handling",
-      "disjoint detector fixture pools"
-    ]
+      "disjoint detector fixture pools",
+      "native replay boundary and cue length on both tokenizers",
+      "structure-seeded case selection and CUDA intervals",
+      "answer-channel proposal offsets"
+    ],
+    "on_assigned_gpu": true,
+    "tests_passed": 7
   },
+  "invalid": 0,
+  "local_restoration": {
+    "index_digest": "aaaa60e401d4aa6c9197d58411645084e5939681577ba7d5f5335550fe6e2b8a",
+    "shards": 356,
+    "verify": "python scripts/verify_checkpoint.py device-profile --archive <archive>"
+  },
+  "next": "calibrate and freeze the detector, reviewers, and sampling schedule",
+  "phase": 1,
+  "planned": 352,
+  "sampling": "discovery",
+  "status": "verified",
   "technical_retries": [
     {
       "model": "gemma",
-      "stage": "model load",
-      "reason": "The idle audio tower does not support SDPA. The runtime assigns eager attention to the audio and visual towers and SDPA to the text tower. No scientific record was accepted from the failed load."
+      "reason": "The idle audio tower does not support SDPA. The runtime assigns eager attention to the audio and visual towers and SDPA to the text tower. No scientific record was accepted from the failed load.",
+      "stage": "model load"
     }
-  ]
+  ],
+  "unit": "verified discovery trajectories in both checkpoint families"
 }

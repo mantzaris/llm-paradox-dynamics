@@ -1,0 +1,30 @@
+{
+  "gemma": {
+    "classify_peak": 16468818944,
+    "classify_tokens": 4095,
+    "generation_peak": 15950795264,
+    "long_cap": 3876,
+    "long_id": "D01-11-gemma-long-pilot-933",
+    "long_seconds": 25.52903839800274,
+    "long_stop": "eos",
+    "long_tokens": 709,
+    "replay_id": "gemma-profile-replay",
+    "replay_peak": 15967007232
+  },
+  "qwen": {
+    "classify_peak": 8378763264,
+    "classify_tokens": 4095,
+    "generation_peak": 8452501504,
+    "long_cap": 3879,
+    "long_id": "D01-11-qwen-long-pilot-933",
+    "long_seconds": 64.04266242997255,
+    "long_stop": "eos",
+    "long_tokens": 2433,
+    "replay_id": "qwen-profile-replay",
+    "replay_peak": 8188687360,
+    "train_loss": 0.1964162141084671,
+    "training_peak": 8644101120,
+    "training_seconds": 1.1768146530375816,
+    "training_tokens": 1536
+  }
+}

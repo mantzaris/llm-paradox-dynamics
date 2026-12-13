@@ -5,7 +5,6 @@ from peft import PeftModel
 from .core import ROOT,DEVICE,Engine,as_json,rows,restore,emit,data_root,save_json,audit_model
 from .scenarios import stable_seed
 from .fork import selected,cuts,next_turn,COMMON
-from .cues import CUES
 from .mining import TRAIN,task_item,total_value
 from .pilot import terminal
 
@@ -59,7 +58,7 @@ def evaluate(config,arm,seed):
     if arm not in ("base","cue"):
         e.model=PeftModel.from_pretrained(e.model,data_root()/"fits"/f"{arm}-{seed}",is_trainable=False)
         e.model.eval();audit_model(e.model)
-    best=as_json(ROOT/"results/manifests/cue-choice.json")["qwen"]["best"]
+    choice=as_json(ROOT/"results/manifests/cue-choice.json")["qwen"]
     for frame in rows("evalframes"):
         uid=f"{arm}-{seed}-{frame['id']}"
         if restore("evaluation",uid):continue
@@ -67,7 +66,7 @@ def evaluate(config,arm,seed):
         cue=frame["cue"]
         if arm=="cue" and frame["condition"] in ("natural","progressing","controlled"):
             row=restore("trials",frame["parent"])
-            cue=CUES[best];ids=next_turn(e,row,frame["history_ids"],cue)
+            cue=choice["cues"][choice["best"]];ids=next_turn(e,row,frame["history_ids"],cue)
         gen=e.generate(ids,frame["cap"],frame["seed"],"ordinary",False)
         task=frame["scenario"]
         key=total_value(gen["final"]) if frame["condition"]=="unrelated" else terminal(gen["final"])

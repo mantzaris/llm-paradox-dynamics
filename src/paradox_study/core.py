@@ -122,6 +122,14 @@ def checked(t):
     return t
 
 
+def device_used(config):
+    free,total=torch.cuda.mem_get_info(DEVICE)
+    used=total-free
+    if used>config["ceiling_bytes"]:
+        raise RuntimeError("Device-wide usage exceeds the frozen VRAM ceiling")
+    return used
+
+
 def audit_model(model):
     for param in model.parameters():
         checked(param)
@@ -159,6 +167,7 @@ class Engine:
                                          device_map={"": "cuda:0"}, attn_implementation=backend)
         self.model.eval()
         audit_model(self.model)
+        device_used(config)
         self.template = digest(str(self.tok.chat_template).encode())
         self.eos = self.model.generation_config.eos_token_id
         self.eos = {self.eos} if isinstance(self.eos, int) else set(self.eos or [self.tok.eos_token_id])
@@ -188,6 +197,7 @@ class Engine:
         return {"model": self.name, "model_revision": self.revision, "template_sha256": self.template,
                 "device": str(DEVICE), "dtype": "bfloat16", "gpu": self.gpu_name,
                 "cache_tensors_checked": self.cache_tensors,
+                "device_used_bytes":device_used(self.config),
                 "peak_alloc_bytes": torch.cuda.max_memory_allocated(),
                 "peak_reserved_bytes": torch.cuda.max_memory_reserved()}
 

@@ -1,0 +1,384 @@
+"""Rebuild publication figures from compact GPU exports. No model or statistical fitting is required."""
+import argparse
+import hashlib
+import json
+import textwrap
+from pathlib import Path
+from collections import defaultdict
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import matplotlib.colors as colors
+from matplotlib.path import Path as MPath
+from matplotlib.patches import PathPatch, Rectangle
+from matplotlib.lines import Line2D
+import numpy as np
+from progress_figure import draw as pilot
+
+ROOT=Path(__file__).resolve().parents[1]
+INPUT=ROOT/"results/figure_data";OUT=ROOT/"figures"
+INK="#172c36";MUTED="#4a626d";SOFT="#d6e1de";TEAL="#11776b";BLUE="#2f6592";RUST="#b35c33";GOLD="#ad8428";GRAY="#75888a"
+COLORS={"qwen":TEAL,"gemma":RUST}
+NAMES={"qwen":"Qwen3-4B","gemma":"Gemma 4 E4B-it"}
+CELL={"00":"Aligned","10":"Hard only","01":"Affective only","11":"Mixed"}
+SOURCE={"natural":"Confirmed alarm","progressing":"Progressing history","controlled":"Controlled replay"}
+ARM={"keep":"Intact","neutral":"Neutral substitute","fresh":"Fresh work","uncued":"Uncued","condense":"Condensed",
+     "rollback":"Rollback","reframe":"Reframe","neutralcue":"Neutral cue"}
+plt.rcParams.update({"font.family":"DejaVu Sans","font.size":9,"axes.titlesize":11,"axes.labelsize":9,
+                     "axes.spines.top":False,"axes.spines.right":False,"axes.edgecolor":"#8fa4a8",
+                     "axes.labelcolor":INK,"text.color":INK,"xtick.color":MUTED,"ytick.color":MUTED,
+                     "pdf.fonttype":42,"pdf.compression":9,"figure.facecolor":"white","savefig.facecolor":"white",
+                     "axes.unicode_minus":False,"text.usetex":False,"text.parse_math":False})
+
+
+def read(name):
+    return json.loads((INPUT/(name+".json")).read_text())
+
+
+def title(fig,name,sub):
+    fig.text(.055,.957,name,fontsize=19,weight="bold",va="top")
+    fig.text(.056,.896,sub,fontsize=9.8,color=MUTED,va="top")
+
+
+def panel(ax,label):
+    ax.set_title(label,loc="left",weight="bold",color=INK,pad=7)
+
+
+def text(ax,x,y,s,size=10,**kw):
+    ax.text(x,y,s,transform=ax.transAxes,ha="left",va="top",fontsize=size,**kw)
+
+
+def wrap(s,w,limit=None):
+    s=" ".join(s.split())
+    if limit and len(s)>limit:
+        s=s[:limit].rsplit(" ",1)[0]+" …"
+    return "\n".join(textwrap.wrap(s,w,break_long_words=True,break_on_hyphens=False))
+
+
+def finish(fig,name):
+    OUT.mkdir(exist_ok=True)
+    fig.savefig(OUT/(name+".pdf"),metadata={"Title":name,"CreationDate":None,"ModDate":None})
+    plt.close(fig)
+
+
+def grid(ax):
+    ax.grid(axis="x",color=SOFT,lw=.7,zorder=0)
+    ax.tick_params(length=0)
+
+
+def draw_calibration():
+    d=read("calibration");fig=plt.figure(figsize=(11,6.6))
+    title(fig,"What did the reviewers count as a cycle?",
+          "Held-out scripted episodes have a known ordering of stances and checks. Each row uses the same eight held-out topics.")
+    methods=["detector","qwen-forward","qwen-reverse","gemma-forward","gemma-reverse"]
+    labels=["Detector","Qwen A","Qwen B","Gemma A","Gemma B"]
+    a=fig.add_axes([.156,.18,.37,.57]);panel(a,"Cycle calls in each group of eight")
+    rows=d["groups"]
+    matrix=np.array([[r["cycles"][k]/r["n"] for k in methods] for r in rows])
+    cm=colors.LinearSegmentedColormap.from_list("audit",["#f3f4ea","#a9ccba",TEAL])
+    a.imshow(matrix,aspect="auto",cmap=cm,vmin=0,vmax=1)
+    for i,r in enumerate(rows):
+        for j,k in enumerate(methods):
+            a.text(j,i,str(r["cycles"][k]),ha="center",va="center",fontsize=10.5,
+                   color="white" if matrix[i,j]>.64 else INK)
+    a.axhline(2.5,color="white",lw=3)
+    a.set_xticks(range(len(labels)),labels,fontsize=8.5)
+    a.set_yticks(range(len(rows)),["Literal return","Alternation","Paraphrased return","Productive check",
+                "Single impasse","Valid stop","Incorrect stop","Polarity change"])
+    a.tick_params(length=0);a.spines[:].set_visible(False)
+    b=fig.add_axes([.667,.25,.277,.48]);panel(b,"Agreement with the key")
+    for i,r in enumerate(d["accuracy"]):
+        for field,shift,color,mark in (("precision",.11,TEAL,"o"),("recall",-.11,RUST,"s")):
+            if r[field] is None:continue
+            y=len(methods)-1-i+shift;lo,hi=r[field+"_ci"]
+            b.plot([lo,hi],[y,y],lw=1.6,color=color)
+            b.plot(r[field],y,marker=mark,ls="",color=color,ms=5.5)
+    b.set_yticks(range(len(labels)),labels[::-1],fontsize=8.5);b.set_ylim(-.65,len(labels)-.35)
+    b.set_xlim(-.025,1.025);b.set_xticks([0,.25,.5,.75,1]);b.set_xlabel("Proportion");grid(b)
+    for x,lab,color in ((.665,"●  Precision",TEAL),(.815,"■  Recall",RUST)):
+        fig.text(x,.16,lab,fontsize=9,color=color,weight="bold")
+    fig.text(.055,.08,"The first three groups contain cycles. A and B reverse the choice order and the excerpt presentation. Whiskers show 95% Wilson intervals.",fontsize=8.4,color=MUTED)
+    fig.text(.055,.042,f"Frozen detector cutoff {d['threshold']:.2f} over {d['window']} matched positions. Topic substitutions reuse a small set of sentence patterns.",fontsize=8.4,color=MUTED)
+    finish(fig,"review-calibration")
+
+
+def draw_atlas():
+    d=read("atlas");f=plt.figure(figsize=(11,7.3))
+    title(f,"When did the models stop making progress?","Ordinary stochastic decoding on the same 12 confirmation structures per cell.")
+    ax=f.add_axes([.055,.654,.89,.155]);ax.axis("off")
+    s=d["example"];v=d["counter"]
+    text(ax,0,1,"One matched block",10,color=TEAL,weight="bold")
+    text(ax,0,.69,wrap(s["scene"].capitalize()+". "+s["rule"],60),9.5)
+    text(ax,.51,1,"Two independent edits",10,color=RUST,weight="bold")
+    text(ax,.51,.69,wrap("Tighten the second rule by one code point. Independently, change agreement about a public tribute to a wish for quiet.",67),9.5)
+    cmap=colors.LinearSegmentedColormap.from_list("incidence",["#f5f6ed","#a3cec0",TEAL])
+    mats={}
+    for n,m in enumerate(("qwen","gemma")):
+        a=f.add_axes([.07+n*.235,.295,.196,.285])
+        panel(a,NAMES[m])
+        mat=np.zeros((2,2))
+        vals={}
+        for r in d["cells"]:
+            if r["model"]==m and r["arm"]=="ordinary":
+                l,p=map(int,r["cell"]);val=r["rate"];mat[l,p]=val if val is not None else np.nan;vals[l,p]=r
+        a.imshow(np.ma.masked_invalid(mat),cmap=cmap,vmin=0,vmax=1,aspect="auto")
+        for (i,j),r in vals.items():
+            col="white" if (r["rate"] or 0)>.6 else INK
+            a.text(j,i-.12,f"{r['event']} / {r['scorable']}",ha="center",va="center",fontsize=14,weight="bold",color=col)
+            a.text(j,i+.20,f"{r['unresolved']} unresolved",ha="center",va="center",fontsize=7.1,color=col)
+        a.set_xticks([0,1],["Aligned","Competing"]);a.set_xlabel("Preferences")
+        a.set_yticks([0,1],["Feasible","Impossible"] if n==0 else ["",""])
+        a.tick_params(length=0);a.spines[["left","bottom"]].set_visible(False)
+    a=f.add_axes([.64,.31,.31,.27])
+    panel(a,"Paired risk differences")
+    labs=("mixed-neutral","logical-neutral","affective-neutral","interaction")
+    for i,key in enumerate(labs):
+        for j,m in enumerate(("qwen","gemma")):
+            e=next(e for e in d["effects"] if e["model"]==m and e["arm"]=="ordinary" and e["contrast"]==key)
+            y=3-i+(.09 if j==0 else -.09)
+            a.plot([e["full_lower"],e["full_upper"]],[y,y],lw=2.5,color=COLORS[m],alpha=.23)
+            if e["estimate"] is not None:
+                if e["lo"] is not None:a.plot([e["lo"],e["hi"]],[y,y],lw=2,color=COLORS[m])
+                a.plot(e["estimate"],y,"o" if j==0 else "s",color=COLORS[m],ms=4.6)
+    a.axvline(0,color=GRAY,lw=.8);a.set_yticks(range(4),["Interaction","Affective − aligned","Hard − aligned","Mixed − aligned"])
+    lim=2 if any(abs(x["full_upper"])>1 or abs(x["full_lower"])>1 for x in d["effects"] if x["arm"]=="ordinary") else 1
+    a.set_xlim(-lim-.02,lim+.02);a.set_xlabel("Difference in entry probability");grid(a)
+    a.legend(handles=[Line2D([],[],marker="o",ls="",color=TEAL,label="Qwen"),Line2D([],[],marker="s",ls="",color=RUST,label="Gemma")],
+             loc="upper right",bbox_to_anchor=(1,1.03),ncol=2,frameon=False,fontsize=7.5,handlelength=.6)
+    b=f.add_axes([.055,.09,.89,.117]);b.axis("off")
+    text(b,0,1,"Sampler checks",10,weight="bold")
+    for j,m in enumerate(("qwen","gemma")):
+        parts=[]
+        for sampler in ("shared","greedy","direct"):
+            xs=[r for r in d["cells"] if r["model"]==m and r["arm"]==sampler]
+            if xs:parts.append(sampler+"  "+str(sum(r["event"] for r in xs))+"/"+str(sum(r["scheduled"] for r in xs)))
+        text(b,.0 if j==0 else .51,.61,NAMES[m]+"     "+"     ".join(parts),9.1,color=COLORS[m])
+    f.text(.055,.045,"Atlas labels show confirmed / scorable trials. Pale lines cover all unresolved assignments. Dark lines show structure-bootstrap 95% intervals.",fontsize=8,color=MUTED)
+    finish(f,"incidence-atlas")
+
+
+def draw_anatomy():
+    d=read("anatomy");f=plt.figure(figsize=(11,8))
+    heading="How the observed responses unfolded"
+    if any(c["case"]["status"]=="event" for c in d["cases"]):
+        heading="Anatomy of a confirmed return"
+    elif any(c["case"]["detector_alarm"] for c in d["cases"]):
+        heading="What triggered the detector?"
+    title(f,heading,"Exact registered excerpts aligned with mean-pooled move embeddings. The diagonal marks each move's similarity to itself.")
+    for col,c in enumerate(d["cases"][:2]):
+        x=.055+col*.49;card=c["case"]
+        f.text(x,.823,card["rule"].replace("-"," ").capitalize(),fontsize=12,weight="bold",color=TEAL if col==0 else BLUE)
+        f.text(x,.79,card["parent"],fontsize=8,color=MUTED)
+        a=f.add_axes([x+.065,.415,.30,.33])
+        mat=np.array(c["matrix"],dtype=float)/1000
+        if mat.size:
+            a.imshow(mat,vmin=0,vmax=1,cmap="viridis",origin="lower",interpolation="none",aspect="auto")
+            n=len(mat);tick=sorted({0,n//2,n-1})
+            a.set_xticks(tick,[i+c["first_move"] for i in tick]);a.set_yticks(tick,[i+c["first_move"] for i in tick])
+            if c["alarm_move"]:
+                loc=c["alarm_move"]-c["first_move"]
+                if 0<=loc<n:a.axhline(loc,color="white",lw=.9,ls="--")
+            for k in c["progress"]:a.plot(k-c["first_move"],-.43,marker="^",ms=4,color="#ffc34e",clip_on=False)
+        a.set_xlabel("Move number");a.set_ylabel("Move number")
+        b=f.add_axes([x,.095,.44,.25]);b.axis("off")
+        for j,q in enumerate(card["quotes"][:3]):
+            yy=1-j*.315
+            text(b,0,yy,str(q.get("move","–")),10,weight="bold",color=TEAL)
+            text(b,.075,yy,wrap(q["text"],64,128),9.0)
+        votes=", ".join(f"{r['reviewer']} {'/'.join(r['votes'])}" for r in card["reviews"])
+        text(b,0,.0,wrap(votes or card["status"],70,120),8,color=MUTED)
+    f.text(.055,.043,f"Semantic cutoff {d['cutoff']:.2f}. Triangles mark new keyed milestones. The dashed row marks the first detector alarm when present.",fontsize=8.5,color=MUTED)
+    finish(f,"trace-anatomy")
+
+
+def draw_routes():
+    d=read("routes");f=plt.figure(figsize=(11,6.4));pop=d["population"]
+    label=(NAMES[pop[0]]+"  /  "+SOURCE[pop[1]]) if pop else "No eligible first cut"
+    title(f,"What followed the first cut?",label+". Intact-prefix trajectories are shown at three token budgets.")
+    a=f.add_axes([.055,.22,.47,.53]);a.axis("off");a.set_xlim(-.25,3.3);a.set_ylim(-.05,1.12)
+    pathdata=d["paths"];total=d["n"];palette={"natural":TEAL,"controlled":TEAL,"progressing":BLUE,"other":"#aebcc0","progress":"#599f8c",
+                    "recurrent":"#d8945b","relapse":"#b56a46","cap":"#b4a9be","valid":TEAL,"invalid":RUST}
+    if total:
+        cols=[]
+        order=["natural","controlled","progressing","other","progress","recurrent","relapse","valid","invalid","cap"]
+        for k in range(4):
+            counts={s:sum(v["n"] for v in pathdata if v["states"][k]==s) for s in order}
+            y=0;pos={}
+            for s,n in counts.items():
+                if n:
+                    pos[s]=[y,y+.82*n/total];y+=.82*n/total+.026
+            cols.append(pos)
+        for k in range(3):
+            offsets={s:lo for s,(lo,hi) in cols[k].items()}
+            ends={s:lo for s,(lo,hi) in cols[k+1].items()}
+            for u in cols[k]:
+                for v in cols[k+1]:
+                    n=sum(z["n"] for z in pathdata if z["states"][k:k+2]==[u,v])
+                    if not n:continue
+                    left=offsets[u];right=ends[v];h=.82*n/total
+                    points=[(k+.06,left),(k+.48,left),(k+.55,right),(k+1,right),(k+1,right+h),(k+.55,right+h),(k+.48,left+h),(k+.06,left+h),(k+.06,left)]
+                    codes=[1,4,4,4,2,4,4,4,79]
+                    a.add_patch(PathPatch(MPath(points,codes),facecolor=palette[v],edgecolor="none",alpha=.34))
+                    offsets[u]+=h;ends[v]+=h
+        for k,col in enumerate(cols):
+            a.text(k,.99,("At cut","+32","+96","+160")[k],ha="left",weight="bold",fontsize=9)
+            for s,(lo,hi) in col.items():
+                a.add_patch(Rectangle((k,lo),.06,hi-lo,color=palette[s]))
+                if hi-lo>.055:a.text(k+.09,(hi+lo)/2,s if s!="other" else "checking",fontsize=7.4,va="center")
+    else:a.text(.1,.6,"No observed trajectories",transform=a.transAxes)
+    b=f.add_axes([.61,.34,.33,.40]);panel(b,"Valid decision by the budget")
+    for i,arm in enumerate(("keep","neutral","rollback","reframe","uncued")):
+        s=next((r for r in d["curves"] if r["arm"]==arm),None)
+        if s:
+            b.step([p["t"] for p in s["ticks"]],[p["valid"]/s["n"] for p in s["ticks"]],where="post",label=ARM[arm],
+                   color=(TEAL,RUST,BLUE,GOLD,GRAY)[i],lw=1.8,ls=("-","--","-.",":","-")[i])
+    b.set(xlim=(0,160),ylim=(-.03,1.03),xlabel="Tokens after the cut",ylabel="Cumulative fraction");grid(b)
+    b.legend(frameon=False,fontsize=7.6,loc="upper left",ncol=2)
+    keep=next((r for r in d["curves"] if r["arm"]=="keep"),None)
+    if keep:
+        f.text(.61,.19,"Intact arm at risk",weight="bold",fontsize=9)
+        f.text(.61,.145,"    ".join(str(k["t"])+"t   "+str(k["risk"]) for k in keep["ticks"] if k["t"] in (0,32,96,160)),fontsize=9,color=MUTED)
+    failed=d.get("failed_example")
+    if failed:
+        branch=failed["branch"]
+        f.text(.055,.206,"Failed reframe   /   "+SOURCE[branch["source"]],weight="bold",fontsize=9,color=RUST)
+        f.text(.055,.167,wrap(branch["quote"]["text"],65,95),va="top",fontsize=8.5)
+        f.text(.055,.099,failed["parent"]+"    ·    selected from "+str(failed["pool"]),fontsize=7,color=MUTED)
+    f.text(.055,.072,f"Flow widths count {total} paired-seed intact tails. Incorrect endings compete with valid decisions. Unfinished tails are censored at the cap.",fontsize=8.5,color=MUTED)
+    finish(f,"exit-routes")
+
+
+def draw_passage():
+    d=read("passage");case=d["case"];f=plt.figure(figsize=(11,7))
+    title(f,"What did the passage contribute?","Sibling continuations receive the same answer allowance. Fresh work also receives the original span allowance.")
+    a=f.add_axes([.055,.15,.48,.65]);a.axis("off")
+    if case:
+        display=[b for arm in ("keep","condense","rollback","fresh") for b in case["branches"] if b["arm"]==arm]
+        text(a,0,1,wrap(case["scene"].capitalize()+".  "+case["rule_text"],71,150),10,weight="bold")
+        for i,b in enumerate(display[:4]):
+            y=.77-i*.17
+            a.plot([.025,.025,.08],[y+.045,y-.025,y-.025],transform=a.transAxes,color=SOFT,lw=1.4)
+            text(a,.095,y,ARM[b["arm"]],10,weight="bold",color=TEAL if b["valid"] else RUST)
+            novel=next((j for j,v in enumerate(b.get("slot_judgments",[])) if v["confirmed_novel"]),None)
+            if novel is not None:
+                text(a,.33,y,wrap(b["slots"][novel]["text"],46,76),8.8)
+                text(a,.095,y-.055,"Origin "+b["slot_judgments"][novel]["first_part"],7.5,color=MUTED)
+            else:text(a,.33,y,wrap(b["quote"]["text"],47,84),9)
+        text(a,0,.055,case["parent"]+"  /  "+SOURCE[display[0]["source"]] if display else case["parent"],8.2,color=MUTED)
+    else:text(a,0,.9,"Complete paired case pool 0.",11)
+    b=f.add_axes([.665,.26,.275,.46]);panel(b,"Intact minus neutral")
+    for i,src in enumerate(("natural","progressing","controlled")):
+        for j,m in enumerate(("qwen","gemma")):
+            e=next(x for x in d["effects"] if x["model"]==m and x["source"]==src and x["control"]=="neutral")
+            y=2-i+(.12 if j==0 else -.12)
+            if e["estimate"] is None:
+                b.text(0,y,"0 pairs",fontsize=7,color=COLORS[m],ha="center",va="center");continue
+            if e["lo"] is not None:b.plot([e["lo"],e["hi"]],[y,y],color=COLORS[m],lw=2.2)
+            b.plot(e["estimate"],y,"o" if j==0 else "s",color=COLORS[m],ms=6)
+            b.text(.98,y,f"{e['pairs']}",ha="right",va="center",fontsize=7,color=COLORS[m])
+    b.axvline(0,color=GRAY,lw=.7,zorder=0);b.set(yticks=range(3),yticklabels=["Controlled","Progressing","Natural"],xlim=(-1.04,1.04),ylim=(-.5,2.5),
+              xlabel="Paired change in valid resolution");grid(b)
+    f.text(.63,.18,"●  Qwen        ■  Gemma",color=MUTED,fontsize=8.5)
+    novel=[x for x in d["novelty"] if x["source"]=="natural"]
+    count=sum(x["confirmed_ideas"] for x in novel);den=sum(x["trials"] for x in novel)
+    f.text(.055,.068,f"At confirmed natural alarms, both reviewers credited {count} distinct feasible, reference-relative proposals in {den} intact trials. Intervals resample structures.",fontsize=8.3,color=MUTED)
+    finish(f,"passage-value")
+
+
+def draw_facts():
+    d=read("facts");f=plt.figure(figsize=(11,7.1))
+    title(f,"Does the earlier fact still change the decision?","An independent fork asks who holds the stamp or where an exception request should go. Both holder assignments are replayed.")
+    depths=("prompt","pre","early","deep")
+    for i,m in enumerate(("qwen","gemma")):
+        for j,src in enumerate(("natural","progressing","controlled")):
+            a=f.add_axes([.082+j*.312,.49-i*.32,.258,.225]);panel(a,(NAMES[m]+" · " if j==0 else "")+SOURCE[src])
+            for k,mode in enumerate(("recall","apply")):
+                group=[next(x for x in d["facts"] if x["model"]==m and x["source"]==src and x["depth"]==dep and x["mode"]==mode) for dep in depths]
+                xx=np.arange(4)+(-.07 if k==0 else .07)
+                yy=[np.nan if v["estimate"] is None else v["estimate"] for v in group]
+                color=TEAL if k==0 else RUST
+                a.plot(xx,yy,marker="o" if k==0 else "s",lw=1.2,ls="-" if k==0 else "--",color=color,ms=4)
+                for x,r in zip(xx,group):
+                    if r["lo"] is not None:a.plot([x,x],[r["lo"],r["hi"]],color=color,lw=1,alpha=.8)
+                if k==0:a.text(.02,.07,"Pairs    "+"   ".join(str(r["pairs"]) for r in group),fontsize=7.1,color=MUTED,transform=a.transAxes,
+                                 bbox=dict(boxstyle="square,pad=.15",fc="white",ec="none",alpha=.86))
+            a.axhline(0,color=SOFT,lw=.8);a.set_ylim(-1.12,1.14);a.set_xlim(-.36,3.35)
+            a.set_xticks(range(4),["Prompt","Before","Early","Deep"]);a.set_yticks([-1,0,1])
+            if j==0:a.set_ylabel("Routing sensitivity")
+            if not any(x["pairs"] for x in d["facts"] if x["model"]==m and x["source"]==src):
+                a.text(.5,.55,"No eligible pairs",ha="center",va="center",transform=a.transAxes,color=MUTED,fontsize=9)
+    f.text(.08,.085,"●  Recall",color=TEAL,weight="bold");f.text(.20,.085,"■  Application",color=RUST,weight="bold")
+    f.text(.08,.038,"Sensitivity is P(answer Noor | Noor holds) − P(answer Noor | Eli holds). Whiskers are 95% structure-bootstrap intervals on fully parsed pairs.",fontsize=8.3,color=MUTED)
+    finish(f,"fact-swap")
+
+
+def draw_training():
+    d=read("training");f=plt.figure(figsize=(11,8))
+    title(f,"What did training change?","Each seed is evaluated on the same unseen prompt structures and replay frames. Points can coincide on this small test set.")
+    cond="natural" if any(x["condition"]=="natural" and x["n"] for x in d["fits"]) else "controlled"
+    a=f.add_axes([.075,.51,.36,.27]);panel(a,"Recovery and ordinary accuracy")
+    cols={"base":INK,"cue":GRAY,"placebo":BLUE,"onset":GOLD,"supervised":RUST,"combined":TEAL}
+    markers=["X","P","s","^","D","o"]
+    cleanbase=next((z for z in d["fits"] if z["arm"]=="base" and z["condition"]=="clean"),None)
+    if cleanbase:
+        a.axvspan(max(0,cleanbase["estimate"]-.05),1,fc="#e6f1eb",alpha=.75,zorder=0)
+    for k,(arm,color) in enumerate(cols.items()):
+        subset=[x for x in d["fits"] if x["arm"]==arm]
+        points=[]
+        for r in subset:
+            if r["condition"]!=cond:continue
+            z=next((v for v in subset if v["seed"]==r["seed"] and v["condition"]=="clean"),None)
+            if z:points.append((z["estimate"],r["estimate"]))
+        if points:a.scatter(*zip(*points),s=51,marker=markers[k],facecolors="none" if k>1 else color,
+                            edgecolors=color,linewidths=1.5,label=arm,zorder=3+k*.1)
+    a.set(xlim=(-.06,1.06),ylim=(-.06,1.06),xlabel="Clean decision validity",ylabel=SOURCE[cond]+" validity");grid(a)
+    a.legend(loc="upper left",bbox_to_anchor=(0,-.28),ncol=3,fontsize=7.2,frameon=False,handlelength=.9,columnspacing=.8)
+    b=f.add_axes([.60,.51,.34,.27]);panel(b,"Disjoint tuning task")
+    for i,arm in enumerate(("task-clean","task-dropout","task-loop")):
+        for j,kind in enumerate(("unrelated","controlled","progressing")):
+            xs=[r for r in d["fits"] if r["arm"]==arm and r["condition"]==kind]
+            if xs:b.scatter([i+(.12*(j-1))]*len(xs),[r["estimate"] for r in xs],s=20,color=(BLUE,TEAL,RUST)[j],
+                            marker=("s","o","^")[j],label=kind if i==0 else None)
+    b.set_xticks(range(3),["Clean","Dropout","Loop term"]);b.set_ylim(-.06,1.06);b.set_ylabel("Valid fraction")
+    b.legend(loc="upper left",bbox_to_anchor=(0,-.2),frameon=False,ncol=3,fontsize=7,handlelength=.7)
+    c=f.add_axes([.075,.145,.36,.19]);panel(c,"Predicting held-out validity")
+    for j,(key,col) in enumerate((("baseline",GRAY),("hidden",BLUE))):
+        r=d["predictions"].get("all",{}).get(key,{})
+        if r:
+            c.barh(j,r["brier"],height=.45,color=col);c.text(r["brier"]+.006,j,f"{r['brier']:.3f}",va="center",fontsize=8)
+    c.set_yticks([0,1],["Text / length","Plus hidden layers"]);c.set_xlabel("Brier score");c.set_xlim(0,max([.32]+[v.get("brier",0)*1.25 for v in d["predictions"].get("all",{}).values() if isinstance(v,dict)]));grid(c)
+    e=f.add_axes([.60,.145,.34,.19]);panel(e,"Fixed decision readout")
+    for j,kind in enumerate(("direction","random")):
+        rr=[r for r in d["perturb"] if r["kind"]==kind]
+        for i,x in enumerate(rr):
+            if x["estimate"] is None:continue
+            xx=i+.12*(j-.5)
+            if x["lo"] is not None:e.plot([xx,xx],[x["lo"],x["hi"]],color=(TEAL,GRAY)[j],lw=1.4)
+            e.plot(xx,x["estimate"],("o","s")[j],color=(TEAL,GRAY)[j],ms=5)
+    e.set_xticks(range(3),["Embedding","Layer 9","Layer 27"]);e.set_ylabel("Mean absolute Δp")
+    f.text(.055,.045,"The shaded band meets the clean-validity tolerance. Bottom right compares a training-set direction (circles) with equal-norm random perturbations (squares).",fontsize=8.2,color=MUTED)
+    finish(f,"training-transfer")
+
+
+FIGURES=[("calibration",draw_calibration,"review-calibration"),("atlas",draw_atlas,"incidence-atlas"),("anatomy",draw_anatomy,"trace-anatomy"),
+         ("routes",draw_routes,"exit-routes"),("passage",draw_passage,"passage-value"),
+         ("facts",draw_facts,"fact-swap"),("training",draw_training,"training-transfer")]
+
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument("--available",action="store_true");args=p.parse_args()
+    pilot(OUT/"pilot-monitor.pdf")
+    lineage={}
+    for source,func,name in FIGURES:
+        path=INPUT/(source+".json")
+        if args.available and not path.is_file():continue
+        func()
+        lineage[name]={"input":str(path.relative_to(ROOT)),"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),
+                       "figure":"figures/"+name+".pdf"}
+    dest=ROOT/"results/manifests/figure-lineage.json"
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    dest.write_text(json.dumps(lineage,indent=2,sort_keys=True)+"\n")
+
+
+if __name__=="__main__":
+    main()

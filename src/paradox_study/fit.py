@@ -8,7 +8,7 @@ import time
 import torch
 import torch.nn.functional as F
 from peft import LoraConfig,get_peft_model
-from .core import ROOT,DEVICE,Engine,as_json,rows,restore,emit,data_root,save_json,digest,checked,audit_model
+from .core import ROOT,DEVICE,Engine,as_json,rows,restore,emit,data_root,save_json,digest,checked,audit_model,device_used
 from .mining import TRAIN
 
 
@@ -120,10 +120,11 @@ def train_one(config,bundle,arm,seed):
                 raise ValueError("Nonfinite training loss")
             loss.backward()
             samples.append([cleanref,ref1,ref2]);losses.append(float(loss.detach()))
-        torch.nn.utils.clip_grad_norm_(params,1.0)
+        torch.nn.utils.clip_grad_norm_(params,1.0,error_if_nonfinite=True)
         for p in params:
             if p.grad is not None:checked(p.grad)
         optim.step()
+        device_used(config)
         for state in optim.state.values():
             for v in state.values():
                 if isinstance(v,torch.Tensor):checked(v)

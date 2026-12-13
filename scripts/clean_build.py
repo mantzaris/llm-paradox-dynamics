@@ -1,0 +1,52 @@
+"""Rebuild a committed release in a fresh archive and isolated network namespace."""
+import argparse
+import hashlib
+import io
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tarfile
+import tempfile
+import fitz
+
+ROOT=Path(__file__).resolve().parents[1]
+
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument("--keep",type=Path)
+    args=p.parse_args()
+    commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
+    tracked=set(subprocess.check_output(["git","ls-tree","-r","--name-only",commit],cwd=ROOT,text=True).splitlines())
+    required={"report.tex","references.bib","report.pdf","Makefile","results/cases/records.json.gz","results/cases/index.jsonl",
+              "results/manifests/phase-ledger.json","results/manifests/archive-index.csv.gz"}
+    required.update("figures/"+n+".pdf" for n in ("incidence-atlas","trace-anatomy","exit-routes","passage-value","fact-swap","training-transfer","review-calibration","pilot-monitor"))
+    if required-tracked:raise ValueError(f"Missing required tracked artifacts {sorted(required-tracked)}")
+    with tempfile.TemporaryDirectory() as tmp:
+        base=Path(tmp);project=base/"tree";project.mkdir()
+        data=subprocess.check_output(["git","archive","--format=tar",commit],cwd=ROOT)
+        with tarfile.open(fileobj=io.BytesIO(data)) as t:t.extractall(project,filter="data")
+        paths=["report.tex","report.pdf","results/manifests/figure-lineage.json"]+sorted(str(p.relative_to(project)) for p in (project/"figures").glob("*.pdf"))
+        shipped={k:(project/k).read_bytes() for k in paths}
+        # Operate only on the extracted copy. Force regeneration from empty build caches.
+        for k in paths:(project/k).unlink()
+        cache=base/"cache";cache.mkdir()
+        env=dict(os.environ,MPLCONFIGDIR=str(cache/"mpl"),XDG_CACHE_HOME=str(cache/"xdg"),TEXMFVAR=str(cache/"texvar"),
+                 PYTHONPYCACHEPREFIX=str(cache/"pycache"),PYTHONNOUSERSITE="1",TZ="UTC",SOURCE_DATE_EPOCH="1797120000")
+        subprocess.run(["unshare","-Urn","make","paper","verify","PYTHON="+sys.executable],cwd=project,env=env,check=True)
+        for path in paths:
+            built=(project/path).read_bytes()
+            if path!="report.pdf" and shipped[path]!=built:raise ValueError("Clean rebuild differs for "+path)
+        with fitz.open(stream=shipped["report.pdf"],filetype="pdf") as old,fitz.open(project/"report.pdf") as new:
+            if len(old)!=len(new):raise ValueError("Changed PDF page count")
+            for a,b in zip(old,new):
+                if a.get_text()!=b.get_text() or a.get_pixmap(matrix=fitz.Matrix(1,1),alpha=False).samples!=b.get_pixmap(matrix=fitz.Matrix(1,1),alpha=False).samples:
+                    raise ValueError(f"Rendered page {a.number+1} differs after clean build")
+        if args.keep:
+            args.keep.mkdir(parents=True,exist_ok=True)
+            with fitz.open(project/"report.pdf") as d:
+                for page in d:page.get_pixmap(matrix=fitz.Matrix(1.15,1.15),alpha=False).save(args.keep/f"page-{page.number+1:02}.png")
+        print("PASS clean offline archive build",commit,"PDF sha256",hashlib.sha256((project/"report.pdf").read_bytes()).hexdigest())
+
+
+if __name__=="__main__":main()

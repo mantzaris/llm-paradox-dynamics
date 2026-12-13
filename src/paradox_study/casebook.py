@@ -45,6 +45,9 @@ def quote_moves(row,d,j):
     if d["alarms"]:
         a=d["alarms"][0]
         indices=[(a["onset"],"earliest matched move"),(a["at"]-a["lag"],"return"),(a["at"],"first alarm")]
+    elif j["first"] is not None:
+        pos=j["first"]
+        indices=[(max(0,pos-2),"preceding move"),(max(0,pos-1),"preceding move"),(pos,"review-confirmed return")]
     else:
         idx=next((i for i,q in enumerate(m) if q["new"]),min(1,len(m)-1))
         indices=[(0,"opening"),(idx,"checked move" if m[idx]["new"] else "following move"),(len(m)-1,"last observed move")]
@@ -53,13 +56,21 @@ def quote_moves(row,d,j):
 
 def paper_branch(branch):
     d=restore("dynamics-forks",branch["id"])
-    target=next((m for m in d["moves"] if "DECISION" in m["text"].upper()),None)
+    from .pilot import terminal
+    target=next((m for m in d["moves"] if d["decision"] and terminal(m["text"])==d["decision"]),None)
     if target is None and d["moves"]:
         target=d["moves"][0]
     q=excerpt(branch,target["start"],target["end"],"decision or opening",100) if target else excerpt(branch,0,len(branch["raw"]),"opening",100)
+    votes=[restore("quality-forks",branch["id"]+"-"+m) for m in ("qwen","gemma")]
+    judgments=[]
+    for i,s in enumerate(d["slots"]):
+        four=[v["choice"] for z in votes for v in z["ideas"][i]["votes"]]
+        orig=[p["vote"]["choice"] if p.get("evidence") else "unclear" for z in votes for p in z["ideas"][i].get("provenance",[])]
+        judgments.append(dict(slot=s["slot"],confirmed_novel=d["valid"] and four==["novel"]*4,
+              first_part=orig[0] if len(orig)==4 and len(set(orig))==1 and orig[0]!="unclear" else "unresolved"))
     return dict(id=branch["id"],arm=branch["arm"],depth=branch["depth"],source=branch["source"],rep=branch["rep"],
              valid=d["valid"],termination=d["termination"],quote=q,
-             slots=[excerpt(branch,s["start"],s["end"],"proposal",170) for s in d["slots"]])
+             slot_judgments=judgments,slots=[excerpt(branch,s["start"],s["end"],"proposal",170) for s in d["slots"]])
 
 
 def run(config):
@@ -83,8 +94,9 @@ def run(config):
     matched=[r for r in productive if exemplar and r["structure"]==exemplar["structure"] and r["cell"]==exemplar["cell"]]
     add("same-scenario-productive",matched,seeded(matched,"matched"))
     add("productive-control",productive,seeded(productive,"productive"),note="Recurrent window with a new keyed milestone.")
-    disagreement=[r for r in natural if r["status"]=="unresolved"]
-    add("detector-review-disagreement",disagreement,seeded(disagreement,"unresolved"),note="Four votes fail to resolve at least one audited window.")
+    disagreement=[r for r in natural if (r["alarm"] and not r["confirmed_alarm"]) or (not r["alarm"] and r["status"]=="event")]
+    add("detector-review-disagreement",disagreement,seeded(disagreement,"unresolved"),
+        note="An uncorroborated detector alarm or a four-vote cycle on an unflagged trajectory.")
     unflagged=[r for r in natural if not r["alarm"]]
     add("seeded-unflagged",unflagged,seeded(unflagged,"unflagged"))
     paired=defaultdict(dict)
@@ -98,6 +110,8 @@ def run(config):
         add("cross-model-comparison",[mate],mate)
     failed=[f for f in forks if f["arm"]=="reframe" and not f["valid"] and f["source"]=="natural" and f["depth"]=="early"]
     add("failed-natural-exit",failed,seeded(failed,"failed"),"parent")
+    controlled_fail=[f for f in forks if f["arm"]=="reframe" and not f["valid"] and f["source"]=="controlled" and f["depth"]=="early"]
+    add("failed-controlled-exit",controlled_fail,seeded(controlled_fail,"controlled-failure"),"parent")
     usable=[f for f in forks if f["arm"]=="keep" and f["depth"]=="early" and f["rep"]==0 and
              {"neutral","rollback","fresh","condense"}.issubset({x["arm"] for x in by_parent[f["parent"]] if x["source"]==f["source"] and x["depth"]=="early" and x["rep"]==0})]
     nat_usable=[f for f in usable if f["source"]=="natural"]
@@ -141,7 +155,7 @@ def run(config):
             include("forks",x["id"]);include("dynamics-forks",x["id"])
             for judge in ("qwen","gemma"):include("quality-forks",x["id"]+"-"+judge)
             siblings.append(x["id"])
-        for group in ("fresh","edits","exclude-forks"):
+        for group in ("fresh","edits","edit-checks","exclude-forks"):
             for rec in rows(group):
                 if rec.get("parent")==parent:include(group,rec["id"])
         focus=restore("forks",selection["focus"]) if selection["focus"] else None
@@ -175,7 +189,7 @@ def run(config):
     notes=["# Original casebook","",f"The selection frame contains {len(natural)} registered confirmation trajectories under ordinary decoding.",""]
     for c in cards:
         notes += [f"## {c['rule']}","",f"Trial \u0060{c['parent']}\u0060, cell \u0060{c['aggregate_cell']}\u0060. Selection pool {c['pool_size']}.",""]
-        for q in c["quotes"]:notes += [f"- Move {q['move']} at characters {q['start']}–{q['end']}  “{q['text']}”"]
+        for q in c["quotes"]:notes += [f"- Move {q.get('move','unsegmented')} at characters {q['start']}–{q['end']}  “{q['text']}”"]
         notes += ["",f"Checked decision {c['key']}. Automated entry result {c['status']}. Complete compared siblings {len(c['sibling_ids'])}.",""]
     atomic(DEST/"casebook.md",("\n".join(notes)+"\n").encode())
     print("casebook",len(cards),"cards",len(objects),"records",flush=True)

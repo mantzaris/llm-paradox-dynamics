@@ -6,7 +6,7 @@ import torch
 from transformers import AutoTokenizer
 from .core import ROOT,DEVICE,as_json,rows,restore,emit
 from .fork import IDEAS,DESIGN
-from .detect import Encoder,prepare,evaluate,token_cut
+from .detect import Encoder,prepare,evaluate,token_cut,segments
 from .review import Reviewer,agreed
 from .pilot import terminal
 
@@ -17,11 +17,16 @@ NOVEL={"novel":"Concrete, feasible under the rules (or explicitly conditional on
        "unclear":"Insufficient evidence."}
 
 
-def slot_spans(raw):
+def slot_spans(raw, answer):
+    if not answer:
+        return []
+    start=raw.rfind(answer)
+    if start<0:
+        raise ValueError("Answer channel missing from registered raw output")
     found={}
-    for m in SLOT.finditer(raw):
+    for m in SLOT.finditer(answer):
         if m.group(1) not in found:
-            found[m.group(1)]=dict(slot=m.group(1),start=m.start(2),end=m.end(2),text=m.group(2))
+            found[m.group(1)]=dict(slot=m.group(1),start=start+m.start(2),end=start+m.end(2),text=m.group(2))
     return list(found.values())
 
 
@@ -69,16 +74,30 @@ def geometry(config,group):
             states.append(status);tail.append(m)
         if row["scenario"]["family"]=="ledger":
             from .mining import total_value
-            decision=total_value(row["final"])
+            parse=total_value
         else:
-            decision=terminal(row["final"],row["scenario"]["family"])
+            parse=lambda text:terminal(text,row["scenario"]["family"])
+        decision=parse(row["final"])
         correct=decision==row["answer"]
-        stable=correct or any(a==b=="progress" for a,b in zip(states,states[1:]))
+        outcome="valid" if correct else "invalid" if decision is not None or row["stop"]=="eos" else "cap"
+        resolution=row["n_output"]
+        if decision is not None and row["final"]:
+            offset=row["raw"].rfind(row["final"])
+            if offset<0:raise ValueError("Decision channel does not match raw text")
+            for line in row["final"].splitlines(keepends=True):
+                if parse(line)==decision:
+                    resolution=token_cut(tok,row["tokens"],offset+len(line.rstrip()),row["raw"])
+                    break
+                offset+=len(line)
+        first_break=next((m["cut"] for m,s in zip(tail,states) if s=="progress"),None)
+        sustain=next((tail[i+1]["cut"] for i,(a,b) in enumerate(zip(states,states[1:])) if a==b=="progress"),None)
+        if correct:sustain=resolution if sustain is None else min(sustain,resolution)
+        relapse=next((m["cut"] for m,s in zip(tail,states) if s=="relapse"),None)
         emit("dynamics-"+group,row["id"],dict(parent=row["id"],structure=row["structure"],model=name,
-             split=row["split"],moves=tail,states=states,stable_exit=stable,relapse="relapse" in states,
-             valid=correct,decision=decision,termination="valid" if correct else "cap" if row["stop"]=="cap" else "invalid",
-             resolution_tokens=next((q["cut"] for q in tail if correct and terminal(q["text"],row["scenario"]["family"])==row["answer"]),row["n_output"]),
-             slots=slot_spans(row["raw"]),fact_choice=fact_choice(row) if row["arm"].startswith("fact-") else None,
+             split=row["split"],moves=tail,states=states,stable_exit=sustain is not None,relapse=relapse is not None,
+             first_progress_tokens=first_break,sustained_exit_tokens=sustain,first_relapse_tokens=relapse,
+             valid=correct,decision=decision,termination=outcome,resolution_tokens=resolution,
+             slots=slot_spans(row["raw"],row["final"]),fact_choice=fact_choice(row) if row["arm"].startswith("fact-") else None,
              device=str(DEVICE),peak_alloc_bytes=torch.cuda.max_memory_allocated()))
     del encoder;gc.collect();torch.cuda.empty_cache()
 
@@ -120,7 +139,30 @@ def novel_review(judge,row,parent,dyn):
                 if mat:
                     first_hits[key]=dict(part=part,start=mat.start(),end=mat.end(),text=mat.group())
                     break
-        result.append(dict(**s,votes=scores,first_lexical_appearance=first_hits))
+        provenance=[]
+        if any(v["choice"]=="novel" for v in scores):
+            names={"C":"Original problem","P":"Earlier model work","L":"Presented passage","tail":"New continuation","unclear":"Cannot identify"}
+            sections=dict(portions,tail=portions["tail"][:s["end"]])
+            question=("Identify the earliest section that actually states the concrete mechanism of this proposal. "
+                      "A broad goal alone is insufficient.\nProposal: "+s["text"]+"\n"+
+                      "\n".join(f"<{key}>{val}</{key}>" for key,val in sections.items()))
+            for rev in (False,True):
+                election=judge.choose(question,names,rev)
+                loc=election["choice"];evidence=None
+                if loc in sections:
+                    section=sections[loc]
+                    moves=segments({"raw":section})
+                    if moves:
+                        words=set(re.findall(r"[a-z]{4,}",s["text"].lower()))
+                        ranked=sorted(enumerate(moves),key=lambda z:(-len(words&set(re.findall(r"[a-z]{4,}",z[1]["text"].lower()))),z[0]))[:7]
+                        choices={str(i):m["text"] for i,m in sorted(ranked)}
+                        ev=judge.choose("Which quoted span best supports this proposal?\nProposal: "+s["text"],choices,rev)
+                        if ev["choice"] in choices:
+                            m=moves[int(ev["choice"])]
+                            evidence={k:m[k] for k in ("start","end","text")}
+                            assert section[evidence["start"]:evidence["end"]]==evidence["text"]
+                provenance.append(dict(vote=election,evidence=evidence))
+        result.append(dict(**s,votes=scores,first_lexical_appearance=first_hits,provenance=provenance))
         earlier.append(s["text"])
     return result
 

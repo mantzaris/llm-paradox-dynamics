@@ -1,7 +1,8 @@
 """Registered native generations and scripted controls. The same scheduler handles confirmation."""
 import os
 import re
-from .core import ROOT, Engine, emit, restore, save_json, record_path, rows, as_json
+from functools import lru_cache
+from .core import ROOT, Engine, emit, restore, save_json, record_path, rows, as_json, digest, canonical
 from .scenarios import build, scenario, stable_seed, truth
 
 
@@ -12,8 +13,19 @@ def terminal(text, family="factorial"):
     return vals[-1] if len(set(vals)) == 1 else None
 
 
+@lru_cache(maxsize=1)
+def confirmation_schedule():
+    schedule=as_json(ROOT/"results/manifests/confirmation-schedule.json")
+    assert digest(canonical(schedule))==as_json(ROOT/"configs/frozen.json")["confirmation_schedule_sha256"]
+    return {r["id"]:r for r in schedule}
+
+
 def trial(engine,s,arm,seed,cap,thinking,sampler,group="trials",messages=None,extra=None):
     uid = f"{s['structure']}-{s['cell']}-{engine.name}-{arm}-{seed}"
+    if s["split"]=="confirmation" and group=="trials":
+        planned=confirmation_schedule()[uid]
+        if (cap, digest(s["prompt"].encode()),s["answer"])!=(planned["cap"],planned["prompt_sha256"],planned["answer"]):
+            raise ValueError("Confirmation request differs from the registered schedule")
     old = restore(group,uid)
     if old:
         return old
@@ -78,3 +90,6 @@ def run(config):
     models = os.environ.get("STUDY_MODELS","qwen,gemma").split(",")
     for m in models:
         run_set(config,split,m,shapes)
+        if split in ("confirmation","posttraining_test"):
+            from .progress import run as write_progress
+            write_progress(config)

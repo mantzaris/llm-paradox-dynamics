@@ -55,21 +55,31 @@ def run(config):
     for split,seq in (("train",train),("test",test)):
         for r in seq:
             x=e.tensor(r["prefix"])
-            hs=model(input_ids=x,attention_mask=torch.ones_like(x),output_hidden_states=True,use_cache=False,logits_to_keep=1).hidden_states
+            pooled={}
+            def capture(layer):
+                def hook(module,args,output):
+                    state=output[0] if isinstance(output,tuple) else output
+                    pooled[layer]=checked(state)[0,-8:].float().mean(0)
+                return hook
+            handles=[(model.get_input_embeddings() if j=="embedding" else model.model.layers[j-1]).register_forward_hook(capture(j)) for j in names]
+            try:
+                model(input_ids=x,attention_mask=torch.ones_like(x),use_cache=False,logits_to_keep=1)
+            finally:
+                for handle in handles:handle.remove()
+            if set(pooled)!=set(names):raise ValueError("Missing selected-layer readout")
             hists=r.get("history_ids",[])
             n=len(hists)
             # All observable covariates precede the generated outcome.
             features=torch.tensor([len(r["prefix"])/1024,n/256,len(set(hists))/max(1,n),float(r.get("sampler")=="ordinary")],device=DEVICE)
             vec=[]
             for j in names:
-                h=checked(hs[0 if j=="embedding" else j])[0,-8:].float().mean(0)
+                h=pooled[j]
                 if split=="train":
                     if r["source"] in ("natural","controlled"):positive[j].append(h)
                     elif r["source"] in ("clean","progressing"):negative[j].append(h)
                 if j!="embedding":vec.append(h@projection)
             records[split].append(dict(id=r["id"],structure=r["structure"],source=r["source"],
                     y=int(terminal(r["final"])==r["answer"]),baseline=features,hidden=torch.cat([features]+vec)))
-            del hs
     direction_by={j:direction(positive[j],negative[j]) for j in names}
     if set(r["structure"] for r in records["train"])&set(r["structure"] for r in records["test"]):
         raise ValueError("Representation split leakage")
@@ -89,7 +99,7 @@ def run(config):
         def readout():
             logits=model(input_ids=x,attention_mask=torch.ones_like(x),use_cache=False,logits_to_keep=1).logits[0,-1].float()
             scr=torch.stack([torch.logsumexp(logits[ix],0) for ix in token_options])
-            return float(scr.softmax(0)[label])
+            return scr.softmax(0)[label]
         base=readout()
         for j in names:
             mean=direction_by[j]
@@ -110,8 +120,8 @@ def run(config):
                 hook=mod.register_forward_hook(change)
                 try:val=readout()
                 finally:hook.remove()
-                amplitudes.append(dict(id=r["id"],structure=r["structure"],layer=str(j),kind=kind,baseline=base,
-                                     probability=val,delta=val-base,realized_norm=scale_measure[0]))
+                amplitudes.append(dict(id=r["id"],structure=r["structure"],layer=str(j),kind=kind,baseline=float(base),
+                                     probability=float(val),delta=float(val-base),realized_norm=scale_measure[0]))
     reduced={k:[dict(id=r["id"],structure=r["structure"],source=r["source"],y=r["y"],
                     baseline=r["baseline"].tolist(),hidden=r["hidden"].tolist()) for r in v] for k,v in records.items()}
     save_json(ROOT/"results/metrics/representation.json",dict(device=str(DEVICE),layers=layers,

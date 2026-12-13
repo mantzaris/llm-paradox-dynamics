@@ -155,12 +155,22 @@ def run(config):
                 vv=[judge.window(fixture,det,len(det["moves"])-1,"onset",r) for r in (False,True)]
                 emit("keyed-reviews",uid,dict(reviewer=model,example=example["id"],kind=example["label"],
                      expected=example["positive"],votes=vv,device=str(DEVICE),revision=judge.e.revision))
+        visited=0
         for row in rows("trials"):
             if row["split"] not in selected:
                 continue
             d=restore("detected",row["id"])
             if d:
                 judge.score_trial(row,d)
+                visited+=1
+                if visited%24==0:print("reviewed",model,visited,"native trajectories",flush=True)
+        if "discovery" in selected:
+            for thread in rows("dialogue"):
+                uid=thread["id"]+"-"+model
+                if restore("dialogue-reviews",uid):continue
+                where=thread["cross_turn_alarms"][0]["at"] if thread["cross_turn_alarms"] else len(thread["moves"])-1
+                votes=[judge.window(thread,thread,where,"onset",r) for r in (False,True)]
+                emit("dialogue-reviews",uid,dict(parent=thread["id"],reviewer=model,votes=votes,at=where,device=str(DEVICE)))
         del judge
         import gc
         gc.collect()

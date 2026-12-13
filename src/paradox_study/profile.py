@@ -1,6 +1,8 @@
 """Measure maximum-context inference, classification, actual prefix replay, and a training step."""
 import gc
 import time
+import importlib.metadata
+import sys
 import torch
 from peft import LoraConfig,get_peft_model
 from .core import ROOT,DEVICE,Engine,checked,audit_model,save_json,rows,restore,emit
@@ -10,6 +12,26 @@ from .scenarios import build,scenario
 
 def run(config):
     result={}
+    from packaging.requirements import Requirement
+    from packaging.utils import canonicalize_name
+    pending=["torch","transformers","accelerate","peft","safetensors","huggingface-hub","tokenizers","sentencepiece"]
+    versions={}
+    while pending:
+        pkg=canonicalize_name(pending.pop())
+        if pkg in versions:continue
+        try:
+            dist=importlib.metadata.distribution(pkg)
+        except importlib.metadata.PackageNotFoundError:
+            versions[pkg]="no Python distribution metadata in the supplied image"
+            continue
+        versions[pkg]=dist.version
+        for text in dist.requires or []:
+            req=Requirement(text)
+            if req.marker is None or req.marker.evaluate({"extra":""}):
+                pending.append(req.name)
+    save_json(ROOT/"results/manifests/environment.json",dict(python=sys.version.split()[0],packages=versions,
+              cuda=torch.version.cuda,cudnn=torch.backends.cudnn.version(),device=torch.cuda.get_device_name(0),
+              device_bytes=torch.cuda.get_device_properties(0).total_memory,active_precision="bfloat16"))
     s=scenario(build()[0],1,1)
     for name in ("qwen","gemma"):
         e=Engine(config,name)

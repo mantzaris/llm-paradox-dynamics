@@ -1,0 +1,28 @@
+[
+  {
+    "attempted": 2,
+    "completed": 2,
+    "eligible": 2,
+    "evidence": "results/manifests/smoke.json",
+    "invalid": 0,
+    "next": "phase 1",
+    "phase": 0,
+    "planned": 2,
+    "status": "verified",
+    "unit": "generation and automated review",
+    "unresolved": 0
+  },
+  {
+    "attempted": 352,
+    "completed": 352,
+    "eligible": 352,
+    "evidence": "results/metrics/generation-progress.json",
+    "invalid": 0,
+    "next": "phase 2",
+    "phase": 1,
+    "planned": 352,
+    "status": "verified",
+    "unit": "discovery trajectory",
+    "unresolved": 0
+  }
+]
