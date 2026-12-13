@@ -50,7 +50,7 @@ def run(config):
             return next((c for rule in rules for c in cards if c["rule"]==rule),None)
         c1=first(["median-dwell-alternating","median-dwell-literal","median-dwell-paraphrase","median-dwell-semantic-review",
                   "detector-review-disagreement","seeded-unflagged","checked-progress"])
-        c2=first(["same-scenario-productive","productive-control","checked-progress","cross-model-comparison","seeded-unflagged"])
+        c2=first(["same-scenario-productive","locally-supported-progress","productive-control","checked-progress","cross-model-comparison","seeded-unflagged"])
         if c2 and c1 and c2["parent"]==c1["parent"]:
             c2=next((c for c in cards if c["parent"]!=c1["parent"]),None)
         anatomy=[]

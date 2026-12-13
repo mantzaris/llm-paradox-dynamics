@@ -1,0 +1,21 @@
+{
+  "integrity": "No confirmation or training trajectories had been sampled. Primary four-vote agreement is retained. A cut with fewer than three moves cannot contain two returns.",
+  "local_progress_rule": "For training, confirmation, and post-training test forks, require a new checked milestone or a four-vote progress judgment at the cut, with no detector return in the last three moves and no confirmed event up to the cut. Keep the whole-parent disposition. The calibration cue pilot retains its original whole-trajectory eligibility.",
+  "method_source_hash": "010602c212de4fa0ebf31cc02144963616a226193a3940b3febf5ef15505595f",
+  "observed": {
+    "gemma": {
+      "locally_eligible": 84,
+      "ordinary": 96,
+      "unresolved": 96
+    },
+    "qwen": {
+      "locally_eligible": 50,
+      "ordinary": 96,
+      "unresolved": 96
+    }
+  },
+  "previous_design_sha256": "15558f93f524dba4ba9b463acf453679ed711441099d68d0b6a7e75579ba8f07",
+  "reason": "All ordinary discovery entry judgments were unresolved. A supported local advance supplies a comparison even when other windows in that trajectory disagree.",
+  "registered_unix": 1797202016.3376732,
+  "sensitivity": "Report forward and reverse cross-family agreement, three of four binary votes, and exact threefold lexical matches at detector alarms separately."
+}

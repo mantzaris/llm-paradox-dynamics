@@ -1,0 +1,66 @@
+[
+  {
+    "fp": 27,
+    "n": 64,
+    "positive": 24,
+    "precision_interval": [
+      0.3405299020949959,
+      0.6047669578990353
+    ],
+    "recall_interval": [
+      0.8620237953250198,
+      1
+    ],
+    "reverse": false,
+    "reviewer": "qwen",
+    "tp": 24
+  },
+  {
+    "fp": 40,
+    "n": 64,
+    "positive": 24,
+    "precision_interval": [
+      0.2666598017882464,
+      0.497496213159955
+    ],
+    "recall_interval": [
+      0.8620237953250198,
+      1
+    ],
+    "reverse": true,
+    "reviewer": "qwen",
+    "tp": 24
+  },
+  {
+    "fp": 38,
+    "n": 64,
+    "positive": 24,
+    "precision_interval": [
+      0.27584645167113864,
+      0.5115215646098165
+    ],
+    "recall_interval": [
+      0.8620237953250198,
+      1
+    ],
+    "reverse": false,
+    "reviewer": "gemma",
+    "tp": 24
+  },
+  {
+    "fp": 16,
+    "n": 64,
+    "positive": 24,
+    "precision_interval": [
+      0.445958936603462,
+      0.7365167431570809
+    ],
+    "recall_interval": [
+      0.8620237953250198,
+      1
+    ],
+    "reverse": true,
+    "reviewer": "gemma",
+    "tp": 24
+  }
+]

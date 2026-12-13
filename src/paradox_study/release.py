@@ -65,8 +65,18 @@ def run(config):
     for sp,n in expected.items():
         if slices[sp]["n"]!=n:raise ValueError(f"Scheduled trials missing in {sp}")
     frozen_ids={r["id"] for r in as_json(MAN/"confirmation-schedule.json")}
-    if {r["id"] for r in native if r["split"]=="confirmation"}!=frozen_ids:
+    confirmation=[r for r in native if r["split"]=="confirmation"]
+    if {r["id"] for r in confirmation}!=frozen_ids:
         raise ValueError("Confirmation IDs differ from registered schedule")
+    bases=sorted({r["parent_source_commit"] for r in confirmation})
+    starts=vec([record_path("trials",r["id"]).with_suffix(".sha256").stat().st_mtime-r["seconds"] for r in confirmation])
+    frozen_at=as_json(MAN/"frozen-design.json")["freeze_time_unix"]
+    if float(starts.min())<=frozen_at:raise ValueError("Unverified confirmation start")
+    save_json(MAN/"confirmation-gate.json",dict(freeze_commit=confirmation[int(starts.argmin())]["parent_source_commit"],
+              source_bases=bases,freeze_unix=frozen_at,
+              earliest_generation_started_unix=float(starts.min()),time_basis="worker completion marker minus measured decoding seconds",
+              frozen_sha256=digest((ROOT/"configs/frozen.json").read_bytes()),schedule_sha256=digest((MAN/"confirmation-schedule.json").read_bytes()),
+              verified_trajectories=len(confirmation)))
     if len(rows("reviews"))!=2*len(native):raise ValueError("Incomplete native review coverage")
     if len(rows("enriched"))!=16 or len(rows("enriched-reviews"))!=32:raise ValueError("Incomplete separate discovery enrichment")
     if len(rows("quality-forks"))!=2*len(fs):raise ValueError("Incomplete fork reviews")

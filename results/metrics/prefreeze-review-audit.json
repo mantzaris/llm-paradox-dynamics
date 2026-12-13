@@ -1,0 +1,74 @@
+[
+  {
+    "confirmed": 0,
+    "observed": 19,
+    "purpose": "first-alarm",
+    "split": "discovery",
+    "unresolved": 19,
+    "weighted_cycle_bounds": [
+      0.0,
+      1.0
+    ],
+    "weighted_mass": 19.0
+  },
+  {
+    "confirmed": 0,
+    "observed": 352,
+    "purpose": "unflagged",
+    "split": "discovery",
+    "unresolved": 349,
+    "weighted_cycle_bounds": [
+      0.0,
+      0.9888480713723432
+    ],
+    "weighted_mass": 7622.0
+  },
+  {
+    "confirmed": 1,
+    "observed": 352,
+    "purpose": "terminal-window",
+    "split": "discovery",
+    "unresolved": 344,
+    "weighted_cycle_bounds": [
+      0.002840909090909091,
+      0.9801136363636364
+    ],
+    "weighted_mass": 352.0
+  },
+  {
+    "confirmed": 0,
+    "observed": 0,
+    "purpose": "first-alarm",
+    "split": "calibration",
+    "unresolved": 0,
+    "weighted_cycle_bounds": [
+      null,
+      null
+    ],
+    "weighted_mass": 0.0
+  },
+  {
+    "confirmed": 0,
+    "observed": 32,
+    "purpose": "unflagged",
+    "split": "calibration",
+    "unresolved": 32,
+    "weighted_cycle_bounds": [
+      0.0,
+      1.0
+    ],
+    "weighted_mass": 735.0
+  },
+  {
+    "confirmed": 0,
+    "observed": 32,
+    "purpose": "terminal-window",
+    "split": "calibration",
+    "unresolved": 32,
+    "weighted_cycle_bounds": [
+      0.0,
+      1.0
+    ],
+    "weighted_mass": 32.0
+  }
+]

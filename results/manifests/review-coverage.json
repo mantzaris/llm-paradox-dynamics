@@ -1,9 +1,11 @@
 {
   "counts": {
     "calibration": {
+      "gemma": 32,
       "qwen": 32
     },
     "discovery": {
+      "gemma": 352,
       "qwen": 352
     }
   },

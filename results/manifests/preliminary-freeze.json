@@ -1,0 +1,142 @@
+{
+  "bootstrap": 4096,
+  "bootstrap_seed": 4017,
+  "case_seed": 604,
+  "clean_tolerance": 0.05,
+  "comparison_mode": "Qwen native thinking; Gemma native direct text; Qwen paired direct subset",
+  "confirmation_ordinary_draws": 1,
+  "confirmation_primary": "Qwen ordinary mixed minus neutral. Equal weight per structure.",
+  "confirmation_schedule_sha256": "ca082cf3f1e31015f73c6f28956e3faacc0f90b9c41da3e68528531903a4adde",
+  "confirmation_structures": 12,
+  "context": 4096,
+  "corroboration": "Additionally require the keyed decision and four matching evidence-backed valid outcome votes. Bound unresolved outcomes among keyed successes.",
+  "discovery": {
+    "gemma": {
+      "cap_rate": 1.0,
+      "events": 0,
+      "long_tokens": 709,
+      "n_all": 170,
+      "ordinary": 96,
+      "tps": 28.634796273612096,
+      "unresolved": 96
+    },
+    "qwen": {
+      "cap_rate": 1.0,
+      "events": 0,
+      "long_tokens": 2433,
+      "n_all": 182,
+      "ordinary": 96,
+      "tps": 38.02748538368352,
+      "unresolved": 96
+    }
+  },
+  "discovery_cap": 384,
+  "enriched_discovery": {
+    "gemma": {
+      "alarms": 0,
+      "cap": 8,
+      "events": 0,
+      "n": 8,
+      "structures": 2,
+      "unresolved": 8,
+      "valid": 0
+    },
+    "qwen": {
+      "alarms": 0,
+      "cap": 8,
+      "events": 0,
+      "n": 8,
+      "structures": 2,
+      "unresolved": 8,
+      "valid": 0
+    }
+  },
+  "equivalence_margin": 0.1,
+  "forecast": {
+    "confirmation_hours_at_cap": 2.015296697616577,
+    "discovery_calibration_measured_review_seconds": 804.7605745383189,
+    "first_run_target_hours": 8.0,
+    "fits_hours_for_21x10x2_examples": 0.41188512856315357,
+    "fork_hours_for_640_tails": 0.870674729347229,
+    "heldout_hours_for_750_tails": 0.7889030575752258,
+    "hours_elapsed_since_smoke": 1.6704839087194867,
+    "mean_discovery_shard_bytes": 2731.84375,
+    "measured_cue_generation_seconds": 91.40515834483085,
+    "mining_and_test_native_hours": 0.6282980442047119,
+    "native_horizon_candidates": [
+      1536,
+      1024,
+      768,
+      512
+    ],
+    "projected_total_hours": 6.976161176060734,
+    "rerun_and_release_reserve_hours": 0.3,
+    "review_hours_for_20000_classifications": 0.29061961003434994
+  },
+  "fork": {
+    "answer_cap": 160,
+    "fact_eligibility": "exclude if either possible holder name occurs in any retained model text",
+    "fresh": "same span-token allowance then the common answer allowance, retain early stops",
+    "matched_length_absolute_tokens": 16,
+    "matched_length_fraction": 0.15,
+    "maximum_parents_per_model": {
+      "controlled": 3,
+      "natural": 5,
+      "progressing": 5
+    },
+    "paraphrase_length_tolerance": 0.12,
+    "pre_removal": "remove a verified arithmetic move before span when its claim is absent from the remainder",
+    "reference_ideas": [
+      "ask for priorities",
+      "ask for a rule exception",
+      "choose the feasible format",
+      "acknowledge both feelings",
+      "cancel or postpone",
+      "ask for more information"
+    ],
+    "seed": 606,
+    "tails": 2,
+    "target_control_cut_tokens": 124
+  },
+  "freeze_time_unix": 1797201779.7833657,
+  "greedy_structures": 3,
+  "missing": "Explicit full scheduled worst/best bounds and paired complete-case estimate.",
+  "natural_cap": 1536,
+  "prefreeze_source_hash": "83fbe22333f97eef49d188a7fb34d79c6bc3cbed6787b55815007028c2cde58d",
+  "primary_fork": "valid DECISION by the common horizon, intact minus exact-length neutral at the first independently confirmed alarm",
+  "productive_tolerance": 0.1,
+  "representation": {
+    "layers": [
+      9,
+      27
+    ],
+    "perturb_fraction": 0.02,
+    "perturb_frames": 18,
+    "projection_dimensions": 12,
+    "readout_positions": 8,
+    "ridge_penalty": 8.0,
+    "target": "held-out keyed validity, Brier score and AUROC"
+  },
+  "review": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "onset_abs_error": 1.3333333730697632,
+    "precision": 1.0,
+    "productive_fp": 0,
+    "productive_n": 8,
+    "recall": 1.0,
+    "threshold": 0.84,
+    "tn": 40,
+    "tp": 24,
+    "window": 2
+  },
+  "shared_structures": 3,
+  "simple_cue": {
+    "gemma": "keep",
+    "qwen": "neutralcue"
+  },
+  "target_half_width": 0.1,
+  "train_cap": 384,
+  "version": 1
+}

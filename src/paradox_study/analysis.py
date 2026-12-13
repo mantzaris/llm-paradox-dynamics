@@ -57,8 +57,9 @@ def natural_table():
             stable_cut=next((mv[k]["cut"] for k in range(first+2,len(mv)) if mv[k-1]["new"] and mv[k]["new"]),None)
             if j["valid_key"]:
                 key_cut=next((m["cut"] for m in mv[first+1:] if m["channel"]=="answer" and
-                              terminal(m["text"],r["scenario"]["family"])==r["answer"]),r["n_output"])
-                stable_cut=key_cut if stable_cut is None else min(stable_cut,key_cut)
+                              terminal(m["text"],r["scenario"]["family"])==r["answer"]),None)
+                if key_cut is None and r["stop"]=="eos" and j["outcome"]=="valid":key_cut=r["n_output"]
+                if key_cut is not None:stable_cut=key_cut if stable_cut is None else min(stable_cut,key_cut)
             if stable_cut is not None:
                 relapse_cut=next((mv[k]["cut"] for k in sorted(aset) if mv[k]["cut"]>stable_cut),None)
         plain=SPECIAL.sub(" ",r["raw"])
@@ -80,6 +81,9 @@ def natural_table():
              correct=j["valid_key"],outcome=j["outcome"],seconds=r["seconds"],peak=r["peak_alloc_bytes"],
              raw_sha256=r["raw_sha256"])
         t.update(frustration=None,commitment=None,within_person=r["scenario"].get("within"),
+                 literal_return=any(all(" ".join(mv[a0["at"]-k*a0["lag"]]["text"].casefold().split())==
+                             " ".join(mv[a0["at"]]["text"].casefold().split()) for k in (1,2)) for a0 in a),
+                 forward_entry="unresolved",reverse_entry="unresolved",majority_entry="unresolved",
                  fact_position=r["scenario"].get("fact_position"))
         table.append(t)
         if d and j["status"]!="unreviewed":
@@ -87,13 +91,21 @@ def natural_table():
             for style in ("frustration","commitment"):
                 votes=[v for review in rv for v in review.get("style",{}).get(style,[])]
                 if votes:t[style]=agreed(votes)
+            alternate={"forward":[],"reverse":[],"majority":[]}
             for key,w in rv[0]["windows"].items():
                 w2=rv[1]["windows"][key]
                 v=[g["label"]["choice"] for g in w["onset"]+w2["onset"]]
+                supported=[g["label"]["choice"] if g["evidence"] else "unclear" for g in w["onset"]+w2["onset"]]
+                for rule,idx,cutoff in (("forward",(0,2),2),("reverse",(1,3),2),("majority",(0,1,2,3),3)):
+                    votes=[supported[i] for i in idx]
+                    result="no_event" if int(key)<2 else "event" if votes.count("cycle")>=cutoff else "no_event" if sum(z in ("progress","impasse") for z in votes)>=cutoff else "unresolved"
+                    alternate[rule].append(result)
                 for purpose,pi in w["purposes"].items():
                     review_stats.append(dict(id=r["id"],split=r["split"],source_model=r["model"],cut=key,purpose=purpose,pi=pi,
                         q_forward=v[0],q_reverse=v[1],g_forward=v[2],g_reverse=v[3],
                         consensus=agreed(w["onset"]+w2["onset"])))
+            for rule,outcomes in alternate.items():
+                t[rule+"_entry"]="event" if "event" in outcomes else "no_event" if outcomes and all(x=="no_event" for x in outcomes) else "unresolved"
     csvwrite("trials.csv",table);csvwrite("review-windows.csv",review_stats)
     return table,review_stats
 
@@ -175,8 +187,16 @@ def incidence(table,reviews):
                       commitment_unresolved=nsum(r["commitment"]=="unresolved" for r in group),
                       high_frustration=nsum(r["frustration"]=="high" for r in group),
                       frustration_unresolved=nsum(r["frustration"]=="unresolved" for r in group)))
+    sensitivity=[]
+    for m in MODELS:
+        for cell in CELLS:
+            g=[r for r in first_sample if r["model"]==m and r["arm"]=="ordinary" and r["cell"]==cell]
+            sensitivity.append(dict(model=m,cell=cell,n=len(g),literal_return=nsum(r["literal_return"] for r in g),
+                 corroborated_first_alarm=nsum(r["confirmed_alarm"] for r in g),
+                 votes={key:{v:nsum(r[key+"_entry"]==v for r in g) for v in ("event","no_event","unresolved")}
+                        for key in ("forward","reverse","majority")}))
     res=dict(device=str(DEVICE),cells=rows_out,contrasts=effects,audit=audit,other_conditions=extra,
-             dynamics=trajectories,social=social)
+             dynamics=trajectories,social=social,sensitivity=sensitivity)
     dialogs=[]
     for t in rows("dialogue"):
         v=[restore("dialogue-reviews",t["id"]+"-"+m) for m in MODELS]
@@ -434,7 +454,21 @@ def training():
                 status="supported" if clean["lo"]>=-.05 and progress["lo"]>=-.10 and effect["lo"]>0 else "unestablished"
             tolerances.append(dict(arm=arm,comparator=comparator,source=source,status=status,
                   clean_lower=clean["lo"],progress_lower=progress["lo"],recovery_lower=effect["lo"]))
-    res=dict(device=str(DEVICE),fits=train,contrasts=contrasts,tolerances=tolerances)
+    all_controls=[]
+    frozen=as_json(ROOT/"configs/frozen.json")
+    for arm in ("onset","supervised","combined","task-loop"):
+        comparators=("base","task-clean","task-dropout") if arm=="task-loop" else ("base","cue","placebo")
+        for source in ("natural","controlled"):
+            checks={}
+            for comparator in comparators:
+                by={r["condition"]:r for r in contrasts if r["arm"]==arm and r["control"]==comparator}
+                if not by:checks[comparator]=None;continue
+                bounds=[by[source]["lo"],by["clean"]["lo"],by["progressing"]["secondary"]["checked_progress"]["lo"]]
+                checks[comparator]=None if any(x is None for x in bounds) else (bounds[0]>0 and
+                              bounds[1]>=-frozen["clean_tolerance"] and bounds[2]>=-frozen["productive_tolerance"])
+            status="inestimable" if any(v is None for v in checks.values()) else "supported" if all(checks.values()) else "unestablished"
+            all_controls.append(dict(arm=arm,source=source,required=comparators,checks=checks,status=status))
+    res=dict(device=str(DEVICE),fits=train,contrasts=contrasts,tolerances=tolerances,all_controls=all_controls)
     save_json(DEST/"training.json",res)
     return res
 

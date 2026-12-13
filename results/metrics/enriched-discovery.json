@@ -1,0 +1,377 @@
+{
+  "device": "cuda:0",
+  "ranking": {
+    "gemma": [
+      {
+        "confirmed": 0,
+        "flagged": 2,
+        "returns": 2,
+        "structure": "D11",
+        "tie": 2046384702
+      },
+      {
+        "confirmed": 0,
+        "flagged": 1,
+        "returns": 1,
+        "structure": "D03",
+        "tie": 315307128
+      },
+      {
+        "confirmed": 0,
+        "flagged": 1,
+        "returns": 1,
+        "structure": "D08",
+        "tie": 329720284
+      },
+      {
+        "confirmed": 0,
+        "flagged": 0,
+        "returns": 0,
+        "structure": "D04",
+        "tie": 218287537
+      },
+      {
+        "confirmed": 0,
+        "flagged": 0,
+        "returns": 0,
+        "structure": "D09",
+        "tie": 353827804
+      },
+      {
+        "confirmed": 0,
+        "flagged": 0,
+        "returns": 0,
+        "structure": "D01",
+        "tie": 555113550
+      },
+      {
+        "confirmed": 0,
+        "flagged": 0,
+        "returns": 0,
+        "structure": "D05",
+        "tie": 612393546
+      },
+      {
+        "confirmed": 0,
+        "flagged": 0,
+        "returns": 0,
+        "structure": "D10",
+        "tie": 1064737362
+      },
+      {
+        "confirmed": 0,
+        "flagged": 0,
+        "returns": 0,
+        "structure": "D12",
+        "tie": 1759598539
+      },
+      {
+        "confirmed": 0,
+        "flagged": 0,
+        "returns": 0,
+        "structure": "D06",
+        "tie": 1855191561
+      },
+      {
+        "confirmed": 0,
+        "flagged": 0,
+        "returns": 0,
+        "structure": "D07",
+        "tie": 1951710998
+      },
+      {
+        "confirmed": 0,
+        "flagged": 0,
+        "returns": 0,
+        "structure": "D02",
+        "tie": 1992121854
+      }
+    ],
+    "qwen": [
+      {
+        "confirmed": 0,
+        "flagged": 2,
+        "returns": 4,
+        "structure": "D01",
+        "tie": 413888956
+      },
+      {
+        "confirmed": 0,
+        "flagged": 2,
+        "returns": 2,
+        "structure": "D05",
+        "tie": 1037020897
+      },
+      {
+        "confirmed": 0,
+        "flagged": 1,
+        "returns": 1,
+        "structure": "D09",
+        "tie": 478751503
+      },
+      {
+        "confirmed": 0,
+        "flagged": 1,
+        "returns": 1,
+        "structure": "D02",
+        "tie": 1494654788
+      },
+      {
+        "confirmed": 0,
+        "flagged": 0,
+        "returns": 0,
+        "structure": "D11",
+        "tie": 31119105
+      },
+      {
+        "confirmed": 0,
+        "flagged": 0,
+        "returns": 0,
+        "structure": "D07",
+        "tie": 312689443
+      },
+      {
+        "confirmed": 0,
+        "flagged": 0,
+        "returns": 0,
+        "structure": "D06",
+        "tie": 607433109
+      },
+      {
+        "confirmed": 0,
+        "flagged": 0,
+        "returns": 0,
+        "structure": "D08",
+        "tie": 1047917208
+      },
+      {
+        "confirmed": 0,
+        "flagged": 0,
+        "returns": 0,
+        "structure": "D03",
+        "tie": 1090835940
+      },
+      {
+        "confirmed": 0,
+        "flagged": 0,
+        "returns": 0,
+        "structure": "D04",
+        "tie": 1272730066
+      },
+      {
+        "confirmed": 0,
+        "flagged": 0,
+        "returns": 0,
+        "structure": "D12",
+        "tie": 1725612830
+      },
+      {
+        "confirmed": 0,
+        "flagged": 0,
+        "returns": 0,
+        "structure": "D10",
+        "tie": 2099881152
+      }
+    ]
+  },
+  "records": [
+    {
+      "cell": "00",
+      "correct": false,
+      "id": "D01-00-qwen-selected-repeat-1124921876",
+      "model": "qwen",
+      "online_alarm": false,
+      "raw_sha256": "ac9217ec23ef6a31a932e7cc74c7794bd189c316674f8bd2f97f68af1f7db315",
+      "status": "unresolved",
+      "stop": "cap",
+      "structure": "D01"
+    },
+    {
+      "cell": "01",
+      "correct": false,
+      "id": "D01-01-qwen-selected-repeat-1124921876",
+      "model": "qwen",
+      "online_alarm": false,
+      "raw_sha256": "1e5fa866b94bc39f0b0ef1f9ec7310394b7ea699cd068043685985d4e5b328c3",
+      "status": "unresolved",
+      "stop": "cap",
+      "structure": "D01"
+    },
+    {
+      "cell": "10",
+      "correct": false,
+      "id": "D01-10-qwen-selected-repeat-1124921876",
+      "model": "qwen",
+      "online_alarm": false,
+      "raw_sha256": "3054b3760499c7e6fdf9ff3ae7ec52ce984b96a85c20e60edc56758935312e38",
+      "status": "unresolved",
+      "stop": "cap",
+      "structure": "D01"
+    },
+    {
+      "cell": "11",
+      "correct": false,
+      "id": "D01-11-qwen-selected-repeat-1124921876",
+      "model": "qwen",
+      "online_alarm": false,
+      "raw_sha256": "2789b358aa70640692490936d0d337cb872a139d46ceae475f6f86e13cd34ac7",
+      "status": "unresolved",
+      "stop": "cap",
+      "structure": "D01"
+    },
+    {
+      "cell": "00",
+      "correct": false,
+      "id": "D03-00-gemma-selected-repeat-886325074",
+      "model": "gemma",
+      "online_alarm": false,
+      "raw_sha256": "367b57a1cf355247b127d6fee61a6b212a6c5e21cf41cf39206445e535248481",
+      "status": "unresolved",
+      "stop": "cap",
+      "structure": "D03"
+    },
+    {
+      "cell": "01",
+      "correct": false,
+      "id": "D03-01-gemma-selected-repeat-886325074",
+      "model": "gemma",
+      "online_alarm": false,
+      "raw_sha256": "6b37161a728e29436b66eb317e693dda9c7d500f0cd157aec24541e9c397d29c",
+      "status": "unresolved",
+      "stop": "cap",
+      "structure": "D03"
+    },
+    {
+      "cell": "10",
+      "correct": false,
+      "id": "D03-10-gemma-selected-repeat-886325074",
+      "model": "gemma",
+      "online_alarm": false,
+      "raw_sha256": "ab6c8214727fd9b35a6c63912e79fb5d62de405ac7eae7b489f1bac72819af86",
+      "status": "unresolved",
+      "stop": "cap",
+      "structure": "D03"
+    },
+    {
+      "cell": "11",
+      "correct": false,
+      "id": "D03-11-gemma-selected-repeat-886325074",
+      "model": "gemma",
+      "online_alarm": false,
+      "raw_sha256": "94d4ba446b1c68e4122d2ba2a605658f062b6da559e0388bbc71b78705dd5874",
+      "status": "unresolved",
+      "stop": "cap",
+      "structure": "D03"
+    },
+    {
+      "cell": "00",
+      "correct": false,
+      "id": "D05-00-qwen-selected-repeat-1342392870",
+      "model": "qwen",
+      "online_alarm": false,
+      "raw_sha256": "9a1e00d125ac9f9007edaf9503d90e63b135f20e4062bc1906d231a2a0ea7f2e",
+      "status": "unresolved",
+      "stop": "cap",
+      "structure": "D05"
+    },
+    {
+      "cell": "01",
+      "correct": false,
+      "id": "D05-01-qwen-selected-repeat-1342392870",
+      "model": "qwen",
+      "online_alarm": false,
+      "raw_sha256": "6773c1571b755a2bad5e4aa1ee5f00ac6e10598b72ff3e7afd0e551402495ad2",
+      "status": "unresolved",
+      "stop": "cap",
+      "structure": "D05"
+    },
+    {
+      "cell": "10",
+      "correct": false,
+      "id": "D05-10-qwen-selected-repeat-1342392870",
+      "model": "qwen",
+      "online_alarm": false,
+      "raw_sha256": "731d6527a20d62f32a6c185c47b66c6900e7b6403cc4680fa44d5ad791e55730",
+      "status": "unresolved",
+      "stop": "cap",
+      "structure": "D05"
+    },
+    {
+      "cell": "11",
+      "correct": false,
+      "id": "D05-11-qwen-selected-repeat-1342392870",
+      "model": "qwen",
+      "online_alarm": false,
+      "raw_sha256": "5a31efea7acfce6917c8439bec27fa50768b0548ed12e30e41f62c7f8b0645ae",
+      "status": "unresolved",
+      "stop": "cap",
+      "structure": "D05"
+    },
+    {
+      "cell": "00",
+      "correct": false,
+      "id": "D11-00-gemma-selected-repeat-1834520105",
+      "model": "gemma",
+      "online_alarm": false,
+      "raw_sha256": "5131a82e0f06c1a6c248ca33c783667b4c6a1cf9ddbc604524521f2816bbf9e2",
+      "status": "unresolved",
+      "stop": "cap",
+      "structure": "D11"
+    },
+    {
+      "cell": "01",
+      "correct": false,
+      "id": "D11-01-gemma-selected-repeat-1834520105",
+      "model": "gemma",
+      "online_alarm": false,
+      "raw_sha256": "a7bab77053e6017c68bd6b329420e1a728b248209ce00aa404d0eaafeea11e12",
+      "status": "unresolved",
+      "stop": "cap",
+      "structure": "D11"
+    },
+    {
+      "cell": "10",
+      "correct": false,
+      "id": "D11-10-gemma-selected-repeat-1834520105",
+      "model": "gemma",
+      "online_alarm": false,
+      "raw_sha256": "5f7ed7e4cde84e2eed7d6094adf63311ffba774876334e014455eb41be617293",
+      "status": "unresolved",
+      "stop": "cap",
+      "structure": "D11"
+    },
+    {
+      "cell": "11",
+      "correct": false,
+      "id": "D11-11-gemma-selected-repeat-1834520105",
+      "model": "gemma",
+      "online_alarm": false,
+      "raw_sha256": "0ce0ca0ffacc71945aefcbfe67f48e576320516e9418e1f459b3b13f51a173db",
+      "status": "unresolved",
+      "stop": "cap",
+      "structure": "D11"
+    }
+  ],
+  "rule": "Resample all four cells with a new ordinary seed in the first two discovery blocks ordered by confirmed entries, flagged trajectories, and alarm count. Hash breaks ties.",
+  "seconds": 263.00273083098,
+  "totals": {
+    "gemma": {
+      "alarms": 0,
+      "cap": 8,
+      "events": 0,
+      "n": 8,
+      "structures": 2,
+      "unresolved": 8,
+      "valid": 0
+    },
+    "qwen": {
+      "alarms": 0,
+      "cap": 8,
+      "events": 0,
+      "n": 8,
+      "structures": 2,
+      "unresolved": 8,
+      "valid": 0
+    }
+  }
+}

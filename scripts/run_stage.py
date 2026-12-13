@@ -87,7 +87,7 @@ def main():
             run("pilot",STUDY_SPLIT="calibration")
             run("detect",STUDY_DETECT_SPLITS="discovery,calibration")
             run("review",STUDY_REVIEW_SPLITS="discovery,calibration")
-            run("cues");run("freeze")
+            run("cues");run("freeze");run("readiness")
         elif s=="entry":
             run("pilot",STUDY_SPLIT="confirmation")
             run("detect",STUDY_DETECT_SPLITS="confirmation")

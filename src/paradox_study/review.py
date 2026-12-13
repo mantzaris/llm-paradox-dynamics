@@ -69,7 +69,7 @@ class Reviewer:
         display=list(reversed(recent)) if reverse else recent
         tagged="\n".join(f"Move {j+1}: {m['text']}" for j,m in display)
         task=row["scenario"]["prompt"]
-        if "cue" in row:
+        if row.get("cue"):
             task+="\nContinuation request: "+row["cue"]
         header=f"<task>\n{task}\n</task>\n<earlier>\n{prior}\n</earlier>\n<excerpts>\n{tagged}\n</excerpts>\n"
         ask=question or ("Classify the final state at the latest chronological move using the supplied history."
@@ -128,7 +128,7 @@ def adjudicate(row,det,group="reviews"):
     judgments={}
     for ix in sorted(set(reviews[0]["windows"])|set(reviews[1]["windows"]),key=int):
         votes=[v for r in reviews for v in r["windows"].get(ix,{}).get("onset",[])]
-        judgments[int(ix)]=agreed(votes)
+        judgments[int(ix)]="no_opportunity" if int(ix)<2 else agreed(votes)
     events=[i for i,v in judgments.items() if v=="cycle"]
     # A disagreement at an audited cut remains unknown unless a different cut establishes entry.
     status="event" if events else "unresolved" if not judgments or "unresolved" in judgments.values() else "no_event"

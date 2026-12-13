@@ -94,6 +94,9 @@ def run(config):
     matched=[r for r in productive if exemplar and r["structure"]==exemplar["structure"] and r["cell"]==exemplar["cell"]]
     add("same-scenario-productive",matched,seeded(matched,"matched"))
     add("productive-control",productive,seeded(productive,"productive"),note="Recurrent window with a new keyed milestone.")
+    advancing=[f for f in forks if f["arm"]=="keep" and f["source"]=="progressing" and f["depth"]=="early" and f["rep"]==0]
+    add("locally-supported-progress",advancing,seeded(advancing,"local-progress"),"parent",
+        note="A registered comparison cut exhibiting a keyed new check or four-vote progress, including globally unresolved trajectories.")
     disagreement=[r for r in natural if (r["alarm"] and not r["confirmed_alarm"]) or (not r["alarm"] and r["status"]=="event")]
     add("detector-review-disagreement",disagreement,seeded(disagreement,"unresolved"),
         note="An uncorroborated detector alarm or a four-vote cycle on an unflagged trajectory.")
@@ -167,6 +170,10 @@ def run(config):
                         "keep","neutral","condense","rollback","fresh","reframe","remove-distinction","uncued"):
                     summaries.append(paper_branch(restore("forks",x["id"])))
         qs=quote_moves(row,d,j)
+        if selection["rule"]=="locally-supported-progress":
+            ix=branch["at"]
+            qs=[dict(excerpt(row,d["moves"][i]["start"],d["moves"][i]["end"],label),move=i+1)
+                for i,label in ((ix-1,"preceding move"),(ix,"supported progress cut"))]
         src=row["scenario"];start=src["prompt"].index(src["fact_holder"])
         idx=(d["alarms"][0]["at"] if d["alarms"] else len(d["moves"])-1)
         rv=[]

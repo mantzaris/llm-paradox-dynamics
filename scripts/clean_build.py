@@ -1,6 +1,7 @@
 """Rebuild a committed release in a fresh archive and isolated network namespace."""
 import argparse
 import hashlib
+import json
 import io
 import os
 from pathlib import Path
@@ -25,6 +26,12 @@ def main():
               "scripts/restore_source.py","scripts/run_stage.py","requirements-build.txt","requirements-gpu.txt"}
     required.update("figures/"+n+".pdf" for n in ("incidence-atlas","trace-anatomy","exit-routes","passage-value","fact-swap","training-transfer","review-calibration","pilot-monitor"))
     if required-tracked:raise ValueError(f"Missing required tracked artifacts {sorted(required-tracked)}")
+    gate=json.loads((ROOT/"results/manifests/confirmation-gate.json").read_bytes())
+    for base in gate["source_bases"]:
+        subprocess.run(["git","merge-base","--is-ancestor",base,commit],cwd=ROOT,check=True)
+        for path,field in (("configs/frozen.json","frozen_sha256"),("results/manifests/confirmation-schedule.json","schedule_sha256")):
+            registered=subprocess.check_output(["git","show",base+":"+path],cwd=ROOT)
+            if hashlib.sha256(registered).hexdigest()!=gate[field]:raise ValueError("Confirmation gate hash "+path)
     with tempfile.TemporaryDirectory() as tmp:
         base=Path(tmp);project=base/"tree";project.mkdir()
         data=subprocess.check_output(["git","archive","--format=tar",commit],cwd=ROOT)

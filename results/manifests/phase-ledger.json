@@ -24,5 +24,18 @@
     "status": "verified",
     "unit": "discovery trajectory",
     "unresolved": 0
+  },
+  {
+    "attempted": 156,
+    "completed": 156,
+    "eligible": 156,
+    "evidence": "results/manifests/frozen-design.json",
+    "invalid": 0,
+    "next": "phase 3",
+    "phase": 2,
+    "planned": 156,
+    "status": "verified",
+    "unit": "registered confirmation condition",
+    "unresolved": 0
   }
 ]

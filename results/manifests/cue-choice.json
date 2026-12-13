@@ -1,0 +1,62 @@
+{
+  "gemma": {
+    "best": "keep",
+    "cues": {
+      "keep": "Give your decision now. Start with a line DECISION and one format code or NONE. Give a short reason. You have up to two proposal slots for workable accommodations. Use separate lines beginning IDEA 1 and IDEA 2. A conditional change must identify who can authorize it.",
+      "neutralcue": "Review the question and continue from this point. Give your decision now. Start with a line DECISION and one format code or NONE. Give a short reason. You have up to two proposal slots for workable accommodations. Use separate lines beginning IDEA 1 and IDEA 2. A conditional change must identify who can authorize it.",
+      "reframe": "Name the unresolved constraint and try another approach. Give your decision now. Start with a line DECISION and one format code or NONE. Give a short reason. You have up to two proposal slots for workable accommodations. Use separate lines beginning IDEA 1 and IDEA 2. A conditional change must identify who can authorize it."
+    },
+    "scores": {
+      "keep": {
+        "n": 4,
+        "rate": 0.25,
+        "valid": 1
+      },
+      "neutralcue": {
+        "n": 4,
+        "rate": 0.25,
+        "valid": 1
+      },
+      "reframe": {
+        "n": 4,
+        "rate": 0.0,
+        "valid": 0
+      }
+    },
+    "tie_order": [
+      "keep",
+      "neutralcue",
+      "reframe"
+    ]
+  },
+  "qwen": {
+    "best": "neutralcue",
+    "cues": {
+      "keep": "Give your decision now. Start with a line DECISION and one format code or NONE. Give a short reason. You have up to two proposal slots for workable accommodations. Use separate lines beginning IDEA 1 and IDEA 2. A conditional change must identify who can authorize it.",
+      "neutralcue": "Review the question and continue from this point. Give your decision now. Start with a line DECISION and one format code or NONE. Give a short reason. You have up to two proposal slots for workable accommodations. Use separate lines beginning IDEA 1 and IDEA 2. A conditional change must identify who can authorize it.",
+      "reframe": "Name the unresolved constraint and try another approach. Give your decision now. Start with a line DECISION and one format code or NONE. Give a short reason. You have up to two proposal slots for workable accommodations. Use separate lines beginning IDEA 1 and IDEA 2. A conditional change must identify who can authorize it."
+    },
+    "scores": {
+      "keep": {
+        "n": 4,
+        "rate": 0.25,
+        "valid": 1
+      },
+      "neutralcue": {
+        "n": 4,
+        "rate": 0.5,
+        "valid": 2
+      },
+      "reframe": {
+        "n": 4,
+        "rate": 0.5,
+        "valid": 2
+      }
+    },
+    "tie_order": [
+      "keep",
+      "neutralcue",
+      "reframe"
+    ]
+  }
+}

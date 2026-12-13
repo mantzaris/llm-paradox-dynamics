@@ -1,0 +1,22 @@
+{
+  "pilot-monitor": {
+    "additional_inputs": [
+      {
+        "path": "results/manifests/smoke.json",
+        "sha256": "9306a023d384b2ead79c9e0c16fdaf97d708f21bab66ba067dc225697a4b0fcb"
+      },
+      {
+        "path": "results/manifests/device-profile.json",
+        "sha256": "4b4db77324e03a4232cf803cfbe69e8dde76c4a18409cfc09a484995cdac96e1"
+      }
+    ],
+    "figure": "figures/pilot-monitor.pdf",
+    "input": "results/metrics/generation-progress.json",
+    "sha256": "a866a8ecd989731f52c65eafa5e865ed9ca88e61ef9269705bb5f2990f6c1f9c"
+  },
+  "review-calibration": {
+    "figure": "figures/review-calibration.pdf",
+    "input": "results/figure_data/calibration.json",
+    "sha256": "d856f92f4ec7dd316226bcb7858c0fe219cd69456bf44fe04e11c0b241092725"
+  }
+}

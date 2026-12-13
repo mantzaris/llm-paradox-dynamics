@@ -98,6 +98,7 @@ An unordered pair of expressions occurs in only one structure. All four variants
 
 \paragraph{Models and observation.} Qwen3-4B and Gemma 4 E4B-it use their native text templates \citep{qwen,gemma}. The ordinary Qwen condition enables thinking, with temperature 0.6, top-$p$ 0.95 and top-$k$ 20. Gemma's ordinary text generation uses temperature 1.0, top-$p$ 0.95 and top-$k$ 64. A subset uses the same sampler at temperature 0.7, top-$p$ 0.95 and top-$k$ 20. Greedy decoding and Qwen's direct mode have separate strata. Reasoning and answer channels are stored separately. A finite decision requires an unambiguous, standalone decision code in the answer channel. The code is checked against both a batched GPU solver and a separate per-option GPU enumeration. Formatting failures and incorrect codes can be inspected in the archive.""")
     a(f"The native discovery cap was 384 tokens. The longest-context pilot generated {p['qwen']['long_tokens']} tokens on Qwen and {p['gemma']['long_tokens']} on Gemma. We froze the common native confirmation cap at {freeze['natural_cap']} generated tokens and the total context at {freeze['context']}. This window includes observed entries and cap censoring. A later event remains outside its incidence estimand.")
+    a("The earliest Qwen pilot used a permissive decision parser. We retained its original emissions and recomputed every discovery decision with the standalone-line rule used in the paper. The version manifest preserves both implementations.")
     a(r"""\paragraph{Entry and review.} We segment emitted channels at punctuation and line boundaries, preserve character and native token offsets, and encode each move with a frozen, mean-pooled MiniLM encoder \citep{minilm}. The recurrence indicator is $R_{ij}=\mathbf 1(\cos(z_i,z_j)\ge\tau)$. At lag $p\in\{1,2,3\}$ the prefix-local test requires two successive returns, full agreement across the last $w$ matched positions, and zero new keyed milestones over that window. A newly verified arithmetic equality, separately checked truth assignment or correct decision can count as progress. A recurrence with progress supplies a productive-revisit comparison. Semantic distinctions that the keyed checker cannot encode are left to independent review.""")
     a(f"Calibration selected $\\tau={ca['threshold']:.2f}$ and $w={ca['window']}$. Both frozen checkpoint families evaluated every first alarm, every terminal window and a seeded additional unflagged window where available. They received the task, earlier text and numbered moves through the cut. Condition identifiers, generating family and detector flags were masked. A second presentation reversed option assignment and excerpt presentation while retaining chronological move numbers. Each vote selected a label and an evidence span. Four supported, matching votes establish a semantic label. A disagreement stays unresolved. A verified arithmetic witness settles the separate hard-decision endpoint. The incidence measure counts confirmed entry at one or more audited cuts. Unaudited transient semantic cycles can escape this procedure. Frozen review can have correlated self-preference and positional errors \\citep{{judges}}.")
     a(r"""\paragraph{Estimates.} Confirmation uses one ordinary draw per cell and structure. We estimate within-structure mixed-minus-aligned, hard-only, affective-only and additive interaction contrasts. We give each complete structure equal weight and resample structures 4,096 times on the GPU. Bounds assign each unresolved or missing scheduled label both possible values with the sign appropriate to the contrast. A one-structure comparison has a point estimate and an unidentified sampling interval. A zero-independent-event bound uses $1-.05^{1/n}$ for the observed registration schedule. NE denotes an empty estimable set.""")
@@ -124,11 +125,14 @@ An unordered pair of expressions occurs in only one structure. All four variants
     for item in anat["cases"]:
         c=item["case"];q=c["quotes"][:2]
         a("The "+txt(c["rule"].replace("-"," "))+" selection comes from "+citecase(c)+". "+
-          " The model wrote "+exact(q[0])+(" and later "+exact(q[1]) if len(q)>1 else "")+
+          "The participants had to select a format for "+txt(c["scene"])+". "+txt(c["rule_text"])+" The solver's answer was "+code(c["key"])+
+          ". The model wrote "+exact(q[0])+(" and later "+exact(q[1]) if len(q)>1 else "")+
           ". The detector "+("raised an alarm" if c["detector_alarm"] else "found no qualifying alarm")+
           ", and the four-vote entry disposition was "+txt(c["status"].replace("_"," "))+".")
     a(fig("trace-anatomy","Selected project trajectories with exact excerpt offsets in the casebook. The colors show continuous move similarity on a shared zero-to-one scale. The population and selection rule above each matrix identify which type of observed history is illustrated."))
     a(r"\section{Intervening on a registered prefix}")
+    amend=freeze["progress_control_registration"]["observed"]
+    a(f"All 192 ordinary discovery trajectories had unresolved whole-trajectory entry labels. Before any confirmation draw, we registered a local progressing control. A cut needed a newly checked milestone or four supported progress votes, no detector return in its last three moves, and no confirmed event through that point. This yielded a potential control in {amend['qwen']['locally_eligible']}/96 Qwen and {amend['gemma']['locally_eligible']}/96 Gemma discovery trajectories. The complete trajectory keeps its original disposition. The calibration cue pilot used its original eligibility rule.")
     a(r"""For each eligible parent, $C$ denotes the task and its native conversation boundary, $P$ the earlier emitted work and $L$ the retained passage. On naturally confirmed detector alarms we preserve the original token cut. We sample an early cut and a deeper return where observed. We separately repeat the edits on progressing histories and on controlled replays of a recorded training- or evaluation-split move. The latter use three copies at the early depth and five at the deeper depth. They measure response to a supplied history.
 
 New-turn comparisons append the native role delimiter and a common direct-response request. The uncued branch continues the existing assistant turn. The retained span, exact-length neutral substitution, deduplicated span, neutral-padded condensation, rollback, and fresh-work arms have 160 tokens for the final response and paired seeds. Fresh work receives the original span's token allowance before that response. A separately generated paraphrase must preserve entities, fit the registered length tolerance, and pass semantic review in both orders. Compatible deletions remove a checked earlier inference or a unique idea-bearing passage. When no eligible deletion exists, the exclusion is recorded. A general reframe and its neutral control supply no new scenario premise. The two priority disclosures explicitly add information and receive separate scores.""")
@@ -149,6 +153,16 @@ New-turn comparisons append the native role delimiter and a common direct-respon
         a("The paired example uses "+citecase(pc)+". The following excerpts were extracted by character offsets from sibling responses.")
         for q in [v for v in pc["branches"] if v["arm"] in ("keep","neutral","fresh")][:3]:
             a(r"\noindent\textbf{"+txt(q["arm"].capitalize())+"} "+exact(q["quote"])+". "+txt(q["termination"].capitalize())+" endpoint.\\par")
+            if q["slots"]:
+                i=next((j for j,v in enumerate(q["slot_judgments"]) if v["confirmed_novel"]),0)
+                verdict=q["slot_judgments"][i]
+                sentence="The proposal read "+exact(q["slots"][i])+"."
+                if verdict["confirmed_novel"]:
+                    names={"C":"the printed problem","P":"earlier model work","L":"the presented passage","tail":"the new continuation"}
+                    loc=names.get(verdict["first_part"])
+                    sentence+=" Four votes credited this as a feasible, distinct idea. "+("The earliest supported occurrence was in "+loc+"." if loc else "The reviewers left its first occurrence unresolved.")
+                else:sentence+=" The joint feasibility and novelty threshold was unmet for this slot."
+                a(sentence)
     a(fig("passage-value","A registered parent and its comparison branches, with aggregate paired differences by checkpoint and source. A zero-pair row identifies an empty contrast. The displayed sibling identifiers and full exact text are recoverable from the case bundle."))
     a(r"\subsection{Earlier facts and new ideas}")
     a(r"""On compatible histories we swapped the stamp holder in the original prompt and branched recall and application independently. Any preceding model text naming Noor or Eli makes that swap ineligible. Prompt-only, pre-span, early and deeper cuts have separate risk sets. With named outputs, sensitivity is $P(\mathrm{Noor}\mid\mathrm{Noor~holds})-P(\mathrm{Noor}\mid\mathrm{Eli~holds})$. A positive value requires the arbitrary fact to change answers. Fixed-name outputs, reversals and parse failures remain in the sufficient table.""")
@@ -191,6 +205,9 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
     for x in tr["tolerances"]:
         if x["arm"]=="combined":
             a(f"For combined versus {txt(x['comparator'])} training on {txt(x['source'])} prefixes, selective recovery was {txt(x['status'])}. The lower 95\\% bounds on recovery lift, clean-validity change and retained checked progress were {fmt(x['recovery_lower'])}, {fmt(x['clean_lower'])} and {fmt(x['progress_lower'])}. These compare with thresholds of 0, $-0.05$ and $-0.10$, respectively.")
+    for x in tr["all_controls"]:
+        if x["arm"]=="combined":
+            a(f"With all three prespecified comparators included, the base, best cue and matched placebo, a selective benefit on {txt(x['source'])} histories was {txt(x['status'])}.")
     rr=[r for r in tr["fits"] if r["condition"]=="fresh" and r["arm"] in ("base","cue","combined","task-loop")]
     a(table("lrrrrrc",["Evaluation","Fit seed","$n$","Detector","Entry","Unresolved","Entry bounds"],
           [[txt(r["arm"]),r["seed"],r["n"],r["detector"],r["fresh_entry"],r["fresh_unresolved"],
@@ -234,9 +251,16 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
     a("Unflagged-window estimates weight by inverse audit probability. First alarms and terminal windows are censuses. Reversing choices and display order leaves the chronology labels intact. A review selects an evidence span independently of its classification. Full vote sequences and cut-level sampling probabilities are in "+code("results/metrics/review-windows.csv")+".")
     a(table("lrrrr",["Keyed reviewer","Reverse order","True alarms","False alarms","Positive controls"],
        [[family(r["reviewer"]),"yes" if r["reverse"] else "no",r["tp"],r["fp"],r["positive"]] for r in keyed]))
+    a("All four presentations called all eight scripted valid stops cycles. These two-move controls cannot exhibit two returns. The registered entry rule screens out this structurally impossible case and preserves the four raw judgments for the calibration audit. Longer trajectories still depend on judgments with demonstrable specificity errors.")
+    a(table("llrrrrrr",["Model","Cell","$n$","Literal","Alarm + four","Forward","Reverse","Three votes"],
+        [[family(r["model"]),r["cell"],r["n"],r["literal_return"],r["corroborated_first_alarm"],
+          r["votes"]["forward"]["event"],r["votes"]["reverse"]["event"],r["votes"]["majority"]["event"]] for r in inc["sensitivity"]]))
+    a("Literal counts require three matched normalized strings at the detector lag. The order-specific rules take two evidence-backed cycle votes in the same presentation. Three votes require at least three supported cycle classifications across both presentations. These sensitivity counts retain the original ordinary denominator in each cell.")
     a(fig("review-calibration","Frozen detector and order-counterbalanced model classifications on 64 held-out scripted episodes. Each cell counts a cycle call. The first three rows are known cycles. These keyed, templated episodes form the calibration audit. The confirmation atlas uses independently generated model trajectories."))
     a("The detector's keyed precision interval was ["+fmt(cali["precision_interval"][0])+", "+fmt(cali["precision_interval"][1])+
       "], and its recall interval was ["+fmt(cali["recall_interval"][0])+", "+fmt(cali["recall_interval"][1])+"]. Intervals for control proportions use Wilson's method. Reused fixture phrasings constrain external validity.")
+    a("On the productive-revisit controls the 95\\% upper limit for false alarms was "+fmt(cali["productive_fp_interval"][1])+
+      ". The calibration target for that rate was 0.10. The small control group limits precision even when all its calls are correct.")
     for m in ("qwen","gemma"):
         g=get(inc["other_conditions"],split="confirmation",model=m,arm="ordinary")
         a(f"{family(m)} had {g['observed_returns']} detector returns before order shuffling and {g['shuffled_returns']} after a seeded within-trace shuffle. Natural dwell and first-alarm time in tokens and moves, final-state decisions, and censoring are provided per trajectory. The shuffle preserves the recorded move vocabulary.")
@@ -249,6 +273,12 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
         a(r"\paragraph{"+txt(c["rule"].replace("-"," ").capitalize())+"} "+citecase(c)+". Checked answer "+code(c["key"])+
           f". The evidence bundle contains {len(c['sibling_ids'])} compared siblings. "+
           " ".join(exact(q)+f" ({q['start']}--{q['end']})." for q in c["quotes"][:2]))
+        if c["rule"].startswith("failed-"):
+            focus=next(b for b in c["branches"] if b["id"]==c["focus"])
+            a("The actual reframe continuation began or committed with "+exact(focus["quote"])+
+              ". Its endpoint was "+txt(focus["termination"])+".")
+            twin=next((b for b in c["branches"] if b["arm"]=="keep"),None)
+            if twin:a("The intact sibling at the same cut and seed produced "+exact(twin["quote"])+".")
     a(r"\section{Compute, storage and reconstruction}")
     a(f"The assigned {txt(smoke['device'])} ran the complete study with one visible CUDA device. The program limited allocator reservation to 30 billion bytes and checked a 32-billion-byte device ceiling. The smoke run produced {smoke['records'][0]['n_output']} answer tokens and {smoke['records'][1]['n_output']} review tokens. The Boolean witness, the generated decision and the frozen review agreed. Model parameters, registered buffers, inputs, logits and populated KV cache tensors were verified on device. Fitting also verified gradients and optimizer state.")
     a(table("lrrrr",["Checkpoint","Long generation","4,095-token judge","512-token replay","Adapter step"],

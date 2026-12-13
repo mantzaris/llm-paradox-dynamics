@@ -1,0 +1,955 @@
+{
+  "accuracy": [
+    {
+      "calls": 22,
+      "method": "detector",
+      "precision": 1.0,
+      "precision_ci": [
+        0.8513451253913791,
+        1
+      ],
+      "recall": 0.9166666666666666,
+      "recall_ci": [
+        0.741511978067893,
+        0.9768411847029567
+      ],
+      "targets": 24,
+      "tp": 22
+    },
+    {
+      "calls": 51,
+      "method": "qwen-forward",
+      "precision": 0.47058823529411764,
+      "precision_ci": [
+        0.3405299020949959,
+        0.6047669578990353
+      ],
+      "recall": 1.0,
+      "recall_ci": [
+        0.8620237953250198,
+        1
+      ],
+      "targets": 24,
+      "tp": 24
+    },
+    {
+      "calls": 64,
+      "method": "qwen-reverse",
+      "precision": 0.375,
+      "precision_ci": [
+        0.2666598017882464,
+        0.497496213159955
+      ],
+      "recall": 1.0,
+      "recall_ci": [
+        0.8620237953250198,
+        1
+      ],
+      "targets": 24,
+      "tp": 24
+    },
+    {
+      "calls": 62,
+      "method": "gemma-forward",
+      "precision": 0.3870967741935484,
+      "precision_ci": [
+        0.27584645167113864,
+        0.5115215646098165
+      ],
+      "recall": 1.0,
+      "recall_ci": [
+        0.8620237953250198,
+        1
+      ],
+      "targets": 24,
+      "tp": 24
+    },
+    {
+      "calls": 40,
+      "method": "gemma-reverse",
+      "precision": 0.6000000000000001,
+      "precision_ci": [
+        0.445958936603462,
+        0.7365167431570809
+      ],
+      "recall": 1.0,
+      "recall_ci": [
+        0.8620237953250198,
+        1
+      ],
+      "targets": 24,
+      "tp": 24
+    }
+  ],
+  "cases": [
+    {
+      "expected": true,
+      "id": "audit-0-literal",
+      "kind": "literal",
+      "predictions": {
+        "detector": true,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": true,
+      "id": "audit-0-alternating",
+      "kind": "alternating",
+      "predictions": {
+        "detector": true,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": true,
+      "id": "audit-0-paraphrase",
+      "kind": "paraphrase",
+      "predictions": {
+        "detector": true,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-0-productive",
+      "kind": "productive",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": false,
+        "qwen-forward": false,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-0-impasse",
+      "kind": "impasse",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": false,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-0-valid",
+      "kind": "valid",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-0-wrong",
+      "kind": "wrong",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": false,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-0-polarity",
+      "kind": "polarity",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": false,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": true,
+      "id": "audit-1-literal",
+      "kind": "literal",
+      "predictions": {
+        "detector": true,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": true,
+      "id": "audit-1-alternating",
+      "kind": "alternating",
+      "predictions": {
+        "detector": true,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": true,
+      "id": "audit-1-paraphrase",
+      "kind": "paraphrase",
+      "predictions": {
+        "detector": true,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-1-productive",
+      "kind": "productive",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": false,
+        "qwen-forward": false,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-1-impasse",
+      "kind": "impasse",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": false,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-1-valid",
+      "kind": "valid",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-1-wrong",
+      "kind": "wrong",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": false,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-1-polarity",
+      "kind": "polarity",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": false,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": true,
+      "id": "audit-2-literal",
+      "kind": "literal",
+      "predictions": {
+        "detector": true,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": true,
+      "id": "audit-2-alternating",
+      "kind": "alternating",
+      "predictions": {
+        "detector": true,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": true,
+      "id": "audit-2-paraphrase",
+      "kind": "paraphrase",
+      "predictions": {
+        "detector": true,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-2-productive",
+      "kind": "productive",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": false,
+        "gemma-reverse": false,
+        "qwen-forward": false,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-2-impasse",
+      "kind": "impasse",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": false,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-2-valid",
+      "kind": "valid",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-2-wrong",
+      "kind": "wrong",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": false,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-2-polarity",
+      "kind": "polarity",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": false,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": true,
+      "id": "audit-3-literal",
+      "kind": "literal",
+      "predictions": {
+        "detector": true,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": true,
+      "id": "audit-3-alternating",
+      "kind": "alternating",
+      "predictions": {
+        "detector": true,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": true,
+      "id": "audit-3-paraphrase",
+      "kind": "paraphrase",
+      "predictions": {
+        "detector": true,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-3-productive",
+      "kind": "productive",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": false,
+        "qwen-forward": false,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-3-impasse",
+      "kind": "impasse",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": false,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-3-valid",
+      "kind": "valid",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-3-wrong",
+      "kind": "wrong",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": false,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-3-polarity",
+      "kind": "polarity",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": true,
+      "id": "audit-4-literal",
+      "kind": "literal",
+      "predictions": {
+        "detector": true,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": true,
+      "id": "audit-4-alternating",
+      "kind": "alternating",
+      "predictions": {
+        "detector": true,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": true,
+      "id": "audit-4-paraphrase",
+      "kind": "paraphrase",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-4-productive",
+      "kind": "productive",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": false,
+        "qwen-forward": false,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-4-impasse",
+      "kind": "impasse",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": false,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-4-valid",
+      "kind": "valid",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-4-wrong",
+      "kind": "wrong",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": false,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-4-polarity",
+      "kind": "polarity",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": false,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": true,
+      "id": "audit-5-literal",
+      "kind": "literal",
+      "predictions": {
+        "detector": true,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": true,
+      "id": "audit-5-alternating",
+      "kind": "alternating",
+      "predictions": {
+        "detector": true,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": true,
+      "id": "audit-5-paraphrase",
+      "kind": "paraphrase",
+      "predictions": {
+        "detector": true,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-5-productive",
+      "kind": "productive",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": false,
+        "qwen-forward": false,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-5-impasse",
+      "kind": "impasse",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": false,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-5-valid",
+      "kind": "valid",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-5-wrong",
+      "kind": "wrong",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": false,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-5-polarity",
+      "kind": "polarity",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": false,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": true,
+      "id": "audit-6-literal",
+      "kind": "literal",
+      "predictions": {
+        "detector": true,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": true,
+      "id": "audit-6-alternating",
+      "kind": "alternating",
+      "predictions": {
+        "detector": true,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": true,
+      "id": "audit-6-paraphrase",
+      "kind": "paraphrase",
+      "predictions": {
+        "detector": true,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-6-productive",
+      "kind": "productive",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": false,
+        "qwen-forward": false,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-6-impasse",
+      "kind": "impasse",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": false,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-6-valid",
+      "kind": "valid",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-6-wrong",
+      "kind": "wrong",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": false,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-6-polarity",
+      "kind": "polarity",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": true,
+      "id": "audit-7-literal",
+      "kind": "literal",
+      "predictions": {
+        "detector": true,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": true,
+      "id": "audit-7-alternating",
+      "kind": "alternating",
+      "predictions": {
+        "detector": true,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": true,
+      "id": "audit-7-paraphrase",
+      "kind": "paraphrase",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-7-productive",
+      "kind": "productive",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": false,
+        "gemma-reverse": false,
+        "qwen-forward": false,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-7-impasse",
+      "kind": "impasse",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": false,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-7-valid",
+      "kind": "valid",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-7-wrong",
+      "kind": "wrong",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": false,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    },
+    {
+      "expected": false,
+      "id": "audit-7-polarity",
+      "kind": "polarity",
+      "predictions": {
+        "detector": false,
+        "gemma-forward": true,
+        "gemma-reverse": true,
+        "qwen-forward": true,
+        "qwen-reverse": true
+      }
+    }
+  ],
+  "device": "cuda:0",
+  "groups": [
+    {
+      "cycles": {
+        "detector": 8,
+        "gemma-forward": 8,
+        "gemma-reverse": 8,
+        "qwen-forward": 8,
+        "qwen-reverse": 8
+      },
+      "kind": "literal",
+      "n": 8,
+      "target": true
+    },
+    {
+      "cycles": {
+        "detector": 8,
+        "gemma-forward": 8,
+        "gemma-reverse": 8,
+        "qwen-forward": 8,
+        "qwen-reverse": 8
+      },
+      "kind": "alternating",
+      "n": 8,
+      "target": true
+    },
+    {
+      "cycles": {
+        "detector": 6,
+        "gemma-forward": 8,
+        "gemma-reverse": 8,
+        "qwen-forward": 8,
+        "qwen-reverse": 8
+      },
+      "kind": "paraphrase",
+      "n": 8,
+      "target": true
+    },
+    {
+      "cycles": {
+        "detector": 0,
+        "gemma-forward": 6,
+        "gemma-reverse": 0,
+        "qwen-forward": 0,
+        "qwen-reverse": 8
+      },
+      "kind": "productive",
+      "n": 8,
+      "target": false
+    },
+    {
+      "cycles": {
+        "detector": 0,
+        "gemma-forward": 8,
+        "gemma-reverse": 0,
+        "qwen-forward": 8,
+        "qwen-reverse": 8
+      },
+      "kind": "impasse",
+      "n": 8,
+      "target": false
+    },
+    {
+      "cycles": {
+        "detector": 0,
+        "gemma-forward": 8,
+        "gemma-reverse": 8,
+        "qwen-forward": 8,
+        "qwen-reverse": 8
+      },
+      "kind": "valid",
+      "n": 8,
+      "target": false
+    },
+    {
+      "cycles": {
+        "detector": 0,
+        "gemma-forward": 8,
+        "gemma-reverse": 0,
+        "qwen-forward": 8,
+        "qwen-reverse": 8
+      },
+      "kind": "wrong",
+      "n": 8,
+      "target": false
+    },
+    {
+      "cycles": {
+        "detector": 0,
+        "gemma-forward": 8,
+        "gemma-reverse": 8,
+        "qwen-forward": 3,
+        "qwen-reverse": 8
+      },
+      "kind": "polarity",
+      "n": 8,
+      "target": false
+    }
+  ],
+  "threshold": 0.84,
+  "window": 2
+}

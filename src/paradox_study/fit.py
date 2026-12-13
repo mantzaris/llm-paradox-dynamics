@@ -67,12 +67,15 @@ def train_one(config,bundle,arm,seed):
             raise ValueError("Fit artifact checksum mismatch")
         return old
     task,clean,on,inside=recipes(bundle)
-    needed=(not clean or (arm.startswith("task-") and not task) or
+    taskarm=arm.startswith("task-")
+    deep_positive=[ref for ref in bundle["positive"] if (item:=restore(*ref))["depth"]=="deep" and item["source"] in ("natural","controlled")]
+    supervised_pool=[p["chosen"] for p in inside] if inside else deep_positive
+    needed=((not task if taskarm else not clean) or
             (arm in ("onset","combined","task-loop") and not on) or
-            (arm in ("combined","task-loop","supervised") and not inside))
+            (arm in ("combined","task-loop") and not inside) or (arm=="supervised" and not deep_positive))
     if needed:
         return emit("fit",uid,dict(arm=arm,seed=seed,status="inestimable",reason="no eligible examples in required stratum",
-                    counts={"clean":len(clean),"task":len(task),"onset":len(on),"inside":len(inside)}))
+                    counts={"clean":len(clean),"task":len(task),"onset":len(on),"inside":len(inside),"deep_positive":len(deep_positive)}))
     e=Engine(config,"qwen")
     torch.manual_seed(seed)
     count=e.model.config.num_hidden_layers
@@ -85,7 +88,7 @@ def train_one(config,bundle,arm,seed):
     audit_model(model)
     params=[p for p in model.parameters() if p.requires_grad]
     optim=torch.optim.AdamW(params,lr=TRAIN["lr"],fused=True)
-    taskarm=arm.startswith("task-")
+    rehearsal=clean if clean else task
     losses=[];samples=[]
     k=TRAIN["positions_per_continuation"]
     def example(xs,idx):
@@ -103,11 +106,10 @@ def train_one(config,bundle,arm,seed):
             cleanref=example(task if taskarm else clean,i)
             cl=-lp(cleanref)/k
             if arm in ("placebo","task-clean","task-dropout"):
-                ref1=example(clean,2*i+1);ref2=example(clean,2*i+2)
+                ref1=example(rehearsal,2*i+1);ref2=example(rehearsal,2*i+2)
                 term=-(lp(ref1)+lp(ref2))/(2*k)
             elif arm=="supervised":
-                pair=example(inside,i)
-                ref1=pair["chosen"];ref2=example(inside,i+1)["chosen"]
+                ref1=example(supervised_pool,i);ref2=example(supervised_pool,i+1)
                 term=-(lp(ref1)+lp(ref2))/(2*k)
             else:
                 pool=on if arm=="onset" or i%2==0 else inside
@@ -147,6 +149,8 @@ def train_one(config,bundle,arm,seed):
              base_revision=e.revision,device=str(DEVICE),precision="BF16 base / FP32 trainable LoRA",
              seconds=elapsed,peak_alloc_bytes=torch.cuda.max_memory_allocated(),peak_reserved_bytes=torch.cuda.max_memory_reserved(),
              parameters=sum(p.numel() for p in params),steps=TRAIN["steps"],sampled_target_positions=len(samples)*3*k,
+             deep_positive_candidates=len(deep_positive),rehearsal_pool="clean project tails" if clean else "disjoint ledger examples",
+             supervised_source="matched inside preferences" if inside else "independently accepted deep positives",
              reference_positions=k,samples=samples,losses=losses))
     if arm==TRAIN["release_arm"] and seed==TRAIN["release_seed"]:
         dest=ROOT/"results/adapters"/uid;dest.mkdir(parents=True,exist_ok=True)

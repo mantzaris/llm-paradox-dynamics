@@ -110,6 +110,14 @@ def material(e,row,d,at,begin,source,depth):
                 L=e.decode(span),source_sha256=row["raw_sha256"])
 
 
+def progressing_cuts(d,info):
+    alarms={a["at"] for a in d["alarms"]}
+    positive=[i for i,v in info["judgments"].items() if v=="cycle"]
+    return [i for i,m in enumerate(d["moves"]) if i>=2 and
+            not any(j in alarms for j in range(i-2,i+1)) and not any(j<=i for j in positive) and
+            (m["new"] or info["judgments"].get(i)=="progress")]
+
+
 def selected(split,model,limits=None):
     limits=limits or DESIGN["maximum_parents_per_model"]
     natural=[]; progress=[]; controls=[]
@@ -125,8 +133,10 @@ def selected(split,model,limits=None):
         item=(row,d,info)
         if info["confirmed_detector"]:
             natural.append(item)
-        elif info["status"]=="no_event" and (info["valid_key"] or "progress" in info["judgments"].values() or any(m["new"] for m in d["moves"])):
-            progress.append(item)
+        elif split=="calibration":
+            if info["status"]=="no_event" and (info["valid_key"] or "progress" in info["judgments"].values() or any(m["new"] for m in d["moves"])):
+                progress.append(item)
+        elif progressing_cuts(d,info):progress.append(item)
         controls.append(item)
     def choose(items,limit,salt,priority=lambda x:0):
         # One parent per structure per source, favor different factorial cells on the first pass.
@@ -169,11 +179,20 @@ def cuts(e,source,row,d,targets):
         out=[("early",a,a),("deep",a,a)]
     else:
         goal=targets.get(row["structure"],DESIGN["target_control_cut_tokens"])
-        a=min(range(2,len(mv)),key=lambda k:abs(mv[k]["cut"]-goal))
+        info=adjudicate(row,d)
+        eligible=list(range(2,len(mv))) if row["split"]=="calibration" else progressing_cuts(d,info)
+        if not eligible:return []
+        a=min(eligible,key=lambda k:abs(mv[k]["cut"]-goal))
         out=[("early",a,max(0,a-2))]
-        if a+2<len(mv):
-            out.append(("deep",a+2,max(0,a-2)))
-    return [m for depth,at,b in out if (m:=material(e,row,d,at,b,source,depth))]
+        later=next((k for k in eligible if k>=a+2),None)
+        if later is not None:out.append(("deep",later,max(0,a-2)))
+    records=[m for depth,at,b in out if (m:=material(e,row,d,at,b,source,depth))]
+    if source=="progressing":
+        for m in records:
+            m["progress_marks"]=mv[m["at"]]["new"]
+            m["review_at_cut"]=info["judgments"].get(m["at"])
+            m["parent_disposition"]=info["status"]
+    return records
 
 
 def generate_branch(e,row,m,arm,rep,history,cue=COMMON,forced=None,group="forks",cap=None):
