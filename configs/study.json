@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "seed": 61423,
+  "models": {
+    "qwen": {
+      "repo": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+    },
+    "gemma": {
+      "repo": "google/gemma-4-E4B-it",
+      "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c"
+    }
+  },
+  "allocation_bytes": 30000000000,
+  "ceiling_bytes": 32000000000,
+  "context": 4096,
+  "bootstrap": 4096,
+  "release_seed": 17
+}

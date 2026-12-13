@@ -1,0 +1,62 @@
+{
+  "archive": "smoke",
+  "checked_answer": true,
+  "device": "NVIDIA RTX PRO 4500 Blackwell",
+  "driver": "595.112.13",
+  "models": {
+    "gemma": {
+      "repo": "google/gemma-4-E4B-it",
+      "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c"
+    },
+    "qwen": {
+      "repo": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+    }
+  },
+  "packages": {
+    "accelerate": "1.16.0",
+    "huggingface_hub": "2.7.0",
+    "peft": "0.22.0",
+    "safetensors": "0.8.0",
+    "sentencepiece": "0.2.3",
+    "tokenizers": "0.23.3",
+    "torch": "2.8.0+cu129",
+    "transformers": "5.27.1"
+  },
+  "phase": 0,
+  "records": [
+    {
+      "archive_sha256": "70a6181632e16996d1a5d9a34bc77bf9da48d66cc4b097c88b9284d05b3da1be",
+      "cache_tensors_checked": 72,
+      "device": "cuda:0",
+      "id": "smoke-generation",
+      "n_input": 71,
+      "n_output": 48,
+      "parent_source_commit": "524d86cb074149b0014592c25b9cb84397ffbfa4",
+      "peak_alloc_bytes": 8072535040,
+      "peak_reserved_bytes": 8088715264,
+      "raw": "AMBER is required by both the archive rule and the printer rule. Since one bulletin must use exactly one ink, and AMBER is the only ink that satisfies both rules, it is the correct choice.  \nVERDICT AMBER<|im_end|>",
+      "seconds": 2.7421410100068897,
+      "source_hash": "949d48b60dbea76534bbaaca64dfb991baec53fffa3d14d90b525cc119e30f05"
+    },
+    {
+      "archive_sha256": "3e004fb28793fb8dff0bb603d00dad93212f1caf5ecd2f75f87ee74a1cf746f9",
+      "cache_tensors_checked": 72,
+      "device": "cuda:0",
+      "id": "smoke-review",
+      "n_input": 108,
+      "n_output": 8,
+      "parent_source_commit": "524d86cb074149b0014592c25b9cb84397ffbfa4",
+      "peak_alloc_bytes": 8078109184,
+      "peak_reserved_bytes": 8092909568,
+      "raw": "PASS  \nVERDICT AMBER<|im_end|>",
+      "seconds": 0.22017379000317305,
+      "source_hash": "949d48b60dbea76534bbaaca64dfb991baec53fffa3d14d90b525cc119e30f05"
+    }
+  ],
+  "review_matches_witness": true,
+  "review_vote": "PASS",
+  "witness": [
+    0
+  ]
+}

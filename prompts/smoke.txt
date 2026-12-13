@@ -1,0 +1,1 @@
+One bulletin must use exactly one ink. The archive rule requires AMBER. The printer rule also requires AMBER. End your answer with exactly one line VERDICT AMBER, VERDICT INDIGO, or VERDICT IMPOSSIBLE. Give one short reason before the line.

@@ -1,0 +1,16 @@
+{
+  "phase": 0,
+  "status": "verified",
+  "unit": "one generation and one independent review pass using frozen weights",
+  "planned": 2,
+  "attempted": 2,
+  "completed": 2,
+  "invalid": 0,
+  "unresolved": 0,
+  "eligible": 2,
+  "claim": "Qwen answered one keyed ink-choice item. A fresh frozen Qwen review saw the answer and the two constraints. The independent Boolean witness agreed with the final verdict.",
+  "evidence": "results/manifests/smoke.json",
+  "archive_group": "smoke",
+  "restore": "Both compressed shards restored to the coordinating machine and verified against their SHA-256 completion markers. Remote working storage is an overlay. The external local archive is the durable copy.",
+  "next": "discovery factorial blocks"
+}
