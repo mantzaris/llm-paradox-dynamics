@@ -5,13 +5,34 @@ import gzip
 import io
 import json
 import time
+import tarfile
 import torch
-from .core import ROOT,DEVICE,data_root,as_json,save_json,rows,restore,record_path,atomic,digest
+from .core import ROOT,DEVICE,data_root,as_json,save_json,rows,restore,record_path,atomic,digest,canonical
 from .stats import mean,nsum,vec
 from .panels import run as panels
 
 MAN=ROOT/"results/manifests"
 MET=ROOT/"results/metrics"
+
+
+def pack_sources(data,source_ids):
+    paths=sorted(p for directory in ("src","configs","prompts") for p in (ROOT/directory).rglob("*")
+                 if p.is_file() and "__pycache__" not in p.parts)
+    current={digest(p.read_bytes()):p.relative_to(ROOT).as_posix() for p in paths}
+    snapshots={};historical={};tracked={}
+    for key in sorted(source_ids):
+        manifest={}
+        with tarfile.open(data/"sources"/(key+".tar.gz"),"r:gz") as bundle:
+            for item in bundle:
+                if not item.isfile():continue
+                raw=bundle.extractfile(item).read()
+                sha=digest(raw);manifest[item.name]=sha
+                if sha in current:tracked[sha]=current[sha]
+                else:historical[sha]=raw.decode()
+        if digest(canonical(manifest))!=key:raise ValueError("Historical source mismatch "+key)
+        snapshots[key]=manifest
+    payload=dict(schema=1,snapshots=snapshots,historical_text=historical,tracked=tracked)
+    atomic(MAN/"runtime-sources.json.gz",gzip.compress(canonical(payload),compresslevel=9,mtime=0))
 
 
 def run(config):
@@ -33,6 +54,7 @@ def run(config):
     b=io.StringIO();w=csv.writer(b,lineterminator="\n")
     w.writerow(["path","group","id","parent","sha256","bytes","raw_sha256","source_hash"]);w.writerows(entries)
     atomic(MAN/"archive-index.csv.gz",gzip.compress(b.getvalue().encode(),compresslevel=9,mtime=0))
+    pack_sources(data,sources)
     metrics=as_json(MET/"incidence.json");ft=as_json(MET/"fork-summary.json");training=as_json(MET/"training.json")
     native=rows("trials");fs=rows("forks");fits=rows("fit")
     slices={}
@@ -46,8 +68,12 @@ def run(config):
     if {r["id"] for r in native if r["split"]=="confirmation"}!=frozen_ids:
         raise ValueError("Confirmation IDs differ from registered schedule")
     if len(rows("reviews"))!=2*len(native):raise ValueError("Incomplete native review coverage")
+    if len(rows("enriched"))!=16 or len(rows("enriched-reviews"))!=32:raise ValueError("Incomplete separate discovery enrichment")
     if len(rows("quality-forks"))!=2*len(fs):raise ValueError("Incomplete fork reviews")
     if len(rows("quality-evaluation"))!=2*len(rows("evaluation")):raise ValueError("Incomplete held-out reviews")
+    fresh_ids={r["id"] for r in rows("evaluation") if r["condition"]=="fresh"}
+    if {r["parent"] for r in rows("trained-fresh-reviews")}!=fresh_ids or len(rows("trained-fresh-reviews"))!=2*len(fresh_ids):
+        raise ValueError("Incomplete fresh-prompt incidence reviews")
     # Empty preference cells are recorded by fit arm and seed; they are never silently dropped.
     if len(fits)!=21:raise ValueError("Missing fit disposition")
     workload=[as_json(p) for p in sorted((data/"workloads").glob("*.json"))]

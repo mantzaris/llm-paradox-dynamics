@@ -368,7 +368,11 @@ FIGURES=[("calibration",draw_calibration,"review-calibration"),("atlas",draw_atl
 def main():
     p=argparse.ArgumentParser();p.add_argument("--available",action="store_true");args=p.parse_args()
     pilot(OUT/"pilot-monitor.pdf")
-    lineage={}
+    monitor=ROOT/"results/metrics/generation-progress.json"
+    supplemental=[ROOT/"results/manifests/smoke.json",ROOT/"results/manifests/device-profile.json"]
+    lineage={"pilot-monitor":{"input":str(monitor.relative_to(ROOT)),"sha256":hashlib.sha256(monitor.read_bytes()).hexdigest(),
+               "additional_inputs":[{"path":str(p.relative_to(ROOT)),"sha256":hashlib.sha256(p.read_bytes()).hexdigest()} for p in supplemental if p.exists()],
+               "figure":"figures/pilot-monitor.pdf"}}
     for source,func,name in FIGURES:
         path=INPUT/(source+".json")
         if args.available and not path.is_file():continue

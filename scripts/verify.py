@@ -9,6 +9,7 @@ import re
 import sys
 import fitz
 from manuscript import compose
+from restore_source import verify_sources
 
 ROOT=Path(__file__).resolve().parents[1]
 RES=ROOT/"results"
@@ -23,6 +24,7 @@ def must(test,message):
 
 def audit(archive=None):
     manifest=RES/"manifests"
+    must(verify_sources()>0,"Historical program reconstruction")
     with gzip.open(manifest/"archive-index.csv.gz","rt") as f:index=list(csv.DictReader(f))
     ids={(r["group"],r["id"]):r for r in index}
     must(len(ids)==len(index),"Duplicate registered observation")
@@ -94,9 +96,11 @@ def audit(archive=None):
             for fn,m in fit["files"].items():
                 must(digest((RES/"adapters/combined-17"/fn).read_bytes())==m["sha256"],"Release adapter mismatch")
     figs=read(manifest/"figure-lineage.json")
-    must(len(figs)==7,"Incomplete scientific figure set")
+    must(len(figs)==8,"Incomplete figure set")
     for name,f in figs.items():
         must(digest((ROOT/f["input"]).read_bytes())==f["sha256"],"Figure/data lineage "+name)
+        for extra in f.get("additional_inputs",[]):
+            must(digest((ROOT/extra["path"]).read_bytes())==extra["sha256"],"Supplementary figure input "+name)
         with fitz.open(ROOT/f["figure"]) as d:
             must(len(d)==1 and bool(d[0].get_text().strip()),"Figure has no rendered labels")
     tex=(ROOT/"report.tex").read_text()

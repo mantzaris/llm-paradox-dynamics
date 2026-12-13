@@ -7,6 +7,8 @@
   "tails": 2,
   "answer_cap": 160,
   "target_control_cut_tokens": 124,
+  "matched_length_absolute_tokens": 16,
+  "matched_length_fraction": 0.15,
   "seed": 606,
   "paraphrase_length_tolerance": 0.12,
   "fresh": "same span-token allowance then the common answer allowance, retain early stops",

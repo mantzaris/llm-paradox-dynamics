@@ -6,7 +6,7 @@ import torch
 from transformers import AutoTokenizer
 from .core import ROOT,DEVICE,as_json,rows,restore,emit
 from .fork import IDEAS,DESIGN
-from .detect import Encoder,prepare,evaluate,token_cut,segments
+from .detect import Encoder,prepare,evaluate,token_cut,segments,process
 from .review import Reviewer,agreed
 from .pilot import terminal
 
@@ -40,7 +40,8 @@ def fact_choice(row):
 def geometry(config,group):
     encoder=Encoder()
     toks={}
-    cal=as_json(ROOT/"results/manifests/calibration.json")["chosen"]
+    calibration=as_json(ROOT/"results/manifests/calibration.json")
+    cal=calibration["chosen"]
     for row in rows(group):
         if restore("dynamics-"+group,row["id"]):
             continue
@@ -49,6 +50,8 @@ def geometry(config,group):
             spec=config["models"][name]
             toks[name]=AutoTokenizer.from_pretrained(spec["repo"],revision=spec["revision"],local_files_only=True)
         tok=toks[name]
+        if group=="evaluation" and row["condition"]=="fresh":
+            process(encoder,tok,row,calibration,"detected-trained-fresh")
         hist=tok.decode(row.get("history_ids",[]),skip_special_tokens=False,clean_up_tokenization_spaces=False)
         # Use only the model-emitted/presented history for recurrence. Exclude all experimenter cues.
         combined=dict(row,raw=hist+"\n"+row["raw"],thinking=False)
@@ -180,7 +183,10 @@ def run(config):
             dyn=restore("dynamics-"+group,row["id"])
             parent=restore("trials",row["parent"]) if row.get("parent") else None
             out=[]
-            if dyn["moves"] and not row["arm"].startswith("fact-"):
+            if group=="evaluation" and row["condition"]=="fresh":
+                judge.score_trial(row,restore("detected-trained-fresh",row["id"]),group="trained-fresh-reviews")
+                out=restore("trained-fresh-reviews",uid)["outcome"]
+            elif dyn["moves"] and not row["arm"].startswith("fact-"):
                 out=[judge.window(row,dyn,len(dyn["moves"])-1,"outcome",r) for r in (False,True)]
             ideas=novel_review(judge,row,parent,dyn) if group=="forks" and parent else []
             priority=[]

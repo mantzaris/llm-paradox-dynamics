@@ -13,6 +13,8 @@ def run(config):
         print("Design already sealed",flush=True);return
     if any(r["split"]=="confirmation" for r in rows("trials")):
         raise RuntimeError("Cannot freeze design after opening confirmation")
+    from .enrichment import run as run_enrichment
+    run_enrichment(config)
     cal=as_json(ROOT/"results/manifests/calibration.json")
     profile=as_json(ROOT/"results/manifests/device-profile.json")
     cue=as_json(ROOT/"results/manifests/cue-choice.json")
@@ -86,6 +88,21 @@ def run(config):
             quality.append(dict(reviewer=m,reverse=bool(idx),n=len(subset),tp=tp,fp=fp,positive=positives,
                                 precision_interval=wilson(tp,tp+fp),recall_interval=wilson(tp,positives)))
     save_json(ROOT/"results/metrics/keyed-review.json",quality)
+    from .analysis import natural_table
+    _,reviewed_windows=natural_table()
+    field_audit=[]
+    for split in ("discovery","calibration"):
+        for purpose in ("first-alarm","unflagged","terminal-window"):
+            g=[r for r in reviewed_windows if r["split"]==split and r["purpose"]==purpose]
+            z=torch.tensor([[1/r["pi"],r["consensus"]=="cycle",r["consensus"]=="unresolved"] for r in g],
+                           device=DEVICE,dtype=torch.float64).reshape(-1,3)
+            total=z[:,0].sum()
+            lower=float((z[:,0]*z[:,1]).sum()/total) if g else None
+            upper=float((z[:,0]*(z[:,1]+z[:,2])).sum()/total) if g else None
+            field_audit.append(dict(split=split,purpose=purpose,observed=len(g),weighted_mass=float(total),
+                          confirmed=nsum(r["consensus"]=="cycle" for r in g),unresolved=nsum(r["consensus"]=="unresolved" for r in g),
+                          weighted_cycle_bounds=[lower,upper]))
+    save_json(ROOT/"results/metrics/prefreeze-review-audit.json",field_audit)
     from .scenarios import build,scenario,stable_seed
     schedule=[]
     for m in ("qwen","gemma"):
@@ -115,6 +132,7 @@ def run(config):
                 representation=dict(layers=[9,27],readout_positions=8,perturb_fraction=.02,projection_dimensions=12,
                                     perturb_frames=18,ridge_penalty=8.0,target="held-out keyed validity, Brier score and AUROC"),
                 discovery=pilots,forecast=forecast,simple_cue={m:q["best"] for m,q in cue.items()},
+                enriched_discovery=as_json(ROOT/"results/metrics/enriched-discovery.json")["totals"],
                 prefreeze_source_hash=source_id(),confirmation_schedule_sha256=digest(canonical(schedule)),
                 missing="Explicit full scheduled worst/best bounds and paired complete-case estimate.",
                 freeze_time_unix=time.time())

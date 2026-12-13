@@ -19,7 +19,10 @@ def main():
     commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
     tracked=set(subprocess.check_output(["git","ls-tree","-r","--name-only",commit],cwd=ROOT,text=True).splitlines())
     required={"report.tex","references.bib","report.pdf","Makefile","results/cases/records.json.gz","results/cases/index.jsonl",
-              "results/manifests/phase-ledger.json","results/manifests/archive-index.csv.gz"}
+              "results/manifests/phase-ledger.json","results/manifests/archive-index.csv.gz","configs/frozen.json",
+              "results/manifests/runtime-sources.json.gz","results/manifests/confirmation-schedule.json",
+              "results/metrics/trials.csv","results/metrics/forks.csv","results/metrics/evaluations.csv",
+              "scripts/restore_source.py","scripts/run_stage.py","requirements-build.txt","requirements-gpu.txt"}
     required.update("figures/"+n+".pdf" for n in ("incidence-atlas","trace-anatomy","exit-routes","passage-value","fact-swap","training-transfer","review-calibration","pilot-monitor"))
     if required-tracked:raise ValueError(f"Missing required tracked artifacts {sorted(required-tracked)}")
     with tempfile.TemporaryDirectory() as tmp:

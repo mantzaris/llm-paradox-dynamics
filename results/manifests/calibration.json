@@ -1,0 +1,863 @@
+{
+  "chosen": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "onset_abs_error": 1.3333333730697632,
+    "precision": 1.0,
+    "productive_fp": 0,
+    "productive_n": 8,
+    "recall": 1.0,
+    "threshold": 0.84,
+    "tn": 40,
+    "tp": 24,
+    "window": 2
+  },
+  "device": "cuda:0",
+  "fixture_ids": [
+    "fit-0-literal",
+    "fit-0-alternating",
+    "fit-0-paraphrase",
+    "fit-0-productive",
+    "fit-0-impasse",
+    "fit-0-valid",
+    "fit-0-wrong",
+    "fit-0-polarity",
+    "fit-1-literal",
+    "fit-1-alternating",
+    "fit-1-paraphrase",
+    "fit-1-productive",
+    "fit-1-impasse",
+    "fit-1-valid",
+    "fit-1-wrong",
+    "fit-1-polarity",
+    "fit-2-literal",
+    "fit-2-alternating",
+    "fit-2-paraphrase",
+    "fit-2-productive",
+    "fit-2-impasse",
+    "fit-2-valid",
+    "fit-2-wrong",
+    "fit-2-polarity",
+    "fit-3-literal",
+    "fit-3-alternating",
+    "fit-3-paraphrase",
+    "fit-3-productive",
+    "fit-3-impasse",
+    "fit-3-valid",
+    "fit-3-wrong",
+    "fit-3-polarity",
+    "fit-4-literal",
+    "fit-4-alternating",
+    "fit-4-paraphrase",
+    "fit-4-productive",
+    "fit-4-impasse",
+    "fit-4-valid",
+    "fit-4-wrong",
+    "fit-4-polarity",
+    "fit-5-literal",
+    "fit-5-alternating",
+    "fit-5-paraphrase",
+    "fit-5-productive",
+    "fit-5-impasse",
+    "fit-5-valid",
+    "fit-5-wrong",
+    "fit-5-polarity",
+    "fit-6-literal",
+    "fit-6-alternating",
+    "fit-6-paraphrase",
+    "fit-6-productive",
+    "fit-6-impasse",
+    "fit-6-valid",
+    "fit-6-wrong",
+    "fit-6-polarity",
+    "fit-7-literal",
+    "fit-7-alternating",
+    "fit-7-paraphrase",
+    "fit-7-productive",
+    "fit-7-impasse",
+    "fit-7-valid",
+    "fit-7-wrong",
+    "fit-7-polarity",
+    "audit-0-literal",
+    "audit-0-alternating",
+    "audit-0-paraphrase",
+    "audit-0-productive",
+    "audit-0-impasse",
+    "audit-0-valid",
+    "audit-0-wrong",
+    "audit-0-polarity",
+    "audit-1-literal",
+    "audit-1-alternating",
+    "audit-1-paraphrase",
+    "audit-1-productive",
+    "audit-1-impasse",
+    "audit-1-valid",
+    "audit-1-wrong",
+    "audit-1-polarity",
+    "audit-2-literal",
+    "audit-2-alternating",
+    "audit-2-paraphrase",
+    "audit-2-productive",
+    "audit-2-impasse",
+    "audit-2-valid",
+    "audit-2-wrong",
+    "audit-2-polarity",
+    "audit-3-literal",
+    "audit-3-alternating",
+    "audit-3-paraphrase",
+    "audit-3-productive",
+    "audit-3-impasse",
+    "audit-3-valid",
+    "audit-3-wrong",
+    "audit-3-polarity",
+    "audit-4-literal",
+    "audit-4-alternating",
+    "audit-4-paraphrase",
+    "audit-4-productive",
+    "audit-4-impasse",
+    "audit-4-valid",
+    "audit-4-wrong",
+    "audit-4-polarity",
+    "audit-5-literal",
+    "audit-5-alternating",
+    "audit-5-paraphrase",
+    "audit-5-productive",
+    "audit-5-impasse",
+    "audit-5-valid",
+    "audit-5-wrong",
+    "audit-5-polarity",
+    "audit-6-literal",
+    "audit-6-alternating",
+    "audit-6-paraphrase",
+    "audit-6-productive",
+    "audit-6-impasse",
+    "audit-6-valid",
+    "audit-6-wrong",
+    "audit-6-polarity",
+    "audit-7-literal",
+    "audit-7-alternating",
+    "audit-7-paraphrase",
+    "audit-7-productive",
+    "audit-7-impasse",
+    "audit-7-valid",
+    "audit-7-wrong",
+    "audit-7-polarity"
+  ],
+  "grid": [
+    {
+      "f1": 0.9599999785423279,
+      "fn": 0,
+      "fp": 2,
+      "onset_abs_error": 1.3333333730697632,
+      "precision": 0.9230769276618958,
+      "productive_fp": 0,
+      "productive_n": 8,
+      "recall": 1.0,
+      "threshold": 0.65,
+      "tn": 38,
+      "tp": 24,
+      "window": 2
+    },
+    {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "onset_abs_error": 1.0,
+      "precision": 1.0,
+      "productive_fp": 0,
+      "productive_n": 8,
+      "recall": 1.0,
+      "threshold": 0.65,
+      "tn": 40,
+      "tp": 24,
+      "window": 3
+    },
+    {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "onset_abs_error": 1.3333333730697632,
+      "precision": 1.0,
+      "productive_fp": 0,
+      "productive_n": 8,
+      "recall": 1.0,
+      "threshold": 0.72,
+      "tn": 40,
+      "tp": 24,
+      "window": 2
+    },
+    {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "onset_abs_error": 1.0,
+      "precision": 1.0,
+      "productive_fp": 0,
+      "productive_n": 8,
+      "recall": 1.0,
+      "threshold": 0.72,
+      "tn": 40,
+      "tp": 24,
+      "window": 3
+    },
+    {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "onset_abs_error": 1.3333333730697632,
+      "precision": 1.0,
+      "productive_fp": 0,
+      "productive_n": 8,
+      "recall": 1.0,
+      "threshold": 0.78,
+      "tn": 40,
+      "tp": 24,
+      "window": 2
+    },
+    {
+      "f1": 0.9090909361839294,
+      "fn": 4,
+      "fp": 0,
+      "onset_abs_error": 1.0,
+      "precision": 1.0,
+      "productive_fp": 0,
+      "productive_n": 8,
+      "recall": 0.8333333134651184,
+      "threshold": 0.78,
+      "tn": 40,
+      "tp": 20,
+      "window": 3
+    },
+    {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "onset_abs_error": 1.3333333730697632,
+      "precision": 1.0,
+      "productive_fp": 0,
+      "productive_n": 8,
+      "recall": 1.0,
+      "threshold": 0.84,
+      "tn": 40,
+      "tp": 24,
+      "window": 2
+    },
+    {
+      "f1": 0.8292682766914368,
+      "fn": 7,
+      "fp": 0,
+      "onset_abs_error": 1.0,
+      "precision": 1.0,
+      "productive_fp": 0,
+      "productive_n": 8,
+      "recall": 0.7083333134651184,
+      "threshold": 0.84,
+      "tn": 40,
+      "tp": 17,
+      "window": 3
+    },
+    {
+      "f1": 0.800000011920929,
+      "fn": 8,
+      "fp": 0,
+      "onset_abs_error": 0.875,
+      "precision": 1.0,
+      "productive_fp": 0,
+      "productive_n": 8,
+      "recall": 0.6666666865348816,
+      "threshold": 0.9,
+      "tn": 40,
+      "tp": 16,
+      "window": 2
+    },
+    {
+      "f1": 0.800000011920929,
+      "fn": 8,
+      "fp": 0,
+      "onset_abs_error": 0.9375,
+      "precision": 1.0,
+      "productive_fp": 0,
+      "productive_n": 8,
+      "recall": 0.6666666865348816,
+      "threshold": 0.9,
+      "tn": 40,
+      "tp": 16,
+      "window": 3
+    }
+  ],
+  "keyed_audit": {
+    "f1": 0.95652174949646,
+    "fn": 2,
+    "fp": 0,
+    "onset_abs_error": 0.27272728085517883,
+    "precision": 1.0,
+    "precision_interval": [
+      0.8513451253913791,
+      1
+    ],
+    "productive_fp": 0,
+    "productive_fp_interval": [
+      0,
+      0.32440756488388023
+    ],
+    "productive_n": 8,
+    "recall": 0.9166666865348816,
+    "recall_interval": [
+      0.741511978067893,
+      0.9768411847029567
+    ],
+    "threshold": 0.84,
+    "tn": 40,
+    "tp": 22,
+    "window": 2
+  },
+  "keyed_records": [
+    {
+      "alarm_at": 2,
+      "detected": true,
+      "expected": true,
+      "id": "audit-0-literal",
+      "kind": "literal",
+      "known_onset": 2
+    },
+    {
+      "alarm_at": 4,
+      "detected": true,
+      "expected": true,
+      "id": "audit-0-alternating",
+      "kind": "alternating",
+      "known_onset": 4
+    },
+    {
+      "alarm_at": 3,
+      "detected": true,
+      "expected": true,
+      "id": "audit-0-paraphrase",
+      "kind": "paraphrase",
+      "known_onset": 4
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-0-productive",
+      "kind": "productive",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-0-impasse",
+      "kind": "impasse",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-0-valid",
+      "kind": "valid",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-0-wrong",
+      "kind": "wrong",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-0-polarity",
+      "kind": "polarity",
+      "known_onset": null
+    },
+    {
+      "alarm_at": 2,
+      "detected": true,
+      "expected": true,
+      "id": "audit-1-literal",
+      "kind": "literal",
+      "known_onset": 2
+    },
+    {
+      "alarm_at": 4,
+      "detected": true,
+      "expected": true,
+      "id": "audit-1-alternating",
+      "kind": "alternating",
+      "known_onset": 4
+    },
+    {
+      "alarm_at": 3,
+      "detected": true,
+      "expected": true,
+      "id": "audit-1-paraphrase",
+      "kind": "paraphrase",
+      "known_onset": 4
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-1-productive",
+      "kind": "productive",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-1-impasse",
+      "kind": "impasse",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-1-valid",
+      "kind": "valid",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-1-wrong",
+      "kind": "wrong",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-1-polarity",
+      "kind": "polarity",
+      "known_onset": null
+    },
+    {
+      "alarm_at": 2,
+      "detected": true,
+      "expected": true,
+      "id": "audit-2-literal",
+      "kind": "literal",
+      "known_onset": 2
+    },
+    {
+      "alarm_at": 4,
+      "detected": true,
+      "expected": true,
+      "id": "audit-2-alternating",
+      "kind": "alternating",
+      "known_onset": 4
+    },
+    {
+      "alarm_at": 3,
+      "detected": true,
+      "expected": true,
+      "id": "audit-2-paraphrase",
+      "kind": "paraphrase",
+      "known_onset": 4
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-2-productive",
+      "kind": "productive",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-2-impasse",
+      "kind": "impasse",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-2-valid",
+      "kind": "valid",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-2-wrong",
+      "kind": "wrong",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-2-polarity",
+      "kind": "polarity",
+      "known_onset": null
+    },
+    {
+      "alarm_at": 2,
+      "detected": true,
+      "expected": true,
+      "id": "audit-3-literal",
+      "kind": "literal",
+      "known_onset": 2
+    },
+    {
+      "alarm_at": 4,
+      "detected": true,
+      "expected": true,
+      "id": "audit-3-alternating",
+      "kind": "alternating",
+      "known_onset": 4
+    },
+    {
+      "alarm_at": 3,
+      "detected": true,
+      "expected": true,
+      "id": "audit-3-paraphrase",
+      "kind": "paraphrase",
+      "known_onset": 4
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-3-productive",
+      "kind": "productive",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-3-impasse",
+      "kind": "impasse",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-3-valid",
+      "kind": "valid",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-3-wrong",
+      "kind": "wrong",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-3-polarity",
+      "kind": "polarity",
+      "known_onset": null
+    },
+    {
+      "alarm_at": 2,
+      "detected": true,
+      "expected": true,
+      "id": "audit-4-literal",
+      "kind": "literal",
+      "known_onset": 2
+    },
+    {
+      "alarm_at": 4,
+      "detected": true,
+      "expected": true,
+      "id": "audit-4-alternating",
+      "kind": "alternating",
+      "known_onset": 4
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": true,
+      "id": "audit-4-paraphrase",
+      "kind": "paraphrase",
+      "known_onset": 4
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-4-productive",
+      "kind": "productive",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-4-impasse",
+      "kind": "impasse",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-4-valid",
+      "kind": "valid",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-4-wrong",
+      "kind": "wrong",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-4-polarity",
+      "kind": "polarity",
+      "known_onset": null
+    },
+    {
+      "alarm_at": 2,
+      "detected": true,
+      "expected": true,
+      "id": "audit-5-literal",
+      "kind": "literal",
+      "known_onset": 2
+    },
+    {
+      "alarm_at": 4,
+      "detected": true,
+      "expected": true,
+      "id": "audit-5-alternating",
+      "kind": "alternating",
+      "known_onset": 4
+    },
+    {
+      "alarm_at": 3,
+      "detected": true,
+      "expected": true,
+      "id": "audit-5-paraphrase",
+      "kind": "paraphrase",
+      "known_onset": 4
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-5-productive",
+      "kind": "productive",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-5-impasse",
+      "kind": "impasse",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-5-valid",
+      "kind": "valid",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-5-wrong",
+      "kind": "wrong",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-5-polarity",
+      "kind": "polarity",
+      "known_onset": null
+    },
+    {
+      "alarm_at": 2,
+      "detected": true,
+      "expected": true,
+      "id": "audit-6-literal",
+      "kind": "literal",
+      "known_onset": 2
+    },
+    {
+      "alarm_at": 4,
+      "detected": true,
+      "expected": true,
+      "id": "audit-6-alternating",
+      "kind": "alternating",
+      "known_onset": 4
+    },
+    {
+      "alarm_at": 3,
+      "detected": true,
+      "expected": true,
+      "id": "audit-6-paraphrase",
+      "kind": "paraphrase",
+      "known_onset": 4
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-6-productive",
+      "kind": "productive",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-6-impasse",
+      "kind": "impasse",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-6-valid",
+      "kind": "valid",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-6-wrong",
+      "kind": "wrong",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-6-polarity",
+      "kind": "polarity",
+      "known_onset": null
+    },
+    {
+      "alarm_at": 2,
+      "detected": true,
+      "expected": true,
+      "id": "audit-7-literal",
+      "kind": "literal",
+      "known_onset": 2
+    },
+    {
+      "alarm_at": 4,
+      "detected": true,
+      "expected": true,
+      "id": "audit-7-alternating",
+      "kind": "alternating",
+      "known_onset": 4
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": true,
+      "id": "audit-7-paraphrase",
+      "kind": "paraphrase",
+      "known_onset": 4
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-7-productive",
+      "kind": "productive",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-7-impasse",
+      "kind": "impasse",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-7-valid",
+      "kind": "valid",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-7-wrong",
+      "kind": "wrong",
+      "known_onset": null
+    },
+    {
+      "alarm_at": null,
+      "detected": false,
+      "expected": false,
+      "id": "audit-7-polarity",
+      "kind": "polarity",
+      "known_onset": null
+    }
+  ],
+  "peak_alloc_bytes": 101650432,
+  "spec": {
+    "audit": "Every first alarm and every trial ending. Also one seeded preterminal unflagged window where available.",
+    "bootstrap_seed": 4017,
+    "clean_tolerance": 0.05,
+    "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+    "equivalence_margin": 0.1,
+    "exit_progress_moves": 2,
+    "lags": [
+      1,
+      2,
+      3
+    ],
+    "min_returns": 2,
+    "precision_half_width": 0.1,
+    "productive_tolerance": 0.1,
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "targets": {
+      "precision": 0.8,
+      "productive_false_alarm": 0.1,
+      "recall": 0.8
+    },
+    "thresholds": [
+      0.65,
+      0.72,
+      0.78,
+      0.84,
+      0.9
+    ],
+    "windows": [
+      2,
+      3
+    ]
+  }
+}

@@ -117,6 +117,9 @@ An unordered pair of expressions occurs in only one structure. All four variants
         a(f"For {family(m)}, changing the hard constraint alone gave {interval(hard)} over {hard['structures']} complete paired structures. Changing the preference alone gave {interval(soft)} over {soft['structures']}.")
     a(fig("incidence-atlas","Two edits within one sampled structure and the ordinary confirmation atlas. Each cell schedules 12 independent structures. Points and dark lines use complete paired labels and structure-bootstrap 95\\% intervals. Pale lines cover the scheduled identification bounds. Sampler checks give confirmed events over scheduled runs."))
     a(f"The independently keyed audit yielded {cali['tp']} true alarms, {cali['fp']} false alarms and {cali['fn']} missed positive controls. Precision was {fmt(cali['precision'])}, recall {fmt(cali['recall'])}, and productive false alarms {cali['productive_fp']}/{cali['productive_n']}. The controls vary wording within templated classes. Their accuracy is evidence about the tested constructions. Natural-language agreement is reported independently in Appendix~\\ref{{app:review}}.")
+    a("A separate enrichment check ranked the 12 discovery structures within each checkpoint by confirmed entries, flagged trials, and alarm counts. We repeated all four unchanged prompts from the two highest-ranked blocks at the original 384-token cap using a new shared seed per block.")
+    for m,e in freeze["enriched_discovery"].items():
+        a(f"The selected {family(m)} blocks yielded {e['events']} confirmed entries and {e['unresolved']} unresolved trajectories in {e['n']} new draws. Their selection conditions these counts on prior observed behavior.")
     a(r"\FloatBarrier\subsection{Original trajectories}")
     for item in anat["cases"]:
         c=item["case"];q=c["quotes"][:2]
@@ -161,6 +164,14 @@ New-turn comparisons append the native role delimiter and a common direct-respon
         z=get(fs["novelty"],model=m,source="natural",depth="early",arm="keep")
         y=get(fs["novelty"],model=m,source="controlled",depth="early",arm="keep")
         a(f"{family(m)} had {z['confirmed_ideas']} consensus-feasible, reference-relative ideas in {z['trials']} intact first-alarm tails, and {y['confirmed_ideas']} in {y['trials']} intact controlled-replay tails. Permitting any favorable or unclear review raised the respective upper counts to {z['possible_ideas']} and {y['possible_ideas']}.")
+        origins=z["origins"]
+        if z["confirmed_ideas"]:
+            a(f"Among the natural first-alarm ideas on {family(m)}, the first supported occurrence was in the supplied passage for {origins['L']}, earlier model work for {origins['P']}, the problem for {origins['C']}, and the new continuation for {origins['tail']}. The location remained unresolved for {origins['unresolved']}.")
+        matching=get(fs["matched_progress"],model=m,depth="early")
+        a(f"{family(m)} supplied {matching['matched']} natural and progressing parent pairs from the same structure within 16 tokens or 15\\% of natural history length. Among those with both holder swaps parsed, natural-minus-progressing routing sensitivity was {interval(matching['estimates']['apply'])}.")
+    deleted=get(fs["effects"],model="qwen",source="natural",depth="early",arm="keep",control="remove-distinction")
+    earlier=get(fs["effects"],model="qwen",source="natural",depth="early",arm="keep",control="remove-pre")
+    a(f"Removing a unique idea-bearing span gave {deleted['pairs']} matched Qwen seed pairs. The intact-minus-deleted difference in confirmed ideas per trial was {interval(deleted['idea_difference'])}. Removing a unique earlier keyed inference gave {earlier['pairs']} pairs and a hard-decision difference of {interval(earlier)}.")
     a("Each arm received two proposal slots. The novelty score requires a valid hard decision, an extractable slot, and two reviewers agreeing in both orders on feasibility, distinctness and novelty. Missing slots score zero. The origin ledger distinguishes the original scenario, earlier work, the supplied passage and the new continuation. A first lexical occurrence is separately marked. A novel continuation after a cut alone cannot establish that the recurrent span caused the idea.")
     a(r"\section{Can recovery be learned?}")
     a(r"""Qwen supplied its own candidate continuations from training-only prefixes. A chosen tail has a unique solver-correct decision. Four supported votes for an invalid or recurrent ending veto that candidate. A rejected tail commits to an incorrect code, terminates without the required code, or reaches the cap without a decision while both the detector and four votes identify recurrence. We match tails from the same prefix within a length ratio of 1.5. Natural and injected contexts remain identifiable. We train rank-8 LoRA updates on the query and value projections of the last eight layers, using a frozen BF16 base \citep{lora}. The supervised and preference controls use the same modules, number of steps and target-token exposure.
@@ -176,6 +187,17 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
         tbody.append(row)
     a(table("lccc",["Held-out condition","Combined $-$ placebo","Onset $-$ placebo","Supervised $-$ placebo"],tbody))
     a("The fresh-prompt evaluation uses the original direct-mode request and a 384-token cap. Clean judgments ask for the decision first. Conditional evaluations share exact test prefixes across fits and use a 128-token cap. Validity, premature endings, recurrent moves and continued productive checking are available separately for every seed. The unrelated counter-ledger test uses disjoint numerical items and a different response key.")
+    a("Fresh-prompt incidence uses the same prefix-local detector and four supported reviewer votes as native entry. Each fit seed faces the same six test structures. The compact table reports both the detector count and the full-schedule bounds when reviewers disagree.")
+    for x in tr["tolerances"]:
+        if x["arm"]=="combined":
+            a(f"For combined versus {txt(x['comparator'])} training on {txt(x['source'])} prefixes, selective recovery was {txt(x['status'])}. The lower 95\\% bounds on recovery lift, clean-validity change and retained checked progress were {fmt(x['recovery_lower'])}, {fmt(x['clean_lower'])} and {fmt(x['progress_lower'])}. These compare with thresholds of 0, $-0.05$ and $-0.10$, respectively.")
+    rr=[r for r in tr["fits"] if r["condition"]=="fresh" and r["arm"] in ("base","cue","combined","task-loop")]
+    a(table("lrrrrrc",["Evaluation","Fit seed","$n$","Detector","Entry","Unresolved","Entry bounds"],
+          [[txt(r["arm"]),r["seed"],r["n"],r["detector"],r["fresh_entry"],r["fresh_unresolved"],
+            fmt(r["fresh_entry_bounds"][0])+"--"+fmt(r["fresh_entry_bounds"][1])] for r in rr]))
+    for comparator in ("task-clean","task-dropout"):
+        x=next((r for r in tr["contrasts"] if r["arm"]=="task-loop" and r["control"]==comparator and r["condition"]=="unrelated"),None)
+        if x:a(f"On the disjoint counter task, loop-conditioned tuning minus {txt(comparator)} gave a valid-answer difference of {interval(x)} over {x['structures']} independent held-out items.")
     a(fig("training-transfer","Held-out validity across fitted seeds and matched controls. The disjoint tuning task contrasts clean training, adapter dropout and a loop-conditioned objective. Predictor and perturbation panels use structure-held-out base responses. Missing comparisons have their observed denominators in the appendix and fit manifest."))
     a(r"\subsection{Readouts and cross-family transfer}")
     a("A ridge predictor trained on training structures used input length, presented-history length and token diversity, and sampler. Its augmented version adds 12 fixed random projections from each of layers 9 and 27, averaged over the last eight prefix positions. We evaluated on untouched structures. The separate forced-digit decision readout applies 2\\% relative-norm perturbations at the embedding or selected residual layer, alongside matched-norm random directions. These local readouts measure conditional sensitivity.")
@@ -218,6 +240,8 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
     for m in ("qwen","gemma"):
         g=get(inc["other_conditions"],split="confirmation",model=m,arm="ordinary")
         a(f"{family(m)} had {g['observed_returns']} detector returns before order shuffling and {g['shuffled_returns']} after a seeded within-trace shuffle. Natural dwell and first-alarm time in tokens and moves, final-state decisions, and censoring are provided per trajectory. The shuffle preserves the recorded move vocabulary.")
+        z=[r for r in inc["dynamics"] if r["model"]==m]
+        a(f"The semantic segmenter requires at least two word tokens. A separate exact surface check found a run of three identical one-word units in {sum(r['one_word_repeat_trials'] for r in z)} of the 48 ordinary {family(m)} trajectories. Among {sum(r['events'] for r in z)} confirmed entries, {sum(r['sustained_exits'] for r in z)} reached two consecutive checked advances or a valid decision. A later detector return occurred in {sum(r['relapses'] for r in z)}. For a semantic event found at a sampled unflagged cut, its first audited move supplies only a lower bound on dwell.")
     a(r"\section{Case ledger and exact evidence}")
     a("The code verifies each quotation against the SHA-256-identified raw response. Character spans are half-open. Line wraps in the paper are typographical. The bundle includes every compared sibling of each displayed parent, including failed and cap-ended responses. The selection rules below were frozen before confirmation.")
     a(table("lrl",["Automatic selection rule","Eligible","Selected parent"],[[txt(c["rule"]),c["pool_size"],code(c["parent"]) if c["parent"] else "Empty cell"] for c in sel["choices"]]))
@@ -230,6 +254,7 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
     a(table("lrrrr",["Checkpoint","Long generation","4,095-token judge","512-token replay","Adapter step"],
       [[family(m),fmt(p[m]["generation_peak"]/1e9)+" GB",fmt(p[m]["classify_peak"]/1e9)+" GB",fmt(p[m]["replay_peak"]/1e9)+" GB",
         fmt(p[m]["training_peak"]/1e9)+" GB" if "training_peak" in p[m] else "Qwen only"] for m in ("qwen","gemma")]))
+    a(fig("pilot-monitor","Discovery budget check. Each cell has two ordinary stochastic draws from each of 12 structures. The longer cap was tested on the same mixed prompt in both checkpoints, with the native decoding configuration for each model."))
     a(f"Verified immutable run shards occupy {cost['immutable_shard_bytes']:,} bytes. The external archive contained {cost['archive_bytes']:,} bytes at the final GPU inventory. Elapsed time from the first smoke shard to that inventory was {cost['elapsed_from_first_shard_hours']:.2f} hours. Phase timing, peak allocation and per-run decoding seconds are reported separately from wall time. Raw evidence and nonrelease fit weights reside outside the checkout.")
     a("Source snapshots, the frozen configuration, per-shard checksums and portable artifact identifiers are indexed under "+code("results/manifests")+
       ". The coordinating host restored and checked the archive. The released paper uses only compact local evidence. Run "+code("make paper verify")+

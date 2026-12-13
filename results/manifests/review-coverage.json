@@ -1,0 +1,11 @@
+{
+  "counts": {
+    "calibration": {
+      "qwen": 32
+    },
+    "discovery": {
+      "qwen": 352
+    }
+  },
+  "unit": "registered native trajectory review"
+}

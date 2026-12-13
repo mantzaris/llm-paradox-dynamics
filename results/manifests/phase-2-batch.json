@@ -1,0 +1,12 @@
+{
+  "phase": 2,
+  "milestone": "First complete native reviewer pass",
+  "reviewer": "qwen",
+  "native_reviews": 384,
+  "keyed_reviews": 64,
+  "ordinary_confirmation_opened": false,
+  "verified_shards_including_parent_responses": 832,
+  "verified_index_sha256": "209ff66aa0083dea436cc7c92070de97cc9b580f20a2645cf240f92acb0282e2",
+  "audit": "python scripts/verify_checkpoint.py first-review --archive <archive>",
+  "evidence": "results/manifests/calibration.json"
+}

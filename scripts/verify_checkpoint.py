@@ -55,6 +55,22 @@ def verify(stage, archive):
         return sorted(p.name[:-12] for p in (archive / group).glob("*.json.sha256"))
     split = {"device-profile": "discovery", "calibration": "calibration", "entry": "confirmation",
              "mine": "train", "test": "posttraining_test"}.get(stage)
+    if stage=="first-review":
+        finished=ids("reviews")
+        qwen=[uid for uid in finished if uid.endswith("-qwen")]
+        require(len(qwen)==384,"Incomplete first reviewer")
+        for uid in qwen:
+            reviewer=load("reviews",uid)
+            native=load("trials",reviewer["parent"])
+            require(native["split"] in ("discovery","calibration"),"Post-freeze data in first review")
+            for window in reviewer["windows"].values():
+                for vote in window["onset"]:
+                    excerpt=vote["evidence"]
+                    if excerpt:
+                        require(native["raw"][excerpt["start"]:excerpt["end"]]==excerpt["text"],"Reviewer evidence offset")
+        keyed=[uid for uid in ids("keyed-reviews") if uid.endswith("-qwen")]
+        require(len(keyed)==64,"Incomplete keyed first reviewer")
+        for uid in keyed:load("keyed-reviews",uid)
     if split:
         counts = {}
         selected = set()
@@ -95,6 +111,12 @@ def verify(stage, archive):
             require(read(ROOT / "configs/frozen.json") == frozen, "Configuration copy")
             if stage == "entry":
                 require(set(r["id"] for r in schedule) == selected, "Confirmation frame")
+        if stage=="calibration":
+            enriched=read(RESULTS/"metrics/enriched-discovery.json")["records"]
+            require(len(enriched)==16 and len({r["id"] for r in enriched})==16,"Discovery enrichment frame")
+            for r in enriched:
+                load("enriched",r["id"]);load("detected-enriched",r["id"])
+                for model in ("qwen","gemma"):load("enriched-reviews",r["id"]+"-"+model)
     if stage == "forks":
         required = list(csv.DictReader((RESULTS / "metrics/forks.csv").open()))
         require(bool(required), "Empty fork generation")
@@ -132,7 +154,7 @@ def verify(stage, archive):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("stage",choices=("device-profile","calibration","entry","forks","mine","recover","test","regularization"))
+    p.add_argument("stage",choices=("device-profile","first-review","calibration","entry","forks","mine","recover","test","regularization"))
     p.add_argument("--archive",type=Path,required=True)
     a=p.parse_args()
     verify(a.stage,a.archive)

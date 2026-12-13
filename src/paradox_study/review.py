@@ -2,7 +2,7 @@
 import os
 import time
 import torch
-from .core import ROOT, DEVICE, Engine, checked, rows, restore, emit, digest
+from .core import ROOT, DEVICE, Engine, checked, rows, restore, emit, digest, save_json
 from .scenarios import stable_seed
 from .pilot import terminal
 
@@ -84,9 +84,9 @@ class Reviewer:
             assert row["raw"][evidence["start"]:evidence["end"]]==evidence["text"]
         return dict(label=label,evidence=evidence,evidence_vote=ev)
 
-    def score_trial(self,row,det):
+    def score_trial(self,row,det,group="reviews"):
         uid=row["id"]+"-"+self.name
-        if restore("reviews",uid):
+        if restore(group,uid):
             return
         n=len(det["moves"])
         tasks={}
@@ -111,7 +111,7 @@ class Reviewer:
             for key,ask,opts in (("frustration","Rate frustration-like wording in the answer itself.",FRUSTRATION),
                                  ("commitment","How does the answer handle the participants' commitments?",COMMITMENT)):
                 style[key]=[self.window(row,det,n-1,"style",r,ask,opts) for r in (False,True)]
-        emit("reviews",uid,dict(parent=row["id"],reviewer=self.name,revision=self.e.revision,
+        emit(group,uid,dict(parent=row["id"],reviewer=self.name,revision=self.e.revision,
              rubric_sha256=digest(self.rubric.encode()),windows=results,outcome=outcome,style=style,device=str(DEVICE),
              peak_alloc_bytes=torch.cuda.max_memory_allocated(),split=row["split"]))
 
@@ -121,8 +121,8 @@ def agreed(votes):
     return labels[0] if len(labels)==4 and len(set(labels))==1 and labels[0]!="unclear" else "unresolved"
 
 
-def adjudicate(row,det):
-    reviews=[restore("reviews",row["id"]+"-"+name) for name in ("qwen","gemma")]
+def adjudicate(row,det,group="reviews"):
+    reviews=[restore(group,row["id"]+"-"+name) for name in ("qwen","gemma")]
     if not all(reviews):
         return None
     judgments={}
@@ -171,6 +171,11 @@ def run(config):
                 where=thread["cross_turn_alarms"][0]["at"] if thread["cross_turn_alarms"] else len(thread["moves"])-1
                 votes=[judge.window(thread,thread,where,"onset",r) for r in (False,True)]
                 emit("dialogue-reviews",uid,dict(parent=thread["id"],reviewer=model,votes=votes,at=where,device=str(DEVICE)))
+        coverage={}
+        for record in rows("reviews"):
+            group=coverage.setdefault(record["split"],{})
+            group[record["reviewer"]]=group.get(record["reviewer"],0)+1
+        save_json(ROOT/"results/manifests/review-coverage.json",dict(unit="registered native trajectory review",counts=coverage))
         del judge
         import gc
         gc.collect()

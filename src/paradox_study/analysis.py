@@ -3,6 +3,7 @@ import csv
 from collections import defaultdict
 import io
 import os
+import re
 from pathlib import Path
 import torch
 from .core import ROOT,DEVICE,as_json,save_json,atomic,rows,restore,record_path,digest,canonical
@@ -11,6 +12,7 @@ from .review import adjudicate,agreed
 from .pilot import terminal
 from .scenarios import stable_seed
 from .fork import DESIGN
+from .detect import SPECIAL,SENT
 
 DEST=ROOT/"results/metrics"
 MODELS=("qwen","gemma")
@@ -38,7 +40,7 @@ def natural_table():
             j=dict(status="unreviewed",first=None,outcome="unresolved",valid_key=terminal(r["final"],r["scenario"]["family"])==r["answer"],confirmed_detector=False)
         mv=d["moves"] if d else []
         a=d["alarms"] if d else []
-        first=j["first"];onset=None;last=None;subtype=None
+        first=j["first"];aa=None;onset=None;last=None;subtype=None;stable_cut=None;relapse_cut=None;break_cut=None
         if first is not None:
             aa=next((z for z in a if z["at"]==first),None)
             onset=aa["onset"] if aa else first
@@ -51,9 +53,26 @@ def natural_table():
             for k in range(first+1,len(mv)):
                 if mv[k]["new"]:break
                 if k in aset:last=k
+            break_cut=next((m["cut"] for m in mv[first+1:] if m["new"]),None)
+            stable_cut=next((mv[k]["cut"] for k in range(first+2,len(mv)) if mv[k-1]["new"] and mv[k]["new"]),None)
+            if j["valid_key"]:
+                key_cut=next((m["cut"] for m in mv[first+1:] if m["channel"]=="answer" and
+                              terminal(m["text"],r["scenario"]["family"])==r["answer"]),r["n_output"])
+                stable_cut=key_cut if stable_cut is None else min(stable_cut,key_cut)
+            if stable_cut is not None:
+                relapse_cut=next((mv[k]["cut"] for k in sorted(aset) if mv[k]["cut"]>stable_cut),None)
+        plain=SPECIAL.sub(" ",r["raw"])
+        units=[re.findall(r"\w+",piece.group().casefold()) for piece in SENT.finditer(plain)]
+        units=[u for u in units if u]
+        one_word_runs=nsum(len(units[i])==1 and units[i]==units[i-1]==units[i-2] and
+                          (i==2 or units[i]!=units[i-3]) for i in range(2,len(units)))
         t=dict(id=r["id"],structure=r["structure"],split=r["split"],model=r["model"],arm=r["arm"],cell=r["cell"],
              seed=r["seed"],source_family=r["scenario"]["family"],status=j["status"],alarm=bool(a),confirmed_alarm=j["confirmed_detector"],
              first_move=first,first_tokens=mv[first]["cut"] if first is not None else None,
+             first_online_move=a[0]["at"] if a else None,first_online_tokens=mv[a[0]["at"]]["cut"] if a else None,
+             inferred_onset_move=onset,onset_precision="lag anchors" if first is not None and aa else "audited cut only" if first is not None else None,
+             first_progress_after_entry_tokens=break_cut,stable_exit_tokens=stable_cut,relapse_tokens=relapse_cut,
+             single_word_runs=one_word_runs,
              subtype=subtype,dwell_moves=last-onset+1 if first is not None else None,
              dwell_tokens=mv[last]["cut"]-(mv[onset-1]["cut"] if onset else 0) if first is not None else None,
              moves=len(mv),encoder_clipped=sum(m.get("encoder_clipped",False) for m in mv),returns=len(a),shuffled_returns=d["shuffled"] if d else None,
@@ -137,6 +156,9 @@ def incidence(table,reviews):
             trajectories.append(dict(model=m,cell=cell,n=len(cohort),events=len(events),
                 median_dwell_moves=med("dwell_moves"),median_dwell_tokens=med("dwell_tokens"),median_alarm_tokens=med("first_tokens"),
                 capped_events=nsum(r["stop"]=="cap" for r in events),valid_events=nsum(r["correct"] for r in events),
+                sustained_exits=nsum(r["stable_exit_tokens"] is not None for r in events),
+                relapses=nsum(r["relapse_tokens"] is not None for r in events),
+                one_word_repeat_trials=nsum(r["single_word_runs"]>0 for r in cohort),
                 high_frustration=nsum(r["frustration"]=="high" for r in cohort),
                 frustration_unresolved=nsum(r["frustration"]=="unresolved" for r in cohort),
                 tradeoff=nsum(r["commitment"]=="tradeoff" for r in cohort),commitment_unresolved=nsum(r["commitment"]=="unresolved" for r in cohort)))
@@ -194,6 +216,7 @@ def fork_table():
              outcome=outcome,reviewed_valid=d["valid"] and outcome=="valid",
              reviewed_possible=d["valid"] and outcome in ("valid","unresolved"),
              ideas=ideas,possible_ideas=possible,slots=len(d["slots"]),first_tags=",".join(sorted(set(origin))),
+             **{"origin_"+part:origin.count(part) for part in ("C","P","L","tail","unresolved")},
              edit_accepted=(len(eq)==4 and all(v=="equivalent" for v in eq) if r["arm"]=="paraphrase" else True),
              priority=agreed([v for q in rev for v in q.get("priority",[])]) if r["arm"].startswith("priority-") else None,
              fact_choice=d["fact_choice"],seconds=r["seconds"],raw_sha256=r["raw_sha256"]))
@@ -260,6 +283,7 @@ def forks(table):
                     for r in keep:by[r["structure"]].append(r["ideas"])
                     novel.append(dict(model=model,source=source,depth=depth,arm=arm,trials=len(keep),slots=nsum(r["slots"] for r in keep),
                                confirmed_ideas=nsum(r["ideas"] for r in keep),possible_ideas=nsum(r["possible_ideas"] for r in keep),
+                               origins={part:nsum(r["origin_"+part] for r in keep) for part in ("C","P","L","tail","unresolved")},
                                proposals_per_trial=boot([mean(v) for v in by.values()])))
                     if not keep:continue
                     ticks=[]
@@ -314,7 +338,33 @@ def forks(table):
                 priority.append(dict(model=m,source=src,disclosure=choice,n=len(group),
                     follows=nsum(r["priority"]==choice for r in group),unresolved=nsum(r["priority"]=="unresolved" for r in group),
                     valid_format=nsum(r["valid"] for r in group)))
-    res=dict(device=str(DEVICE),effects=effects,facts=facts,routes=routes,novelty=novel,transfer=transfer,priority=priority)
+    matching=[]
+    for m in MODELS:
+        for depth in ("early","deep"):
+            support=[r for r in table if r["model"]==m and r["depth"]==depth and r["arm"]=="keep" and r["rep"]==0]
+            progressing={r["structure"]:r for r in support if r["source"]=="progressing"}
+            tests=[];diffs={"recall":[],"apply":[]}
+            probes={(r["parent"],r["source"],r["arm"]):r["fact_choice"] for r in table if r["model"]==m and r["depth"]==depth and r["arm"].startswith("fact-")}
+            for n in (r for r in support if r["source"]=="natural"):
+                p=progressing.get(n["structure"])
+                gap=abs(p["history_tokens"]-n["history_tokens"]) if p else None
+                match=gap is not None and gap<=max(DESIGN["matched_length_absolute_tokens"],DESIGN["matched_length_fraction"]*n["history_tokens"])
+                record=dict(structure=n["structure"],natural=n["parent"],progressing=p["parent"] if p else None,
+                            natural_tokens=n["history_tokens"],progressing_tokens=p["history_tokens"] if p else None,
+                            gap=gap,matched=match)
+                for mode in diffs:
+                    def sensitivity(row):
+                        prefix=(row["parent"],row["source"])
+                        a=probes.get((*prefix,"fact-"+mode+"-Noor"));b=probes.get((*prefix,"fact-"+mode+"-Eli"))
+                        return int(a=="Noor")-int(b=="Noor") if a and b else None
+                    v,w=sensitivity(n),sensitivity(p) if p else None
+                    record[mode]=v-w if match and v is not None and w is not None else None
+                    if record[mode] is not None:diffs[mode].append(record[mode])
+                tests.append(record)
+            matching.append(dict(model=m,depth=depth,candidates=tests,matched=nsum(r["matched"] for r in tests),
+                                 estimates={k:boot(vals) for k,vals in diffs.items()}))
+    res=dict(device=str(DEVICE),effects=effects,facts=facts,routes=routes,novelty=novel,transfer=transfer,
+             matched_progress=matching,priority=priority)
     save_json(DEST/"fork-summary.json",res)
     return res
 
@@ -327,9 +377,15 @@ def training():
         q=[restore("quality-evaluation",r["id"]+"-"+m) for m in MODELS]
         if not all(q):raise ValueError("Missing held-out review")
         v=agreed([vote for rec in q for vote in rec["outcome"]])
+        entry=None
+        if r["condition"]=="fresh":
+            det=restore("detected-trained-fresh",r["id"])
+            verdict=adjudicate(r,det,group="trained-fresh-reviews")
+            if not verdict:raise ValueError("Missing fresh-prompt entry judgment")
+            entry=verdict["status"]
         table.append(dict(id=r["id"],frame=r["frame"],parent=r["parent"],fit=r["fit"],seed=r["fit_seed"],structure=r["structure"],
              condition=r["condition"],source=r["source"],depth=r["depth"],valid=r["valid_key"],stop=r["stop"],
-             premature=r["stop"]=="eos" and not r["valid_key"],tokens=r["n_output"],relapse=d["relapse"],outcome=v,
+             premature=r["stop"]=="eos" and not r["valid_key"],tokens=r["n_output"],relapse=d["relapse"],outcome=v,entry=entry,
              detector_cycle=any(s in ("relapse","recurrent") for s in d["states"]),stable=d["stable_exit"],
              checked_progress=any(s=="progress" for s in d["states"]),reviewed_valid=r["valid_key"] and v=="valid",seconds=r["seconds"]))
     csvwrite("evaluations.csv",table)
@@ -339,7 +395,10 @@ def training():
     for (arm,seed,kind),g in sorted(groups.items()):
         ids=defaultdict(list)
         for r in g:ids[r["structure"]].append(r["valid"])
+        events=nsum(r["entry"]=="event" for r in g);unknown=nsum(r["entry"]=="unresolved" for r in g)
         train.append(dict(arm=arm,seed=seed,condition=kind,n=len(g),valid=nsum(r["valid"] for r in g),
+             fresh_entry=events if kind=="fresh" else None,fresh_unresolved=unknown if kind=="fresh" else None,
+             fresh_entry_bounds=[mean(r["entry"]=="event" for r in g),mean(r["entry"]!="no_event" for r in g)] if kind=="fresh" else None,
              premature=nsum(r["premature"] for r in g),cap=nsum(r["stop"]=="cap" for r in g),
              detector=nsum(r["detector_cycle"] for r in g),relapse=nsum(r["relapse"] for r in g),
              retained_progress=nsum(r["checked_progress"] for r in g),reviewed_valid=nsum(r["reviewed_valid"] for r in g),
@@ -362,7 +421,20 @@ def training():
                             ds[sid].append(mean(r[field] for r in p[arm])-mean(r[field] for r in p[control]))
                     estimates[field]=boot([mean(x) for x in ds.values()])
                 contrasts.append(dict(arm=arm,control=control,condition=kind,**estimates.pop("valid"),secondary=estimates))
-    res=dict(device=str(DEVICE),fits=train,contrasts=contrasts)
+    tolerances=[]
+    for arm in ("placebo","onset","supervised","combined","task-clean","task-dropout","task-loop"):
+        comparator="task-clean" if arm in ("task-dropout","task-loop") else "base" if arm in ("task-clean","placebo") else "placebo"
+        by={r["condition"]:r for r in contrasts if r["arm"]==arm and r["control"]==comparator}
+        if not by:continue
+        clean=by["clean"];progress=by["progressing"]["secondary"]["checked_progress"]
+        for source in ("natural","controlled"):
+            effect=by[source]
+            status="inestimable"
+            if all(z["lo"] is not None for z in (clean,progress,effect)):
+                status="supported" if clean["lo"]>=-.05 and progress["lo"]>=-.10 and effect["lo"]>0 else "unestablished"
+            tolerances.append(dict(arm=arm,comparator=comparator,source=source,status=status,
+                  clean_lower=clean["lo"],progress_lower=progress["lo"],recovery_lower=effect["lo"]))
+    res=dict(device=str(DEVICE),fits=train,contrasts=contrasts,tolerances=tolerances)
     save_json(DEST/"training.json",res)
     return res
 
