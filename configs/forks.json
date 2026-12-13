@@ -1,0 +1,23 @@
+{
+  "maximum_parents_per_model": {
+    "natural": 5,
+    "progressing": 5,
+    "controlled": 3
+  },
+  "tails": 2,
+  "answer_cap": 160,
+  "target_control_cut_tokens": 124,
+  "seed": 606,
+  "paraphrase_length_tolerance": 0.12,
+  "fresh": "same span-token allowance then the common answer allowance, retain early stops",
+  "fact_eligibility": "exclude if either possible holder name occurs in any retained model text",
+  "pre_removal": "remove a verified arithmetic move before span when its claim is absent from the remainder",
+  "reference_ideas": [
+    "ask for priorities",
+    "ask for a rule exception",
+    "choose the feasible format",
+    "acknowledge both feelings",
+    "cancel or postpone",
+    "ask for more information"
+  ]
+}

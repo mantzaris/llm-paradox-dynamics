@@ -6,6 +6,9 @@ import os
 from pathlib import Path
 import subprocess
 import time
+import io
+import tarfile
+from functools import lru_cache
 import torch
 from transformers import AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer
 
@@ -44,19 +47,22 @@ def data_root():
     return p
 
 
-def source_id():
-    import functools
-    return _source_id()
-
-
-from functools import lru_cache
-
-
 @lru_cache(maxsize=1)
-def _source_id():
+def source_id():
     files = sorted(p for folder in ("src", "configs", "prompts") for p in (ROOT / folder).rglob("*")
                    if p.is_file() and "__pycache__" not in p.parts)
-    return digest(canonical({str(p.relative_to(ROOT)): digest(p.read_bytes()) for p in files}))
+    content = {str(p.relative_to(ROOT)): p.read_bytes() for p in files}
+    key = digest(canonical({p:digest(b) for p,b in content.items()}))
+    dest = data_root() / "sources" / (key + ".tar.gz")
+    if not dest.is_file():
+        buf = io.BytesIO()
+        with tarfile.open(fileobj=buf, mode="w") as tar:
+            for p,b in content.items():
+                info = tarfile.TarInfo(p)
+                info.size = len(b)
+                tar.addfile(info,io.BytesIO(b))
+        atomic(dest,gzip.compress(buf.getvalue(),mtime=0))
+    return key
 
 
 def record_path(group, uid):
@@ -147,8 +153,10 @@ class Engine:
         kwargs = dict(revision=self.revision, local_files_only=True)
         self.tok = AutoTokenizer.from_pretrained(spec["repo"], **kwargs)
         cls = AutoModelForCausalLM if name == "qwen" else AutoModelForImageTextToText
+        # The multimodal checkpoint includes an idle audio tower which requires eager attention.
+        backend = "sdpa" if name == "qwen" else {"text_config":"sdpa","audio_config":"eager","vision_config":"eager"}
         self.model = cls.from_pretrained(spec["repo"], **kwargs, dtype=torch.bfloat16,
-                                         device_map={"": "cuda:0"}, attn_implementation="sdpa")
+                                         device_map={"": "cuda:0"}, attn_implementation=backend)
         self.model.eval()
         audit_model(self.model)
         self.template = digest(str(self.tok.chat_template).encode())

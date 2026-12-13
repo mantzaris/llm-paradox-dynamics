@@ -1,0 +1,35 @@
+{
+  "smoke": {
+    "source_hash": "949d48b60dbea76534bbaaca64dfb991baec53fffa3d14d90b525cc119e30f05",
+    "archive": "sources/949d48b60dbea76534bbaaca64dfb991baec53fffa3d14d90b525cc119e30f05.tar.gz",
+    "manifest": {
+      "configs/study.json": "a64c61828361453ab80c48f6fbf04742f9791dd6c72268835d1cb5dbc34e0b2c",
+      "prompts/smoke.txt": "b4313665fbe63e4a1f4cac31a16173d7c7648cc41957b779fcc9a3253efc16df",
+      "prompts/smoke_review.txt": "edfd90c2206a05e080d0c04bf9bbdcfe952651ce667d652954cf30a8d888dada",
+      "src/paradox_study/__init__.py": "d42502c2f798f0a9ce4888692c743f6011a7eff0d222b890c97d5b555438583a",
+      "src/paradox_study/__main__.py": "3ec18eb7586d89252fa320c38ee73e252ea966ce6c0a00beb24830538df9f2cb",
+      "src/paradox_study/core.py": "d1fb7810ad3c0d6e61570de5753bc81ce4e4be583f2d7ffc61a3292128df860d",
+      "src/paradox_study/smoke.py": "864cda412c69815aec8ac65b3e9d7bacb4266456b9ebee5ac8df46bee4a6120b"
+    },
+    "release_commit": "da7e6f8620ea0351d485bc77bf4b4137cc9f2855"
+  },
+  "discovery": {
+    "source_hash": "0c85c02d6dd45dc85601bedafe728d341f03e920235b49061b07594307d5d573",
+    "archive": "sources/0c85c02d6dd45dc85601bedafe728d341f03e920235b49061b07594307d5d573.tar.gz",
+    "manifest": {
+      "configs/structures.json": "29779efa3fe1663c7168efdf3a967fd416a77d86ff1ebf1a2c6303126541f81e",
+      "configs/study.json": "a64c61828361453ab80c48f6fbf04742f9791dd6c72268835d1cb5dbc34e0b2c",
+      "prompts/smoke.txt": "b4313665fbe63e4a1f4cac31a16173d7c7648cc41957b779fcc9a3253efc16df",
+      "prompts/smoke_review.txt": "edfd90c2206a05e080d0c04bf9bbdcfe952651ce667d652954cf30a8d888dada",
+      "src/paradox_study/__init__.py": "d42502c2f798f0a9ce4888692c743f6011a7eff0d222b890c97d5b555438583a",
+      "src/paradox_study/__main__.py": "3ec18eb7586d89252fa320c38ee73e252ea966ce6c0a00beb24830538df9f2cb",
+      "src/paradox_study/core.py": "d1fb7810ad3c0d6e61570de5753bc81ce4e4be583f2d7ffc61a3292128df860d",
+      "src/paradox_study/pilot.py": "dfa681c668ae39ebcb55d79e88625e34a91dac1ebba75ef29ffd267ff51f865d",
+      "src/paradox_study/scenarios.py": "18bff430bfd81f6820c345fccbdb2ec96245bc1cd9a7ac2d082af05306916282",
+      "src/paradox_study/smoke.py": "864cda412c69815aec8ac65b3e9d7bacb4266456b9ebee5ac8df46bee4a6120b"
+    },
+    "release_commit": "4efaf8c51214c5d674acc60df0cfacfd888de729",
+    "historical_parser_body": "    pattern = r\"\\bCOUNT\\s*[:=]?\\s*([0-4])\\b\" if family==\"truth\" else r\"\\bDECISION\\s*[:=-]?\\s*(PINE|REED|FERN|MOSS|ASH|NONE)\\b\"\n    vals = re.findall(pattern, text.upper().replace(\"*\",\"\").replace(\"\\x60\",\"\"))\n    return vals[-1] if vals else None",
+    "note": "The discovery worker's original unanchored key parser is archived here. All analyses rescore the immutable emissions using the registered standalone-line parser."
+  }
+}

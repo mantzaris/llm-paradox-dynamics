@@ -1,0 +1,86 @@
+"""Close the ledger, enumerate immutable evidence and provide claim-to-row links."""
+from collections import Counter,defaultdict
+import csv
+import gzip
+import io
+import json
+import time
+import torch
+from .core import ROOT,DEVICE,data_root,as_json,save_json,rows,restore,record_path,atomic,digest
+from .stats import mean,nsum,vec
+from .panels import run as panels
+
+MAN=ROOT/"results/manifests"
+MET=ROOT/"results/metrics"
+
+
+def run(config):
+    panels(config)
+    data=data_root()
+    entries=[];groups=Counter();seconds=defaultdict(list);mem=defaultdict(list);sources=set()
+    for marker in sorted(data.glob("*/*.json.sha256")):
+        group=marker.parent.name;uid=marker.name[:-12]
+        r=restore(group,uid);p=record_path(group,uid)
+        groups[group]+=1;sources.add(r["source_hash"])
+        if "raw" in r and digest(r["raw"].encode())!=r["raw_sha256"]:
+            raise ValueError("Output hash mismatch "+uid)
+        if "device" in r and r["device"]!="cuda:0":raise ValueError("Off-device record "+uid)
+        if r.get("peak_reserved_bytes",0)>config["ceiling_bytes"]:raise ValueError("Resource limit exceeded")
+        entries.append([str(p.relative_to(data)),group,uid,r.get("parent",""),marker.read_text().strip(),p.stat().st_size,
+                        r.get("raw_sha256",""),r["source_hash"]])
+        if "seconds" in r:seconds[group].append(r["seconds"])
+        if "peak_alloc_bytes" in r:mem[group].append(r["peak_alloc_bytes"])
+    b=io.StringIO();w=csv.writer(b,lineterminator="\n")
+    w.writerow(["path","group","id","parent","sha256","bytes","raw_sha256","source_hash"]);w.writerows(entries)
+    atomic(MAN/"archive-index.csv.gz",gzip.compress(b.getvalue().encode(),compresslevel=9,mtime=0))
+    metrics=as_json(MET/"incidence.json");ft=as_json(MET/"fork-summary.json");training=as_json(MET/"training.json")
+    native=rows("trials");fs=rows("forks");fits=rows("fit")
+    slices={}
+    for sp in ("discovery","calibration","train","confirmation","posttraining_test"):
+        g=[x for x in native if x["split"]==sp]
+        slices[sp]={"n":len(g),"structures":len({x["structure"] for x in g}),"caps":nsum(x["stop"]=="cap" for x in g)}
+    expected={"discovery":352,"calibration":32,"train":40,"confirmation":156,"posttraining_test":48}
+    for sp,n in expected.items():
+        if slices[sp]["n"]!=n:raise ValueError(f"Scheduled trials missing in {sp}")
+    if len(rows("reviews"))!=2*len(native):raise ValueError("Incomplete native review coverage")
+    if len(rows("quality-forks"))!=2*len(fs):raise ValueError("Incomplete fork reviews")
+    if len(rows("quality-evaluation"))!=2*len(rows("evaluation")):raise ValueError("Incomplete held-out reviews")
+    # Empty preference cells are recorded by fit arm and seed; they are never silently dropped.
+    if len(fits)!=21:raise ValueError("Missing fit disposition")
+    workload=[as_json(p) for p in sorted((data/"workloads").glob("*.json"))]
+    save_json(MAN/"workload-times.json",workload)
+    storage=sum(p.stat().st_size for p in data.rglob("*") if p.is_file())
+    costs=dict(device=str(DEVICE),archive_bytes=storage,immutable_shard_bytes=nsum(x[5] for x in entries),
+               group_counts=dict(groups),generation_fit_seconds={g:float(vec(v).sum()) for g,v in seconds.items()},
+               peaks={g:int(vec(v).max()) for g,v in mem.items()},splits=slices,source_hashes=sorted(sources),
+               elapsed_from_first_shard_hours=(time.time()-min(p.stat().st_mtime for p in (data/"smoke").glob("*.json.sha256")))/3600,
+               workload_seconds=[dict(phase=r["workload"],stage=r["stage"],seconds=r["end_unix"]-r["start_unix"],exit_code=r["exit_code"]) for r in workload])
+    save_json(MET/"cost-and-coverage.json",costs)
+    excl=Counter((r["arm"],r["reason"]) for r in rows("exclude-forks"))
+    save_json(MET/"edit-exclusions.json",[dict(arm=a,reason=b,n=n) for (a,b),n in sorted(excl.items())])
+    book=as_json(ROOT/"results/cases/selection.json")
+    unresolved=nsum(r["unresolved"] for r in metrics["cells"])
+    rows_by_phase=[
+        (0,"smoke generation and review",2,groups["smoke"],0,0,"manifests/smoke.json"),
+        (1,"discovery generation",352,slices["discovery"]["n"],0,0,"metrics/generation-progress.json"),
+        (2,"native calibration trajectories",32,slices["calibration"]["n"],0,0,"manifests/calibration.json"),
+        (3,"confirmation trajectories",156,slices["confirmation"]["n"],0,unresolved,"metrics/incidence.json"),
+        (4,"generated common-cue, uncued, priority and probe tails",len(fs),len(fs),0,nsum(r["outcome"]=="unresolved" for r in csv.DictReader((MET/"forks.csv").open())),"metrics/fork-summary.json"),
+        (5,"planned recovery fits",12,sum(r["arm"] in ("placebo","onset","supervised","combined") for r in fits),0,
+         sum(r["status"]!="fit" for r in fits if not r["arm"].startswith("task-")),"manifests/fits.json"),
+        (6,"planned regularizer fits",9,sum(r["arm"].startswith("task-") for r in fits),0,
+         sum(r["status"]!="fit" for r in fits if r["arm"].startswith("task-")),"metrics/representation.json"),
+        (7,"registered empirical selection rules",len(book["choices"]),len(book["choices"]),0,
+         sum(c["parent"] is None for c in book["choices"]),"cases/selection.json")]
+    ledger=[dict(phase=p,unit=u,planned=n,attempted=m,completed=m,invalid=i,unresolved_or_empty=v,eligible=m-i,
+                 evidence="results/"+e,status="measured",next="release reconstruction" if p==7 else f"phase {p+1}") for p,u,n,m,i,v,e in rows_by_phase]
+    save_json(MAN/"phase-ledger.json",ledger)
+    keys={"entry_primary":{"file":"results/metrics/incidence.json","select":{"model":"qwen","arm":"ordinary","contrast":"mixed-neutral"}},
+          "passage_primary":{"file":"results/metrics/fork-summary.json","select":{"model":"qwen","source":"natural","depth":"early","arm":"keep","control":"neutral"}},
+          "context":{"file":"results/metrics/fork-summary.json","table":"facts"},
+          "ideas":{"file":"results/metrics/fork-summary.json","table":"novelty"},
+          "recovery":{"file":"results/metrics/training.json","table":"contrasts"},
+          "case_quotes":{"file":"results/cases/records.json.gz","index":"results/cases/index.jsonl"},
+          "representation":{"file":"results/metrics/representation.json","table":"predictions"}}
+    save_json(MAN/"claim-index.json",keys)
+    print("research ledger closed",len(entries),"verified immutable records",flush=True)

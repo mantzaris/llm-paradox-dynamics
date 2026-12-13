@@ -1,0 +1,35 @@
+{
+  "seeds": [
+    17,
+    41,
+    73
+  ],
+  "release_seed": 17,
+  "release_arm": "combined",
+  "rank": 8,
+  "alpha": 16,
+  "layer_count": 8,
+  "lr": 0.00008,
+  "beta": 0.1,
+  "steps": 10,
+  "gradient_accumulation": 2,
+  "positions_per_continuation": 12,
+  "candidate_draws": 6,
+  "train_cap": 112,
+  "eval_cap": 128,
+  "analysis": "Fixed exposure of 12 evenly spaced continuation positions per example. Three response contributions per example, 2 accumulated examples per step, 10 steps in every arm. DPO uses frozen-base scores at the same positions. Prefix loss is masked.",
+  "preference_match": "Both sampled tails answer the identical prefix; unique certified correct versus wrong decision or invalid EOS without a code, length ratio at most 1.5.",
+  "regularization": [
+    "task-clean",
+    "task-dropout",
+    "task-loop"
+  ],
+  "recovery": [
+    "placebo",
+    "onset",
+    "supervised",
+    "combined"
+  ],
+  "tolerance_clean": 0.05,
+  "tolerance_productive": 0.1
+}

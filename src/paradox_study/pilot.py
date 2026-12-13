@@ -1,7 +1,7 @@
 """Registered native generations and scripted controls. The same scheduler handles confirmation."""
 import os
 import re
-from .core import ROOT, Engine, emit, restore, save_json, record_path, rows
+from .core import ROOT, Engine, emit, restore, save_json, record_path, rows, as_json
 from .scenarios import build, scenario, stable_seed, truth
 
 
@@ -27,6 +27,10 @@ def trial(engine,s,arm,seed,cap,thinking,sampler,group="trials",messages=None,ex
 
 
 def run_set(config, split, model, records):
+    budget=384
+    if split in ("confirmation","posttraining_test"):
+        design=as_json(ROOT/"configs/frozen.json")
+        budget=design["natural_cap"]
     e = Engine(config,model)
     # In each setting one seed is shared across the factorial block.
     for idx,s in enumerate(x for x in records if x["split"]==split):
@@ -44,7 +48,7 @@ def run_set(config, split, model, records):
                     if model=="qwen":
                         specs += [("direct","ordinary",4,False)]
                 for arm,sampler,rep,think in specs:
-                    trial(e,sc,arm,stable_seed(s["structure"],rep),config.get("natural_cap",384),think,sampler)
+                    trial(e,sc,arm,stable_seed(s["structure"],rep),budget,think,sampler)
         # Restrict paired scripted feedback to a fixed discovery subset.
         if split=="discovery" and idx<2:
             sc = scenario(s,1,1)

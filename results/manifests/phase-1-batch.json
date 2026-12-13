@@ -3,10 +3,10 @@
   "status": "in progress",
   "sampling": "discovery",
   "planned": 352,
-  "attempted_and_closed": 42,
-  "completed": 42,
+  "attempted_and_closed": 182,
+  "completed": 182,
   "invalid": 0,
-  "unit": "registered native trajectories in the first independently restored progress snapshot",
+  "unit": "verified discovery trajectories in the completed Qwen block",
   "evidence": "results/metrics/generation-progress.json",
   "next": "complete both checkpoint blocks and device profile",
   "implementation_checks": {
@@ -19,5 +19,12 @@
       "interrupted and corrupted shard handling",
       "disjoint detector fixture pools"
     ]
-  }
+  },
+  "technical_retries": [
+    {
+      "model": "gemma",
+      "stage": "model load",
+      "reason": "The idle audio tower does not support SDPA. The runtime assigns eager attention to the audio and visual towers and SDPA to the text tower. No scientific record was accepted from the failed load."
+    }
+  ]
 }

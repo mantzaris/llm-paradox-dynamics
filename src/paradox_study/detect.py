@@ -155,8 +155,18 @@ def calibrate(encoder):
     grid=[score(False,t,w) for t in SPEC["thresholds"] for w in SPEC["windows"]]
     best=max(grid,key=lambda r:(r["f1"],-r["productive_fp"],r["threshold"],-r["window"]))
     audit=score(True,best["threshold"],best["window"])
+    from .stats import wilson
+    audit["precision_interval"]=wilson(audit["tp"],audit["tp"]+audit["fp"])
+    audit["recall_interval"]=wilson(audit["tp"],audit["tp"]+audit["fn"])
+    audit["productive_fp_interval"]=wilson(audit["productive_fp"],audit["productive_n"])
+    keyed=[]
+    for x in fixtures:
+        if not x["id"].startswith("audit"):continue
+        alarm,_=evaluate(*x["prepared"],best["threshold"],best["window"])
+        keyed.append(dict(id=x["id"],kind=x["label"],expected=x["positive"],detected=bool(alarm),
+                          known_onset=x["known_onset"],alarm_at=alarm[0]["at"] if alarm else None))
     return dict(grid=grid,chosen=best,keyed_audit=audit,spec=SPEC,device=str(DEVICE),
-                peak_alloc_bytes=torch.cuda.max_memory_allocated(),fixture_ids=[x["id"] for x in fixtures])
+                keyed_records=keyed,peak_alloc_bytes=torch.cuda.max_memory_allocated(),fixture_ids=[x["id"] for x in fixtures])
 
 
 def token_cut(tok,ids,offset,raw):
