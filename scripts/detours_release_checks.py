@@ -20,6 +20,51 @@ def quote(raw,mark):
     check(0<=mark["start"]<mark["end"]<=len(raw) and raw[mark["start"]:mark["end"]]==mark["text"],"Quote is not contiguous in its source")
 def canonical(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
 
+def supplemental(cor,reg,texts,primary_cuts,primary_answers):
+    study=read("supplement-summary.json");ledger=read("screen-miss-branches.json.gz")
+    for path,h in study["source"].items():check(sha((ROOT/"scripts"/path).read_bytes())==h,"Executed supplement source "+path)
+    ids={r["id"] for r in cor["items"] if r["source"]=="unscreened" and r["corroborated_detour"]}
+    check(set(ledger["cuts"])==set(ledger["parents"])==ids,"All corroborated screen misses replayed")
+    all_ids={f"{uid}-{arm}-{rep}" for uid in ids for arm in ("intact","neutral","fresh") for rep in range(2)}
+    check(all_ids==set(ledger["answers"])==set(ledger["decisions"])=={r["id"] for r in ledger["scores"]},"Every supplementary comparison")
+    check(study["extra"]["branches"]==len(all_ids) and study["extra"]["eligible"]==len(ids),"Coverage denominators")
+    check(study["extra"]["case_classes"]==ledger["case_classes"] and all(set(vals)<=all_ids for vals in ledger["case_classes"].values()),"Supplemental case selection")
+    supported={r["parent"] for r in cor["items"] if r["source"]=="detour" and r["corroborated_detour"]}
+    check(study["corroborated_parents"]==len(supported) and supported<=set(primary_cuts),"Corroborated primary denominator")
+    for m in ("qwen","gemma"):
+        effort=read("native-effort-"+m+".json")
+        check(effort["device"]=="cuda:0" and effort["all"]["n"]==144 and effort["all"]["eos"]+effort["all"]["cap"]==144,"Native-effort denominator")
+        check(all(v["n"]==24 and v["n"]==v["cap"]+v["eos"] for v in effort["structures"].values()),"Native-effort structure frame")
+    for uid in ids:
+        c=ledger["cuts"][uid];r=ledger["parents"][uid];e=c["event"]
+        check(r["raw"]==texts[r["id"]]["raw"] and e["premise"] in r["task"]["prompt"],"Screen-miss source")
+        check(r["tokens"][:c["end_token"]]==c["prefix_tokens"]+c["passage_tokens"] and c["observed"]==r["raw"][c["start_char"]:c["end_char"]],"Screen-miss cut")
+        check(len(c["passage_tokens"])==len(c["neutral_tokens"])==c["end_token"]-c["start_token"],"Length-matched extra passage")
+        segs={uid+"-prefix":("",c["before"]),uid+"-passage":(c["before"],c["observed"])}
+        for rep in range(2):
+            restored=[ledger["answers"][f"{uid}-{arm}-{rep}"] for arm in ("intact","neutral","fresh")]
+            check(len({a["seed"] for a in restored})==1,"Supplementary answer seed")
+            for a in restored:
+                arm=a["arm"];j=ledger["decisions"][a["id"]]
+                check(a["cap"]==reg["protocol"]["answer_cap"] and a["final_request"]==reg["protocol"]["final_request"] and a["device"]=="cuda:0","Supplementary final request")
+                check(a["prefix"][:len(r["prefix"]+c["prefix_tokens"]+a["work_tokens"])]==r["prefix"]+c["prefix_tokens"]+a["work_tokens"],"Supplementary prefix replay")
+                check(a["work_allowance"]==len(c["passage_tokens"]) and sha(a["raw"].encode())==a["raw_sha256"],"Supplementary final integrity")
+                if arm=="fresh":
+                    check(len(a["work_tokens"])<=a["work_allowance"],"Equal fresh allowance")
+                    segs[f"{uid}-freshwork-{rep}"]=(c["before"],a["work"])
+                else:check(a["work_tokens"]==c["passage_tokens" if arm=="intact" else "neutral_tokens"],"Supplementary observed or neutral work")
+                segs[a["id"]+"-answer"]=(c["before"]+a["work"],a["raw"])
+                if j["commitment"]["span"]:quote(a["final"],j["commitment"]["span"])
+        for sid,(prior,raw) in segs.items():
+            tr=ledger["traces"][sid];check(tr["raw_sha256"]==sha(raw.encode()),"Coverage trace "+sid)
+            for obs in tr["observations"]:
+                quote(raw,obs);check(sha((prior+raw[:obs["end"]]).encode())==obs["asof_sha256"],"Coverage as-of trace")
+    case=read("corroborated-case.json.gz")
+    if case:
+        uid=case["parent"]["id"];twin=case["twin"]["id"]
+        check(uid==cor["productive_exemplar"] and case["parent"]["raw"]==texts[uid]["raw"] and case["twin"]["raw"]==texts[twin]["raw"],"Corroborated exemplar sources")
+        check(len(case["branches"])==6 and all(a["raw_sha256"]==primary_answers[a["id"]]["raw_sha256"] for a in case["branches"]),"Corroborated exemplar branches")
+
 def complete():
     m=read("registration.json");summary=read("summary.json");counts=summary["entry"]["counts"]
     sel=read("case-index.json");book=read("selected-cases.json.gz");cor=read("corroboration.json.gz")
@@ -97,6 +142,7 @@ def complete():
         if r["corroborated_detour"] or r["corroborated_progress"]:
             task=m["tasks"][registered[r["parent"]]["prompt_sha256"]]
             check(r["premise"] in task["prompt"],"Secondary attributed premise")
+    supplemental(cor,m,texts,cuts,answers)
     files=read("figure-lineage.json")
     for row in files:
         for n,h in row["inputs"].items():check(sha((OUT/n).read_bytes())==h,"Plot input "+n)
@@ -105,7 +151,7 @@ def complete():
             for b in pdf[0].get_text("blocks"):check(min(b[:2])>=0 and b[2]<=pdf[0].rect.width+.1 and b[3]<=pdf[0].rect.height+.1,"Figure bounds "+row["figure"])
     for p in (OUT/"telemetry").glob("*.json"):
         r=json.loads(p.read_bytes());check(r["samples"]>0 and r["max_device_bytes"]<=32_000_000_000 and r["device"]=="cuda:0","Monitored phase "+p.name)
-    for f in ("confirmation-qwen-confirmation","confirmation-gemma-confirmation","review-both-confirmation","branch-both-confirmation","endpoints-both-confirmation","reduce-both-confirmation","corroboration"):
+    for f in ("confirmation-qwen-confirmation","confirmation-gemma-confirmation","review-both-confirmation","branch-both-confirmation","endpoints-both-confirmation","reduce-both-confirmation","corroboration","supplement","native-effort-qwen","native-effort-gemma"):
         check(read("telemetry/"+f+".json")["status"]=="completed","Matched phase fully observed "+f)
     paper=(ROOT/"report.tex").read_text()
     check(paper.index(r"\section{A mistake that changes the next move}")<paper.index(r"\section{Original loop study}")<paper.index(r"\section{Single-edit follow-up}"),"Historical appendix order")

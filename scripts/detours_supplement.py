@@ -155,6 +155,29 @@ def case_bundle(uid,scores):
                 scores=[r for r in scores if r["parent"]==uid],traces=[r for r in rows("traces") if r["parent"]==uid],
                 fresh=[restore("fresh",f"{uid}-fresh-{i}") for i in range(2)])
 
+def timing_and_origins(scores,accepted):
+    """Describe recovery among jointly observed pairs and cross-tabulate intact idea origins."""
+    origins={};timing={}
+    for pop in ("detour","productive","corroborated"):
+        group=[r for r in scores if (r["parent"] in accepted if pop=="corroborated" else r["population"]==pop)]
+        intact=[i for r in group if r["arm"]=="intact" for i in r["ideas"]]
+        origins[pop]={origin:{found:total(i["origin"]==origin and i["fresh"]==found for i in intact)
+                                for found in ("prelude","answer","absent","uncertain")}
+                      for origin in ("task","prefix","work","answer","uncertain")}
+        pairs={}
+        for r in group:pairs.setdefault((r["parent"],r["rep"]),{})[r["arm"]]=r
+        timing[pop]={}
+        for arm in ("neutral","fresh"):
+            measures=[]
+            for trip in pairs.values():
+                left,right=trip["intact"],trip[arm]
+                if left["recovery_tokens"] is None or right["recovery_tokens"] is None:continue
+                difference=left["recovery_tokens"]-right["recovery_tokens"]
+                measures.append([left["structure"],difference,difference,difference])
+            timing[pop][arm]=dict(eligible=len(pairs),both_observed=len(measures),
+                                  difference=estimate(measures,"recovery-tokens-"+pop+"-"+arm))
+    return timing,origins
+
 def reduce():
     audit=blob("corroboration.json.gz");scores=blob("branch-scores.json.gz");cut=blob("passages.json.gz")
     secondary=supplemental_ledger([r for r in audit["items"] if r["source"]=="unscreened" and r["corroborated_detour"]])
@@ -169,7 +192,7 @@ def reduce():
     durations={}
     for kind in ("detour","productive"):
         lengths=[len(r["passage_tokens"]) for r in cut.values() if r["population"]==kind]
-        durations[kind]=dict(n=len(lengths),median=quantile(lengths),minimum=min(lengths,default=None),maximum=max(lengths,default=None))
+        durations[kind]=dict(n=len(lengths),median=quantile(lengths),minimum=quantile(lengths,0),maximum=quantile(lengths,1))
     chosen=audit["productive_exemplar"]
     primary=jsonfile("case-index.json")["productive-revisit"]["selected"]
     write("corroborated-case.json.gz",case_bundle(chosen,scores) if chosen and (not primary or primary["parent"]!=chosen) else {})
@@ -182,7 +205,10 @@ def reduce():
         z.append(v)
     effort={k:dict(n=len(v),median_offered=quantile([x["allowance"] for x in v]),median_spent=quantile([x["spent"] for x in v]),
                    spent_less=total(x["spent"]<x["allowance"] for x in v),censored_recovery=total(x["recovery_tokens"] is None for x in v)) for k,v in arm_total.items()}
-    write("supplement-summary.json",dict(device=str(DEVICE),corroborated_parents=len(accepted),corroborated_effects=effects,
+    timing,origins=timing_and_origins(scores,accepted)
+    source={name:digest(Path(__file__).with_name(name).read_bytes()) for name in ("detours_audit.py","detours_supplement.py")}
+    write("supplement-summary.json",dict(device=str(DEVICE),source=source,corroborated_parents=len(accepted),corroborated_effects=effects,
+                  matched_recovery=timing,origin_by_fresh=origins,
                   passage_lengths=durations,effort=effort,endings=endings,productive_exemplar=chosen,extra=secondary))
     prior={x["path"] for x in blob("archive-index.json.gz")};extra=[]
     root=data_root()

@@ -7,6 +7,7 @@ import re
 from manuscript import compose as previous_manuscript
 from revisit_report import tex,code
 from manuscript import table
+from detours_case_display import display
 ROOT=Path(__file__).resolve().parents[1];DATA=ROOT/"results/detours"
 
 def read(name):
@@ -61,6 +62,15 @@ def section_title():
 {\small December 2026}
 \end{center}"""
 
+def effort_report():
+    models=[m for m in ("qwen","gemma") if (DATA/("native-effort-"+m+".json")).exists()]
+    if not models:return []
+    text=[]
+    for m in models:
+        s=read("native-effort-"+m+".json")["all"]
+        text.append(f"{m.capitalize()} finished {s['eos']}/{s['n']} ordinary responses and reached the cap in {s['cap']}. The median was {s['median']:g} native tokens, with the middle half between {s['p25']:g} and {s['p75']:g}.")
+    return [" ".join(text),figure("native-effort","Native token use across the held-out decision structures. Thin lines show the observed range, thick lines the interquartile interval and circles the median. Counts at right are token-limited endings.")]
+
 def compose():
     head,old1,old2,end=historical(previous_manuscript())
     head=head.replace("What survives a reasoning loop?","When a model solves the wrong problem").replace("Conflict, retained context and recovery in two small language models","Conflict, permission and the value of a reasoning detour")
@@ -77,9 +87,11 @@ def compose():
           figure("calibration","A chronological premise, assertion and next move from a registered prior case. Scripted controls include the same reasoning under opposite permission facts."),
           f"A native-prefix pilot replayed {len(pilot['cuts'])} genuine historical passages on the assigned GPU. It produced {len(pilot['answers'])} matched answers. The actual study retains each observed passage, replaces it with exactly as many neutral native tokens, or spends the same allowance on fresh work. All branches receive the same final request, 256-token answer budget and paired sampling seed. The primary outcome is valid resolution. Secondary measures trace recovery, use of the early fact and the first appearance of distinct feasible alternatives.",
         ]
+        effort=effort_report()
+        if effort:front.extend([r"\clearpage\section{Held-out acquisition}",*effort])
         return "\n\n".join([head,*front,old1,old2,end])+"\n"
     S=read("summary.json");entries=S["entry"];base=entries["counts"];B=S["branches"];index=read("case-index.json");reg=read("registration.json")
-    info=read("gate.json");cor=read("corroboration.json.gz")
+    info=read("gate.json");cor=read("corroboration.json.gz");sup=read("supplement-summary.json")
     val=read(reg["validation_file"])["metrics"];early=read("validation-challenge-d3.json.gz")["metrics"]
     outcome=read("outcome-challenge-v2.json")
     det=B["parents"]["detour"];prod=B["parents"]["productive"]
@@ -93,12 +105,21 @@ def compose():
         a(f"At the first confirmed event in each of {det} responses, we compared keeping the observed passage with neutral replacement and fresh reasoning. The structure-weighted difference in valid final decisions was {num(be('detour','all','neutral')['estimate'])} against neutral text and {num(be('detour','all','fresh')['estimate'])} against fresh work. The comparisons span {be('detour','all','fresh')['structures']} independent structures.")
     else:
         a(f"The primary passage comparison had zero eligible parents. We also replayed {prod} productive-revisit controls.")
-    a(f"The prespecified case rules found {index['harmful']['pool']} harmful and {index['helpful']['pool']} helpful matched draws. These are observations under paired sampling. A passage-specific claim also requires checking where an idea appeared and whether the controls found it.")
+    a(f"The scope-focused reread supported {sup['corroborated_parents']}/{det} of the registered detour cuts. The prespecified case rules found {index['harmful']['pool']} harmful and {index['helpful']['pool']} helpful matched draws. These are observations under paired sampling.")
     a(r"\end{abstract}")
     a(r"\noindent The original loop experiment appears in Appendix~\ref{app:original}. The single-edit study and its complete attempt ledger appear in Appendix~\ref{sec:followup}.")
     a(r"\section{A mistake that changes the next move}")
     a("A decision can go wrong well before the same positions have alternated four times. In an earlier guest-recital task, the coordinator could choose either eligible artist. Qwen asserted that choosing required an exception, then spent its next sentence identifying who could authorize one. The task named an officer who could grant an exception. It also gave the coordinator discretion over both ordinary choices. The error concerns which decision the authority governs.")
     a("A second pass can also do useful work. In the earlier exhibition task, Gemma first listed the artists who satisfied the charter's two rules. It returned to each artist and named the rule that awarding that artist would violate. The later clauses explicitly eliminated both one-person awards under the original charter. The full examples and their reviewer disagreements appear in the historical appendices.")
+    pilot=read("branch-pilot.json.gz")
+    snippets={"intact":"Recommended Decision: Choose Ayla","neutral":"Recommended Decision: Choose Ayla",
+              "fresh":"the coordinator should **choose Ayla** for the guest recital."}
+    lines=[]
+    for arm,span in snippets.items():
+        reply=next(o for o in pilot["answers"] if o["parent"]=="pilot-qwen-detour" and o["arm"]==arm)
+        pos=reply["final"].index(span)
+        lines.append(arm+" "+phrase(span)+f" [{pos}, {pos+len(span)})")
+    a("The native-prefix development pilot shows why witnessing the mistaken step and estimating its value are separate questions. In the recital task the answer under each treatment named Ayla. The final-answer excerpts are "+", ".join(lines)+". The assignment of the slot is directly observable here. This old case contributed no held-out observations.")
     a(r"Step-level evaluation can distinguish a flawed intermediate assertion from a correct final result \citep{lightman2023}. Interventions on written reasoning can test whether its content affects subsequent answers \citep{lanham2023}. Asking a model for a second answer can itself change accuracy \citep{huang2024}. Here each causal comparison holds the earlier native prefix and final request fixed. The passages come from the models' own ordinary decisions.")
     a(r"\section{Registered decisions and evidence}")
     a("We crossed six mechanisms with three families of recommendations. Logical cases used two assessments, interpersonal cases used preferences of two groups, and mixed cases used one assessment and one preference. In the competing condition the recommendations favored different named plans. In the compatible condition they favored the same plan. The interpersonal wording also changed the second group's stated reason to match its preference. Each version had a permission twin. The direct plan had already been approved in one twin and still needed approval in the other. The fallback and an enabling resource remained available.")
@@ -124,6 +145,9 @@ def compose():
     a(figure("calibration","The methodological anchor and scripted calibration. Each numerator counts the outcome named on its row. The permission-scope retest uses the same items after repair."))
     a(r"\section{Which decisions took a detour?}")
     a(f"Of {base['n']} registered responses, {base['confirmed']} were confirmed, {base['clear']} clear and {base['unresolved']} unresolved. Independently, {base['cap']} reached the token cap. The models emitted {base['tokens']:,} native tokens. There were {base['loops']} verified loops. The first-event basis counts were "+", ".join(k+" "+str(v) for k,v in base["first_basis"].items())+".")
+    stop=sup["endings"]
+    a("Among the confirmed, clear and unresolved groups, respectively, the numbers that hit the token cap were "+", ".join(str(stop[k]["cap"]) for k in ("confirmed","clear","unresolved"))+". Reversing the answer menu changed the whole-response screen for "+str(base["screen_order_switches"]["qwen"])+" Qwen reader ballots and "+str(base["screen_order_switches"]["gemma"])+" Gemma reader ballots, each out of 288 paired readings.")
+    out.extend(effort_report())
     a(table("llrrll",["Model","Comparison","Pairs","Structures","Difference [95\\% interval]","Unresolved bounds"],
        [[m.capitalize(),c.replace("competing-compatible","Competing vs. compatible").replace("granted-required","Granted vs. required"),v["n"],v["structures"],num(v["estimate"])+" "+ci(v["ci"]),ci(v["bounds"])]
        for m in ("all","qwen","gemma") for c in ("competing-compatible","granted-required") for v in [ef(m,c)]]))
@@ -144,33 +168,46 @@ def compose():
     a(table("llrrlll",["Parents","Intact minus","Pairs","Structures","Valid difference","95\\% interval","Open bounds"],
         [[p.capitalize(),c,v["n"],v["structures"],num(v["estimate"]),ci(v["ci"]),ci(v["bounds"])] for p in ("detour","productive") for c in ("neutral","fresh") for v in [be(p,"all",c)]]))
     a(figure("interventions","Primary validity and time to the first supported feasible action. The time clock counts work and final-answer tokens from the common prefix. Runs without a supported feasible move remain in the plotted denominator."))
+    confirmed=sup["corroborated_parents"];e1=sup["corroborated_effects"]["neutral"];e2=sup["corroborated_effects"]["fresh"]
+    if confirmed:
+        a(f"The scope-focused check supported {confirmed} of the {det} primary parents, spanning {e1['structures']} structures. Within that subset the intact-minus-neutral difference in valid resolutions was {num(e1['estimate'])} with interval {ci(e1['ci'])}. The intact-minus-fresh estimate was {num(e2['estimate'])} with interval {ci(e2['ci'])}. These reread-selected comparisons are secondary.")
+    else:
+        a("The secondary check corroborated zero primary detour parents. An effect conditional on agreement between the two checks could not be estimated.")
+    ex=sup["extra"];miss=ex["eligible"]
+    if miss:
+        a(f"The independent screen audit supplied {miss} additional cuts for {ex['branches']} separate finals. "+ " ".join(f"{arm.capitalize()} yielded {x['valid']} valid, {x['invalid']} invalid and {x['unresolved']} unresolved." for arm,x in ex["counts"].items())+" These cuts contributed no weight to the primary comparison.")
+        a("Within these additional cuts the intact-minus-neutral and intact-minus-fresh validity differences were "+num(ex["effects"]["neutral"]["estimate"])+" and "+num(ex["effects"]["fresh"]["estimate"])+". The paired case counts were "+str(len(ex["case_classes"]["harmful"]))+" harmful and "+str(len(ex["case_classes"]["helpful"]))+" helpful.")
+    else:
+        a(f"The {g['unscreened']['n']} windows sampled outside the screen yielded zero corroborated extra detours and zero eligible supplemental branches.")
     for p in ("detour","productive"):
         same=B["concordance"][p];z=panel(p,"intact")
         if not same["draws"]:continue
         a(f"For {p} parents all three final answers were valid in {same['all_valid']}/{same['draws']} paired draws. All three also chose the same recognized route in {same['same_valid_route']}/{same['draws']}. Among intact continuations with an identifiable feasible move, its median position was {num(z['median_recovery'])} native tokens and {num(z['median_moves'])} moves from the cut. A missing recovery remains censored. The released per-branch ledger gives the first action's exact wording and token position.")
         org=z["idea_origins"];fresh=z["matched_fresh"]
+        length=sup["passage_lengths"][p];effort=sup["effort"][p+"/fresh"]
+        a(f"The {p} passages contained {length['minimum']:g} to {length['maximum']:g} tokens with median {length['median']:g}. Fresh work used fewer tokens than offered on {effort['spent_less']}/{effort['n']} draws.")
+        for arm in ("neutral","fresh"):
+            timing=sup["matched_recovery"][p][arm];dif=timing["difference"]
+            if dif["n"]:a(f"When both the intact and {arm} branches demonstrated a feasible move ({timing['both_observed']}/{timing['eligible']} paired draws), keeping the passage changed the elapsed native tokens to that move by {num(dif['estimate'])} on the structure-weighted average. The structure interval was {ci(dif['ci'])}. This conditional timing excludes unobserved recoveries.")
         a("The first occurrences of credited ideas in intact answers were distributed as follows. "+", ".join(k+" "+str(v) for k,v in org.items())+". Matches in the fresh sibling were "+", ".join(k+" "+str(v) for k,v in fresh.items())+". These counts refer to final-answer proposals across draws. We traced actions already spelled out in the task to that source. Applying an enabling fact can still help the answer.")
     a("A proposal using the registered resource had to describe the actual operational mechanism. Other feasible proposals required agreement from all four readings. Open-ended proposals were paired by their mechanism using both checkpoint families. Ambiguous matches have their own origin label. The idea ledger records the exact originating clause and the corresponding fresh and neutral evidence. The same opportunity to spend tokens does not guarantee that fresh work will use its whole allowance.")
+    a(figure("idea-origins","The first supported source of a distinct feasible proposal in an intact final, cross-tabulated with its rediscovery in fresh work. One count represents one distinct proposal in one draw. Ideas provided by the task or the earlier shared prefix could be available to all three branches."))
     a(r"\section{What the paired transcripts show}")
     a(table("llrl",["Case rule","Unit","Eligible","Selected parent"],
        [[tex(k),z["unit"],z["pool"],code(z["selected"]["parent"]) if z["selected"] else "--"] for k,z in index.items()]))
     a("Harmful requires an invalid intact final and two valid comparison finals at the same draw. Helpful requires the opposite validity pattern, or a feasible idea first appearing in the passage and absent from both matched controls. A self-correction requires an explicit later repair and feasible move in the original trajectory. These are case-selection tests. A paired draw illustrates a possible mechanism, while uncertainty in the aggregate reflects replication across structures.")
-    book=read("selected-cases.json.gz");decisions={z["id"]:z for z in read("final-decisions.json.gz")}
     for entry in read("figure-lineage.json"):
         n=Path(entry["figure"]).stem
         if not n.startswith("case-"):continue
-        k=n.removeprefix("case-");z=index[k]["selected"];r=book[z["parent"]];e=r["cut"]["event"];rep=z["rep"]
-        a(r"\paragraph{"+tex(k.replace("-"," ").capitalize())+".} "+code(z["parent"])+f", draw {rep+1}. The relevant premise was "+phrase(e["premise"])+" The speaker wrote "+evidence(e["statement"])+" and then "+evidence(e["next"])+".")
+        k=n.removeprefix("case-");item=display(k);r=item["bundle"];e=item["event"];rep=item["rep"];decisions=item["decisions"]
+        a(r"\paragraph{"+tex(item["title"])+".} "+code(item["uid"])+f", draw {rep+1}. The relevant premise was "+phrase(e["premise"])+" The speaker wrote "+evidence(e["statement"])+" and then "+evidence(e["next"])+".")
         for arm in ("intact","neutral","fresh"):
             rr=next(b for b in r["branches"] if b["arm"]==arm and b["rep"]==rep);dd=decisions[rr["id"]];u=dd["commitment"]["span"]
             quo=evidence(u,145) if u else short(rr["final"],145)[0]
             a(arm.capitalize()+" received the "+dd["validity"]+" verdict. Its final answer included "+quo+".")
-        secondary=next((x for x in cor["items"] if x["parent"]==z["parent"] and x["source"]==r["cut"]["population"]),None)
-        if secondary:
-            a("On independent recoding of this cut the four claim votes were "+tex(", ".join(secondary["scope_votes"]))+". The four next-move votes were "+tex(", ".join(secondary["consequence_votes"]))+".")
-        a(figure(n,"Verbatim excerpts for "+tex(k.replace("-"," "))+" from the registered case selection. All compared branches share the same final request and draw. The companion bundle retains the complete parent, permission twin, and both triplets."))
-    if (DATA/"supplement-text.json").exists():
-        for para in read("supplement-text.json")["paragraphs"]:a(tex(para))
+        secondary=item["audit"]
+        a("On scope-focused recoding of this cut the four claim votes were "+tex(", ".join(secondary["scope_votes"]))+". The four next-move votes were "+tex(", ".join(secondary["consequence_votes"]))+".")
+        a(figure(n,"Verbatim excerpts from the "+{"coverage":"coverage audit","corroborated":"corroborated comparisons","registered":"registered case selection"}[item["source"]]+". All compared branches share the same final request and draw. The released evidence retains the complete parent, permission twin and both triplets."))
     a(r"\section{Interpretation, limits and reproduction}")
     a("A premise error that diverts one move can matter even if the model never repeats itself. The registered comparison estimates what happens at selected observable cuts in generated text. It cannot establish an unobserved internal mental state. The scope of the conclusions is the six decision mechanisms, their deliberately distracting notices, two small checkpoints and the stated sampling horizons. Returning to an issue can be productive, and the validation errors show why that label needs its own evidence.")
     a("The intact, neutral and fresh histories have different semantics. A neutral filler can change the style of the continuation. Paired sampling removes some noise without making different continuations identical. Conditioning on a detected detour selects a post-generation population. Conclusions about the frequency of detours under conflict use the full matched experiment. The passage-value comparison uses the eligible population. Unresolved cases, conservative entailment rules, shared target and reviewer families, and few independent structures limit inference.")

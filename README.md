@@ -16,7 +16,26 @@ make paper verify PYTHON=../paradox-build-env/bin/python
 
 The root manuscript also compiles directly with `latexmk -pdf -interaction=nonstopmode -halt-on-error report.tex`. All appendix text is in that file. `make figures` renders the complete figure set from local data. Scientific reductions were performed on the assigned CUDA device.
 
-## Reproduce the GPU phases
+## Reproduce the detour study on one GPU
+
+Use the pinned weights in `configs/study.json`, the CUDA dependencies in `requirements-gpu.txt` and an independent checkout. Set `PYTHONPATH=src`, `CUDA_VISIBLE_DEVICES=0`, and `HF_HOME` to the directory holding the two pinned model snapshots. Use a fresh external directory for `STUDY_DATA_ROOT` and a separate external directory for `STUDY_SCRATCH_ROOT`. Create both directories before starting. Keep the published `results/detours/registration.json`, its calibration evidence, and `gate.json` available. The confirmation runner verifies the bound code, actual prompts, two paired seeds, budget and selection rules. Set `STUDY_SOURCE_COMMIT` to the Git commit of the source used for the run.
+
+```bash
+python scripts/detours_run.py confirmation --model qwen
+python scripts/detours_acquisition_profile.py qwen
+python scripts/detours_run.py confirmation --model gemma
+python scripts/detours_acquisition_profile.py gemma
+python scripts/detours_run.py review
+python scripts/detours_run.py branch
+python scripts/detours_run.py endpoints
+python scripts/detours_run.py reduce
+python scripts/detours_audit.py
+python scripts/detours_supplement.py
+```
+
+Each command acquires the same device lock. Completed raw shards are reusable after interruption once their hashes verify. The primary review and branch stages retain all confirmed parents. The supplemental audit examines the original cut and sampled adjacent moves outside the lexical screen. Its additional replays have their own archive groups and denominators. `python scripts/detours_verify.py --git . --archive "$STUDY_DATA_ROOT"` checks the registration history, raw study records, native prefix ancestry, and quoted evidence in a released checkout.
+
+## Reproduce the original loop study
 
 Use the CUDA-enabled PyTorch build recorded in `requirements-gpu.txt`. Install the other pinned GPU packages in the same environment. Set `STUDY_DATA_ROOT` to a fresh durable archive directory and `STUDY_SCRATCH_ROOT` to disposable storage, both outside the checkout. For an independent acquisition, export the design sources to a new directory. This gives the new calibration its own result files, cost forecast and freeze timestamp.
 

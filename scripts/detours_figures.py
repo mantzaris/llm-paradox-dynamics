@@ -10,6 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 from matplotlib.colors import LinearSegmentedColormap,Normalize
+from detours_case_display import display,selections
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"results/detours"; OUT=ROOT/"figures/detours"
@@ -123,6 +124,44 @@ def incidence():
     save(f,"incidence")
     return ["summary.json"]
 
+def native_effort():
+    models=[m for m in ("qwen","gemma") if (DATA/("native-effort-"+m+".json")).is_file()]
+    if not models:return []
+    profiles={m:read("native-effort-"+m+".json") for m in models}
+    f=canvas("How much of the original answer budget did each model use?",
+             "Each row represents 24 responses per completed checkpoint. The budget was 3,072 native tokens.",5.9)
+    names=["Split dispatch","Recorded listening","Label and print","Removable overlay","Shuttle transfer","Interpreter handoff"]
+    ax=f.add_axes([.215,.228,.535,.526])
+    for i,label in enumerate(names):
+        for m,col,shift in (("qwen",TEAL,.14),("gemma",BLUE,-.14)):
+            if m not in profiles:continue
+            row=profiles[m]["structures"]["H"+str(i+1)]
+            y=5-i+shift
+            ax.plot([row["minimum"],row["maximum"]],[y,y],color=col,alpha=.48,lw=.8)
+            ax.plot([row["p25"],row["p75"]],[y,y],color=col,lw=4,solid_capstyle="butt")
+            ax.plot(row["median"],y,"o",ms=4.8,mfc="white",mec=col,mew=1.2)
+    ax.axvline(3072,ls=":",lw=1.05,color=MUTED)
+    ax.set(xlim=(-30,3160),ylim=(-.5,5.5),yticks=range(6),yticklabels=names[::-1],
+           xticks=[0,512,1024,1536,2048,2560,3072],xlabel="Native output tokens")
+    ax.tick_params(axis="y",length=0,pad=10)
+    for side in ("top","right","left"):ax.spines[side].set_visible(False)
+    put(f,.215,.809,"Range, middle half and median",10.7,TEAL,weight="bold")
+    put(f,.789,.809,"Reached the cap",10.7,TEAL,weight="bold")
+    for j,m in enumerate(models):
+        x=.792+j*.092;col=TEAL if m=="qwen" else BLUE
+        put(f,x,.753,m.capitalize(),8.6,col,weight="bold")
+        for i in range(6):
+            put(f,x+.01,.714-i*.086, str(profiles[m]["structures"]["H"+str(i+1)]["cap"])+"/24",8.6)
+    rule(f,.045,.136,.903)
+    words=[]
+    for m in models:
+        row=profiles[m]["all"]
+        words.append(f"{m.capitalize()}   {row['eos']}/{row['n']} finished    ·    median {row['median']:g} tokens")
+    put(f,.047,.098,"         ".join(words),10,INK,weight="bold")
+    put(f,.047,.043,"Qwen used its native thinking template. Token counts use each checkpoint's own tokenizer.",8.1,MUTED)
+    save(f,"native-effort")
+    return ["native-effort-"+m+".json" for m in models]
+
 def interventions():
     data=read("summary.json")["branches"]
     f=canvas("What changed when the passage was kept?",
@@ -164,14 +203,10 @@ def interventions():
     save(f,"interventions")
     return ["summary.json"]
 
-def case(kind,selected):
-    book=read("selected-cases.json.gz")[selected["parent"]]
-    d={r["id"]:r for r in read("final-decisions.json.gz")}
-    uid=selected["parent"];rep=selected["rep"];c=book["cut"];e=c["event"];parent=book["parent"];twin=book["twin"]
-    title={"harmful":"A detour followed by an invalid intact answer","helpful":"A passage that helped on the paired replay",
-           "self-correction":"A model corrected its own premise","productive-revisit":"A return that advanced the decision",
-           "short-detour":"A short, consequential detour"}[kind]
-    f=canvas(title,uid+"    ·    paired draw "+str(rep+1)+"    ·    "+str(len(c["passage_tokens"]))+" native passage tokens",8.25)
+def case(kind):
+    item=display(kind);book=item["bundle"];d=item["decisions"]
+    uid=item["uid"];rep=item["rep"];c=book["cut"];e=item["event"];twin=book["twin"]
+    f=canvas(item["title"],uid+"    ·    paired draw "+str(rep+1)+"    ·    "+str(len(c["passage_tokens"]))+" native passage tokens",8.25)
     parts=[("Task premise",e["premise"],None),("Model statement",e["statement"]["text"],e["statement"]["start"]),
            ("Next move",e["next"]["text"],e["next"]["start"])]
     for i,(h,s,o) in enumerate(parts):
@@ -204,17 +239,45 @@ def case(kind,selected):
         put(f,.046,.083,f"Twin response [{start}, {start+n})   ·   {twin['stop'].upper()}",7.5,MUTED)
     put(f,.046,.035,"Line wrapping is typographic. Ellipses mark omitted text. The case bundle contains each complete trajectory and all matched branches.",7.6,MUTED)
     save(f,"case-"+kind)
-    return ["selected-cases.json.gz","final-decisions.json.gz","case-index.json"]
+    return item["inputs"]
+
+def idea_origins():
+    data=read("supplement-summary.json")["origin_by_fresh"]
+    rows=[("task","Given in task"),("prefix","Earlier prefix"),("work","Observed passage"),("answer","Intact final"),("uncertain","Unresolved origin")]
+    cols=[("prelude","Fresh\nwork"),("answer","Fresh\nfinal"),("absent","No\nmatch"),("uncertain","Match\nuncertain")]
+    f=canvas("Where did a feasible alternative first appear?",
+             "Rows locate the earliest supported source for an idea in an intact final. Columns locate the match in its fresh sibling.",5.85)
+    cmap=LinearSegmentedColormap.from_list("ideas",["#f4f6f5","#b5d9c9","#2e7167"])
+    mx=max(1,max(n for pop in data.values() for rr in pop.values() for n in rr.values()))
+    for j,(pop,title) in enumerate((("detour","Registered detours"),("productive","Productive comparators"))):
+        x=.045+j*.473
+        put(f,x,.788,title,12,TEAL,weight="bold")
+        for l,(_,title) in enumerate(cols):
+            put(f,x+.169+l*.071,.703,title,8.4,MUTED,weight="bold")
+        for i,(origin,title) in enumerate(rows):
+            y=.574-i*.077
+            put(f,x,y,title,8.8,INK)
+            for l,(key,_) in enumerate(cols):
+                n=data[pop][origin][key];left=x+.161+l*.071
+                f.add_artist(Rectangle((left,y-.026),.066,.06,transform=f.transFigure,facecolor=cmap(n/mx),lw=0))
+                put(f,left+.019,y,f"{n}",9.2,"white" if n/mx>.72 else INK,weight="bold")
+    rule(f,.045,.185,.903)
+    put(f,.046,.146,"Each count represents an idea in one final answer. A parent could contribute two paired draws.",8.7)
+    put(f,.046,.093,"The fresh search covers newly generated work and its final answer. Earlier shared context has its own origin row.",8.2,MUTED)
+    put(f,.046,.048,"A distinctive contribution also requires absence from the neutral sibling. Exact source and sibling passages accompany every credited idea.",7.9,MUTED)
+    save(f,"idea-origins")
+    return ["supplement-summary.json"]
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--calibration",action="store_true");args=p.parse_args()
     inventory={"calibration":calibration()}
+    effort=native_effort()
+    if effort:inventory["native-effort"]=effort
     if not args.calibration:
         inventory.update(incidence=incidence(),interventions=interventions())
-        index=read("case-index.json")
-        for k,z in index.items():
-            if k=="short-detour" and any(index[q]["selected"] for q in ("harmful","helpful","self-correction")):continue
-            if z["selected"]:inventory["case-"+k]=case(k,z["selected"])
+        inventory["idea-origins"]=idea_origins()
+        for k in selections():
+            inventory["case-"+k]=case(k)
     lineage=[dict(figure="figures/detours/"+k+".pdf",inputs={n:hashlib.sha256((DATA/n).read_bytes()).hexdigest() for n in vals}) for k,vals in inventory.items()]
     name="figure-lineage-calibration.json" if args.calibration else "figure-lineage.json"
     (DATA/name).write_text(json.dumps(lineage,indent=2,sort_keys=True)+"\n")
