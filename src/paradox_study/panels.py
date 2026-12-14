@@ -95,6 +95,24 @@ def run(config):
                          paths=[{"states":list(k),"n":n} for k,n in sorted(counts.items())],
                          n=len(flow),curves=[r for r in fork["routes"] if preferred and (r["model"],r["source"])==preferred and r["depth"]=="early"],
                          device=str(DEVICE)))
+    census_file=ROOT/"results/cases/credited-proposals.json"
+    if census_file.exists():
+        audit=as_json(census_file);examples=[]
+        for pick in ("arithmetic","opt-out","source"):
+            for item in audit["items"]:
+                b=audit["branches"][item["id"]]
+                s=next(v for v in b["slots"] if v["slot"]==item["slot"])
+                fresh=next((audit["branches"][k] for k in item["comparisons"] if audit["branches"][k]["arm"]=="fresh"),None)
+                same=next((z for z in (fresh["slots"] if fresh else []) if z["witness"] and s["witness"]
+                           and all(z["witness"][key]==s["witness"][key] for key in ("code","after"))),None)
+                if pick=="arithmetic" and not (item["arm"]=="keep" and same and s["witness"]["passes"]==[False,True]):continue
+                if pick=="opt-out" and not item["literal_opt_out"]:continue
+                if pick=="source" and (item["first_part"]=="unresolved" or not all(v["evidence"] for v in item["ballots"])):continue
+                examples.append(dict(selection=pick,item=item,proposal=s,fresh_id=fresh["id"] if fresh else None,
+                                     comparison=same["quote"] if same else (fresh["quote"] if fresh else None)))
+                break
+        save_json(FIG/"idea-origins.json",dict(credited=audit["credited_slots"],parents=audit["parents"],eligible=audit["eligible"],
+                  literal_opt_outs=audit["literal_opt_outs"],origins=audit["origins"],examples=examples,device=str(DEVICE)))
     if (MET/"training.json").exists():
         tr=as_json(MET/"training.json")
         rep=as_json(MET/"representation.json") if (MET/"representation.json").exists() else {}

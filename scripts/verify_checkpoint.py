@@ -186,28 +186,65 @@ def verify(stage, archive, record_batch=False):
             load("dynamics-forks", r["id"])
     if stage == "mine":
         pairs=read(manifest / "training-pairs.json")
+        candidates=ids("train-tails")
+        require(len(candidates)==pairs["attempted_tails"],"Candidate census")
+        for uid in candidates:
+            candidate=load("train-tails",uid)
+            require(candidate["parent"] in selected and candidate["split"]=="train","Candidate parent "+uid)
+            load("dynamics-train-tails",uid)
+            for m in ("qwen","gemma"):
+                review=load("quality-train-tails",uid+"-"+m)
+                require(review["parent"]==uid and review["reviewer"]==m,"Candidate judge linkage")
+        for uid in ids("task-data"):
+            require(load("task-data",uid)["split"]=="train","Ledger training isolation")
         for p in pairs["pairs"]:
             win,lose=[load(*p[k]) for k in ("chosen","rejected")]
             require(win["prefix"] == lose["prefix"] and win["split"] == lose["split"] == "train", "Training pair isolation")
             require(win["valid_key"] and not lose["valid_key"], "Preference key")
+            require(p["prefix_sha256"]==win["prefix_sha256"]==lose["prefix_sha256"] and
+                    1<=p["length_ratio"]<=1.5 and win["parent"]==p["parent"]==lose["parent"],"Preference match")
     if stage in ("recover","test","regularization"):
         members=read(manifest / "fits.json")
-        require(len(members) in (12,21), "Missing fit dispositions")
+        require(len(members)==(21 if stage=="regularization" else 12), "Missing fit dispositions")
         for fit in members:
             record=load("fit",fit["id"])
             if record["status"]=="fit":
+                require(record["device"]=="cuda:0" and record["steps"]==10 and record["sampled_target_positions"]==720,"Fit exposure")
+                for example in record["samples"]:
+                    for group,uid in example:require(load(group,uid)["split"]=="train","Fit used held-out data")
                 for file,meta in record["files"].items():
                     require(digest((archive / record["archive"] / file).read_bytes())==meta["sha256"], "Fit file " + fit["id"])
     if stage in ("test","regularization"):
         required=list(csv.DictReader((RESULTS/"metrics/evaluations.csv").open()))
         for r in required:
-            load("evaluation",r["id"])
+            row=load("evaluation",r["id"])
+            frame=load("evalframes",row["frame"])
+            require(row["split"]==frame["split"]=="posttraining_test" and
+                    row["parent"]==frame["parent"] and row["structure"]==frame["structure"],"Evaluation frame link")
             for m in ("qwen","gemma"):
                 load("quality-evaluation",r["id"]+"-"+m)
+                if row["condition"]=="fresh":load("trained-fresh-reviews",r["id"]+"-"+m)
+        frames=set(read(manifest/"evaluation-frame.json")["frames"])
+        expected={(a,s) for a,s in (("base",0),("cue",0))}|{(f["arm"],f["seed"]) for f in members if f["status"]=="fit"}
+        wanted={f"{arm}-{seed}-{frame}" for arm,seed in expected for frame in frames}
+        require(wanted=={r["id"] for r in required},"Evaluation arm, seed and frame coverage")
         require(len(required)>0,"Held-out set")
     # The digest identifies the exact set of integrity checks performed for this milestone.
     b=json.dumps(evidence,sort_keys=True,separators=(",",":")).encode()
     print(stage,"verified",len(evidence),"unique returned shards, SHA-256",digest(b))
+    if stage in ("mine","recover","test","regularization"):
+        receipts_path=manifest/"verification-receipts.json"
+        receipts=read(receipts_path) if receipts_path.exists() else {}
+        receipt={"verified_shards":len(evidence),"sorted_index_sha256":digest(b)}
+        if stage in receipts:require(receipts[stage]==receipt,"Changed published stage verification")
+        receipts[stage]=receipt
+        receipts_path.write_text(json.dumps(receipts,indent=2,sort_keys=True)+"\n")
+        if stage in ("mine","recover"):
+            ledger_path=manifest/"phase-ledger.json";ledger=read(ledger_path)
+            for row in ledger:
+                if row["phase"]==5:
+                    row["next"]="fit the four registered recovery arms" if stage=="mine" else "score common held-out frames and controls"
+            ledger_path.write_text(json.dumps(ledger,indent=2,sort_keys=True)+"\n")
     if record_batch:
         require(batch is not None, "Only a partial acquisition uses this receipt")
         receipt_path = manifest / "acquisition-batches.json"

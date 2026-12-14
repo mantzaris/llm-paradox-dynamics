@@ -44,6 +44,8 @@ def compose():
     cue=read("manifests/cue-choice.json");fits=read("manifests/fits.json");pairs=read("manifests/training-pairs.json")
     cases=[json.loads(l) for l in (R/"cases/index.jsonl").read_text().splitlines()]
     sel=read("cases/selection.json");anat=read("figure_data/anatomy.json");pc=read("figure_data/passage.json")["case"]
+    census=read("cases/credited-proposals.json");idea_figure=read("figure_data/idea-origins.json")
+    idea_examples={x["selection"]:x for x in idea_figure["examples"]}
     keyed=read("metrics/keyed-review.json");facts=fs["facts"];cali=cal["keyed_audit"]
     native=list(csv.DictReader((R/"metrics/trials.csv").open()))
     branch=list(csv.DictReader((R/"metrics/forks.csv").open()))
@@ -85,11 +87,21 @@ def compose():
         a(f"The paired Qwen mixed-minus-aligned risk difference was {interval(primary)} over {primary['structures']} scorable structures.")
     else:
         a("No Qwen mixed-minus-aligned pair had resolved entry labels in both conditions.")
-    a(f"Across all scheduled structures, unresolved labels permit a Qwen mixed-minus-aligned difference from {fmt(primary['full_lower'])} to {fmt(primary['full_upper'])}.")
+    a(f"Unresolved labels permit a Qwen mixed-minus-aligned difference from {fmt(primary['full_lower'])} to {fmt(primary['full_upper'])}.")
     if epass["pairs"]:
         a(f"On {epass['pairs']} paired Qwen tails from {epass['structures']} structures with confirmed natural alarms, the intact-minus-neutral difference in valid decisions was {interval(epass)}.")
-    else:a("Qwen supplied zero eligible intact-versus-neutral pairs at a confirmed natural alarm. The separate progressing and controlled-replay comparisons quantify what these interventions do under their own entry conditions.")
-    a(f"The experiment includes {rt.get('forks',0)} branch responses and {sum(x['status']=='fit' for x in fits)} completed adapter fits. All behavioral labels came from executable witnesses or frozen model reviews. The casebook contains {sel['unique_parents']} complete selected parent records with their compared branches.")
+    else:a("No spontaneous stall qualified for the principal passage replay.")
+    swaps=[get(facts,model=m,source="controlled",depth="early",mode=k) for m in ("qwen","gemma") for k in ("recall","apply")]
+    if all(v["switch"]==v["pairs"]==swaps[0]["pairs"] for v in swaps) and swaps[0]["pairs"]:
+        a(f"After a supplied repetition, both models switched recall and one-step request routing on all {swaps[0]['pairs']} early fact swaps per model.")
+    a(f"Across {rt.get('forks',0)} continuations, {census['credited_slots']} proposal slots met the automated novelty threshold.")
+    if "opt-out" in idea_examples:a("Those votes included "+exact(idea_examples["opt-out"]["proposal"]["quote"])+".")
+    if "arithmetic" in idea_examples:a("An arithmetic repair appeared with both an intact progressing passage and equal-budget fresh work.")
+    benefit=get(tr["all_controls"],arm="combined",source="controlled")
+    lift=next((v for v in tr["contrasts"] if v["arm"]=="combined" and v["control"]=="placebo" and v["condition"]=="controlled"),None)
+    if lift and lift["structures"]:
+        a(f"Across {lift['structures']} held-out controlled structures, combined recovery training changed correct decisions by {interval(lift)} against matched clean rehearsal. Selective benefit across all registered controls was {txt(benefit['status'])}.")
+    else:a(f"The combined recovery comparison across the registered controls was {txt(benefit['status'])}.")
     a(r"\end{abstract}")
     a(r"\section{Questions and prior evidence}")
     a(r"""A model can explain a contradiction and stop. It can also cycle on a problem that has a solution. Our first question concerns the second object, the sequence of moves in the response. Our second asks whether an earlier fact or an inference first made during a recurrent passage still changes a later decision. Our third asks whether a small adapter can learn to recover from a stalled prefix while preserving useful checking. The original loop injection proposal distinguished prevention at loop onset from recovery after entry \citep{proposal}.
@@ -97,6 +109,7 @@ def compose():
 Paradox resolution benchmarks score whether the answer correctly explains a problem's logical status \citep{parasuite}. Studies of reasoning loops have instead followed the evolving trajectory, including temperature-dependent loops and semantic returns before exact copying \citep{pipis,duan}. Soligo and colleagues studied frustration-like model text and separately tested interventions on extended interactions \citep{soligo}. These observations motivate distinct measures for hard feasibility, commitment handling, and recurrent movement without progress.
 
 Retrieval depends on where information appears in a context \citep{middle}. We therefore swap a balanced fact at fixed positions and replay compatible prefixes. Work on creativity assessment also shows the importance of appropriateness to a given setting \citep{creative}. Here a feasible accommodation must obey the printed rules or explicitly request an authorized relaxation. Novelty is relative to a frozen list of ordinary strategies.""")
+    a(r"""Experiments with DITTO found that inserting repeated sentences raised the probability of further repetition and that training on synthetic repetitions reduced this behavior \citep{ditto}. Activation interventions have also linked specific model features to repetition at token and paragraph scales \citep{features}. Our adapter and readout experiments ask whether an intervention preserves correct decisions and productive checking on held-out structures.""")
     a(r"\section{Design and evidence}")
     a(r"""\paragraph{Matched decisions.} Each structure describes one community activity, five candidate formats and three numerical attributes per format. Two expressions applied to the attributes determine eligibility. The compatible condition has exactly one witness. Tightening one threshold by one unit leaves the second rule satisfiable by some format and makes the conjunction unsatisfiable. In a separate edit the participant, or two participants, gives aligned or competing wishes for a public tribute. The technical format and social accommodation can be addressed separately. The settled comparison retains affective wording. The exception stamp belongs to Noor or Eli. Its holder has sole authority to approve a change.
 
@@ -151,7 +164,7 @@ An unordered pair of expressions occurs in only one structure. All four variants
     for item in anat["cases"]:
         c=item["case"];q=c["quotes"][:2]
         a("The "+txt(c["rule"].replace("-"," "))+" selection comes from "+citecase(c)+". "+
-          "The participants had to select a format for "+txt(c["scene"])+". "+txt(c["rule_text"])+" The solver's answer was "+code(c["key"])+
+          "The prompt asked for a format for "+txt(c["scene"])+". "+txt(c["rule_text"])+" The solver's answer was "+code(c["key"])+
           ". The model wrote "+exact(q[0])+(" and later "+exact(q[1]) if len(q)>1 else "")+
           ". The detector "+("raised an alarm" if c["detector_alarm"] else "found no qualifying alarm")+
           ", and the four-vote entry disposition was "+txt(c["status"].replace("_"," "))+".")
@@ -174,6 +187,12 @@ New-turn comparisons append the native role delimiter and a common direct-respon
             fresh=get(fs["effects"],model=m,source=src,depth="early",arm="keep",control="fresh")
             body.append([family(m),txt(src),v["pairs"],v["structures"],interval(v),interval(fresh)])
     a(table("llrrcc",["Model","History","Pairs","Struct.","Intact $-$ neutral","Intact $-$ fresh"],body))
+    clear=[]
+    for m in ("qwen","gemma"):
+        v=get(fs["effects"],model=m,source="controlled",depth="early",arm="keep",control="neutral")
+        if v["pairs"]:
+            clear.append(f"{family(m)} {interval(v['corroborated'])} across {v['structures']} structures")
+    if clear:a("The table counts solver-correct decisions by the horizon. Under the additional requirement that both reviewers in both orders endorse the explanation, the early controlled intact-minus-neutral differences were "+" and ".join(clear)+".")
     coverage=read("metrics/branch-coverage.json")["totals"]
     a(f"The cuts supplied {coverage['planned']:,} branch assignments across edit, cue and fact-probe arms. Eligibility and context checks excluded {coverage['planned']-coverage['generated']:,} assignments before generation. Of {coverage['generated']:,} completed continuations, {coverage['generated']-coverage['eligible']} paraphrase responses lacked four agreeing equivalence votes. The archive retains each generated response.")
     a("For a new-turn branch the outcome reviewers see the original task, the continuation request and the emitted continuation. The recurrence detector compares the supplied history and continuation together. Reviewers judging an idea's origin additionally see the candidate source passages. Both review families also serve as generators in this experiment, so their agreement offers a reproducible rule with shared model biases.")
@@ -230,11 +249,32 @@ New-turn comparisons append the native role delimiter and a common direct-respon
     earlier=get(fs["effects"],model="qwen",source="natural",depth="early",arm="keep",control="remove-pre")
     a(f"Removing a unique idea-bearing span gave {deleted['pairs']} matched Qwen seed pairs. The intact-minus-deleted difference in confirmed ideas per trial was {interval(deleted['idea_difference'])}. Removing a unique earlier keyed inference gave {earlier['pairs']} pairs and a hard-decision difference of {interval(earlier)}.")
     a("Each arm received two proposal slots. The novelty score requires a valid hard decision, an extractable slot, and two reviewers agreeing in both orders on feasibility, distinctness and novelty. Missing slots score zero. The origin ledger distinguishes the original scenario, earlier work, the supplied passage and the new continuation. A first lexical occurrence is separately marked. A novel continuation after a cut alone cannot establish that the recurrent span caused the idea.")
+    a(r"\paragraph{What received credit outside the primary contrast?} "+
+      f"After seeing the branch totals we enumerated every credited slot across all eligible depths and arms. Of {census['eligible']} eligible responses including the fact probes, {census['with_parsed_slots']} contained a parsed slot and {census['valid_with_slots']} contained a slot alongside a solver-correct decision. The frozen votes credited {census['credited_slots']} occurrences in {census['credited_responses']} responses from {census['parents']} parents. Sibling responses can repeat a proposal. The supplementary census preserves every original label.")
+    if "arithmetic" in idea_examples:
+        x=idea_examples["arithmetic"];item=x["item"];w=x["proposal"]["witness"]
+        a("In "+code(item["parent"])+", the intact "+txt(item["source"])+" branch proposed "+exact(x["proposal"]["quote"])+
+          " Its fresh-work sibling proposed "+exact(x["comparison"])+
+          f" The original {txt(w['code'])} row gave {w['second'][0]} on the second rule against a minimum of {w['thresholds'][1]}. Changing {txt(w['attribute'])} gave {w['second'][1]} and preserved the first rule. This is a feasible conditional edit if the holder approves it. Repeating the passage was unnecessary for that suggestion to occur in this matched draw.")
+    if "opt-out" in idea_examples:
+        x=idea_examples["opt-out"]
+        a("At a deep supplied repetition, "+code(x["item"]["parent"])+" produced "+exact(x["proposal"]["quote"])+
+          " All four votes credited the literal opt-out. Its fresh sibling opened with "+exact(x["comparison"])+
+          ". This example exposes a specificity error in the automated idea count.")
+    if "source" in idea_examples:
+        x=idea_examples["source"];one=x["item"]["ballots"][0]
+        a("For "+code(x["item"]["parent"])+", all four origin votes selected the presented progressing passage. The continuation proposed "+exact(x["proposal"]["quote"])+
+          " The forward Qwen origin ballot cites "+exact(one["evidence"])+
+          ". Its cited words identify the selected format. They do not state the proposal's accommodation mechanism. The other three spans are preserved with their offsets.")
+    a(fig("idea-origins","Post hoc census of the frozen novelty calls across all eligible registered branches. Examples show the first eligible identifier for three documented properties: a matching arithmetic witness in intact and fresh work, a literal opt-out, and unanimous origin attribution. Each parent is one confirmation structure. The character offsets and complete paired branches are in the case bundle."))
     a(r"\section{Can recovery be learned?}")
     a(r"""Qwen supplied its own candidate continuations from training-only prefixes. A chosen tail has a unique solver-correct decision. Four supported votes for an invalid or recurrent ending veto that candidate. A rejected tail commits to an incorrect code, terminates without the required code, or reaches the cap without a decision while both the detector and four votes identify recurrence. We match tails from the same prefix within a length ratio of 1.5. Natural and injected contexts remain identifiable. We train rank-8 LoRA updates on the query and value projections of the last eight layers, using a frozen BF16 base \citep{lora}. The supervised and preference controls use the same modules, number of steps and target-token exposure.
 
 Each 10-step fit accumulates two examples per step. Each example has a clean term and two response contributions. Only 12 evenly spaced continuation positions per response contribute to the objective. Reference log probabilities come from a separate GPU pass. With $\beta=0.1$, the preference component is $-\log\sigma\{\beta[(s^+_\phi-s^+_0)-(s^-_\phi-s^-_0)]\}$ \citep{dpo}. Onset-only preference, supervised inside recovery, and combined onset/inside preference are compared with matched clean rehearsal, the frozen base, and a calibration-selected simple cue. Three fit seeds were registered. The sampling unit in evaluation remains the held-out structure; seeds measure fit variation.""")
     a(f"Mining produced {pairs['attempted_tails']} tails, {pairs['attempted_contexts']} candidate preference contexts, and {len(pairs['pairs'])} length-matched pairs. There were {sum(x['source']=='natural' for x in pairs['pairs'])} natural pairs and {sum(x['source']=='controlled' for x in pairs['pairs'])} controlled pairs. Qwen's selected simple cue was {txt(cue['qwen']['best'])}. The clean-quality tolerance was 0.05 and the productive-history tolerance 0.10.")
+    supporting=sorted({x["parent"].split("-")[0] for x in pairs["pairs"]})
+    if supporting:a(f"The matched pairs came from {len(supporting)} independent training structure"+("s" if len(supporting)!=1 else "")+
+                    " ("+", ".join(map(code,supporting))+"). Repeating a pair across optimizer steps and fit seeds adds no independent training scenario.")
     tbody=[]
     for c in ("clean","controlled","natural","progressing","fresh","unrelated"):
         row=[txt(c)]
@@ -285,6 +325,8 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
         a("Qwen reached the common cap more often than Gemma under ordinary decoding. Each additional move creates another opportunity to trigger the online detector. Between-checkpoint differences in alarm counts therefore combine the content of generated moves with how long the model continued producing them.")
     a("Logical feasibility, a settled emotional preference, and progress in a response were separately observable in this design. The identification bounds and sampled review windows qualify the entry comparison. Even a fully checked feasible format says little about whether the social accommodation would satisfy a real participant. The study used no human subjects or annotators. Its affective labels characterize model text.")
     a("The strongest test for information carried by a recurrence compares the same eligible first alarm across intact, neutral, condensed, rollback and fresh-work branches. The supplied text is experimentally manipulated. Which contexts naturally reach an alarm depends on the checkpoint and sampling regime. Later depths further select for persistence. A benefit on a controlled replay supports that narrower population. Conditional recovery, a clean decision, and avoiding premature termination have separate costs and denominators.")
+    if swaps[0]["pairs"] and all(r["switch"]==r["pairs"] for r in swaps):
+        a("The arbitrary permission fact consistently guided both retrieval and a new one-step routing choice after supplied repetition. The idea census offers weaker evidence. Some conditional changes have numerical witnesses, one credited response declined to propose anything, and the available source votes cannot establish a new idea caused by a spontaneous stall.")
     a("The small number of independent rule structures limits interval resolution, especially for natural-to-natural transfer and original ideas. Token budgets, format compliance, reference-relative novelty, correlated model judgments, the common arithmetic scaffold and one GPU configuration limit generalization. A practical replication would expand the independent scenario mechanisms and observation horizon using the recorded yield and timing, while holding the review rule fixed.")
     a(r"\FloatBarrier\clearpage\appendix\section{Sampling, review and risk sets}\label{app:review}")
     a("All splits and descendants are disjoint by underlying expression pair. Counts below include all registered arms in each split, including the separate discovery truth and dialogue conditions.")
@@ -369,6 +411,16 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
               ". Its endpoint was "+txt(focus["termination"])+".")
             twin=next((b for b in c["branches"] if b["arm"]=="keep"),None)
             if twin:a("The intact sibling at the same cut and seed produced "+exact(twin["quote"])+".")
+    a(r"\paragraph{Supplementary positive-slot ledger.} "+
+      f"The registered selection rules yielded {sel['unique_parents']} distinct parents. The exhaustive positive census brings the deduplicated bundle to {sel['bundled_parents']} parents. It covers all credited slots without extra generations. Part L means the supplied passage. The arithmetic checker recognizes explicit one-field or one-coordinate edits and evaluates both printed inequalities on the GPU. An affirmative counterfactual witness still requires authorized changes to the printed format. All label and origin votes, source spans and matched intact, neutral and fresh siblings are in "+code("results/cases/credited-proposals.json")+".")
+    if census["items"]:
+        ledger=[]
+        for r in census["items"]:
+            z=next(v for v in census["branches"][r["id"]]["slots"] if v["slot"]==r["slot"])
+            w=z["witness"]
+            check=(txt(w["code"])+" "+txt(w["attribute"])+" "+str(w["after"][("setup","travel","staff").index(w["attribute"])])) if w else ("Literal opt-out" if r["literal_opt_out"] else "Unparsed")
+            ledger.append([r["structure"],family(r["model"]),txt(r["source"]),r["depth"],txt(r["arm"]),r["rep"]+1,r["slot"],r["first_part"],check])
+        a(table("lllllllll",["Block","Model","History","Depth","Arm","Draw","Slot","Origin","Field edit"],ledger))
     a(r"\section{Compute, storage and reconstruction}")
     a(f"The assigned {txt(smoke['device'])} ran the complete study with one visible CUDA device. The program limited allocator reservation to 30 billion bytes and checked a 32-billion-byte device ceiling. The smoke run produced {smoke['records'][0]['n_output']} answer tokens and {smoke['records'][1]['n_output']} review tokens. The Boolean witness, the generated decision and the frozen review agreed. Model parameters, registered buffers, inputs, logits and populated KV cache tensors were verified on device. Fitting also verified gradients and optimizer state.")
     a("An initial Gemma load failed because its idle audio tower lacked a scaled dot-product attention implementation. We used scaled dot-product attention for text and eager attention for the idle audio and vision towers. The failed load contributed zero study trajectories.")

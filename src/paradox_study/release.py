@@ -154,6 +154,7 @@ def run(config):
           "passage_primary":{"file":"results/metrics/fork-summary.json","select":{"model":"qwen","source":"natural","depth":"early","arm":"keep","control":"neutral"}},
           "context":{"file":"results/metrics/fork-summary.json","table":"facts"},
           "ideas":{"file":"results/metrics/fork-summary.json","table":"novelty"},
+          "all_credited_slots":{"file":"results/cases/credited-proposals.json","table":"items","population":"supplementary census of eligible branches"},
           "recovery":{"file":"results/metrics/training.json","table":"contrasts"},
           "case_quotes":{"file":"results/cases/records.json.gz","index":"results/cases/index.jsonl"},
           "representation":{"file":"results/metrics/representation.json","table":"predictions"}}

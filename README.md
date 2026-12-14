@@ -51,6 +51,7 @@ The execution host supplies the two storage roots. The runner checks device plac
 
 - `results/metrics/` holds trial-level sufficient data, paired contrasts, review votes, uncertainty, costs, and coverage.
 - `results/figure_data/` holds the data used to draw each figure.
+- `results/cases/credited-proposals.json` is a supplementary census of every slot that met the frozen novelty threshold. Each entry links to the source votes, exact text, conditional arithmetic witnesses where extractable, and paired intact, neutral and fresh-work responses. We added the census after examining the aggregate branch table.
 - `results/cases/index.jsonl` gives selection denominators, offsets, excerpts, and sibling IDs. `records.json.gz` stores complete selected records with deduplicated token sequences and scenario objects. Replace each `prefix_ref` or `history_ids_ref` with its array from `token_sequences`, and each `scenario_ref` with its entry from `scenarios`.
 - `results/manifests/archive-index.csv.gz` indexes the external immutable archive using relative paths and SHA-256. `python scripts/verify.py --archive "$STUDY_DATA_ROOT"` additionally checks the full archive.
 - Each registered source ID is independently recoverable from the tracked code and deduplicated historical text. Run `python scripts/restore_source.py SOURCE_ID NEW_DIRECTORY` to reconstruct the source files for a particular record.

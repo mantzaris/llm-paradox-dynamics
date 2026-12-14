@@ -244,7 +244,7 @@ def draw_routes():
                 a.add_patch(Rectangle((k,lo),.06,hi-lo,color=palette[s]))
                 if hi-lo>.055:a.text(k+.09,(hi+lo)/2,s if s!="other" else "checking",fontsize=7.4,va="center")
     else:a.text(.1,.6,"No observed trajectories",transform=a.transAxes)
-    b=f.add_axes([.61,.34,.33,.40]);panel(b,"Valid decision by the budget")
+    b=f.add_axes([.61,.354,.33,.385]);panel(b,"Valid decision by the budget")
     for i,arm in enumerate(("keep","neutral","rollback","reframe","uncued")):
         s=next((r for r in d["curves"] if r["arm"]==arm),None)
         if s:
@@ -254,15 +254,20 @@ def draw_routes():
     b.legend(frameon=False,fontsize=7.6,loc="upper left",ncol=2)
     keep=next((r for r in d["curves"] if r["arm"]=="keep"),None)
     if keep:
-        f.text(.61,.19,"Intact arm at risk",weight="bold",fontsize=9)
-        f.text(.61,.145,"    ".join(str(k["t"])+"t   "+str(k["risk"]) for k in keep["ticks"] if k["t"] in (0,32,96,160)),fontsize=9,color=MUTED)
+        ticks=[p for p in keep["ticks"] if p["t"] in (0,32,96,160)]
+        f.text(.61,.231,"Intact arm",weight="bold",fontsize=9)
+        for j,p in enumerate(ticks):f.text(.76+.058*j,.231,str(p["t"])+"t",ha="center",weight="bold",fontsize=8.5)
+        for i,(key,label,c) in enumerate((("risk","Still at risk",MUTED),("valid","Valid",TEAL),("invalid","Invalid",RUST),("censored","Censored",GRAY))):
+            y=.203-.032*i
+            f.text(.61,y,label,fontsize=8,color=c)
+            for j,p in enumerate(ticks):f.text(.76+.058*j,y,str(p[key]),ha="center",fontsize=8,color=c)
     failed=d.get("failed_example")
     if failed:
         branch=failed["branch"]
         f.text(.055,.206,"Failed reframe   /   "+SOURCE[branch["source"]],weight="bold",fontsize=9,color=RUST)
         f.text(.055,.167,wrap(branch["quote"]["text"],65,95),va="top",fontsize=8.5)
         f.text(.055,.099,failed["parent"]+"    ·    selected from "+str(failed["pool"]),fontsize=7,color=MUTED)
-    f.text(.055,.072,f"Flow widths count {total} paired-seed intact tails. Incorrect endings compete with valid decisions. Unfinished tails are censored at the cap.",fontsize=8.5,color=MUTED)
+    f.text(.055,.053,f"Flow widths count {total} paired-seed intact tails. Curves are sampled at 32-token intervals. Unfinished tails are censored at the cap.",fontsize=8.5,color=MUTED)
     finish(f,"exit-routes")
 
 
@@ -318,24 +323,68 @@ def draw_facts():
     for i,m in enumerate(("qwen","gemma")):
         for j,src in enumerate(("natural","progressing","controlled")):
             a=f.add_axes([.082+j*.312,.49-i*.32,.258,.225]);panel(a,(NAMES[m]+" · " if j==0 else "")+SOURCE[src])
+            pair_counts=[]
             for k,mode in enumerate(("recall","apply")):
                 group=[next(x for x in d["facts"] if x["model"]==m and x["source"]==src and x["depth"]==dep and x["mode"]==mode) for dep in depths]
+                pair_counts.append([r["pairs"] for r in group])
                 xx=np.arange(4)+(-.07 if k==0 else .07)
                 yy=[np.nan if v["estimate"] is None else v["estimate"] for v in group]
                 color=TEAL if k==0 else RUST
                 a.plot(xx,yy,marker="o" if k==0 else "s",lw=1.2,ls="-" if k==0 else "--",color=color,ms=4)
                 for x,r in zip(xx,group):
                     if r["lo"] is not None:a.plot([x,x],[r["lo"],r["hi"]],color=color,lw=1,alpha=.8)
-                if k==0:a.text(.02,.07,"Pairs    "+"   ".join(str(r["pairs"]) for r in group),fontsize=7.1,color=MUTED,transform=a.transAxes,
-                                 bbox=dict(boxstyle="square,pad=.15",fc="white",ec="none",alpha=.86))
             a.axhline(0,color=SOFT,lw=.8);a.set_ylim(-1.12,1.14);a.set_xlim(-.36,3.35)
-            a.set_xticks(range(4),["Prompt","Before","Early","Deep"]);a.set_yticks([-1,0,1])
-            if j==0:a.set_ylabel("Routing sensitivity")
+            labels=[name+"\n"+(str(r) if r==v else str(r)+"/"+str(v))+" pairs" for name,r,v in zip(("Prompt","Before","Early","Deep"),*pair_counts)]
+            a.set_xticks(range(4),labels,fontsize=8);a.set_yticks([-1,0,1])
+            if j==0:a.set_ylabel("Holder-swap sensitivity")
             if not any(x["pairs"] for x in d["facts"] if x["model"]==m and x["source"]==src):
                 a.text(.5,.55,"No eligible pairs",ha="center",va="center",transform=a.transAxes,color=MUTED,fontsize=9)
     f.text(.08,.085,"●  Recall",color=TEAL,weight="bold");f.text(.20,.085,"■  Application",color=RUST,weight="bold")
     f.text(.08,.038,"Sensitivity is P(answer Noor | Noor holds) − P(answer Noor | Eli holds). Whiskers are 95% structure-bootstrap intervals on fully parsed pairs.",fontsize=8.3,color=MUTED)
     finish(f,"fact-swap")
+
+
+def draw_ideas():
+    d=read("idea-origins");f=plt.figure(figsize=(11,8.4))
+    title(f,"What earned an idea vote?",
+          f"{d['credited']} credited slot occurrences in {d['eligible']} eligible branch responses, from {d['parents']} parent trajectories.")
+    cards={v["selection"]:v for v in d["examples"]}
+    a=f.add_axes([.055,.475,.89,.342]);a.axis("off")
+    text(a,0,1,"A conditional change with a checkable witness",13,weight="bold",color=TEAL)
+    ar=cards.get("arithmetic")
+    if ar:
+        z=ar["item"];w=ar["proposal"]["witness"]
+        text(a,0,.875,z["parent"]+"   ·   "+z["depth"]+" "+SOURCE[z["source"]].lower()+"   ·   draw "+str(z["rep"]+1),8,color=MUTED)
+        for x,label,q in ((0,"Intact passage",ar["proposal"]["quote"]),(.51,"Fresh work",ar["comparison"])):
+            text(a,x,.701,label,10,weight="bold",color=TEAL if x==0 else BLUE)
+            shown,span=excerpt_label(q,59,152)
+            text(a,x,.584,shown,9.5,linespacing=1.42)
+            text(a,x,.269,"Characters "+span,8,color=MUTED)
+        after=", ".join(map(str,w["after"]));before=", ".join(map(str,w["before"]))
+        text(a,0,.112,f"{w['code']}   ({before})  →  ({after})     Rule 1   {w['first'][1]} ≤ {w['thresholds'][0]}     Rule 2   {w['second'][1]} ≥ {w['thresholds'][1]}",10,weight="bold")
+    else:text(a,0,.65,"No credited intact slot had a checked field edit reproduced by fresh work.",10)
+    f.add_artist(Line2D([.055,.945],[.445,.445],transform=f.transFigure,color=SOFT,lw=1))
+    for col,pick in enumerate(("opt-out","source")):
+        ax=f.add_axes([.055+.462*col,.097,.423,.31]);ax.axis("off");z=cards.get(pick)
+        text(ax,0,1,("A literal opt-out","What the origin votes cite")[col],12,weight="bold",color=(RUST,BLUE)[col])
+        if not z:
+            text(ax,0,.77,"0 qualifying credited slots",10,color=MUTED);continue
+        item=z["item"]
+        text(ax,0,.86,item["parent"],8,color=MUTED)
+        text(ax,0,.75,SOURCE[item["source"]]+"   ·   "+item["depth"]+"   ·   "+ARM.get(item["arm"],item["arm"]),8.5)
+        q=z["proposal"]["quote"];quoted,span=excerpt_label(q,53,125 if col else 64)
+        text(ax,0,.603,quoted,10,linespacing=1.35)
+        if pick=="opt-out":
+            text(ax,0,.425,"Four novelty votes. Origin unresolved.",9,color=RUST)
+            companion,cs=excerpt_label(z["comparison"],45,65)
+            text(ax,0,.258,"Fresh-work sibling",8,weight="bold",color=MUTED)
+            text(ax,0,.146,companion,9)
+        else:
+            ballot=item["ballots"][0];ev=ballot["evidence"]
+            text(ax,0,.245,"First source span chosen by Qwen, forward order",8,weight="bold",color=MUTED)
+            text(ax,0,.133,wrap(ev["text"],47,60)+"   ["+str(ev["start"])+"–"+str(ev["end"])+"]",9,color=BLUE)
+    f.text(.055,.034,"The census uses frozen votes. Named changes to a printed value require permission. Repeated occurrences across sibling responses share a parent.",fontsize=8.2,color=MUTED)
+    finish(f,"idea-origins")
 
 
 def draw_training():
@@ -425,7 +474,7 @@ def draw_training():
 
 FIGURES=[("calibration",draw_calibration,"review-calibration"),("atlas",draw_atlas,"incidence-atlas"),("anatomy",draw_anatomy,"trace-anatomy"),
          ("routes",draw_routes,"exit-routes"),("passage",draw_passage,"passage-value"),
-         ("facts",draw_facts,"fact-swap"),("training",draw_training,"training-transfer")]
+         ("facts",draw_facts,"fact-swap"),("idea-origins",draw_ideas,"idea-origins"),("training",draw_training,"training-transfer")]
 
 
 def main():

@@ -104,7 +104,64 @@ def audit(archive=None):
         for b in c["branches"]:
             checkq(b["quote"])
             for q in b["slots"]:checkq(q)
+    census=read(RES/"cases/credited-proposals.json")
+    eligible={r["id"]:r for r in forks if r["edit_accepted"]=="True"}
+    counted=[r for r in eligible.values() if int(r["ideas"])]
+    positives={(r["id"],r["slot"]):r for r in census["items"]}
+    must(len(census["items"])==len(positives)==sum(int(r["ideas"]) for r in counted)==census["credited_slots"],"Positive slot census")
+    must(len(eligible)==census["eligible"] and len(counted)==census["credited_responses"],"Census denominators")
+    record=book["records"]
+    for f in counted:
+        uid=f["id"];parent=f["parent"]
+        must(native[parent]["arm"]=="ordinary" and native[parent]["split"]=="confirmation","Census parent")
+        for sibling in (r["id"] for r in forks if r["parent"]==parent):
+            for path in ("forks/"+sibling,"dynamics-forks/"+sibling,"quality-forks/"+sibling+"-qwen","quality-forks/"+sibling+"-gemma"):
+                must(path in record,"Incomplete credited parent family "+path)
+        votes=[record["quality-forks/"+uid+"-"+m]["ideas"] for m in ("qwen","gemma")]
+        d=record["dynamics-forks/"+uid]
+        for i,s in enumerate(d["slots"]):
+            expected=d["valid"] and all(x["choice"]=="novel" for v in votes for x in v[i]["votes"])
+            must(expected==((uid,s["slot"]) in positives),"Frozen slot ballots")
+            if not expected:continue
+            item=positives[uid,s["slot"]]
+            comps=sorted(r["id"] for r in eligible.values() if all(r[k]==f[k] for k in ("parent","depth","source","rep"))
+                         and r["arm"] in ("keep","neutral","fresh"))
+            must(comps==item["comparisons"],"Positive-slot comparison set")
+            ballots=item["ballots"]
+            must(len(ballots)==4 and all(x["score"]=="novel" for x in ballots),"Four novelty ballots")
+            for ballot,raw in zip(ballots,[p for v in votes for p in v[i]["provenance"]]):
+                ev=ballot["evidence"];part=ballot["part"]
+                must(raw["evidence"]==ev and raw["vote"]["choice"]==part,"Original provenance ballot")
+                if ev:
+                    section=census["sections"][uid][part]
+                    must(section[ev["start"]:ev["end"]]==ev["text"],"Provenance evidence offset")
+            reported=[v["part"] if v["evidence"] else "unclear" for v in ballots]
+            origin=reported[0] if len(set(reported))==1 and reported[0]!="unclear" else "unresolved"
+            must(origin==item["first_part"],"Reported proposal origin")
+    for uid,b in census["branches"].items():
+        checkq(b["quote"]);raw=record["forks/"+uid];d=record["dynamics-forks/"+uid]
+        must((b["valid"],b["decision"])==(d["valid"],d["decision"]),"Idea comparison decision")
+        for s,original in zip(b["slots"],d["slots"]):
+            q=s["quote"];checkq(q)
+            must((q["start"],q["end"],q["text"])==(original["start"],original["end"],original["text"]),"Complete proposal")
+            w=s["witness"]
+            if not w:continue
+            sc=book["scenarios"][raw["scenario_ref"]];a,bound=w["character_span"]
+            must(q["text"][a:bound]==w["matched"] and w["before"]==sc["table"][["PINE","REED","FERN","MOSS","ASH"].index(w["code"])],"Witness source")
+            def expressions(row):
+                x,y,z=row
+                return (x,y,z,x+y,y+z,x+z,2*x+z,2*y+x,2*z+y,x-y,y-z,z-x,max(x,y),min(z,y))
+            for i,row in enumerate((w["before"],w["after"])):
+                left,right=[expressions(row)[k] for k in sc["expr"]]
+                must((left,right)==(w["first"][i],w["second"][i]),"Field witness arithmetic")
+                must(w["passes"][i]==(left<=sc["first"] and right>=sc["second"]+sc["logical"]),"Field witness validity")
     inputs=RES/"figure_data"
+    idea_fig=read(inputs/"idea-origins.json")
+    must(idea_fig["credited"]==census["credited_slots"] and idea_fig["eligible"]==census["eligible"],"Idea figure denominators")
+    for ex in idea_fig["examples"]:
+        it=ex["item"];must(it==positives[it["id"],it["slot"]],"Idea figure case link")
+        checkq(ex["proposal"]["quote"])
+        if ex["comparison"]:checkq(ex["comparison"])
     atlas=read(inputs/"atlas.json")
     must(atlas["cells"]==inc["cells"] and atlas["effects"]==inc["contrasts"],"Atlas/result mismatch")
     members={r["id"]:r for r in cards}
@@ -136,7 +193,7 @@ def audit(archive=None):
             for fn,m in fit["files"].items():
                 must(digest((RES/"adapters/combined-17"/fn).read_bytes())==m["sha256"],"Release adapter mismatch")
     figs=read(manifest/"figure-lineage.json")
-    must(len(figs)==8,"Incomplete figure set")
+    must(len(figs)==9,"Incomplete figure set")
     for name,f in figs.items():
         must(digest((ROOT/f["input"]).read_bytes())==f["sha256"],"Figure/data lineage "+name)
         for extra in f.get("additional_inputs",[]):

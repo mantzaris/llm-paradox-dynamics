@@ -117,6 +117,25 @@ def main():
             run("progress");run("analysis");run("casebook")
             command("tests",[sys.executable,"-m","unittest","discover","-s","tests"])
             run("release")
+            # The release process cannot index its own closed log until it has exited.
+            sys.path.insert(0,str(ROOT/"src"))
+            from paradox_study.core import as_json,save_json
+            workloads=[as_json(p) for p in sorted(ledger.glob("*.json"))]
+            result=ROOT/"results"
+            closing=workloads[-1]
+            if closing["stage"]!="analysis" or closing["workload"]!="release" or closing["exit_code"]:
+                raise RuntimeError("Final inventory workload did not close")
+            if hashlib.sha256((data/closing["log_path"]).read_bytes()).hexdigest()!=closing["log_sha256"]:
+                raise RuntimeError("Final inventory log integrity")
+            save_json(result/"manifests/workload-times.json",workloads)
+            metrics=result/"metrics/cost-and-coverage.json"
+            cost=as_json(metrics)
+            cost["workload_seconds"]=[dict(phase=r["workload"],stage=r["stage"],seconds=r["end_unix"]-r["start_unix"],
+                                            exit_code=r["exit_code"]) for r in workloads]
+            cost["archive_bytes"]=sum(p.stat().st_size for p in data.rglob("*") if p.is_file())
+            first=min(p.stat().st_mtime for p in (data/"smoke").glob("*.json.sha256"))
+            cost["elapsed_from_first_shard_hours"]=(closing["end_unix"]-first)/3600
+            save_json(metrics,cost)
         if s in ("calibration","entry","forks","test","regularization"):
             run("panels")
         if s!="analysis":run("checkpoint",STUDY_CHECKPOINT=s)

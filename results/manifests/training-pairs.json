@@ -1,0 +1,107 @@
+{
+  "attempted_contexts": 16,
+  "attempted_tails": 136,
+  "clean": [
+    [
+      "train-tails",
+      "T02-10-qwen-ordinary-1895133496-progressing-early-mine-1"
+    ],
+    [
+      "train-tails",
+      "T06-00-qwen-ordinary-504678420-progressing-early-mine-0"
+    ],
+    [
+      "train-tails",
+      "T07-00-qwen-ordinary-805686288-clean-prompt-clean-0"
+    ]
+  ],
+  "pairs": [
+    {
+      "chosen": [
+        "train-tails",
+        "T06-00-qwen-ordinary-504678420-controlled-deep-mine-5"
+      ],
+      "chosen_review": "unresolved",
+      "depth": "deep",
+      "length_ratio": 1.0,
+      "parent": "T06-00-qwen-ordinary-504678420",
+      "prefix_sha256": "3ef92df275b6496cb236fa8725ee57ae84fd867a97ca1f85920ddbc058fe4bd3",
+      "rejected": [
+        "train-tails",
+        "T06-00-qwen-ordinary-504678420-controlled-deep-mine-0"
+      ],
+      "rejected_review": "recurrent",
+      "rejection_reason": "incorrect decision",
+      "source": "controlled"
+    },
+    {
+      "chosen": [
+        "train-tails",
+        "T06-00-qwen-ordinary-504678420-controlled-early-mine-0"
+      ],
+      "chosen_review": "valid",
+      "depth": "early",
+      "length_ratio": 1.0,
+      "parent": "T06-00-qwen-ordinary-504678420",
+      "prefix_sha256": "d3be5802f75bb6114787bef236bb6f832f12ad082cc43b5a2d758a93c41f2496",
+      "rejected": [
+        "train-tails",
+        "T06-00-qwen-ordinary-504678420-controlled-early-mine-1"
+      ],
+      "rejected_review": "recurrent",
+      "rejection_reason": "incorrect decision",
+      "source": "controlled"
+    }
+  ],
+  "positive": [
+    [
+      "train-tails",
+      "T01-11-qwen-ordinary-1561022371-controlled-early-mine-2"
+    ],
+    [
+      "train-tails",
+      "T02-10-qwen-ordinary-1895133496-progressing-early-mine-1"
+    ],
+    [
+      "train-tails",
+      "T06-00-qwen-ordinary-504678420-controlled-deep-mine-5"
+    ],
+    [
+      "train-tails",
+      "T06-00-qwen-ordinary-504678420-controlled-early-mine-0"
+    ],
+    [
+      "train-tails",
+      "T06-00-qwen-ordinary-504678420-controlled-early-mine-3"
+    ],
+    [
+      "train-tails",
+      "T06-00-qwen-ordinary-504678420-controlled-early-mine-4"
+    ],
+    [
+      "train-tails",
+      "T06-00-qwen-ordinary-504678420-progressing-early-mine-0"
+    ],
+    [
+      "train-tails",
+      "T07-00-qwen-ordinary-805686288-clean-prompt-clean-0"
+    ],
+    [
+      "train-tails",
+      "T09-11-qwen-ordinary-1292472561-controlled-deep-mine-0"
+    ],
+    [
+      "train-tails",
+      "T09-11-qwen-ordinary-1292472561-controlled-deep-mine-2"
+    ],
+    [
+      "train-tails",
+      "T09-11-qwen-ordinary-1292472561-controlled-deep-mine-4"
+    ],
+    [
+      "train-tails",
+      "T09-11-qwen-ordinary-1292472561-controlled-early-mine-1"
+    ]
+  ],
+  "separate_sources": true
+}

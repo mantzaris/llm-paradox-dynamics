@@ -67,5 +67,20 @@
     "unit": "branch assignment at a selected cut",
     "unparsed_fact_responses": 0,
     "unresolved": 226
+  },
+  {
+    "attempted": 40,
+    "completed": 40,
+    "eligible": 40,
+    "eligible_preference_pairs": 2,
+    "evidence": "results/manifests/training-pairs.json",
+    "invalid": 0,
+    "next": "fit the four registered recovery arms",
+    "phase": 5,
+    "planned": 40,
+    "sampled_tails": 136,
+    "status": "mining verified, recovery fits pending",
+    "unit": "native training trajectory",
+    "unresolved": 0
   }
 ]

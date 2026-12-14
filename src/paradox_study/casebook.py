@@ -144,11 +144,11 @@ def run(config):
         if "scenario" in value:
             sc=value.pop("scenario");sha=digest(canonical(sc));scenarios[sha]=sc;value["scenario_ref"]=sha
         objects[key]=value
-    for selection in choices:
-        parent=selection["parent"]
-        if parent is None:continue
+    bundled_parents={}
+    def bundle_parent(parent):
+        if parent in bundled_parents:return bundled_parents[parent]
         if parent not in natural_by:raise ValueError("Case outside registered confirmation frame")
-        row=restore("trials",parent);d=restore("detected",parent);j=adjudicate(row,d)
+        row=restore("trials",parent)
         if row["group"]!="trials" or row["scenario"]["family"]!="factorial" or not row["tokens"]:
             raise ValueError("Unregistered case origin")
         include("trials",parent);include("detected",parent)
@@ -161,6 +161,13 @@ def run(config):
         for group in ("fresh","edits","edit-checks","exclude-forks"):
             for rec in rows(group):
                 if rec.get("parent")==parent:include(group,rec["id"])
+        bundled_parents[parent]=siblings
+        return siblings
+    for selection in choices:
+        parent=selection["parent"]
+        if parent is None:continue
+        siblings=bundle_parent(parent)
+        row=restore("trials",parent);d=restore("detected",parent);j=adjudicate(row,d)
         focus=restore("forks",selection["focus"]) if selection["focus"] else None
         branch=focus or next((restore("forks",x["id"]) for x in by_parent[parent] if x["arm"]=="keep" and x["depth"]=="early" and x["rep"]==0),None)
         summaries=[]
@@ -189,10 +196,15 @@ def run(config):
                   checked_witness=src["winner"] if not src["logical"] else [],detector_alarm=bool(d["alarms"]),reviews=rv,
                   fact_location=dict(part="C",start=start,end=start+len(src["fact_holder"]),text=src["fact_holder"]),
                   quotes=qs,branches=summaries,sibling_ids=siblings))
+    from .proposal_census import census
+    positives=census(config,forks,by_parent,excerpt,paper_branch)
+    for item in positives["items"]:bundle_parent(item["parent"])
+    save_json(DEST/"credited-proposals.json",positives)
     bundle=dict(schema=1,records=objects,token_sequences=token_pool,scenarios=scenarios)
     atomic(DEST/"records.json.gz",gzip.compress(canonical(bundle),compresslevel=9,mtime=0))
     atomic(DEST/"index.jsonl",b"".join(canonical(c)+b"\n" for c in cards))
-    save_json(DEST/"selection.json",dict(device=str(DEVICE),choices=choices,eligible_ordinary_trials=len(natural),unique_parents=len({c["parent"] for c in cards})))
+    save_json(DEST/"selection.json",dict(device=str(DEVICE),choices=choices,eligible_ordinary_trials=len(natural),
+              unique_parents=len({c["parent"] for c in cards}),bundled_parents=len(bundled_parents),credited_occurrences=len(positives["items"])))
     notes=["# Original casebook","",f"The selection frame contains {len(natural)} registered confirmation trajectories under ordinary decoding.",
            "Offsets are zero-based and half-open. Quotations preserve embedded line breaks using JSON escaping. The complete texts and all compared siblings are in the compressed evidence bundle.",""]
     empty=[c["rule"] for c in choices if c["parent"] is None]
@@ -213,5 +225,7 @@ def run(config):
                 if verdict["confirmed_novel"]:
                     notes+=[f"  - Credited proposal at characters {slot['start']}–{slot['end']}, first supported section {verdict['first_part']}. "+json.dumps(slot["text"],ensure_ascii=False)]
         if shown:notes.append("")
-    atomic(DEST/"casebook.md",("\n".join(notes)+"\n").encode())
+    notes+=["", "## Supplementary census of credited proposals", "",
+            f"All {len(positives['items'])} credited slot occurrences in eligible recorded branches appear in `credited-proposals.json`, with the complete sibling families in the compressed bundle. This census was added after inspection of the branch totals. It retains the frozen labels and the original selection rules."]
+    atomic(DEST/"casebook.md",("\n".join(notes).rstrip()+"\n").encode())
     print("casebook",len(cards),"cards",len(objects),"records",flush=True)
