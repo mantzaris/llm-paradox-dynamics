@@ -50,5 +50,18 @@
     "status": "verified",
     "unit": "confirmation trajectory",
     "unresolved": 144
+  },
+  {
+    "attempted": 408,
+    "completed": 408,
+    "eligible": null,
+    "evidence": "results/manifests/acquisition-batches.json",
+    "invalid": 0,
+    "next": "finish Gemma prefix replays and both automated reviewers",
+    "phase": 4,
+    "planned": null,
+    "status": "in progress",
+    "unit": "generated branch response",
+    "unresolved": null
   }
 ]

@@ -78,7 +78,7 @@ def run(config):
                     if r["source"] in ("natural","controlled"):positive[j].append(h)
                     elif r["source"] in ("clean","progressing"):negative[j].append(h)
                 if j!="embedding":vec.append(h@projection)
-            records[split].append(dict(id=r["id"],structure=r["structure"],source=r["source"],
+            records[split].append(dict(id=r["id"],structure=r["structure"],source=r["source"],depth=r["depth"],
                     y=int(terminal(r["final"])==r["answer"]),baseline=features,hidden=torch.cat([features]+vec)))
     direction_by={j:direction(positive[j],negative[j]) for j in names}
     if set(r["structure"] for r in records["train"])&set(r["structure"] for r in records["test"]):
@@ -120,9 +120,10 @@ def run(config):
                 hook=mod.register_forward_hook(change)
                 try:val=readout()
                 finally:hook.remove()
-                amplitudes.append(dict(id=r["id"],structure=r["structure"],layer=str(j),kind=kind,baseline=float(base),
+                amplitudes.append(dict(id=r["id"],structure=r["structure"],source=r["source"],depth=r["depth"],
+                                     layer=str(j),kind=kind,baseline=float(base),
                                      probability=float(val),delta=float(val-base),realized_norm=scale_measure[0]))
-    reduced={k:[dict(id=r["id"],structure=r["structure"],source=r["source"],y=r["y"],
+    reduced={k:[dict(id=r["id"],structure=r["structure"],source=r["source"],depth=r["depth"],y=r["y"],
                     baseline=r["baseline"].tolist(),hidden=r["hidden"].tolist()) for r in v] for k,v in records.items()}
     save_json(ROOT/"results/metrics/representation.json",dict(device=str(DEVICE),layers=layers,
         window=8,ridge=8.0,projection_dimensions=12,train_structures=len({r["structure"] for r in train}),

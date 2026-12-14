@@ -43,5 +43,17 @@
     "verified_index_sha256": "be80d1fb6a4a8701eace9bea0cee5766a84147c6fbf73357943a9056339d9913",
     "verified_shards": 84,
     "worker_source_sha256": "7d2d575551c66e340b8d42aac70ed683bcee158e857e5c1c3a1d04eb1ba32474"
+  },
+  "fork-batch": {
+    "completed": 408,
+    "distinct_parents": 8,
+    "eligible_cuts": 15,
+    "family": "qwen",
+    "next": "finish Gemma prefix replays and both automated reviewers",
+    "phase": 4,
+    "planned": null,
+    "unit": "generated branch response",
+    "verified_index_sha256": "da48f4465b304fe9a864d85f04709e7c53b38b262aeef96580dfd75fe230e820",
+    "verified_shards": 416
   }
 }

@@ -128,10 +128,14 @@ def run(config):
     from .coverage import branch_coverage
     counts=branch_coverage()
     ledger[3]["eligible"]=ledger[3]["completed"]-unresolved
+    ledger[3]["included_in_full_schedule_bounds"]=ledger[3]["completed"]
+    with (MET/"forks.csv").open() as stream:
+        unparsed_facts=nsum(r["arm"].startswith("fact-") and not r["fact_choice"] for r in csv.DictReader(stream))
     ledger[4].update(unit="branch assignment at a selected cut",planned=counts["planned"],attempted=counts["planned"],
                      completed=counts["generated"],eligible=counts["eligible"],
                      excluded_before_generation=counts["planned"]-counts["generated"],
-                     excluded_by_semantic_review=counts["generated"]-counts["eligible"],evidence="results/metrics/branch-coverage.json")
+                     excluded_by_semantic_review=counts["generated"]-counts["eligible"],unparsed_fact_responses=unparsed_facts,
+                     evidence="results/metrics/branch-coverage.json")
     for phase in (5,6,7):
         ledger[phase]["eligible"]=ledger[phase]["completed"]-ledger[phase]["unresolved_or_empty"]
     save_json(MAN/"phase-ledger.json",ledger)

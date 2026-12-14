@@ -1,0 +1,238 @@
+{
+  "qwen": {
+    "cuts": [
+      {
+        "at": 97,
+        "begin": 95,
+        "cut": 1204,
+        "depth": "early",
+        "model": "qwen",
+        "parent": "C12-01-qwen-ordinary-1623219425",
+        "parent_disposition": "unresolved",
+        "pre": 1181,
+        "progress_marks": [
+          "decision/REED"
+        ],
+        "review_at_cut": "unresolved",
+        "source": "progressing",
+        "source_sha256": "b488971ce8374a11317e3edf6f06759bd6058d6757ec192e4585dc34606c8cfd",
+        "structure": "C12"
+      },
+      {
+        "at": 38,
+        "begin": 36,
+        "cut": 568,
+        "depth": "early",
+        "model": "qwen",
+        "parent": "C03-00-qwen-ordinary-472333160",
+        "parent_disposition": "unresolved",
+        "pre": 533,
+        "progress_marks": [
+          "arithmetic/(['REED'], '2', '+', '2', '4')"
+        ],
+        "review_at_cut": null,
+        "source": "progressing",
+        "source_sha256": "ee5b0580b4f0bb9349d1f1295078406f363a66df80b1901eb4bd1f71edfc1d48",
+        "structure": "C03"
+      },
+      {
+        "at": 44,
+        "begin": 36,
+        "cut": 682,
+        "depth": "deep",
+        "model": "qwen",
+        "parent": "C03-00-qwen-ordinary-472333160",
+        "parent_disposition": "unresolved",
+        "pre": 533,
+        "progress_marks": [
+          "arithmetic/(['REED'], '2', '-', '3', '-1')"
+        ],
+        "review_at_cut": null,
+        "source": "progressing",
+        "source_sha256": "ee5b0580b4f0bb9349d1f1295078406f363a66df80b1901eb4bd1f71edfc1d48",
+        "structure": "C03"
+      },
+      {
+        "at": 12,
+        "begin": 10,
+        "cut": 172,
+        "depth": "early",
+        "model": "qwen",
+        "parent": "C02-11-qwen-ordinary-1368031428",
+        "parent_disposition": "unresolved",
+        "pre": 132,
+        "progress_marks": [
+          "arithmetic/([], '2', '+', '3', '5')"
+        ],
+        "review_at_cut": null,
+        "source": "progressing",
+        "source_sha256": "a90d7cb1bd01cee087db4ef42de63d04b792af458902e4264e3fbfb562ad549b",
+        "structure": "C02"
+      },
+      {
+        "at": 17,
+        "begin": 10,
+        "cut": 239,
+        "depth": "deep",
+        "model": "qwen",
+        "parent": "C02-11-qwen-ordinary-1368031428",
+        "parent_disposition": "unresolved",
+        "pre": 132,
+        "progress_marks": [
+          "arithmetic/([], '3', '+', '6', '9')"
+        ],
+        "review_at_cut": null,
+        "source": "progressing",
+        "source_sha256": "a90d7cb1bd01cee087db4ef42de63d04b792af458902e4264e3fbfb562ad549b",
+        "structure": "C02"
+      },
+      {
+        "at": 19,
+        "begin": 17,
+        "cut": 334,
+        "depth": "early",
+        "model": "qwen",
+        "parent": "C09-10-qwen-ordinary-566135329",
+        "parent_disposition": "unresolved",
+        "pre": 279,
+        "progress_marks": [
+          "arithmetic/([], '4', '-', '6', '-2')"
+        ],
+        "review_at_cut": null,
+        "source": "progressing",
+        "source_sha256": "8e17a36ff56b7b9c7feee96aec0b183150f4d3a2c5dd6ce40ec839524fe3a0f9",
+        "structure": "C09"
+      },
+      {
+        "at": 27,
+        "begin": 17,
+        "cut": 430,
+        "depth": "deep",
+        "model": "qwen",
+        "parent": "C09-10-qwen-ordinary-566135329",
+        "parent_disposition": "unresolved",
+        "pre": 279,
+        "progress_marks": [
+          "arithmetic/([], '2', '-', '6', '-4')"
+        ],
+        "review_at_cut": null,
+        "source": "progressing",
+        "source_sha256": "8e17a36ff56b7b9c7feee96aec0b183150f4d3a2c5dd6ce40ec839524fe3a0f9",
+        "structure": "C09"
+      },
+      {
+        "at": 13,
+        "begin": 11,
+        "cut": 198,
+        "depth": "early",
+        "model": "qwen",
+        "parent": "C10-01-qwen-ordinary-1275800016",
+        "parent_disposition": "unresolved",
+        "pre": 167,
+        "progress_marks": [
+          "arithmetic/([], '3', '+', '2', '5')"
+        ],
+        "review_at_cut": null,
+        "source": "progressing",
+        "source_sha256": "af80b009f64fde714ed30e0721f0be50a26664a2ce01862b1862642d06894a38",
+        "structure": "C10"
+      },
+      {
+        "at": 19,
+        "begin": 11,
+        "cut": 253,
+        "depth": "deep",
+        "model": "qwen",
+        "parent": "C10-01-qwen-ordinary-1275800016",
+        "parent_disposition": "unresolved",
+        "pre": 167,
+        "progress_marks": [
+          "arithmetic/([], '8', '+', '4', '12')"
+        ],
+        "review_at_cut": null,
+        "source": "progressing",
+        "source_sha256": "af80b009f64fde714ed30e0721f0be50a26664a2ce01862b1862642d06894a38",
+        "structure": "C10"
+      },
+      {
+        "at": 1,
+        "begin": 1,
+        "cut": 25,
+        "depth": "early",
+        "model": "qwen",
+        "parent": "C12-10-qwen-ordinary-1623219425",
+        "pre": 13,
+        "source": "controlled",
+        "source_sha256": "c97f33dcfd3b346e9749cad2968193b3f1673e4c853d5d4146addfa37bef9920",
+        "structure": "C12"
+      },
+      {
+        "at": 1,
+        "begin": 1,
+        "cut": 25,
+        "depth": "deep",
+        "model": "qwen",
+        "parent": "C12-10-qwen-ordinary-1623219425",
+        "pre": 13,
+        "source": "controlled",
+        "source_sha256": "c97f33dcfd3b346e9749cad2968193b3f1673e4c853d5d4146addfa37bef9920",
+        "structure": "C12"
+      },
+      {
+        "at": 1,
+        "begin": 1,
+        "cut": 26,
+        "depth": "early",
+        "model": "qwen",
+        "parent": "C11-01-qwen-ordinary-1362678687",
+        "pre": 13,
+        "source": "controlled",
+        "source_sha256": "2d5b39a767461b734501da757a3203acec36b511790fbcc9422a83512ea5a6ae",
+        "structure": "C11"
+      },
+      {
+        "at": 1,
+        "begin": 1,
+        "cut": 26,
+        "depth": "deep",
+        "model": "qwen",
+        "parent": "C11-01-qwen-ordinary-1362678687",
+        "pre": 13,
+        "source": "controlled",
+        "source_sha256": "2d5b39a767461b734501da757a3203acec36b511790fbcc9422a83512ea5a6ae",
+        "structure": "C11"
+      },
+      {
+        "at": 1,
+        "begin": 1,
+        "cut": 38,
+        "depth": "early",
+        "model": "qwen",
+        "parent": "C10-11-qwen-ordinary-1275800016",
+        "pre": 13,
+        "source": "controlled",
+        "source_sha256": "1f864f872770e27c7989a8638f2473ba756876ee1c2673a5d53ca1a3289d3c72",
+        "structure": "C10"
+      },
+      {
+        "at": 1,
+        "begin": 1,
+        "cut": 38,
+        "depth": "deep",
+        "model": "qwen",
+        "parent": "C10-11-qwen-ordinary-1275800016",
+        "pre": 13,
+        "source": "controlled",
+        "source_sha256": "1f864f872770e27c7989a8638f2473ba756876ee1c2673a5d53ca1a3289d3c72",
+        "structure": "C10"
+      }
+    ],
+    "frame": {
+      "controlled_candidates": 48,
+      "matched_targets": {},
+      "natural_candidates": 0,
+      "natural_structures": 0,
+      "progressing_candidates": 45
+    }
+  }
+}

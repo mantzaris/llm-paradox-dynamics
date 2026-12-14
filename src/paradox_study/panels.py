@@ -98,13 +98,17 @@ def run(config):
     if (MET/"training.json").exists():
         tr=as_json(MET/"training.json")
         rep=as_json(MET/"representation.json") if (MET/"representation.json").exists() else {}
-        perturb=[]
+        perturb=[];by_depth=[]
         for layer in ("embedding","9","27"):
             for kind in ("direction","random"):
                 arr=[r for r in rep.get("perturbations",[]) if r["kind"]==kind and r["layer"]==layer]
-                by=defaultdict(list)
-                for r in arr:by[r["structure"]].append(abs(r["delta"]))
-                perturb.append(dict(layer=layer,kind=kind,**boot([mean(v) for v in by.values()]),n=len(arr)))
+                for depth in (None,"prompt","early","deep"):
+                    subset=arr if depth is None else [r for r in arr if r["depth"]==depth]
+                    by=defaultdict(list)
+                    for r in subset:by[r["structure"]].append(abs(r["delta"]))
+                    estimate=dict(layer=layer,kind=kind,**boot([mean(v) for v in by.values()]),n=len(subset))
+                    if depth is None:perturb.append(estimate)
+                    else:by_depth.append(dict(estimate,depth=depth))
         save_json(FIG/"training.json",dict(fits=tr["fits"],contrasts=tr["contrasts"],predictions={k:{a:{j:x for j,x in v.items() if j!="predictions"} if isinstance(v,dict) else v for a,v in z.items()} for k,z in rep.get("predictions",{}).items()},
-                  perturb=perturb,fit_manifest=as_json(ROOT/"results/manifests/fits.json"),device=str(DEVICE)))
+                  perturb=perturb,perturb_by_depth=by_depth,fit_manifest=as_json(ROOT/"results/manifests/fits.json"),device=str(DEVICE)))
     print("figure inputs exported",flush=True)

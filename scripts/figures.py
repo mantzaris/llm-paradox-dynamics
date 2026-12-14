@@ -402,15 +402,19 @@ def draw_training():
             c.barh(j,r["brier"],height=.45,color=col);c.text(r["brier"]+.006,j,f"{r['brier']:.3f}",va="center",fontsize=8)
     c.set_yticks([0,1],["Text / length","Plus hidden layers"]);c.set_xlabel("Brier score");c.set_xlim(0,max([.32]+[v.get("brier",0)*1.25 for v in d["predictions"].get("all",{}).values() if isinstance(v,dict)]));grid(c)
     if not d["predictions"]:c.text(.5,.5,"Readout phase pending",ha="center",transform=c.transAxes,color=MUTED)
-    e=f.add_axes([.59,.088,.35,.135]);panel(e,"Fixed decision readout")
-    for j,kind in enumerate(("direction","random")):
-        rr=[r for r in d["perturb"] if r["kind"]==kind]
-        for i,x in enumerate(rr):
-            if x["estimate"] is None:continue
-            xx=i+.12*(j-.5)
-            if x["lo"] is not None:e.plot([xx,xx],[x["lo"],x["hi"]],color=(TEAL,GRAY)[j],lw=1.4)
-            e.plot(xx,x["estimate"],("o","s")[j],color=(TEAL,GRAY)[j],ms=5)
-    e.set_xticks(range(3),["Embedding","Layer 9","Layer 27"]);e.set_ylabel("Mean absolute Δp")
+    e=f.add_axes([.59,.088,.35,.135]);panel(e,"Decision readout by depth and layer")
+    depths=("prompt","early","deep");layers=("embedding","9","27")
+    for r in d["perturb_by_depth"]:
+        if r["estimate"] is None:continue
+        j=int(r["kind"]=="random")
+        x=4*depths.index(r["depth"])+layers.index(r["layer"])+.17*(j-.5)
+        if r["lo"] is not None:e.plot([x,x],[r["lo"],r["hi"]],color=(TEAL,GRAY)[j],lw=1.3)
+        e.plot(x,r["estimate"],("o","s")[j],color=(TEAL,GRAY)[j],ms=4)
+    e.set_xticks([i*4+j for i in range(3) for j in range(3)],["Emb","9","27"]*3,fontsize=7)
+    e.set_ylabel("Mean absolute Δp");e.set_xlim(-.5,10.5)
+    for i,depth in enumerate(depths):
+        e.text(4*i+1,-.24,depth.capitalize(),ha="center",transform=e.get_xaxis_transform(),fontsize=7.8,color=MUTED)
+    for pos in (3,7):e.axvline(pos,color=SOFT,lw=.7)
     if not any(r["n"] for r in d["perturb"]):
         e.text(.5,.5,"0 eligible perturbation readouts",ha="center",transform=e.transAxes,color=MUTED)
     f.text(.055,.018,"Shading marks the clean-validity or checked-progress tolerance. Bottom right compares a training-set direction (circles) with equal-norm random directions (squares).",fontsize=8.1,color=MUTED)
