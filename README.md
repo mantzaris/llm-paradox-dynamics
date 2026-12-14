@@ -1,6 +1,8 @@
-# What survives a reasoning loop?
+# When a model solves the wrong problem
 
-A single-GPU, fully automated study of hard constraint conflict, affective conflict, and recovery from observed model prefixes. The repository contains the registered design, the empirical casebook, figure inputs, and the paper. The phase ledger records measurement coverage and empty cells.
+The detour study asks whether keeping a mistaken reasoning passage affects a later feasible decision. Six decision mechanisms cross logical, interpersonal and mixed recommendations with compatible controls and permission twins. The experiment compares intact passages, token-matched neutral replacements and equally budgeted fresh work on one GPU.
+
+The root paper opens with the detour study. Appendix A contains the original loop study and Appendix B the single-edit follow-up. Their frozen data and figures are checked against commit `991be677b68f96d577a5ae934a1cc1e3c7144c0a`. The held-out registration and scorer audits are under [results/detours](results/detours/). The interim manuscript records the calibration evidence while held-out work proceeds.
 
 ## Build the paper from the released evidence
 

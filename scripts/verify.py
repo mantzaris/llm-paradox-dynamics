@@ -211,7 +211,12 @@ def audit(archive=None):
             for x0,y0,x1,y1,*rest in page.get_text("blocks"):
                 must(x0>=1 and y0>=1 and x1<=page.rect.width-1 and y1<=page.rect.height-1,"Clipped figure text "+name)
     tex=(ROOT/"report.tex").read_text()
-    must(tex==compose(),"Manuscript no longer agrees with committed result rows")
+    if (RES/"detours/registration.json").is_file():
+        from detours_report import compose as integrated
+        expected=integrated()
+    else:
+        expected=compose()
+    must(tex==expected,"Manuscript no longer agrees with committed result rows")
     for name in figs:must("figures/"+name+".pdf" in tex,"Missing figure reference "+name)
     bib=(ROOT/"references.bib").read_text()
     for refs in re.findall(r"\\cite[pt]?\{([^}]+)\}",tex):
