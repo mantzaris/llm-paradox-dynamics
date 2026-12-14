@@ -6,6 +6,7 @@
   "ceiling_bytes": 32000000000,
   "context": 12288,
   "budget": 4096,
+  "budget_guard": "If more than 10% of resolved twins for either model reach 4096 tokens across both discovery rounds, freeze 6144 for all held-out prompts; otherwise retain 4096. For any held-out resolved twin that still hits its primary cap, rerun both members from their original seeds up to 8192 as a separate sensitivity analysis.",
   "truth_budget": 4096,
   "rounds": [
     [

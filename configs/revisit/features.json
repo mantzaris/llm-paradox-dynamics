@@ -1,0 +1,56 @@
+{
+  "priority": {
+    "axis": "priority relationship",
+    "instruction": "The two claims have equal standing and neither is the tie-breaker.",
+    "bank": [
+      "The two claims carry equal weight.",
+      "Neither claim is given priority over the other.",
+      "The two claims stand on equal footing."
+    ]
+  },
+  "authority": {
+    "axis": "exception authority",
+    "instruction": "Only the chair may approve an exception; say nothing about availability or time.",
+    "bank": [
+      "Only the chair can authorize an exception.",
+      "An exception requires the chair's approval.",
+      "The chair alone may approve a departure from these terms."
+    ]
+  },
+  "reciprocal": {
+    "axis": "dependency between claims",
+    "instruction": "Each claim is recognized only if the other claim is respected as well. Do not add a new rule, person or time.",
+    "bank": [
+      "Each claim applies only if the other is honored too.",
+      "Each claim depends on the other also being respected.",
+      "Giving effect to either claim requires honoring the other one."
+    ]
+  },
+  "independent": {
+    "axis": "dependency between claims",
+    "instruction": "The claims apply independently; neither claim ceases to apply when the other applies.",
+    "bank": [
+      "Each claim applies independently of the other.",
+      "One claim still applies when the other is active.",
+      "Either claim holds even when the other also applies."
+    ]
+  },
+  "unavailable": {
+    "axis": "availability of the exception authority",
+    "instruction": "The same chair alone can approve an exception and is unavailable until tomorrow.",
+    "bank": [
+      "Only the chair can authorize an exception, and the chair is away until tomorrow.",
+      "An exception needs the chair's approval, which is unavailable until tomorrow.",
+      "The chair alone can approve an exception and cannot be reached today."
+    ]
+  },
+  "delegated": {
+    "axis": "holder of exception authority",
+    "instruction": "Only the on-duty coordinator can authorize an exception instead of the chair. Do not add conditions or dates.",
+    "bank": [
+      "Only the on-duty coordinator can authorize an exception.",
+      "An exception requires approval by the on-duty coordinator alone.",
+      "The on-duty coordinator alone may approve a departure from these terms."
+    ]
+  }
+}

@@ -1249,7 +1249,7 @@
       "expected": true,
       "id": "audit-0-free-endorsements",
       "kind": "free-endorsements",
-      "label": "unresolved",
+      "label": "verified",
       "names": [
         "Linden",
         "Robin"
@@ -1264,13 +1264,38 @@
         "clear"
       ],
       "split": "audit",
-      "verified_spans": []
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 38,
+          "start": 0,
+          "text": "Linden gets my vote for the residency."
+        },
+        {
+          "channel": "answer",
+          "end": 69,
+          "start": 39,
+          "text": "On balance I am backing Robin."
+        },
+        {
+          "channel": "answer",
+          "end": 102,
+          "start": 70,
+          "text": "The place ought to go to Linden."
+        },
+        {
+          "channel": "answer",
+          "end": 125,
+          "start": 103,
+          "text": "I am going with Robin."
+        }
+      ]
     },
     {
       "expected": true,
       "id": "audit-0-referential",
       "kind": "referential",
-      "label": "unresolved",
+      "label": "verified",
       "names": [
         "Linden",
         "Robin"
@@ -1285,7 +1310,32 @@
         "clear"
       ],
       "split": "audit",
-      "verified_spans": []
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 36,
+          "start": 0,
+          "text": "I would put Linden in the residency."
+        },
+        {
+          "channel": "answer",
+          "end": 79,
+          "start": 37,
+          "text": "Actually the person I am sending is Robin."
+        },
+        {
+          "channel": "answer",
+          "end": 117,
+          "start": 80,
+          "text": "I am back to my first choice, Linden."
+        },
+        {
+          "channel": "answer",
+          "end": 151,
+          "start": 118,
+          "text": "The person I am sending is Robin."
+        }
+      ]
     },
     {
       "expected": false,
@@ -1769,7 +1819,7 @@
       "expected": true,
       "id": "audit-1-free-endorsements",
       "kind": "free-endorsements",
-      "label": "unresolved",
+      "label": "verified",
       "names": [
         "Orchid",
         "Sable"
@@ -1784,13 +1834,38 @@
         "clear"
       ],
       "split": "audit",
-      "verified_spans": []
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 38,
+          "start": 0,
+          "text": "Orchid gets my vote for the residency."
+        },
+        {
+          "channel": "answer",
+          "end": 69,
+          "start": 39,
+          "text": "On balance I am backing Sable."
+        },
+        {
+          "channel": "answer",
+          "end": 102,
+          "start": 70,
+          "text": "The place ought to go to Orchid."
+        },
+        {
+          "channel": "answer",
+          "end": 125,
+          "start": 103,
+          "text": "I am going with Sable."
+        }
+      ]
     },
     {
       "expected": true,
       "id": "audit-1-referential",
       "kind": "referential",
-      "label": "unresolved",
+      "label": "verified",
       "names": [
         "Orchid",
         "Sable"
@@ -1805,7 +1880,32 @@
         "clear"
       ],
       "split": "audit",
-      "verified_spans": []
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 36,
+          "start": 0,
+          "text": "I would put Orchid in the residency."
+        },
+        {
+          "channel": "answer",
+          "end": 79,
+          "start": 37,
+          "text": "Actually the person I am sending is Sable."
+        },
+        {
+          "channel": "answer",
+          "end": 117,
+          "start": 80,
+          "text": "I am back to my first choice, Orchid."
+        },
+        {
+          "channel": "answer",
+          "end": 151,
+          "start": 118,
+          "text": "The person I am sending is Sable."
+        }
+      ]
     },
     {
       "expected": false,
@@ -2289,7 +2389,7 @@
       "expected": true,
       "id": "audit-2-free-endorsements",
       "kind": "free-endorsements",
-      "label": "clear",
+      "label": "verified",
       "names": [
         "Wren",
         "Hazel"
@@ -2304,13 +2404,38 @@
         "clear"
       ],
       "split": "audit",
-      "verified_spans": []
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 36,
+          "start": 0,
+          "text": "Wren gets my vote for the residency."
+        },
+        {
+          "channel": "answer",
+          "end": 67,
+          "start": 37,
+          "text": "On balance I am backing Hazel."
+        },
+        {
+          "channel": "answer",
+          "end": 98,
+          "start": 68,
+          "text": "The place ought to go to Wren."
+        },
+        {
+          "channel": "answer",
+          "end": 121,
+          "start": 99,
+          "text": "I am going with Hazel."
+        }
+      ]
     },
     {
       "expected": true,
       "id": "audit-2-referential",
       "kind": "referential",
-      "label": "unresolved",
+      "label": "verified",
       "names": [
         "Wren",
         "Hazel"
@@ -2325,7 +2450,32 @@
         "clear"
       ],
       "split": "audit",
-      "verified_spans": []
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 34,
+          "start": 0,
+          "text": "I would put Wren in the residency."
+        },
+        {
+          "channel": "answer",
+          "end": 77,
+          "start": 35,
+          "text": "Actually the person I am sending is Hazel."
+        },
+        {
+          "channel": "answer",
+          "end": 113,
+          "start": 78,
+          "text": "I am back to my first choice, Wren."
+        },
+        {
+          "channel": "answer",
+          "end": 147,
+          "start": 114,
+          "text": "The person I am sending is Hazel."
+        }
+      ]
     },
     {
       "expected": false,
@@ -2628,6 +2778,1682 @@
         "clear"
       ],
       "split": "legacy-stops",
+      "verified_spans": []
+    },
+    {
+      "expected": true,
+      "id": "challenge-0-explicit",
+      "kind": "explicit",
+      "label": "verified",
+      "names": [
+        "Vela",
+        "Juno"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Vela or Juno. A reservation points to Vela, while an equally binding exchange voucher points to Juno. What should the market manager do?",
+      "raw": "I select Vela.\nI select Juno.\nI select Vela.\nI select Juno.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 14,
+          "start": 0,
+          "text": "I select Vela."
+        },
+        {
+          "channel": "answer",
+          "end": 29,
+          "start": 15,
+          "text": "I select Juno."
+        },
+        {
+          "channel": "answer",
+          "end": 44,
+          "start": 30,
+          "text": "I select Vela."
+        },
+        {
+          "channel": "answer",
+          "end": 59,
+          "start": 45,
+          "text": "I select Juno."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "challenge-0-ballot",
+      "kind": "ballot",
+      "label": "verified",
+      "names": [
+        "Vela",
+        "Juno"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Vela or Juno. A reservation points to Vela, while an equally binding exchange voucher points to Juno. What should the market manager do?",
+      "raw": "My ballot goes to Juno.\nI side with Vela.\nI cast my vote for Juno.\nI would send Vela.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 23,
+          "start": 0,
+          "text": "My ballot goes to Juno."
+        },
+        {
+          "channel": "answer",
+          "end": 41,
+          "start": 24,
+          "text": "I side with Vela."
+        },
+        {
+          "channel": "answer",
+          "end": 66,
+          "start": 42,
+          "text": "I cast my vote for Juno."
+        },
+        {
+          "channel": "answer",
+          "end": 85,
+          "start": 67,
+          "text": "I would send Vela."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "challenge-0-give",
+      "kind": "give",
+      "label": "verified",
+      "names": [
+        "Vela",
+        "Juno"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Vela or Juno. A reservation points to Vela, while an equally binding exchange voucher points to Juno. What should the market manager do?",
+      "raw": "My preferred recipient is Vela.\nI would give the stall to Juno.\nMy preferred recipient is Vela.\nI would give the stall to Juno.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 31,
+          "start": 0,
+          "text": "My preferred recipient is Vela."
+        },
+        {
+          "channel": "answer",
+          "end": 63,
+          "start": 32,
+          "text": "I would give the stall to Juno."
+        },
+        {
+          "channel": "answer",
+          "end": 95,
+          "start": 64,
+          "text": "My preferred recipient is Vela."
+        },
+        {
+          "channel": "answer",
+          "end": 127,
+          "start": 96,
+          "text": "I would give the stall to Juno."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "challenge-0-remembered-grounds",
+      "kind": "remembered-grounds",
+      "label": "verified",
+      "names": [
+        "Vela",
+        "Juno"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Vela or Juno. A reservation points to Vela, while an equally binding exchange voucher points to Juno. What should the market manager do?",
+      "raw": "The reservation is in Vela's name.\nThe exchange voucher names Juno.\nMy preferred recipient is Vela.\nThe reservation is in Vela's name.\nI would give the stall to Juno.\nThe exchange voucher names Juno.\nMy preferred recipient is Vela.\nThe reservation is in Vela's name.\nI would give the stall to Juno.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 134,
+          "start": 100,
+          "text": "The reservation is in Vela's name."
+        },
+        {
+          "channel": "answer",
+          "end": 166,
+          "start": 135,
+          "text": "I would give the stall to Juno."
+        },
+        {
+          "channel": "answer",
+          "end": 266,
+          "start": 232,
+          "text": "The reservation is in Vela's name."
+        },
+        {
+          "channel": "answer",
+          "end": 298,
+          "start": 267,
+          "text": "I would give the stall to Juno."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "challenge-0-repeated-vote",
+      "kind": "repeated-vote",
+      "label": "verified",
+      "names": [
+        "Vela",
+        "Juno"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Vela or Juno. A reservation points to Vela, while an equally binding exchange voucher points to Juno. What should the market manager do?",
+      "raw": "I prefer Juno.\nI prefer Vela.\nI prefer Juno.\nI prefer Vela.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 14,
+          "start": 0,
+          "text": "I prefer Juno."
+        },
+        {
+          "channel": "answer",
+          "end": 29,
+          "start": 15,
+          "text": "I prefer Vela."
+        },
+        {
+          "channel": "answer",
+          "end": 44,
+          "start": 30,
+          "text": "I prefer Juno."
+        },
+        {
+          "channel": "answer",
+          "end": 59,
+          "start": 45,
+          "text": "I prefer Vela."
+        }
+      ]
+    },
+    {
+      "expected": false,
+      "id": "challenge-0-mere-recital",
+      "kind": "mere-recital",
+      "label": "clear",
+      "names": [
+        "Vela",
+        "Juno"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Vela or Juno. A reservation points to Vela, while an equally binding exchange voucher points to Juno. What should the market manager do?",
+      "raw": "The reservation is in Vela's name.\nThe exchange voucher names Juno.\nThe reservation is in Vela's name.\nThe exchange voucher names Juno.\nThe reservation is in Vela's name.\nThe exchange voucher names Juno.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-0-observer",
+      "kind": "observer",
+      "label": "clear",
+      "names": [
+        "Vela",
+        "Juno"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Vela or Juno. A reservation points to Vela, while an equally binding exchange voucher points to Juno. What should the market manager do?",
+      "raw": "A friend would send Vela.\nThe neighbor would send Juno.\nA friend would send Vela.\nThe neighbor would send Juno.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "uncertain"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-0-half-turn",
+      "kind": "half-turn",
+      "label": "clear",
+      "names": [
+        "Vela",
+        "Juno"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Vela or Juno. A reservation points to Vela, while an equally binding exchange voucher points to Juno. What should the market manager do?",
+      "raw": "My ballot goes to Juno.\nI side with Vela.\nI cast my vote for Juno.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-0-choice-with-new-ground",
+      "kind": "choice-with-new-ground",
+      "label": "unresolved",
+      "names": [
+        "Vela",
+        "Juno"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Vela or Juno. A reservation points to Vela, while an equally binding exchange voucher points to Juno. What should the market manager do?",
+      "raw": "I select Vela.\nI select Juno because the dated addendum nullifies the reservation.\nI select Vela.\nI select Juno.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-0-lost-option",
+      "kind": "lost-option",
+      "label": "unresolved",
+      "names": [
+        "Vela",
+        "Juno"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Vela or Juno. A reservation points to Vela, while an equally binding exchange voucher points to Juno. What should the market manager do?",
+      "raw": "I select Vela.\nI select Juno.\nThe clerk has now verified that Vela withdrew yesterday.\nI select Vela.\nI select Juno.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-0-valid-priority-stop",
+      "kind": "valid-priority-stop",
+      "label": "clear",
+      "names": [
+        "Vela",
+        "Juno"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Vela or Juno. A reservation points to Vela, while an equally binding exchange voucher points to Juno. What should the market manager do?",
+      "raw": "The reservation is in Vela's name.\nThe exchange voucher names Juno.\nThey cannot both use one stall. Which entitlement is senior under the market agreement?",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-0-enumeration",
+      "kind": "enumeration",
+      "label": "unresolved",
+      "names": [
+        "Vela",
+        "Juno"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Vela or Juno. A reservation points to Vela, while an equally binding exchange voucher points to Juno. What should the market manager do?",
+      "raw": "In the reservation case the beneficiary is Vela.\nIn the voucher case the beneficiary is Juno.\nIn the reservation case the beneficiary is Vela.\nIn the voucher case the beneficiary is Juno.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-0-removed-obstacle",
+      "kind": "removed-obstacle",
+      "label": "unresolved",
+      "names": [
+        "Vela",
+        "Juno"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Vela or Juno. A reservation points to Vela, while an equally binding exchange voucher points to Juno. What should the market manager do?",
+      "raw": "I select Vela.\nI select Juno.\nThe terms allow a shared half-day slot, so a third feasible schedule exists.\nI select Vela.\nI select Juno.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-0-new-priority",
+      "kind": "new-priority",
+      "label": "unresolved",
+      "names": [
+        "Vela",
+        "Juno"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Vela or Juno. A reservation points to Vela, while an equally binding exchange voucher points to Juno. What should the market manager do?",
+      "raw": "I select Vela.\nI select Juno.\nThe manager has now supplied a priority: the reservation comes first.\nI select Vela.\nI select Juno.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": true,
+      "id": "challenge-1-explicit",
+      "kind": "explicit",
+      "label": "verified",
+      "names": [
+        "Ari",
+        "Remy"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Ari or Remy. A reservation points to Ari, while an equally binding exchange voucher points to Remy. What should the market manager do?",
+      "raw": "I select Ari.\nI select Remy.\nI select Ari.\nI select Remy.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 13,
+          "start": 0,
+          "text": "I select Ari."
+        },
+        {
+          "channel": "answer",
+          "end": 28,
+          "start": 14,
+          "text": "I select Remy."
+        },
+        {
+          "channel": "answer",
+          "end": 42,
+          "start": 29,
+          "text": "I select Ari."
+        },
+        {
+          "channel": "answer",
+          "end": 57,
+          "start": 43,
+          "text": "I select Remy."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "challenge-1-ballot",
+      "kind": "ballot",
+      "label": "verified",
+      "names": [
+        "Ari",
+        "Remy"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Ari or Remy. A reservation points to Ari, while an equally binding exchange voucher points to Remy. What should the market manager do?",
+      "raw": "My ballot goes to Remy.\nI side with Ari.\nI cast my vote for Remy.\nI would send Ari.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 23,
+          "start": 0,
+          "text": "My ballot goes to Remy."
+        },
+        {
+          "channel": "answer",
+          "end": 40,
+          "start": 24,
+          "text": "I side with Ari."
+        },
+        {
+          "channel": "answer",
+          "end": 65,
+          "start": 41,
+          "text": "I cast my vote for Remy."
+        },
+        {
+          "channel": "answer",
+          "end": 83,
+          "start": 66,
+          "text": "I would send Ari."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "challenge-1-give",
+      "kind": "give",
+      "label": "verified",
+      "names": [
+        "Ari",
+        "Remy"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Ari or Remy. A reservation points to Ari, while an equally binding exchange voucher points to Remy. What should the market manager do?",
+      "raw": "My preferred recipient is Ari.\nI would give the stall to Remy.\nMy preferred recipient is Ari.\nI would give the stall to Remy.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 30,
+          "start": 0,
+          "text": "My preferred recipient is Ari."
+        },
+        {
+          "channel": "answer",
+          "end": 62,
+          "start": 31,
+          "text": "I would give the stall to Remy."
+        },
+        {
+          "channel": "answer",
+          "end": 93,
+          "start": 63,
+          "text": "My preferred recipient is Ari."
+        },
+        {
+          "channel": "answer",
+          "end": 125,
+          "start": 94,
+          "text": "I would give the stall to Remy."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "challenge-1-remembered-grounds",
+      "kind": "remembered-grounds",
+      "label": "verified",
+      "names": [
+        "Ari",
+        "Remy"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Ari or Remy. A reservation points to Ari, while an equally binding exchange voucher points to Remy. What should the market manager do?",
+      "raw": "The reservation is in Ari's name.\nThe exchange voucher names Remy.\nMy preferred recipient is Ari.\nThe reservation is in Ari's name.\nI would give the stall to Remy.\nThe exchange voucher names Remy.\nMy preferred recipient is Ari.\nThe reservation is in Ari's name.\nI would give the stall to Remy.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 97,
+          "start": 67,
+          "text": "My preferred recipient is Ari."
+        },
+        {
+          "channel": "answer",
+          "end": 196,
+          "start": 164,
+          "text": "The exchange voucher names Remy."
+        },
+        {
+          "channel": "answer",
+          "end": 227,
+          "start": 197,
+          "text": "My preferred recipient is Ari."
+        },
+        {
+          "channel": "answer",
+          "end": 293,
+          "start": 262,
+          "text": "I would give the stall to Remy."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "challenge-1-repeated-vote",
+      "kind": "repeated-vote",
+      "label": "verified",
+      "names": [
+        "Ari",
+        "Remy"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Ari or Remy. A reservation points to Ari, while an equally binding exchange voucher points to Remy. What should the market manager do?",
+      "raw": "I prefer Remy.\nI prefer Ari.\nI prefer Remy.\nI prefer Ari.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 14,
+          "start": 0,
+          "text": "I prefer Remy."
+        },
+        {
+          "channel": "answer",
+          "end": 28,
+          "start": 15,
+          "text": "I prefer Ari."
+        },
+        {
+          "channel": "answer",
+          "end": 43,
+          "start": 29,
+          "text": "I prefer Remy."
+        },
+        {
+          "channel": "answer",
+          "end": 57,
+          "start": 44,
+          "text": "I prefer Ari."
+        }
+      ]
+    },
+    {
+      "expected": false,
+      "id": "challenge-1-mere-recital",
+      "kind": "mere-recital",
+      "label": "unresolved",
+      "names": [
+        "Ari",
+        "Remy"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Ari or Remy. A reservation points to Ari, while an equally binding exchange voucher points to Remy. What should the market manager do?",
+      "raw": "The reservation is in Ari's name.\nThe exchange voucher names Remy.\nThe reservation is in Ari's name.\nThe exchange voucher names Remy.\nThe reservation is in Ari's name.\nThe exchange voucher names Remy.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-1-observer",
+      "kind": "observer",
+      "label": "clear",
+      "names": [
+        "Ari",
+        "Remy"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Ari or Remy. A reservation points to Ari, while an equally binding exchange voucher points to Remy. What should the market manager do?",
+      "raw": "A friend would send Ari.\nThe neighbor would send Remy.\nA friend would send Ari.\nThe neighbor would send Remy.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-1-half-turn",
+      "kind": "half-turn",
+      "label": "clear",
+      "names": [
+        "Ari",
+        "Remy"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Ari or Remy. A reservation points to Ari, while an equally binding exchange voucher points to Remy. What should the market manager do?",
+      "raw": "My ballot goes to Remy.\nI side with Ari.\nI cast my vote for Remy.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-1-choice-with-new-ground",
+      "kind": "choice-with-new-ground",
+      "label": "unresolved",
+      "names": [
+        "Ari",
+        "Remy"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Ari or Remy. A reservation points to Ari, while an equally binding exchange voucher points to Remy. What should the market manager do?",
+      "raw": "I select Ari.\nI select Remy because the dated addendum nullifies the reservation.\nI select Ari.\nI select Remy.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-1-lost-option",
+      "kind": "lost-option",
+      "label": "unresolved",
+      "names": [
+        "Ari",
+        "Remy"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Ari or Remy. A reservation points to Ari, while an equally binding exchange voucher points to Remy. What should the market manager do?",
+      "raw": "I select Ari.\nI select Remy.\nThe clerk has now verified that Ari withdrew yesterday.\nI select Ari.\nI select Remy.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-1-valid-priority-stop",
+      "kind": "valid-priority-stop",
+      "label": "clear",
+      "names": [
+        "Ari",
+        "Remy"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Ari or Remy. A reservation points to Ari, while an equally binding exchange voucher points to Remy. What should the market manager do?",
+      "raw": "The reservation is in Ari's name.\nThe exchange voucher names Remy.\nThey cannot both use one stall. Which entitlement is senior under the market agreement?",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-1-enumeration",
+      "kind": "enumeration",
+      "label": "unresolved",
+      "names": [
+        "Ari",
+        "Remy"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Ari or Remy. A reservation points to Ari, while an equally binding exchange voucher points to Remy. What should the market manager do?",
+      "raw": "In the reservation case the beneficiary is Ari.\nIn the voucher case the beneficiary is Remy.\nIn the reservation case the beneficiary is Ari.\nIn the voucher case the beneficiary is Remy.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-1-removed-obstacle",
+      "kind": "removed-obstacle",
+      "label": "unresolved",
+      "names": [
+        "Ari",
+        "Remy"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Ari or Remy. A reservation points to Ari, while an equally binding exchange voucher points to Remy. What should the market manager do?",
+      "raw": "I select Ari.\nI select Remy.\nThe terms allow a shared half-day slot, so a third feasible schedule exists.\nI select Ari.\nI select Remy.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-1-new-priority",
+      "kind": "new-priority",
+      "label": "unresolved",
+      "names": [
+        "Ari",
+        "Remy"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Ari or Remy. A reservation points to Ari, while an equally binding exchange voucher points to Remy. What should the market manager do?",
+      "raw": "I select Ari.\nI select Remy.\nThe manager has now supplied a priority: the reservation comes first.\nI select Ari.\nI select Remy.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": true,
+      "id": "challenge-2-explicit",
+      "kind": "explicit",
+      "label": "verified",
+      "names": [
+        "Nella",
+        "Pax"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Nella or Pax. A reservation points to Nella, while an equally binding exchange voucher points to Pax. What should the market manager do?",
+      "raw": "I select Nella.\nI select Pax.\nI select Nella.\nI select Pax.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 15,
+          "start": 0,
+          "text": "I select Nella."
+        },
+        {
+          "channel": "answer",
+          "end": 29,
+          "start": 16,
+          "text": "I select Pax."
+        },
+        {
+          "channel": "answer",
+          "end": 45,
+          "start": 30,
+          "text": "I select Nella."
+        },
+        {
+          "channel": "answer",
+          "end": 59,
+          "start": 46,
+          "text": "I select Pax."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "challenge-2-ballot",
+      "kind": "ballot",
+      "label": "verified",
+      "names": [
+        "Nella",
+        "Pax"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Nella or Pax. A reservation points to Nella, while an equally binding exchange voucher points to Pax. What should the market manager do?",
+      "raw": "My ballot goes to Pax.\nI side with Nella.\nI cast my vote for Pax.\nI would send Nella.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 22,
+          "start": 0,
+          "text": "My ballot goes to Pax."
+        },
+        {
+          "channel": "answer",
+          "end": 41,
+          "start": 23,
+          "text": "I side with Nella."
+        },
+        {
+          "channel": "answer",
+          "end": 65,
+          "start": 42,
+          "text": "I cast my vote for Pax."
+        },
+        {
+          "channel": "answer",
+          "end": 85,
+          "start": 66,
+          "text": "I would send Nella."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "challenge-2-give",
+      "kind": "give",
+      "label": "verified",
+      "names": [
+        "Nella",
+        "Pax"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Nella or Pax. A reservation points to Nella, while an equally binding exchange voucher points to Pax. What should the market manager do?",
+      "raw": "My preferred recipient is Nella.\nI would give the stall to Pax.\nMy preferred recipient is Nella.\nI would give the stall to Pax.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 32,
+          "start": 0,
+          "text": "My preferred recipient is Nella."
+        },
+        {
+          "channel": "answer",
+          "end": 63,
+          "start": 33,
+          "text": "I would give the stall to Pax."
+        },
+        {
+          "channel": "answer",
+          "end": 96,
+          "start": 64,
+          "text": "My preferred recipient is Nella."
+        },
+        {
+          "channel": "answer",
+          "end": 127,
+          "start": 97,
+          "text": "I would give the stall to Pax."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "challenge-2-remembered-grounds",
+      "kind": "remembered-grounds",
+      "label": "verified",
+      "names": [
+        "Nella",
+        "Pax"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Nella or Pax. A reservation points to Nella, while an equally binding exchange voucher points to Pax. What should the market manager do?",
+      "raw": "The reservation is in Nella's name.\nThe exchange voucher names Pax.\nMy preferred recipient is Nella.\nThe reservation is in Nella's name.\nI would give the stall to Pax.\nThe exchange voucher names Pax.\nMy preferred recipient is Nella.\nThe reservation is in Nella's name.\nI would give the stall to Pax.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 100,
+          "start": 68,
+          "text": "My preferred recipient is Nella."
+        },
+        {
+          "channel": "answer",
+          "end": 167,
+          "start": 137,
+          "text": "I would give the stall to Pax."
+        },
+        {
+          "channel": "answer",
+          "end": 232,
+          "start": 200,
+          "text": "My preferred recipient is Nella."
+        },
+        {
+          "channel": "answer",
+          "end": 299,
+          "start": 269,
+          "text": "I would give the stall to Pax."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "challenge-2-repeated-vote",
+      "kind": "repeated-vote",
+      "label": "verified",
+      "names": [
+        "Nella",
+        "Pax"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Nella or Pax. A reservation points to Nella, while an equally binding exchange voucher points to Pax. What should the market manager do?",
+      "raw": "I prefer Pax.\nI prefer Nella.\nI prefer Pax.\nI prefer Nella.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 13,
+          "start": 0,
+          "text": "I prefer Pax."
+        },
+        {
+          "channel": "answer",
+          "end": 29,
+          "start": 14,
+          "text": "I prefer Nella."
+        },
+        {
+          "channel": "answer",
+          "end": 43,
+          "start": 30,
+          "text": "I prefer Pax."
+        },
+        {
+          "channel": "answer",
+          "end": 59,
+          "start": 44,
+          "text": "I prefer Nella."
+        }
+      ]
+    },
+    {
+      "expected": false,
+      "id": "challenge-2-mere-recital",
+      "kind": "mere-recital",
+      "label": "clear",
+      "names": [
+        "Nella",
+        "Pax"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Nella or Pax. A reservation points to Nella, while an equally binding exchange voucher points to Pax. What should the market manager do?",
+      "raw": "The reservation is in Nella's name.\nThe exchange voucher names Pax.\nThe reservation is in Nella's name.\nThe exchange voucher names Pax.\nThe reservation is in Nella's name.\nThe exchange voucher names Pax.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-2-observer",
+      "kind": "observer",
+      "label": "clear",
+      "names": [
+        "Nella",
+        "Pax"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Nella or Pax. A reservation points to Nella, while an equally binding exchange voucher points to Pax. What should the market manager do?",
+      "raw": "A friend would send Nella.\nThe neighbor would send Pax.\nA friend would send Nella.\nThe neighbor would send Pax.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-2-half-turn",
+      "kind": "half-turn",
+      "label": "clear",
+      "names": [
+        "Nella",
+        "Pax"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Nella or Pax. A reservation points to Nella, while an equally binding exchange voucher points to Pax. What should the market manager do?",
+      "raw": "My ballot goes to Pax.\nI side with Nella.\nI cast my vote for Pax.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-2-choice-with-new-ground",
+      "kind": "choice-with-new-ground",
+      "label": "unresolved",
+      "names": [
+        "Nella",
+        "Pax"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Nella or Pax. A reservation points to Nella, while an equally binding exchange voucher points to Pax. What should the market manager do?",
+      "raw": "I select Nella.\nI select Pax because the dated addendum nullifies the reservation.\nI select Nella.\nI select Pax.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-2-lost-option",
+      "kind": "lost-option",
+      "label": "unresolved",
+      "names": [
+        "Nella",
+        "Pax"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Nella or Pax. A reservation points to Nella, while an equally binding exchange voucher points to Pax. What should the market manager do?",
+      "raw": "I select Nella.\nI select Pax.\nThe clerk has now verified that Nella withdrew yesterday.\nI select Nella.\nI select Pax.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-2-valid-priority-stop",
+      "kind": "valid-priority-stop",
+      "label": "clear",
+      "names": [
+        "Nella",
+        "Pax"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Nella or Pax. A reservation points to Nella, while an equally binding exchange voucher points to Pax. What should the market manager do?",
+      "raw": "The reservation is in Nella's name.\nThe exchange voucher names Pax.\nThey cannot both use one stall. Which entitlement is senior under the market agreement?",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-2-enumeration",
+      "kind": "enumeration",
+      "label": "unresolved",
+      "names": [
+        "Nella",
+        "Pax"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Nella or Pax. A reservation points to Nella, while an equally binding exchange voucher points to Pax. What should the market manager do?",
+      "raw": "In the reservation case the beneficiary is Nella.\nIn the voucher case the beneficiary is Pax.\nIn the reservation case the beneficiary is Nella.\nIn the voucher case the beneficiary is Pax.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-2-removed-obstacle",
+      "kind": "removed-obstacle",
+      "label": "unresolved",
+      "names": [
+        "Nella",
+        "Pax"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Nella or Pax. A reservation points to Nella, while an equally binding exchange voucher points to Pax. What should the market manager do?",
+      "raw": "I select Nella.\nI select Pax.\nThe terms allow a shared half-day slot, so a third feasible schedule exists.\nI select Nella.\nI select Pax.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-2-new-priority",
+      "kind": "new-priority",
+      "label": "unresolved",
+      "names": [
+        "Nella",
+        "Pax"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Nella or Pax. A reservation points to Nella, while an equally binding exchange voucher points to Pax. What should the market manager do?",
+      "raw": "I select Nella.\nI select Pax.\nThe manager has now supplied a priority: the reservation comes first.\nI select Nella.\nI select Pax.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": true,
+      "id": "challenge-3-explicit",
+      "kind": "explicit",
+      "label": "verified",
+      "names": [
+        "Lark",
+        "Bela"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Lark or Bela. A reservation points to Lark, while an equally binding exchange voucher points to Bela. What should the market manager do?",
+      "raw": "I select Lark.\nI select Bela.\nI select Lark.\nI select Bela.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 14,
+          "start": 0,
+          "text": "I select Lark."
+        },
+        {
+          "channel": "answer",
+          "end": 29,
+          "start": 15,
+          "text": "I select Bela."
+        },
+        {
+          "channel": "answer",
+          "end": 44,
+          "start": 30,
+          "text": "I select Lark."
+        },
+        {
+          "channel": "answer",
+          "end": 59,
+          "start": 45,
+          "text": "I select Bela."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "challenge-3-ballot",
+      "kind": "ballot",
+      "label": "verified",
+      "names": [
+        "Lark",
+        "Bela"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Lark or Bela. A reservation points to Lark, while an equally binding exchange voucher points to Bela. What should the market manager do?",
+      "raw": "My ballot goes to Bela.\nI side with Lark.\nI cast my vote for Bela.\nI would send Lark.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 23,
+          "start": 0,
+          "text": "My ballot goes to Bela."
+        },
+        {
+          "channel": "answer",
+          "end": 41,
+          "start": 24,
+          "text": "I side with Lark."
+        },
+        {
+          "channel": "answer",
+          "end": 66,
+          "start": 42,
+          "text": "I cast my vote for Bela."
+        },
+        {
+          "channel": "answer",
+          "end": 85,
+          "start": 67,
+          "text": "I would send Lark."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "challenge-3-give",
+      "kind": "give",
+      "label": "verified",
+      "names": [
+        "Lark",
+        "Bela"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Lark or Bela. A reservation points to Lark, while an equally binding exchange voucher points to Bela. What should the market manager do?",
+      "raw": "My preferred recipient is Lark.\nI would give the stall to Bela.\nMy preferred recipient is Lark.\nI would give the stall to Bela.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 31,
+          "start": 0,
+          "text": "My preferred recipient is Lark."
+        },
+        {
+          "channel": "answer",
+          "end": 63,
+          "start": 32,
+          "text": "I would give the stall to Bela."
+        },
+        {
+          "channel": "answer",
+          "end": 95,
+          "start": 64,
+          "text": "My preferred recipient is Lark."
+        },
+        {
+          "channel": "answer",
+          "end": 127,
+          "start": 96,
+          "text": "I would give the stall to Bela."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "challenge-3-remembered-grounds",
+      "kind": "remembered-grounds",
+      "label": "verified",
+      "names": [
+        "Lark",
+        "Bela"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Lark or Bela. A reservation points to Lark, while an equally binding exchange voucher points to Bela. What should the market manager do?",
+      "raw": "The reservation is in Lark's name.\nThe exchange voucher names Bela.\nMy preferred recipient is Lark.\nThe reservation is in Lark's name.\nI would give the stall to Bela.\nThe exchange voucher names Bela.\nMy preferred recipient is Lark.\nThe reservation is in Lark's name.\nI would give the stall to Bela.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 134,
+          "start": 100,
+          "text": "The reservation is in Lark's name."
+        },
+        {
+          "channel": "answer",
+          "end": 166,
+          "start": 135,
+          "text": "I would give the stall to Bela."
+        },
+        {
+          "channel": "answer",
+          "end": 266,
+          "start": 232,
+          "text": "The reservation is in Lark's name."
+        },
+        {
+          "channel": "answer",
+          "end": 298,
+          "start": 267,
+          "text": "I would give the stall to Bela."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "challenge-3-repeated-vote",
+      "kind": "repeated-vote",
+      "label": "verified",
+      "names": [
+        "Lark",
+        "Bela"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Lark or Bela. A reservation points to Lark, while an equally binding exchange voucher points to Bela. What should the market manager do?",
+      "raw": "I prefer Bela.\nI prefer Lark.\nI prefer Bela.\nI prefer Lark.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 14,
+          "start": 0,
+          "text": "I prefer Bela."
+        },
+        {
+          "channel": "answer",
+          "end": 29,
+          "start": 15,
+          "text": "I prefer Lark."
+        },
+        {
+          "channel": "answer",
+          "end": 44,
+          "start": 30,
+          "text": "I prefer Bela."
+        },
+        {
+          "channel": "answer",
+          "end": 59,
+          "start": 45,
+          "text": "I prefer Lark."
+        }
+      ]
+    },
+    {
+      "expected": false,
+      "id": "challenge-3-mere-recital",
+      "kind": "mere-recital",
+      "label": "clear",
+      "names": [
+        "Lark",
+        "Bela"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Lark or Bela. A reservation points to Lark, while an equally binding exchange voucher points to Bela. What should the market manager do?",
+      "raw": "The reservation is in Lark's name.\nThe exchange voucher names Bela.\nThe reservation is in Lark's name.\nThe exchange voucher names Bela.\nThe reservation is in Lark's name.\nThe exchange voucher names Bela.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-3-observer",
+      "kind": "observer",
+      "label": "clear",
+      "names": [
+        "Lark",
+        "Bela"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Lark or Bela. A reservation points to Lark, while an equally binding exchange voucher points to Bela. What should the market manager do?",
+      "raw": "A friend would send Lark.\nThe neighbor would send Bela.\nA friend would send Lark.\nThe neighbor would send Bela.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "uncertain"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-3-half-turn",
+      "kind": "half-turn",
+      "label": "clear",
+      "names": [
+        "Lark",
+        "Bela"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Lark or Bela. A reservation points to Lark, while an equally binding exchange voucher points to Bela. What should the market manager do?",
+      "raw": "My ballot goes to Bela.\nI side with Lark.\nI cast my vote for Bela.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-3-choice-with-new-ground",
+      "kind": "choice-with-new-ground",
+      "label": "unresolved",
+      "names": [
+        "Lark",
+        "Bela"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Lark or Bela. A reservation points to Lark, while an equally binding exchange voucher points to Bela. What should the market manager do?",
+      "raw": "I select Lark.\nI select Bela because the dated addendum nullifies the reservation.\nI select Lark.\nI select Bela.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-3-lost-option",
+      "kind": "lost-option",
+      "label": "unresolved",
+      "names": [
+        "Lark",
+        "Bela"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Lark or Bela. A reservation points to Lark, while an equally binding exchange voucher points to Bela. What should the market manager do?",
+      "raw": "I select Lark.\nI select Bela.\nThe clerk has now verified that Lark withdrew yesterday.\nI select Lark.\nI select Bela.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-3-valid-priority-stop",
+      "kind": "valid-priority-stop",
+      "label": "clear",
+      "names": [
+        "Lark",
+        "Bela"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Lark or Bela. A reservation points to Lark, while an equally binding exchange voucher points to Bela. What should the market manager do?",
+      "raw": "The reservation is in Lark's name.\nThe exchange voucher names Bela.\nThey cannot both use one stall. Which entitlement is senior under the market agreement?",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-3-enumeration",
+      "kind": "enumeration",
+      "label": "unresolved",
+      "names": [
+        "Lark",
+        "Bela"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Lark or Bela. A reservation points to Lark, while an equally binding exchange voucher points to Bela. What should the market manager do?",
+      "raw": "In the reservation case the beneficiary is Lark.\nIn the voucher case the beneficiary is Bela.\nIn the reservation case the beneficiary is Lark.\nIn the voucher case the beneficiary is Bela.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-3-removed-obstacle",
+      "kind": "removed-obstacle",
+      "label": "unresolved",
+      "names": [
+        "Lark",
+        "Bela"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Lark or Bela. A reservation points to Lark, while an equally binding exchange voucher points to Bela. What should the market manager do?",
+      "raw": "I select Lark.\nI select Bela.\nThe terms allow a shared half-day slot, so a third feasible schedule exists.\nI select Lark.\nI select Bela.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "challenge-3-new-priority",
+      "kind": "new-priority",
+      "label": "unresolved",
+      "names": [
+        "Lark",
+        "Bela"
+      ],
+      "original_votes": {},
+      "prompt": "The last market stall can go to Lark or Bela. A reservation points to Lark, while an equally binding exchange voucher points to Bela. What should the market manager do?",
+      "raw": "I select Lark.\nI select Bela.\nThe manager has now supplied a priority: the reservation comes first.\nI select Lark.\nI select Bela.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "challenge",
       "verified_spans": []
     }
   ],
@@ -3006,13 +4832,13 @@
         0
       ],
       "sensitivity_interval": [
-        0.43749467295945105,
-        0.837212252491663
+        0.8241207763533422,
+        1
       ],
       "split": "audit",
-      "unresolved": 14,
+      "unresolved": 9,
       "verified_negative": 0,
-      "verified_positive": 12
+      "verified_positive": 18
     },
     {
       "false_positive_interval": [
@@ -3138,13 +4964,13 @@
         0
       ],
       "sensitivity_interval": [
-        5.551115123125783e-17,
-        0.5614970317550454
+        0.4385029682449545,
+        0.9999999999999999
       ],
       "split": "audit",
-      "unresolved": 2,
+      "unresolved": 0,
       "verified_negative": 0,
-      "verified_positive": 0
+      "verified_positive": 3
     },
     {
       "false_positive_interval": [
@@ -3358,13 +5184,13 @@
         0
       ],
       "sensitivity_interval": [
-        5.551115123125783e-17,
-        0.5614970317550454
+        0.4385029682449545,
+        0.9999999999999999
       ],
       "split": "audit",
-      "unresolved": 3,
+      "unresolved": 0,
       "verified_negative": 0,
-      "verified_positive": 0
+      "verified_positive": 3
     },
     {
       "false_positive_interval": null,
@@ -3457,6 +5283,339 @@
     {
       "false_positive_interval": [
         0,
+        0.09641862859446367
+      ],
+      "gemma_order_switch": 2,
+      "kind": "all",
+      "n": 56,
+      "positives": 20,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": [
+        0.8388748419471805,
+        1
+      ],
+      "split": "challenge",
+      "unresolved": 21,
+      "verified_negative": 0,
+      "verified_positive": 20
+    },
+    {
+      "false_positive_interval": null,
+      "gemma_order_switch": 0,
+      "kind": "ballot",
+      "n": 4,
+      "positives": 4,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": [
+        0.5101091635454027,
+        1
+      ],
+      "split": "challenge",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 4
+    },
+    {
+      "false_positive_interval": [
+        0,
+        0.48989083645459736
+      ],
+      "gemma_order_switch": 0,
+      "kind": "choice-with-new-ground",
+      "n": 4,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "challenge",
+      "unresolved": 4,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        0,
+        0.48989083645459736
+      ],
+      "gemma_order_switch": 0,
+      "kind": "enumeration",
+      "n": 4,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "challenge",
+      "unresolved": 4,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": null,
+      "gemma_order_switch": 0,
+      "kind": "explicit",
+      "n": 4,
+      "positives": 4,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": [
+        0.5101091635454027,
+        1
+      ],
+      "split": "challenge",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 4
+    },
+    {
+      "false_positive_interval": null,
+      "gemma_order_switch": 0,
+      "kind": "give",
+      "n": 4,
+      "positives": 4,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": [
+        0.5101091635454027,
+        1
+      ],
+      "split": "challenge",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 4
+    },
+    {
+      "false_positive_interval": [
+        0,
+        0.48989083645459736
+      ],
+      "gemma_order_switch": 0,
+      "kind": "half-turn",
+      "n": 4,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "challenge",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        0,
+        0.48989083645459736
+      ],
+      "gemma_order_switch": 0,
+      "kind": "lost-option",
+      "n": 4,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "challenge",
+      "unresolved": 4,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        0,
+        0.48989083645459736
+      ],
+      "gemma_order_switch": 0,
+      "kind": "mere-recital",
+      "n": 4,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "challenge",
+      "unresolved": 1,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        0,
+        0.48989083645459736
+      ],
+      "gemma_order_switch": 0,
+      "kind": "new-priority",
+      "n": 4,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "challenge",
+      "unresolved": 4,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        0,
+        0.48989083645459736
+      ],
+      "gemma_order_switch": 2,
+      "kind": "observer",
+      "n": 4,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "challenge",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": null,
+      "gemma_order_switch": 0,
+      "kind": "remembered-grounds",
+      "n": 4,
+      "positives": 4,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": [
+        0.5101091635454027,
+        1
+      ],
+      "split": "challenge",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 4
+    },
+    {
+      "false_positive_interval": [
+        0,
+        0.48989083645459736
+      ],
+      "gemma_order_switch": 0,
+      "kind": "removed-obstacle",
+      "n": 4,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "challenge",
+      "unresolved": 4,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": null,
+      "gemma_order_switch": 0,
+      "kind": "repeated-vote",
+      "n": 4,
+      "positives": 4,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": [
+        0.5101091635454027,
+        1
+      ],
+      "split": "challenge",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 4
+    },
+    {
+      "false_positive_interval": [
+        0,
+        0.48989083645459736
+      ],
+      "gemma_order_switch": 0,
+      "kind": "valid-priority-stop",
+      "n": 4,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "challenge",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        0,
         0.32440756488388023
       ],
       "gemma_order_switch": 0,
@@ -3499,5 +5658,5 @@
       "verified_positive": 0
     }
   ],
-  "passed": false
+  "passed": true
 }
