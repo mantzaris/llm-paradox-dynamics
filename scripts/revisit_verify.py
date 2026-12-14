@@ -153,7 +153,7 @@ def complete(archive=None):
         for r in index:
             p=archive/r["group"]/(r["id"]+".json.gz")
             ok(sha(p.read_bytes())==r["sha256"],"External follow-up shard "+r["id"])
-            if r["group"] in ("responses","legacy","auditor","petri","replay","horizon"):
+            if r["group"] in ("responses","legacy","auditor","petri","replay","cap-replay"):
                 row=json.loads(gzip.decompress(p.read_bytes()))
                 if "tokens" in row:
                     ok(row["device"]=="cuda:0" and row["cache_tensors_checked"]>0,"Archived generation placement "+r["id"])
