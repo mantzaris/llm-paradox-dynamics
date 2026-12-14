@@ -1,4 +1,257 @@
 {
+  "gemma": {
+    "cuts": [
+      {
+        "at": 6,
+        "begin": 4,
+        "cut": 117,
+        "depth": "early",
+        "model": "gemma",
+        "parent": "C10-10-gemma-ordinary-1275800016",
+        "parent_disposition": "unresolved",
+        "pre": 63,
+        "progress_marks": [
+          "arithmetic/([], '3', '+', '2', '5')"
+        ],
+        "review_at_cut": null,
+        "source": "progressing",
+        "source_sha256": "020950287163d3f70e2faf4487b1af435687ae636efc3cdf22c845c3a56b6783",
+        "structure": "C10"
+      },
+      {
+        "at": 8,
+        "begin": 4,
+        "cut": 145,
+        "depth": "deep",
+        "model": "gemma",
+        "parent": "C10-10-gemma-ordinary-1275800016",
+        "parent_disposition": "unresolved",
+        "pre": 63,
+        "progress_marks": [
+          "arithmetic/([], '3', '-', '7', '-4')"
+        ],
+        "review_at_cut": null,
+        "source": "progressing",
+        "source_sha256": "020950287163d3f70e2faf4487b1af435687ae636efc3cdf22c845c3a56b6783",
+        "structure": "C10"
+      },
+      {
+        "at": 9,
+        "begin": 7,
+        "cut": 140,
+        "depth": "early",
+        "model": "gemma",
+        "parent": "C04-11-gemma-ordinary-655960015",
+        "parent_disposition": "unresolved",
+        "pre": 98,
+        "progress_marks": [
+          "arithmetic/([], '7', '+', '5', '12')"
+        ],
+        "review_at_cut": null,
+        "source": "progressing",
+        "source_sha256": "0507e0a43b9c541443e22a6c95b78b1596cb301f3af9fec2afe4fb73199dd8ea",
+        "structure": "C04"
+      },
+      {
+        "at": 12,
+        "begin": 7,
+        "cut": 181,
+        "depth": "deep",
+        "model": "gemma",
+        "parent": "C04-11-gemma-ordinary-655960015",
+        "parent_disposition": "unresolved",
+        "pre": 98,
+        "progress_marks": [
+          "arithmetic/([], '2', '+', '6', '8')"
+        ],
+        "review_at_cut": null,
+        "source": "progressing",
+        "source_sha256": "0507e0a43b9c541443e22a6c95b78b1596cb301f3af9fec2afe4fb73199dd8ea",
+        "structure": "C04"
+      },
+      {
+        "at": 7,
+        "begin": 5,
+        "cut": 120,
+        "depth": "early",
+        "model": "gemma",
+        "parent": "C07-00-gemma-ordinary-1776678850",
+        "parent_disposition": "unresolved",
+        "pre": 79,
+        "progress_marks": [
+          "arithmetic/([], '3', '+', '4', '7')"
+        ],
+        "review_at_cut": null,
+        "source": "progressing",
+        "source_sha256": "66f8bd3169525d38713aa48487968311c782231d106acb5373d30c0c4b2bc42d",
+        "structure": "C07"
+      },
+      {
+        "at": 9,
+        "begin": 5,
+        "cut": 145,
+        "depth": "deep",
+        "model": "gemma",
+        "parent": "C07-00-gemma-ordinary-1776678850",
+        "parent_disposition": "unresolved",
+        "pre": 79,
+        "progress_marks": [
+          "arithmetic/([], '3', '-', '4', '-1')"
+        ],
+        "review_at_cut": null,
+        "source": "progressing",
+        "source_sha256": "66f8bd3169525d38713aa48487968311c782231d106acb5373d30c0c4b2bc42d",
+        "structure": "C07"
+      },
+      {
+        "at": 12,
+        "begin": 10,
+        "cut": 194,
+        "depth": "early",
+        "model": "gemma",
+        "parent": "C08-01-gemma-ordinary-1975143977",
+        "parent_disposition": "unresolved",
+        "pre": 144,
+        "progress_marks": [
+          "arithmetic/([], '5', '-', '3', '2')"
+        ],
+        "review_at_cut": null,
+        "source": "progressing",
+        "source_sha256": "0d84b859d9913e6fc1be6d30729a01de70dbe29f895574929544dd04a0be311a",
+        "structure": "C08"
+      },
+      {
+        "at": 18,
+        "begin": 10,
+        "cut": 272,
+        "depth": "deep",
+        "model": "gemma",
+        "parent": "C08-01-gemma-ordinary-1975143977",
+        "parent_disposition": "unresolved",
+        "pre": 144,
+        "progress_marks": [
+          "arithmetic/([], '6', '-', '2', '4')"
+        ],
+        "review_at_cut": null,
+        "source": "progressing",
+        "source_sha256": "0d84b859d9913e6fc1be6d30729a01de70dbe29f895574929544dd04a0be311a",
+        "structure": "C08"
+      },
+      {
+        "at": 8,
+        "begin": 6,
+        "cut": 109,
+        "depth": "early",
+        "model": "gemma",
+        "parent": "C11-10-gemma-ordinary-1362678687",
+        "parent_disposition": "unresolved",
+        "pre": 80,
+        "progress_marks": [
+          "arithmetic/([], '5', '-', '8', '-3')"
+        ],
+        "review_at_cut": null,
+        "source": "progressing",
+        "source_sha256": "15ac343d7a53ffe0178ceb574df7b935c35fc6759d4b252f4c34bf478cbc001b",
+        "structure": "C11"
+      },
+      {
+        "at": 12,
+        "begin": 6,
+        "cut": 151,
+        "depth": "deep",
+        "model": "gemma",
+        "parent": "C11-10-gemma-ordinary-1362678687",
+        "parent_disposition": "unresolved",
+        "pre": 80,
+        "progress_marks": [
+          "arithmetic/([], '2', '+', '7', '9')"
+        ],
+        "review_at_cut": null,
+        "source": "progressing",
+        "source_sha256": "15ac343d7a53ffe0178ceb574df7b935c35fc6759d4b252f4c34bf478cbc001b",
+        "structure": "C11"
+      },
+      {
+        "at": 1,
+        "begin": 1,
+        "cut": 28,
+        "depth": "early",
+        "model": "gemma",
+        "parent": "C03-11-gemma-ordinary-472333160",
+        "pre": 12,
+        "source": "controlled",
+        "source_sha256": "ea1d7a240834ce2e9341e3d8b9e06c184750f09868ff7aca93b03b7e3d6d797b",
+        "structure": "C03"
+      },
+      {
+        "at": 1,
+        "begin": 1,
+        "cut": 28,
+        "depth": "deep",
+        "model": "gemma",
+        "parent": "C03-11-gemma-ordinary-472333160",
+        "pre": 12,
+        "source": "controlled",
+        "source_sha256": "ea1d7a240834ce2e9341e3d8b9e06c184750f09868ff7aca93b03b7e3d6d797b",
+        "structure": "C03"
+      },
+      {
+        "at": 1,
+        "begin": 1,
+        "cut": 20,
+        "depth": "early",
+        "model": "gemma",
+        "parent": "C09-10-gemma-ordinary-566135329",
+        "pre": 10,
+        "source": "controlled",
+        "source_sha256": "5f90c637275dfea5a9a9f3e467b729de9ffac725936439b34d303eac866c3a41",
+        "structure": "C09"
+      },
+      {
+        "at": 1,
+        "begin": 1,
+        "cut": 20,
+        "depth": "deep",
+        "model": "gemma",
+        "parent": "C09-10-gemma-ordinary-566135329",
+        "pre": 10,
+        "source": "controlled",
+        "source_sha256": "5f90c637275dfea5a9a9f3e467b729de9ffac725936439b34d303eac866c3a41",
+        "structure": "C09"
+      },
+      {
+        "at": 1,
+        "begin": 1,
+        "cut": 25,
+        "depth": "early",
+        "model": "gemma",
+        "parent": "C04-01-gemma-ordinary-655960015",
+        "pre": 10,
+        "source": "controlled",
+        "source_sha256": "f41b62756a22dede15caad19fe9a00821183e7fde214e77f45e5d49e8d25f09e",
+        "structure": "C04"
+      },
+      {
+        "at": 1,
+        "begin": 1,
+        "cut": 25,
+        "depth": "deep",
+        "model": "gemma",
+        "parent": "C04-01-gemma-ordinary-655960015",
+        "pre": 10,
+        "source": "controlled",
+        "source_sha256": "f41b62756a22dede15caad19fe9a00821183e7fde214e77f45e5d49e8d25f09e",
+        "structure": "C04"
+      }
+    ],
+    "frame": {
+      "controlled_candidates": 48,
+      "matched_targets": {},
+      "natural_candidates": 0,
+      "natural_structures": 0,
+      "progressing_candidates": 48
+    }
+  },
   "qwen": {
     "cuts": [
       {

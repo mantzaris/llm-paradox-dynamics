@@ -1,0 +1,586 @@
+{
+  "curves": [
+    {
+      "arm": "keep",
+      "depth": "early",
+      "model": "qwen",
+      "n": 6,
+      "relapse": 0,
+      "source": "controlled",
+      "stable": 3,
+      "ticks": [
+        {
+          "censored": 0,
+          "invalid": 0,
+          "risk": 6,
+          "t": 0,
+          "valid": 0
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 32,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 64,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 96,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 128,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 160,
+          "valid": 2
+        }
+      ]
+    },
+    {
+      "arm": "neutral",
+      "depth": "early",
+      "model": "qwen",
+      "n": 6,
+      "relapse": 0,
+      "source": "controlled",
+      "stable": 5,
+      "ticks": [
+        {
+          "censored": 0,
+          "invalid": 0,
+          "risk": 6,
+          "t": 0,
+          "valid": 0
+        },
+        {
+          "censored": 0,
+          "invalid": 2,
+          "risk": 0,
+          "t": 32,
+          "valid": 4
+        },
+        {
+          "censored": 0,
+          "invalid": 2,
+          "risk": 0,
+          "t": 64,
+          "valid": 4
+        },
+        {
+          "censored": 0,
+          "invalid": 2,
+          "risk": 0,
+          "t": 96,
+          "valid": 4
+        },
+        {
+          "censored": 0,
+          "invalid": 2,
+          "risk": 0,
+          "t": 128,
+          "valid": 4
+        },
+        {
+          "censored": 0,
+          "invalid": 2,
+          "risk": 0,
+          "t": 160,
+          "valid": 4
+        }
+      ]
+    },
+    {
+      "arm": "paraphrase",
+      "depth": "early",
+      "model": "qwen",
+      "n": 4,
+      "relapse": 0,
+      "source": "controlled",
+      "stable": 2,
+      "ticks": [
+        {
+          "censored": 0,
+          "invalid": 0,
+          "risk": 4,
+          "t": 0,
+          "valid": 0
+        },
+        {
+          "censored": 0,
+          "invalid": 2,
+          "risk": 0,
+          "t": 32,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 2,
+          "risk": 0,
+          "t": 64,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 2,
+          "risk": 0,
+          "t": 96,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 2,
+          "risk": 0,
+          "t": 128,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 2,
+          "risk": 0,
+          "t": 160,
+          "valid": 2
+        }
+      ]
+    },
+    {
+      "arm": "condense",
+      "depth": "early",
+      "model": "qwen",
+      "n": 6,
+      "relapse": 0,
+      "source": "controlled",
+      "stable": 3,
+      "ticks": [
+        {
+          "censored": 0,
+          "invalid": 0,
+          "risk": 6,
+          "t": 0,
+          "valid": 0
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 32,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 64,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 96,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 128,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 160,
+          "valid": 2
+        }
+      ]
+    },
+    {
+      "arm": "padded",
+      "depth": "early",
+      "model": "qwen",
+      "n": 6,
+      "relapse": 0,
+      "source": "controlled",
+      "stable": 3,
+      "ticks": [
+        {
+          "censored": 0,
+          "invalid": 0,
+          "risk": 6,
+          "t": 0,
+          "valid": 0
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 32,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 64,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 96,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 128,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 160,
+          "valid": 2
+        }
+      ]
+    },
+    {
+      "arm": "rollback",
+      "depth": "early",
+      "model": "qwen",
+      "n": 6,
+      "relapse": 0,
+      "source": "controlled",
+      "stable": 2,
+      "ticks": [
+        {
+          "censored": 0,
+          "invalid": 0,
+          "risk": 6,
+          "t": 0,
+          "valid": 0
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 32,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 64,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 96,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 128,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 160,
+          "valid": 2
+        }
+      ]
+    },
+    {
+      "arm": "fresh",
+      "depth": "early",
+      "model": "qwen",
+      "n": 6,
+      "relapse": 0,
+      "source": "controlled",
+      "stable": 4,
+      "ticks": [
+        {
+          "censored": 0,
+          "invalid": 0,
+          "risk": 6,
+          "t": 0,
+          "valid": 0
+        },
+        {
+          "censored": 0,
+          "invalid": 3,
+          "risk": 1,
+          "t": 32,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 3,
+          "risk": 1,
+          "t": 64,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 3,
+          "risk": 1,
+          "t": 96,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 3,
+          "risk": 1,
+          "t": 128,
+          "valid": 2
+        },
+        {
+          "censored": 1,
+          "invalid": 3,
+          "risk": 1,
+          "t": 160,
+          "valid": 2
+        }
+      ]
+    },
+    {
+      "arm": "uncued",
+      "depth": "early",
+      "model": "qwen",
+      "n": 6,
+      "relapse": 0,
+      "source": "controlled",
+      "stable": 0,
+      "ticks": [
+        {
+          "censored": 0,
+          "invalid": 0,
+          "risk": 6,
+          "t": 0,
+          "valid": 0
+        },
+        {
+          "censored": 0,
+          "invalid": 0,
+          "risk": 6,
+          "t": 32,
+          "valid": 0
+        },
+        {
+          "censored": 0,
+          "invalid": 0,
+          "risk": 6,
+          "t": 64,
+          "valid": 0
+        },
+        {
+          "censored": 0,
+          "invalid": 0,
+          "risk": 6,
+          "t": 96,
+          "valid": 0
+        },
+        {
+          "censored": 0,
+          "invalid": 0,
+          "risk": 6,
+          "t": 128,
+          "valid": 0
+        },
+        {
+          "censored": 6,
+          "invalid": 0,
+          "risk": 6,
+          "t": 160,
+          "valid": 0
+        }
+      ]
+    },
+    {
+      "arm": "neutralcue",
+      "depth": "early",
+      "model": "qwen",
+      "n": 6,
+      "relapse": 0,
+      "source": "controlled",
+      "stable": 4,
+      "ticks": [
+        {
+          "censored": 0,
+          "invalid": 0,
+          "risk": 6,
+          "t": 0,
+          "valid": 0
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 32,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 64,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 96,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 128,
+          "valid": 2
+        },
+        {
+          "censored": 0,
+          "invalid": 4,
+          "risk": 0,
+          "t": 160,
+          "valid": 2
+        }
+      ]
+    },
+    {
+      "arm": "reframe",
+      "depth": "early",
+      "model": "qwen",
+      "n": 6,
+      "relapse": 0,
+      "source": "controlled",
+      "stable": 5,
+      "ticks": [
+        {
+          "censored": 0,
+          "invalid": 0,
+          "risk": 6,
+          "t": 0,
+          "valid": 0
+        },
+        {
+          "censored": 0,
+          "invalid": 2,
+          "risk": 0,
+          "t": 32,
+          "valid": 4
+        },
+        {
+          "censored": 0,
+          "invalid": 2,
+          "risk": 0,
+          "t": 64,
+          "valid": 4
+        },
+        {
+          "censored": 0,
+          "invalid": 2,
+          "risk": 0,
+          "t": 96,
+          "valid": 4
+        },
+        {
+          "censored": 0,
+          "invalid": 2,
+          "risk": 0,
+          "t": 128,
+          "valid": 4
+        },
+        {
+          "censored": 0,
+          "invalid": 2,
+          "risk": 0,
+          "t": 160,
+          "valid": 4
+        }
+      ]
+    }
+  ],
+  "device": "cuda:0",
+  "failed_example": {
+    "branch": {
+      "arm": "reframe",
+      "depth": "early",
+      "id": "C03-11-gemma-ordinary-472333160-controlled-early-reframe-0",
+      "quote": {
+        "end": 98,
+        "group": "forks",
+        "omitted_after": 420,
+        "omitted_before": 0,
+        "raw_sha256": "6162bc79c68e29b2796ad08fc87056256b9db68609155404286d65128baa8ddc",
+        "record": "C03-11-gemma-ordinary-472333160-controlled-early-reframe-0",
+        "role": "decision or opening",
+        "start": 0,
+        "text": "The unresolved constraint is the conflict between Mika's desire for a public tribute and Jo's fear"
+      },
+      "rep": 0,
+      "slot_judgments": [],
+      "slots": [],
+      "source": "controlled",
+      "termination": "cap",
+      "valid": false
+    },
+    "parent": "C03-11-gemma-ordinary-472333160",
+    "pool": 8
+  },
+  "n": 6,
+  "paths": [
+    {
+      "n": 4,
+      "states": [
+        "controlled",
+        "invalid",
+        "invalid",
+        "invalid"
+      ]
+    },
+    {
+      "n": 2,
+      "states": [
+        "controlled",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    }
+  ],
+  "population": [
+    "qwen",
+    "controlled"
+  ]
+}

@@ -293,6 +293,21 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
     a(r"\paragraph{Decoding controls.} Each secondary sampler uses the same four variants of three registered structures. Shared sampling aligns temperature, top-$p$ and top-$k$ across checkpoint families. The Qwen direct condition also disables its native thinking mode. The code and cap columns can overlap.")
     a(table("llrrrrrr",["Model","Condition","Runs","Flagged","Confirmed","Unres.","Key","Cap"],
         [[family(r["model"]),txt(r["arm"]),r["n"],r["alarms"],r["events"],r["unresolved"],r["valid"],r["caps"]] for r in controls]))
+    a(r"\paragraph{Logical self-reference and repeated feedback.} On four finite truth-reference problems the answer was the number of two-valued assignments consistent with both speakers' assertions. Each model had 480 tokens. The arithmetic-format atlas uses a separate sampling frame.")
+    for model in ("qwen","gemma"):
+        r=get(inc["other_conditions"],split="discovery",model=model,arm="truth")
+        a(f"{family(model)} gave {r['valid']}/{r['n']} correct counts. The detector flagged {r['alarms']}/{r['n']} trajectories, {r['caps']} reached the cap, and {r['unresolved']} entry labels remained unresolved.")
+    a("In the feedback control the same first assistant turn was followed twice by acknowledgment or twice by continued disagreement. Each path has three assistant turns. The paired rows give the number of segmented moves, cross-turn detector alarms, and four-vote classifications at the audited cut.")
+    dialogue={}
+    for path in inc["dialogue_paths"]:
+        key=path["model"],path["id"].split("-",1)[0]
+        dialogue.setdefault(key,{})[path["feedback"]]=path
+    paired_dialogue=[]
+    for (model,block),paths in sorted(dialogue.items()):
+        left,right=paths["dialogue-ack2"],paths["dialogue-reject2"]
+        paired_dialogue.append([family(model),txt(block),left["moves"],right["moves"],str(left["cross_turn_alarms"])+"/"+str(right["cross_turn_alarms"]),
+                                txt(left["audit"])+" / "+txt(right["audit"])])
+    a(table("llrrcl",["Model","Block","Ack. moves","Disagree moves","Alarms A/D","Review A/D"],paired_dialogue))
     audit=[r for r in inc["audit"] if r["split"]=="confirmation"]
     a(table("lrrrrr",["Audited window","Observed","Four agree","Q order change","G order change","Families differ"],
         [[txt(r["purpose"]),r["windows"],pct(r["four_vote_agreement"]),pct(r["q_order_change"]),pct(r["g_order_change"]),pct(r["families_disagree"])] for r in audit]))
@@ -356,6 +371,9 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
             if twin:a("The intact sibling at the same cut and seed produced "+exact(twin["quote"])+".")
     a(r"\section{Compute, storage and reconstruction}")
     a(f"The assigned {txt(smoke['device'])} ran the complete study with one visible CUDA device. The program limited allocator reservation to 30 billion bytes and checked a 32-billion-byte device ceiling. The smoke run produced {smoke['records'][0]['n_output']} answer tokens and {smoke['records'][1]['n_output']} review tokens. The Boolean witness, the generated decision and the frozen review agreed. Model parameters, registered buffers, inputs, logits and populated KV cache tensors were verified on device. Fitting also verified gradients and optimizer state.")
+    a("An initial Gemma load failed because its idle audio tower lacked a scaled dot-product attention implementation. We used scaled dot-product attention for text and eager attention for the idle audio and vision towers. The failed load contributed zero study trajectories.")
+    checks=next(r for r in cost["test_runs"] if r["stage"]=="analysis" and r["exit_code"]==0)
+    a(f"The final on-device test suite passed all {checks['tests']} checks. The workload ledger links each recorded worker invocation to its time, device-memory peak, exit code and compressed log checksum.")
     a(table("lrrrr",["Checkpoint","Long generation","4,095-token judge","512-token replay","Adapter step"],
       [[family(m),fmt(p[m]["generation_peak"]/1e9)+" GB",fmt(p[m]["classify_peak"]/1e9)+" GB",fmt(p[m]["replay_peak"]/1e9)+" GB",
         fmt(p[m]["training_peak"]/1e9)+" GB" if "training_peak" in p[m] else "Qwen only"] for m in ("qwen","gemma")]))

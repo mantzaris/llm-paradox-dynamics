@@ -4,6 +4,7 @@ import csv
 import gzip
 import io
 import json
+import re
 import time
 import tarfile
 import torch
@@ -99,10 +100,20 @@ def run(config):
     if len(fits)!=21:raise ValueError("Missing fit disposition")
     workload=[as_json(p) for p in sorted((data/"workloads").glob("*.json"))]
     save_json(MAN/"workload-times.json",workload)
+    test_runs=[]
+    for item in workload:
+        if item["workload"]!="tests":continue
+        log=(data/item["log_path"]).read_bytes()
+        if digest(log)!=item["log_sha256"]:raise ValueError("Test log checksum mismatch")
+        count=re.search(rb"Ran (\d+) tests? in ",gzip.decompress(log))
+        test_runs.append(dict(stage=item["stage"],tests=int(count[1]) if count else None,exit_code=item["exit_code"],
+                              log_sha256=item["log_sha256"]))
+    if not any(r["stage"]=="analysis" and r["tests"] and r["exit_code"]==0 for r in test_runs):
+        raise ValueError("Final on-device tests did not complete")
     storage=sum(p.stat().st_size for p in data.rglob("*") if p.is_file())
     costs=dict(device=str(DEVICE),archive_bytes=storage,immutable_shard_bytes=nsum(x[5] for x in entries),
                group_counts=dict(groups),generation_fit_seconds={g:float(vec(v).sum()) for g,v in seconds.items()},
-               peaks={g:int(vec(v).max()) for g,v in mem.items()},splits=slices,source_hashes=sorted(sources),
+               peaks={g:int(vec(v).max()) for g,v in mem.items()},splits=slices,source_hashes=sorted(sources),test_runs=test_runs,
                reviewer_cost={m:dict(measured_calls=len(v),seconds=float(vec(v).sum()),over_context=overlength[m]) for m,v in review_times.items()},
                elapsed_from_first_shard_hours=(time.time()-min(p.stat().st_mtime for p in (data/"smoke").glob("*.json.sha256")))/3600,
                workload_seconds=[dict(phase=r["workload"],stage=r["stage"],seconds=r["end_unix"]-r["start_unix"],exit_code=r["exit_code"]) for r in workload])

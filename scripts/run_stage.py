@@ -15,6 +15,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def main():
+    runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     parser=argparse.ArgumentParser()
     stages=("download","smoke","discovery","device-profile","calibration","entry","forks","mine","recover","test","regularization","analysis")
     parser.add_argument("stage",choices=stages)
@@ -66,7 +67,7 @@ def main():
         reader.join();temporary.replace(log)
         event={"stage":args.stage,"workload":name,"start_unix":t,"end_unix":time.time(),"exit_code":status,"command":cmd,
                "overrides":overrides or {},"device":"cuda:0","heartbeats":beats,"observed_device_peak_bytes":max_used,
-               "source_base":env.get("STUDY_SOURCE_COMMIT"),"runner_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+               "source_base":env.get("STUDY_SOURCE_COMMIT"),"runner_sha256":runner_sha256,
                "log_path":"workloads/"+log.name,"log_sha256":hashlib.sha256(log.read_bytes()).hexdigest(),
                "failure":failure if failure else ("worker exited with error; see recorded log" if status else None)}
         dst=ledger/f"{int(t*1000)}-{name}.json";dst.write_text(json.dumps(event,sort_keys=True)+"\n")
@@ -113,7 +114,9 @@ def main():
             run("evaluation");run("branchscore",STUDY_SCORE_GROUP="evaluation")
             run("representation");run("analysis",STUDY_ANALYSIS="training")
         elif s=="analysis":
-            run("progress");run("analysis");run("casebook");run("release")
+            run("progress");run("analysis");run("casebook")
+            command("tests",[sys.executable,"-m","unittest","discover","-s","tests"])
+            run("release")
         if s in ("calibration","entry","forks","test","regularization"):
             run("panels")
         if s!="analysis":run("checkpoint",STUDY_CHECKPOINT=s)

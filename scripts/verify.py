@@ -28,6 +28,12 @@ def audit(archive=None):
     with gzip.open(manifest/"archive-index.csv.gz","rt") as f:index=list(csv.DictReader(f))
     ids={(r["group"],r["id"]):r for r in index}
     must(len(ids)==len(index),"Duplicate registered observation")
+    workloads=read(manifest/"workload-times.json")
+    ceiling=read(ROOT/"configs/study.json")["ceiling_bytes"]
+    for w in workloads:
+        must(w["device"]=="cuda:0" and w["heartbeats"]>0 and w["end_unix"]>=w["start_unix"],"Workload device or timing")
+        if not w["exit_code"]:must(w["observed_device_peak_bytes"]<=ceiling,"Completed workload exceeded device ceiling")
+        if archive:must(digest((archive/w["log_path"]).read_bytes())==w["log_sha256"],"Workload log checksum")
     if archive:
         for r in index:
             path=(archive/r["path"]).resolve()

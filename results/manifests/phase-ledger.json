@@ -41,8 +41,9 @@
   {
     "attempted": 156,
     "completed": 156,
-    "eligible": 156,
+    "eligible": 12,
     "evidence": "results/metrics/incidence.json",
+    "included_in_full_schedule_bounds": 156,
     "invalid": 0,
     "next": "phase 4",
     "phase": 3,
@@ -52,16 +53,19 @@
     "unresolved": 144
   },
   {
-    "attempted": 408,
-    "completed": 408,
-    "eligible": null,
-    "evidence": "results/manifests/acquisition-batches.json",
+    "attempted": 1014,
+    "completed": 846,
+    "eligible": 844,
+    "evidence": "results/metrics/branch-coverage.json",
+    "excluded_before_generation": 168,
+    "excluded_by_semantic_review": 2,
     "invalid": 0,
-    "next": "finish Gemma prefix replays and both automated reviewers",
+    "next": "phase 5",
     "phase": 4,
-    "planned": null,
-    "status": "in progress",
-    "unit": "generated branch response",
-    "unresolved": null
+    "planned": 1014,
+    "status": "verified",
+    "unit": "branch assignment at a selected cut",
+    "unparsed_fact_responses": 0,
+    "unresolved": 226
   }
 ]

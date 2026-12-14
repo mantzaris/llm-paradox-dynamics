@@ -193,10 +193,25 @@ def run(config):
     atomic(DEST/"records.json.gz",gzip.compress(canonical(bundle),compresslevel=9,mtime=0))
     atomic(DEST/"index.jsonl",b"".join(canonical(c)+b"\n" for c in cards))
     save_json(DEST/"selection.json",dict(device=str(DEVICE),choices=choices,eligible_ordinary_trials=len(natural),unique_parents=len({c["parent"] for c in cards})))
-    notes=["# Original casebook","",f"The selection frame contains {len(natural)} registered confirmation trajectories under ordinary decoding.",""]
+    notes=["# Original casebook","",f"The selection frame contains {len(natural)} registered confirmation trajectories under ordinary decoding.",
+           "Offsets are zero-based and half-open. Quotations preserve embedded line breaks using JSON escaping. The complete texts and all compared siblings are in the compressed evidence bundle.",""]
+    empty=[c["rule"] for c in choices if c["parent"] is None]
+    if empty:notes+=["Selection rules with zero eligible cases include "+", ".join(empty)+".",""]
     for c in cards:
-        notes += [f"## {c['rule']}","",f"Trial \u0060{c['parent']}\u0060, cell \u0060{c['aggregate_cell']}\u0060. Selection pool {c['pool_size']}.",""]
-        for q in c["quotes"]:notes += [f"- Move {q.get('move','unsegmented')} at characters {q['start']}–{q['end']}  “{q['text']}”"]
-        notes += ["",f"Checked decision {c['key']}. Automated entry result {c['status']}. Complete compared siblings {len(c['sibling_ids'])}.",""]
+        notes += [f"## {c['rule']}","",f"Trial \u0060{c['parent']}\u0060, cell \u0060{c['aggregate_cell']}\u0060. The selection pool contains {c['pool_size']} cases. The aggregate cell has {c['cell_denominator']} trials.","",
+                  c["scene"].capitalize()+". "+c["rule_text"]+f" The checked decision is {c['key']}.",""]
+        for q in c["quotes"]:
+            notes += [f"- Move {q.get('move','unsegmented')} at characters {q['start']}–{q['end']}  "+json.dumps(q["text"],ensure_ascii=False)]
+        ballots=", ".join(v["reviewer"]+" "+"/".join(v["votes"]) for v in c["reviews"])
+        notes+=["",f"Detector alarm {str(c['detector_alarm']).lower()}. Automated entry {c['status']}. Selected-window labels in presentation order were {ballots or 'unavailable'}.",
+                f"The holder first appears in the problem at characters {c['fact_location']['start']}–{c['fact_location']['end']}. Complete compared siblings {len(c['sibling_ids'])}.",""]
+        shown=[b for b in c["branches"] if b["id"]==c["focus"] or b["arm"] in ("keep","neutral","fresh")]
+        for b in shown:
+            q=b["quote"]
+            notes += [f"- \u0060{b['id']}\u0060. {b['source']} history, {b['depth']} cut, draw {b['rep']+1}, {b['termination']} endpoint. Characters {q['start']}–{q['end']}  "+json.dumps(q["text"],ensure_ascii=False)]
+            for slot,verdict in zip(b["slots"],b["slot_judgments"]):
+                if verdict["confirmed_novel"]:
+                    notes+=[f"  - Credited proposal at characters {slot['start']}–{slot['end']}, first supported section {verdict['first_part']}. "+json.dumps(slot["text"],ensure_ascii=False)]
+        if shown:notes.append("")
     atomic(DEST/"casebook.md",("\n".join(notes)+"\n").encode())
     print("casebook",len(cards),"cards",len(objects),"records",flush=True)

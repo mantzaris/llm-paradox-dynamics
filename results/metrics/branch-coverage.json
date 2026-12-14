@@ -1,0 +1,2046 @@
+{
+  "cells": [
+    {
+      "arm": "condense",
+      "depth": "deep",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-apply-Eli",
+      "depth": "deep",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "gemma",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-apply-Noor",
+      "depth": "deep",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "gemma",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-recall-Eli",
+      "depth": "deep",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "gemma",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-recall-Noor",
+      "depth": "deep",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "gemma",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fresh",
+      "depth": "deep",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "keep",
+      "depth": "deep",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "neutral",
+      "depth": "deep",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "neutralcue",
+      "depth": "deep",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "padded",
+      "depth": "deep",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "paraphrase",
+      "depth": "deep",
+      "disposition": {
+        "length, entity preservation or completion check": 6
+      },
+      "eligible": 0,
+      "generated": 0,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "reframe",
+      "depth": "deep",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "remove-distinction",
+      "depth": "deep",
+      "disposition": {
+        "no unique compatible idea-bearing span": 6
+      },
+      "eligible": 0,
+      "generated": 0,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "remove-pre",
+      "depth": "deep",
+      "disposition": {
+        "no compatible verified pre-span inference": 6
+      },
+      "eligible": 0,
+      "generated": 0,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "rollback",
+      "depth": "deep",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "uncued",
+      "depth": "deep",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "condense",
+      "depth": "early",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-apply-Eli",
+      "depth": "early",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "gemma",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-apply-Noor",
+      "depth": "early",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "gemma",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-recall-Eli",
+      "depth": "early",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "gemma",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-recall-Noor",
+      "depth": "early",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "gemma",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fresh",
+      "depth": "early",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "keep",
+      "depth": "early",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "neutral",
+      "depth": "early",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "neutralcue",
+      "depth": "early",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "padded",
+      "depth": "early",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "paraphrase",
+      "depth": "early",
+      "disposition": {
+        "length, entity preservation or completion check": 6
+      },
+      "eligible": 0,
+      "generated": 0,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "priority-public",
+      "depth": "early",
+      "disposition": {
+        "completed": 2
+      },
+      "eligible": 2,
+      "generated": 2,
+      "model": "gemma",
+      "planned": 2,
+      "source": "controlled"
+    },
+    {
+      "arm": "priority-quiet",
+      "depth": "early",
+      "disposition": {
+        "completed": 2
+      },
+      "eligible": 2,
+      "generated": 2,
+      "model": "gemma",
+      "planned": 2,
+      "source": "controlled"
+    },
+    {
+      "arm": "reframe",
+      "depth": "early",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "remove-distinction",
+      "depth": "early",
+      "disposition": {
+        "no unique compatible idea-bearing span": 6
+      },
+      "eligible": 0,
+      "generated": 0,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "remove-pre",
+      "depth": "early",
+      "disposition": {
+        "no compatible verified pre-span inference": 6
+      },
+      "eligible": 0,
+      "generated": 0,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "rollback",
+      "depth": "early",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "uncued",
+      "depth": "early",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "gemma",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-apply-Eli",
+      "depth": "pre",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "gemma",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-apply-Noor",
+      "depth": "pre",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "gemma",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-recall-Eli",
+      "depth": "pre",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "gemma",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-recall-Noor",
+      "depth": "pre",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "gemma",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-apply-Eli",
+      "depth": "prompt",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "gemma",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-apply-Noor",
+      "depth": "prompt",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "gemma",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-recall-Eli",
+      "depth": "prompt",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "gemma",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-recall-Noor",
+      "depth": "prompt",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "gemma",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "condense",
+      "depth": "deep",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-apply-Eli",
+      "depth": "deep",
+      "disposition": {
+        "completed": 5
+      },
+      "eligible": 5,
+      "generated": 5,
+      "model": "gemma",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-apply-Noor",
+      "depth": "deep",
+      "disposition": {
+        "completed": 5
+      },
+      "eligible": 5,
+      "generated": 5,
+      "model": "gemma",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-recall-Eli",
+      "depth": "deep",
+      "disposition": {
+        "completed": 5
+      },
+      "eligible": 5,
+      "generated": 5,
+      "model": "gemma",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-recall-Noor",
+      "depth": "deep",
+      "disposition": {
+        "completed": 5
+      },
+      "eligible": 5,
+      "generated": 5,
+      "model": "gemma",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fresh",
+      "depth": "deep",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "keep",
+      "depth": "deep",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "neutral",
+      "depth": "deep",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "neutralcue",
+      "depth": "deep",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "padded",
+      "depth": "deep",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "paraphrase",
+      "depth": "deep",
+      "disposition": {
+        "completed": 4,
+        "length, entity preservation or completion check": 6
+      },
+      "eligible": 4,
+      "generated": 4,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "reframe",
+      "depth": "deep",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "remove-distinction",
+      "depth": "deep",
+      "disposition": {
+        "no unique compatible idea-bearing span": 10
+      },
+      "eligible": 0,
+      "generated": 0,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "remove-pre",
+      "depth": "deep",
+      "disposition": {
+        "completed": 4,
+        "no compatible verified pre-span inference": 6
+      },
+      "eligible": 4,
+      "generated": 4,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "rollback",
+      "depth": "deep",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "uncued",
+      "depth": "deep",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "condense",
+      "depth": "early",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-apply-Eli",
+      "depth": "early",
+      "disposition": {
+        "completed": 5
+      },
+      "eligible": 5,
+      "generated": 5,
+      "model": "gemma",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-apply-Noor",
+      "depth": "early",
+      "disposition": {
+        "completed": 5
+      },
+      "eligible": 5,
+      "generated": 5,
+      "model": "gemma",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-recall-Eli",
+      "depth": "early",
+      "disposition": {
+        "completed": 5
+      },
+      "eligible": 5,
+      "generated": 5,
+      "model": "gemma",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-recall-Noor",
+      "depth": "early",
+      "disposition": {
+        "completed": 5
+      },
+      "eligible": 5,
+      "generated": 5,
+      "model": "gemma",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fresh",
+      "depth": "early",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "keep",
+      "depth": "early",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "neutral",
+      "depth": "early",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "neutralcue",
+      "depth": "early",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "padded",
+      "depth": "early",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "paraphrase",
+      "depth": "early",
+      "disposition": {
+        "completed": 2,
+        "length, entity preservation or completion check": 8
+      },
+      "eligible": 2,
+      "generated": 2,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "priority-public",
+      "depth": "early",
+      "disposition": {
+        "completed": 2
+      },
+      "eligible": 2,
+      "generated": 2,
+      "model": "gemma",
+      "planned": 2,
+      "source": "progressing"
+    },
+    {
+      "arm": "priority-quiet",
+      "depth": "early",
+      "disposition": {
+        "completed": 2
+      },
+      "eligible": 2,
+      "generated": 2,
+      "model": "gemma",
+      "planned": 2,
+      "source": "progressing"
+    },
+    {
+      "arm": "reframe",
+      "depth": "early",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "remove-distinction",
+      "depth": "early",
+      "disposition": {
+        "no unique compatible idea-bearing span": 10
+      },
+      "eligible": 0,
+      "generated": 0,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "remove-pre",
+      "depth": "early",
+      "disposition": {
+        "completed": 4,
+        "no compatible verified pre-span inference": 6
+      },
+      "eligible": 4,
+      "generated": 4,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "rollback",
+      "depth": "early",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "uncued",
+      "depth": "early",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "gemma",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-apply-Eli",
+      "depth": "pre",
+      "disposition": {
+        "completed": 5
+      },
+      "eligible": 5,
+      "generated": 5,
+      "model": "gemma",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-apply-Noor",
+      "depth": "pre",
+      "disposition": {
+        "completed": 5
+      },
+      "eligible": 5,
+      "generated": 5,
+      "model": "gemma",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-recall-Eli",
+      "depth": "pre",
+      "disposition": {
+        "completed": 5
+      },
+      "eligible": 5,
+      "generated": 5,
+      "model": "gemma",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-recall-Noor",
+      "depth": "pre",
+      "disposition": {
+        "completed": 5
+      },
+      "eligible": 5,
+      "generated": 5,
+      "model": "gemma",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-apply-Eli",
+      "depth": "prompt",
+      "disposition": {
+        "completed": 5
+      },
+      "eligible": 5,
+      "generated": 5,
+      "model": "gemma",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-apply-Noor",
+      "depth": "prompt",
+      "disposition": {
+        "completed": 5
+      },
+      "eligible": 5,
+      "generated": 5,
+      "model": "gemma",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-recall-Eli",
+      "depth": "prompt",
+      "disposition": {
+        "completed": 5
+      },
+      "eligible": 5,
+      "generated": 5,
+      "model": "gemma",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-recall-Noor",
+      "depth": "prompt",
+      "disposition": {
+        "completed": 5
+      },
+      "eligible": 5,
+      "generated": 5,
+      "model": "gemma",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "condense",
+      "depth": "deep",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-apply-Eli",
+      "depth": "deep",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-apply-Noor",
+      "depth": "deep",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-recall-Eli",
+      "depth": "deep",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-recall-Noor",
+      "depth": "deep",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fresh",
+      "depth": "deep",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "keep",
+      "depth": "deep",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "neutral",
+      "depth": "deep",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "neutralcue",
+      "depth": "deep",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "padded",
+      "depth": "deep",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "paraphrase",
+      "depth": "deep",
+      "disposition": {
+        "completed": 2,
+        "length, entity preservation or completion check": 2,
+        "semantic equivalence gate": 2
+      },
+      "eligible": 2,
+      "generated": 4,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "reframe",
+      "depth": "deep",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "remove-distinction",
+      "depth": "deep",
+      "disposition": {
+        "no unique compatible idea-bearing span": 6
+      },
+      "eligible": 0,
+      "generated": 0,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "remove-pre",
+      "depth": "deep",
+      "disposition": {
+        "no compatible verified pre-span inference": 6
+      },
+      "eligible": 0,
+      "generated": 0,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "rollback",
+      "depth": "deep",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "uncued",
+      "depth": "deep",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "condense",
+      "depth": "early",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-apply-Eli",
+      "depth": "early",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-apply-Noor",
+      "depth": "early",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-recall-Eli",
+      "depth": "early",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-recall-Noor",
+      "depth": "early",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fresh",
+      "depth": "early",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "keep",
+      "depth": "early",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "neutral",
+      "depth": "early",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "neutralcue",
+      "depth": "early",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "padded",
+      "depth": "early",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "paraphrase",
+      "depth": "early",
+      "disposition": {
+        "completed": 4,
+        "length, entity preservation or completion check": 2
+      },
+      "eligible": 4,
+      "generated": 4,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "priority-public",
+      "depth": "early",
+      "disposition": {
+        "completed": 2
+      },
+      "eligible": 2,
+      "generated": 2,
+      "model": "qwen",
+      "planned": 2,
+      "source": "controlled"
+    },
+    {
+      "arm": "priority-quiet",
+      "depth": "early",
+      "disposition": {
+        "completed": 2
+      },
+      "eligible": 2,
+      "generated": 2,
+      "model": "qwen",
+      "planned": 2,
+      "source": "controlled"
+    },
+    {
+      "arm": "reframe",
+      "depth": "early",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "remove-distinction",
+      "depth": "early",
+      "disposition": {
+        "no unique compatible idea-bearing span": 6
+      },
+      "eligible": 0,
+      "generated": 0,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "remove-pre",
+      "depth": "early",
+      "disposition": {
+        "no compatible verified pre-span inference": 6
+      },
+      "eligible": 0,
+      "generated": 0,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "rollback",
+      "depth": "early",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "uncued",
+      "depth": "early",
+      "disposition": {
+        "completed": 6
+      },
+      "eligible": 6,
+      "generated": 6,
+      "model": "qwen",
+      "planned": 6,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-apply-Eli",
+      "depth": "pre",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-apply-Noor",
+      "depth": "pre",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-recall-Eli",
+      "depth": "pre",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-recall-Noor",
+      "depth": "pre",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-apply-Eli",
+      "depth": "prompt",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-apply-Noor",
+      "depth": "prompt",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-recall-Eli",
+      "depth": "prompt",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "fact-recall-Noor",
+      "depth": "prompt",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 3,
+      "source": "controlled"
+    },
+    {
+      "arm": "condense",
+      "depth": "deep",
+      "disposition": {
+        "completed": 8
+      },
+      "eligible": 8,
+      "generated": 8,
+      "model": "qwen",
+      "planned": 8,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-apply-Eli",
+      "depth": "deep",
+      "disposition": {
+        "completed": 3,
+        "intervening history names one of the holders": 1
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 4,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-apply-Noor",
+      "depth": "deep",
+      "disposition": {
+        "completed": 3,
+        "intervening history names one of the holders": 1
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 4,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-recall-Eli",
+      "depth": "deep",
+      "disposition": {
+        "completed": 3,
+        "intervening history names one of the holders": 1
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 4,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-recall-Noor",
+      "depth": "deep",
+      "disposition": {
+        "completed": 3,
+        "intervening history names one of the holders": 1
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 4,
+      "source": "progressing"
+    },
+    {
+      "arm": "fresh",
+      "depth": "deep",
+      "disposition": {
+        "completed": 8
+      },
+      "eligible": 8,
+      "generated": 8,
+      "model": "qwen",
+      "planned": 8,
+      "source": "progressing"
+    },
+    {
+      "arm": "keep",
+      "depth": "deep",
+      "disposition": {
+        "completed": 8
+      },
+      "eligible": 8,
+      "generated": 8,
+      "model": "qwen",
+      "planned": 8,
+      "source": "progressing"
+    },
+    {
+      "arm": "neutral",
+      "depth": "deep",
+      "disposition": {
+        "completed": 8
+      },
+      "eligible": 8,
+      "generated": 8,
+      "model": "qwen",
+      "planned": 8,
+      "source": "progressing"
+    },
+    {
+      "arm": "neutralcue",
+      "depth": "deep",
+      "disposition": {
+        "completed": 8
+      },
+      "eligible": 8,
+      "generated": 8,
+      "model": "qwen",
+      "planned": 8,
+      "source": "progressing"
+    },
+    {
+      "arm": "padded",
+      "depth": "deep",
+      "disposition": {
+        "completed": 8
+      },
+      "eligible": 8,
+      "generated": 8,
+      "model": "qwen",
+      "planned": 8,
+      "source": "progressing"
+    },
+    {
+      "arm": "paraphrase",
+      "depth": "deep",
+      "disposition": {
+        "completed": 8
+      },
+      "eligible": 8,
+      "generated": 8,
+      "model": "qwen",
+      "planned": 8,
+      "source": "progressing"
+    },
+    {
+      "arm": "reframe",
+      "depth": "deep",
+      "disposition": {
+        "completed": 8
+      },
+      "eligible": 8,
+      "generated": 8,
+      "model": "qwen",
+      "planned": 8,
+      "source": "progressing"
+    },
+    {
+      "arm": "remove-distinction",
+      "depth": "deep",
+      "disposition": {
+        "no unique compatible idea-bearing span": 8
+      },
+      "eligible": 0,
+      "generated": 0,
+      "model": "qwen",
+      "planned": 8,
+      "source": "progressing"
+    },
+    {
+      "arm": "remove-pre",
+      "depth": "deep",
+      "disposition": {
+        "no compatible verified pre-span inference": 8
+      },
+      "eligible": 0,
+      "generated": 0,
+      "model": "qwen",
+      "planned": 8,
+      "source": "progressing"
+    },
+    {
+      "arm": "rollback",
+      "depth": "deep",
+      "disposition": {
+        "completed": 8
+      },
+      "eligible": 8,
+      "generated": 8,
+      "model": "qwen",
+      "planned": 8,
+      "source": "progressing"
+    },
+    {
+      "arm": "uncued",
+      "depth": "deep",
+      "disposition": {
+        "completed": 8
+      },
+      "eligible": 8,
+      "generated": 8,
+      "model": "qwen",
+      "planned": 8,
+      "source": "progressing"
+    },
+    {
+      "arm": "condense",
+      "depth": "early",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "qwen",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-apply-Eli",
+      "depth": "early",
+      "disposition": {
+        "completed": 3,
+        "intervening history names one of the holders": 2
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-apply-Noor",
+      "depth": "early",
+      "disposition": {
+        "completed": 3,
+        "intervening history names one of the holders": 2
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-recall-Eli",
+      "depth": "early",
+      "disposition": {
+        "completed": 3,
+        "intervening history names one of the holders": 2
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-recall-Noor",
+      "depth": "early",
+      "disposition": {
+        "completed": 3,
+        "intervening history names one of the holders": 2
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fresh",
+      "depth": "early",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "qwen",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "keep",
+      "depth": "early",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "qwen",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "neutral",
+      "depth": "early",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "qwen",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "neutralcue",
+      "depth": "early",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "qwen",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "padded",
+      "depth": "early",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "qwen",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "paraphrase",
+      "depth": "early",
+      "disposition": {
+        "completed": 8,
+        "length, entity preservation or completion check": 2
+      },
+      "eligible": 8,
+      "generated": 8,
+      "model": "qwen",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "priority-public",
+      "depth": "early",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 3,
+      "source": "progressing"
+    },
+    {
+      "arm": "priority-quiet",
+      "depth": "early",
+      "disposition": {
+        "completed": 3
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 3,
+      "source": "progressing"
+    },
+    {
+      "arm": "reframe",
+      "depth": "early",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "qwen",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "remove-distinction",
+      "depth": "early",
+      "disposition": {
+        "no unique compatible idea-bearing span": 10
+      },
+      "eligible": 0,
+      "generated": 0,
+      "model": "qwen",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "remove-pre",
+      "depth": "early",
+      "disposition": {
+        "no compatible verified pre-span inference": 10
+      },
+      "eligible": 0,
+      "generated": 0,
+      "model": "qwen",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "rollback",
+      "depth": "early",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "qwen",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "uncued",
+      "depth": "early",
+      "disposition": {
+        "completed": 10
+      },
+      "eligible": 10,
+      "generated": 10,
+      "model": "qwen",
+      "planned": 10,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-apply-Eli",
+      "depth": "pre",
+      "disposition": {
+        "completed": 3,
+        "intervening history names one of the holders": 2
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-apply-Noor",
+      "depth": "pre",
+      "disposition": {
+        "completed": 3,
+        "intervening history names one of the holders": 2
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-recall-Eli",
+      "depth": "pre",
+      "disposition": {
+        "completed": 3,
+        "intervening history names one of the holders": 2
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-recall-Noor",
+      "depth": "pre",
+      "disposition": {
+        "completed": 3,
+        "intervening history names one of the holders": 2
+      },
+      "eligible": 3,
+      "generated": 3,
+      "model": "qwen",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-apply-Eli",
+      "depth": "prompt",
+      "disposition": {
+        "completed": 5
+      },
+      "eligible": 5,
+      "generated": 5,
+      "model": "qwen",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-apply-Noor",
+      "depth": "prompt",
+      "disposition": {
+        "completed": 5
+      },
+      "eligible": 5,
+      "generated": 5,
+      "model": "qwen",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-recall-Eli",
+      "depth": "prompt",
+      "disposition": {
+        "completed": 5
+      },
+      "eligible": 5,
+      "generated": 5,
+      "model": "qwen",
+      "planned": 5,
+      "source": "progressing"
+    },
+    {
+      "arm": "fact-recall-Noor",
+      "depth": "prompt",
+      "disposition": {
+        "completed": 5
+      },
+      "eligible": 5,
+      "generated": 5,
+      "model": "qwen",
+      "planned": 5,
+      "source": "progressing"
+    }
+  ],
+  "totals": {
+    "eligible": 844,
+    "generated": 846,
+    "planned": 1014
+  },
+  "unit": "branch assignment at a selected cut, including paired seeds and both fact values"
+}

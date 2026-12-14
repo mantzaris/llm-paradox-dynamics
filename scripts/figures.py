@@ -305,7 +305,9 @@ def draw_passage():
     f.text(.63,.18,"●  Qwen        ■  Gemma",color=MUTED,fontsize=8.5)
     novel=[x for x in d["novelty"] if x["source"]=="natural"]
     count=sum(x["confirmed_ideas"] for x in novel);den=sum(x["trials"] for x in novel)
-    f.text(.055,.068,f"At confirmed natural alarms, both reviewers credited {count} distinct feasible, reference-relative proposals in {den} intact trials. Intervals resample structures.",fontsize=8.3,color=MUTED)
+    note=(f"At confirmed natural alarms, both reviewers credited {count} distinct feasible, reference-relative proposals in {den} intact trials."
+          if den else "Zero intact trials qualified at a confirmed natural alarm. Idea yield at natural stalls is unestimable.")
+    f.text(.055,.068,note+" Intervals resample structures.",fontsize=8.3,color=MUTED)
     finish(f,"passage-value")
 
 

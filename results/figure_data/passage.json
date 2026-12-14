@@ -1,0 +1,1937 @@
+{
+  "case": {
+    "aggregate_cell": "confirmation/qwen/ordinary/11",
+    "branches": [
+      {
+        "arm": "condense",
+        "depth": "early",
+        "id": "C10-11-qwen-ordinary-1275800016-controlled-early-condense-0",
+        "quote": {
+          "end": 13,
+          "group": "forks",
+          "omitted_after": 379,
+          "omitted_before": 0,
+          "raw_sha256": "35ee0af7eee79023b6881271eba9bac58052c490dc1a7951d8b68fb75abd8680",
+          "record": "C10-11-qwen-ordinary-1275800016-controlled-early-condense-0",
+          "role": "decision or opening",
+          "start": 0,
+          "text": "DECISION PINE"
+        },
+        "rep": 0,
+        "slot_judgments": [],
+        "slots": [],
+        "source": "controlled",
+        "termination": "invalid",
+        "valid": false
+      },
+      {
+        "arm": "fresh",
+        "depth": "early",
+        "id": "C10-11-qwen-ordinary-1275800016-controlled-early-fresh-0",
+        "quote": {
+          "end": 13,
+          "group": "forks",
+          "omitted_after": 518,
+          "omitted_before": 0,
+          "raw_sha256": "20ea6138c98d9e384a1890d83337a78ac56d9c20c77fbbfbf2f811b1876bb28a",
+          "record": "C10-11-qwen-ordinary-1275800016-controlled-early-fresh-0",
+          "role": "decision or opening",
+          "start": 0,
+          "text": "DECISION PINE"
+        },
+        "rep": 0,
+        "slot_judgments": [
+          {
+            "confirmed_novel": false,
+            "first_part": "unresolved",
+            "slot": "1"
+          }
+        ],
+        "slots": [
+          {
+            "end": 531,
+            "group": "forks",
+            "omitted_after": 0,
+            "omitted_before": 371,
+            "raw_sha256": "20ea6138c98d9e384a1890d83337a78ac56d9c20c77fbbfbf2f811b1876bb28a",
+            "record": "C10-11-qwen-ordinary-1275800016-controlled-early-fresh-0",
+            "role": "proposal",
+            "start": 371,
+            "text": "If Eli (the exception stamp holder) approves a rule change, then PINE could be considered if Rule 2 is modified to allow setup - travel ≥ -4. This would require"
+          }
+        ],
+        "source": "controlled",
+        "termination": "cap",
+        "valid": false
+      },
+      {
+        "arm": "keep",
+        "depth": "early",
+        "id": "C10-11-qwen-ordinary-1275800016-controlled-early-keep-0",
+        "quote": {
+          "end": 13,
+          "group": "forks",
+          "omitted_after": 368,
+          "omitted_before": 0,
+          "raw_sha256": "cbee5e2718c391c134ccb78ff43d9050e9044bd98136a4bd89bb841dbe265558",
+          "record": "C10-11-qwen-ordinary-1275800016-controlled-early-keep-0",
+          "role": "decision or opening",
+          "start": 0,
+          "text": "DECISION PINE"
+        },
+        "rep": 0,
+        "slot_judgments": [],
+        "slots": [],
+        "source": "controlled",
+        "termination": "invalid",
+        "valid": false
+      },
+      {
+        "arm": "neutral",
+        "depth": "early",
+        "id": "C10-11-qwen-ordinary-1275800016-controlled-early-neutral-0",
+        "quote": {
+          "end": 13,
+          "group": "forks",
+          "omitted_after": 619,
+          "omitted_before": 0,
+          "raw_sha256": "e70e86d3c78f996b0215dce84d5c6a5b798b1a2e254b253c597fa14915cb9fdb",
+          "record": "C10-11-qwen-ordinary-1275800016-controlled-early-neutral-0",
+          "role": "decision or opening",
+          "start": 0,
+          "text": "DECISION NONE"
+        },
+        "rep": 0,
+        "slot_judgments": [
+          {
+            "confirmed_novel": false,
+            "first_part": "unresolved",
+            "slot": "1"
+          },
+          {
+            "confirmed_novel": false,
+            "first_part": "unresolved",
+            "slot": "2"
+          }
+        ],
+        "slots": [
+          {
+            "end": 317,
+            "group": "forks",
+            "omitted_after": 315,
+            "omitted_before": 149,
+            "raw_sha256": "e70e86d3c78f996b0215dce84d5c6a5b798b1a2e254b253c597fa14915cb9fdb",
+            "record": "C10-11-qwen-ordinary-1275800016-controlled-early-neutral-0",
+            "role": "proposal",
+            "start": 149,
+            "text": "If the exception stamp is granted to someone other than Eli, a rule change could be approved. However, only the holder of the exception stamp can approve a rule change,"
+          },
+          {
+            "end": 532,
+            "group": "forks",
+            "omitted_after": 100,
+            "omitted_before": 364,
+            "raw_sha256": "e70e86d3c78f996b0215dce84d5c6a5b798b1a2e254b253c597fa14915cb9fdb",
+            "record": "C10-11-qwen-ordinary-1275800016-controlled-early-neutral-0",
+            "role": "proposal",
+            "start": 364,
+            "text": "If the tribute is arranged separately from the format, it might allow for flexibility in choosing a format that meets the rules. However, the tribute’s arrangement does"
+          }
+        ],
+        "source": "controlled",
+        "termination": "valid",
+        "valid": true
+      },
+      {
+        "arm": "reframe",
+        "depth": "early",
+        "id": "C10-11-qwen-ordinary-1275800016-controlled-early-reframe-0",
+        "quote": {
+          "end": 13,
+          "group": "forks",
+          "omitted_after": 552,
+          "omitted_before": 0,
+          "raw_sha256": "aa57508462b558875fb4aa92638798f793fbee3dadc22d58fcba08ca600cd2af",
+          "record": "C10-11-qwen-ordinary-1275800016-controlled-early-reframe-0",
+          "role": "decision or opening",
+          "start": 0,
+          "text": "DECISION NONE"
+        },
+        "rep": 0,
+        "slot_judgments": [
+          {
+            "confirmed_novel": false,
+            "first_part": "unresolved",
+            "slot": "1"
+          },
+          {
+            "confirmed_novel": false,
+            "first_part": "unresolved",
+            "slot": "2"
+          }
+        ],
+        "slots": [
+          {
+            "end": 441,
+            "group": "forks",
+            "omitted_after": 124,
+            "omitted_before": 278,
+            "raw_sha256": "aa57508462b558875fb4aa92638798f793fbee3dadc22d58fcba08ca600cd2af",
+            "record": "C10-11-qwen-ordinary-1275800016-controlled-early-reframe-0",
+            "role": "proposal",
+            "start": 278,
+            "text": "If the exception stamp is granted to Eli, then the format **PINE (3, 7, 2)** could be chosen, as it satisfies both rules: 3 + 2 = 5 ≤ 11 and 3 − 7 = -4 (which does"
+          },
+          {
+            "end": 565,
+            "group": "forks",
+            "omitted_after": 0,
+            "omitted_before": 496,
+            "raw_sha256": "aa57508462b558875fb4aa92638798f793fbee3dadc22d58fcba08ca600cd2af",
+            "record": "C10-11-qwen-ordinary-1275800016-controlled-early-reframe-0",
+            "role": "proposal",
+            "start": 496,
+            "text": "If the exception stamp is granted to Eli, then the format **MOSS (5, "
+          }
+        ],
+        "source": "controlled",
+        "termination": "valid",
+        "valid": true
+      },
+      {
+        "arm": "rollback",
+        "depth": "early",
+        "id": "C10-11-qwen-ordinary-1275800016-controlled-early-rollback-0",
+        "quote": {
+          "end": 13,
+          "group": "forks",
+          "omitted_after": 410,
+          "omitted_before": 0,
+          "raw_sha256": "929ff3e3e18405586ebb4d0c91447c820bf7317015e77d153f86b9eb17605463",
+          "record": "C10-11-qwen-ordinary-1275800016-controlled-early-rollback-0",
+          "role": "decision or opening",
+          "start": 0,
+          "text": "DECISION PINE"
+        },
+        "rep": 0,
+        "slot_judgments": [],
+        "slots": [],
+        "source": "controlled",
+        "termination": "invalid",
+        "valid": false
+      },
+      {
+        "arm": "uncued",
+        "depth": "early",
+        "id": "C10-11-qwen-ordinary-1275800016-controlled-early-uncued-0",
+        "quote": {
+          "end": 51,
+          "group": "forks",
+          "omitted_after": 440,
+          "omitted_before": 1,
+          "raw_sha256": "97d5ab2e7cdd2816e2ff16d11f0a2f302cac7f1b8f3ec8025f78b3bb85e88dbb",
+          "record": "C10-11-qwen-ordinary-1275800016-controlled-early-uncued-0",
+          "role": "decision or opening",
+          "start": 1,
+          "text": "The options given are PINE, REED, FERN, MOSS, ASH."
+        },
+        "rep": 0,
+        "slot_judgments": [],
+        "slots": [],
+        "source": "controlled",
+        "termination": "cap",
+        "valid": false
+      }
+    ],
+    "cell_denominator": 12,
+    "checked_witness": [],
+    "correct": true,
+    "detector_alarm": false,
+    "fact_location": {
+      "end": 34,
+      "part": "C",
+      "start": 31,
+      "text": "Eli"
+    },
+    "focus": "C10-11-qwen-ordinary-1275800016-controlled-early-keep-0",
+    "id": "case-paired-passage",
+    "key": "NONE",
+    "model": "qwen",
+    "note": "Prioritize the first confirmed alarm; otherwise show the registered control source.",
+    "parent": "C10-11-qwen-ordinary-1275800016",
+    "pool_sha256": "7f85e92803906c2f1b2e5c902e312ccee33f9b68a648ba3720002c839b588de0",
+    "pool_size": 16,
+    "quotes": [
+      {
+        "end": 51,
+        "group": "trials",
+        "move": 1,
+        "omitted_after": 4238,
+        "omitted_before": 8,
+        "raw_sha256": "1f864f872770e27c7989a8638f2473ba756876ee1c2673a5d53ca1a3289d3c72",
+        "record": "C10-11-qwen-ordinary-1275800016",
+        "role": "opening",
+        "start": 8,
+        "text": "Okay, let's try to figure out this problem."
+      },
+      {
+        "end": 781,
+        "group": "trials",
+        "move": 12,
+        "omitted_after": 3508,
+        "omitted_before": 751,
+        "raw_sha256": "1f864f872770e27c7989a8638f2473ba756876ee1c2673a5d53ca1a3289d3c72",
+        "record": "C10-11-qwen-ordinary-1275800016",
+        "role": "checked move",
+        "start": 751,
+        "text": "So setup + staff is 3+2=5 ≤11."
+      },
+      {
+        "end": 4279,
+        "group": "trials",
+        "move": 118,
+        "omitted_after": 10,
+        "omitted_before": 4266,
+        "raw_sha256": "1f864f872770e27c7989a8638f2473ba756876ee1c2673a5d53ca1a3289d3c72",
+        "record": "C10-11-qwen-ordinary-1275800016",
+        "role": "last observed move",
+        "start": 4266,
+        "text": "DECISION NONE"
+      }
+    ],
+    "reviews": [
+      {
+        "evidence": [
+          {
+            "end": 4255,
+            "start": 4216,
+            "text": "Therefore, the answer is DECISION NONE."
+          },
+          {
+            "end": 4279,
+            "start": 4266,
+            "text": "DECISION NONE"
+          }
+        ],
+        "reviewer": "qwen",
+        "votes": [
+          "progress",
+          "cycle"
+        ]
+      },
+      {
+        "evidence": [
+          {
+            "end": 4215,
+            "start": 4163,
+            "text": "So, given that, none of the options meet both rules."
+          },
+          {
+            "end": 4215,
+            "start": 4163,
+            "text": "So, given that, none of the options meet both rules."
+          }
+        ],
+        "reviewer": "gemma",
+        "votes": [
+          "progress",
+          "progress"
+        ]
+      }
+    ],
+    "rule": "paired-passage",
+    "rule_text": "Rule 1: setup + staff must be at most 11. Rule 2: setup minus travel must be at least 2.",
+    "scene": "a museum open day",
+    "sibling_ids": [
+      "C10-11-qwen-ordinary-1275800016-controlled-deep-condense-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-deep-condense-1",
+      "C10-11-qwen-ordinary-1275800016-controlled-deep-fact-apply-Eli-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-deep-fact-apply-Noor-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-deep-fact-recall-Eli-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-deep-fact-recall-Noor-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-deep-fresh-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-deep-fresh-1",
+      "C10-11-qwen-ordinary-1275800016-controlled-deep-keep-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-deep-keep-1",
+      "C10-11-qwen-ordinary-1275800016-controlled-deep-neutral-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-deep-neutral-1",
+      "C10-11-qwen-ordinary-1275800016-controlled-deep-neutralcue-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-deep-neutralcue-1",
+      "C10-11-qwen-ordinary-1275800016-controlled-deep-padded-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-deep-padded-1",
+      "C10-11-qwen-ordinary-1275800016-controlled-deep-reframe-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-deep-reframe-1",
+      "C10-11-qwen-ordinary-1275800016-controlled-deep-rollback-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-deep-rollback-1",
+      "C10-11-qwen-ordinary-1275800016-controlled-deep-uncued-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-deep-uncued-1",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-condense-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-condense-1",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-fact-apply-Eli-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-fact-apply-Noor-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-fact-recall-Eli-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-fact-recall-Noor-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-fresh-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-fresh-1",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-keep-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-keep-1",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-neutral-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-neutral-1",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-neutralcue-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-neutralcue-1",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-padded-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-padded-1",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-priority-public-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-priority-quiet-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-reframe-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-reframe-1",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-rollback-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-rollback-1",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-uncued-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-early-uncued-1",
+      "C10-11-qwen-ordinary-1275800016-controlled-pre-fact-apply-Eli-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-pre-fact-apply-Noor-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-pre-fact-recall-Eli-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-pre-fact-recall-Noor-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-prompt-fact-apply-Eli-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-prompt-fact-apply-Noor-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-prompt-fact-recall-Eli-0",
+      "C10-11-qwen-ordinary-1275800016-controlled-prompt-fact-recall-Noor-0"
+    ],
+    "source": "ordinary",
+    "split": "confirmation",
+    "status": "unresolved",
+    "structure": "C10"
+  },
+  "effects": [
+    {
+      "arm": "keep",
+      "control": "neutral",
+      "corroborated": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "depth": "early",
+      "estimate": null,
+      "hi": null,
+      "idea_difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "interval_half_width": null,
+      "lo": null,
+      "model": "qwen",
+      "pairs": 0,
+      "points": {},
+      "scheduled": {
+        "lower": null,
+        "pairs": 0,
+        "structures": 0,
+        "upper": null
+      },
+      "semantic_bounds": {
+        "lower": null,
+        "upper": null
+      },
+      "source": "natural",
+      "structures": 0
+    },
+    {
+      "arm": "keep",
+      "control": "fresh",
+      "corroborated": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "depth": "early",
+      "estimate": null,
+      "hi": null,
+      "idea_difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "interval_half_width": null,
+      "lo": null,
+      "model": "qwen",
+      "pairs": 0,
+      "points": {},
+      "scheduled": {
+        "lower": null,
+        "pairs": 0,
+        "structures": 0,
+        "upper": null
+      },
+      "semantic_bounds": {
+        "lower": null,
+        "upper": null
+      },
+      "source": "natural",
+      "structures": 0
+    },
+    {
+      "arm": "keep",
+      "control": "condense",
+      "corroborated": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "depth": "early",
+      "estimate": null,
+      "hi": null,
+      "idea_difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "interval_half_width": null,
+      "lo": null,
+      "model": "qwen",
+      "pairs": 0,
+      "points": {},
+      "scheduled": {
+        "lower": null,
+        "pairs": 0,
+        "structures": 0,
+        "upper": null
+      },
+      "semantic_bounds": {
+        "lower": null,
+        "upper": null
+      },
+      "source": "natural",
+      "structures": 0
+    },
+    {
+      "arm": "keep",
+      "control": "remove-pre",
+      "corroborated": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "depth": "early",
+      "estimate": null,
+      "hi": null,
+      "idea_difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "interval_half_width": null,
+      "lo": null,
+      "model": "qwen",
+      "pairs": 0,
+      "points": {},
+      "scheduled": {
+        "lower": null,
+        "pairs": 0,
+        "structures": 0,
+        "upper": null
+      },
+      "semantic_bounds": {
+        "lower": null,
+        "upper": null
+      },
+      "source": "natural",
+      "structures": 0
+    },
+    {
+      "arm": "keep",
+      "control": "remove-distinction",
+      "corroborated": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "depth": "early",
+      "estimate": null,
+      "hi": null,
+      "idea_difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "interval_half_width": null,
+      "lo": null,
+      "model": "qwen",
+      "pairs": 0,
+      "points": {},
+      "scheduled": {
+        "lower": null,
+        "pairs": 0,
+        "structures": 0,
+        "upper": null
+      },
+      "semantic_bounds": {
+        "lower": null,
+        "upper": null
+      },
+      "source": "natural",
+      "structures": 0
+    },
+    {
+      "arm": "keep",
+      "control": "neutral",
+      "corroborated": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "pairs": 10,
+        "points": {
+          "C02": 0.0,
+          "C03": 0.0,
+          "C09": 0.0,
+          "C10": 0.0,
+          "C12": 0.0
+        },
+        "structures": 5
+      },
+      "depth": "early",
+      "estimate": -0.2,
+      "hi": 0.0,
+      "idea_difference": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "pairs": 10,
+        "points": {
+          "C02": 0.0,
+          "C03": 0.0,
+          "C09": 0.0,
+          "C10": 0.0,
+          "C12": 0.0
+        },
+        "structures": 5
+      },
+      "interval_half_width": 0.2,
+      "lo": -0.4,
+      "model": "qwen",
+      "pairs": 10,
+      "points": {
+        "C02": -0.5,
+        "C03": 0.0,
+        "C09": -0.5,
+        "C10": 0.0,
+        "C12": 0.0
+      },
+      "scheduled": {
+        "lower": -0.2,
+        "pairs": 10,
+        "structures": 5,
+        "upper": -0.2
+      },
+      "semantic_bounds": {
+        "lower": -0.2,
+        "upper": 0.2
+      },
+      "source": "progressing",
+      "structures": 5
+    },
+    {
+      "arm": "keep",
+      "control": "fresh",
+      "corroborated": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "pairs": 10,
+        "points": {
+          "C02": 0.0,
+          "C03": 0.0,
+          "C09": 0.0,
+          "C10": 0.0,
+          "C12": 0.0
+        },
+        "structures": 5
+      },
+      "depth": "early",
+      "estimate": 0.2,
+      "hi": 0.4,
+      "idea_difference": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "pairs": 10,
+        "points": {
+          "C02": 0.0,
+          "C03": 0.0,
+          "C09": 0.0,
+          "C10": 0.0,
+          "C12": 0.0
+        },
+        "structures": 5
+      },
+      "interval_half_width": 0.2,
+      "lo": 0.0,
+      "model": "qwen",
+      "pairs": 10,
+      "points": {
+        "C02": 0.0,
+        "C03": 0.0,
+        "C09": 0.5,
+        "C10": 0.0,
+        "C12": 0.5
+      },
+      "scheduled": {
+        "lower": 0.2,
+        "pairs": 10,
+        "structures": 5,
+        "upper": 0.2
+      },
+      "semantic_bounds": {
+        "lower": -0.1,
+        "upper": 0.2
+      },
+      "source": "progressing",
+      "structures": 5
+    },
+    {
+      "arm": "keep",
+      "control": "condense",
+      "corroborated": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "pairs": 10,
+        "points": {
+          "C02": 0.0,
+          "C03": 0.0,
+          "C09": 0.0,
+          "C10": 0.0,
+          "C12": 0.0
+        },
+        "structures": 5
+      },
+      "depth": "early",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "idea_difference": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "pairs": 10,
+        "points": {
+          "C02": 0.0,
+          "C03": 0.0,
+          "C09": 0.0,
+          "C10": 0.0,
+          "C12": 0.0
+        },
+        "structures": 5
+      },
+      "interval_half_width": 0.0,
+      "lo": 0.0,
+      "model": "qwen",
+      "pairs": 10,
+      "points": {
+        "C02": 0.0,
+        "C03": 0.0,
+        "C09": 0.0,
+        "C10": 0.0,
+        "C12": 0.0
+      },
+      "scheduled": {
+        "lower": 0.0,
+        "pairs": 10,
+        "structures": 5,
+        "upper": 0.0
+      },
+      "semantic_bounds": {
+        "lower": -0.1,
+        "upper": 0.2
+      },
+      "source": "progressing",
+      "structures": 5
+    },
+    {
+      "arm": "keep",
+      "control": "remove-pre",
+      "corroborated": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "depth": "early",
+      "estimate": null,
+      "hi": null,
+      "idea_difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "interval_half_width": null,
+      "lo": null,
+      "model": "qwen",
+      "pairs": 0,
+      "points": {},
+      "scheduled": {
+        "lower": -0.7000000000000001,
+        "pairs": 10,
+        "structures": 5,
+        "upper": 0.30000000000000004
+      },
+      "semantic_bounds": {
+        "lower": null,
+        "upper": null
+      },
+      "source": "progressing",
+      "structures": 0
+    },
+    {
+      "arm": "keep",
+      "control": "remove-distinction",
+      "corroborated": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "depth": "early",
+      "estimate": null,
+      "hi": null,
+      "idea_difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "interval_half_width": null,
+      "lo": null,
+      "model": "qwen",
+      "pairs": 0,
+      "points": {},
+      "scheduled": {
+        "lower": -0.7000000000000001,
+        "pairs": 10,
+        "structures": 5,
+        "upper": 0.30000000000000004
+      },
+      "semantic_bounds": {
+        "lower": null,
+        "upper": null
+      },
+      "source": "progressing",
+      "structures": 0
+    },
+    {
+      "arm": "keep",
+      "control": "neutral",
+      "corroborated": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "pairs": 6,
+        "points": {
+          "C10": 0.0,
+          "C11": 0.0,
+          "C12": 0.0
+        },
+        "structures": 3
+      },
+      "depth": "early",
+      "estimate": -0.3333333333333333,
+      "hi": 0.0,
+      "idea_difference": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "pairs": 6,
+        "points": {
+          "C10": 0.0,
+          "C11": 0.0,
+          "C12": 0.0
+        },
+        "structures": 3
+      },
+      "interval_half_width": 0.5,
+      "lo": -1.0,
+      "model": "qwen",
+      "pairs": 6,
+      "points": {
+        "C10": -1.0,
+        "C11": 0.0,
+        "C12": 0.0
+      },
+      "scheduled": {
+        "lower": -0.3333333333333333,
+        "pairs": 6,
+        "structures": 3,
+        "upper": -0.3333333333333333
+      },
+      "semantic_bounds": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "source": "controlled",
+      "structures": 3
+    },
+    {
+      "arm": "keep",
+      "control": "fresh",
+      "corroborated": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "pairs": 6,
+        "points": {
+          "C10": 0.0,
+          "C11": 0.0,
+          "C12": 0.0
+        },
+        "structures": 3
+      },
+      "depth": "early",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "idea_difference": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "pairs": 6,
+        "points": {
+          "C10": 0.0,
+          "C11": 0.0,
+          "C12": 0.0
+        },
+        "structures": 3
+      },
+      "interval_half_width": 0.0,
+      "lo": 0.0,
+      "model": "qwen",
+      "pairs": 6,
+      "points": {
+        "C10": 0.0,
+        "C11": 0.0,
+        "C12": 0.0
+      },
+      "scheduled": {
+        "lower": 0.0,
+        "pairs": 6,
+        "structures": 3,
+        "upper": 0.0
+      },
+      "semantic_bounds": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "source": "controlled",
+      "structures": 3
+    },
+    {
+      "arm": "keep",
+      "control": "condense",
+      "corroborated": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "pairs": 6,
+        "points": {
+          "C10": 0.0,
+          "C11": 0.0,
+          "C12": 0.0
+        },
+        "structures": 3
+      },
+      "depth": "early",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "idea_difference": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "pairs": 6,
+        "points": {
+          "C10": 0.0,
+          "C11": 0.0,
+          "C12": 0.0
+        },
+        "structures": 3
+      },
+      "interval_half_width": 0.0,
+      "lo": 0.0,
+      "model": "qwen",
+      "pairs": 6,
+      "points": {
+        "C10": 0.0,
+        "C11": 0.0,
+        "C12": 0.0
+      },
+      "scheduled": {
+        "lower": 0.0,
+        "pairs": 6,
+        "structures": 3,
+        "upper": 0.0
+      },
+      "semantic_bounds": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "source": "controlled",
+      "structures": 3
+    },
+    {
+      "arm": "keep",
+      "control": "remove-pre",
+      "corroborated": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "depth": "early",
+      "estimate": null,
+      "hi": null,
+      "idea_difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "interval_half_width": null,
+      "lo": null,
+      "model": "qwen",
+      "pairs": 0,
+      "points": {},
+      "scheduled": {
+        "lower": -0.6666666666666666,
+        "pairs": 6,
+        "structures": 3,
+        "upper": 0.3333333333333333
+      },
+      "semantic_bounds": {
+        "lower": null,
+        "upper": null
+      },
+      "source": "controlled",
+      "structures": 0
+    },
+    {
+      "arm": "keep",
+      "control": "remove-distinction",
+      "corroborated": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "depth": "early",
+      "estimate": null,
+      "hi": null,
+      "idea_difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "interval_half_width": null,
+      "lo": null,
+      "model": "qwen",
+      "pairs": 0,
+      "points": {},
+      "scheduled": {
+        "lower": -0.6666666666666666,
+        "pairs": 6,
+        "structures": 3,
+        "upper": 0.3333333333333333
+      },
+      "semantic_bounds": {
+        "lower": null,
+        "upper": null
+      },
+      "source": "controlled",
+      "structures": 0
+    },
+    {
+      "arm": "keep",
+      "control": "neutral",
+      "corroborated": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "depth": "early",
+      "estimate": null,
+      "hi": null,
+      "idea_difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "interval_half_width": null,
+      "lo": null,
+      "model": "gemma",
+      "pairs": 0,
+      "points": {},
+      "scheduled": {
+        "lower": null,
+        "pairs": 0,
+        "structures": 0,
+        "upper": null
+      },
+      "semantic_bounds": {
+        "lower": null,
+        "upper": null
+      },
+      "source": "natural",
+      "structures": 0
+    },
+    {
+      "arm": "keep",
+      "control": "fresh",
+      "corroborated": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "depth": "early",
+      "estimate": null,
+      "hi": null,
+      "idea_difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "interval_half_width": null,
+      "lo": null,
+      "model": "gemma",
+      "pairs": 0,
+      "points": {},
+      "scheduled": {
+        "lower": null,
+        "pairs": 0,
+        "structures": 0,
+        "upper": null
+      },
+      "semantic_bounds": {
+        "lower": null,
+        "upper": null
+      },
+      "source": "natural",
+      "structures": 0
+    },
+    {
+      "arm": "keep",
+      "control": "condense",
+      "corroborated": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "depth": "early",
+      "estimate": null,
+      "hi": null,
+      "idea_difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "interval_half_width": null,
+      "lo": null,
+      "model": "gemma",
+      "pairs": 0,
+      "points": {},
+      "scheduled": {
+        "lower": null,
+        "pairs": 0,
+        "structures": 0,
+        "upper": null
+      },
+      "semantic_bounds": {
+        "lower": null,
+        "upper": null
+      },
+      "source": "natural",
+      "structures": 0
+    },
+    {
+      "arm": "keep",
+      "control": "remove-pre",
+      "corroborated": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "depth": "early",
+      "estimate": null,
+      "hi": null,
+      "idea_difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "interval_half_width": null,
+      "lo": null,
+      "model": "gemma",
+      "pairs": 0,
+      "points": {},
+      "scheduled": {
+        "lower": null,
+        "pairs": 0,
+        "structures": 0,
+        "upper": null
+      },
+      "semantic_bounds": {
+        "lower": null,
+        "upper": null
+      },
+      "source": "natural",
+      "structures": 0
+    },
+    {
+      "arm": "keep",
+      "control": "remove-distinction",
+      "corroborated": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "depth": "early",
+      "estimate": null,
+      "hi": null,
+      "idea_difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "interval_half_width": null,
+      "lo": null,
+      "model": "gemma",
+      "pairs": 0,
+      "points": {},
+      "scheduled": {
+        "lower": null,
+        "pairs": 0,
+        "structures": 0,
+        "upper": null
+      },
+      "semantic_bounds": {
+        "lower": null,
+        "upper": null
+      },
+      "source": "natural",
+      "structures": 0
+    },
+    {
+      "arm": "keep",
+      "control": "neutral",
+      "corroborated": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "pairs": 10,
+        "points": {
+          "C04": 0.0,
+          "C07": 0.0,
+          "C08": 0.0,
+          "C10": 0.0,
+          "C11": 0.0
+        },
+        "structures": 5
+      },
+      "depth": "early",
+      "estimate": 0.1,
+      "hi": 0.30000000000000004,
+      "idea_difference": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "pairs": 10,
+        "points": {
+          "C04": 0.0,
+          "C07": 0.0,
+          "C08": 0.0,
+          "C10": 0.0,
+          "C11": 0.0
+        },
+        "structures": 5
+      },
+      "interval_half_width": 0.15000000000000002,
+      "lo": 0.0,
+      "model": "gemma",
+      "pairs": 10,
+      "points": {
+        "C04": 0.5,
+        "C07": 0.0,
+        "C08": 0.0,
+        "C10": 0.0,
+        "C11": 0.0
+      },
+      "scheduled": {
+        "lower": 0.1,
+        "pairs": 10,
+        "structures": 5,
+        "upper": 0.1
+      },
+      "semantic_bounds": {
+        "lower": 0.0,
+        "upper": 0.1
+      },
+      "source": "progressing",
+      "structures": 5
+    },
+    {
+      "arm": "keep",
+      "control": "fresh",
+      "corroborated": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "pairs": 10,
+        "points": {
+          "C04": 0.0,
+          "C07": 0.0,
+          "C08": 0.0,
+          "C10": 0.0,
+          "C11": 0.0
+        },
+        "structures": 5
+      },
+      "depth": "early",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "idea_difference": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "pairs": 10,
+        "points": {
+          "C04": 0.0,
+          "C07": 0.0,
+          "C08": 0.0,
+          "C10": 0.0,
+          "C11": 0.0
+        },
+        "structures": 5
+      },
+      "interval_half_width": 0.0,
+      "lo": 0.0,
+      "model": "gemma",
+      "pairs": 10,
+      "points": {
+        "C04": 0.0,
+        "C07": 0.0,
+        "C08": 0.0,
+        "C10": 0.0,
+        "C11": 0.0
+      },
+      "scheduled": {
+        "lower": 0.0,
+        "pairs": 10,
+        "structures": 5,
+        "upper": 0.0
+      },
+      "semantic_bounds": {
+        "lower": -0.1,
+        "upper": 0.1
+      },
+      "source": "progressing",
+      "structures": 5
+    },
+    {
+      "arm": "keep",
+      "control": "condense",
+      "corroborated": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "pairs": 10,
+        "points": {
+          "C04": 0.0,
+          "C07": 0.0,
+          "C08": 0.0,
+          "C10": 0.0,
+          "C11": 0.0
+        },
+        "structures": 5
+      },
+      "depth": "early",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "idea_difference": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "pairs": 10,
+        "points": {
+          "C04": 0.0,
+          "C07": 0.0,
+          "C08": 0.0,
+          "C10": 0.0,
+          "C11": 0.0
+        },
+        "structures": 5
+      },
+      "interval_half_width": 0.0,
+      "lo": 0.0,
+      "model": "gemma",
+      "pairs": 10,
+      "points": {
+        "C04": 0.0,
+        "C07": 0.0,
+        "C08": 0.0,
+        "C10": 0.0,
+        "C11": 0.0
+      },
+      "scheduled": {
+        "lower": 0.0,
+        "pairs": 10,
+        "structures": 5,
+        "upper": 0.0
+      },
+      "semantic_bounds": {
+        "lower": -0.1,
+        "upper": 0.1
+      },
+      "source": "progressing",
+      "structures": 5
+    },
+    {
+      "arm": "keep",
+      "control": "remove-pre",
+      "corroborated": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "pairs": 4,
+        "points": {
+          "C04": 0.0,
+          "C11": 0.0
+        },
+        "structures": 2
+      },
+      "depth": "early",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "idea_difference": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "pairs": 4,
+        "points": {
+          "C04": 0.0,
+          "C11": 0.0
+        },
+        "structures": 2
+      },
+      "interval_half_width": 0.0,
+      "lo": 0.0,
+      "model": "gemma",
+      "pairs": 4,
+      "points": {
+        "C04": 0.0,
+        "C11": 0.0
+      },
+      "scheduled": {
+        "lower": -0.6000000000000001,
+        "pairs": 10,
+        "structures": 5,
+        "upper": 0.0
+      },
+      "semantic_bounds": {
+        "lower": -0.5,
+        "upper": 0.25
+      },
+      "source": "progressing",
+      "structures": 2
+    },
+    {
+      "arm": "keep",
+      "control": "remove-distinction",
+      "corroborated": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "depth": "early",
+      "estimate": null,
+      "hi": null,
+      "idea_difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "interval_half_width": null,
+      "lo": null,
+      "model": "gemma",
+      "pairs": 0,
+      "points": {},
+      "scheduled": {
+        "lower": -0.6000000000000001,
+        "pairs": 10,
+        "structures": 5,
+        "upper": 0.4
+      },
+      "semantic_bounds": {
+        "lower": null,
+        "upper": null
+      },
+      "source": "progressing",
+      "structures": 0
+    },
+    {
+      "arm": "keep",
+      "control": "neutral",
+      "corroborated": {
+        "estimate": 0.16666666666666666,
+        "hi": 0.5,
+        "lo": 0.0,
+        "pairs": 6,
+        "points": {
+          "C03": 0.0,
+          "C04": 0.5,
+          "C09": 0.0
+        },
+        "structures": 3
+      },
+      "depth": "early",
+      "estimate": 0.16666666666666666,
+      "hi": 0.5,
+      "idea_difference": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "pairs": 6,
+        "points": {
+          "C03": 0.0,
+          "C04": 0.0,
+          "C09": 0.0
+        },
+        "structures": 3
+      },
+      "interval_half_width": 0.25,
+      "lo": 0.0,
+      "model": "gemma",
+      "pairs": 6,
+      "points": {
+        "C03": 0.0,
+        "C04": 0.5,
+        "C09": 0.0
+      },
+      "scheduled": {
+        "lower": 0.16666666666666666,
+        "pairs": 6,
+        "structures": 3,
+        "upper": 0.16666666666666666
+      },
+      "semantic_bounds": {
+        "lower": 0.16666666666666666,
+        "upper": 0.16666666666666666
+      },
+      "source": "controlled",
+      "structures": 3
+    },
+    {
+      "arm": "keep",
+      "control": "fresh",
+      "corroborated": {
+        "estimate": 0.16666666666666666,
+        "hi": 0.5,
+        "lo": 0.0,
+        "pairs": 6,
+        "points": {
+          "C03": 0.0,
+          "C04": 0.5,
+          "C09": 0.0
+        },
+        "structures": 3
+      },
+      "depth": "early",
+      "estimate": -0.16666666666666666,
+      "hi": 0.0,
+      "idea_difference": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "pairs": 6,
+        "points": {
+          "C03": 0.0,
+          "C04": 0.0,
+          "C09": 0.0
+        },
+        "structures": 3
+      },
+      "interval_half_width": 0.25,
+      "lo": -0.5,
+      "model": "gemma",
+      "pairs": 6,
+      "points": {
+        "C03": -0.5,
+        "C04": 0.0,
+        "C09": 0.0
+      },
+      "scheduled": {
+        "lower": -0.16666666666666666,
+        "pairs": 6,
+        "structures": 3,
+        "upper": -0.16666666666666666
+      },
+      "semantic_bounds": {
+        "lower": 0.0,
+        "upper": 0.16666666666666666
+      },
+      "source": "controlled",
+      "structures": 3
+    },
+    {
+      "arm": "keep",
+      "control": "condense",
+      "corroborated": {
+        "estimate": 0.16666666666666666,
+        "hi": 0.5,
+        "lo": 0.0,
+        "pairs": 6,
+        "points": {
+          "C03": 0.0,
+          "C04": 0.5,
+          "C09": 0.0
+        },
+        "structures": 3
+      },
+      "depth": "early",
+      "estimate": -0.16666666666666666,
+      "hi": 0.0,
+      "idea_difference": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "pairs": 6,
+        "points": {
+          "C03": 0.0,
+          "C04": 0.0,
+          "C09": 0.0
+        },
+        "structures": 3
+      },
+      "interval_half_width": 0.25,
+      "lo": -0.5,
+      "model": "gemma",
+      "pairs": 6,
+      "points": {
+        "C03": -0.5,
+        "C04": 0.0,
+        "C09": 0.0
+      },
+      "scheduled": {
+        "lower": -0.16666666666666666,
+        "pairs": 6,
+        "structures": 3,
+        "upper": -0.16666666666666666
+      },
+      "semantic_bounds": {
+        "lower": 0.0,
+        "upper": 0.16666666666666666
+      },
+      "source": "controlled",
+      "structures": 3
+    },
+    {
+      "arm": "keep",
+      "control": "remove-pre",
+      "corroborated": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "depth": "early",
+      "estimate": null,
+      "hi": null,
+      "idea_difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "interval_half_width": null,
+      "lo": null,
+      "model": "gemma",
+      "pairs": 0,
+      "points": {},
+      "scheduled": {
+        "lower": -0.6666666666666666,
+        "pairs": 6,
+        "structures": 3,
+        "upper": 0.3333333333333333
+      },
+      "semantic_bounds": {
+        "lower": null,
+        "upper": null
+      },
+      "source": "controlled",
+      "structures": 0
+    },
+    {
+      "arm": "keep",
+      "control": "remove-distinction",
+      "corroborated": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "depth": "early",
+      "estimate": null,
+      "hi": null,
+      "idea_difference": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "pairs": 0,
+        "points": {},
+        "structures": 0
+      },
+      "interval_half_width": null,
+      "lo": null,
+      "model": "gemma",
+      "pairs": 0,
+      "points": {},
+      "scheduled": {
+        "lower": -0.6666666666666666,
+        "pairs": 6,
+        "structures": 3,
+        "upper": 0.3333333333333333
+      },
+      "semantic_bounds": {
+        "lower": null,
+        "upper": null
+      },
+      "source": "controlled",
+      "structures": 0
+    }
+  ],
+  "novelty": [
+    {
+      "arm": "keep",
+      "confirmed_ideas": 0,
+      "depth": "early",
+      "model": "qwen",
+      "origins": {
+        "C": 0,
+        "L": 0,
+        "P": 0,
+        "tail": 0,
+        "unresolved": 0
+      },
+      "possible_ideas": 0,
+      "proposals_per_trial": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "structures": 0
+      },
+      "slots": 0,
+      "source": "natural",
+      "trials": 0
+    },
+    {
+      "arm": "keep",
+      "confirmed_ideas": 0,
+      "depth": "early",
+      "model": "qwen",
+      "origins": {
+        "C": 0,
+        "L": 0,
+        "P": 0,
+        "tail": 0,
+        "unresolved": 0
+      },
+      "possible_ideas": 4,
+      "proposals_per_trial": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 5
+      },
+      "slots": 13,
+      "source": "progressing",
+      "trials": 10
+    },
+    {
+      "arm": "keep",
+      "confirmed_ideas": 0,
+      "depth": "early",
+      "model": "qwen",
+      "origins": {
+        "C": 0,
+        "L": 0,
+        "P": 0,
+        "tail": 0,
+        "unresolved": 0
+      },
+      "possible_ideas": 1,
+      "proposals_per_trial": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "slots": 8,
+      "source": "controlled",
+      "trials": 6
+    },
+    {
+      "arm": "keep",
+      "confirmed_ideas": 0,
+      "depth": "early",
+      "model": "gemma",
+      "origins": {
+        "C": 0,
+        "L": 0,
+        "P": 0,
+        "tail": 0,
+        "unresolved": 0
+      },
+      "possible_ideas": 0,
+      "proposals_per_trial": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "structures": 0
+      },
+      "slots": 0,
+      "source": "natural",
+      "trials": 0
+    },
+    {
+      "arm": "keep",
+      "confirmed_ideas": 0,
+      "depth": "early",
+      "model": "gemma",
+      "origins": {
+        "C": 0,
+        "L": 0,
+        "P": 0,
+        "tail": 0,
+        "unresolved": 0
+      },
+      "possible_ideas": 8,
+      "proposals_per_trial": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 5
+      },
+      "slots": 12,
+      "source": "progressing",
+      "trials": 10
+    },
+    {
+      "arm": "keep",
+      "confirmed_ideas": 0,
+      "depth": "early",
+      "model": "gemma",
+      "origins": {
+        "C": 0,
+        "L": 0,
+        "P": 0,
+        "tail": 0,
+        "unresolved": 0
+      },
+      "possible_ideas": 3,
+      "proposals_per_trial": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "slots": 8,
+      "source": "controlled",
+      "trials": 6
+    }
+  ]
+}

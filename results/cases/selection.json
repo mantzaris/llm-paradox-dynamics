@@ -1,0 +1,143 @@
+{
+  "choices": [
+    {
+      "focus": null,
+      "note": "Median observed dwell within subtype; ties by registered ID.",
+      "parent": null,
+      "pool_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "pool_size": 0,
+      "rule": "median-dwell-literal"
+    },
+    {
+      "focus": null,
+      "note": "Median observed dwell within subtype; ties by registered ID.",
+      "parent": null,
+      "pool_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "pool_size": 0,
+      "rule": "median-dwell-alternating"
+    },
+    {
+      "focus": null,
+      "note": "Median observed dwell within subtype; ties by registered ID.",
+      "parent": null,
+      "pool_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "pool_size": 0,
+      "rule": "median-dwell-paraphrase"
+    },
+    {
+      "focus": null,
+      "note": "Median observed dwell within subtype; ties by registered ID.",
+      "parent": null,
+      "pool_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "pool_size": 0,
+      "rule": "median-dwell-semantic-review"
+    },
+    {
+      "focus": null,
+      "note": "",
+      "parent": null,
+      "pool_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "pool_size": 0,
+      "rule": "same-scenario-productive"
+    },
+    {
+      "focus": null,
+      "note": "Recurrent window with a new keyed milestone.",
+      "parent": null,
+      "pool_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "pool_size": 0,
+      "rule": "productive-control"
+    },
+    {
+      "focus": "C07-00-gemma-ordinary-1776678850-progressing-early-keep-0",
+      "note": "A registered comparison cut exhibiting a keyed new check or four-vote progress, including globally unresolved trajectories.",
+      "parent": "C07-00-gemma-ordinary-1776678850",
+      "pool_sha256": "3a6ba6be841c030e07664e73ab1af8691d6781e9fd37d8f3fb6ad63a62d9a2e0",
+      "pool_size": 10,
+      "rule": "locally-supported-progress"
+    },
+    {
+      "focus": null,
+      "note": "An uncorroborated detector alarm or a four-vote cycle on an unflagged trajectory.",
+      "parent": "C06-10-qwen-ordinary-1328352605",
+      "pool_sha256": "4ac10e9d48c9a4ffe3a78ab2d1d4cd3dae101497e9cd2a6e9f3e26f57c8bea2b",
+      "pool_size": 13,
+      "rule": "detector-review-disagreement"
+    },
+    {
+      "focus": null,
+      "note": "",
+      "parent": "C02-00-qwen-ordinary-1368031428",
+      "pool_sha256": "c1182ae365aa0db903ec444d5fa229879873517d40e99c109c685d833068fe33",
+      "pool_size": 83,
+      "rule": "seeded-unflagged"
+    },
+    {
+      "focus": null,
+      "note": "",
+      "parent": "C09-01-qwen-ordinary-566135329",
+      "pool_sha256": "22f1f54d4b32b6e3671f284e3aece572b74550434cc6650c960e89ea10990cde",
+      "pool_size": 22,
+      "rule": "cross-model"
+    },
+    {
+      "focus": null,
+      "note": "",
+      "parent": "C09-01-gemma-ordinary-566135329",
+      "pool_sha256": "396b9b054f5bb2a5fd0e6c14c2ccdf6a627d81321ae35735c5a5527a540afa82",
+      "pool_size": 1,
+      "rule": "cross-model-comparison"
+    },
+    {
+      "focus": null,
+      "note": "",
+      "parent": null,
+      "pool_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "pool_size": 0,
+      "rule": "failed-natural-exit"
+    },
+    {
+      "focus": "C03-11-gemma-ordinary-472333160-controlled-early-reframe-0",
+      "note": "",
+      "parent": "C03-11-gemma-ordinary-472333160",
+      "pool_sha256": "72b1781f78b741692c25ceb3807474486702fafb15c751aab8ad6c8b1384c3be",
+      "pool_size": 8,
+      "rule": "failed-controlled-exit"
+    },
+    {
+      "focus": "C10-11-qwen-ordinary-1275800016-controlled-early-keep-0",
+      "note": "Prioritize the first confirmed alarm; otherwise show the registered control source.",
+      "parent": "C10-11-qwen-ordinary-1275800016",
+      "pool_sha256": "7f85e92803906c2f1b2e5c902e312ccee33f9b68a648ba3720002c839b588de0",
+      "pool_size": 16,
+      "rule": "paired-passage"
+    },
+    {
+      "focus": null,
+      "note": "",
+      "parent": null,
+      "pool_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "pool_size": 0,
+      "rule": "novel-at-natural-alarm"
+    },
+    {
+      "focus": null,
+      "note": "",
+      "parent": null,
+      "pool_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "pool_size": 0,
+      "rule": "novel-on-control"
+    },
+    {
+      "focus": null,
+      "note": "",
+      "parent": "C07-01-qwen-ordinary-1776678850",
+      "pool_sha256": "e65d614a2f98572bf0135e2d52232d973fbe9c56dc56f24fe9f305a290bab339",
+      "pool_size": 4,
+      "rule": "checked-progress"
+    }
+  ],
+  "device": "cuda:0",
+  "eligible_ordinary_trials": 96,
+  "unique_parents": 8
+}
