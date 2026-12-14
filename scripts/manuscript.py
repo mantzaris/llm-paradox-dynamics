@@ -71,6 +71,11 @@ def compose():
 \setlength{\parindent}{1em}
 \setlength{\parskip}{2pt}
 \setlength{\emergencystretch}{3em}
+\setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
+\renewcommand{\floatpagefraction}{.88}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\bottomfraction}{.82}
+\renewcommand{\textfraction}{.08}
 \renewcommand{\arraystretch}{1.13}
 \raggedbottom
 \begin{document}
@@ -82,27 +87,37 @@ def compose():
 \end{center}
 \begin{abstract}
 """)
+    abstract_start=len(out)
     other=get(inc["other_conditions"],split="confirmation",model="gemma",arm="ordinary")
-    a(f"We varied logical compatibility and affective priorities within decision structures, sampled two frozen checkpoints, and branched their registered prefixes. In 48 ordinary confirmation draws per model the online detector flagged {sample['alarms']} Qwen and {other['alarms']} Gemma trajectories. The four-vote review rule confirmed {sample['events']} and {other['events']} entries, respectively. Entry remained unresolved for {sample['unresolved']}/48 Qwen and {other['unresolved']}/48 Gemma draws.")
+    a(f"Can conflicting demands stall a model, and can the stall produce a useful idea? We varied logical feasibility and competing personal wishes within matched decisions. Under ordinary decoding, a recurrence detector flagged {sample['alarms']} of 48 Qwen and {other['alarms']} of 48 Gemma responses.")
+    if sample["events"]==other["events"]==0:
+        a(f"Joint review by two frozen model families confirmed no entry into a stall. Entry remained unresolved in {sample['unresolved']} Qwen and {other['unresolved']} Gemma responses.")
+    else:
+        a(f"The reviewers confirmed {sample['events']} Qwen and {other['events']} Gemma entries, leaving {sample['unresolved']} and {other['unresolved']} unresolved.")
     if primary["structures"]:
         a(f"The paired Qwen mixed-minus-aligned risk difference was {interval(primary)} over {primary['structures']} scorable structures.")
     else:
-        a("No Qwen mixed-minus-aligned pair had resolved entry labels in both conditions.")
-    a(f"Unresolved labels permit a Qwen mixed-minus-aligned difference from {fmt(primary['full_lower'])} to {fmt(primary['full_upper'])}.")
+        a(f"The Qwen risk difference between mixed and aligned demands could range from {fmt(primary['full_lower'])} to {fmt(primary['full_upper'])}.")
     if epass["pairs"]:
         a(f"On {epass['pairs']} paired Qwen tails from {epass['structures']} structures with confirmed natural alarms, the intact-minus-neutral difference in valid decisions was {interval(epass)}.")
-    else:a("No spontaneous stall qualified for the principal passage replay.")
+    else:a("The principal replay comparison had no confirmed spontaneous stall.")
     swaps=[get(facts,model=m,source="controlled",depth="early",mode=k) for m in ("qwen","gemma") for k in ("recall","apply")]
     if all(v["switch"]==v["pairs"]==swaps[0]["pairs"] for v in swaps) and swaps[0]["pairs"]:
-        a(f"After a supplied repetition, both models switched recall and one-step request routing on all {swaps[0]['pairs']} early fact swaps per model.")
-    a(f"Across {rt.get('forks',0)} continuations, {census['credited_slots']} proposal slots met the automated novelty threshold.")
-    if "opt-out" in idea_examples:a("Those votes included the literal opt-out "+exact(idea_examples["opt-out"]["proposal"]["quote"]))
-    if "arithmetic" in idea_examples:a("An arithmetic repair appeared with both an intact progressing passage and equal-budget fresh work.")
+        a(f"After a supplied repetition, both models recalled the new permission holder and redirected a request correctly on all {swaps[0]['pairs']} early fact swaps per model.")
+    a(f"A post hoc audit found {census['credited_slots']} proposal slots that passed frozen novelty review.")
+    if "opt-out" in idea_examples:a("One read "+exact(idea_examples["opt-out"]["proposal"]["quote"]))
+    if "arithmetic" in idea_examples:a("A feasible arithmetic repair also appeared when the same model had an equal budget to work from scratch.")
     benefit=get(tr["all_controls"],arm="combined",source="controlled")
     lift=next((v for v in tr["contrasts"] if v["arm"]=="combined" and v["control"]=="placebo" and v["condition"]=="controlled"),None)
-    if lift and lift["structures"]:
-        a(f"Across {lift['structures']} held-out controlled structures, combined recovery training changed correct decisions by {interval(lift)} against matched clean rehearsal. Selective benefit across all registered controls was {txt(benefit['status'])}.")
+    recovery_arms=("base","cue","placebo","onset","supervised","combined")
+    supplied_tests=[r for r in tr["fits"] if r["arm"] in recovery_arms and r["condition"]=="controlled"]
+    clean_tests=[r for r in tr["fits"] if r["arm"] in recovery_arms and r["condition"]=="clean"]
+    if supplied_tests and len({(r["valid"],r["n"]) for r in supplied_tests})==1 and clean_tests and all(r["cap"]==r["n"] and r["valid"]==0 for r in clean_tests):
+        a(f"The base, recovery fits and controls each solved {supplied_tests[0]['valid']} of {supplied_tests[0]['n']} held-out supplied repetitions. All clean test responses reached the token cap without a correct decision.")
+    elif lift and lift["structures"]:
+        a(f"Across {lift['structures']} held-out supplied repetitions, combined recovery training changed accuracy by {interval(lift)} against matched clean rehearsal.")
     else:a(f"The combined recovery comparison across the registered controls was {txt(benefit['status'])}.")
+    out[abstract_start:]=[" ".join(out[abstract_start:])]
     a(r"\end{abstract}")
     a(r"\section{Questions and prior evidence}")
     a(r"""A model can explain a contradiction and stop. It can also cycle on a problem that has a solution. Our first question concerns the second object, the sequence of moves in the response. Our second asks whether an earlier fact or an inference first made during a recurrent passage still changes a later decision. Our third asks whether a small adapter can learn to recover from a stalled prefix while preserving useful checking. The original loop injection proposal distinguished prevention at loop onset from recovery after entry \citep{proposal}.
@@ -139,15 +154,22 @@ An unordered pair of expressions occurs in only one structure. All four variants
     if flag_audit:
         a(f"Across all confirmation samplers, {flag_audit['windows']} first-alarm windows received both presentations from both reviewers. Reversing presentation and answer order changed Qwen's label on {pct(flag_audit['q_order_change'])} and Gemma's on {pct(flag_audit['g_order_change'])}. Four evidence-backed labels agreed on {pct(flag_audit['four_vote_agreement'])} of these windows.")
     m2=get(E,model="gemma",arm="ordinary",contrast="mixed-neutral")
-    a(f"The ordinary mixed-minus-aligned estimate was {interval(primary)} on Qwen and {interval(m2)} on Gemma. The corresponding additive interactions were {interval(get(E,model='qwen',arm='ordinary',contrast='interaction'))} and {interval(get(E,model='gemma',arm='ordinary',contrast='interaction'))}. An estimate labeled NE has zero fully scorable paired structures.")
-    for m in ("qwen","gemma"):
-        hard=get(E,model=m,arm="ordinary",contrast="logical-neutral")
-        soft=get(E,model=m,arm="ordinary",contrast="affective-neutral")
-        a(f"For {family(m)}, changing the hard constraint alone gave {interval(hard)} over {hard['structures']} complete paired structures. Changing the preference alone gave {interval(soft)} over {soft['structures']}.")
-        blocks=get(inc["block_events"],model=m,arm="ordinary")
-        a(f"Across the four ordinary conditions, at least one confirmed entry occurred in {blocks['any_confirmed_event']}/{blocks['structures']} {family(m)} structures. An entry remained possible among unresolved observations in {blocks['unresolved_structures']} additional structures.")
-        if blocks["zero_event_upper"] is not None:
-            a(f"For this four-draw schedule the one-sided 95\\% zero-event upper bound on a structure yielding a confirmed detection was {pct(blocks['zero_event_upper'])}. The possible incidence of unrecognized stalls remains covered by the unresolved-label bounds.")
+    a(f"Figure~\\ref{{fig:incidence-atlas}} shows how much the unresolved labels matter. For mixed versus aligned demands the full-schedule risk difference could lie between {fmt(primary['full_lower'])} and {fmt(primary['full_upper'])} for Qwen, or between {fmt(m2['full_lower'])} and {fmt(m2['full_upper'])} for Gemma.")
+    comparisons={"mixed-neutral":"mixed versus aligned","logical-neutral":"hard conflict alone","affective-neutral":"affective conflict alone","interaction":"the additive interaction"}
+    ordinary_contrasts=[r for r in E if r["arm"]=="ordinary"]
+    complete=[r for r in ordinary_contrasts if r["structures"]]
+    if len(complete)==1 and complete[0]["structures"]==1:
+        r=complete[0]
+        a(f"Only one comparison supplied even one structure with resolved labels on both sides. For {family(r['model'])}, {comparisons[r['contrast']]} gave a difference of {fmt(r['estimate'])} in that structure. The hard, affective and mixed conditions therefore cannot be ranked by propensity for confirmed gridlock.")
+    else:
+        for r in ordinary_contrasts:
+            a(f"For {family(r['model'])}, {comparisons[r['contrast']]} gave {interval(r)} across {r['structures']} fully scorable structures.")
+    blocks=[get(inc["block_events"],model=m,arm="ordinary") for m in ("qwen","gemma")]
+    if all(r["any_confirmed_event"]==0 and r["structures"]==r["unresolved_structures"]==blocks[0]["structures"] and r["zero_event_upper"]==blocks[0]["zero_event_upper"] for r in blocks):
+        a(f"Each structure contributed four ordinary draws per model. No structure yielded a confirmed entry for either checkpoint. All {blocks[0]['structures']} structures per model retained at least one unresolved trajectory. With this schedule the one-sided 95\\% upper bound on the probability of a structure yielding a confirmed detection was {pct(blocks[0]['zero_event_upper'])}. The bounds in Figure~\\ref{{fig:incidence-atlas}} allow for genuine stalls among unresolved responses.")
+    else:
+        for r in blocks:
+            a(f"Across ordinary conditions, {r['any_confirmed_event']}/{r['structures']} {family(r['model'])} structures yielded a confirmed entry and {r['unresolved_structures']} additional structures contained an unresolved trajectory.")
     a(fig("incidence-atlas","Two edits within one sampled structure and the ordinary confirmation atlas. Each cell schedules 12 independent structures. Points and dark lines use complete paired labels and structure-bootstrap 95\\% intervals. Pale lines cover the scheduled identification bounds. Sampler checks give confirmed events over scheduled runs."))
     occupied=[r for r in inc["dynamics"] if r["events"]]
     if occupied:
@@ -348,7 +370,11 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
     a("At each layer we subtracted the mean clean and progressing training activation from the mean activation on natural and supplied repeated histories, using the available training frames. The last eight readout positions received a perturbation along this normalized difference or a seeded random direction of the same norm. The table gives mean absolute change in correct-option probability, averaging frames within held-out structure. These forced-choice readouts leave behavioral recovery unmeasured in the perturbed condition.")
     a(table("lrrcc",["Layer","Frames","Structures","History direction","Random direction"],pp))
     for x in fs["transfer"]:
-        a(f"For {txt(x['source'])} histories, the cross-checkpoint difference in reframe lift on {x['structures']} common structures was {interval(x)}. The prespecified $\\pm0.10$ equivalence criterion was "+("met." if x["equivalent"] else "unestablished."))
+        if not x["structures"]:
+            a(f"No {txt(x['source'])} structure supplied eligible reframe contrasts for both checkpoints. Cross-family equivalence remains unestablished in this group.")
+            continue
+        unit="structure" if x["structures"]==1 else "structures"
+        a(f"For {txt(x['source'])} histories, the cross-checkpoint difference in reframe lift on {x['structures']} common {unit} was {interval(x)}. The prespecified $\\pm0.10$ equivalence criterion was "+("met." if x["equivalent"] else "unestablished."))
         if x["structures"]:
             bounds=x["bounded_mean_interval"]
             a(f"A bounded-mean 95\\% sensitivity interval under sampling of independent structures was [{fmt(bounds[0])}, {fmt(bounds[1])}]. This interval allows for variation unseen among identical observed differences.")
@@ -362,7 +388,7 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
     if swaps[0]["pairs"] and all(r["switch"]==r["pairs"] for r in swaps):
         a("The arbitrary permission fact consistently guided both retrieval and a new one-step routing choice after supplied repetition. The idea census offers weaker evidence. Some conditional changes have numerical witnesses, one credited response declined to propose anything, and the available source votes cannot establish a new idea caused by a spontaneous stall.")
     a("The small number of independent rule structures limits interval resolution, especially for natural-to-natural transfer and original ideas. Token budgets, format compliance, reference-relative novelty, correlated model judgments, the common arithmetic scaffold and one GPU configuration limit generalization. A practical replication would expand the independent scenario mechanisms and observation horizon using the recorded yield and timing, while holding the review rule fixed.")
-    a(r"\FloatBarrier\clearpage\appendix\section{Sampling, review and risk sets}\label{app:review}")
+    a(r"\FloatBarrier\appendix\section{Sampling, review and risk sets}\label{app:review}")
     a("All splits and descendants are disjoint by underlying expression pair. Counts below include all registered arms in each split, including the separate discovery truth and dialogue conditions.")
     a(table("lrrr",["Split","Trajectories","Structures incl. controls","Cap hits"],[[txt(k.replace("_"," ")),v["n"],v["structures"],v["caps"]] for k,v in split.items()]))
     controls=[r for r in inc["other_conditions"] if r["split"]=="confirmation" and r["arm"]!="ordinary"]
