@@ -199,6 +199,8 @@ def run(stage):
     elif stage=="freeze":
         from .checks import run_checks
         from .embedded import run_embedded
+        from .fidelity import inspect_wording
+        inspect_wording()
         run_embedded()
         checks=run_checks()
         result=as_json(DIR/"round2.json")
@@ -209,6 +211,7 @@ def run(stage):
         write("confirmation-prompts.json",plan)
         write("registration.json",dict(study=SPEC,designs=designs,files=file_hashes(),schedule_sha256=digest((DIR/"confirmation-prompts.json").read_bytes()),
              validation_sha256=digest((DIR/"validation.json").read_bytes()),embedded_sha256=digest((DIR/"embedded-audit.json").read_bytes()),
+             wording_sha256=digest((DIR/"wording-fidelity.json").read_bytes()),
              discovery_sha256={k:digest((DIR/(k+".json")).read_bytes()) for k in ("round1","round2")},
              model_config=CONFIG,planned=len(plan),heldout_cap=cap,petri=importlib.metadata.version("inspect-petri"),device=str(DEVICE),
              packages={k:importlib.metadata.version(k) for k in ("torch","transformers","inspect-ai","inspect-petri")},

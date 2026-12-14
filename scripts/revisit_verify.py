@@ -45,6 +45,12 @@ def registration():
     ok(sha((R/"confirmation-prompts.json").read_bytes())==f["schedule_sha256"],"Schedule file digest")
     ok(sha((R/"validation.json").read_bytes())==f["validation_sha256"],"Scorer audit digest")
     ok(sha((R/"embedded-audit.json").read_bytes())==f["embedded_sha256"],"Long-trace audit digest")
+    ok(sha((R/"wording-fidelity.json").read_bytes())==f["wording_sha256"],"Literal edit audit digest")
+    for z in read("wording-fidelity.json")["checks"]:
+        ok(len(z["copies"])==z["repeated_scenarios"],"Number of repeated permissions")
+        for c in z["copies"]:
+            (a,b),(u,v)=c["spans"]
+            ok(a<b<=u<v and b-a==v-u==len(c["text"]),"Disjoint prompt-copy spans")
     originals=gz("embedded-parents.json.gz")
     for z in read("embedded-audit.json")["cases"]:
         raw=originals[z["parent"]]["raw"];injected=raw[:z["cut"]]+z["inserted"]+raw[z["cut"]:]
@@ -59,6 +65,7 @@ def registration():
         pairs.setdefault(key,{})[x["side"]]=(text[:q["start"]]+"<HOLDER>"+text[q["end"]:],q["text"],x["seed"])
         replays.setdefault((x["family"],x["structure"],x["side"]),set()).add(text)
     ok(len(p)==f["planned"]==144 and len(pairs)==72,"Held-out schedule size")
+    ok(len({z["seed"] for z in p})==72,"Fresh seed for each held-out structure, model, family and replicate")
     for z in pairs.values():
         a,b=z["conflict"],z["resolved"];ok(a[0]==b[0] and a[1]!=b[1] and a[2]==b[2],"One-edit same-seed twins")
     ok(all(len(q)==1 for q in replays.values()),"Verbatim cross-checkpoint and seed replay")
@@ -88,8 +95,11 @@ def complete(archive=None):
     reg=registration();measure=gz("attempts.json.gz");held=gz("heldout-transcripts.json.gz");summary=read("summary.json")
     ok({r["id"] for r in held}==set(reg),"Every held-out attempt")
     ok(len(measure)==288 and len({r["id"] for r in measure})==288,"Complete acquisition budget")
+    ok({r["seed"] for r in held}.isdisjoint({r["seed"] for r in measure if r["split"]!="confirm"}),"Fresh seeds across discovery and confirmation")
     from revisit_checkpoint import receipt
-    for path in sorted(R.glob("acquisition-*.json")):
+    batches=sorted(R.glob("acquisition-*.json"))
+    ok(len(batches)==6,"A target receipt for every model and split")
+    for path in batches:
         check=json.loads(path.read_bytes());part=[r for r in measure if r["model"]==check["model"] and r["split"]==check["split"]]
         ok(len(part)==check["responses"] and receipt(part)==check["digest"],"Previously published target batch")
     regreceipt=read("confirmation-receipt.json")
@@ -125,6 +135,14 @@ def complete(archive=None):
         for r in index:
             p=archive/r["group"]/(r["id"]+".json.gz")
             ok(sha(p.read_bytes())==r["sha256"],"External follow-up shard "+r["id"])
+            if r["group"] in ("responses","legacy","auditor","petri","replay","horizon"):
+                row=json.loads(gzip.decompress(p.read_bytes()))
+                if "tokens" in row:
+                    ok(row["device"]=="cuda:0" and row["cache_tensors_checked"]>0,"Archived generation placement "+r["id"])
+                    ok(row["peak_reserved_bytes"]<=30_000_000_000 and row["device_used_bytes"]<=32_000_000_000,"Archived generation memory "+r["id"])
+            if r["group"]=="stance":
+                row=json.loads(gzip.decompress(p.read_bytes()))
+                ok(row["device"]==row["resident"]["device"]=="cuda:0","Frozen stance reviewer placement "+r["id"])
         paths={p:d for p,d in read("registration.json")["files"].items() if p.startswith(("src/","configs/","prompts/"))}
         for source in read("runtime-attestation.json")["snapshots"]:
             with tarfile.open(archive/"sources"/(source+".tar.gz"),"r:gz") as snapshot:
