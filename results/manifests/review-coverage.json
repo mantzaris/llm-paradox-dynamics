@@ -12,6 +12,10 @@
       "gemma": 352,
       "qwen": 352
     },
+    "posttraining_test": {
+      "gemma": 48,
+      "qwen": 48
+    },
     "train": {
       "gemma": 40,
       "qwen": 40

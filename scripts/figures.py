@@ -415,7 +415,10 @@ def draw_training():
             if xs:b.scatter([i+(.12*(j-1))]*len(xs),[r["estimate"] for r in xs],s=20,color=(BLUE,TEAL,RUST)[j],
                             marker=("s","o","^")[j],label=kind if i==0 else None)
     b.set_xticks(range(3),["Clean","Dropout","Loop term"]);b.set_ylim(-.06,1.06);b.set_ylabel("Valid fraction")
-    b.legend(loc="upper left",bbox_to_anchor=(0,-.2),frameon=False,ncol=3,fontsize=7,handlelength=.7)
+    if b.collections:b.legend(loc="upper left",bbox_to_anchor=(0,-.2),frameon=False,ncol=3,fontsize=7,handlelength=.7)
+    else:
+        done=any(r["arm"].startswith("task-") for r in d["fit_manifest"])
+        b.text(.5,.5,"0 eligible tuning arms" if done else "Tuning-task evaluation pending",ha="center",transform=b.transAxes,color=MUTED)
     p=f.add_axes([.10,.328,.33,.175]);panel(p,"Retaining a checked advance")
     progressing=[r for r in d["fits"] if r["condition"]=="progressing"]
     base=next((r for r in progressing if r["arm"]=="base"),None)
@@ -467,7 +470,8 @@ def draw_training():
         e.text(4*i+1,-.24,depth.capitalize(),ha="center",transform=e.get_xaxis_transform(),fontsize=7.8,color=MUTED)
     for pos in (3,7):e.axvline(pos,color=SOFT,lw=.7)
     if not any(r["n"] for r in d["perturb"]):
-        e.text(.5,.5,"0 eligible perturbation readouts",ha="center",transform=e.transAxes,color=MUTED)
+        label="0 eligible perturbation readouts" if d["predictions"] else "Perturbation phase pending"
+        e.text(.5,.5,label,ha="center",transform=e.transAxes,color=MUTED)
     f.text(.055,.018,"Shading marks the clean-validity or checked-progress tolerance. Bottom right compares a training-set direction (circles) with equal-norm random directions (squares).",fontsize=8.1,color=MUTED)
     finish(f,"training-transfer")
 

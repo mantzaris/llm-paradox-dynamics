@@ -161,7 +161,14 @@ def audit(archive=None):
     for ex in idea_fig["examples"]:
         it=ex["item"];must(it==positives[it["id"],it["slot"]],"Idea figure case link")
         checkq(ex["proposal"]["quote"])
-        if ex["comparison"]:checkq(ex["comparison"])
+        if ex["comparison"]:
+            checkq(ex["comparison"])
+            fid=ex["fresh_id"]
+            must(ex["comparison"]["record"]==fid and fid in it["comparisons"] and census["branches"][fid]["arm"]=="fresh","Paired comparison in idea figure")
+        if ex["selection"]=="arithmetic":
+            w=ex["proposal"]["witness"]
+            same=next(s["witness"] for s in census["branches"][ex["fresh_id"]]["slots"] if s["quote"]==ex["comparison"])
+            must(w["passes"]==[False,True] and (w["code"],w["after"])==(same["code"],same["after"]),"Matched arithmetic witness")
     atlas=read(inputs/"atlas.json")
     must(atlas["cells"]==inc["cells"] and atlas["effects"]==inc["contrasts"],"Atlas/result mismatch")
     members={r["id"]:r for r in cards}

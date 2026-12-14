@@ -55,5 +55,28 @@
     "unit": "generated branch response",
     "verified_index_sha256": "da48f4465b304fe9a864d85f04709e7c53b38b262aeef96580dfd75fe230e820",
     "verified_shards": 416
+  },
+  "heldout-batch": {
+    "arms": [
+      [
+        "base",
+        0
+      ],
+      [
+        "cue",
+        0
+      ],
+      [
+        "combined",
+        17
+      ]
+    ],
+    "completed": 90,
+    "frames": 30,
+    "next": "finish all fit seeds and both frozen reviewers on the common test frames",
+    "phase": 5,
+    "unit": "held-out continuation",
+    "verified_index_sha256": "4fd23e88af62e9c2c53393ee477ade141f0c78af9ae6fd4456cb65e2b99ec70c",
+    "verified_shards": 312
   }
 }

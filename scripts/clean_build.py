@@ -25,9 +25,16 @@ def main():
               "results/manifests/phase-ledger.json","results/manifests/archive-index.csv.gz","configs/frozen.json",
               "results/manifests/runtime-sources.json.gz","results/manifests/confirmation-schedule.json",
               "results/metrics/trials.csv","results/metrics/forks.csv","results/metrics/evaluations.csv",
-              "scripts/restore_source.py","scripts/run_stage.py","requirements-build.txt","requirements-gpu.txt"}
+              "scripts/restore_source.py","scripts/run_stage.py","requirements-build.txt","requirements-gpu.txt",
+              "results/cases/credited-proposals.json","results/manifests/workload-times.json",
+              "results/metrics/incidence.json","results/metrics/fork-summary.json","results/metrics/training.json",
+              "results/metrics/representation.json","results/metrics/cost-and-coverage.json"}
     required.update("figures/"+n+".pdf" for n in ("incidence-atlas","trace-anatomy","exit-routes","passage-value","fact-swap","idea-origins","training-transfer","review-calibration","pilot-monitor"))
     if required-tracked:raise ValueError(f"Missing required tracked artifacts {sorted(required-tracked)}")
+    important=sorted(p for p in tracked if p in required or p.startswith(("src/","scripts/","tests/","configs/","prompts/","figures/","results/")))
+    ignored=subprocess.run(["git","check-ignore","--no-index","-z","--stdin"],cwd=ROOT,
+                          input=b"\0".join(p.encode() for p in important)+b"\0",capture_output=True)
+    if ignored.returncode!=1:raise ValueError("Ignored required artifacts or Git failure: "+repr(ignored.stdout+ignored.stderr))
     gate=json.loads((ROOT/"results/manifests/confirmation-gate.json").read_bytes())
     for base in gate["source_bases"]:
         subprocess.run(["git","merge-base","--is-ancestor",base,commit],cwd=ROOT,check=True)

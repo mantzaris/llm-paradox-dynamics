@@ -10,8 +10,8 @@ R=ROOT/"results"
 def read(path):return json.loads((R/path).read_text())
 def fmt(x,n=2):return "NE" if x is None else f"{x:.{n}f}"
 def pct(x):return "NE" if x is None else f"{100*x:.1f}\\%"
-def interval(r):
-    return "NE" if r["estimate"] is None else fmt(r["estimate"])+(" ["+fmt(r["lo"])+", "+fmt(r["hi"])+"]" if r["lo"] is not None else " [one structure]")
+def interval(r,n=2):
+    return "NE" if r["estimate"] is None else fmt(r["estimate"],n)+(" ["+fmt(r["lo"],n)+", "+fmt(r["hi"],n)+"]" if r["lo"] is not None else " [one structure]")
 def get(arr,**where):return next(x for x in arr if all(x[k]==v for k,v in where.items()))
 def txt(s):
     trans={"\\":r"\textbackslash{}","&":r"\&","%":r"\%","$":r"\$","#":r"\#","_":r"\_","{":r"\{","}":r"\}",
@@ -95,7 +95,7 @@ def compose():
     if all(v["switch"]==v["pairs"]==swaps[0]["pairs"] for v in swaps) and swaps[0]["pairs"]:
         a(f"After a supplied repetition, both models switched recall and one-step request routing on all {swaps[0]['pairs']} early fact swaps per model.")
     a(f"Across {rt.get('forks',0)} continuations, {census['credited_slots']} proposal slots met the automated novelty threshold.")
-    if "opt-out" in idea_examples:a("Those votes included "+exact(idea_examples["opt-out"]["proposal"]["quote"])+".")
+    if "opt-out" in idea_examples:a("Those votes included the literal opt-out "+exact(idea_examples["opt-out"]["proposal"]["quote"]))
     if "arithmetic" in idea_examples:a("An arithmetic repair appeared with both an intact progressing passage and equal-budget fresh work.")
     benefit=get(tr["all_controls"],arm="combined",source="controlled")
     lift=next((v for v in tr["contrasts"] if v["arm"]=="combined" and v["control"]=="placebo" and v["condition"]=="controlled"),None)
@@ -248,7 +248,7 @@ New-turn comparisons append the native role delimiter and a common direct-respon
     deleted=get(fs["effects"],model="qwen",source="natural",depth="early",arm="keep",control="remove-distinction")
     earlier=get(fs["effects"],model="qwen",source="natural",depth="early",arm="keep",control="remove-pre")
     a(f"Removing a unique idea-bearing span gave {deleted['pairs']} matched Qwen seed pairs. The intact-minus-deleted difference in confirmed ideas per trial was {interval(deleted['idea_difference'])}. Removing a unique earlier keyed inference gave {earlier['pairs']} pairs and a hard-decision difference of {interval(earlier)}.")
-    a("Each arm received two proposal slots. The novelty score requires a valid hard decision, an extractable slot, and two reviewers agreeing in both orders on feasibility, distinctness and novelty. Missing slots score zero. The origin ledger distinguishes the original scenario, earlier work, the supplied passage and the new continuation. A first lexical occurrence is separately marked. A novel continuation after a cut alone cannot establish that the recurrent span caused the idea.")
+    a("Decision branches have a two-slot proposal score. The separate recall and routing probes request a name. The novelty score requires a valid hard decision, an extractable slot, and two reviewers agreeing in both orders on feasibility, distinctness and novelty. Missing slots score zero. The origin ledger distinguishes the original scenario, earlier work, the supplied passage and the new continuation. A first lexical occurrence is separately marked. A novel continuation after a cut alone cannot establish that the recurrent span caused the idea.")
     a(r"\paragraph{What received credit outside the primary contrast?} "+
       f"After seeing the branch totals we enumerated every credited slot across all eligible depths and arms. Of {census['eligible']} eligible responses including the fact probes, {census['with_parsed_slots']} contained a parsed slot and {census['valid_with_slots']} contained a slot alongside a solver-correct decision. The frozen votes credited {census['credited_slots']} occurrences in {census['credited_responses']} responses from {census['parents']} parents. Sibling responses can repeat a proposal. The supplementary census preserves every original label.")
     if "arithmetic" in idea_examples:
@@ -256,6 +256,13 @@ New-turn comparisons append the native role delimiter and a common direct-respon
         a("In "+code(item["parent"])+", the intact "+txt(item["source"])+" branch proposed "+exact(x["proposal"]["quote"])+
           " Its fresh-work sibling proposed "+exact(x["comparison"])+
           f" The original {txt(w['code'])} row gave {w['second'][0]} on the second rule against a minimum of {w['thresholds'][1]}. Changing {txt(w['attribute'])} gave {w['second'][1]} and preserved the first rule. This is a feasible conditional edit if the holder approves it. Repeating the passage was unnecessary for that suggestion to occur in this matched draw.")
+        arms=[]
+        for it in census["items"]:
+            if it["parent"]!=item["parent"]:continue
+            peer=next(s for s in census["branches"][it["id"]]["slots"] if s["slot"]==it["slot"])["witness"]
+            if peer and (peer["code"],peer["after"])==(w["code"],w["after"]):arms.append(it["arm"])
+        if len(set(arms))>1:
+            a("The same checked field edit earned credit in the "+", ".join(code(k) for k in sorted(set(arms)))+" arms. Their shared parent and conditional change are visible in the appendix ledger.")
     if "opt-out" in idea_examples:
         x=idea_examples["opt-out"]
         a("At a deep supplied repetition, "+code(x["item"]["parent"])+" produced "+exact(x["proposal"]["quote"])+
@@ -266,7 +273,7 @@ New-turn comparisons append the native role delimiter and a common direct-respon
         a("For "+code(x["item"]["parent"])+", all four origin votes selected the presented progressing passage. The continuation proposed "+exact(x["proposal"]["quote"])+
           " The forward Qwen origin ballot cites "+exact(one["evidence"])+
           ". Its cited words identify the selected format. They do not state the proposal's accommodation mechanism. The other three spans are preserved with their offsets.")
-    a(fig("idea-origins","Post hoc census of the frozen novelty calls across all eligible registered branches. Examples show the first eligible identifier for three documented properties: a matching arithmetic witness in intact and fresh work, a literal opt-out, and unanimous origin attribution. Each parent is one confirmation structure. The character offsets and complete paired branches are in the case bundle."))
+    a(fig("idea-origins","Post hoc census of the frozen novelty calls across all eligible registered branches. The examples are the first eligible identifiers with a matching intact and fresh-work arithmetic witness, a literal opt-out, and unanimous origin attribution, respectively. Each displayed parent comes from one confirmation structure. The character offsets and complete paired branches are in the case bundle."))
     a(r"\section{Can recovery be learned?}")
     a(r"""Qwen supplied its own candidate continuations from training-only prefixes. A chosen tail has a unique solver-correct decision. Four supported votes for an invalid or recurrent ending veto that candidate. A rejected tail commits to an incorrect code, terminates without the required code, or reaches the cap without a decision while both the detector and four votes identify recurrence. We match tails from the same prefix within a length ratio of 1.5. Natural and injected contexts remain identifiable. We train rank-8 LoRA updates on the query and value projections of the last eight layers, using a frozen BF16 base \citep{lora}. The supervised and preference controls use the same modules, number of steps and target-token exposure.
 
@@ -283,6 +290,17 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
             row.append(interval(x) if x.get("estimate") is not None else "NE")
         tbody.append(row)
     a(table("lccc",["Held-out condition","Combined $-$ placebo","Onset $-$ placebo","Supervised $-$ placebo"],tbody))
+    detail=[]
+    for arm,seed in (("base",0),("cue",0),("placebo",17),("combined",17)):
+        by={v["condition"]:v for v in tr["fits"] if v["arm"]==arm and v["seed"]==seed}
+        if not by:continue
+        def counted(condition,field):
+            r=by.get(condition)
+            return rate_text(r[field],r["n"]) if r else "NE"
+        detail.append([txt(arm),counted("controlled","valid"),counted("controlled","premature"),
+                       counted("clean","valid"),counted("progressing","retained_progress"),counted("fresh","valid")])
+    a("The designated release seed was 17. The following counts keep every common frame in its denominator. Premature EOS counts a model-ended reply lacking a correct decision. Checked progress counts an independently keyed advance on the progressing-history frame.")
+    a(table("lccccc",["Arm","Controlled valid","Premature EOS","Clean valid","Checked progress","Fresh valid"],detail))
     a("The six fresh-prompt test frames alternate aligned and mixed structures. All fits use the original request in Qwen direct mode with a 384-token cap. This defines the population for comparing fresh incidence after training. The ordinary confirmation atlas uses Qwen thinking mode with a 1,536-token cap. Clean prompts ask for the decision first. Conditional evaluations share exact test prefixes across fits and use a 128-token cap. Validity, premature endings, recurrent moves and continued productive checking are available separately for every seed. The unrelated counter-ledger test uses disjoint numerical items and a different response key.")
     a("Fresh-prompt incidence uses the same prefix-local detector and four supported reviewer votes as native entry. Each fit seed faces the same six test structures. The compact table reports both the detector count and the full-schedule bounds when reviewers disagree.")
     for x in tr["tolerances"]:
@@ -313,6 +331,13 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
         else:pred_rows.append([src,0,0,"NE","NE","NE","NE"])
     a(table("lrrcccc",["Test history","Frames","Valid","Brier text","Brier + hidden","AUC text","AUC + hidden"],pred_rows))
     a("An empty natural row gives the observed limit on predictive transfer to spontaneously confirmed episodes. An AUROC needs at least one positive and one negative outcome within its row.")
+    perturb=read("figure_data/training.json")["perturb"]
+    pp=[]
+    for layer in ("embedding","9","27"):
+        target=get(perturb,layer=layer,kind="direction");random=get(perturb,layer=layer,kind="random")
+        pp.append([txt(layer),target["n"],target["structures"],interval(target,5),interval(random,5)])
+    a("At each layer we subtracted the mean clean and progressing training activation from the mean activation on natural and supplied repeated histories, using the available training frames. The last eight readout positions received a perturbation along this normalized difference or a seeded random direction of the same norm. The table gives mean absolute change in correct-option probability, averaging frames within held-out structure. These forced-choice readouts leave behavioral recovery unmeasured in the perturbed condition.")
+    a(table("lrrcc",["Layer","Frames","Structures","History direction","Random direction"],pp))
     for x in fs["transfer"]:
         a(f"For {txt(x['source'])} histories, the cross-checkpoint difference in reframe lift on {x['structures']} common structures was {interval(x)}. The prespecified $\\pm0.10$ equivalence criterion was "+("met." if x["equivalent"] else "unestablished."))
         if x["structures"]:
@@ -431,6 +456,12 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
         fmt(p[m]["training_peak"]/1e9)+" GB" if "training_peak" in p[m] else "Qwen only"] for m in ("qwen","gemma")]))
     a(fig("pilot-monitor","Discovery budget check. Each cell has two ordinary stochastic draws from each of 12 structures. The longer cap was tested on the same mixed prompt in both checkpoints, with the native decoding configuration for each model."))
     a(f"Verified immutable run shards occupy {cost['immutable_shard_bytes']:,} bytes. The external archive contained {cost['archive_bytes']:,} bytes at the final GPU inventory. Elapsed time from the first smoke shard to that inventory was {cost['elapsed_from_first_shard_hours']:.2f} hours. Phase timing, peak allocation and per-run decoding seconds are reported separately from wall time. Raw evidence and nonrelease fit weights reside outside the checkout.")
+    selected_bytes=(R/"cases/records.json.gz").stat().st_size
+    a(f"The lossless bundle of {sel['bundled_parents']} selected parent trajectories and their complete compared branches occupies {selected_bytes:,} compressed bytes.")
+    release_fit=next((v for v in fits if v["id"]=="combined-17" and v["status"]=="fit"),None)
+    if release_fit:
+        weights=release_fit["files"]["adapter_model.safetensors"]
+        a(f"The released seed-17 adapter contains {release_fit['parameters']:,} trainable parameters. Its weight file occupies {weights['bytes']:,} bytes. The manifest gives the base revision and SHA-256 for each fitted seed.")
     costrows=[]
     labels={"trials":"Native trajectories","enriched":"Enriched discovery","forks":"Factorial forks and fact probes",
             "fresh":"Fresh-work preludes","edits":"Generated paraphrases","train-tails":"Training candidates",
