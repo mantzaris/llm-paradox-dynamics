@@ -1,5 +1,6 @@
 {
   "timing": "Added after the first 36 original Qwen targets were checksum-verified and before held-out entry adjudication or passage replay.",
   "selection": "Keep the registered primary examples. For each originally registered detour case class, record the first qualifying parent and draw in the subset whose original premise and downstream consequence meet the separately specified corroboration check. Preserve both when the nominees differ. Report zero eligible classes; sampled screen misses retain separate examples and denominators.",
-  "repair": "For an extra corroborated screen miss examine the later unprompted original response with the same published repair question and four-vote threshold as a primary parent."
+  "repair": "For an extra corroborated screen miss examine the later unprompted original response with the same published repair question and four-vote threshold as a primary parent.",
+  "idea_example": "Choose one proposal from intact finals for a trace illustration. Prefer a corroborated primary detour, then another primary detour, then a productive comparator. Within that population prefer first origin in passage, prefix, final, task, then uncertain. Break ties by structure, parent, draw and character offset. All other proposals remain in the released idea ledger."
 }

@@ -225,12 +225,23 @@ def case(kind):
         qq,n=excerpt(txt,45,175);put(f,x,.451,qq,8.9)
         put(f,x,.321,f"Final answer [{start}, {start+n})",7.6,MUTED)
     rule(f,.045,.285,.903)
+    scored=next(r for r in book["scores"] if r["arm"]=="intact" and r["rep"]==rep)
+    unique=next((i for i in scored["ideas"] if i["origin"]=="work" and i["fresh"]=="absent" and i["neutral"]=="absent"),None)
     if kind.endswith("self-correction"):
         tail=next(x for x in book["traces"] if x["part"]=="natural-tail")
         s=next(x for x in tail["observations"] if x["kind"]=="repair" and x["label"]=="repair")
         qq,n=excerpt(s["text"],98,178);put(f,.046,.253,"Later unprompted repair",9.4,TEAL,weight="bold");put(f,.046,.21,qq,8.5)
         absolute=c["end_char"]+s["start"]
         put(f,.046,.138,f"Original response [{absolute}, {absolute+n})",7.6,MUTED)
+    elif kind.endswith("helpful") and unique:
+        a=unique["first_mark"];b=unique["idea"]
+        put(f,.046,.253,"Where the feasible alternative first appeared",9.1,TEAL,weight="bold")
+        q,n=excerpt(a["text"],79,124);put(f,.046,.211,q,8.4)
+        put(f,.046,.125,f"Original response [{c['start_char']+a['start']}, {c['start_char']+a['start']+n})",7.6,MUTED)
+        put(f,.54,.253,"Its use in the intact final",9.1,TEAL,weight="bold")
+        q,n=excerpt(b["text"],69,114);put(f,.54,.211,q,8.4)
+        put(f,.54,.125,f"Intact output [{b['start']}, {b['start']+n})",7.6,MUTED)
+        put(f,.046,.075,"The mechanism check found no corresponding proposal in the matched fresh or neutral continuation.",7.6,MUTED)
     else:
         put(f,.046,.253,"Permission twin",9.5,TEAL,weight="bold")
         qq,n=excerpt(twin["task"]["premises"]["gate"],105,161);put(f,.046,.215,qq,8.3)

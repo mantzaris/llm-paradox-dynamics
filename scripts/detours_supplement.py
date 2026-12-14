@@ -227,6 +227,19 @@ def supported_cases(accepted,scores):
     write("corroborated-detour-cases.json.gz",book)
     return index
 
+def idea_example(scores,accepted):
+    options=[]
+    for r in scores:
+        if r["arm"]!="intact":continue
+        for i in r["ideas"]:
+            source=i["origin"]
+            rank=(0 if r["parent"] in accepted else 1 if r["population"]=="detour" else 2,
+                  ("work","prefix","answer","task","uncertain").index(source),r["structure"],r["parent"],r["rep"],i["idea"]["start"])
+            options.append((rank,r,i))
+    if not options:return None
+    _,r,i=min(options,key=lambda row:row[0])
+    return dict(parent=r["parent"],population=r["population"],rep=r["rep"],arm=r["arm"],corroborated=r["parent"] in accepted,record=i)
+
 def reduce():
     audit=blob("corroboration.json.gz");scores=blob("branch-scores.json.gz");cut=blob("passages.json.gz")
     secondary=supplemental_ledger([r for r in audit["items"] if r["source"]=="unscreened" and r["corroborated_detour"]])
@@ -261,6 +274,7 @@ def reduce():
     rules={n:digest((OUT/n).read_bytes()) for n in ("case-display-rule.json","corroboration-plan.json")}
     write("supplement-summary.json",dict(device=str(DEVICE),source=source,rules=rules,corroborated_parents=len(accepted),corroborated_effects=effects,
                   matched_recovery=timing,origin_by_fresh=origins,structure_yields=yields,corroborated_cases=cases,
+                  idea_example=idea_example(scores,accepted),
                   passage_lengths=durations,effort=effort,endings=endings,productive_exemplar=chosen,extra=secondary))
     prior={x["path"] for x in blob("archive-index.json.gz")};extra=[]
     root=data_root()

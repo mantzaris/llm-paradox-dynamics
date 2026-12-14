@@ -55,6 +55,7 @@ def display(kind):
         twin = dict(read("transcripts.json.gz")[twin_id], id=twin_id, task=reg["tasks"][spec["prompt_sha256"]])
         bundle = dict(parent=parent, twin=twin, cut=extra["cuts"][uid],
                       branches=[a for a in extra["answers"].values() if a["parent"] == uid],
+                      scores=[r for r in extra["scores"] if r["parent"] == uid],
                       traces=[r for r in extra["traces"].values() if r["parent"]==uid])
         decisions = extra["decisions"]
         inputs = ["screen-miss-branches.json.gz", "registration.json", "transcripts.json.gz"]

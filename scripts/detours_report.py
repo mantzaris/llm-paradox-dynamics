@@ -202,6 +202,15 @@ def compose():
     if det:
         a("Within the registered detour parents, the intact-minus-fresh differences were "+num(be("detour","all","fresh","fact")["estimate"])+" "+ci(be("detour","all","fresh","fact")["ci"])+" for use of the enabling fact and "+num(be("detour","all","fresh","idea")["estimate"])+" "+ci(be("detour","all","fresh","idea")["ci"])+" for including a distinct feasible approach in the final answer. Both outcomes require a localized supporting clause.")
     a(figure("idea-origins","The first supported source of a distinct feasible proposal in an intact final, cross-tabulated with its rediscovery in fresh work. One count represents one distinct proposal in one draw. Ideas provided by the task or the earlier shared prefix could be available to all three branches."))
+    exidea=sup["idea_example"]
+    if exidea:
+        i=exidea["record"]
+        a("An example from the "+exidea["population"]+" comparisons is "+code(exidea["parent"])+f", draw {exidea['rep']+1}. The exact proposal in the intact output included "+evidence(i["idea"],200)+". Its first supported source was "+{"prefix":"the earlier shared prefix","work":"the observed passage","answer":"the final answer","task":"the task itself","uncertain":"uncertain"}[i["origin"]]+".")
+        if i["first_mark"] and i["origin"]!="answer":a("The source segment included "+evidence(i["first_mark"],190)+". Offsets here are relative to that segment.")
+        for arm,kind,mark in (("fresh",i["fresh"],i["fresh_mark"]),("neutral",i["neutral"],i["neutral_mark"])):
+            if mark and kind!="uncertain":a("The matched "+arm+" sibling used the mechanism in its "+("fresh-work prelude" if kind=="prelude" else "answer")+", including "+evidence(mark,165)+".")
+            else:a("The "+arm+" sibling's mechanism match was "+kind+".")
+    else:a("The intact finals contained zero proposals meeting the distinct-feasible-idea rule. There is consequently no proposal-level origin example for those branches.")
     a(r"\section{What the paired transcripts show}")
     a(table("llrl",["Case rule","Unit","Eligible","Selected parent"],
        [[tex(k),z["unit"],z["pool"],code(z["selected"]["parent"]) if z["selected"] else "--"] for k,z in index.items()]))
