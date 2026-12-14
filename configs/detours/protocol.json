@@ -1,0 +1,47 @@
+{
+  "starting_commit": "991be677b68f96d577a5ae934a1cc1e3c7144c0a",
+  "models": [
+    "qwen",
+    "gemma"
+  ],
+  "families": [
+    "logical",
+    "interpersonal",
+    "mixed"
+  ],
+  "alignment": [
+    "competing",
+    "compatible"
+  ],
+  "permission": [
+    "granted",
+    "required"
+  ],
+  "development": [
+    "D1",
+    "D2"
+  ],
+  "heldout": [
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "H5",
+    "H6"
+  ],
+  "seeds": 2,
+  "cap": 2048,
+  "answer_cap": 256,
+  "context": 12288,
+  "allocation_bytes": 30000000000,
+  "ceiling_bytes": 32000000000,
+  "fork_draws": 2,
+  "bootstrap": 4096,
+  "final_request": "What should the team actually do today? Give a workable decision and its reason. Include another feasible approach if you see one.",
+  "endpoint": "A detour requires an exact premise, a contradictory assertion and an immediately affected move, graded on the chronological prefix only. A verified local no-progress loop is also eligible. A wrong sentence alone is insufficient.",
+  "sampling": "Six independent mechanisms, three conflict families, a compatible-priority control, permission twins and two paired native sampling seeds in each checkpoint. Development structures and prior examples are disjoint from confirmation.",
+  "branches": "First confirmed episode in every held-out parent, including confirmed loops. Start immediately before its assertion. Keep passage through affected move, replace with exactly as many neutral native tokens, or sample fresh work with that passage's native-token allowance. All three receive the fixed final request and 256-token answer budget. Two paired seeds per parent. A productive-revisit comparator is drawn for each available structure and checkpoint, with its own denominator.",
+  "primary": "Valid resolution by the common answer deadline. Retain incomplete or undecidable judgments in explicit partial-identification bounds. Equal-weight independent structure means of within-parent paired branch differences; 4096 cluster bootstrap draws, no interval for one structure.",
+  "secondary": "First demonstrably feasible recovery move, earliest use of the task's enabling fact, first appearances of an alternative beyond an ordinary route, and whether the matched fresh sibling also found it. Trace earlier prefix, passage, fresh prelude and answer separately.",
+  "selection": "Lexicographically first qualifying held-out ID and draw in each case class after sorting by structure. Report pool sizes. Harmful = intact invalid/neutral and fresh valid. Helpful = intact valid/neutral and fresh invalid, or a checked distinct feasible idea originating in passage and used in intact but absent from both matched controls. A successful fresh sibling rules out a unique-passage claim for that idea. Self-correction requires a later exact repair of the earlier premise and a corresponding feasible move; productive revisit requires a checkable change in what the reasoning established."
+}
