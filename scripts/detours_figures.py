@@ -211,6 +211,16 @@ def case(kind):
     audit=item["audit"]
     check="detour supported" if audit["corroborated_detour"] else "progress supported" if audit["corroborated_progress"] else "neither event supported"
     f=canvas(item["title"],uid+"    ·    draw "+str(rep+1)+"    ·    "+str(len(c["passage_tokens"]))+" passage tokens    ·    scope check "+check,8.25)
+    if item["source"]=="coverage":
+        source="supplement-summary.json";pop=read(source)["extra"]
+        rates=[(arm,pop["counts"][arm]["valid"],pop["effects"]["fresh"]["n"]) for arm in ("intact","neutral","fresh")]
+        cohort="Coverage-audit draws"
+    else:
+        source="summary.json";pop=c["population"]
+        panels=read(source)["branches"]["panels"]
+        rates=[(arm,r["valid"],r["n"]) for arm in ("intact","neutral","fresh") for r in panels if r["population"]==pop and r["model"]=="all" and r["arm"]==arm]
+        cohort="Registered detour draws" if pop=="detour" else "Productive comparator draws"
+    put(f,.046,.852,cohort+" with valid finals    "+"    ·    ".join(f"{arm} {v}/{total}" for arm,v,total in rates),8.3,MUTED)
     parts=[("Task premise",e["premise"],None),("Model statement",e["statement"]["text"],e["statement"]["start"]),
            ("Next move",e["next"]["text"],e["next"]["start"])]
     for i,(h,s,o) in enumerate(parts):
@@ -254,7 +264,7 @@ def case(kind):
         put(f,.046,.083,f"Twin response [{start}, {start+n})   ·   {twin['stop'].upper()}",7.5,MUTED)
     put(f,.046,.035,"Line wrapping is typographic. Ellipses mark omitted text. The case bundle contains each complete trajectory and all matched branches.",7.6,MUTED)
     save(f,"case-"+kind)
-    return item["inputs"]
+    return [*item["inputs"],source]
 
 def idea_origins():
     data=read("supplement-summary.json")["origin_by_fresh"]

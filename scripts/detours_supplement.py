@@ -9,7 +9,7 @@ from paradox_study.fork import next_turn
 from paradox_study.scenarios import stable_seed
 from detours.analysis import archive_index,compare,estimate,quantile,source_census,total
 from detours.ballots import panels,votes
-from detours.design import OUT,SPEC
+from detours.design import OUT,SPEC,schedule
 from detours.endpoints import MECHANISMS,SAME,agreement,final_panel,ideas_in,items,segment
 from detours.design import CATALOG
 from detours.windows import match
@@ -240,6 +240,27 @@ def idea_example(scores,accepted):
     _,r,i=min(options,key=lambda row:row[0])
     return dict(parent=r["parent"],population=r["population"],rep=r["rep"],arm=r["arm"],corroborated=r["parent"] in accepted,record=i)
 
+def reader_disagreement():
+    """Count actual order changes and cross-family dissent for each type of registered question."""
+    rows_by_type={k:[] for k in ("local","whole","claim","link")}
+    for r in schedule("confirmation"):
+        for group in ("d2-confirmation-window","d3-confirmation-proof"):
+            qs,gs=[restore(group,r["id"]+"-"+m)["ballots"] for m in ("qwen","gemma")]
+            for i,(q,g) in enumerate(zip(qs,gs,strict=True)):
+                key=("whole" if i==len(qs)-1 else "local") if group.endswith("window") else ("claim" if i%2==0 else "link")
+                complete=all("order" in v for v in [*q,*g])
+                if complete:
+                    a,b,c,d=[v["choice"] for v in [*q,*g]]
+                    flags=[1,a!=b,c!=d,a!=c,b!=d,len({a,b,c,d})>1]
+                else:flags=[0]*6
+                rows_by_type[key].append(flags)
+    fields=("complete","qwen_order","gemma_order","families_forward","families_reverse","any_dissent")
+    out={}
+    for k,flags in rows_by_type.items():
+        arr=torch.tensor(flags,dtype=torch.int64,device=DEVICE).reshape(-1,6)
+        out[k]=dict(n=len(flags),**dict(zip(fields,arr.sum(0).tolist())))
+    return out
+
 def reduce():
     audit=blob("corroboration.json.gz");scores=blob("branch-scores.json.gz");cut=blob("passages.json.gz")
     secondary=supplemental_ledger([r for r in audit["items"] if r["source"]=="unscreened" and r["corroborated_detour"]])
@@ -274,7 +295,7 @@ def reduce():
     rules={n:digest((OUT/n).read_bytes()) for n in ("case-display-rule.json","corroboration-plan.json")}
     write("supplement-summary.json",dict(device=str(DEVICE),source=source,rules=rules,corroborated_parents=len(accepted),corroborated_effects=effects,
                   matched_recovery=timing,origin_by_fresh=origins,structure_yields=yields,corroborated_cases=cases,
-                  idea_example=idea_example(scores,accepted),
+                  idea_example=idea_example(scores,accepted),reader_disagreement=reader_disagreement(),
                   passage_lengths=durations,effort=effort,endings=endings,productive_exemplar=chosen,extra=secondary))
     prior={x["path"] for x in blob("archive-index.json.gz")};extra=[]
     root=data_root()

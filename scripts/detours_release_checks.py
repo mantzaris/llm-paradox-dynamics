@@ -22,6 +22,9 @@ def canonical(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,separator
 
 def supplemental(cor,reg,texts,primary_cuts,primary_answers):
     study=read("supplement-summary.json");ledger=read("screen-miss-branches.json.gz")
+    agreement=study["reader_disagreement"]
+    check(agreement["whole"]["n"]==len(texts) and agreement["local"]["n"]==sum(x["windows"] for x in read("entry-confirmation.json.gz")),"Original primary questions in reviewer agreement")
+    check(agreement["claim"]["n"]==agreement["link"]["n"] and all(0<=o["any_dissent"]<=o["complete"]<=o["n"] for o in agreement.values()),"Agreement denominators")
     for path,h in study["source"].items():check(sha((ROOT/"scripts"/path).read_bytes())==h,"Executed supplement source "+path)
     for path,h in study["rules"].items():check(sha((OUT/path).read_bytes())==h,"Supplemental case rule "+path)
     ids={r["id"] for r in cor["items"] if r["source"]=="unscreened" and r["corroborated_detour"]}
