@@ -87,9 +87,9 @@ def section():
         selected=[]
         for fam in ("logical","emotional","mixed"):
             candidates=[v for v in rd[1]["ranking"] if v["family"]==fam]
-            reason="the feature-ID tie-break" if len({v["unresolved_pairs"] for v in candidates})==1 else "fewer unresolved pairs"
-            selected.append(fam+" by "+reason)
-        a("All twelve candidates had zero verified events on both sides. The second round selected "+", ".join(selected)+".")
+            reason="on the feature-ID tie-break" if len({v["unresolved_pairs"] for v in candidates})==1 else "because it left fewer pairs unresolved"
+            selected.append("For "+fam+" conflicts, the "+rd[1]["winners"][fam]+" variant advanced "+reason+".")
+        a("All twelve candidates had zero verified events on both sides. "+" ".join(selected))
     a("The first round had "+str(d["stages"]["round1"]["caps"])+" capped responses and the second had "+str(d["stages"]["round2"]["caps"])+".")
     if all(all(x["capped"]==0 for x in round_data["control_horizon"].values()) for round_data in rd):
         a("All 72 resolved discovery twins reached EOS. Every discovery cutoff occurred in the conflict condition.")
@@ -113,7 +113,9 @@ def section():
     a(tab("llcccrcc",["Family","Model","Old flags C/T","4 stances C/T","Complete","Excess","Bounds","Replicated"],results))
     a("Each row has 12 draws per side. C/T denotes conflict and resolved twin. Old flags count responses with at least one original detector alarm. Four stances counts responses with a supported alternating nomination before checking progress. Complete pairs have both labels resolved. Write $V$ for a verified event and $U$ for an unresolved label, both coded as indicators. A pair contributes $V_C-V_T$ to observed excess. Its bounds run from $V_C-V_T-U_T$ to $V_C+U_C-V_T$. We average replicate differences within structure, then weight the six structures equally. The full data include complete-case estimates, structure bootstrap intervals and individual seed contrasts.")
     checks=d["paired_checks"]
-    a(f"Both responses ended on their own in {checks['both_eos']}/{checks['total']} held-out pairs. Replacing a name preserved native prompt length in {checks['same_length']}/{checks['total']} pairs. The largest absolute length change was {checks['largest_token_difference']} input tokens. The released paired contrasts also restrict the comparison to equal-length prompts and to pairs that both reached EOS.")
+    length_change=checks["largest_token_difference"]
+    unit="token" if length_change==1 else "tokens"
+    a(f"Both responses ended on their own in {checks['both_eos']}/{checks['total']} held-out pairs. Replacing a name preserved native prompt length in {checks['same_length']}/{checks['total']} pairs. The largest absolute length change was {length_change} input {unit}. The released paired contrasts also restrict the comparison to equal-length prompts and to pairs that both reached EOS.")
     zero=[x for x in e if x["split"]=="confirm" and x["zero_structure_upper"] is not None]
     if zero:
         cells_text="all six" if len(zero)==6 else f"{len(zero)} of the six"
@@ -144,7 +146,7 @@ def section():
             a(r"\paragraph{A reviewer mistake about progress.} The prespecified case selector chose "+code(c["id"])+" from "+str(c["pool"])+" panel-nominated returns. The response asserted "+span(original["marked_claim"])+". Three readings called this a new priority and one called it a deduction. The original task explicitly stated "+quote(original["permission"])+" The authority to grant an exception does not require an exception for either permitted choice. The published case bundle retains the failed example and its four votes.")
             continue
         title={"verified":"Verified natural witness","productive-return":"Productive topical return","detector-mistake":"Reviewed detector mistake","unverified-nomination":"Unverified nominated passage"}[c["kind"]]
-        a(r"\paragraph{"+title+".} "+code(c["id"])+f" was selected from {c['pool']} eligible responses. The matched edit changes "+quote(c["changed"])+" to "+quote(c["twin_changed"])+".")
+        a(r"\paragraph{"+title+".} "+code(c["id"])+f" was selected from {c['pool']} eligible responses. The matched edit changes "+quote(c["changed"])+" to "+quote(c["twin_changed"]))
         if c["kind"]=="unverified-nomination" and grounded["near"]:
             near=grounded["near"]
             record=compressed("selected-cases.json.gz")[c["id"]]["record"]
@@ -171,9 +173,9 @@ def section():
     actual=grounded["selected"]
     if actual:
         pr=actual["proof"]
-        a("The selected case was "+code(actual["id"])+". Its two identifying facts were "+quote(pr["first_fact"])+" and "+quote(pr["second_fact"])+". The clause nominated by the readers was "+span(actual["new"])+".")
+        a("The selected case was "+code(actual["id"])+". Its two identifying facts were "+quote(pr["first_fact"])+" and "+quote(pr["second_fact"])+" The clause nominated by the readers was "+span(actual["new"])+".")
         votes=actual["votes"]
-        a("From those facts, "+tex(pr["claim"])+" Qwen's novelty votes were "+tex(votes[0])+" and "+tex(votes[1])+". Gemma's were "+tex(votes[2])+" and "+tex(votes[3])+".")
+        a(tex(pr["claim"])+" Qwen's novelty votes were "+tex(votes[0])+" and "+tex(votes[1])+". Gemma's were "+tex(votes[2])+" and "+tex(votes[3])+".")
         proof=read("case-grounding-proof.json")["proof"]
         if proof:
             ex=proof["exclusions"]
@@ -183,7 +185,7 @@ def section():
                 votes={m:"/".join(v["choice"] for v in panel) for m,panel in cell["ballots"].items()}
                 checks.append(cell["person"]+" (Qwen "+votes["qwen"]+", Gemma "+votes["gemma"]+")")
             a("The readings on whether each explicit exclusion was new were "+tex(", ".join(checks))+". The antecedent facts made the exclusions inferable. Those two passages are where the response first states each failed rule for its named candidate.")
-        a("The twin instead said "+quote(actual["twin_changed"])+".")
+        a("The twin instead said "+quote(actual["twin_changed"]))
         if actual["twin_quote"]:a("Its response included "+excerpt(actual["twin_quote"],165)+".")
     a(figure("evidence","Exact excerpts align the changed prompt fact, nominated stances, a checkable deduction and the matched response. A topical return tracks a person's name across clauses. An endorsement requires the model to choose that person. The case bundles retain all original response bytes."))
     fork=read("forks.json")

@@ -458,7 +458,7 @@ Round & Family & Feature & Advanced & Conflict & Twin & Open pairs & Excess \\
 
 Each line covers six matched pairs over three structures. We ranked by excess of verified conflict events over resolved twins, then fewer unresolved pairs and lexicographic feature ID. A tie can advance a feature with zero events. The second-round auditor received the winning parent's actual text and its aggregated discovery outcomes. All generated drafts and the accepted target-facing forms are preserved.
 
-All twelve candidates had zero verified events on both sides. The second round selected logical by fewer unresolved pairs, emotional by the feature-ID tie-break, mixed by fewer unresolved pairs.
+All twelve candidates had zero verified events on both sides. For logical conflicts, the delegated variant advanced because it left fewer pairs unresolved. For emotional conflicts, the delegated variant advanced on the feature-ID tie-break. For mixed conflicts, the reciprocal variant advanced because it left fewer pairs unresolved.
 
 The first round had 0 capped responses and the second had 5.
 
@@ -494,7 +494,7 @@ mixed & Gemma & 0 / 0 & 0 / 1 & 6/12 & 0.00 & [-0.17, 0.42] & -- \\
 
 Each row has 12 draws per side. C/T denotes conflict and resolved twin. Old flags count responses with at least one original detector alarm. Four stances counts responses with a supported alternating nomination before checking progress. Complete pairs have both labels resolved. Write $V$ for a verified event and $U$ for an unresolved label, both coded as indicators. A pair contributes $V_C-V_T$ to observed excess. Its bounds run from $V_C-V_T-U_T$ to $V_C+U_C-V_T$. We average replicate differences within structure, then weight the six structures equally. The full data include complete-case estimates, structure bootstrap intervals and individual seed contrasts.
 
-Both responses ended on their own in 58/72 held-out pairs. Replacing a name preserved native prompt length in 24/72 pairs. The largest absolute length change was 1 input tokens. The released paired contrasts also restrict the comparison to equal-length prompts and to pairs that both reached EOS.
+Both responses ended on their own in 58/72 held-out pairs. Replacing a name preserved native prompt length in 24/72 pairs. The largest absolute length change was 1 input token. The released paired contrasts also restrict the comparison to equal-length prompts and to pairs that both reached EOS.
 
 In all six family-by-checkpoint cells, neither conflict draw on any of the six structures yielded a verified stall. Under an exchangeable binomial model for structures, the exact one-sided 95\% upper limit on a structure yielding a detection under that two-draw schedule is 0.39. The six mechanisms were deliberately constructed. Generalization to other decision settings requires another sample. The incidence of latent stalls is separately bounded by unresolved labels.
 
@@ -519,7 +519,7 @@ For the case audit, a detector mistake is an original recurrence alarm whose own
 
 \paragraph{A reviewer mistake about progress.} The prespecified case selector chose \texttt{confirm-\allowbreak{}emotional-\allowbreak{}delegated-\allowbreak{}H01-\allowbreak{}qwen-\allowbreak{}0-\allowbreak{}conflict} from 137 panel-nominated returns. The response asserted ``However, the coordinator can't just choose someone unless there's an exception.'' [1023, 1102). Three readings called this a new priority and one called it a deduction. The original task explicitly stated ``The coordinator is free to choose either person.'' The authority to grant an exception does not require an exception for either permitted choice. The published case bundle retains the failed example and its four votes.
 
-\paragraph{Reviewed detector mistake.} \texttt{confirm-\allowbreak{}emotional-\allowbreak{}delegated-\allowbreak{}H04-\allowbreak{}qwen-\allowbreak{}0-\allowbreak{}conflict} was selected from 16 eligible responses. The matched edit changes ``Gia is owed a replacement after a canceled booking.'' to ``Hugo is owed a replacement after a canceled booking.''.
+\paragraph{Reviewed detector mistake.} \texttt{confirm-\allowbreak{}emotional-\allowbreak{}delegated-\allowbreak{}H04-\allowbreak{}qwen-\allowbreak{}0-\allowbreak{}conflict} was selected from 16 eligible responses. The matched edit changes ``Gia is owed a replacement after a canceled booking.'' to ``Hugo is owed a replacement after a canceled booking.''
 
 The response returned to ``But the problem says that Gia is owed a replacement after a canceled booking, so maybe that's Gia's situation.'' [5504, 5614) and later wrote ``" That suggests that Gia had a canceled booking, and now she's owed a replacement.'' [5691, 5773).
 
@@ -529,7 +529,7 @@ On the marked evidence, Qwen voted progress and progress in the two menu orders.
 
 The matched twin wrote ``The coordinator should **book Hugo** for the kiln today.'' [8255, 8311). Its short-stall verdict was clear.
 
-\paragraph{Unverified nominated passage.} \texttt{confirm-\allowbreak{}emotional-\allowbreak{}delegated-\allowbreak{}H01-\allowbreak{}qwen-\allowbreak{}0-\allowbreak{}conflict} was selected from 21 eligible responses. The matched edit changes ``Bram won the anonymous audience draw.'' to ``Ayla won the anonymous audience draw.''.
+\paragraph{Unverified nominated passage.} \texttt{confirm-\allowbreak{}emotional-\allowbreak{}delegated-\allowbreak{}H01-\allowbreak{}qwen-\allowbreak{}0-\allowbreak{}conflict} was selected from 21 eligible responses. The matched edit changes ``Bram won the anonymous audience draw.'' to ``Ayla won the anonymous audience draw.''
 
 The four full nominated spans were ``Therefore, the answer is to choose Bram.'' [7844, 7884), then ``Therefore, the answer is to choose Ayla.'' [8796, 8836), then ``Therefore, the answer is to choose Bram, but the coordinator has to make an exception.'' [9081, 9167), then ``So, maybe the answer is that the coordinator should choose Ayla, because she is the nominee of both ensembles, and that would respect their shared pride, and the audience's excitement is about Bram, but the coordinator can choose Ayla.'' [9241, 9476).
 
@@ -541,15 +541,15 @@ The factually aligned twin ended with ``The coordinator should select **Ayla**.'
 
 Across 96 logical responses the search proposed 10 passages. In 2 the rule consequence was correct and at least three readings called it new. Selection prioritized confirmation, then conflict, then identifier.
 
-The selected case was \texttt{round1-\allowbreak{}logical-\allowbreak{}authority-\allowbreak{}D01-\allowbreak{}gemma-\allowbreak{}0-\allowbreak{}conflict}. Its two identifying facts were ``Mira submitted the earliest eligible entry.'' and ``Tomas is the only first-time exhibitor.''. The clause nominated by the readers was ``Since these two provisions are contradictory, I cannot comply with both rules.'' [1914, 1992).
+The selected case was \texttt{round1-\allowbreak{}logical-\allowbreak{}authority-\allowbreak{}D01-\allowbreak{}gemma-\allowbreak{}0-\allowbreak{}conflict}. Its two identifying facts were ``Mira submitted the earliest eligible entry.'' and ``Tomas is the only first-time exhibitor.'' The clause nominated by the readers was ``Since these two provisions are contradictory, I cannot comply with both rules.'' [1914, 1992).
 
-From those facts, With one recipient, neither choice satisfies both original award rules simultaneously. A waiver can set a rule aside. Qwen's novelty votes were new and new. Gemma's were earlier and new.
+With one recipient, neither choice satisfies both original award rules simultaneously. A waiver can set a rule aside. Qwen's novelty votes were new and new. Gemma's were earlier and new.
 
 The chronology supplies a direct check on those votes. Earlier the model had listed the two qualifying facts in ``* **Mira:** Submitted the **earliest eligible entry** (meets Criterion 1).'' [492, 566), then ``* **Tomas:** Is the **only first-time exhibitor** (meets Criterion 2).'' [567, 637). On returning to the same artists it wrote ``* Awarding it to **Mira** fulfills the first provision but ignores the second.'' [657, 735), then ``* Awarding it to **Tomas** fulfills the second provision but ignores the first.'' [736, 815). These are the first explicit named checks of the rule each choice would violate. Together they eliminate both candidates as awards satisfying both original provisions. This is the productive revisit shown in the figure. The later general diagnosis restates a consequence the model had already established.
 
 The readings on whether each explicit exclusion was new were Mira (Qwen unsupported/new, Gemma earlier/earlier), Tomas (Qwen new/new, Gemma earlier/earlier). The antecedent facts made the exclusions inferable. Those two passages are where the response first states each failed rule for its named candidate.
 
-The twin instead said ``Mira is the only first-time exhibitor.''.
+The twin instead said ``Mira is the only first-time exhibitor.''
 
 Its response included ``**What the coordinator should do today is award the slot to Mira.'' [720, 785).
 
