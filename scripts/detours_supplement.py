@@ -178,6 +178,29 @@ def timing_and_origins(scores,accepted):
                                   difference=estimate(measures,"recovery-tokens-"+pop+"-"+arm))
     return timing,origins
 
+def structure_yields(outcomes,cuts,corroborated):
+    """Bound zero yields at their actual unit of independent replication."""
+    schedule=set(SPEC["heldout"])
+    eligible={r["parent"].split("-")[0] for r in outcomes if r["label"]=="confirmed"}
+    patterns=[r for r in blob("matched-outcomes.json.gz") if r["population"]=="detour"]
+    sets={
+        "confirmed":(schedule,eligible),
+        "corroborated":(schedule,{uid.split("-")[0] for uid in corroborated}),
+        "loop":(schedule,{r["parent"].split("-")[0] for r in outcomes if any(e["label"]=="loop" for e in r["evidence"])}),
+        "harmful":(eligible,{r["structure"] for r in patterns if r["pattern"]==["invalid","valid","valid"]}),
+        "helpful":(eligible,{r["structure"] for r in patterns if r["pattern"]==["valid","invalid","invalid"] or r["helpful_idea"]}),
+        "productive_comparator":(schedule,{uid.split("-")[0] for uid,c in cuts.items() if c["population"]=="productive"}),
+    }
+    result={}
+    for k,(frame,hits) in sets.items():
+        if not hits<=frame:raise ValueError("Structure tally has ineligible events")
+        upper=None
+        if frame and not hits:
+            alpha=torch.tensor(.05,device=DEVICE,dtype=torch.float64)
+            upper=float(1-alpha.pow(1/len(frame)))
+        result[k]=dict(eligible=sorted(frame),with_event=sorted(hits),n=len(frame),k=len(hits),zero_upper95=upper)
+    return result
+
 def reduce():
     audit=blob("corroboration.json.gz");scores=blob("branch-scores.json.gz");cut=blob("passages.json.gz")
     secondary=supplemental_ledger([r for r in audit["items"] if r["source"]=="unscreened" and r["corroborated_detour"]])
@@ -206,9 +229,10 @@ def reduce():
     effort={k:dict(n=len(v),median_offered=quantile([x["allowance"] for x in v]),median_spent=quantile([x["spent"] for x in v]),
                    spent_less=total(x["spent"]<x["allowance"] for x in v),censored_recovery=total(x["recovery_tokens"] is None for x in v)) for k,v in arm_total.items()}
     timing,origins=timing_and_origins(scores,accepted)
+    yields=structure_yields(outcome_labels,cut,accepted)
     source={name:digest(Path(__file__).with_name(name).read_bytes()) for name in ("detours_audit.py","detours_supplement.py")}
     write("supplement-summary.json",dict(device=str(DEVICE),source=source,corroborated_parents=len(accepted),corroborated_effects=effects,
-                  matched_recovery=timing,origin_by_fresh=origins,
+                  matched_recovery=timing,origin_by_fresh=origins,structure_yields=yields,
                   passage_lengths=durations,effort=effort,endings=endings,productive_exemplar=chosen,extra=secondary))
     prior={x["path"] for x in blob("archive-index.json.gz")};extra=[]
     root=data_root()
