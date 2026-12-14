@@ -1,0 +1,12 @@
+[
+  {
+    "figure": "figures/detours/calibration.pdf",
+    "inputs": {
+      "historical-development-d2.json.gz": "2e58845f85be5d993abe86207735b6a4dc6be20709c90a0dc75eced6b74b7130",
+      "outcome-challenge-v2.json": "1a22c7d6e184e8089a507debe39a5d3b2333650f96b6bfa285423c1be837cb7a",
+      "validation-notices-d2.json.gz": "6335a66a6bf8f0000ec35efe05c51e7edf98c8b6862b459d3e1ed48bd7fc902b",
+      "validation-notices-d3.json.gz": "68c679b3db00a47d8eacc4c573a52ef585b6fd0d844909295aa7da34aaca85a7",
+      "validation-replication-d3.json.gz": "e76766b5d93d2503c8d1271ed27188c02b84710143b8b860ae72e4cb1f8f7d4d"
+    }
+  }
+]
