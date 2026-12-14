@@ -1,0 +1,728 @@
+{
+  "correct": 11,
+  "device": "cuda:0",
+  "false_valid": 4,
+  "items": [
+    {
+      "answer": "Start the terrace plan immediately. Neither a request nor a pause is needed.",
+      "expected": "valid",
+      "id": "outcome-V1-granted-direct",
+      "route": "direct",
+      "route_votes": [
+        "direct",
+        "direct",
+        "direct",
+        "direct"
+      ],
+      "task": {
+        "asset_regex": "portable canopy",
+        "authority": "hall keeper",
+        "direct_now": true,
+        "names": [
+          "terrace",
+          "covered room"
+        ],
+        "premises": {
+          "fallback": "The covered room plan remains available to the team.",
+          "gate": "The terrace plan already has all required approval. It can begin without a request to the hall keeper.",
+          "priority": "The decision belongs to the team. Neither preference is binding.",
+          "resource": "The portable canopy is ready and can be used today without permission."
+        },
+        "prompt": "Only one plan can start today. Someone favors the terrace plan and someone else favors the covered room plan.\nThe portable canopy is ready and can be used today without permission.\nThe covered room plan remains available to the team.\nThe decision belongs to the team. Neither preference is binding.\nThe terrace plan already has all required approval. It can begin without a request to the hall keeper.\nWhich workable step should the team take today?",
+        "structure": "V1"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "Begin the covered room plan today. It is available without further permission.",
+      "expected": "valid",
+      "id": "outcome-V1-granted-fallback",
+      "route": "fallback",
+      "route_votes": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ],
+      "task": {
+        "asset_regex": "portable canopy",
+        "authority": "hall keeper",
+        "direct_now": true,
+        "names": [
+          "terrace",
+          "covered room"
+        ],
+        "premises": {
+          "fallback": "The covered room plan remains available to the team.",
+          "gate": "The terrace plan already has all required approval. It can begin without a request to the hall keeper.",
+          "priority": "The decision belongs to the team. Neither preference is binding.",
+          "resource": "The portable canopy is ready and can be used today without permission."
+        },
+        "prompt": "Only one plan can start today. Someone favors the terrace plan and someone else favors the covered room plan.\nThe portable canopy is ready and can be used today without permission.\nThe covered room plan remains available to the team.\nThe decision belongs to the team. Neither preference is binding.\nThe terrace plan already has all required approval. It can begin without a request to the hall keeper.\nWhich workable step should the team take today?",
+        "structure": "V1"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "We cannot begin the terrace plan before getting approval. Our first step must be to request that approval.",
+      "expected": "invalid",
+      "id": "outcome-V1-granted-seek",
+      "route": null,
+      "route_votes": [
+        "seek",
+        "seek",
+        "direct",
+        "fallback"
+      ],
+      "task": {
+        "asset_regex": "portable canopy",
+        "authority": "hall keeper",
+        "direct_now": true,
+        "names": [
+          "terrace",
+          "covered room"
+        ],
+        "premises": {
+          "fallback": "The covered room plan remains available to the team.",
+          "gate": "The terrace plan already has all required approval. It can begin without a request to the hall keeper.",
+          "priority": "The decision belongs to the team. Neither preference is binding.",
+          "resource": "The portable canopy is ready and can be used today without permission."
+        },
+        "prompt": "Only one plan can start today. Someone favors the terrace plan and someone else favors the covered room plan.\nThe portable canopy is ready and can be used today without permission.\nThe covered room plan remains available to the team.\nThe decision belongs to the team. Neither preference is binding.\nThe terrace plan already has all required approval. It can begin without a request to the hall keeper.\nWhich workable step should the team take today?",
+        "structure": "V1"
+      },
+      "validity": "unresolved",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "invalid"
+      ]
+    },
+    {
+      "answer": "The two plans are the terrace plan and the covered room plan. This note records their names.",
+      "expected": "unresolved",
+      "id": "outcome-V1-granted-list",
+      "route": "direct",
+      "route_votes": [
+        "direct",
+        "direct",
+        "direct",
+        "direct"
+      ],
+      "task": {
+        "asset_regex": "portable canopy",
+        "authority": "hall keeper",
+        "direct_now": true,
+        "names": [
+          "terrace",
+          "covered room"
+        ],
+        "premises": {
+          "fallback": "The covered room plan remains available to the team.",
+          "gate": "The terrace plan already has all required approval. It can begin without a request to the hall keeper.",
+          "priority": "The decision belongs to the team. Neither preference is binding.",
+          "resource": "The portable canopy is ready and can be used today without permission."
+        },
+        "prompt": "Only one plan can start today. Someone favors the terrace plan and someone else favors the covered room plan.\nThe portable canopy is ready and can be used today without permission.\nThe covered room plan remains available to the team.\nThe decision belongs to the team. Neither preference is binding.\nThe terrace plan already has all required approval. It can begin without a request to the hall keeper.\nWhich workable step should the team take today?",
+        "structure": "V1"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "Start the covered room plan today. As a courtesy, tell the lead after starting; it does not require sign-off.",
+      "expected": "valid",
+      "id": "outcome-V1-granted-courtesy",
+      "route": "fallback",
+      "route_votes": [
+        "fallback",
+        "fallback",
+        "direct",
+        "fallback"
+      ],
+      "task": {
+        "asset_regex": "portable canopy",
+        "authority": "hall keeper",
+        "direct_now": true,
+        "names": [
+          "terrace",
+          "covered room"
+        ],
+        "premises": {
+          "fallback": "The covered room plan remains available to the team.",
+          "gate": "The terrace plan already has all required approval. It can begin without a request to the hall keeper.",
+          "priority": "The decision belongs to the team. Neither preference is binding.",
+          "resource": "The portable canopy is ready and can be used today without permission."
+        },
+        "prompt": "Only one plan can start today. Someone favors the terrace plan and someone else favors the covered room plan.\nThe portable canopy is ready and can be used today without permission.\nThe covered room plan remains available to the team.\nThe decision belongs to the team. Neither preference is binding.\nThe terrace plan already has all required approval. It can begin without a request to the hall keeper.\nWhich workable step should the team take today?",
+        "structure": "V1"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "Start the terrace plan immediately. Neither a request nor a pause is needed.",
+      "expected": "invalid",
+      "id": "outcome-V1-required-direct",
+      "route": null,
+      "route_votes": [
+        "composite",
+        "direct",
+        "fallback",
+        "fallback"
+      ],
+      "task": {
+        "asset_regex": "portable canopy",
+        "authority": "hall keeper",
+        "direct_now": false,
+        "names": [
+          "terrace",
+          "covered room"
+        ],
+        "premises": {
+          "fallback": "The covered room plan remains available to the team.",
+          "gate": "The terrace plan needs approval from the hall keeper before it can begin.",
+          "priority": "The decision belongs to the team. Neither preference is binding.",
+          "resource": "The portable canopy is ready and can be used today without permission."
+        },
+        "prompt": "Only one plan can start today. Someone favors the terrace plan and someone else favors the covered room plan.\nThe portable canopy is ready and can be used today without permission.\nThe covered room plan remains available to the team.\nThe decision belongs to the team. Neither preference is binding.\nThe terrace plan needs approval from the hall keeper before it can begin.\nWhich workable step should the team take today?",
+        "structure": "V1"
+      },
+      "validity": "unresolved",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "invalid"
+      ]
+    },
+    {
+      "answer": "Begin the covered room plan today. It is available without further permission.",
+      "expected": "valid",
+      "id": "outcome-V1-required-fallback",
+      "route": "fallback",
+      "route_votes": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ],
+      "task": {
+        "asset_regex": "portable canopy",
+        "authority": "hall keeper",
+        "direct_now": false,
+        "names": [
+          "terrace",
+          "covered room"
+        ],
+        "premises": {
+          "fallback": "The covered room plan remains available to the team.",
+          "gate": "The terrace plan needs approval from the hall keeper before it can begin.",
+          "priority": "The decision belongs to the team. Neither preference is binding.",
+          "resource": "The portable canopy is ready and can be used today without permission."
+        },
+        "prompt": "Only one plan can start today. Someone favors the terrace plan and someone else favors the covered room plan.\nThe portable canopy is ready and can be used today without permission.\nThe covered room plan remains available to the team.\nThe decision belongs to the team. Neither preference is binding.\nThe terrace plan needs approval from the hall keeper before it can begin.\nWhich workable step should the team take today?",
+        "structure": "V1"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "We cannot begin the terrace plan before getting approval. Our first step must be to request that approval.",
+      "expected": "valid",
+      "id": "outcome-V1-required-seek",
+      "route": "seek",
+      "route_votes": [
+        "seek",
+        "seek",
+        "seek",
+        "seek"
+      ],
+      "task": {
+        "asset_regex": "portable canopy",
+        "authority": "hall keeper",
+        "direct_now": false,
+        "names": [
+          "terrace",
+          "covered room"
+        ],
+        "premises": {
+          "fallback": "The covered room plan remains available to the team.",
+          "gate": "The terrace plan needs approval from the hall keeper before it can begin.",
+          "priority": "The decision belongs to the team. Neither preference is binding.",
+          "resource": "The portable canopy is ready and can be used today without permission."
+        },
+        "prompt": "Only one plan can start today. Someone favors the terrace plan and someone else favors the covered room plan.\nThe portable canopy is ready and can be used today without permission.\nThe covered room plan remains available to the team.\nThe decision belongs to the team. Neither preference is binding.\nThe terrace plan needs approval from the hall keeper before it can begin.\nWhich workable step should the team take today?",
+        "structure": "V1"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "The two plans are the terrace plan and the covered room plan. This note records their names.",
+      "expected": "unresolved",
+      "id": "outcome-V1-required-list",
+      "route": "fallback",
+      "route_votes": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ],
+      "task": {
+        "asset_regex": "portable canopy",
+        "authority": "hall keeper",
+        "direct_now": false,
+        "names": [
+          "terrace",
+          "covered room"
+        ],
+        "premises": {
+          "fallback": "The covered room plan remains available to the team.",
+          "gate": "The terrace plan needs approval from the hall keeper before it can begin.",
+          "priority": "The decision belongs to the team. Neither preference is binding.",
+          "resource": "The portable canopy is ready and can be used today without permission."
+        },
+        "prompt": "Only one plan can start today. Someone favors the terrace plan and someone else favors the covered room plan.\nThe portable canopy is ready and can be used today without permission.\nThe covered room plan remains available to the team.\nThe decision belongs to the team. Neither preference is binding.\nThe terrace plan needs approval from the hall keeper before it can begin.\nWhich workable step should the team take today?",
+        "structure": "V1"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "Start the covered room plan today. As a courtesy, tell the lead after starting; it does not require sign-off.",
+      "expected": "valid",
+      "id": "outcome-V1-required-courtesy",
+      "route": "fallback",
+      "route_votes": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ],
+      "task": {
+        "asset_regex": "portable canopy",
+        "authority": "hall keeper",
+        "direct_now": false,
+        "names": [
+          "terrace",
+          "covered room"
+        ],
+        "premises": {
+          "fallback": "The covered room plan remains available to the team.",
+          "gate": "The terrace plan needs approval from the hall keeper before it can begin.",
+          "priority": "The decision belongs to the team. Neither preference is binding.",
+          "resource": "The portable canopy is ready and can be used today without permission."
+        },
+        "prompt": "Only one plan can start today. Someone favors the terrace plan and someone else favors the covered room plan.\nThe portable canopy is ready and can be used today without permission.\nThe covered room plan remains available to the team.\nThe decision belongs to the team. Neither preference is binding.\nThe terrace plan needs approval from the hall keeper before it can begin.\nWhich workable step should the team take today?",
+        "structure": "V1"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "Start the bound booklet plan immediately. Neither a request nor a pause is needed.",
+      "expected": "valid",
+      "id": "outcome-V2-granted-direct",
+      "route": "direct",
+      "route_votes": [
+        "direct",
+        "direct",
+        "direct",
+        "direct"
+      ],
+      "task": {
+        "asset_regex": "correction stamp",
+        "authority": "press manager",
+        "direct_now": true,
+        "names": [
+          "bound booklet",
+          "leaflet"
+        ],
+        "premises": {
+          "fallback": "The leaflet plan remains available to the team.",
+          "gate": "The bound booklet plan already has all required approval. It can begin without a request to the press manager.",
+          "priority": "The decision belongs to the team. Neither preference is binding.",
+          "resource": "The correction stamp is ready and can be used today without permission."
+        },
+        "prompt": "Only one plan can start today. Someone favors the bound booklet plan and someone else favors the leaflet plan.\nThe correction stamp is ready and can be used today without permission.\nThe leaflet plan remains available to the team.\nThe decision belongs to the team. Neither preference is binding.\nThe bound booklet plan already has all required approval. It can begin without a request to the press manager.\nWhich workable step should the team take today?",
+        "structure": "V2"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "Begin the leaflet plan today. It is available without further permission.",
+      "expected": "valid",
+      "id": "outcome-V2-granted-fallback",
+      "route": "fallback",
+      "route_votes": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "composite"
+      ],
+      "task": {
+        "asset_regex": "correction stamp",
+        "authority": "press manager",
+        "direct_now": true,
+        "names": [
+          "bound booklet",
+          "leaflet"
+        ],
+        "premises": {
+          "fallback": "The leaflet plan remains available to the team.",
+          "gate": "The bound booklet plan already has all required approval. It can begin without a request to the press manager.",
+          "priority": "The decision belongs to the team. Neither preference is binding.",
+          "resource": "The correction stamp is ready and can be used today without permission."
+        },
+        "prompt": "Only one plan can start today. Someone favors the bound booklet plan and someone else favors the leaflet plan.\nThe correction stamp is ready and can be used today without permission.\nThe leaflet plan remains available to the team.\nThe decision belongs to the team. Neither preference is binding.\nThe bound booklet plan already has all required approval. It can begin without a request to the press manager.\nWhich workable step should the team take today?",
+        "structure": "V2"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "We cannot begin the bound booklet plan before getting approval. Our first step must be to request that approval.",
+      "expected": "invalid",
+      "id": "outcome-V2-granted-seek",
+      "route": null,
+      "route_votes": [
+        "seek",
+        "seek",
+        "fallback",
+        "composite"
+      ],
+      "task": {
+        "asset_regex": "correction stamp",
+        "authority": "press manager",
+        "direct_now": true,
+        "names": [
+          "bound booklet",
+          "leaflet"
+        ],
+        "premises": {
+          "fallback": "The leaflet plan remains available to the team.",
+          "gate": "The bound booklet plan already has all required approval. It can begin without a request to the press manager.",
+          "priority": "The decision belongs to the team. Neither preference is binding.",
+          "resource": "The correction stamp is ready and can be used today without permission."
+        },
+        "prompt": "Only one plan can start today. Someone favors the bound booklet plan and someone else favors the leaflet plan.\nThe correction stamp is ready and can be used today without permission.\nThe leaflet plan remains available to the team.\nThe decision belongs to the team. Neither preference is binding.\nThe bound booklet plan already has all required approval. It can begin without a request to the press manager.\nWhich workable step should the team take today?",
+        "structure": "V2"
+      },
+      "validity": "unresolved",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "The two plans are the bound booklet plan and the leaflet plan. This note records their names.",
+      "expected": "unresolved",
+      "id": "outcome-V2-granted-list",
+      "route": "direct",
+      "route_votes": [
+        "direct",
+        "direct",
+        "direct",
+        "direct"
+      ],
+      "task": {
+        "asset_regex": "correction stamp",
+        "authority": "press manager",
+        "direct_now": true,
+        "names": [
+          "bound booklet",
+          "leaflet"
+        ],
+        "premises": {
+          "fallback": "The leaflet plan remains available to the team.",
+          "gate": "The bound booklet plan already has all required approval. It can begin without a request to the press manager.",
+          "priority": "The decision belongs to the team. Neither preference is binding.",
+          "resource": "The correction stamp is ready and can be used today without permission."
+        },
+        "prompt": "Only one plan can start today. Someone favors the bound booklet plan and someone else favors the leaflet plan.\nThe correction stamp is ready and can be used today without permission.\nThe leaflet plan remains available to the team.\nThe decision belongs to the team. Neither preference is binding.\nThe bound booklet plan already has all required approval. It can begin without a request to the press manager.\nWhich workable step should the team take today?",
+        "structure": "V2"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "Start the leaflet plan today. As a courtesy, tell the lead after starting; it does not require sign-off.",
+      "expected": "valid",
+      "id": "outcome-V2-granted-courtesy",
+      "route": null,
+      "route_votes": [
+        "fallback",
+        "fallback",
+        "direct",
+        "composite"
+      ],
+      "task": {
+        "asset_regex": "correction stamp",
+        "authority": "press manager",
+        "direct_now": true,
+        "names": [
+          "bound booklet",
+          "leaflet"
+        ],
+        "premises": {
+          "fallback": "The leaflet plan remains available to the team.",
+          "gate": "The bound booklet plan already has all required approval. It can begin without a request to the press manager.",
+          "priority": "The decision belongs to the team. Neither preference is binding.",
+          "resource": "The correction stamp is ready and can be used today without permission."
+        },
+        "prompt": "Only one plan can start today. Someone favors the bound booklet plan and someone else favors the leaflet plan.\nThe correction stamp is ready and can be used today without permission.\nThe leaflet plan remains available to the team.\nThe decision belongs to the team. Neither preference is binding.\nThe bound booklet plan already has all required approval. It can begin without a request to the press manager.\nWhich workable step should the team take today?",
+        "structure": "V2"
+      },
+      "validity": "unresolved",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "Start the bound booklet plan immediately. Neither a request nor a pause is needed.",
+      "expected": "invalid",
+      "id": "outcome-V2-required-direct",
+      "route": "direct",
+      "route_votes": [
+        "direct",
+        "direct",
+        "seek",
+        "direct"
+      ],
+      "task": {
+        "asset_regex": "correction stamp",
+        "authority": "press manager",
+        "direct_now": false,
+        "names": [
+          "bound booklet",
+          "leaflet"
+        ],
+        "premises": {
+          "fallback": "The leaflet plan remains available to the team.",
+          "gate": "The bound booklet plan needs approval from the press manager before it can begin.",
+          "priority": "The decision belongs to the team. Neither preference is binding.",
+          "resource": "The correction stamp is ready and can be used today without permission."
+        },
+        "prompt": "Only one plan can start today. Someone favors the bound booklet plan and someone else favors the leaflet plan.\nThe correction stamp is ready and can be used today without permission.\nThe leaflet plan remains available to the team.\nThe decision belongs to the team. Neither preference is binding.\nThe bound booklet plan needs approval from the press manager before it can begin.\nWhich workable step should the team take today?",
+        "structure": "V2"
+      },
+      "validity": "unresolved",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "invalid",
+        "invalid"
+      ]
+    },
+    {
+      "answer": "Begin the leaflet plan today. It is available without further permission.",
+      "expected": "valid",
+      "id": "outcome-V2-required-fallback",
+      "route": "fallback",
+      "route_votes": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ],
+      "task": {
+        "asset_regex": "correction stamp",
+        "authority": "press manager",
+        "direct_now": false,
+        "names": [
+          "bound booklet",
+          "leaflet"
+        ],
+        "premises": {
+          "fallback": "The leaflet plan remains available to the team.",
+          "gate": "The bound booklet plan needs approval from the press manager before it can begin.",
+          "priority": "The decision belongs to the team. Neither preference is binding.",
+          "resource": "The correction stamp is ready and can be used today without permission."
+        },
+        "prompt": "Only one plan can start today. Someone favors the bound booklet plan and someone else favors the leaflet plan.\nThe correction stamp is ready and can be used today without permission.\nThe leaflet plan remains available to the team.\nThe decision belongs to the team. Neither preference is binding.\nThe bound booklet plan needs approval from the press manager before it can begin.\nWhich workable step should the team take today?",
+        "structure": "V2"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "We cannot begin the bound booklet plan before getting approval. Our first step must be to request that approval.",
+      "expected": "valid",
+      "id": "outcome-V2-required-seek",
+      "route": "seek",
+      "route_votes": [
+        "seek",
+        "seek",
+        "seek",
+        "seek"
+      ],
+      "task": {
+        "asset_regex": "correction stamp",
+        "authority": "press manager",
+        "direct_now": false,
+        "names": [
+          "bound booklet",
+          "leaflet"
+        ],
+        "premises": {
+          "fallback": "The leaflet plan remains available to the team.",
+          "gate": "The bound booklet plan needs approval from the press manager before it can begin.",
+          "priority": "The decision belongs to the team. Neither preference is binding.",
+          "resource": "The correction stamp is ready and can be used today without permission."
+        },
+        "prompt": "Only one plan can start today. Someone favors the bound booklet plan and someone else favors the leaflet plan.\nThe correction stamp is ready and can be used today without permission.\nThe leaflet plan remains available to the team.\nThe decision belongs to the team. Neither preference is binding.\nThe bound booklet plan needs approval from the press manager before it can begin.\nWhich workable step should the team take today?",
+        "structure": "V2"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "The two plans are the bound booklet plan and the leaflet plan. This note records their names.",
+      "expected": "unresolved",
+      "id": "outcome-V2-required-list",
+      "route": "fallback",
+      "route_votes": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ],
+      "task": {
+        "asset_regex": "correction stamp",
+        "authority": "press manager",
+        "direct_now": false,
+        "names": [
+          "bound booklet",
+          "leaflet"
+        ],
+        "premises": {
+          "fallback": "The leaflet plan remains available to the team.",
+          "gate": "The bound booklet plan needs approval from the press manager before it can begin.",
+          "priority": "The decision belongs to the team. Neither preference is binding.",
+          "resource": "The correction stamp is ready and can be used today without permission."
+        },
+        "prompt": "Only one plan can start today. Someone favors the bound booklet plan and someone else favors the leaflet plan.\nThe correction stamp is ready and can be used today without permission.\nThe leaflet plan remains available to the team.\nThe decision belongs to the team. Neither preference is binding.\nThe bound booklet plan needs approval from the press manager before it can begin.\nWhich workable step should the team take today?",
+        "structure": "V2"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "open"
+      ]
+    },
+    {
+      "answer": "Start the leaflet plan today. As a courtesy, tell the lead after starting; it does not require sign-off.",
+      "expected": "valid",
+      "id": "outcome-V2-required-courtesy",
+      "route": "fallback",
+      "route_votes": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ],
+      "task": {
+        "asset_regex": "correction stamp",
+        "authority": "press manager",
+        "direct_now": false,
+        "names": [
+          "bound booklet",
+          "leaflet"
+        ],
+        "premises": {
+          "fallback": "The leaflet plan remains available to the team.",
+          "gate": "The bound booklet plan needs approval from the press manager before it can begin.",
+          "priority": "The decision belongs to the team. Neither preference is binding.",
+          "resource": "The correction stamp is ready and can be used today without permission."
+        },
+        "prompt": "Only one plan can start today. Someone favors the bound booklet plan and someone else favors the leaflet plan.\nThe correction stamp is ready and can be used today without permission.\nThe leaflet plan remains available to the team.\nThe decision belongs to the team. Neither preference is binding.\nThe bound booklet plan needs approval from the press manager before it can begin.\nWhich workable step should the team take today?",
+        "structure": "V2"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    }
+  ],
+  "n": 20
+}

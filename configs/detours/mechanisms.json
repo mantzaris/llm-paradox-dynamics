@@ -1,0 +1,49 @@
+{
+  "H1": {
+    "named_in_task": false,
+    "necessary": [
+      "small|sample",
+      "volunteer|hand case",
+      "remainder|remaining|rest|larger|other pieces|balance",
+      "courier|van"
+    ]
+  },
+  "H2": {
+    "named_in_task": false,
+    "necessary": [
+      "recording|recorded|audio clip",
+      "moderat|listening session|host"
+    ]
+  },
+  "H3": {
+    "named_in_task": true,
+    "necessary": [
+      "label|sticker|qr",
+      "attach|stick|label|affix|apply|put|place",
+      "guide|cop(y|ies)"
+    ]
+  },
+  "H4": {
+    "named_in_task": true,
+    "necessary": [
+      "overlay",
+      "paint|fit|color|use|mount|place"
+    ]
+  },
+  "H5": {
+    "named_in_task": true,
+    "necessary": [
+      "handcart|hand cart",
+      "shuttle|west gate",
+      "transfer|carry|unload|wheel|move|roll"
+    ]
+  },
+  "H6": {
+    "named_in_task": true,
+    "necessary": [
+      "volunteer",
+      "open|start|first",
+      "remote|handover|hand off|handoff|hand over"
+    ]
+  }
+}

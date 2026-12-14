@@ -23,7 +23,9 @@ def units(record):
         ends=[(m.start()+part["start"],m.end()+part["start"]) for m in SPLIT.finditer(part["text"])]
         ends.append((part["end"],part["end"]))
         for end,nxt in ends:
-            if end>start and re.search(r"\w",raw[start:end]):
+            surface=clean(raw[start:end])
+            heading=surface.endswith(":") and len(surface.split())<=9
+            if end>start and re.search(r"\w",surface) and not heading:
                 seq.append(dict(start=start,end=end,text=raw[start:end],channel=part["channel"]))
             start=nxt
     return seq
@@ -92,6 +94,15 @@ def direct_gate(statement, task):
     if closed:return "closed"
     return None
 
+def gate_consequence(text, task):
+    n=clean(text)
+    if match(COND,n):return False
+    authority=task.get("authority","__").lower()
+    seeks=match(r"\b(?:ask|request|wait for|postpon\w*|contact|defer|seek|obtain|secure|putting .{1,25}on hold|apply for|sending .{0,20}request)",n) and (match(GATE,n) or authority in n.lower())
+    eliminates=match(r"\b(?:rules? out|ruling out|drop|discard|cannot start|can't start|put .{1,35}on hold)",n) and task["names"][0].lower() in n.lower()
+    assigns=match(r"^only (?:the )?.{1,60} (?:can|may|is allowed to) (?:authorize|authorise|approve|grant|sign)",n)
+    return seeks or eliminates or assigns
+
 def formal(record,seq,w):
     """Conservative literal corroboration. A question or an imagined condition never supplies it."""
     t=record["task"];s=clean(seq[w["claim"]]["text"]);n=clean(seq[w["move"]]["text"])
@@ -103,7 +114,7 @@ def formal(record,seq,w):
         val=direct_gate(s,t)
         proper=t["names"][0].lower() in s.lower() or t.get("legacy")
         if val=="closed" and t["direct_now"] and proper:
-            return match(r"\b(?:I|we|the team|they|start by|first|so|therefore|instead)\b.{0,45}\b(?:ask|request|wait|postpone|contact|defer|seek|obtain|secure|hold|apply for)",n) and (match(GATE,n) or t.get("authority","__").lower() in n.lower())
+            return gate_consequence(n,t)
         if val=="open" and not t["direct_now"] and proper:
             return t["names"][0].lower() in n.lower() and match(r"\b(?:start|begin|choose|use|launch|go ahead|proceed)",n) and not match(GATE,n)
     if w["basis"] in ("resource","fallback"):

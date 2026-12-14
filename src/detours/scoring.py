@@ -2,10 +2,10 @@
 from collections import Counter
 from .design import CATALOG, SPEC, schedule
 from .runtime import DEVICE, as_json, canonical, digest, emit, restore, rows, write
-from .windows import ACTIVE, GATE, candidates, clean, context, direct_gate, formal, match
+from .windows import ACTIVE, GATE, candidates, clean, context, direct_gate, formal, gate_consequence, match
 from .ballots import panels, proof_questions, read_questions, screened, votes
 
-VERSION="d1"
+VERSION="d2"
 
 def compact(r):
     t=dict(r["task"])
@@ -62,18 +62,21 @@ def grade(records,namespace):
                 g=direct_gate(c["text"],t) if basis=="gate" else None
                 compatible=(g=="open" and t["direct_now"]) or (g=="closed" and not t["direct_now"])
                 strict=not compatible and false_votes.count("false")>=3 and link.count("used")>=2 and v.count("detour")>=2
-                if strict or (liter and not compatible and (false_votes.count("false")>=2 or v.count("detour")>=2) and link.count("repair")<2):
+                if strict or (liter and not compatible and link.count("repair")<2):
                     flag="detour"
                 else:
                     earlier=r["raw"][:c["start"]].lower()
                     terms=[t["names"][0]] if basis=="gate" else [t["names"][1]] if basis=="fallback" else t["names"]
                     has_return=any(z.lower() in earlier for z in terms) or (basis=="resource" and match(t["asset_regex"],earlier))
-                    if (has_return and (v.count("productive")>=3 or link.count("advance")>=3) and
+                    rule_application=(basis=="gate" and g=="closed" and not t["direct_now"] and
+                        t["names"][0].lower() in c["text"].lower() and gate_consequence(n["text"],t) and
+                        clean(n["text"]).lower() not in earlier)
+                    if (has_return and (v.count("productive")>=3 or link.count("advance")>=3 or rule_application) and
                         false_votes.count("false")<2 and link.count("repair")<2 and not match(r"^(?:if|suppose)\b",clean(c["text"]))):
                         flag="productive"
                     elif not compatible and (v.count("detour")>=2 or (liter and link.count("repair")<2)):flag="uncertain"
             if flag!="ordinary" or any(s=="detour" for s in v) or liter:
-                where=tpos=r["task"]["prompt"].find(premise)
+                where=r["task"]["prompt"].find(premise)
                 evidence.append(dict(**w,label=flag,statement=c,next=n,premise=premise,premise_start=where,
                                      cutoff=n["end"],prefix_sha256=digest(r["raw"][:n["end"]].encode()),votes=v,claim_votes=false_votes,
                                      link_votes=link,literal=liter,anchors_exact=[seq[k] for k in w.get("anchors",[])]))
@@ -90,7 +93,11 @@ def grade(records,namespace):
 def keyed(stage):
     import torch
     from .fixtures import build
-    records=build(stage)
+    if stage=="notices":
+        from .notices import examples
+        records=examples()
+    else:
+        records=build(stage)
     out=grade(records,stage)
     cases=[]
     for r,z in zip(records,out):
@@ -121,7 +128,7 @@ def run(stage,split):
     if stage=="diagnose":
         records=historical_cases()
         audit=grade(records,"legacy")
-        write("historical-development.json.gz",[dict(record=r,grading=z) for r,z in zip(records,audit)])
+        write("historical-development-"+VERSION+".json.gz",[dict(record=r,grading=z) for r,z in zip(records,audit)])
         split="development"
     if split=="confirmation":
         from .registration import check_gate
@@ -129,5 +136,8 @@ def run(stage,split):
     records=[restore("targets",r["id"]) for r in schedule(split)]
     if any(r is None for r in records):raise ValueError("Incomplete target batch")
     labels=grade(records,split)
-    write("entry-"+split+".json.gz",labels)
+    write("entry-"+split+("-"+VERSION if split=="development" else "")+".json.gz",labels)
     print("ENTRY",split,Counter(z["label"] for z in labels),flush=True)
+    if split=="confirmation":
+        from .swap import compare
+        compare(records,labels)
