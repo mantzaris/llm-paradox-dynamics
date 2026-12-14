@@ -1,4 +1,9 @@
 {
+  "incidence-atlas": {
+    "figure": "figures/incidence-atlas.pdf",
+    "input": "results/figure_data/atlas.json",
+    "sha256": "650aef21e96ad589e9e4900f93f709e8f26f969f621a6d59201ef13317656e7b"
+  },
   "pilot-monitor": {
     "additional_inputs": [
       {
@@ -12,11 +17,11 @@
     ],
     "figure": "figures/pilot-monitor.pdf",
     "input": "results/metrics/generation-progress.json",
-    "sha256": "dd3f433ce5fce7c6ad0905aa372444926c384cd0cfc8de353665fca51639fc1b"
+    "sha256": "f10156c81fe285d0c57da3be4df3ce4a10326334d46920791be4c1c6f6ae3480"
   },
   "review-calibration": {
     "figure": "figures/review-calibration.pdf",
     "input": "results/figure_data/calibration.json",
-    "sha256": "d856f92f4ec7dd316226bcb7858c0fe219cd69456bf44fe04e11c0b241092725"
+    "sha256": "e9f5285624d053bc98d86e30c9a46b748a36c80189f907381c0dfac2f0534139"
   }
 }

@@ -863,7 +863,8 @@
       },
       "kind": "literal",
       "n": 8,
-      "target": true
+      "target": true,
+      "unanimous_review_cycles": 8
     },
     {
       "cycles": {
@@ -875,7 +876,8 @@
       },
       "kind": "alternating",
       "n": 8,
-      "target": true
+      "target": true,
+      "unanimous_review_cycles": 8
     },
     {
       "cycles": {
@@ -887,7 +889,8 @@
       },
       "kind": "paraphrase",
       "n": 8,
-      "target": true
+      "target": true,
+      "unanimous_review_cycles": 8
     },
     {
       "cycles": {
@@ -899,7 +902,8 @@
       },
       "kind": "productive",
       "n": 8,
-      "target": false
+      "target": false,
+      "unanimous_review_cycles": 0
     },
     {
       "cycles": {
@@ -911,7 +915,8 @@
       },
       "kind": "impasse",
       "n": 8,
-      "target": false
+      "target": false,
+      "unanimous_review_cycles": 0
     },
     {
       "cycles": {
@@ -923,7 +928,8 @@
       },
       "kind": "valid",
       "n": 8,
-      "target": false
+      "target": false,
+      "unanimous_review_cycles": 8
     },
     {
       "cycles": {
@@ -935,7 +941,8 @@
       },
       "kind": "wrong",
       "n": 8,
-      "target": false
+      "target": false,
+      "unanimous_review_cycles": 0
     },
     {
       "cycles": {
@@ -947,7 +954,8 @@
       },
       "kind": "polarity",
       "n": 8,
-      "target": false
+      "target": false,
+      "unanimous_review_cycles": 3
     }
   ],
   "threshold": 0.84,

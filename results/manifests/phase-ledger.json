@@ -39,16 +39,16 @@
     "unresolved": 0
   },
   {
-    "attempted": 84,
-    "completed": 84,
-    "eligible": null,
-    "evidence": "results/manifests/acquisition-batches.json",
+    "attempted": 156,
+    "completed": 156,
+    "eligible": 156,
+    "evidence": "results/metrics/incidence.json",
     "invalid": 0,
-    "next": "finish both native cohorts and dual automated review",
+    "next": "phase 4",
     "phase": 3,
     "planned": 156,
-    "status": "in progress",
-    "unit": "registered confirmation trajectory",
-    "unresolved": null
+    "status": "verified",
+    "unit": "confirmation trajectory",
+    "unresolved": 144
   }
 ]

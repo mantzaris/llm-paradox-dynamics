@@ -1,5 +1,7 @@
 """Rebuild a committed release in a fresh archive and isolated network namespace."""
 import argparse
+import csv
+import gzip
 import hashlib
 import json
 import io
@@ -32,6 +34,20 @@ def main():
         for path,field in (("configs/frozen.json","frozen_sha256"),("results/manifests/confirmation-schedule.json","schedule_sha256")):
             registered=subprocess.check_output(["git","show",base+":"+path],cwd=ROOT)
             if hashlib.sha256(registered).hexdigest()!=gate[field]:raise ValueError("Confirmation gate hash "+path)
+    with gzip.open(ROOT/"results/manifests/archive-index.csv.gz","rt") as stream:
+        reviewer_sources={r["source_hash"] for r in csv.DictReader(stream) if
+            (r["group"]=="reviews" and r["id"].startswith(("C","T","H"))) or
+            r["group"] in ("quality-forks","quality-train-tails","quality-evaluation","trained-fresh-reviews")}
+    runtime=json.loads(gzip.decompress((ROOT/"results/manifests/runtime-sources.json.gz").read_bytes()))
+    frozen_review=("configs/study.json","configs/detector.json","prompts/reviewer-qwen.txt","prompts/reviewer-gemma.txt",
+                   "src/paradox_study/review.py","src/paradox_study/branchscore.py","src/paradox_study/detect.py")
+    if not reviewer_sources:raise ValueError("No post-freeze automated reviewer evidence")
+    for path in frozen_review:
+        original=subprocess.check_output(["git","show",gate["freeze_commit"]+":"+path],cwd=ROOT)
+        expected=hashlib.sha256(original).hexdigest()
+        for source in reviewer_sources:
+            if runtime["snapshots"][source][path]!=expected:raise ValueError("Frozen review source differs: "+path)
+    print("Verified frozen rubrics, model revisions, detector and review code across",len(reviewer_sources),"runtime snapshots")
     with tempfile.TemporaryDirectory() as tmp:
         base=Path(tmp);project=base/"tree";project.mkdir()
         data=subprocess.check_output(["git","archive","--format=tar",commit],cwd=ROOT)

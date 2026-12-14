@@ -114,7 +114,7 @@ def draw_calibration():
 
 def draw_atlas():
     d=read("atlas");f=plt.figure(figsize=(11,7.3))
-    title(f,"When did the models stop making progress?","Ordinary stochastic decoding on the same 12 confirmation structures per cell.")
+    title(f,"Which conflicts produced confirmed gridlock?","Ordinary stochastic decoding on the same 12 confirmation structures per cell.")
     ax=f.add_axes([.055,.646,.89,.165]);ax.axis("off")
     s=d["example"];v=d["counter"]
     text(ax,0,1,"Hard-rule edit  ·  "+s["structure"],10,color=TEAL,weight="bold")
@@ -137,9 +137,13 @@ def draw_atlas():
         a.imshow(np.ma.masked_invalid(mat),cmap=cmap,vmin=0,vmax=1,aspect="auto")
         for (i,j),r in vals.items():
             col="white" if (r["rate"] or 0)>.6 else INK
-            a.text(j,i-.18,f"{r['event']} / {r['scorable']}",ha="center",va="center",fontsize=14,weight="bold",color=col)
+            shade="#edf1f1" if not r["scorable"] else "none"
+            a.add_patch(Rectangle((j-.5,i-.5),1,1,facecolor=shade,edgecolor="white",lw=1.4,zorder=1))
+            label=f"{r['event']} / {r['scorable']}" if r["scorable"] else "0 scorable"
+            a.text(j,i-.18,label,ha="center",va="center",fontsize=13 if r["scorable"] else 10.5,weight="bold",color=col)
             a.text(j,i+.10,f"{r['unresolved']} unresolved",ha="center",va="center",fontsize=7.1,color=col)
-            a.text(j,i+.29,f"{r['any_online_alarm']} detector flags",ha="center",va="center",fontsize=7.1,color=col)
+            flags=r["any_online_alarm"]
+            a.text(j,i+.29,f"{flags} detector flag"+("" if flags==1 else "s"),ha="center",va="center",fontsize=7.1,color=col)
         a.set_xticks([0,1],["Aligned","Competing"]);a.set_xlabel("Preferences")
         a.set_yticks([0,1],["Feasible","Impossible"] if n==0 else ["",""])
         a.tick_params(length=0);a.spines[["left","bottom"]].set_visible(False)
@@ -157,8 +161,8 @@ def draw_atlas():
     a.axvline(0,color=GRAY,lw=.8);a.set_yticks(range(4),["Interaction","Affective − aligned","Hard − aligned","Mixed − aligned"])
     lim=2 if any(abs(x["full_upper"])>1 or abs(x["full_lower"])>1 for x in d["effects"] if x["arm"]=="ordinary") else 1
     a.set_xlim(-lim-.02,lim+.02);a.set_xlabel("Difference in entry probability");grid(a)
-    a.legend(handles=[Line2D([],[],marker="o",ls="",color=TEAL,label="Qwen"),Line2D([],[],marker="s",ls="",color=RUST,label="Gemma")],
-             loc="upper right",bbox_to_anchor=(1,1.03),ncol=2,frameon=False,fontsize=7.5,handlelength=.6)
+    f.legend(handles=[Line2D([],[],marker="o",ls="",color=TEAL,label="Qwen"),Line2D([],[],marker="s",ls="",color=RUST,label="Gemma")],
+             loc="upper right",bbox_to_anchor=(.952,.644),ncol=2,frameon=False,fontsize=7.5,handlelength=.6)
     b=f.add_axes([.055,.09,.89,.117]);b.axis("off")
     text(b,0,1,"Sampler checks",10,weight="bold")
     for j,m in enumerate(("qwen","gemma")):
@@ -167,7 +171,7 @@ def draw_atlas():
             xs=[r for r in d["cells"] if r["model"]==m and r["arm"]==sampler]
             if xs:parts.append(sampler+"  "+str(sum(r["event"] for r in xs))+"/"+str(sum(r["scheduled"] for r in xs)))
         text(b,.0 if j==0 else .51,.61,NAMES[m]+"     "+"     ".join(parts),9.1,color=COLORS[m])
-    f.text(.055,.045,"Atlas labels show confirmed / scorable trials. Pale lines cover all unresolved assignments. Dark lines show structure-bootstrap 95% intervals.",fontsize=8,color=MUTED)
+    f.text(.055,.045,"Atlas labels show confirmed / scorable trials. Pale lines cover all unresolved assignments. Points mark scorable paired estimates, with 95% intervals where estimable.",fontsize=8,color=MUTED)
     finish(f,"incidence-atlas")
 
 

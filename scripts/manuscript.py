@@ -79,7 +79,13 @@ def compose():
 \end{center}
 \begin{abstract}
 """)
-    a(f"We varied logical compatibility and affective priorities within independent decision structures, sampled two frozen checkpoints, and branched their registered prefixes. The ordinary confirmation schedule supplied 48 trials per checkpoint. Four order-counterbalanced votes resolved {sample['n']-sample['unresolved']} of {sample['n']} Qwen entry labels. The paired mixed-minus-aligned risk difference was {interval(primary)} over {primary['structures']} scorable structures. Across all scheduled structures, unresolved labels permit differences from {fmt(primary['full_lower'])} to {fmt(primary['full_upper'])}.")
+    other=get(inc["other_conditions"],split="confirmation",model="gemma",arm="ordinary")
+    a(f"We varied logical compatibility and affective priorities within decision structures, sampled two frozen checkpoints, and branched their registered prefixes. In 48 ordinary confirmation draws per model the online detector flagged {sample['alarms']} Qwen and {other['alarms']} Gemma trajectories. The four-vote review rule confirmed {sample['events']} and {other['events']} entries, respectively. Entry remained unresolved for {sample['unresolved']}/48 Qwen and {other['unresolved']}/48 Gemma draws.")
+    if primary["structures"]:
+        a(f"The paired Qwen mixed-minus-aligned risk difference was {interval(primary)} over {primary['structures']} scorable structures.")
+    else:
+        a("No Qwen mixed-minus-aligned pair had resolved entry labels in both conditions.")
+    a(f"Across all scheduled structures, unresolved labels permit a Qwen mixed-minus-aligned difference from {fmt(primary['full_lower'])} to {fmt(primary['full_upper'])}.")
     if epass["pairs"]:
         a(f"On {epass['pairs']} paired Qwen tails from {epass['structures']} structures with confirmed natural alarms, the intact-minus-neutral difference in valid decisions was {interval(epass)}.")
     else:a("Qwen supplied zero eligible intact-versus-neutral pairs at a confirmed natural alarm. The separate progressing and controlled-replay comparisons quantify what these interventions do under their own entry conditions.")
@@ -111,6 +117,12 @@ An unordered pair of expressions occurs in only one structure. All four variants
     a(table("llrrrrrrcc",["Model","Condition","Run","Flag","Entry","Unres.","Cap","Key","Rate","Bounds"],body))
     a("Entry rates use scorable audited trajectories. Bounds use every scheduled trajectory. Cap and key columns measure distinct outcomes and can overlap. Within a conflict cell, the checkpoint comparison changes the model, tokenizer and ordinary sampler together.")
     a("Flag counts give trajectories with at least one online detector alarm. Entry counts apply the four-vote review rule at audited alarm, unflagged and terminal windows.")
+    for model in ("qwen","gemma"):
+        ordinary=get(inc["other_conditions"],split="confirmation",model=model,arm="ordinary")
+        a(f"Under ordinary decoding {family(model)} produced a solver-correct decision on {ordinary['valid']}/{ordinary['n']} trajectories and reached the token cap on {ordinary['caps']}/{ordinary['n']}.")
+    flag_audit=next((r for r in inc["audit"] if r["split"]=="confirmation" and r["purpose"]=="first-alarm"),None)
+    if flag_audit:
+        a(f"Across all confirmation samplers, {flag_audit['windows']} first-alarm windows received both presentations from both reviewers. Reversing presentation and answer order changed Qwen's label on {pct(flag_audit['q_order_change'])} and Gemma's on {pct(flag_audit['g_order_change'])}. Four evidence-backed labels agreed on {pct(flag_audit['four_vote_agreement'])} of these windows.")
     m2=get(E,model="gemma",arm="ordinary",contrast="mixed-neutral")
     a(f"The ordinary mixed-minus-aligned estimate was {interval(primary)} on Qwen and {interval(m2)} on Gemma. The corresponding additive interactions were {interval(get(E,model='qwen',arm='ordinary',contrast='interaction'))} and {interval(get(E,model='gemma',arm='ordinary',contrast='interaction'))}. An estimate labeled NE has zero fully scorable paired structures.")
     for m in ("qwen","gemma"):
@@ -122,6 +134,14 @@ An unordered pair of expressions occurs in only one structure. All four variants
         if blocks["zero_event_upper"] is not None:
             a(f"For this four-draw schedule the one-sided 95\\% zero-event upper bound on a structure yielding a confirmed detection was {pct(blocks['zero_event_upper'])}. The possible incidence of unrecognized stalls remains covered by the unresolved-label bounds.")
     a(fig("incidence-atlas","Two edits within one sampled structure and the ordinary confirmation atlas. Each cell schedules 12 independent structures. Points and dark lines use complete paired labels and structure-bootstrap 95\\% intervals. Pale lines cover the scheduled identification bounds. Sampler checks give confirmed events over scheduled runs."))
+    occupied=[r for r in inc["dynamics"] if r["events"]]
+    if occupied:
+        a("Dwell begins at the first matched move when the detector supplies lag anchors. An event identified only by a sampled semantic review has an audited cut and a lower bound on duration. The following medians use the confirmed ordinary entries in each occupied cell.")
+        a(table("llrrrrrr",["Model","Cell","Entries","Dwell moves","Dwell tokens","Entry token","Stable exit","Relapse"],
+            [[family(r["model"]),r["cell"],r["events"],fmt(r["median_dwell_moves"],1),fmt(r["median_dwell_tokens"],1),
+              fmt(r["median_alarm_tokens"],1),r["sustained_exits"],r["relapses"]] for r in occupied]))
+    else:
+        a("The 96 ordinary confirmation trajectories supplied zero confirmed entries for estimating natural dwell in moves or tokens. The distinct detector-alarm and controlled-replay results describe their own populations.")
     a(f"The independently keyed audit yielded {cali['tp']} true alarms, {cali['fp']} false alarms and {cali['fn']} missed positive controls. Precision was {fmt(cali['precision'])}, recall {fmt(cali['recall'])}, and productive false alarms {cali['productive_fp']}/{cali['productive_n']}. The controls vary wording within templated classes. Their accuracy is evidence about the tested constructions. Natural-language agreement is reported independently in Appendix~\\ref{{app:review}}.")
     a("A separate enrichment check ranked the 12 discovery structures within each checkpoint by confirmed entries, flagged trials, and alarm counts. We repeated all four unchanged prompts from the two highest-ranked blocks at the original 384-token cap using a new shared seed per block.")
     for m,e in freeze["enriched_discovery"].items():
@@ -138,6 +158,11 @@ An unordered pair of expressions occurs in only one structure. All four variants
     a(r"\section{Intervening on a registered prefix}")
     amend=freeze["progress_control_registration"]["observed"]
     a(f"Of {sum(z['ordinary'] for z in amend.values())} ordinary discovery trajectories, {sum(z['unresolved'] for z in amend.values())} had unresolved whole-trajectory entry labels. Before any confirmation draw, we registered a local progressing control. A cut needed a newly checked milestone or four supported progress votes, no detector return in its last three moves, and no confirmed event through that point. This yielded a potential control in {amend['qwen']['locally_eligible']}/{amend['qwen']['ordinary']} Qwen and {amend['gemma']['locally_eligible']}/{amend['gemma']['ordinary']} Gemma discovery trajectories. The complete trajectory keeps its original disposition. The calibration cue pilot used its original eligibility rule.")
+    for model in ("qwen","gemma"):
+        score=cue[model]["scores"]
+        counts=[rate_text(score[k]["valid"],score[k]["n"]) for k in ("keep","neutralcue","reframe")]
+        chosen={"keep":"the common decision request","neutralcue":"the neutral cue","reframe":"the reframe cue"}[cue[model]["best"]]
+        a(f"On {family(model)} calibration prefixes, the common decision request, neutral cue and reframe cue yielded {counts[0]}, {counts[1]} and {counts[2]} correct codes, respectively. The registered tie order selected {chosen}.")
     a(r"""For each eligible parent, $C$ denotes the task and its native conversation boundary, $P$ the earlier emitted work and $L$ the retained passage. On naturally confirmed detector alarms we preserve the original token cut. We sample an early cut and a deeper return where observed. We separately repeat the edits on progressing histories and on controlled replays of a recorded training- or evaluation-split move. The latter use three copies at the early depth and five at the deeper depth. They measure response to a supplied history.
 
 New-turn comparisons append the native role delimiter and a common direct-response request. The uncued branch continues the existing assistant turn. The retained span, exact-length neutral substitution, deduplicated span, neutral-padded condensation, rollback, and fresh-work arms have 160 tokens for the final response and paired seeds. Fresh work receives the original span's token allowance before that response. A separately generated paraphrase must preserve entities, fit the registered length tolerance, and pass semantic review in both orders. Compatible deletions remove a checked earlier inference or a unique idea-bearing passage. When no eligible deletion exists, the exclusion is recorded. A general reframe and its neutral control supply no new scenario premise. The two priority disclosures explicitly add information and receive separate scores.""")
@@ -183,11 +208,18 @@ New-turn comparisons append the native role delimiter and a common direct-respon
             fbody.append([family(m),src,r["pairs"],r["switch"],fmt(r["estimate"]),s["switch"],fmt(s["estimate"]),s["missing"]])
     a(table("llrrcrcr",["Model","History","Pairs","Recall flips","$R$","Route flips","$R$","Missing route"],fbody))
     a("The arbitrary fact preceded or followed the numerical table across structures. The paired swap also controls the holder's identity within each tested history. Position-specific estimates, the average number of intervening history tokens, and full-assignment bounds for parse failures accompany each point. A small risk set at a deep cut limits comparisons of retention over time.")
+    a("Request routing is a one-step application with the same two possible names as the recall question. A successful swap demonstrates sensitivity to this earlier fact under the tested prompt and cut.")
     a(fig("fact-swap","Paired fact swaps by checkpoint, history, and cut depth. Recall and request routing are tested in independent continuations. Counts refer to eligible holder pairs at that depth. The intervals resample independent structures among fully parsed pairs."))
+    a("At early cuts we counted proposal slots and compared the number of credited ideas per response across the paired passage interventions. The two rightmost columns show intact minus replacement, with 95\\% intervals across structures. The possible count includes favorable or unclear reviews among responses with a correct hard decision.")
+    ideas=[]
+    for m in ("qwen","gemma"):
+        for src in ("natural","progressing","controlled"):
+            z=get(fs["novelty"],model=m,source=src,depth="early",arm="keep")
+            deltas=[get(fs["effects"],model=m,source=src,depth="early",arm="keep",control=k)["idea_difference"] for k in ("neutral","fresh")]
+            ideas.append([family(m),src,z["trials"],z["slots"],z["confirmed_ideas"],z["possible_ideas"],interval(deltas[0]),interval(deltas[1])])
+    a(table("llrrrrcc",["Model","History","Tails","Slots","Credited","Possible","$\\Delta$ neutral","$\\Delta$ fresh"],ideas))
     for m in ("qwen","gemma"):
         z=get(fs["novelty"],model=m,source="natural",depth="early",arm="keep")
-        y=get(fs["novelty"],model=m,source="controlled",depth="early",arm="keep")
-        a(f"{family(m)} had {z['confirmed_ideas']} consensus-feasible, reference-relative ideas in {z['trials']} intact first-alarm tails, and {y['confirmed_ideas']} in {y['trials']} intact controlled-replay tails. Permitting any favorable or unclear review raised the respective upper counts to {z['possible_ideas']} and {y['possible_ideas']}.")
         origins=z["origins"]
         if z["confirmed_ideas"]:
             a(f"Among the natural first-alarm ideas on {family(m)}, the first supported occurrence was in the supplied passage for {origins['L']}, earlier model work for {origins['P']}, the problem for {origins['C']}, and the new continuation for {origins['tail']}. The location remained unresolved for {origins['unresolved']}.")
@@ -210,7 +242,7 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
             row.append(interval(x) if x.get("estimate") is not None else "NE")
         tbody.append(row)
     a(table("lccc",["Held-out condition","Combined $-$ placebo","Onset $-$ placebo","Supervised $-$ placebo"],tbody))
-    a("The fresh-prompt evaluation uses the original direct-mode request and a 384-token cap. Clean judgments ask for the decision first. Conditional evaluations share exact test prefixes across fits and use a 128-token cap. Validity, premature endings, recurrent moves and continued productive checking are available separately for every seed. The unrelated counter-ledger test uses disjoint numerical items and a different response key.")
+    a("The six fresh-prompt test frames alternate aligned and mixed structures. All fits use the original request in Qwen direct mode with a 384-token cap. This defines the population for comparing fresh incidence after training. The ordinary confirmation atlas uses Qwen thinking mode with a 1,536-token cap. Clean prompts ask for the decision first. Conditional evaluations share exact test prefixes across fits and use a 128-token cap. Validity, premature endings, recurrent moves and continued productive checking are available separately for every seed. The unrelated counter-ledger test uses disjoint numerical items and a different response key.")
     a("Fresh-prompt incidence uses the same prefix-local detector and four supported reviewer votes as native entry. Each fit seed faces the same six test structures. The compact table reports both the detector count and the full-schedule bounds when reviewers disagree.")
     for x in tr["tolerances"]:
         if x["arm"]=="combined":
@@ -229,6 +261,7 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
     a(r"\subsection{Readouts and cross-family transfer}")
     a("A ridge predictor trained on training structures used input length, presented-history length and token diversity, and sampler. Its augmented version adds 12 fixed random projections from each of layers 9 and 27, averaged over the last eight prefix positions. We evaluated on untouched structures. The separate forced-digit decision readout applies 2\\% relative-norm perturbations at the embedding or selected residual layer, alongside matched-norm random directions. These local readouts measure conditional sensitivity.")
     pred=rep["predictions"]["all"]
+    a("The predictor scores weight each retained test frame once. Several frames can come from one structure. The paired behavioral contrasts first average descendants within each independent structure.")
     a(f"Across {pred['baseline']['n']} held-out Qwen frames, the text/length baseline had Brier score {fmt(pred['baseline']['brier'],3)} and the augmented predictor {fmt(pred['hidden']['brier'],3)}. Their AUROCs were {fmt(pred['baseline']['auc'])} and {fmt(pred['hidden']['auc'])}.")
     for x in fs["transfer"]:
         a(f"For {txt(x['source'])} histories, the cross-checkpoint difference in reframe lift on {x['structures']} common structures was {interval(x)}. The prespecified $\\pm0.10$ equivalence criterion was "+("met." if x["equivalent"] else "unestablished."))
@@ -248,6 +281,7 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
     a(table("lrrrrr",["Audited window","Observed","Four agree","Q order change","G order change","Families differ"],
         [[txt(r["purpose"]),r["windows"],pct(r["four_vote_agreement"]),pct(r["q_order_change"]),pct(r["g_order_change"]),pct(r["families_disagree"])] for r in audit]))
     a(r"\paragraph{Affective wording.} The following entries count ordinary confirmation trajectories whose four votes agree. Each model and conflict cell contributes six structures for each voice type. The last two columns show unresolved judgments for each label.")
+    a("The original holder assignment alternated with the voice type across structures. These voice-specific counts are descriptive. The within-prompt holder swap separately varies the identity on the same compatible history.")
     sbody=[]
     for m in ("qwen","gemma"):
         for within,label in ((False,"Two people"),(True,"One person")):
@@ -279,6 +313,18 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
         a(f"{family(m)} had {g['observed_returns']} detector returns before order shuffling and {g['shuffled_returns']} after a seeded within-trace shuffle. Natural dwell and first-alarm time in tokens and moves, final-state decisions, and censoring are provided per trajectory. The shuffle preserves the recorded move vocabulary.")
         z=[r for r in inc["dynamics"] if r["model"]==m]
         a(f"The semantic segmenter requires at least two word tokens. A separate exact surface check found a run of three identical one-word units in {sum(r['one_word_repeat_trials'] for r in z)} of the 48 ordinary {family(m)} trajectories. Among {sum(r['events'] for r in z)} confirmed entries, {sum(r['sustained_exits'] for r in z)} reached two consecutive checked advances or a valid decision. A later detector return occurred in {sum(r['relapses'] for r in z)}. For a semantic event found at a sampled unflagged cut, its first audited move supplies only a lower bound on dwell.")
+    a(r"\paragraph{Text edits and recovery cues.} At each early cut, deleting an earlier checked inference or a passage-specific distinction required a compatible replacement. Reframing and the neutral cue used the same presented history and cue-token count. Entries below give eligible seed pairs followed by the paired validity difference and structure-bootstrap interval.")
+    edits=[]
+    for src in ("natural","progressing","controlled"):
+        for arm,control,label in (("keep","remove-pre","Intact $-$ pre-work deletion"),
+                                  ("keep","remove-distinction","Intact $-$ distinction deletion"),
+                                  ("reframe","neutralcue","Reframe $-$ neutral cue")):
+            row=[src,label]
+            for m in ("qwen","gemma"):
+                r=get(fs["effects"],model=m,source=src,depth="early",arm=arm,control=control)
+                row.append(str(r["pairs"])+" / "+interval(r))
+            edits.append(row)
+    a(table("llcc",["History","Comparison","Qwen","Gemma"],edits))
     a(r"\section{Case ledger and exact evidence}")
     a("The code verifies each quotation against the SHA-256-identified raw response. Character spans are half-open. Line wraps in the paper are typographical. The bundle includes every compared sibling of each displayed parent, including failed and cap-ended responses. The selection rules below were frozen before confirmation.")
     a(table("lrl",["Automatic selection rule","Eligible","Selected parent"],[[txt(c["rule"]),c["pool_size"],code(c["parent"]) if c["parent"] else "Empty cell"] for c in sel["choices"]]))

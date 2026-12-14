@@ -147,6 +147,13 @@ def verify(stage, archive, record_batch=False):
                 judge = load("reviews", uid + "-" + model)
                 require(judge["parent"] == uid and judge["revision"] == config["models"][model]["revision"], "Review linkage")
                 require(judge["rubric_sha256"] == digest((ROOT / ("prompts/reviewer-" + model + ".txt")).read_text().strip().encode()), "Frozen rubric")
+                vote_lists=[w["onset"] for w in judge["windows"].values()]+[judge["outcome"]]+list(judge["style"].values())
+                for votes in vote_lists:
+                    for vote in votes:
+                        span=vote.get("evidence")
+                        if span:
+                            require(0<=span["start"]<span["end"]<=len(native["raw"]) and
+                                    native["raw"][span["start"]:span["end"]]==span["text"],"Review excerpt "+uid)
         if stage in ("calibration","entry"):
             schedule = read(manifest / "confirmation-schedule.json")
             frozen = read(manifest / "frozen-design.json")
@@ -156,6 +163,12 @@ def verify(stage, archive, record_batch=False):
             require(read(ROOT / "configs/frozen.json") == frozen, "Configuration copy")
             if stage == "entry":
                 require(set(r["id"] for r in schedule) == selected, "Confirmation frame")
+                for condition in schedule:
+                    native=load("trials",condition["id"])
+                    require(all(native[k]==condition[k] for k in ("structure","model","arm","cell","seed","cap","answer")),
+                            "Registered generation settings "+native["id"])
+                    require(digest(native["scenario"]["prompt"].encode())==condition["prompt_sha256"],
+                            "Registered confirmation prompt "+native["id"])
         if stage=="calibration":
             enriched=read(RESULTS/"metrics/enriched-discovery.json")["records"]
             require(len(enriched)==16 and len({r["id"] for r in enriched})==16,"Discovery enrichment frame")
