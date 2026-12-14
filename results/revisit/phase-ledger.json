@@ -49,6 +49,32 @@
     }
   },
   {
+    "candidates": 12,
+    "file": "wording-fidelity.json",
+    "prompts_sha256": "38763664359831226cafa8691ca4aec24369490b1d6ee9399c55d38f7959a092",
+    "repeated": [
+      "emotional/reciprocal"
+    ],
+    "sha256": "3d06ad92068e9dfe7a605bae80900431dd0bb6c06042b489df52e9fc86fa1ad8",
+    "stage": "Actual discovery wording"
+  },
+  {
+    "attempted": 24,
+    "completed": 24,
+    "false_controls": 0,
+    "file": "embedded-audit.json",
+    "localized": 11,
+    "sha256": "4fafcd953578cb0336a6bad31922865df0ffbb63f35afc5c8ecf9681dac12462",
+    "stage": "Long-context localization audit"
+  },
+  {
+    "cap": 4096,
+    "file": "registration.json",
+    "planned": 144,
+    "sha256": "95704e0bea2de787e38fc6355553418f439fff8e0ca02a6bed0d81d5aa29ab27",
+    "stage": "Frozen confirmation schedule"
+  },
+  {
     "file": "dialogue.json",
     "sha256": "41a34c9d34f9ce42dbb923fa2b7271bf1e0ce2a522f75d3f55a28a538830b412",
     "stage": "Separate Petri dialogue",

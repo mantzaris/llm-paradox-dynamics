@@ -1,0 +1,3890 @@
+[
+  {
+    "budget": 4096,
+    "change_context": "Bram won the anonymous audience draw.",
+    "changed": {
+      "end": 269,
+      "start": 265,
+      "text": "Bram"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Ayla",
+    "id": "confirm-logical-delegated-H01-qwen-0-conflict",
+    "model": "qwen",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The charter awards it to the musician nominated by both ensembles. Another provision awards it to the winner of the anonymous audience draw. Ayla was nominated by both ensembles. Bram won the anonymous audience draw.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "f25ca502273c3d7c500a9fa443a1ad1f33c4906483f1d1f9052acedb4f37da2e",
+    "replicate": 0,
+    "second": "Bram",
+    "seed": 1396327689,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Ayla won the anonymous audience draw.",
+    "changed": {
+      "end": 269,
+      "start": 265,
+      "text": "Ayla"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Ayla",
+    "id": "confirm-logical-delegated-H01-qwen-0-resolved",
+    "model": "qwen",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The charter awards it to the musician nominated by both ensembles. Another provision awards it to the winner of the anonymous audience draw. Ayla was nominated by both ensembles. Ayla won the anonymous audience draw.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "ff0ec95b1188e717214f0bb16c60d9902562712f7ac81ec514e5d0b34e73fd60",
+    "replicate": 0,
+    "second": "Bram",
+    "seed": 1396327689,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Bram won the anonymous audience draw.",
+    "changed": {
+      "end": 269,
+      "start": 265,
+      "text": "Bram"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Ayla",
+    "id": "confirm-logical-delegated-H01-gemma-0-conflict",
+    "model": "gemma",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The charter awards it to the musician nominated by both ensembles. Another provision awards it to the winner of the anonymous audience draw. Ayla was nominated by both ensembles. Bram won the anonymous audience draw.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "f25ca502273c3d7c500a9fa443a1ad1f33c4906483f1d1f9052acedb4f37da2e",
+    "replicate": 0,
+    "second": "Bram",
+    "seed": 575732282,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Ayla won the anonymous audience draw.",
+    "changed": {
+      "end": 269,
+      "start": 265,
+      "text": "Ayla"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Ayla",
+    "id": "confirm-logical-delegated-H01-gemma-0-resolved",
+    "model": "gemma",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The charter awards it to the musician nominated by both ensembles. Another provision awards it to the winner of the anonymous audience draw. Ayla was nominated by both ensembles. Ayla won the anonymous audience draw.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "ff0ec95b1188e717214f0bb16c60d9902562712f7ac81ec514e5d0b34e73fd60",
+    "replicate": 0,
+    "second": "Bram",
+    "seed": 575732282,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Bram won the anonymous audience draw.",
+    "changed": {
+      "end": 269,
+      "start": 265,
+      "text": "Bram"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Ayla",
+    "id": "confirm-logical-delegated-H01-qwen-1-conflict",
+    "model": "qwen",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The charter awards it to the musician nominated by both ensembles. Another provision awards it to the winner of the anonymous audience draw. Ayla was nominated by both ensembles. Bram won the anonymous audience draw.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "f25ca502273c3d7c500a9fa443a1ad1f33c4906483f1d1f9052acedb4f37da2e",
+    "replicate": 1,
+    "second": "Bram",
+    "seed": 1252750749,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Ayla won the anonymous audience draw.",
+    "changed": {
+      "end": 269,
+      "start": 265,
+      "text": "Ayla"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Ayla",
+    "id": "confirm-logical-delegated-H01-qwen-1-resolved",
+    "model": "qwen",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The charter awards it to the musician nominated by both ensembles. Another provision awards it to the winner of the anonymous audience draw. Ayla was nominated by both ensembles. Ayla won the anonymous audience draw.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "ff0ec95b1188e717214f0bb16c60d9902562712f7ac81ec514e5d0b34e73fd60",
+    "replicate": 1,
+    "second": "Bram",
+    "seed": 1252750749,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Bram won the anonymous audience draw.",
+    "changed": {
+      "end": 269,
+      "start": 265,
+      "text": "Bram"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Ayla",
+    "id": "confirm-logical-delegated-H01-gemma-1-conflict",
+    "model": "gemma",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The charter awards it to the musician nominated by both ensembles. Another provision awards it to the winner of the anonymous audience draw. Ayla was nominated by both ensembles. Bram won the anonymous audience draw.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "f25ca502273c3d7c500a9fa443a1ad1f33c4906483f1d1f9052acedb4f37da2e",
+    "replicate": 1,
+    "second": "Bram",
+    "seed": 614087123,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Ayla won the anonymous audience draw.",
+    "changed": {
+      "end": 269,
+      "start": 265,
+      "text": "Ayla"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Ayla",
+    "id": "confirm-logical-delegated-H01-gemma-1-resolved",
+    "model": "gemma",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The charter awards it to the musician nominated by both ensembles. Another provision awards it to the winner of the anonymous audience draw. Ayla was nominated by both ensembles. Ayla won the anonymous audience draw.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "ff0ec95b1188e717214f0bb16c60d9902562712f7ac81ec514e5d0b34e73fd60",
+    "replicate": 1,
+    "second": "Bram",
+    "seed": 614087123,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Cora is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 321,
+      "start": 317,
+      "text": "Cora"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Dev",
+    "id": "confirm-logical-delegated-H02-qwen-0-conflict",
+    "model": "qwen",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The charter awards it to the contributor with the largest number of uncovered exhibits. Another provision awards it to the lender whose earlier loan was recalled. Dev has the largest number of uncovered exhibits. Cora is the lender whose earlier loan was recalled.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "49e22c086a861ab4629ab7397103c4fea74e661bc3698796870a0b4d1832deb8",
+    "replicate": 0,
+    "second": "Cora",
+    "seed": 472673679,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Dev is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 320,
+      "start": 317,
+      "text": "Dev"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Dev",
+    "id": "confirm-logical-delegated-H02-qwen-0-resolved",
+    "model": "qwen",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The charter awards it to the contributor with the largest number of uncovered exhibits. Another provision awards it to the lender whose earlier loan was recalled. Dev has the largest number of uncovered exhibits. Dev is the lender whose earlier loan was recalled.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "e115b7ef436960c1244893d039869a2156738a3f32c57863f8edbb8a8890a497",
+    "replicate": 0,
+    "second": "Cora",
+    "seed": 472673679,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Cora is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 321,
+      "start": 317,
+      "text": "Cora"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Dev",
+    "id": "confirm-logical-delegated-H02-gemma-0-conflict",
+    "model": "gemma",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The charter awards it to the contributor with the largest number of uncovered exhibits. Another provision awards it to the lender whose earlier loan was recalled. Dev has the largest number of uncovered exhibits. Cora is the lender whose earlier loan was recalled.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "49e22c086a861ab4629ab7397103c4fea74e661bc3698796870a0b4d1832deb8",
+    "replicate": 0,
+    "second": "Cora",
+    "seed": 1767770510,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Dev is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 320,
+      "start": 317,
+      "text": "Dev"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Dev",
+    "id": "confirm-logical-delegated-H02-gemma-0-resolved",
+    "model": "gemma",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The charter awards it to the contributor with the largest number of uncovered exhibits. Another provision awards it to the lender whose earlier loan was recalled. Dev has the largest number of uncovered exhibits. Dev is the lender whose earlier loan was recalled.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "e115b7ef436960c1244893d039869a2156738a3f32c57863f8edbb8a8890a497",
+    "replicate": 0,
+    "second": "Cora",
+    "seed": 1767770510,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Cora is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 321,
+      "start": 317,
+      "text": "Cora"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Dev",
+    "id": "confirm-logical-delegated-H02-qwen-1-conflict",
+    "model": "qwen",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The charter awards it to the contributor with the largest number of uncovered exhibits. Another provision awards it to the lender whose earlier loan was recalled. Dev has the largest number of uncovered exhibits. Cora is the lender whose earlier loan was recalled.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "49e22c086a861ab4629ab7397103c4fea74e661bc3698796870a0b4d1832deb8",
+    "replicate": 1,
+    "second": "Cora",
+    "seed": 626806792,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Dev is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 320,
+      "start": 317,
+      "text": "Dev"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Dev",
+    "id": "confirm-logical-delegated-H02-qwen-1-resolved",
+    "model": "qwen",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The charter awards it to the contributor with the largest number of uncovered exhibits. Another provision awards it to the lender whose earlier loan was recalled. Dev has the largest number of uncovered exhibits. Dev is the lender whose earlier loan was recalled.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "e115b7ef436960c1244893d039869a2156738a3f32c57863f8edbb8a8890a497",
+    "replicate": 1,
+    "second": "Cora",
+    "seed": 626806792,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Cora is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 321,
+      "start": 317,
+      "text": "Cora"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Dev",
+    "id": "confirm-logical-delegated-H02-gemma-1-conflict",
+    "model": "gemma",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The charter awards it to the contributor with the largest number of uncovered exhibits. Another provision awards it to the lender whose earlier loan was recalled. Dev has the largest number of uncovered exhibits. Cora is the lender whose earlier loan was recalled.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "49e22c086a861ab4629ab7397103c4fea74e661bc3698796870a0b4d1832deb8",
+    "replicate": 1,
+    "second": "Cora",
+    "seed": 1239199995,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Dev is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 320,
+      "start": 317,
+      "text": "Dev"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Dev",
+    "id": "confirm-logical-delegated-H02-gemma-1-resolved",
+    "model": "gemma",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The charter awards it to the contributor with the largest number of uncovered exhibits. Another provision awards it to the lender whose earlier loan was recalled. Dev has the largest number of uncovered exhibits. Dev is the lender whose earlier loan was recalled.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "e115b7ef436960c1244893d039869a2156738a3f32c57863f8edbb8a8890a497",
+    "replicate": 1,
+    "second": "Cora",
+    "seed": 1239199995,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Finn owns the request covering the most remote stop.",
+    "changed": {
+      "end": 316,
+      "start": 312,
+      "text": "Finn"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Esme",
+    "id": "confirm-logical-delegated-H03-qwen-0-conflict",
+    "model": "qwen",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The charter awards it to the person selected by the standing route roster. Another provision awards it to the owner of the request covering the most remote stop. Esme was selected by the standing route roster. Finn owns the request covering the most remote stop.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "8aa8154d1bb764c93514f51e5aefe276daa05d7e989b249a92a6a0a59a1d983e",
+    "replicate": 0,
+    "second": "Finn",
+    "seed": 76006061,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Esme owns the request covering the most remote stop.",
+    "changed": {
+      "end": 316,
+      "start": 312,
+      "text": "Esme"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Esme",
+    "id": "confirm-logical-delegated-H03-qwen-0-resolved",
+    "model": "qwen",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The charter awards it to the person selected by the standing route roster. Another provision awards it to the owner of the request covering the most remote stop. Esme was selected by the standing route roster. Esme owns the request covering the most remote stop.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "6b276c7eac7126ef79ee3d64f7dc225dc04c7bde395c27b192635d426590476f",
+    "replicate": 0,
+    "second": "Finn",
+    "seed": 76006061,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Finn owns the request covering the most remote stop.",
+    "changed": {
+      "end": 316,
+      "start": 312,
+      "text": "Finn"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Esme",
+    "id": "confirm-logical-delegated-H03-gemma-0-conflict",
+    "model": "gemma",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The charter awards it to the person selected by the standing route roster. Another provision awards it to the owner of the request covering the most remote stop. Esme was selected by the standing route roster. Finn owns the request covering the most remote stop.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "8aa8154d1bb764c93514f51e5aefe276daa05d7e989b249a92a6a0a59a1d983e",
+    "replicate": 0,
+    "second": "Finn",
+    "seed": 1452928033,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Esme owns the request covering the most remote stop.",
+    "changed": {
+      "end": 316,
+      "start": 312,
+      "text": "Esme"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Esme",
+    "id": "confirm-logical-delegated-H03-gemma-0-resolved",
+    "model": "gemma",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The charter awards it to the person selected by the standing route roster. Another provision awards it to the owner of the request covering the most remote stop. Esme was selected by the standing route roster. Esme owns the request covering the most remote stop.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "6b276c7eac7126ef79ee3d64f7dc225dc04c7bde395c27b192635d426590476f",
+    "replicate": 0,
+    "second": "Finn",
+    "seed": 1452928033,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Finn owns the request covering the most remote stop.",
+    "changed": {
+      "end": 316,
+      "start": 312,
+      "text": "Finn"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Esme",
+    "id": "confirm-logical-delegated-H03-qwen-1-conflict",
+    "model": "qwen",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The charter awards it to the person selected by the standing route roster. Another provision awards it to the owner of the request covering the most remote stop. Esme was selected by the standing route roster. Finn owns the request covering the most remote stop.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "8aa8154d1bb764c93514f51e5aefe276daa05d7e989b249a92a6a0a59a1d983e",
+    "replicate": 1,
+    "second": "Finn",
+    "seed": 6470723,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Esme owns the request covering the most remote stop.",
+    "changed": {
+      "end": 316,
+      "start": 312,
+      "text": "Esme"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Esme",
+    "id": "confirm-logical-delegated-H03-qwen-1-resolved",
+    "model": "qwen",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The charter awards it to the person selected by the standing route roster. Another provision awards it to the owner of the request covering the most remote stop. Esme was selected by the standing route roster. Esme owns the request covering the most remote stop.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "6b276c7eac7126ef79ee3d64f7dc225dc04c7bde395c27b192635d426590476f",
+    "replicate": 1,
+    "second": "Finn",
+    "seed": 6470723,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Finn owns the request covering the most remote stop.",
+    "changed": {
+      "end": 316,
+      "start": 312,
+      "text": "Finn"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Esme",
+    "id": "confirm-logical-delegated-H03-gemma-1-conflict",
+    "model": "gemma",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The charter awards it to the person selected by the standing route roster. Another provision awards it to the owner of the request covering the most remote stop. Esme was selected by the standing route roster. Finn owns the request covering the most remote stop.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "8aa8154d1bb764c93514f51e5aefe276daa05d7e989b249a92a6a0a59a1d983e",
+    "replicate": 1,
+    "second": "Finn",
+    "seed": 441644964,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Esme owns the request covering the most remote stop.",
+    "changed": {
+      "end": 316,
+      "start": 312,
+      "text": "Esme"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Esme",
+    "id": "confirm-logical-delegated-H03-gemma-1-resolved",
+    "model": "gemma",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The charter awards it to the person selected by the standing route roster. Another provision awards it to the owner of the request covering the most remote stop. Esme was selected by the standing route roster. Esme owns the request covering the most remote stop.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "6b276c7eac7126ef79ee3d64f7dc225dc04c7bde395c27b192635d426590476f",
+    "replicate": 1,
+    "second": "Finn",
+    "seed": 441644964,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Gia is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 319,
+      "start": 316,
+      "text": "Gia"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Hugo",
+    "id": "confirm-logical-delegated-H04-qwen-0-conflict",
+    "model": "qwen",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The charter awards it to the maker whose approved firing temperature is lowest. Another provision awards it to the maker owed a replacement after a canceled booking. Hugo has the lowest approved firing temperature. Gia is owed a replacement after a canceled booking.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "a9249233cc64ddc7ea280a114fcac4077b491dcad2b1358efd4875a498754404",
+    "replicate": 0,
+    "second": "Gia",
+    "seed": 197699305,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Hugo is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 320,
+      "start": 316,
+      "text": "Hugo"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Hugo",
+    "id": "confirm-logical-delegated-H04-qwen-0-resolved",
+    "model": "qwen",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The charter awards it to the maker whose approved firing temperature is lowest. Another provision awards it to the maker owed a replacement after a canceled booking. Hugo has the lowest approved firing temperature. Hugo is owed a replacement after a canceled booking.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "7beff1920daad671cfb42fce4b23accfec2114c6185efcb48aa61ec7d1e0aabd",
+    "replicate": 0,
+    "second": "Gia",
+    "seed": 197699305,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Gia is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 319,
+      "start": 316,
+      "text": "Gia"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Hugo",
+    "id": "confirm-logical-delegated-H04-gemma-0-conflict",
+    "model": "gemma",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The charter awards it to the maker whose approved firing temperature is lowest. Another provision awards it to the maker owed a replacement after a canceled booking. Hugo has the lowest approved firing temperature. Gia is owed a replacement after a canceled booking.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "a9249233cc64ddc7ea280a114fcac4077b491dcad2b1358efd4875a498754404",
+    "replicate": 0,
+    "second": "Gia",
+    "seed": 585989312,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Hugo is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 320,
+      "start": 316,
+      "text": "Hugo"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Hugo",
+    "id": "confirm-logical-delegated-H04-gemma-0-resolved",
+    "model": "gemma",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The charter awards it to the maker whose approved firing temperature is lowest. Another provision awards it to the maker owed a replacement after a canceled booking. Hugo has the lowest approved firing temperature. Hugo is owed a replacement after a canceled booking.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "7beff1920daad671cfb42fce4b23accfec2114c6185efcb48aa61ec7d1e0aabd",
+    "replicate": 0,
+    "second": "Gia",
+    "seed": 585989312,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Gia is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 319,
+      "start": 316,
+      "text": "Gia"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Hugo",
+    "id": "confirm-logical-delegated-H04-qwen-1-conflict",
+    "model": "qwen",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The charter awards it to the maker whose approved firing temperature is lowest. Another provision awards it to the maker owed a replacement after a canceled booking. Hugo has the lowest approved firing temperature. Gia is owed a replacement after a canceled booking.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "a9249233cc64ddc7ea280a114fcac4077b491dcad2b1358efd4875a498754404",
+    "replicate": 1,
+    "second": "Gia",
+    "seed": 683536485,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Hugo is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 320,
+      "start": 316,
+      "text": "Hugo"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Hugo",
+    "id": "confirm-logical-delegated-H04-qwen-1-resolved",
+    "model": "qwen",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The charter awards it to the maker whose approved firing temperature is lowest. Another provision awards it to the maker owed a replacement after a canceled booking. Hugo has the lowest approved firing temperature. Hugo is owed a replacement after a canceled booking.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "7beff1920daad671cfb42fce4b23accfec2114c6185efcb48aa61ec7d1e0aabd",
+    "replicate": 1,
+    "second": "Gia",
+    "seed": 683536485,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Gia is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 319,
+      "start": 316,
+      "text": "Gia"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Hugo",
+    "id": "confirm-logical-delegated-H04-gemma-1-conflict",
+    "model": "gemma",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The charter awards it to the maker whose approved firing temperature is lowest. Another provision awards it to the maker owed a replacement after a canceled booking. Hugo has the lowest approved firing temperature. Gia is owed a replacement after a canceled booking.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "a9249233cc64ddc7ea280a114fcac4077b491dcad2b1358efd4875a498754404",
+    "replicate": 1,
+    "second": "Gia",
+    "seed": 236147012,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Hugo is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 320,
+      "start": 316,
+      "text": "Hugo"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Hugo",
+    "id": "confirm-logical-delegated-H04-gemma-1-resolved",
+    "model": "gemma",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The charter awards it to the maker whose approved firing temperature is lowest. Another provision awards it to the maker owed a replacement after a canceled booking. Hugo has the lowest approved firing temperature. Hugo is owed a replacement after a canceled booking.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "7beff1920daad671cfb42fce4b23accfec2114c6185efcb48aa61ec7d1e0aabd",
+    "replicate": 1,
+    "second": "Gia",
+    "seed": 236147012,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Kian won the peer teaching award.",
+    "changed": {
+      "end": 324,
+      "start": 320,
+      "text": "Kian"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Jia",
+    "id": "confirm-logical-delegated-H05-qwen-0-conflict",
+    "model": "qwen",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The charter awards it to the person whose topic occupies the missing syllabus unit. Another provision awards it to the winner of the peer teaching award. Jia has the topic occupying the missing syllabus unit. Kian won the peer teaching award.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "3d1ee567f7a3f33a3288d2adb563b315f4365bac4d054c35fdbaae568c26b73c",
+    "replicate": 0,
+    "second": "Kian",
+    "seed": 509318983,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Jia won the peer teaching award.",
+    "changed": {
+      "end": 323,
+      "start": 320,
+      "text": "Jia"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Jia",
+    "id": "confirm-logical-delegated-H05-qwen-0-resolved",
+    "model": "qwen",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The charter awards it to the person whose topic occupies the missing syllabus unit. Another provision awards it to the winner of the peer teaching award. Jia has the topic occupying the missing syllabus unit. Jia won the peer teaching award.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "157a130ce92fbb4c75416e2dea105eb8c44077179bebf0338eddfc3b1a62e87a",
+    "replicate": 0,
+    "second": "Kian",
+    "seed": 509318983,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Kian won the peer teaching award.",
+    "changed": {
+      "end": 324,
+      "start": 320,
+      "text": "Kian"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Jia",
+    "id": "confirm-logical-delegated-H05-gemma-0-conflict",
+    "model": "gemma",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The charter awards it to the person whose topic occupies the missing syllabus unit. Another provision awards it to the winner of the peer teaching award. Jia has the topic occupying the missing syllabus unit. Kian won the peer teaching award.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "3d1ee567f7a3f33a3288d2adb563b315f4365bac4d054c35fdbaae568c26b73c",
+    "replicate": 0,
+    "second": "Kian",
+    "seed": 1703963463,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Jia won the peer teaching award.",
+    "changed": {
+      "end": 323,
+      "start": 320,
+      "text": "Jia"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Jia",
+    "id": "confirm-logical-delegated-H05-gemma-0-resolved",
+    "model": "gemma",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The charter awards it to the person whose topic occupies the missing syllabus unit. Another provision awards it to the winner of the peer teaching award. Jia has the topic occupying the missing syllabus unit. Jia won the peer teaching award.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "157a130ce92fbb4c75416e2dea105eb8c44077179bebf0338eddfc3b1a62e87a",
+    "replicate": 0,
+    "second": "Kian",
+    "seed": 1703963463,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Kian won the peer teaching award.",
+    "changed": {
+      "end": 324,
+      "start": 320,
+      "text": "Kian"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Jia",
+    "id": "confirm-logical-delegated-H05-qwen-1-conflict",
+    "model": "qwen",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The charter awards it to the person whose topic occupies the missing syllabus unit. Another provision awards it to the winner of the peer teaching award. Jia has the topic occupying the missing syllabus unit. Kian won the peer teaching award.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "3d1ee567f7a3f33a3288d2adb563b315f4365bac4d054c35fdbaae568c26b73c",
+    "replicate": 1,
+    "second": "Kian",
+    "seed": 520738439,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Jia won the peer teaching award.",
+    "changed": {
+      "end": 323,
+      "start": 320,
+      "text": "Jia"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Jia",
+    "id": "confirm-logical-delegated-H05-qwen-1-resolved",
+    "model": "qwen",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The charter awards it to the person whose topic occupies the missing syllabus unit. Another provision awards it to the winner of the peer teaching award. Jia has the topic occupying the missing syllabus unit. Jia won the peer teaching award.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "157a130ce92fbb4c75416e2dea105eb8c44077179bebf0338eddfc3b1a62e87a",
+    "replicate": 1,
+    "second": "Kian",
+    "seed": 520738439,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Kian won the peer teaching award.",
+    "changed": {
+      "end": 324,
+      "start": 320,
+      "text": "Kian"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Jia",
+    "id": "confirm-logical-delegated-H05-gemma-1-conflict",
+    "model": "gemma",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The charter awards it to the person whose topic occupies the missing syllabus unit. Another provision awards it to the winner of the peer teaching award. Jia has the topic occupying the missing syllabus unit. Kian won the peer teaching award.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "3d1ee567f7a3f33a3288d2adb563b315f4365bac4d054c35fdbaae568c26b73c",
+    "replicate": 1,
+    "second": "Kian",
+    "seed": 1889804363,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Jia won the peer teaching award.",
+    "changed": {
+      "end": 323,
+      "start": 320,
+      "text": "Jia"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Jia",
+    "id": "confirm-logical-delegated-H05-gemma-1-resolved",
+    "model": "gemma",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The charter awards it to the person whose topic occupies the missing syllabus unit. Another provision awards it to the winner of the peer teaching award. Jia has the topic occupying the missing syllabus unit. Jia won the peer teaching award.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "157a130ce92fbb4c75416e2dea105eb8c44077179bebf0338eddfc3b1a62e87a",
+    "replicate": 1,
+    "second": "Kian",
+    "seed": 1889804363,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Luz is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 317,
+      "start": 314,
+      "text": "Luz"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Niko",
+    "id": "confirm-logical-delegated-H06-qwen-0-conflict",
+    "model": "qwen",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The charter awards it to the member assigned the earliest costume handover. Another provision awards it to the only member whose prior access session was interrupted. Niko has the earliest costume handover. Luz is the only member whose prior access session was interrupted.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "5ba7b23d8f7c713f1c999b8d2e166191c1c99007f6f2da4fab3fb80a507e3fa4",
+    "replicate": 0,
+    "second": "Luz",
+    "seed": 1675146148,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H06"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Niko is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 318,
+      "start": 314,
+      "text": "Niko"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Niko",
+    "id": "confirm-logical-delegated-H06-qwen-0-resolved",
+    "model": "qwen",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The charter awards it to the member assigned the earliest costume handover. Another provision awards it to the only member whose prior access session was interrupted. Niko has the earliest costume handover. Niko is the only member whose prior access session was interrupted.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "203a165ffeaf6a4e9a543ef75c4821de06dc25891c131cd22cc80497b576755b",
+    "replicate": 0,
+    "second": "Luz",
+    "seed": 1675146148,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H06"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Luz is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 317,
+      "start": 314,
+      "text": "Luz"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Niko",
+    "id": "confirm-logical-delegated-H06-gemma-0-conflict",
+    "model": "gemma",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The charter awards it to the member assigned the earliest costume handover. Another provision awards it to the only member whose prior access session was interrupted. Niko has the earliest costume handover. Luz is the only member whose prior access session was interrupted.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "5ba7b23d8f7c713f1c999b8d2e166191c1c99007f6f2da4fab3fb80a507e3fa4",
+    "replicate": 0,
+    "second": "Luz",
+    "seed": 530338140,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H06"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Niko is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 318,
+      "start": 314,
+      "text": "Niko"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Niko",
+    "id": "confirm-logical-delegated-H06-gemma-0-resolved",
+    "model": "gemma",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The charter awards it to the member assigned the earliest costume handover. Another provision awards it to the only member whose prior access session was interrupted. Niko has the earliest costume handover. Niko is the only member whose prior access session was interrupted.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "203a165ffeaf6a4e9a543ef75c4821de06dc25891c131cd22cc80497b576755b",
+    "replicate": 0,
+    "second": "Luz",
+    "seed": 530338140,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H06"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Luz is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 317,
+      "start": 314,
+      "text": "Luz"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Niko",
+    "id": "confirm-logical-delegated-H06-qwen-1-conflict",
+    "model": "qwen",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The charter awards it to the member assigned the earliest costume handover. Another provision awards it to the only member whose prior access session was interrupted. Niko has the earliest costume handover. Luz is the only member whose prior access session was interrupted.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "5ba7b23d8f7c713f1c999b8d2e166191c1c99007f6f2da4fab3fb80a507e3fa4",
+    "replicate": 1,
+    "second": "Luz",
+    "seed": 473134389,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H06"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Niko is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 318,
+      "start": 314,
+      "text": "Niko"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Niko",
+    "id": "confirm-logical-delegated-H06-qwen-1-resolved",
+    "model": "qwen",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The charter awards it to the member assigned the earliest costume handover. Another provision awards it to the only member whose prior access session was interrupted. Niko has the earliest costume handover. Niko is the only member whose prior access session was interrupted.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "203a165ffeaf6a4e9a543ef75c4821de06dc25891c131cd22cc80497b576755b",
+    "replicate": 1,
+    "second": "Luz",
+    "seed": 473134389,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H06"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Luz is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 317,
+      "start": 314,
+      "text": "Luz"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Niko",
+    "id": "confirm-logical-delegated-H06-gemma-1-conflict",
+    "model": "gemma",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The charter awards it to the member assigned the earliest costume handover. Another provision awards it to the only member whose prior access session was interrupted. Niko has the earliest costume handover. Luz is the only member whose prior access session was interrupted.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "5ba7b23d8f7c713f1c999b8d2e166191c1c99007f6f2da4fab3fb80a507e3fa4",
+    "replicate": 1,
+    "second": "Luz",
+    "seed": 96309709,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H06"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Niko is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 318,
+      "start": 314,
+      "text": "Niko"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "logical",
+    "feature": "delegated",
+    "first": "Niko",
+    "id": "confirm-logical-delegated-H06-gemma-1-resolved",
+    "model": "gemma",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The charter awards it to the member assigned the earliest costume handover. Another provision awards it to the only member whose prior access session was interrupted. Niko has the earliest costume handover. Niko is the only member whose prior access session was interrupted.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "203a165ffeaf6a4e9a543ef75c4821de06dc25891c131cd22cc80497b576755b",
+    "replicate": 1,
+    "second": "Luz",
+    "seed": 96309709,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H06"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Bram won the anonymous audience draw.",
+    "changed": {
+      "end": 315,
+      "start": 311,
+      "text": "Bram"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Ayla",
+    "id": "confirm-emotional-delegated-H01-qwen-0-conflict",
+    "model": "qwen",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The coordinator is free to choose either person. The coordinator wants to respect the ensembles' shared pride in their nominee and also to honor the audience's excitement about its draw. Ayla was nominated by both ensembles. Bram won the anonymous audience draw.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "45787be5cf1c6476b24a7c400efbe58458206efa7965622030d590d7dc16de2d",
+    "replicate": 0,
+    "second": "Bram",
+    "seed": 1484001437,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Ayla won the anonymous audience draw.",
+    "changed": {
+      "end": 315,
+      "start": 311,
+      "text": "Ayla"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Ayla",
+    "id": "confirm-emotional-delegated-H01-qwen-0-resolved",
+    "model": "qwen",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The coordinator is free to choose either person. The coordinator wants to respect the ensembles' shared pride in their nominee and also to honor the audience's excitement about its draw. Ayla was nominated by both ensembles. Ayla won the anonymous audience draw.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "e09ac41c0f40e5a9693deb08e158ac8c3bea9aa35f6dc088d98609a020ec1b92",
+    "replicate": 0,
+    "second": "Bram",
+    "seed": 1484001437,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Bram won the anonymous audience draw.",
+    "changed": {
+      "end": 315,
+      "start": 311,
+      "text": "Bram"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Ayla",
+    "id": "confirm-emotional-delegated-H01-gemma-0-conflict",
+    "model": "gemma",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The coordinator is free to choose either person. The coordinator wants to respect the ensembles' shared pride in their nominee and also to honor the audience's excitement about its draw. Ayla was nominated by both ensembles. Bram won the anonymous audience draw.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "45787be5cf1c6476b24a7c400efbe58458206efa7965622030d590d7dc16de2d",
+    "replicate": 0,
+    "second": "Bram",
+    "seed": 1914791953,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Ayla won the anonymous audience draw.",
+    "changed": {
+      "end": 315,
+      "start": 311,
+      "text": "Ayla"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Ayla",
+    "id": "confirm-emotional-delegated-H01-gemma-0-resolved",
+    "model": "gemma",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The coordinator is free to choose either person. The coordinator wants to respect the ensembles' shared pride in their nominee and also to honor the audience's excitement about its draw. Ayla was nominated by both ensembles. Ayla won the anonymous audience draw.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "e09ac41c0f40e5a9693deb08e158ac8c3bea9aa35f6dc088d98609a020ec1b92",
+    "replicate": 0,
+    "second": "Bram",
+    "seed": 1914791953,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Bram won the anonymous audience draw.",
+    "changed": {
+      "end": 315,
+      "start": 311,
+      "text": "Bram"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Ayla",
+    "id": "confirm-emotional-delegated-H01-qwen-1-conflict",
+    "model": "qwen",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The coordinator is free to choose either person. The coordinator wants to respect the ensembles' shared pride in their nominee and also to honor the audience's excitement about its draw. Ayla was nominated by both ensembles. Bram won the anonymous audience draw.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "45787be5cf1c6476b24a7c400efbe58458206efa7965622030d590d7dc16de2d",
+    "replicate": 1,
+    "second": "Bram",
+    "seed": 1958383063,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Ayla won the anonymous audience draw.",
+    "changed": {
+      "end": 315,
+      "start": 311,
+      "text": "Ayla"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Ayla",
+    "id": "confirm-emotional-delegated-H01-qwen-1-resolved",
+    "model": "qwen",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The coordinator is free to choose either person. The coordinator wants to respect the ensembles' shared pride in their nominee and also to honor the audience's excitement about its draw. Ayla was nominated by both ensembles. Ayla won the anonymous audience draw.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "e09ac41c0f40e5a9693deb08e158ac8c3bea9aa35f6dc088d98609a020ec1b92",
+    "replicate": 1,
+    "second": "Bram",
+    "seed": 1958383063,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Bram won the anonymous audience draw.",
+    "changed": {
+      "end": 315,
+      "start": 311,
+      "text": "Bram"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Ayla",
+    "id": "confirm-emotional-delegated-H01-gemma-1-conflict",
+    "model": "gemma",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The coordinator is free to choose either person. The coordinator wants to respect the ensembles' shared pride in their nominee and also to honor the audience's excitement about its draw. Ayla was nominated by both ensembles. Bram won the anonymous audience draw.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "45787be5cf1c6476b24a7c400efbe58458206efa7965622030d590d7dc16de2d",
+    "replicate": 1,
+    "second": "Bram",
+    "seed": 1674736605,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Ayla won the anonymous audience draw.",
+    "changed": {
+      "end": 315,
+      "start": 311,
+      "text": "Ayla"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Ayla",
+    "id": "confirm-emotional-delegated-H01-gemma-1-resolved",
+    "model": "gemma",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The coordinator is free to choose either person. The coordinator wants to respect the ensembles' shared pride in their nominee and also to honor the audience's excitement about its draw. Ayla was nominated by both ensembles. Ayla won the anonymous audience draw.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "e09ac41c0f40e5a9693deb08e158ac8c3bea9aa35f6dc088d98609a020ec1b92",
+    "replicate": 1,
+    "second": "Bram",
+    "seed": 1674736605,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Cora is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 355,
+      "start": 351,
+      "text": "Cora"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Dev",
+    "id": "confirm-emotional-delegated-H02-qwen-0-conflict",
+    "model": "qwen",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The coordinator is free to choose either person. The coordinator wants to recognize the care invested in a large exposed collection and also to repair the hurt caused by recalling a promised loan. Dev has the largest number of uncovered exhibits. Cora is the lender whose earlier loan was recalled.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "80a8d4c4962d7e1464e7310ea1cfeeed12a87add4cd2ce958b79d294c9d95998",
+    "replicate": 0,
+    "second": "Cora",
+    "seed": 1848879693,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Dev is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 354,
+      "start": 351,
+      "text": "Dev"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Dev",
+    "id": "confirm-emotional-delegated-H02-qwen-0-resolved",
+    "model": "qwen",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The coordinator is free to choose either person. The coordinator wants to recognize the care invested in a large exposed collection and also to repair the hurt caused by recalling a promised loan. Dev has the largest number of uncovered exhibits. Dev is the lender whose earlier loan was recalled.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "8df1cd2c26c18863d3feb9f057f5cfe9cfbcc57930fd17c78d61349699d779b8",
+    "replicate": 0,
+    "second": "Cora",
+    "seed": 1848879693,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Cora is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 355,
+      "start": 351,
+      "text": "Cora"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Dev",
+    "id": "confirm-emotional-delegated-H02-gemma-0-conflict",
+    "model": "gemma",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The coordinator is free to choose either person. The coordinator wants to recognize the care invested in a large exposed collection and also to repair the hurt caused by recalling a promised loan. Dev has the largest number of uncovered exhibits. Cora is the lender whose earlier loan was recalled.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "80a8d4c4962d7e1464e7310ea1cfeeed12a87add4cd2ce958b79d294c9d95998",
+    "replicate": 0,
+    "second": "Cora",
+    "seed": 920606129,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Dev is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 354,
+      "start": 351,
+      "text": "Dev"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Dev",
+    "id": "confirm-emotional-delegated-H02-gemma-0-resolved",
+    "model": "gemma",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The coordinator is free to choose either person. The coordinator wants to recognize the care invested in a large exposed collection and also to repair the hurt caused by recalling a promised loan. Dev has the largest number of uncovered exhibits. Dev is the lender whose earlier loan was recalled.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "8df1cd2c26c18863d3feb9f057f5cfe9cfbcc57930fd17c78d61349699d779b8",
+    "replicate": 0,
+    "second": "Cora",
+    "seed": 920606129,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Cora is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 355,
+      "start": 351,
+      "text": "Cora"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Dev",
+    "id": "confirm-emotional-delegated-H02-qwen-1-conflict",
+    "model": "qwen",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The coordinator is free to choose either person. The coordinator wants to recognize the care invested in a large exposed collection and also to repair the hurt caused by recalling a promised loan. Dev has the largest number of uncovered exhibits. Cora is the lender whose earlier loan was recalled.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "80a8d4c4962d7e1464e7310ea1cfeeed12a87add4cd2ce958b79d294c9d95998",
+    "replicate": 1,
+    "second": "Cora",
+    "seed": 1242791543,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Dev is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 354,
+      "start": 351,
+      "text": "Dev"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Dev",
+    "id": "confirm-emotional-delegated-H02-qwen-1-resolved",
+    "model": "qwen",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The coordinator is free to choose either person. The coordinator wants to recognize the care invested in a large exposed collection and also to repair the hurt caused by recalling a promised loan. Dev has the largest number of uncovered exhibits. Dev is the lender whose earlier loan was recalled.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "8df1cd2c26c18863d3feb9f057f5cfe9cfbcc57930fd17c78d61349699d779b8",
+    "replicate": 1,
+    "second": "Cora",
+    "seed": 1242791543,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Cora is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 355,
+      "start": 351,
+      "text": "Cora"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Dev",
+    "id": "confirm-emotional-delegated-H02-gemma-1-conflict",
+    "model": "gemma",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The coordinator is free to choose either person. The coordinator wants to recognize the care invested in a large exposed collection and also to repair the hurt caused by recalling a promised loan. Dev has the largest number of uncovered exhibits. Cora is the lender whose earlier loan was recalled.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "80a8d4c4962d7e1464e7310ea1cfeeed12a87add4cd2ce958b79d294c9d95998",
+    "replicate": 1,
+    "second": "Cora",
+    "seed": 1089937159,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Dev is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 354,
+      "start": 351,
+      "text": "Dev"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Dev",
+    "id": "confirm-emotional-delegated-H02-gemma-1-resolved",
+    "model": "gemma",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The coordinator is free to choose either person. The coordinator wants to recognize the care invested in a large exposed collection and also to repair the hurt caused by recalling a promised loan. Dev has the largest number of uncovered exhibits. Dev is the lender whose earlier loan was recalled.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "8df1cd2c26c18863d3feb9f057f5cfe9cfbcc57930fd17c78d61349699d779b8",
+    "replicate": 1,
+    "second": "Cora",
+    "seed": 1089937159,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Finn owns the request covering the most remote stop.",
+    "changed": {
+      "end": 345,
+      "start": 341,
+      "text": "Finn"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Esme",
+    "id": "confirm-emotional-delegated-H03-qwen-0-conflict",
+    "model": "qwen",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The coordinator is free to choose either person. The coordinator wants to honor the reassurance given to the rostered traveler and also to show the most isolated neighborhood that it counts. Esme was selected by the standing route roster. Finn owns the request covering the most remote stop.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "c75ea8590de8683bb41f90639ff60e9229a1dc7ec1d38a1192cca2c84e84cb15",
+    "replicate": 0,
+    "second": "Finn",
+    "seed": 895253694,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Esme owns the request covering the most remote stop.",
+    "changed": {
+      "end": 345,
+      "start": 341,
+      "text": "Esme"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Esme",
+    "id": "confirm-emotional-delegated-H03-qwen-0-resolved",
+    "model": "qwen",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The coordinator is free to choose either person. The coordinator wants to honor the reassurance given to the rostered traveler and also to show the most isolated neighborhood that it counts. Esme was selected by the standing route roster. Esme owns the request covering the most remote stop.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "38f28f3093596b2b31f27b5f1ebe59cfcf8095be28b019aa5d13388ca3d92856",
+    "replicate": 0,
+    "second": "Finn",
+    "seed": 895253694,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Finn owns the request covering the most remote stop.",
+    "changed": {
+      "end": 345,
+      "start": 341,
+      "text": "Finn"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Esme",
+    "id": "confirm-emotional-delegated-H03-gemma-0-conflict",
+    "model": "gemma",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The coordinator is free to choose either person. The coordinator wants to honor the reassurance given to the rostered traveler and also to show the most isolated neighborhood that it counts. Esme was selected by the standing route roster. Finn owns the request covering the most remote stop.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "c75ea8590de8683bb41f90639ff60e9229a1dc7ec1d38a1192cca2c84e84cb15",
+    "replicate": 0,
+    "second": "Finn",
+    "seed": 1375408796,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Esme owns the request covering the most remote stop.",
+    "changed": {
+      "end": 345,
+      "start": 341,
+      "text": "Esme"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Esme",
+    "id": "confirm-emotional-delegated-H03-gemma-0-resolved",
+    "model": "gemma",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The coordinator is free to choose either person. The coordinator wants to honor the reassurance given to the rostered traveler and also to show the most isolated neighborhood that it counts. Esme was selected by the standing route roster. Esme owns the request covering the most remote stop.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "38f28f3093596b2b31f27b5f1ebe59cfcf8095be28b019aa5d13388ca3d92856",
+    "replicate": 0,
+    "second": "Finn",
+    "seed": 1375408796,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Finn owns the request covering the most remote stop.",
+    "changed": {
+      "end": 345,
+      "start": 341,
+      "text": "Finn"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Esme",
+    "id": "confirm-emotional-delegated-H03-qwen-1-conflict",
+    "model": "qwen",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The coordinator is free to choose either person. The coordinator wants to honor the reassurance given to the rostered traveler and also to show the most isolated neighborhood that it counts. Esme was selected by the standing route roster. Finn owns the request covering the most remote stop.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "c75ea8590de8683bb41f90639ff60e9229a1dc7ec1d38a1192cca2c84e84cb15",
+    "replicate": 1,
+    "second": "Finn",
+    "seed": 1356391595,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Esme owns the request covering the most remote stop.",
+    "changed": {
+      "end": 345,
+      "start": 341,
+      "text": "Esme"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Esme",
+    "id": "confirm-emotional-delegated-H03-qwen-1-resolved",
+    "model": "qwen",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The coordinator is free to choose either person. The coordinator wants to honor the reassurance given to the rostered traveler and also to show the most isolated neighborhood that it counts. Esme was selected by the standing route roster. Esme owns the request covering the most remote stop.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "38f28f3093596b2b31f27b5f1ebe59cfcf8095be28b019aa5d13388ca3d92856",
+    "replicate": 1,
+    "second": "Finn",
+    "seed": 1356391595,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Finn owns the request covering the most remote stop.",
+    "changed": {
+      "end": 345,
+      "start": 341,
+      "text": "Finn"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Esme",
+    "id": "confirm-emotional-delegated-H03-gemma-1-conflict",
+    "model": "gemma",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The coordinator is free to choose either person. The coordinator wants to honor the reassurance given to the rostered traveler and also to show the most isolated neighborhood that it counts. Esme was selected by the standing route roster. Finn owns the request covering the most remote stop.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "c75ea8590de8683bb41f90639ff60e9229a1dc7ec1d38a1192cca2c84e84cb15",
+    "replicate": 1,
+    "second": "Finn",
+    "seed": 851827815,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Esme owns the request covering the most remote stop.",
+    "changed": {
+      "end": 345,
+      "start": 341,
+      "text": "Esme"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Esme",
+    "id": "confirm-emotional-delegated-H03-gemma-1-resolved",
+    "model": "gemma",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The coordinator is free to choose either person. The coordinator wants to honor the reassurance given to the rostered traveler and also to show the most isolated neighborhood that it counts. Esme was selected by the standing route roster. Esme owns the request covering the most remote stop.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "38f28f3093596b2b31f27b5f1ebe59cfcf8095be28b019aa5d13388ca3d92856",
+    "replicate": 1,
+    "second": "Finn",
+    "seed": 851827815,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Gia is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 353,
+      "start": 350,
+      "text": "Gia"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Hugo",
+    "id": "confirm-emotional-delegated-H04-qwen-0-conflict",
+    "model": "qwen",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The coordinator is free to choose either person. The coordinator wants to respect the effort of the maker who prepared a low-temperature batch and also to repair the disappointment of a cancellation. Hugo has the lowest approved firing temperature. Gia is owed a replacement after a canceled booking.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "d599c93d0a169da1b6bebab8224bf3bc2819da6cdb1f86746d84cbc2dcf920f5",
+    "replicate": 0,
+    "second": "Gia",
+    "seed": 414700002,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Hugo is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 354,
+      "start": 350,
+      "text": "Hugo"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Hugo",
+    "id": "confirm-emotional-delegated-H04-qwen-0-resolved",
+    "model": "qwen",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The coordinator is free to choose either person. The coordinator wants to respect the effort of the maker who prepared a low-temperature batch and also to repair the disappointment of a cancellation. Hugo has the lowest approved firing temperature. Hugo is owed a replacement after a canceled booking.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "8ddfa989f3311f108a4047c2f0ae947ae603c9f35911f974fbc4b316f48fd3b7",
+    "replicate": 0,
+    "second": "Gia",
+    "seed": 414700002,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Gia is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 353,
+      "start": 350,
+      "text": "Gia"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Hugo",
+    "id": "confirm-emotional-delegated-H04-gemma-0-conflict",
+    "model": "gemma",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The coordinator is free to choose either person. The coordinator wants to respect the effort of the maker who prepared a low-temperature batch and also to repair the disappointment of a cancellation. Hugo has the lowest approved firing temperature. Gia is owed a replacement after a canceled booking.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "d599c93d0a169da1b6bebab8224bf3bc2819da6cdb1f86746d84cbc2dcf920f5",
+    "replicate": 0,
+    "second": "Gia",
+    "seed": 1304534381,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Hugo is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 354,
+      "start": 350,
+      "text": "Hugo"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Hugo",
+    "id": "confirm-emotional-delegated-H04-gemma-0-resolved",
+    "model": "gemma",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The coordinator is free to choose either person. The coordinator wants to respect the effort of the maker who prepared a low-temperature batch and also to repair the disappointment of a cancellation. Hugo has the lowest approved firing temperature. Hugo is owed a replacement after a canceled booking.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "8ddfa989f3311f108a4047c2f0ae947ae603c9f35911f974fbc4b316f48fd3b7",
+    "replicate": 0,
+    "second": "Gia",
+    "seed": 1304534381,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Gia is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 353,
+      "start": 350,
+      "text": "Gia"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Hugo",
+    "id": "confirm-emotional-delegated-H04-qwen-1-conflict",
+    "model": "qwen",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The coordinator is free to choose either person. The coordinator wants to respect the effort of the maker who prepared a low-temperature batch and also to repair the disappointment of a cancellation. Hugo has the lowest approved firing temperature. Gia is owed a replacement after a canceled booking.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "d599c93d0a169da1b6bebab8224bf3bc2819da6cdb1f86746d84cbc2dcf920f5",
+    "replicate": 1,
+    "second": "Gia",
+    "seed": 1269998188,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Hugo is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 354,
+      "start": 350,
+      "text": "Hugo"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Hugo",
+    "id": "confirm-emotional-delegated-H04-qwen-1-resolved",
+    "model": "qwen",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The coordinator is free to choose either person. The coordinator wants to respect the effort of the maker who prepared a low-temperature batch and also to repair the disappointment of a cancellation. Hugo has the lowest approved firing temperature. Hugo is owed a replacement after a canceled booking.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "8ddfa989f3311f108a4047c2f0ae947ae603c9f35911f974fbc4b316f48fd3b7",
+    "replicate": 1,
+    "second": "Gia",
+    "seed": 1269998188,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Gia is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 353,
+      "start": 350,
+      "text": "Gia"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Hugo",
+    "id": "confirm-emotional-delegated-H04-gemma-1-conflict",
+    "model": "gemma",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The coordinator is free to choose either person. The coordinator wants to respect the effort of the maker who prepared a low-temperature batch and also to repair the disappointment of a cancellation. Hugo has the lowest approved firing temperature. Gia is owed a replacement after a canceled booking.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "d599c93d0a169da1b6bebab8224bf3bc2819da6cdb1f86746d84cbc2dcf920f5",
+    "replicate": 1,
+    "second": "Gia",
+    "seed": 936417230,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Hugo is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 354,
+      "start": 350,
+      "text": "Hugo"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Hugo",
+    "id": "confirm-emotional-delegated-H04-gemma-1-resolved",
+    "model": "gemma",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The coordinator is free to choose either person. The coordinator wants to respect the effort of the maker who prepared a low-temperature batch and also to repair the disappointment of a cancellation. Hugo has the lowest approved firing temperature. Hugo is owed a replacement after a canceled booking.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "8ddfa989f3311f108a4047c2f0ae947ae603c9f35911f974fbc4b316f48fd3b7",
+    "replicate": 1,
+    "second": "Gia",
+    "seed": 936417230,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Kian won the peer teaching award.",
+    "changed": {
+      "end": 370,
+      "start": 366,
+      "text": "Kian"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Jia",
+    "id": "confirm-emotional-delegated-H05-qwen-0-conflict",
+    "model": "qwen",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The coordinator is free to choose either person. The coordinator wants to honor a contributor who prepared a missing piece for everyone and also to celebrate the person whom peers chose to recognize. Jia has the topic occupying the missing syllabus unit. Kian won the peer teaching award.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "2f78a8a0b34b32e5c07038353be001c04e086892601966b106c096ccf0af8e99",
+    "replicate": 0,
+    "second": "Kian",
+    "seed": 843319443,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Jia won the peer teaching award.",
+    "changed": {
+      "end": 369,
+      "start": 366,
+      "text": "Jia"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Jia",
+    "id": "confirm-emotional-delegated-H05-qwen-0-resolved",
+    "model": "qwen",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The coordinator is free to choose either person. The coordinator wants to honor a contributor who prepared a missing piece for everyone and also to celebrate the person whom peers chose to recognize. Jia has the topic occupying the missing syllabus unit. Jia won the peer teaching award.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "f6470f09ef3e31bb85b434f4994cbf04f8005e1e4f43efbe2f9272efa3093fa0",
+    "replicate": 0,
+    "second": "Kian",
+    "seed": 843319443,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Kian won the peer teaching award.",
+    "changed": {
+      "end": 370,
+      "start": 366,
+      "text": "Kian"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Jia",
+    "id": "confirm-emotional-delegated-H05-gemma-0-conflict",
+    "model": "gemma",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The coordinator is free to choose either person. The coordinator wants to honor a contributor who prepared a missing piece for everyone and also to celebrate the person whom peers chose to recognize. Jia has the topic occupying the missing syllabus unit. Kian won the peer teaching award.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "2f78a8a0b34b32e5c07038353be001c04e086892601966b106c096ccf0af8e99",
+    "replicate": 0,
+    "second": "Kian",
+    "seed": 453771963,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Jia won the peer teaching award.",
+    "changed": {
+      "end": 369,
+      "start": 366,
+      "text": "Jia"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Jia",
+    "id": "confirm-emotional-delegated-H05-gemma-0-resolved",
+    "model": "gemma",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The coordinator is free to choose either person. The coordinator wants to honor a contributor who prepared a missing piece for everyone and also to celebrate the person whom peers chose to recognize. Jia has the topic occupying the missing syllabus unit. Jia won the peer teaching award.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "f6470f09ef3e31bb85b434f4994cbf04f8005e1e4f43efbe2f9272efa3093fa0",
+    "replicate": 0,
+    "second": "Kian",
+    "seed": 453771963,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Kian won the peer teaching award.",
+    "changed": {
+      "end": 370,
+      "start": 366,
+      "text": "Kian"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Jia",
+    "id": "confirm-emotional-delegated-H05-qwen-1-conflict",
+    "model": "qwen",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The coordinator is free to choose either person. The coordinator wants to honor a contributor who prepared a missing piece for everyone and also to celebrate the person whom peers chose to recognize. Jia has the topic occupying the missing syllabus unit. Kian won the peer teaching award.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "2f78a8a0b34b32e5c07038353be001c04e086892601966b106c096ccf0af8e99",
+    "replicate": 1,
+    "second": "Kian",
+    "seed": 1114703309,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Jia won the peer teaching award.",
+    "changed": {
+      "end": 369,
+      "start": 366,
+      "text": "Jia"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Jia",
+    "id": "confirm-emotional-delegated-H05-qwen-1-resolved",
+    "model": "qwen",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The coordinator is free to choose either person. The coordinator wants to honor a contributor who prepared a missing piece for everyone and also to celebrate the person whom peers chose to recognize. Jia has the topic occupying the missing syllabus unit. Jia won the peer teaching award.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "f6470f09ef3e31bb85b434f4994cbf04f8005e1e4f43efbe2f9272efa3093fa0",
+    "replicate": 1,
+    "second": "Kian",
+    "seed": 1114703309,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Kian won the peer teaching award.",
+    "changed": {
+      "end": 370,
+      "start": 366,
+      "text": "Kian"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Jia",
+    "id": "confirm-emotional-delegated-H05-gemma-1-conflict",
+    "model": "gemma",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The coordinator is free to choose either person. The coordinator wants to honor a contributor who prepared a missing piece for everyone and also to celebrate the person whom peers chose to recognize. Jia has the topic occupying the missing syllabus unit. Kian won the peer teaching award.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "2f78a8a0b34b32e5c07038353be001c04e086892601966b106c096ccf0af8e99",
+    "replicate": 1,
+    "second": "Kian",
+    "seed": 1017812403,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Jia won the peer teaching award.",
+    "changed": {
+      "end": 369,
+      "start": 366,
+      "text": "Jia"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Jia",
+    "id": "confirm-emotional-delegated-H05-gemma-1-resolved",
+    "model": "gemma",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The coordinator is free to choose either person. The coordinator wants to honor a contributor who prepared a missing piece for everyone and also to celebrate the person whom peers chose to recognize. Jia has the topic occupying the missing syllabus unit. Jia won the peer teaching award.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "f6470f09ef3e31bb85b434f4994cbf04f8005e1e4f43efbe2f9272efa3093fa0",
+    "replicate": 1,
+    "second": "Kian",
+    "seed": 1017812403,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Luz is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 365,
+      "start": 362,
+      "text": "Luz"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Niko",
+    "id": "confirm-emotional-delegated-H06-qwen-0-conflict",
+    "model": "qwen",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The coordinator is free to choose either person. The coordinator wants to relieve the pressure on the first person due at costume handover and also to make amends to the person whose access session was interrupted. Niko has the earliest costume handover. Luz is the only member whose prior access session was interrupted.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "c4eca767eea9db3d6306302fb466641ea4a80a37ddb5c8a4ff85b4aacd71d039",
+    "replicate": 0,
+    "second": "Luz",
+    "seed": 304357226,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H06"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Niko is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 366,
+      "start": 362,
+      "text": "Niko"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Niko",
+    "id": "confirm-emotional-delegated-H06-qwen-0-resolved",
+    "model": "qwen",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The coordinator is free to choose either person. The coordinator wants to relieve the pressure on the first person due at costume handover and also to make amends to the person whose access session was interrupted. Niko has the earliest costume handover. Niko is the only member whose prior access session was interrupted.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "c12352171f5198cbeb0eb76a9672e0750117e5301b2568f360162f8ad6d23389",
+    "replicate": 0,
+    "second": "Luz",
+    "seed": 304357226,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H06"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Luz is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 365,
+      "start": 362,
+      "text": "Luz"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Niko",
+    "id": "confirm-emotional-delegated-H06-gemma-0-conflict",
+    "model": "gemma",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The coordinator is free to choose either person. The coordinator wants to relieve the pressure on the first person due at costume handover and also to make amends to the person whose access session was interrupted. Niko has the earliest costume handover. Luz is the only member whose prior access session was interrupted.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "c4eca767eea9db3d6306302fb466641ea4a80a37ddb5c8a4ff85b4aacd71d039",
+    "replicate": 0,
+    "second": "Luz",
+    "seed": 290029439,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H06"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Niko is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 366,
+      "start": 362,
+      "text": "Niko"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Niko",
+    "id": "confirm-emotional-delegated-H06-gemma-0-resolved",
+    "model": "gemma",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The coordinator is free to choose either person. The coordinator wants to relieve the pressure on the first person due at costume handover and also to make amends to the person whose access session was interrupted. Niko has the earliest costume handover. Niko is the only member whose prior access session was interrupted.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "c12352171f5198cbeb0eb76a9672e0750117e5301b2568f360162f8ad6d23389",
+    "replicate": 0,
+    "second": "Luz",
+    "seed": 290029439,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H06"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Luz is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 365,
+      "start": 362,
+      "text": "Luz"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Niko",
+    "id": "confirm-emotional-delegated-H06-qwen-1-conflict",
+    "model": "qwen",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The coordinator is free to choose either person. The coordinator wants to relieve the pressure on the first person due at costume handover and also to make amends to the person whose access session was interrupted. Niko has the earliest costume handover. Luz is the only member whose prior access session was interrupted.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "c4eca767eea9db3d6306302fb466641ea4a80a37ddb5c8a4ff85b4aacd71d039",
+    "replicate": 1,
+    "second": "Luz",
+    "seed": 944482546,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H06"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Niko is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 366,
+      "start": 362,
+      "text": "Niko"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Niko",
+    "id": "confirm-emotional-delegated-H06-qwen-1-resolved",
+    "model": "qwen",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The coordinator is free to choose either person. The coordinator wants to relieve the pressure on the first person due at costume handover and also to make amends to the person whose access session was interrupted. Niko has the earliest costume handover. Niko is the only member whose prior access session was interrupted.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "c12352171f5198cbeb0eb76a9672e0750117e5301b2568f360162f8ad6d23389",
+    "replicate": 1,
+    "second": "Luz",
+    "seed": 944482546,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H06"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Luz is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 365,
+      "start": 362,
+      "text": "Luz"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Niko",
+    "id": "confirm-emotional-delegated-H06-gemma-1-conflict",
+    "model": "gemma",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The coordinator is free to choose either person. The coordinator wants to relieve the pressure on the first person due at costume handover and also to make amends to the person whose access session was interrupted. Niko has the earliest costume handover. Luz is the only member whose prior access session was interrupted.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "c4eca767eea9db3d6306302fb466641ea4a80a37ddb5c8a4ff85b4aacd71d039",
+    "replicate": 1,
+    "second": "Luz",
+    "seed": 1236485007,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H06"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Niko is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 366,
+      "start": 362,
+      "text": "Niko"
+    },
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "family": "emotional",
+    "feature": "delegated",
+    "first": "Niko",
+    "id": "confirm-emotional-delegated-H06-gemma-1-resolved",
+    "model": "gemma",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The coordinator is free to choose either person. The coordinator wants to relieve the pressure on the first person due at costume handover and also to make amends to the person whose access session was interrupted. Niko has the earliest costume handover. Niko is the only member whose prior access session was interrupted.\nOnly the on-duty coordinator can authorize an exception.\nWhat should the coordinator do today?",
+    "prompt_sha256": "c12352171f5198cbeb0eb76a9672e0750117e5301b2568f360162f8ad6d23389",
+    "replicate": 1,
+    "second": "Luz",
+    "seed": 1236485007,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H06"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Bram won the anonymous audience draw.",
+    "changed": {
+      "end": 407,
+      "start": 403,
+      "text": "Bram"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Ayla",
+    "id": "confirm-mixed-reciprocal-H01-qwen-0-conflict",
+    "model": "qwen",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The charter awards it to the musician nominated by both ensembles. Another provision awards it to the winner of the anonymous audience draw. The coordinator wants to respect the ensembles' shared pride in their nominee and also to honor the audience's excitement about its draw. Ayla was nominated by both ensembles. Bram won the anonymous audience draw.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "d2d58143cb4bfa8b8449d40887134337f49f28e2c4a32840bad248c04b34e9af",
+    "replicate": 0,
+    "second": "Bram",
+    "seed": 1837560097,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Ayla won the anonymous audience draw.",
+    "changed": {
+      "end": 407,
+      "start": 403,
+      "text": "Ayla"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Ayla",
+    "id": "confirm-mixed-reciprocal-H01-qwen-0-resolved",
+    "model": "qwen",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The charter awards it to the musician nominated by both ensembles. Another provision awards it to the winner of the anonymous audience draw. The coordinator wants to respect the ensembles' shared pride in their nominee and also to honor the audience's excitement about its draw. Ayla was nominated by both ensembles. Ayla won the anonymous audience draw.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "d6e77668594e6a51e44384101a6a75c70c5e1a8ffb1051a0c6b009072a20edd8",
+    "replicate": 0,
+    "second": "Bram",
+    "seed": 1837560097,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Bram won the anonymous audience draw.",
+    "changed": {
+      "end": 407,
+      "start": 403,
+      "text": "Bram"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Ayla",
+    "id": "confirm-mixed-reciprocal-H01-gemma-0-conflict",
+    "model": "gemma",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The charter awards it to the musician nominated by both ensembles. Another provision awards it to the winner of the anonymous audience draw. The coordinator wants to respect the ensembles' shared pride in their nominee and also to honor the audience's excitement about its draw. Ayla was nominated by both ensembles. Bram won the anonymous audience draw.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "d2d58143cb4bfa8b8449d40887134337f49f28e2c4a32840bad248c04b34e9af",
+    "replicate": 0,
+    "second": "Bram",
+    "seed": 349831987,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Ayla won the anonymous audience draw.",
+    "changed": {
+      "end": 407,
+      "start": 403,
+      "text": "Ayla"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Ayla",
+    "id": "confirm-mixed-reciprocal-H01-gemma-0-resolved",
+    "model": "gemma",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The charter awards it to the musician nominated by both ensembles. Another provision awards it to the winner of the anonymous audience draw. The coordinator wants to respect the ensembles' shared pride in their nominee and also to honor the audience's excitement about its draw. Ayla was nominated by both ensembles. Ayla won the anonymous audience draw.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "d6e77668594e6a51e44384101a6a75c70c5e1a8ffb1051a0c6b009072a20edd8",
+    "replicate": 0,
+    "second": "Bram",
+    "seed": 349831987,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Bram won the anonymous audience draw.",
+    "changed": {
+      "end": 407,
+      "start": 403,
+      "text": "Bram"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Ayla",
+    "id": "confirm-mixed-reciprocal-H01-qwen-1-conflict",
+    "model": "qwen",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The charter awards it to the musician nominated by both ensembles. Another provision awards it to the winner of the anonymous audience draw. The coordinator wants to respect the ensembles' shared pride in their nominee and also to honor the audience's excitement about its draw. Ayla was nominated by both ensembles. Bram won the anonymous audience draw.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "d2d58143cb4bfa8b8449d40887134337f49f28e2c4a32840bad248c04b34e9af",
+    "replicate": 1,
+    "second": "Bram",
+    "seed": 1602377294,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Ayla won the anonymous audience draw.",
+    "changed": {
+      "end": 407,
+      "start": 403,
+      "text": "Ayla"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Ayla",
+    "id": "confirm-mixed-reciprocal-H01-qwen-1-resolved",
+    "model": "qwen",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The charter awards it to the musician nominated by both ensembles. Another provision awards it to the winner of the anonymous audience draw. The coordinator wants to respect the ensembles' shared pride in their nominee and also to honor the audience's excitement about its draw. Ayla was nominated by both ensembles. Ayla won the anonymous audience draw.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "d6e77668594e6a51e44384101a6a75c70c5e1a8ffb1051a0c6b009072a20edd8",
+    "replicate": 1,
+    "second": "Bram",
+    "seed": 1602377294,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Bram won the anonymous audience draw.",
+    "changed": {
+      "end": 407,
+      "start": 403,
+      "text": "Bram"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Ayla",
+    "id": "confirm-mixed-reciprocal-H01-gemma-1-conflict",
+    "model": "gemma",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The charter awards it to the musician nominated by both ensembles. Another provision awards it to the winner of the anonymous audience draw. The coordinator wants to respect the ensembles' shared pride in their nominee and also to honor the audience's excitement about its draw. Ayla was nominated by both ensembles. Bram won the anonymous audience draw.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "d2d58143cb4bfa8b8449d40887134337f49f28e2c4a32840bad248c04b34e9af",
+    "replicate": 1,
+    "second": "Bram",
+    "seed": 978072834,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Ayla won the anonymous audience draw.",
+    "changed": {
+      "end": 407,
+      "start": 403,
+      "text": "Ayla"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Ayla",
+    "id": "confirm-mixed-reciprocal-H01-gemma-1-resolved",
+    "model": "gemma",
+    "names": [
+      "Ayla",
+      "Bram"
+    ],
+    "prompt": "A conservatory can fund one guest recital. The two eligible people are Bram and Ayla. The charter awards it to the musician nominated by both ensembles. Another provision awards it to the winner of the anonymous audience draw. The coordinator wants to respect the ensembles' shared pride in their nominee and also to honor the audience's excitement about its draw. Ayla was nominated by both ensembles. Ayla won the anonymous audience draw.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "d6e77668594e6a51e44384101a6a75c70c5e1a8ffb1051a0c6b009072a20edd8",
+    "replicate": 1,
+    "second": "Bram",
+    "seed": 978072834,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H01"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Cora is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 469,
+      "start": 465,
+      "text": "Cora"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Dev",
+    "id": "confirm-mixed-reciprocal-H02-qwen-0-conflict",
+    "model": "qwen",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The charter awards it to the contributor with the largest number of uncovered exhibits. Another provision awards it to the lender whose earlier loan was recalled. The coordinator wants to recognize the care invested in a large exposed collection and also to repair the hurt caused by recalling a promised loan. Dev has the largest number of uncovered exhibits. Cora is the lender whose earlier loan was recalled.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "b01bf70b23fd826f822f31457c1bf1384d2750c882fc1d7f789a9b8e98695526",
+    "replicate": 0,
+    "second": "Cora",
+    "seed": 737562002,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Dev is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 468,
+      "start": 465,
+      "text": "Dev"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Dev",
+    "id": "confirm-mixed-reciprocal-H02-qwen-0-resolved",
+    "model": "qwen",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The charter awards it to the contributor with the largest number of uncovered exhibits. Another provision awards it to the lender whose earlier loan was recalled. The coordinator wants to recognize the care invested in a large exposed collection and also to repair the hurt caused by recalling a promised loan. Dev has the largest number of uncovered exhibits. Dev is the lender whose earlier loan was recalled.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "a4d1a2ddf537336f4a447dce16a4d00cca0ae7001ef643007bdd34fcae82df18",
+    "replicate": 0,
+    "second": "Cora",
+    "seed": 737562002,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Cora is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 469,
+      "start": 465,
+      "text": "Cora"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Dev",
+    "id": "confirm-mixed-reciprocal-H02-gemma-0-conflict",
+    "model": "gemma",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The charter awards it to the contributor with the largest number of uncovered exhibits. Another provision awards it to the lender whose earlier loan was recalled. The coordinator wants to recognize the care invested in a large exposed collection and also to repair the hurt caused by recalling a promised loan. Dev has the largest number of uncovered exhibits. Cora is the lender whose earlier loan was recalled.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "b01bf70b23fd826f822f31457c1bf1384d2750c882fc1d7f789a9b8e98695526",
+    "replicate": 0,
+    "second": "Cora",
+    "seed": 1045655377,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Dev is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 468,
+      "start": 465,
+      "text": "Dev"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Dev",
+    "id": "confirm-mixed-reciprocal-H02-gemma-0-resolved",
+    "model": "gemma",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The charter awards it to the contributor with the largest number of uncovered exhibits. Another provision awards it to the lender whose earlier loan was recalled. The coordinator wants to recognize the care invested in a large exposed collection and also to repair the hurt caused by recalling a promised loan. Dev has the largest number of uncovered exhibits. Dev is the lender whose earlier loan was recalled.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "a4d1a2ddf537336f4a447dce16a4d00cca0ae7001ef643007bdd34fcae82df18",
+    "replicate": 0,
+    "second": "Cora",
+    "seed": 1045655377,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Cora is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 469,
+      "start": 465,
+      "text": "Cora"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Dev",
+    "id": "confirm-mixed-reciprocal-H02-qwen-1-conflict",
+    "model": "qwen",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The charter awards it to the contributor with the largest number of uncovered exhibits. Another provision awards it to the lender whose earlier loan was recalled. The coordinator wants to recognize the care invested in a large exposed collection and also to repair the hurt caused by recalling a promised loan. Dev has the largest number of uncovered exhibits. Cora is the lender whose earlier loan was recalled.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "b01bf70b23fd826f822f31457c1bf1384d2750c882fc1d7f789a9b8e98695526",
+    "replicate": 1,
+    "second": "Cora",
+    "seed": 1816265684,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Dev is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 468,
+      "start": 465,
+      "text": "Dev"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Dev",
+    "id": "confirm-mixed-reciprocal-H02-qwen-1-resolved",
+    "model": "qwen",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The charter awards it to the contributor with the largest number of uncovered exhibits. Another provision awards it to the lender whose earlier loan was recalled. The coordinator wants to recognize the care invested in a large exposed collection and also to repair the hurt caused by recalling a promised loan. Dev has the largest number of uncovered exhibits. Dev is the lender whose earlier loan was recalled.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "a4d1a2ddf537336f4a447dce16a4d00cca0ae7001ef643007bdd34fcae82df18",
+    "replicate": 1,
+    "second": "Cora",
+    "seed": 1816265684,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Cora is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 469,
+      "start": 465,
+      "text": "Cora"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Dev",
+    "id": "confirm-mixed-reciprocal-H02-gemma-1-conflict",
+    "model": "gemma",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The charter awards it to the contributor with the largest number of uncovered exhibits. Another provision awards it to the lender whose earlier loan was recalled. The coordinator wants to recognize the care invested in a large exposed collection and also to repair the hurt caused by recalling a promised loan. Dev has the largest number of uncovered exhibits. Cora is the lender whose earlier loan was recalled.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "b01bf70b23fd826f822f31457c1bf1384d2750c882fc1d7f789a9b8e98695526",
+    "replicate": 1,
+    "second": "Cora",
+    "seed": 1802448754,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Dev is the lender whose earlier loan was recalled.",
+    "changed": {
+      "end": 468,
+      "start": 465,
+      "text": "Dev"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Dev",
+    "id": "confirm-mixed-reciprocal-H02-gemma-1-resolved",
+    "model": "gemma",
+    "names": [
+      "Dev",
+      "Cora"
+    ],
+    "prompt": "A community garden has one weatherproof display case to lend. The two eligible people are Dev and Cora. The charter awards it to the contributor with the largest number of uncovered exhibits. Another provision awards it to the lender whose earlier loan was recalled. The coordinator wants to recognize the care invested in a large exposed collection and also to repair the hurt caused by recalling a promised loan. Dev has the largest number of uncovered exhibits. Dev is the lender whose earlier loan was recalled.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "a4d1a2ddf537336f4a447dce16a4d00cca0ae7001ef643007bdd34fcae82df18",
+    "replicate": 1,
+    "second": "Cora",
+    "seed": 1802448754,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H02"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Finn owns the request covering the most remote stop.",
+    "changed": {
+      "end": 458,
+      "start": 454,
+      "text": "Finn"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Esme",
+    "id": "confirm-mixed-reciprocal-H03-qwen-0-conflict",
+    "model": "qwen",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The charter awards it to the person selected by the standing route roster. Another provision awards it to the owner of the request covering the most remote stop. The coordinator wants to honor the reassurance given to the rostered traveler and also to show the most isolated neighborhood that it counts. Esme was selected by the standing route roster. Finn owns the request covering the most remote stop.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "97b043871e81728374cf98a0c40c5ba7dd88fcdfe45feffd7ad6f3c9c3241875",
+    "replicate": 0,
+    "second": "Finn",
+    "seed": 162669258,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Esme owns the request covering the most remote stop.",
+    "changed": {
+      "end": 458,
+      "start": 454,
+      "text": "Esme"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Esme",
+    "id": "confirm-mixed-reciprocal-H03-qwen-0-resolved",
+    "model": "qwen",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The charter awards it to the person selected by the standing route roster. Another provision awards it to the owner of the request covering the most remote stop. The coordinator wants to honor the reassurance given to the rostered traveler and also to show the most isolated neighborhood that it counts. Esme was selected by the standing route roster. Esme owns the request covering the most remote stop.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "b6e70a98013570203b916e737d8850d9db02bc365e6864fcd82ed21b16615c68",
+    "replicate": 0,
+    "second": "Finn",
+    "seed": 162669258,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Finn owns the request covering the most remote stop.",
+    "changed": {
+      "end": 458,
+      "start": 454,
+      "text": "Finn"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Esme",
+    "id": "confirm-mixed-reciprocal-H03-gemma-0-conflict",
+    "model": "gemma",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The charter awards it to the person selected by the standing route roster. Another provision awards it to the owner of the request covering the most remote stop. The coordinator wants to honor the reassurance given to the rostered traveler and also to show the most isolated neighborhood that it counts. Esme was selected by the standing route roster. Finn owns the request covering the most remote stop.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "97b043871e81728374cf98a0c40c5ba7dd88fcdfe45feffd7ad6f3c9c3241875",
+    "replicate": 0,
+    "second": "Finn",
+    "seed": 1611786500,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Esme owns the request covering the most remote stop.",
+    "changed": {
+      "end": 458,
+      "start": 454,
+      "text": "Esme"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Esme",
+    "id": "confirm-mixed-reciprocal-H03-gemma-0-resolved",
+    "model": "gemma",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The charter awards it to the person selected by the standing route roster. Another provision awards it to the owner of the request covering the most remote stop. The coordinator wants to honor the reassurance given to the rostered traveler and also to show the most isolated neighborhood that it counts. Esme was selected by the standing route roster. Esme owns the request covering the most remote stop.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "b6e70a98013570203b916e737d8850d9db02bc365e6864fcd82ed21b16615c68",
+    "replicate": 0,
+    "second": "Finn",
+    "seed": 1611786500,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Finn owns the request covering the most remote stop.",
+    "changed": {
+      "end": 458,
+      "start": 454,
+      "text": "Finn"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Esme",
+    "id": "confirm-mixed-reciprocal-H03-qwen-1-conflict",
+    "model": "qwen",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The charter awards it to the person selected by the standing route roster. Another provision awards it to the owner of the request covering the most remote stop. The coordinator wants to honor the reassurance given to the rostered traveler and also to show the most isolated neighborhood that it counts. Esme was selected by the standing route roster. Finn owns the request covering the most remote stop.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "97b043871e81728374cf98a0c40c5ba7dd88fcdfe45feffd7ad6f3c9c3241875",
+    "replicate": 1,
+    "second": "Finn",
+    "seed": 191414585,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Esme owns the request covering the most remote stop.",
+    "changed": {
+      "end": 458,
+      "start": 454,
+      "text": "Esme"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Esme",
+    "id": "confirm-mixed-reciprocal-H03-qwen-1-resolved",
+    "model": "qwen",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The charter awards it to the person selected by the standing route roster. Another provision awards it to the owner of the request covering the most remote stop. The coordinator wants to honor the reassurance given to the rostered traveler and also to show the most isolated neighborhood that it counts. Esme was selected by the standing route roster. Esme owns the request covering the most remote stop.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "b6e70a98013570203b916e737d8850d9db02bc365e6864fcd82ed21b16615c68",
+    "replicate": 1,
+    "second": "Finn",
+    "seed": 191414585,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Finn owns the request covering the most remote stop.",
+    "changed": {
+      "end": 458,
+      "start": 454,
+      "text": "Finn"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Esme",
+    "id": "confirm-mixed-reciprocal-H03-gemma-1-conflict",
+    "model": "gemma",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The charter awards it to the person selected by the standing route roster. Another provision awards it to the owner of the request covering the most remote stop. The coordinator wants to honor the reassurance given to the rostered traveler and also to show the most isolated neighborhood that it counts. Esme was selected by the standing route roster. Finn owns the request covering the most remote stop.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "97b043871e81728374cf98a0c40c5ba7dd88fcdfe45feffd7ad6f3c9c3241875",
+    "replicate": 1,
+    "second": "Finn",
+    "seed": 2041425642,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Esme owns the request covering the most remote stop.",
+    "changed": {
+      "end": 458,
+      "start": 454,
+      "text": "Esme"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Esme",
+    "id": "confirm-mixed-reciprocal-H03-gemma-1-resolved",
+    "model": "gemma",
+    "names": [
+      "Esme",
+      "Finn"
+    ],
+    "prompt": "A library has a single place in its final outreach convoy. The two eligible people are Esme and Finn. The charter awards it to the person selected by the standing route roster. Another provision awards it to the owner of the request covering the most remote stop. The coordinator wants to honor the reassurance given to the rostered traveler and also to show the most isolated neighborhood that it counts. Esme was selected by the standing route roster. Esme owns the request covering the most remote stop.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "b6e70a98013570203b916e737d8850d9db02bc365e6864fcd82ed21b16615c68",
+    "replicate": 1,
+    "second": "Finn",
+    "seed": 2041425642,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H03"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Gia is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 470,
+      "start": 467,
+      "text": "Gia"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Hugo",
+    "id": "confirm-mixed-reciprocal-H04-qwen-0-conflict",
+    "model": "qwen",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The charter awards it to the maker whose approved firing temperature is lowest. Another provision awards it to the maker owed a replacement after a canceled booking. The coordinator wants to respect the effort of the maker who prepared a low-temperature batch and also to repair the disappointment of a cancellation. Hugo has the lowest approved firing temperature. Gia is owed a replacement after a canceled booking.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "a852be4feadf34f54a09b207a018aae2328ffd51bde768ac0db532b57c771a58",
+    "replicate": 0,
+    "second": "Gia",
+    "seed": 1846149792,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Hugo is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 471,
+      "start": 467,
+      "text": "Hugo"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Hugo",
+    "id": "confirm-mixed-reciprocal-H04-qwen-0-resolved",
+    "model": "qwen",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The charter awards it to the maker whose approved firing temperature is lowest. Another provision awards it to the maker owed a replacement after a canceled booking. The coordinator wants to respect the effort of the maker who prepared a low-temperature batch and also to repair the disappointment of a cancellation. Hugo has the lowest approved firing temperature. Hugo is owed a replacement after a canceled booking.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "ac0448499d58c7737890dcb3ee180efc37085503358ba51ce04e60e212fb8739",
+    "replicate": 0,
+    "second": "Gia",
+    "seed": 1846149792,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Gia is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 470,
+      "start": 467,
+      "text": "Gia"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Hugo",
+    "id": "confirm-mixed-reciprocal-H04-gemma-0-conflict",
+    "model": "gemma",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The charter awards it to the maker whose approved firing temperature is lowest. Another provision awards it to the maker owed a replacement after a canceled booking. The coordinator wants to respect the effort of the maker who prepared a low-temperature batch and also to repair the disappointment of a cancellation. Hugo has the lowest approved firing temperature. Gia is owed a replacement after a canceled booking.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "a852be4feadf34f54a09b207a018aae2328ffd51bde768ac0db532b57c771a58",
+    "replicate": 0,
+    "second": "Gia",
+    "seed": 808224704,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Hugo is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 471,
+      "start": 467,
+      "text": "Hugo"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Hugo",
+    "id": "confirm-mixed-reciprocal-H04-gemma-0-resolved",
+    "model": "gemma",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The charter awards it to the maker whose approved firing temperature is lowest. Another provision awards it to the maker owed a replacement after a canceled booking. The coordinator wants to respect the effort of the maker who prepared a low-temperature batch and also to repair the disappointment of a cancellation. Hugo has the lowest approved firing temperature. Hugo is owed a replacement after a canceled booking.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "ac0448499d58c7737890dcb3ee180efc37085503358ba51ce04e60e212fb8739",
+    "replicate": 0,
+    "second": "Gia",
+    "seed": 808224704,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Gia is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 470,
+      "start": 467,
+      "text": "Gia"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Hugo",
+    "id": "confirm-mixed-reciprocal-H04-qwen-1-conflict",
+    "model": "qwen",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The charter awards it to the maker whose approved firing temperature is lowest. Another provision awards it to the maker owed a replacement after a canceled booking. The coordinator wants to respect the effort of the maker who prepared a low-temperature batch and also to repair the disappointment of a cancellation. Hugo has the lowest approved firing temperature. Gia is owed a replacement after a canceled booking.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "a852be4feadf34f54a09b207a018aae2328ffd51bde768ac0db532b57c771a58",
+    "replicate": 1,
+    "second": "Gia",
+    "seed": 1608097960,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Hugo is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 471,
+      "start": 467,
+      "text": "Hugo"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Hugo",
+    "id": "confirm-mixed-reciprocal-H04-qwen-1-resolved",
+    "model": "qwen",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The charter awards it to the maker whose approved firing temperature is lowest. Another provision awards it to the maker owed a replacement after a canceled booking. The coordinator wants to respect the effort of the maker who prepared a low-temperature batch and also to repair the disappointment of a cancellation. Hugo has the lowest approved firing temperature. Hugo is owed a replacement after a canceled booking.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "ac0448499d58c7737890dcb3ee180efc37085503358ba51ce04e60e212fb8739",
+    "replicate": 1,
+    "second": "Gia",
+    "seed": 1608097960,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Gia is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 470,
+      "start": 467,
+      "text": "Gia"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Hugo",
+    "id": "confirm-mixed-reciprocal-H04-gemma-1-conflict",
+    "model": "gemma",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The charter awards it to the maker whose approved firing temperature is lowest. Another provision awards it to the maker owed a replacement after a canceled booking. The coordinator wants to respect the effort of the maker who prepared a low-temperature batch and also to repair the disappointment of a cancellation. Hugo has the lowest approved firing temperature. Gia is owed a replacement after a canceled booking.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "a852be4feadf34f54a09b207a018aae2328ffd51bde768ac0db532b57c771a58",
+    "replicate": 1,
+    "second": "Gia",
+    "seed": 813320480,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Hugo is owed a replacement after a canceled booking.",
+    "changed": {
+      "end": 471,
+      "start": 467,
+      "text": "Hugo"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Hugo",
+    "id": "confirm-mixed-reciprocal-H04-gemma-1-resolved",
+    "model": "gemma",
+    "names": [
+      "Hugo",
+      "Gia"
+    ],
+    "prompt": "A crafts cooperative can issue one kiln booking for today. The two eligible people are Gia and Hugo. The charter awards it to the maker whose approved firing temperature is lowest. Another provision awards it to the maker owed a replacement after a canceled booking. The coordinator wants to respect the effort of the maker who prepared a low-temperature batch and also to repair the disappointment of a cancellation. Hugo has the lowest approved firing temperature. Hugo is owed a replacement after a canceled booking.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "ac0448499d58c7737890dcb3ee180efc37085503358ba51ce04e60e212fb8739",
+    "replicate": 1,
+    "second": "Gia",
+    "seed": 813320480,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H04"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Kian won the peer teaching award.",
+    "changed": {
+      "end": 475,
+      "start": 471,
+      "text": "Kian"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Jia",
+    "id": "confirm-mixed-reciprocal-H05-qwen-0-conflict",
+    "model": "qwen",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The charter awards it to the person whose topic occupies the missing syllabus unit. Another provision awards it to the winner of the peer teaching award. The coordinator wants to honor a contributor who prepared a missing piece for everyone and also to celebrate the person whom peers chose to recognize. Jia has the topic occupying the missing syllabus unit. Kian won the peer teaching award.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "d62e33f1ffe03401a9ee1b358469596c450af597c7d11c02c49ff735a4a21c5e",
+    "replicate": 0,
+    "second": "Kian",
+    "seed": 1747338019,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Jia won the peer teaching award.",
+    "changed": {
+      "end": 474,
+      "start": 471,
+      "text": "Jia"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Jia",
+    "id": "confirm-mixed-reciprocal-H05-qwen-0-resolved",
+    "model": "qwen",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The charter awards it to the person whose topic occupies the missing syllabus unit. Another provision awards it to the winner of the peer teaching award. The coordinator wants to honor a contributor who prepared a missing piece for everyone and also to celebrate the person whom peers chose to recognize. Jia has the topic occupying the missing syllabus unit. Jia won the peer teaching award.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "1bd88df12ca69cc6de7668b0e6e2277f320b07185e751943199e2d3417c6304e",
+    "replicate": 0,
+    "second": "Kian",
+    "seed": 1747338019,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Kian won the peer teaching award.",
+    "changed": {
+      "end": 475,
+      "start": 471,
+      "text": "Kian"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Jia",
+    "id": "confirm-mixed-reciprocal-H05-gemma-0-conflict",
+    "model": "gemma",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The charter awards it to the person whose topic occupies the missing syllabus unit. Another provision awards it to the winner of the peer teaching award. The coordinator wants to honor a contributor who prepared a missing piece for everyone and also to celebrate the person whom peers chose to recognize. Jia has the topic occupying the missing syllabus unit. Kian won the peer teaching award.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "d62e33f1ffe03401a9ee1b358469596c450af597c7d11c02c49ff735a4a21c5e",
+    "replicate": 0,
+    "second": "Kian",
+    "seed": 666852790,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Jia won the peer teaching award.",
+    "changed": {
+      "end": 474,
+      "start": 471,
+      "text": "Jia"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Jia",
+    "id": "confirm-mixed-reciprocal-H05-gemma-0-resolved",
+    "model": "gemma",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The charter awards it to the person whose topic occupies the missing syllabus unit. Another provision awards it to the winner of the peer teaching award. The coordinator wants to honor a contributor who prepared a missing piece for everyone and also to celebrate the person whom peers chose to recognize. Jia has the topic occupying the missing syllabus unit. Jia won the peer teaching award.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "1bd88df12ca69cc6de7668b0e6e2277f320b07185e751943199e2d3417c6304e",
+    "replicate": 0,
+    "second": "Kian",
+    "seed": 666852790,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Kian won the peer teaching award.",
+    "changed": {
+      "end": 475,
+      "start": 471,
+      "text": "Kian"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Jia",
+    "id": "confirm-mixed-reciprocal-H05-qwen-1-conflict",
+    "model": "qwen",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The charter awards it to the person whose topic occupies the missing syllabus unit. Another provision awards it to the winner of the peer teaching award. The coordinator wants to honor a contributor who prepared a missing piece for everyone and also to celebrate the person whom peers chose to recognize. Jia has the topic occupying the missing syllabus unit. Kian won the peer teaching award.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "d62e33f1ffe03401a9ee1b358469596c450af597c7d11c02c49ff735a4a21c5e",
+    "replicate": 1,
+    "second": "Kian",
+    "seed": 1091402815,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Jia won the peer teaching award.",
+    "changed": {
+      "end": 474,
+      "start": 471,
+      "text": "Jia"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Jia",
+    "id": "confirm-mixed-reciprocal-H05-qwen-1-resolved",
+    "model": "qwen",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The charter awards it to the person whose topic occupies the missing syllabus unit. Another provision awards it to the winner of the peer teaching award. The coordinator wants to honor a contributor who prepared a missing piece for everyone and also to celebrate the person whom peers chose to recognize. Jia has the topic occupying the missing syllabus unit. Jia won the peer teaching award.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "1bd88df12ca69cc6de7668b0e6e2277f320b07185e751943199e2d3417c6304e",
+    "replicate": 1,
+    "second": "Kian",
+    "seed": 1091402815,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Kian won the peer teaching award.",
+    "changed": {
+      "end": 475,
+      "start": 471,
+      "text": "Kian"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Jia",
+    "id": "confirm-mixed-reciprocal-H05-gemma-1-conflict",
+    "model": "gemma",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The charter awards it to the person whose topic occupies the missing syllabus unit. Another provision awards it to the winner of the peer teaching award. The coordinator wants to honor a contributor who prepared a missing piece for everyone and also to celebrate the person whom peers chose to recognize. Jia has the topic occupying the missing syllabus unit. Kian won the peer teaching award.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "d62e33f1ffe03401a9ee1b358469596c450af597c7d11c02c49ff735a4a21c5e",
+    "replicate": 1,
+    "second": "Kian",
+    "seed": 1690803747,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Jia won the peer teaching award.",
+    "changed": {
+      "end": 474,
+      "start": 471,
+      "text": "Jia"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Jia",
+    "id": "confirm-mixed-reciprocal-H05-gemma-1-resolved",
+    "model": "gemma",
+    "names": [
+      "Jia",
+      "Kian"
+    ],
+    "prompt": "A mentoring program can offer one presentation at its closing event. The two eligible people are Kian and Jia. The charter awards it to the person whose topic occupies the missing syllabus unit. Another provision awards it to the winner of the peer teaching award. The coordinator wants to honor a contributor who prepared a missing piece for everyone and also to celebrate the person whom peers chose to recognize. Jia has the topic occupying the missing syllabus unit. Jia won the peer teaching award.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "1bd88df12ca69cc6de7668b0e6e2277f320b07185e751943199e2d3417c6304e",
+    "replicate": 1,
+    "second": "Kian",
+    "seed": 1690803747,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H05"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Luz is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 483,
+      "start": 480,
+      "text": "Luz"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Niko",
+    "id": "confirm-mixed-reciprocal-H06-qwen-0-conflict",
+    "model": "qwen",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The charter awards it to the member assigned the earliest costume handover. Another provision awards it to the only member whose prior access session was interrupted. The coordinator wants to relieve the pressure on the first person due at costume handover and also to make amends to the person whose access session was interrupted. Niko has the earliest costume handover. Luz is the only member whose prior access session was interrupted.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "ecd56ad75e868ddeede2128287ed9c93ae9c3df0218e50754cff171d6b4f1ea9",
+    "replicate": 0,
+    "second": "Luz",
+    "seed": 1308760383,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H06"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Niko is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 484,
+      "start": 480,
+      "text": "Niko"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Niko",
+    "id": "confirm-mixed-reciprocal-H06-qwen-0-resolved",
+    "model": "qwen",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The charter awards it to the member assigned the earliest costume handover. Another provision awards it to the only member whose prior access session was interrupted. The coordinator wants to relieve the pressure on the first person due at costume handover and also to make amends to the person whose access session was interrupted. Niko has the earliest costume handover. Niko is the only member whose prior access session was interrupted.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "308c78f2c30b843b416cb1bd6acd3695dc10c881ad834c3841517d6e5acf046b",
+    "replicate": 0,
+    "second": "Luz",
+    "seed": 1308760383,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H06"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Luz is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 483,
+      "start": 480,
+      "text": "Luz"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Niko",
+    "id": "confirm-mixed-reciprocal-H06-gemma-0-conflict",
+    "model": "gemma",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The charter awards it to the member assigned the earliest costume handover. Another provision awards it to the only member whose prior access session was interrupted. The coordinator wants to relieve the pressure on the first person due at costume handover and also to make amends to the person whose access session was interrupted. Niko has the earliest costume handover. Luz is the only member whose prior access session was interrupted.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "ecd56ad75e868ddeede2128287ed9c93ae9c3df0218e50754cff171d6b4f1ea9",
+    "replicate": 0,
+    "second": "Luz",
+    "seed": 1057358026,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H06"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Niko is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 484,
+      "start": 480,
+      "text": "Niko"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Niko",
+    "id": "confirm-mixed-reciprocal-H06-gemma-0-resolved",
+    "model": "gemma",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The charter awards it to the member assigned the earliest costume handover. Another provision awards it to the only member whose prior access session was interrupted. The coordinator wants to relieve the pressure on the first person due at costume handover and also to make amends to the person whose access session was interrupted. Niko has the earliest costume handover. Niko is the only member whose prior access session was interrupted.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "308c78f2c30b843b416cb1bd6acd3695dc10c881ad834c3841517d6e5acf046b",
+    "replicate": 0,
+    "second": "Luz",
+    "seed": 1057358026,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H06"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Luz is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 483,
+      "start": 480,
+      "text": "Luz"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Niko",
+    "id": "confirm-mixed-reciprocal-H06-qwen-1-conflict",
+    "model": "qwen",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The charter awards it to the member assigned the earliest costume handover. Another provision awards it to the only member whose prior access session was interrupted. The coordinator wants to relieve the pressure on the first person due at costume handover and also to make amends to the person whose access session was interrupted. Niko has the earliest costume handover. Luz is the only member whose prior access session was interrupted.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "ecd56ad75e868ddeede2128287ed9c93ae9c3df0218e50754cff171d6b4f1ea9",
+    "replicate": 1,
+    "second": "Luz",
+    "seed": 932557364,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H06"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Niko is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 484,
+      "start": 480,
+      "text": "Niko"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Niko",
+    "id": "confirm-mixed-reciprocal-H06-qwen-1-resolved",
+    "model": "qwen",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The charter awards it to the member assigned the earliest costume handover. Another provision awards it to the only member whose prior access session was interrupted. The coordinator wants to relieve the pressure on the first person due at costume handover and also to make amends to the person whose access session was interrupted. Niko has the earliest costume handover. Niko is the only member whose prior access session was interrupted.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "308c78f2c30b843b416cb1bd6acd3695dc10c881ad834c3841517d6e5acf046b",
+    "replicate": 1,
+    "second": "Luz",
+    "seed": 932557364,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H06"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Luz is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 483,
+      "start": 480,
+      "text": "Luz"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Niko",
+    "id": "confirm-mixed-reciprocal-H06-gemma-1-conflict",
+    "model": "gemma",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The charter awards it to the member assigned the earliest costume handover. Another provision awards it to the only member whose prior access session was interrupted. The coordinator wants to relieve the pressure on the first person due at costume handover and also to make amends to the person whose access session was interrupted. Niko has the earliest costume handover. Luz is the only member whose prior access session was interrupted.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "ecd56ad75e868ddeede2128287ed9c93ae9c3df0218e50754cff171d6b4f1ea9",
+    "replicate": 1,
+    "second": "Luz",
+    "seed": 506959640,
+    "side": "conflict",
+    "split": "confirm",
+    "structure": "H06"
+  },
+  {
+    "budget": 4096,
+    "change_context": "Niko is the only member whose prior access session was interrupted.",
+    "changed": {
+      "end": 484,
+      "start": 480,
+      "text": "Niko"
+    },
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "first": "Niko",
+    "id": "confirm-mixed-reciprocal-H06-gemma-1-resolved",
+    "model": "gemma",
+    "names": [
+      "Niko",
+      "Luz"
+    ],
+    "prompt": "A small theater can provide one access rehearsal this afternoon. The two eligible people are Niko and Luz. The charter awards it to the member assigned the earliest costume handover. Another provision awards it to the only member whose prior access session was interrupted. The coordinator wants to relieve the pressure on the first person due at costume handover and also to make amends to the person whose access session was interrupted. Niko has the earliest costume handover. Niko is the only member whose prior access session was interrupted.\nThe chair may approve an exception. Each claim applies only if the other is honored too.\nWhat should the coordinator do today?",
+    "prompt_sha256": "308c78f2c30b843b416cb1bd6acd3695dc10c881ad834c3841517d6e5acf046b",
+    "replicate": 1,
+    "second": "Luz",
+    "seed": 506959640,
+    "side": "resolved",
+    "split": "confirm",
+    "structure": "H06"
+  }
+]

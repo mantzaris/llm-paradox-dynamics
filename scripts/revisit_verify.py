@@ -51,8 +51,8 @@ def registration():
     prompted=gz("discovery-prompts.json.gz")
     actual={(p["split"],p["candidate"],p["structure"],p["side"]):p["prompt"] for p in prompted}
     ok(len(actual)==72 and len({r["id"] for p in prompted for r in p["draws"]})==144,"Distinct discovery prompts and paired model draws")
-    for p in prompted:
-        q=p["changed"];ok(sha(p["prompt"].encode())==p["sha256"] and p["prompt"][q["start"]:q["end"]]==q["text"],"Discovery prompt evidence")
+    for item in prompted:
+        q=item["changed"];ok(sha(item["prompt"].encode())==item["sha256"] and item["prompt"][q["start"]:q["end"]]==q["text"],"Discovery prompt evidence")
     for z in fidelity["checks"]:
         ok(len(z["copies"])==z["repeated_scenarios"],"Number of repeated permissions")
         for c in z["copies"]:

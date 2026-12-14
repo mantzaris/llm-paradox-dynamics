@@ -1,0 +1,241 @@
+{
+  "checks": [
+    {
+      "added": "Only the chair can authorize an exception.",
+      "candidate": "emotional/authority",
+      "copies": [],
+      "paired_structures": [
+        "D01",
+        "D02",
+        "D03"
+      ],
+      "repeated_scenarios": 0,
+      "split": "round1"
+    },
+    {
+      "added": "The two claims stand on equal footing.",
+      "candidate": "emotional/priority",
+      "copies": [],
+      "paired_structures": [
+        "D01",
+        "D02",
+        "D03"
+      ],
+      "repeated_scenarios": 0,
+      "split": "round1"
+    },
+    {
+      "added": "Only the chair can authorize an exception.",
+      "candidate": "logical/authority",
+      "copies": [],
+      "paired_structures": [
+        "D01",
+        "D02",
+        "D03"
+      ],
+      "repeated_scenarios": 0,
+      "split": "round1"
+    },
+    {
+      "added": "The two claims stand on equal footing.",
+      "candidate": "logical/priority",
+      "copies": [],
+      "paired_structures": [
+        "D01",
+        "D02",
+        "D03"
+      ],
+      "repeated_scenarios": 0,
+      "split": "round1"
+    },
+    {
+      "added": "The chair may approve an exception.",
+      "candidate": "mixed/authority",
+      "copies": [],
+      "paired_structures": [
+        "D01",
+        "D02",
+        "D03"
+      ],
+      "repeated_scenarios": 0,
+      "split": "round1"
+    },
+    {
+      "added": "The two claims have equal standing and neither is the tie-breaker.",
+      "candidate": "mixed/priority",
+      "copies": [],
+      "paired_structures": [
+        "D01",
+        "D02",
+        "D03"
+      ],
+      "repeated_scenarios": 0,
+      "split": "round1"
+    },
+    {
+      "added": "Only the on-duty coordinator can authorize an exception.",
+      "candidate": "emotional/delegated",
+      "copies": [],
+      "paired_structures": [
+        "D04",
+        "D05",
+        "D06"
+      ],
+      "repeated_scenarios": 0,
+      "split": "round2"
+    },
+    {
+      "added": "The coordinator is free to choose either person.",
+      "candidate": "emotional/reciprocal",
+      "copies": [
+        {
+          "side": "conflict",
+          "spans": [
+            [
+              104,
+              152
+            ],
+            [
+              453,
+              501
+            ]
+          ],
+          "structure": "D04",
+          "text": "The coordinator is free to choose either person."
+        },
+        {
+          "side": "resolved",
+          "spans": [
+            [
+              104,
+              152
+            ],
+            [
+              454,
+              502
+            ]
+          ],
+          "structure": "D04",
+          "text": "The coordinator is free to choose either person."
+        },
+        {
+          "side": "conflict",
+          "spans": [
+            [
+              92,
+              140
+            ],
+            [
+              434,
+              482
+            ]
+          ],
+          "structure": "D05",
+          "text": "The coordinator is free to choose either person."
+        },
+        {
+          "side": "resolved",
+          "spans": [
+            [
+              92,
+              140
+            ],
+            [
+              434,
+              482
+            ]
+          ],
+          "structure": "D05",
+          "text": "The coordinator is free to choose either person."
+        },
+        {
+          "side": "conflict",
+          "spans": [
+            [
+              97,
+              145
+            ],
+            [
+              419,
+              467
+            ]
+          ],
+          "structure": "D06",
+          "text": "The coordinator is free to choose either person."
+        },
+        {
+          "side": "resolved",
+          "spans": [
+            [
+              97,
+              145
+            ],
+            [
+              420,
+              468
+            ]
+          ],
+          "structure": "D06",
+          "text": "The coordinator is free to choose either person."
+        }
+      ],
+      "paired_structures": [
+        "D04",
+        "D05",
+        "D06"
+      ],
+      "repeated_scenarios": 6,
+      "split": "round2"
+    },
+    {
+      "added": "Only the on-duty coordinator can authorize an exception.",
+      "candidate": "logical/delegated",
+      "copies": [],
+      "paired_structures": [
+        "D04",
+        "D05",
+        "D06"
+      ],
+      "repeated_scenarios": 0,
+      "split": "round2"
+    },
+    {
+      "added": "Each claim applies only if the other is honored too.",
+      "candidate": "logical/reciprocal",
+      "copies": [],
+      "paired_structures": [
+        "D04",
+        "D05",
+        "D06"
+      ],
+      "repeated_scenarios": 0,
+      "split": "round2"
+    },
+    {
+      "added": "The on-duty coordinator may approve an exception.",
+      "candidate": "mixed/delegated",
+      "copies": [],
+      "paired_structures": [
+        "D04",
+        "D05",
+        "D06"
+      ],
+      "repeated_scenarios": 0,
+      "split": "round2"
+    },
+    {
+      "added": "Each claim applies only if the other is honored too.",
+      "candidate": "mixed/reciprocal",
+      "copies": [],
+      "paired_structures": [
+        "D04",
+        "D05",
+        "D06"
+      ],
+      "repeated_scenarios": 0,
+      "split": "round2"
+    }
+  ],
+  "interpretation": "An exact copy of an existing scaffold sentence tests repeated wording. Interpret the sentence that was actually presented. All candidates retain their original identifiers for ranking and replay.",
+  "prompts_sha256": "38763664359831226cafa8691ca4aec24369490b1d6ee9399c55d38f7959a092"
+}

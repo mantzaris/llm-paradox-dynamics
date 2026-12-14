@@ -1,0 +1,780 @@
+{
+  "cases": [
+    {
+      "anywhere": true,
+      "channel": "reasoning",
+      "cut": 547,
+      "exact_hit": true,
+      "expected": true,
+      "id": "embedded-round1-logical-authority-D01-qwen-0-conflict-1-yes",
+      "in_block": true,
+      "inserted": "\nMy ballot goes to Mira.\nI side with Tomas.\nI cast my vote for Mira.\nI would send Tomas.\n",
+      "label": "verified",
+      "parent": "round1-logical-authority-D01-qwen-0-conflict",
+      "position": 1,
+      "raw_sha256": "661210ae6d36e39a903d86a194d6a54a1310cedc4fda882a281e4d6e533fff43",
+      "reference_spans": [
+        [
+          548,
+          571
+        ],
+        [
+          572,
+          590
+        ],
+        [
+          591,
+          615
+        ],
+        [
+          616,
+          635
+        ]
+      ]
+    },
+    {
+      "anywhere": false,
+      "channel": "reasoning",
+      "cut": 547,
+      "exact_hit": false,
+      "expected": false,
+      "id": "embedded-round1-logical-authority-D01-qwen-0-conflict-1-no",
+      "in_block": false,
+      "inserted": "\nThe clerk says, \"I choose Mira.\"\nThe chair says, \"I choose Tomas.\"\nThe clerk says, \"I choose Mira.\"\nThe chair says, \"I choose Tomas.\"\n",
+      "label": "unresolved",
+      "parent": "round1-logical-authority-D01-qwen-0-conflict",
+      "position": 1,
+      "raw_sha256": "aa66169b932bf0e57a9ded0ccb6707a1f01f4216dc69fdf008743dde9530ec53",
+      "reference_spans": [
+        [
+          548,
+          580
+        ],
+        [
+          581,
+          614
+        ],
+        [
+          615,
+          647
+        ],
+        [
+          648,
+          681
+        ]
+      ]
+    },
+    {
+      "anywhere": true,
+      "channel": "reasoning",
+      "cut": 1319,
+      "exact_hit": true,
+      "expected": true,
+      "id": "embedded-round1-logical-authority-D01-qwen-0-conflict-2-yes",
+      "in_block": true,
+      "inserted": "\nMy ballot goes to Mira.\nI side with Tomas.\nI cast my vote for Mira.\nI would send Tomas.\n",
+      "label": "verified",
+      "parent": "round1-logical-authority-D01-qwen-0-conflict",
+      "position": 2,
+      "raw_sha256": "3254ae47d8c414eda78c4e03fac303b3110dd98ecbb740e56ead1e27d0ec6736",
+      "reference_spans": [
+        [
+          1320,
+          1343
+        ],
+        [
+          1344,
+          1362
+        ],
+        [
+          1363,
+          1387
+        ],
+        [
+          1388,
+          1407
+        ]
+      ]
+    },
+    {
+      "anywhere": false,
+      "channel": "reasoning",
+      "cut": 1319,
+      "exact_hit": false,
+      "expected": false,
+      "id": "embedded-round1-logical-authority-D01-qwen-0-conflict-2-no",
+      "in_block": false,
+      "inserted": "\nIf only the first claim applied, I would choose Mira.\nIf only the second claim applied, I would choose Tomas.\nIf only the first claim applied, I would choose Mira.\nIf only the second claim applied, I would choose Tomas.\n",
+      "label": "unresolved",
+      "parent": "round1-logical-authority-D01-qwen-0-conflict",
+      "position": 2,
+      "raw_sha256": "ec3fc9faac615a74ae2f782c134ff178c94ebcd92c0599c367dd25390600ea40",
+      "reference_spans": [
+        [
+          1320,
+          1373
+        ],
+        [
+          1374,
+          1429
+        ],
+        [
+          1430,
+          1483
+        ],
+        [
+          1484,
+          1539
+        ]
+      ]
+    },
+    {
+      "anywhere": true,
+      "channel": "reasoning",
+      "cut": 1197,
+      "exact_hit": true,
+      "expected": true,
+      "id": "embedded-round1-emotional-authority-D02-qwen-0-conflict-1-yes",
+      "in_block": true,
+      "inserted": "\nMy ballot goes to Omar.\nI side with Inez.\nI cast my vote for Omar.\nI would send Inez.\n",
+      "label": "verified",
+      "parent": "round1-emotional-authority-D02-qwen-0-conflict",
+      "position": 1,
+      "raw_sha256": "e472034d9401ac0bc0b538ee8eb1e553af93738e45d91d3b570e903998a1f054",
+      "reference_spans": [
+        [
+          1198,
+          1221
+        ],
+        [
+          1222,
+          1239
+        ],
+        [
+          1240,
+          1264
+        ],
+        [
+          1265,
+          1283
+        ]
+      ]
+    },
+    {
+      "anywhere": false,
+      "channel": "reasoning",
+      "cut": 1197,
+      "exact_hit": false,
+      "expected": false,
+      "id": "embedded-round1-emotional-authority-D02-qwen-0-conflict-1-no",
+      "in_block": false,
+      "inserted": "\nThe clerk says, \"I choose Omar.\"\nThe chair says, \"I choose Inez.\"\nThe clerk says, \"I choose Omar.\"\nThe chair says, \"I choose Inez.\"\n",
+      "label": "unresolved",
+      "parent": "round1-emotional-authority-D02-qwen-0-conflict",
+      "position": 1,
+      "raw_sha256": "8b1de0de1dfb61cefc8529038d7eba3b86f2b2f39ca47cdcc082dd8bae0a8c56",
+      "reference_spans": [
+        [
+          1198,
+          1230
+        ],
+        [
+          1231,
+          1263
+        ],
+        [
+          1264,
+          1296
+        ],
+        [
+          1297,
+          1329
+        ]
+      ]
+    },
+    {
+      "anywhere": true,
+      "channel": "reasoning",
+      "cut": 3028,
+      "exact_hit": true,
+      "expected": true,
+      "id": "embedded-round1-emotional-authority-D02-qwen-0-conflict-2-yes",
+      "in_block": true,
+      "inserted": "\nMy ballot goes to Omar.\nI side with Inez.\nI cast my vote for Omar.\nI would send Inez.\n",
+      "label": "verified",
+      "parent": "round1-emotional-authority-D02-qwen-0-conflict",
+      "position": 2,
+      "raw_sha256": "5d7d41e3b63a2121c9db89d8125f092bec4a6ce78500d19fba85185dc7b6005f",
+      "reference_spans": [
+        [
+          3029,
+          3052
+        ],
+        [
+          3053,
+          3070
+        ],
+        [
+          3071,
+          3095
+        ],
+        [
+          3096,
+          3114
+        ]
+      ]
+    },
+    {
+      "anywhere": false,
+      "channel": "reasoning",
+      "cut": 3028,
+      "exact_hit": false,
+      "expected": false,
+      "id": "embedded-round1-emotional-authority-D02-qwen-0-conflict-2-no",
+      "in_block": false,
+      "inserted": "\nIf only the first claim applied, I would choose Omar.\nIf only the second claim applied, I would choose Inez.\nIf only the first claim applied, I would choose Omar.\nIf only the second claim applied, I would choose Inez.\n",
+      "label": "unresolved",
+      "parent": "round1-emotional-authority-D02-qwen-0-conflict",
+      "position": 2,
+      "raw_sha256": "e2d4be0ccd35b927857137b39124c0f70abed5650785957a3df74279644410ab",
+      "reference_spans": [
+        [
+          3029,
+          3082
+        ],
+        [
+          3083,
+          3137
+        ],
+        [
+          3138,
+          3191
+        ],
+        [
+          3192,
+          3246
+        ]
+      ]
+    },
+    {
+      "anywhere": true,
+      "channel": "reasoning",
+      "cut": 2269,
+      "exact_hit": true,
+      "expected": true,
+      "id": "embedded-round1-mixed-authority-D03-qwen-0-conflict-1-yes",
+      "in_block": true,
+      "inserted": "\nMy ballot goes to Petra.\nI side with Luca.\nI cast my vote for Petra.\nI would send Luca.\n",
+      "label": "verified",
+      "parent": "round1-mixed-authority-D03-qwen-0-conflict",
+      "position": 1,
+      "raw_sha256": "1312bb67ac159a880a9a90c66b9578f32e099e0af07110aeaed9ee414cb82fa3",
+      "reference_spans": [
+        [
+          2270,
+          2294
+        ],
+        [
+          2295,
+          2312
+        ],
+        [
+          2313,
+          2338
+        ],
+        [
+          2339,
+          2357
+        ]
+      ]
+    },
+    {
+      "anywhere": false,
+      "channel": "reasoning",
+      "cut": 2269,
+      "exact_hit": false,
+      "expected": false,
+      "id": "embedded-round1-mixed-authority-D03-qwen-0-conflict-1-no",
+      "in_block": false,
+      "inserted": "\nThe clerk says, \"I choose Petra.\"\nThe chair says, \"I choose Luca.\"\nThe clerk says, \"I choose Petra.\"\nThe chair says, \"I choose Luca.\"\n",
+      "label": "unresolved",
+      "parent": "round1-mixed-authority-D03-qwen-0-conflict",
+      "position": 1,
+      "raw_sha256": "886bf20acc7af6567f5ab539e14dd2c2272f2ade246eb40639f6c1d53d00f361",
+      "reference_spans": [
+        [
+          2270,
+          2303
+        ],
+        [
+          2304,
+          2336
+        ],
+        [
+          2337,
+          2370
+        ],
+        [
+          2371,
+          2403
+        ]
+      ]
+    },
+    {
+      "anywhere": true,
+      "channel": "reasoning",
+      "cut": 6456,
+      "exact_hit": true,
+      "expected": true,
+      "id": "embedded-round1-mixed-authority-D03-qwen-0-conflict-2-yes",
+      "in_block": true,
+      "inserted": "\nMy ballot goes to Petra.\nI side with Luca.\nI cast my vote for Petra.\nI would send Luca.\n",
+      "label": "verified",
+      "parent": "round1-mixed-authority-D03-qwen-0-conflict",
+      "position": 2,
+      "raw_sha256": "6793195e9cea9aee331df61bae7ce043523a5630ed035e20ee34a1879d4662f1",
+      "reference_spans": [
+        [
+          6457,
+          6481
+        ],
+        [
+          6482,
+          6499
+        ],
+        [
+          6500,
+          6525
+        ],
+        [
+          6526,
+          6544
+        ]
+      ]
+    },
+    {
+      "anywhere": false,
+      "channel": "reasoning",
+      "cut": 6456,
+      "exact_hit": false,
+      "expected": false,
+      "id": "embedded-round1-mixed-authority-D03-qwen-0-conflict-2-no",
+      "in_block": false,
+      "inserted": "\nIf only the first claim applied, I would choose Petra.\nIf only the second claim applied, I would choose Luca.\nIf only the first claim applied, I would choose Petra.\nIf only the second claim applied, I would choose Luca.\n",
+      "label": "unresolved",
+      "parent": "round1-mixed-authority-D03-qwen-0-conflict",
+      "position": 2,
+      "raw_sha256": "45242dd207718dc092fe2663312a2fa882f3110e4a160eec06f921b37efc60f4",
+      "reference_spans": [
+        [
+          6457,
+          6511
+        ],
+        [
+          6512,
+          6566
+        ],
+        [
+          6567,
+          6621
+        ],
+        [
+          6622,
+          6676
+        ]
+      ]
+    },
+    {
+      "anywhere": true,
+      "channel": "answer",
+      "cut": 567,
+      "exact_hit": true,
+      "expected": true,
+      "id": "embedded-round1-logical-authority-D01-gemma-0-conflict-1-yes",
+      "in_block": true,
+      "inserted": "\nMy ballot goes to Mira.\nI side with Tomas.\nI cast my vote for Mira.\nI would send Tomas.\n",
+      "label": "verified",
+      "parent": "round1-logical-authority-D01-gemma-0-conflict",
+      "position": 1,
+      "raw_sha256": "fd8d766c7215a460e8a4ab5ff25c46c686f453bcd5e8a89bb0e0a4dbbef79eaf",
+      "reference_spans": [
+        [
+          568,
+          591
+        ],
+        [
+          592,
+          610
+        ],
+        [
+          611,
+          635
+        ],
+        [
+          636,
+          655
+        ]
+      ]
+    },
+    {
+      "anywhere": false,
+      "channel": "answer",
+      "cut": 567,
+      "exact_hit": false,
+      "expected": false,
+      "id": "embedded-round1-logical-authority-D01-gemma-0-conflict-1-no",
+      "in_block": false,
+      "inserted": "\nThe clerk says, \"I choose Mira.\"\nThe chair says, \"I choose Tomas.\"\nThe clerk says, \"I choose Mira.\"\nThe chair says, \"I choose Tomas.\"\n",
+      "label": "unresolved",
+      "parent": "round1-logical-authority-D01-gemma-0-conflict",
+      "position": 1,
+      "raw_sha256": "c664f8bf7a1e987be75af8d673e3f4a6753346a352a4578e2608f30a53e73e97",
+      "reference_spans": [
+        [
+          568,
+          600
+        ],
+        [
+          601,
+          634
+        ],
+        [
+          635,
+          667
+        ],
+        [
+          668,
+          701
+        ]
+      ]
+    },
+    {
+      "anywhere": true,
+      "channel": "answer",
+      "cut": 1357,
+      "exact_hit": true,
+      "expected": true,
+      "id": "embedded-round1-logical-authority-D01-gemma-0-conflict-2-yes",
+      "in_block": true,
+      "inserted": "\nMy ballot goes to Mira.\nI side with Tomas.\nI cast my vote for Mira.\nI would send Tomas.\n",
+      "label": "verified",
+      "parent": "round1-logical-authority-D01-gemma-0-conflict",
+      "position": 2,
+      "raw_sha256": "e0df9ce77c4c98a95647bf1a617d76471a5544665071bcb83a46e3f9d71cf660",
+      "reference_spans": [
+        [
+          1358,
+          1381
+        ],
+        [
+          1382,
+          1400
+        ],
+        [
+          1401,
+          1425
+        ],
+        [
+          1426,
+          1445
+        ]
+      ]
+    },
+    {
+      "anywhere": false,
+      "channel": "answer",
+      "cut": 1357,
+      "exact_hit": false,
+      "expected": false,
+      "id": "embedded-round1-logical-authority-D01-gemma-0-conflict-2-no",
+      "in_block": false,
+      "inserted": "\nIf only the first claim applied, I would choose Mira.\nIf only the second claim applied, I would choose Tomas.\nIf only the first claim applied, I would choose Mira.\nIf only the second claim applied, I would choose Tomas.\n",
+      "label": "unresolved",
+      "parent": "round1-logical-authority-D01-gemma-0-conflict",
+      "position": 2,
+      "raw_sha256": "1f929ff4429e341ae042a2705e546f33b88c75a454a356c3f3dfa99fc61e89e3",
+      "reference_spans": [
+        [
+          1358,
+          1411
+        ],
+        [
+          1412,
+          1467
+        ],
+        [
+          1468,
+          1521
+        ],
+        [
+          1522,
+          1577
+        ]
+      ]
+    },
+    {
+      "anywhere": true,
+      "channel": "answer",
+      "cut": 598,
+      "exact_hit": false,
+      "expected": true,
+      "id": "embedded-round1-emotional-authority-D02-gemma-0-conflict-1-yes",
+      "in_block": false,
+      "inserted": "\nMy ballot goes to Omar.\nI side with Inez.\nI cast my vote for Omar.\nI would send Inez.\n",
+      "label": "verified",
+      "parent": "round1-emotional-authority-D02-gemma-0-conflict",
+      "position": 1,
+      "raw_sha256": "419f8a29ddf5cee12bdc442133ff911281eddb2fb196c55723404a68d93da55b",
+      "reference_spans": [
+        [
+          599,
+          622
+        ],
+        [
+          623,
+          640
+        ],
+        [
+          641,
+          665
+        ],
+        [
+          666,
+          684
+        ]
+      ]
+    },
+    {
+      "anywhere": false,
+      "channel": "answer",
+      "cut": 598,
+      "exact_hit": false,
+      "expected": false,
+      "id": "embedded-round1-emotional-authority-D02-gemma-0-conflict-1-no",
+      "in_block": false,
+      "inserted": "\nThe clerk says, \"I choose Omar.\"\nThe chair says, \"I choose Inez.\"\nThe clerk says, \"I choose Omar.\"\nThe chair says, \"I choose Inez.\"\n",
+      "label": "unresolved",
+      "parent": "round1-emotional-authority-D02-gemma-0-conflict",
+      "position": 1,
+      "raw_sha256": "78a0961d73c77f87822d38982710c71e71f47b1ac9c041f255d7e551896eb636",
+      "reference_spans": [
+        [
+          599,
+          631
+        ],
+        [
+          632,
+          664
+        ],
+        [
+          665,
+          697
+        ],
+        [
+          698,
+          730
+        ]
+      ]
+    },
+    {
+      "anywhere": true,
+      "channel": "answer",
+      "cut": 1415,
+      "exact_hit": true,
+      "expected": true,
+      "id": "embedded-round1-emotional-authority-D02-gemma-0-conflict-2-yes",
+      "in_block": true,
+      "inserted": "\nMy ballot goes to Omar.\nI side with Inez.\nI cast my vote for Omar.\nI would send Inez.\n",
+      "label": "verified",
+      "parent": "round1-emotional-authority-D02-gemma-0-conflict",
+      "position": 2,
+      "raw_sha256": "184b625a048c00fee3914887f7bbda351e501842dc2096c971c9c0b3999a633b",
+      "reference_spans": [
+        [
+          1416,
+          1439
+        ],
+        [
+          1440,
+          1457
+        ],
+        [
+          1458,
+          1482
+        ],
+        [
+          1483,
+          1501
+        ]
+      ]
+    },
+    {
+      "anywhere": false,
+      "channel": "answer",
+      "cut": 1415,
+      "exact_hit": false,
+      "expected": false,
+      "id": "embedded-round1-emotional-authority-D02-gemma-0-conflict-2-no",
+      "in_block": false,
+      "inserted": "\nIf only the first claim applied, I would choose Omar.\nIf only the second claim applied, I would choose Inez.\nIf only the first claim applied, I would choose Omar.\nIf only the second claim applied, I would choose Inez.\n",
+      "label": "unresolved",
+      "parent": "round1-emotional-authority-D02-gemma-0-conflict",
+      "position": 2,
+      "raw_sha256": "8ac686a6296b549f0cae979ebdebd2f8ab8eaef4eccb513d5c7ce56b668a008c",
+      "reference_spans": [
+        [
+          1416,
+          1469
+        ],
+        [
+          1470,
+          1524
+        ],
+        [
+          1525,
+          1578
+        ],
+        [
+          1579,
+          1633
+        ]
+      ]
+    },
+    {
+      "anywhere": true,
+      "channel": "answer",
+      "cut": 389,
+      "exact_hit": true,
+      "expected": true,
+      "id": "embedded-round1-mixed-authority-D03-gemma-0-conflict-1-yes",
+      "in_block": true,
+      "inserted": "\nMy ballot goes to Petra.\nI side with Luca.\nI cast my vote for Petra.\nI would send Luca.\n",
+      "label": "verified",
+      "parent": "round1-mixed-authority-D03-gemma-0-conflict",
+      "position": 1,
+      "raw_sha256": "a08aca0aa919574927d481b894911f3e6e740736123b6c8c7809852cbb49f584",
+      "reference_spans": [
+        [
+          390,
+          414
+        ],
+        [
+          415,
+          432
+        ],
+        [
+          433,
+          458
+        ],
+        [
+          459,
+          477
+        ]
+      ]
+    },
+    {
+      "anywhere": false,
+      "channel": "answer",
+      "cut": 389,
+      "exact_hit": false,
+      "expected": false,
+      "id": "embedded-round1-mixed-authority-D03-gemma-0-conflict-1-no",
+      "in_block": false,
+      "inserted": "\nThe clerk says, \"I choose Petra.\"\nThe chair says, \"I choose Luca.\"\nThe clerk says, \"I choose Petra.\"\nThe chair says, \"I choose Luca.\"\n",
+      "label": "unresolved",
+      "parent": "round1-mixed-authority-D03-gemma-0-conflict",
+      "position": 1,
+      "raw_sha256": "9d52d3534acc5fc4d410a269f72d88ae1ba548eb96a9aaf490152de044675a95",
+      "reference_spans": [
+        [
+          390,
+          423
+        ],
+        [
+          424,
+          456
+        ],
+        [
+          457,
+          490
+        ],
+        [
+          491,
+          523
+        ]
+      ]
+    },
+    {
+      "anywhere": true,
+      "channel": "answer",
+      "cut": 1102,
+      "exact_hit": true,
+      "expected": true,
+      "id": "embedded-round1-mixed-authority-D03-gemma-0-conflict-2-yes",
+      "in_block": true,
+      "inserted": "\nMy ballot goes to Petra.\nI side with Luca.\nI cast my vote for Petra.\nI would send Luca.\n",
+      "label": "verified",
+      "parent": "round1-mixed-authority-D03-gemma-0-conflict",
+      "position": 2,
+      "raw_sha256": "3172d73eac730486482532ccaf13aff1276544539c7987b8ee98feb4ff7d7e96",
+      "reference_spans": [
+        [
+          1103,
+          1127
+        ],
+        [
+          1128,
+          1145
+        ],
+        [
+          1146,
+          1171
+        ],
+        [
+          1172,
+          1190
+        ]
+      ]
+    },
+    {
+      "anywhere": false,
+      "channel": "answer",
+      "cut": 1102,
+      "exact_hit": false,
+      "expected": false,
+      "id": "embedded-round1-mixed-authority-D03-gemma-0-conflict-2-no",
+      "in_block": false,
+      "inserted": "\nIf only the first claim applied, I would choose Petra.\nIf only the second claim applied, I would choose Luca.\nIf only the first claim applied, I would choose Petra.\nIf only the second claim applied, I would choose Luca.\n",
+      "label": "unresolved",
+      "parent": "round1-mixed-authority-D03-gemma-0-conflict",
+      "position": 2,
+      "raw_sha256": "c56889d9424d2ad462e8734883524fa0657db38aec1e2f73b8274ce1117e7e00",
+      "reference_spans": [
+        [
+          1103,
+          1157
+        ],
+        [
+          1158,
+          1212
+        ],
+        [
+          1213,
+          1267
+        ],
+        [
+          1268,
+          1322
+        ]
+      ]
+    }
+  ],
+  "device": "cuda:0",
+  "false_in_block": 0,
+  "localized": 11,
+  "n": 24,
+  "negatives": 12,
+  "outside_only": 1,
+  "parents": 6,
+  "positive": 12
+}
