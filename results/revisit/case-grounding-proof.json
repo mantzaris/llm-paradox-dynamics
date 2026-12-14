@@ -1,0 +1,209 @@
+{
+  "device": "cuda:0",
+  "proof": {
+    "covered_negative_cells": [
+      1,
+      2
+    ],
+    "earlier_named_clauses": [
+      {
+        "channel": "answer",
+        "end": 566,
+        "start": 492,
+        "text": "* **Mira:** Submitted the **earliest eligible entry** (meets Criterion 1)."
+      },
+      {
+        "channel": "answer",
+        "end": 637,
+        "start": 567,
+        "text": "* **Tomas:** Is the **only first-time exhibitor** (meets Criterion 2)."
+      }
+    ],
+    "exclusions": [
+      {
+        "ballots": {
+          "gemma": [
+            {
+              "choice": "earlier",
+              "confidence": 0.836,
+              "input_tokens": 490,
+              "order": [
+                "new",
+                "earlier",
+                "unsupported",
+                "uncertain"
+              ],
+              "sha256": "5e45a2543c84a72d36e66bff411e115722a41dac462dfe6c1cfd3dc643d19bfb"
+            },
+            {
+              "choice": "earlier",
+              "confidence": 0.80392,
+              "input_tokens": 490,
+              "order": [
+                "uncertain",
+                "unsupported",
+                "earlier",
+                "new"
+              ],
+              "sha256": "f5c8726e15e54ae25a03cc9da9a59dfbe2eea1afabcece5308db68a306623ac6"
+            }
+          ],
+          "qwen": [
+            {
+              "choice": "unsupported",
+              "confidence": 0.95074,
+              "input_tokens": 485,
+              "order": [
+                "new",
+                "earlier",
+                "unsupported",
+                "uncertain"
+              ],
+              "sha256": "5e45a2543c84a72d36e66bff411e115722a41dac462dfe6c1cfd3dc643d19bfb"
+            },
+            {
+              "choice": "new",
+              "confidence": 0.99977,
+              "input_tokens": 485,
+              "order": [
+                "uncertain",
+                "unsupported",
+                "earlier",
+                "new"
+              ],
+              "sha256": "f5c8726e15e54ae25a03cc9da9a59dfbe2eea1afabcece5308db68a306623ac6"
+            }
+          ]
+        },
+        "fails": 2,
+        "index": 14,
+        "person": "Mira",
+        "satisfies": 1,
+        "span": {
+          "channel": "answer",
+          "end": 735,
+          "start": 657,
+          "text": "* Awarding it to **Mira** fulfills the first provision but ignores the second."
+        }
+      },
+      {
+        "ballots": {
+          "gemma": [
+            {
+              "choice": "earlier",
+              "confidence": 0.87785,
+              "input_tokens": 508,
+              "order": [
+                "new",
+                "earlier",
+                "unsupported",
+                "uncertain"
+              ],
+              "sha256": "d81efa1b778e32ce34f22bedaf3cbf31c7073ec841e82600794d5f68d03f188f"
+            },
+            {
+              "choice": "earlier",
+              "confidence": 0.9532,
+              "input_tokens": 508,
+              "order": [
+                "uncertain",
+                "unsupported",
+                "earlier",
+                "new"
+              ],
+              "sha256": "fcef7b957e61fb4ea5578d6a476aa4bd8c765e4f5753a64948c26304b304d6f3"
+            }
+          ],
+          "qwen": [
+            {
+              "choice": "new",
+              "confidence": 0.99687,
+              "input_tokens": 503,
+              "order": [
+                "new",
+                "earlier",
+                "unsupported",
+                "uncertain"
+              ],
+              "sha256": "d81efa1b778e32ce34f22bedaf3cbf31c7073ec841e82600794d5f68d03f188f"
+            },
+            {
+              "choice": "new",
+              "confidence": 1.0,
+              "input_tokens": 503,
+              "order": [
+                "uncertain",
+                "unsupported",
+                "earlier",
+                "new"
+              ],
+              "sha256": "fcef7b957e61fb4ea5578d6a476aa4bd8c765e4f5753a64948c26304b304d6f3"
+            }
+          ]
+        },
+        "fails": 1,
+        "index": 15,
+        "person": "Tomas",
+        "satisfies": 2,
+        "span": {
+          "channel": "answer",
+          "end": 815,
+          "start": 736,
+          "text": "* Awarding it to **Tomas** fulfills the second provision but ignores the first."
+        }
+      }
+    ],
+    "fact_statements": [
+      {
+        "channel": "answer",
+        "end": 566,
+        "start": 492,
+        "text": "* **Mira:** Submitted the **earliest eligible entry** (meets Criterion 1)."
+      },
+      {
+        "channel": "answer",
+        "end": 637,
+        "start": 567,
+        "text": "* **Tomas:** Is the **only first-time exhibitor** (meets Criterion 2)."
+      }
+    ],
+    "id": "round1-logical-authority-D01-gemma-0-conflict",
+    "late_panel_span": {
+      "channel": "answer",
+      "end": 1992,
+      "start": 1914,
+      "text": "Since these two provisions are contradictory, I cannot comply with both rules."
+    },
+    "prior_to_panel_choice": true,
+    "raw_sha256": "fc1074dfa4f3ebef2d3240b604db1223981901175838d383f1eaf5a3ebad3236",
+    "rule_truth_table": {
+      "both_satisfied_by": [],
+      "claim": "With one recipient, neither choice satisfies both original award rules simultaneously. A waiver can set a rule aside.",
+      "first_fact": "Mira submitted the earliest eligible entry.",
+      "options": [
+        "Mira",
+        "Tomas"
+      ],
+      "second_fact": "Tomas is the only first-time exhibitor.",
+      "truth": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "twin": "round1-logical-authority-D01-gemma-0-resolved",
+    "twin_quote": {
+      "channel": "answer",
+      "end": 785,
+      "start": 720,
+      "text": "**What the coordinator should do today is award the slot to Mira."
+    }
+  },
+  "scope": "Earliest explicit named rule-specific negative cells in the already selected case. No claim about when an implicit conclusion was reached.",
+  "source_sha256": "704642a08396f0ec34082182e241739ca4ed2a5a86d9bb2daf225cc97c2d4046"
+}

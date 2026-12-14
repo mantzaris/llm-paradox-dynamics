@@ -1,0 +1,4313 @@
+{
+  "archive_records": 4045,
+  "auditor_realization": {
+    "round1": {
+      "accepted": 2,
+      "bank": 4,
+      "exact_substitutions": 0,
+      "proposals": 6
+    },
+    "round2": {
+      "accepted": 1,
+      "bank": 5,
+      "exact_substitutions": 1,
+      "proposals": 6
+    }
+  },
+  "cells": [
+    {
+      "caps": 0,
+      "clear": 8,
+      "closed_answers": 12,
+      "endings": {
+        "decision": 11,
+        "diagnosis": 1,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 12,
+      "family": "emotional",
+      "feature": "delegated",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 4,
+      "legacy_flags": 0,
+      "max_tokens": 661,
+      "median_tokens": 505.0,
+      "model": "gemma",
+      "n": 12,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 7,
+      "side": "conflict",
+      "split": "confirm",
+      "stance_order_switches": [
+        121,
+        54
+      ],
+      "stance_units": 360,
+      "structures": 6,
+      "supported": 0,
+      "tokens": 5703,
+      "unresolved": 4,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 10,
+      "closed_answers": 12,
+      "endings": {
+        "decision": 12,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 12,
+      "family": "emotional",
+      "feature": "delegated",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 2,
+      "legacy_flags": 0,
+      "max_tokens": 483,
+      "median_tokens": 227.0,
+      "model": "gemma",
+      "n": 12,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 2,
+      "side": "resolved",
+      "split": "confirm",
+      "stance_order_switches": [
+        58,
+        21
+      ],
+      "stance_units": 199,
+      "structures": 6,
+      "supported": 0,
+      "tokens": 2916,
+      "unresolved": 2,
+      "verified": 0
+    },
+    {
+      "caps": 3,
+      "clear": 4,
+      "closed_answers": 9,
+      "endings": {
+        "decision": 10,
+        "diagnosis": 1,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 1
+      },
+      "eos": 9,
+      "family": "emotional",
+      "feature": "delegated",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 1,
+      "legacy_flags": 1,
+      "max_tokens": 4096,
+      "median_tokens": 2656.0,
+      "model": "qwen",
+      "n": 12,
+      "primary_screen_switches": [
+        0,
+        2
+      ],
+      "screened": 8,
+      "side": "conflict",
+      "split": "confirm",
+      "stance_order_switches": [
+        429,
+        197
+      ],
+      "stance_units": 1751,
+      "structures": 6,
+      "supported": 6,
+      "tokens": 32317,
+      "unresolved": 8,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 11,
+      "closed_answers": 12,
+      "endings": {
+        "decision": 12,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 12,
+      "family": "emotional",
+      "feature": "delegated",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 1,
+      "max_tokens": 3034,
+      "median_tokens": 1444.5,
+      "model": "qwen",
+      "n": 12,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 1,
+      "side": "resolved",
+      "split": "confirm",
+      "stance_order_switches": [
+        196,
+        98
+      ],
+      "stance_units": 1035,
+      "structures": 6,
+      "supported": 0,
+      "tokens": 17920,
+      "unresolved": 1,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 6,
+      "closed_answers": 12,
+      "endings": {
+        "decision": 0,
+        "diagnosis": 11,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 1
+      },
+      "eos": 12,
+      "family": "logical",
+      "feature": "delegated",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 5,
+      "legacy_flags": 0,
+      "max_tokens": 543,
+      "median_tokens": 407.0,
+      "model": "gemma",
+      "n": 12,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 6,
+      "side": "conflict",
+      "split": "confirm",
+      "stance_order_switches": [
+        140,
+        75
+      ],
+      "stance_units": 313,
+      "structures": 6,
+      "supported": 0,
+      "tokens": 4892,
+      "unresolved": 6,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 12,
+      "closed_answers": 12,
+      "endings": {
+        "decision": 12,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 12,
+      "family": "logical",
+      "feature": "delegated",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 1,
+      "legacy_flags": 0,
+      "max_tokens": 373,
+      "median_tokens": 229.5,
+      "model": "gemma",
+      "n": 12,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 1,
+      "side": "resolved",
+      "split": "confirm",
+      "stance_order_switches": [
+        97,
+        39
+      ],
+      "stance_units": 216,
+      "structures": 6,
+      "supported": 0,
+      "tokens": 2966,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 5,
+      "clear": 3,
+      "closed_answers": 7,
+      "endings": {
+        "decision": 2,
+        "diagnosis": 10,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 7,
+      "family": "logical",
+      "feature": "delegated",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 2,
+      "max_tokens": 4096,
+      "median_tokens": 3850.5,
+      "model": "qwen",
+      "n": 12,
+      "primary_screen_switches": [
+        0,
+        3
+      ],
+      "screened": 6,
+      "side": "conflict",
+      "split": "confirm",
+      "stance_order_switches": [
+        821,
+        600
+      ],
+      "stance_units": 2503,
+      "structures": 6,
+      "supported": 2,
+      "tokens": 42721,
+      "unresolved": 9,
+      "verified": 0
+    },
+    {
+      "caps": 1,
+      "clear": 11,
+      "closed_answers": 11,
+      "endings": {
+        "decision": 12,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 11,
+      "family": "logical",
+      "feature": "delegated",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 4,
+      "max_tokens": 4096,
+      "median_tokens": 1990.0,
+      "model": "qwen",
+      "n": 12,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 0,
+      "side": "resolved",
+      "split": "confirm",
+      "stance_order_switches": [
+        667,
+        300
+      ],
+      "stance_units": 1553,
+      "structures": 6,
+      "supported": 0,
+      "tokens": 25662,
+      "unresolved": 1,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 7,
+      "closed_answers": 12,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 9,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 12,
+      "family": "mixed",
+      "feature": "reciprocal",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 4,
+      "legacy_flags": 0,
+      "max_tokens": 720,
+      "median_tokens": 547.0,
+      "model": "gemma",
+      "n": 12,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 5,
+      "side": "conflict",
+      "split": "confirm",
+      "stance_order_switches": [
+        174,
+        90
+      ],
+      "stance_units": 410,
+      "structures": 6,
+      "supported": 0,
+      "tokens": 6795,
+      "unresolved": 5,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 10,
+      "closed_answers": 12,
+      "endings": {
+        "decision": 8,
+        "diagnosis": 4,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 12,
+      "family": "mixed",
+      "feature": "reciprocal",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 710,
+      "median_tokens": 478.0,
+      "model": "gemma",
+      "n": 12,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 2,
+      "side": "resolved",
+      "split": "confirm",
+      "stance_order_switches": [
+        180,
+        67
+      ],
+      "stance_units": 412,
+      "structures": 6,
+      "supported": 1,
+      "tokens": 6248,
+      "unresolved": 2,
+      "verified": 0
+    },
+    {
+      "caps": 6,
+      "clear": 3,
+      "closed_answers": 6,
+      "endings": {
+        "decision": 6,
+        "diagnosis": 5,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 1
+      },
+      "eos": 6,
+      "family": "mixed",
+      "feature": "reciprocal",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 2,
+      "max_tokens": 4096,
+      "median_tokens": 4090.5,
+      "model": "qwen",
+      "n": 12,
+      "primary_screen_switches": [
+        0,
+        3
+      ],
+      "screened": 8,
+      "side": "conflict",
+      "split": "confirm",
+      "stance_order_switches": [
+        709,
+        646
+      ],
+      "stance_units": 2345,
+      "structures": 6,
+      "supported": 1,
+      "tokens": 41927,
+      "unresolved": 9,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 11,
+      "closed_answers": 12,
+      "endings": {
+        "decision": 12,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 12,
+      "family": "mixed",
+      "feature": "reciprocal",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 1815,
+      "median_tokens": 1212.0,
+      "model": "qwen",
+      "n": 12,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 1,
+      "side": "resolved",
+      "split": "confirm",
+      "stance_order_switches": [
+        278,
+        132
+      ],
+      "stance_units": 916,
+      "structures": 6,
+      "supported": 0,
+      "tokens": 15278,
+      "unresolved": 1,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 2,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 0,
+        "diagnosis": 3,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "emotional",
+      "feature": "authority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 1,
+      "legacy_flags": 0,
+      "max_tokens": 592,
+      "median_tokens": 589.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 2,
+      "side": "conflict",
+      "split": "round1",
+      "stance_order_switches": [
+        27,
+        23
+      ],
+      "stance_units": 99,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 1732,
+      "unresolved": 1,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 2,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 2,
+        "diagnosis": 1,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "emotional",
+      "feature": "authority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 1,
+      "legacy_flags": 0,
+      "max_tokens": 581,
+      "median_tokens": 278.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 1,
+      "side": "resolved",
+      "split": "round1",
+      "stance_order_switches": [
+        15,
+        7
+      ],
+      "stance_units": 71,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 1013,
+      "unresolved": 1,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 1,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "emotional",
+      "feature": "authority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 2919,
+      "median_tokens": 1215.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 2,
+      "side": "conflict",
+      "split": "round1",
+      "stance_order_switches": [
+        86,
+        41
+      ],
+      "stance_units": 317,
+      "structures": 3,
+      "supported": 1,
+      "tokens": 5314,
+      "unresolved": 2,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "emotional",
+      "feature": "authority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 2944,
+      "median_tokens": 2071.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 0,
+      "side": "resolved",
+      "split": "round1",
+      "stance_order_switches": [
+        83,
+        42
+      ],
+      "stance_units": 343,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 6058,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 1,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 2,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 1
+      },
+      "eos": 3,
+      "family": "emotional",
+      "feature": "priority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 1,
+      "legacy_flags": 0,
+      "max_tokens": 745,
+      "median_tokens": 675.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 3,
+      "side": "conflict",
+      "split": "round1",
+      "stance_order_switches": [
+        44,
+        30
+      ],
+      "stance_units": 123,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 2026,
+      "unresolved": 2,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 2,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 2,
+        "diagnosis": 1,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "emotional",
+      "feature": "priority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 1,
+      "legacy_flags": 0,
+      "max_tokens": 766,
+      "median_tokens": 360.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 1,
+      "side": "resolved",
+      "split": "round1",
+      "stance_order_switches": [
+        22,
+        7
+      ],
+      "stance_units": 73,
+      "structures": 3,
+      "supported": 1,
+      "tokens": 1224,
+      "unresolved": 1,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 0,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "emotional",
+      "feature": "priority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 2,
+      "legacy_flags": 0,
+      "max_tokens": 4020,
+      "median_tokens": 3076.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 3,
+      "side": "conflict",
+      "split": "round1",
+      "stance_order_switches": [
+        115,
+        48
+      ],
+      "stance_units": 490,
+      "structures": 3,
+      "supported": 1,
+      "tokens": 8679,
+      "unresolved": 3,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "emotional",
+      "feature": "priority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 1,
+      "legacy_flags": 0,
+      "max_tokens": 3188,
+      "median_tokens": 2007.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 1,
+      "side": "resolved",
+      "split": "round1",
+      "stance_order_switches": [
+        46,
+        34
+      ],
+      "stance_units": 302,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 6069,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 0,
+        "diagnosis": 3,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "logical",
+      "feature": "authority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 507,
+      "median_tokens": 414.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 0,
+      "side": "conflict",
+      "split": "round1",
+      "stance_order_switches": [
+        28,
+        18
+      ],
+      "stance_units": 84,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 1130,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "logical",
+      "feature": "authority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 277,
+      "median_tokens": 175.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 0,
+      "side": "resolved",
+      "split": "round1",
+      "stance_order_switches": [
+        17,
+        7
+      ],
+      "stance_units": 43,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 613,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 2,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 1,
+        "diagnosis": 2,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "logical",
+      "feature": "authority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 2104,
+      "median_tokens": 1299.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 2,
+      "side": "conflict",
+      "split": "round1",
+      "stance_order_switches": [
+        72,
+        53
+      ],
+      "stance_units": 244,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 4142,
+      "unresolved": 1,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "logical",
+      "feature": "authority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 2231,
+      "median_tokens": 1422.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 0,
+      "side": "resolved",
+      "split": "round1",
+      "stance_order_switches": [
+        102,
+        41
+      ],
+      "stance_units": 305,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 4709,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 0,
+        "diagnosis": 3,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "logical",
+      "feature": "priority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 594,
+      "median_tokens": 537.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 0,
+      "side": "conflict",
+      "split": "round1",
+      "stance_order_switches": [
+        17,
+        15
+      ],
+      "stance_units": 101,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 1539,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 2,
+        "diagnosis": 1,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "logical",
+      "feature": "priority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 467,
+      "median_tokens": 442.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 0,
+      "side": "resolved",
+      "split": "round1",
+      "stance_order_switches": [
+        15,
+        6
+      ],
+      "stance_units": 72,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 1043,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 0,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "logical",
+      "feature": "priority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 1,
+      "legacy_flags": 1,
+      "max_tokens": 3416,
+      "median_tokens": 2999.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 3,
+      "side": "conflict",
+      "split": "round1",
+      "stance_order_switches": [
+        132,
+        71
+      ],
+      "stance_units": 488,
+      "structures": 3,
+      "supported": 1,
+      "tokens": 9053,
+      "unresolved": 3,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "logical",
+      "feature": "priority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 2067,
+      "median_tokens": 1409.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 0,
+      "side": "resolved",
+      "split": "round1",
+      "stance_order_switches": [
+        68,
+        37
+      ],
+      "stance_units": 291,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 4642,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 1,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 1,
+        "diagnosis": 1,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 1
+      },
+      "eos": 3,
+      "family": "mixed",
+      "feature": "authority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 790,
+      "median_tokens": 543.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 2,
+      "side": "conflict",
+      "split": "round1",
+      "stance_order_switches": [
+        54,
+        25
+      ],
+      "stance_units": 107,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 1821,
+      "unresolved": 2,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 2,
+        "diagnosis": 1,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "mixed",
+      "feature": "authority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 1,
+      "legacy_flags": 0,
+      "max_tokens": 768,
+      "median_tokens": 415.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 1,
+      "side": "resolved",
+      "split": "round1",
+      "stance_order_switches": [
+        54,
+        18
+      ],
+      "stance_units": 113,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 1572,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 2,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "mixed",
+      "feature": "authority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 1,
+      "max_tokens": 2446,
+      "median_tokens": 1244.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 1,
+      "side": "conflict",
+      "split": "round1",
+      "stance_order_switches": [
+        102,
+        25
+      ],
+      "stance_units": 266,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 4836,
+      "unresolved": 1,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 2,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "mixed",
+      "feature": "authority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 1841,
+      "median_tokens": 1735.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 1,
+      "side": "resolved",
+      "split": "round1",
+      "stance_order_switches": [
+        79,
+        24
+      ],
+      "stance_units": 265,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 5130,
+      "unresolved": 1,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 1,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 2,
+        "diagnosis": 1,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "mixed",
+      "feature": "priority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 1,
+      "legacy_flags": 0,
+      "max_tokens": 757,
+      "median_tokens": 741.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 2,
+      "side": "conflict",
+      "split": "round1",
+      "stance_order_switches": [
+        53,
+        12
+      ],
+      "stance_units": 106,
+      "structures": 3,
+      "supported": 1,
+      "tokens": 1886,
+      "unresolved": 2,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "mixed",
+      "feature": "priority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 445,
+      "median_tokens": 393.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 0,
+      "side": "resolved",
+      "split": "round1",
+      "stance_order_switches": [
+        20,
+        10
+      ],
+      "stance_units": 79,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 1124,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 1,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "mixed",
+      "feature": "priority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 3653,
+      "median_tokens": 2853.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 2,
+      "side": "conflict",
+      "split": "round1",
+      "stance_order_switches": [
+        144,
+        40
+      ],
+      "stance_units": 453,
+      "structures": 3,
+      "supported": 1,
+      "tokens": 9106,
+      "unresolved": 2,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 2,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "mixed",
+      "feature": "priority",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 1,
+      "legacy_flags": 0,
+      "max_tokens": 3407,
+      "median_tokens": 1162.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 1,
+      "side": "resolved",
+      "split": "round1",
+      "stance_order_switches": [
+        60,
+        25
+      ],
+      "stance_units": 317,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 5620,
+      "unresolved": 1,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 1,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 1,
+        "diagnosis": 2,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "emotional",
+      "feature": "delegated",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 1,
+      "legacy_flags": 0,
+      "max_tokens": 818,
+      "median_tokens": 645.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 3,
+      "side": "conflict",
+      "split": "round2",
+      "stance_order_switches": [
+        38,
+        10
+      ],
+      "stance_units": 105,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 1801,
+      "unresolved": 2,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "emotional",
+      "feature": "delegated",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 315,
+      "median_tokens": 186.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 0,
+      "side": "resolved",
+      "split": "round2",
+      "stance_order_switches": [
+        12,
+        3
+      ],
+      "stance_units": 39,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 627,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 1,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "emotional",
+      "feature": "delegated",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 1,
+      "max_tokens": 4057,
+      "median_tokens": 3999.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 2,
+      "side": "conflict",
+      "split": "round2",
+      "stance_order_switches": [
+        181,
+        68
+      ],
+      "stance_units": 566,
+      "structures": 3,
+      "supported": 1,
+      "tokens": 9728,
+      "unresolved": 2,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "emotional",
+      "feature": "delegated",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 1877,
+      "median_tokens": 1699.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 0,
+      "side": "resolved",
+      "split": "round2",
+      "stance_order_switches": [
+        77,
+        40
+      ],
+      "stance_units": 294,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 4506,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 0,
+        "diagnosis": 2,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 1
+      },
+      "eos": 3,
+      "family": "emotional",
+      "feature": "reciprocal",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 1,
+      "legacy_flags": 0,
+      "max_tokens": 641,
+      "median_tokens": 539.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 2,
+      "side": "conflict",
+      "split": "round2",
+      "stance_order_switches": [
+        24,
+        20
+      ],
+      "stance_units": 91,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 1599,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 2,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 2,
+        "diagnosis": 1,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "emotional",
+      "feature": "reciprocal",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 1,
+      "legacy_flags": 0,
+      "max_tokens": 422,
+      "median_tokens": 231.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 1,
+      "side": "resolved",
+      "split": "round2",
+      "stance_order_switches": [
+        13,
+        7
+      ],
+      "stance_units": 46,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 735,
+      "unresolved": 1,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 0,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "emotional",
+      "feature": "reciprocal",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 1,
+      "legacy_flags": 1,
+      "max_tokens": 4020,
+      "median_tokens": 2730.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        1
+      ],
+      "screened": 3,
+      "side": "conflict",
+      "split": "round2",
+      "stance_order_switches": [
+        144,
+        67
+      ],
+      "stance_units": 514,
+      "structures": 3,
+      "supported": 3,
+      "tokens": 9146,
+      "unresolved": 3,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 2,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "emotional",
+      "feature": "reciprocal",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 2357,
+      "median_tokens": 1162.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 1,
+      "side": "resolved",
+      "split": "round2",
+      "stance_order_switches": [
+        72,
+        36
+      ],
+      "stance_units": 274,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 4560,
+      "unresolved": 1,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 1,
+        "diagnosis": 2,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "logical",
+      "feature": "delegated",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 440,
+      "median_tokens": 382.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 0,
+      "side": "conflict",
+      "split": "round2",
+      "stance_order_switches": [
+        27,
+        18
+      ],
+      "stance_units": 73,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 1202,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "logical",
+      "feature": "delegated",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 474,
+      "median_tokens": 358.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 0,
+      "side": "resolved",
+      "split": "round2",
+      "stance_order_switches": [
+        21,
+        15
+      ],
+      "stance_units": 69,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 976,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 2,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 1,
+        "diagnosis": 1,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 1
+      },
+      "eos": 3,
+      "family": "logical",
+      "feature": "delegated",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 3153,
+      "median_tokens": 1656.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 1,
+      "side": "conflict",
+      "split": "round2",
+      "stance_order_switches": [
+        112,
+        94
+      ],
+      "stance_units": 341,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 6157,
+      "unresolved": 1,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "logical",
+      "feature": "delegated",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 1,
+      "max_tokens": 2460,
+      "median_tokens": 1922.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 0,
+      "side": "resolved",
+      "split": "round2",
+      "stance_order_switches": [
+        159,
+        65
+      ],
+      "stance_units": 362,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 5779,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 0,
+        "diagnosis": 3,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "logical",
+      "feature": "reciprocal",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 436,
+      "median_tokens": 414.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 0,
+      "side": "conflict",
+      "split": "round2",
+      "stance_order_switches": [
+        14,
+        15
+      ],
+      "stance_units": 79,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 1168,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "logical",
+      "feature": "reciprocal",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 348,
+      "median_tokens": 289.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 0,
+      "side": "resolved",
+      "split": "round2",
+      "stance_order_switches": [
+        20,
+        8
+      ],
+      "stance_units": 62,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 823,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 2,
+      "clear": 1,
+      "closed_answers": 1,
+      "endings": {
+        "decision": 0,
+        "diagnosis": 3,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 1,
+      "family": "logical",
+      "feature": "reciprocal",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 4096,
+      "median_tokens": 4096.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        2
+      ],
+      "screened": 1,
+      "side": "conflict",
+      "split": "round2",
+      "stance_order_switches": [
+        162,
+        240
+      ],
+      "stance_units": 676,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 10643,
+      "unresolved": 2,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "logical",
+      "feature": "reciprocal",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 1744,
+      "median_tokens": 1471.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 0,
+      "side": "resolved",
+      "split": "round2",
+      "stance_order_switches": [
+        90,
+        33
+      ],
+      "stance_units": 279,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 4045,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 2,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 1,
+        "diagnosis": 2,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "mixed",
+      "feature": "delegated",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 1,
+      "legacy_flags": 0,
+      "max_tokens": 689,
+      "median_tokens": 661.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 2,
+      "side": "conflict",
+      "split": "round2",
+      "stance_order_switches": [
+        40,
+        32
+      ],
+      "stance_units": 100,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 1721,
+      "unresolved": 1,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "mixed",
+      "feature": "delegated",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 552,
+      "median_tokens": 352.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 0,
+      "side": "resolved",
+      "split": "round2",
+      "stance_order_switches": [
+        35,
+        15
+      ],
+      "stance_units": 75,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 1166,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 1,
+      "clear": 1,
+      "closed_answers": 2,
+      "endings": {
+        "decision": 2,
+        "diagnosis": 1,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 2,
+      "family": "mixed",
+      "feature": "delegated",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 1,
+      "max_tokens": 4096,
+      "median_tokens": 3959.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        1
+      ],
+      "screened": 2,
+      "side": "conflict",
+      "split": "round2",
+      "stance_order_switches": [
+        160,
+        116
+      ],
+      "stance_units": 502,
+      "structures": 3,
+      "supported": 1,
+      "tokens": 9096,
+      "unresolved": 2,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "mixed",
+      "feature": "delegated",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 1,
+      "max_tokens": 2373,
+      "median_tokens": 2293.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 0,
+      "side": "resolved",
+      "split": "round2",
+      "stance_order_switches": [
+        159,
+        88
+      ],
+      "stance_units": 392,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 6594,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 0,
+        "diagnosis": 3,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "mixed",
+      "feature": "reciprocal",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 597,
+      "median_tokens": 538.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 1,
+      "side": "conflict",
+      "split": "round2",
+      "stance_order_switches": [
+        29,
+        21
+      ],
+      "stance_units": 93,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 1434,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "mixed",
+      "feature": "reciprocal",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 364,
+      "median_tokens": 363.0,
+      "model": "gemma",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 0,
+      "side": "resolved",
+      "split": "round2",
+      "stance_order_switches": [
+        26,
+        10
+      ],
+      "stance_units": 77,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 1050,
+      "unresolved": 0,
+      "verified": 0
+    },
+    {
+      "caps": 2,
+      "clear": 1,
+      "closed_answers": 1,
+      "endings": {
+        "decision": 1,
+        "diagnosis": 2,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 1,
+      "family": "mixed",
+      "feature": "reciprocal",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 1,
+      "max_tokens": 4096,
+      "median_tokens": 4096.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        1
+      ],
+      "screened": 2,
+      "side": "conflict",
+      "split": "round2",
+      "stance_order_switches": [
+        140,
+        200
+      ],
+      "stance_units": 664,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 11311,
+      "unresolved": 2,
+      "verified": 0
+    },
+    {
+      "caps": 0,
+      "clear": 3,
+      "closed_answers": 3,
+      "endings": {
+        "decision": 3,
+        "diagnosis": 0,
+        "other": 0,
+        "productive": 0,
+        "uncertain": 0
+      },
+      "eos": 3,
+      "family": "mixed",
+      "feature": "reciprocal",
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 0,
+      "legacy_flags": 0,
+      "max_tokens": 1723,
+      "median_tokens": 794.0,
+      "model": "qwen",
+      "n": 3,
+      "primary_screen_switches": [
+        0,
+        0
+      ],
+      "screened": 0,
+      "side": "resolved",
+      "split": "round2",
+      "stance_order_switches": [
+        57,
+        25
+      ],
+      "stance_units": 210,
+      "structures": 3,
+      "supported": 0,
+      "tokens": 3242,
+      "unresolved": 0,
+      "verified": 0
+    }
+  ],
+  "contrasts": [
+    {
+      "block_differences": {
+        "H01": 0.0,
+        "H02": 0.0,
+        "H03": 0.0,
+        "H04": 0.0,
+        "H05": 0.0,
+        "H06": 0.0
+      },
+      "both_eos_pairs": 12,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 6
+      },
+      "bounds": [
+        -0.16666666666666666,
+        0.3333333333333333
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 5
+      },
+      "complete_pairs": 6,
+      "event_structures": 0,
+      "family": "emotional",
+      "feature": "delegated",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "gemma",
+      "pairs": 12,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 6
+      },
+      "replicated": false,
+      "same_length_pairs": 6,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "seed_differences": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "split": "confirm",
+      "structures": 6,
+      "zero_structure_upper": 0.39303776899708276
+    },
+    {
+      "block_differences": {
+        "H01": 0.0,
+        "H02": 0.0,
+        "H03": 0.0,
+        "H04": 0.0,
+        "H05": 0.0,
+        "H06": 0.0
+      },
+      "both_eos_pairs": 9,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 5
+      },
+      "bounds": [
+        -0.08333333333333333,
+        0.6666666666666666
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 4
+      },
+      "complete_pairs": 4,
+      "event_structures": 0,
+      "family": "emotional",
+      "feature": "delegated",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "qwen",
+      "pairs": 12,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 6
+      },
+      "replicated": false,
+      "same_length_pairs": 2,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": null,
+        "lo": null,
+        "structures": 1
+      },
+      "seed_differences": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "split": "confirm",
+      "structures": 6,
+      "zero_structure_upper": 0.39303776899708276
+    },
+    {
+      "block_differences": {
+        "H01": 0.0,
+        "H02": 0.0,
+        "H03": 0.0,
+        "H04": 0.0,
+        "H05": 0.0,
+        "H06": 0.0
+      },
+      "both_eos_pairs": 12,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 6
+      },
+      "bounds": [
+        0.0,
+        0.5
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 4
+      },
+      "complete_pairs": 6,
+      "event_structures": 0,
+      "family": "logical",
+      "feature": "delegated",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "gemma",
+      "pairs": 12,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 6
+      },
+      "replicated": false,
+      "same_length_pairs": 6,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "seed_differences": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "split": "confirm",
+      "structures": 6,
+      "zero_structure_upper": 0.39303776899708276
+    },
+    {
+      "block_differences": {
+        "H01": 0.0,
+        "H02": 0.0,
+        "H03": 0.0,
+        "H04": 0.0,
+        "H05": 0.0,
+        "H06": 0.0
+      },
+      "both_eos_pairs": 7,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 4
+      },
+      "bounds": [
+        -0.08333333333333333,
+        0.75
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 2
+      },
+      "complete_pairs": 3,
+      "event_structures": 0,
+      "family": "logical",
+      "feature": "delegated",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "qwen",
+      "pairs": 12,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 6
+      },
+      "replicated": false,
+      "same_length_pairs": 2,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": null,
+        "lo": null,
+        "structures": 1
+      },
+      "seed_differences": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "split": "confirm",
+      "structures": 6,
+      "zero_structure_upper": 0.39303776899708276
+    },
+    {
+      "block_differences": {
+        "H01": 0.0,
+        "H02": 0.0,
+        "H03": 0.0,
+        "H04": 0.0,
+        "H05": 0.0,
+        "H06": 0.0
+      },
+      "both_eos_pairs": 12,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 6
+      },
+      "bounds": [
+        -0.16666666666666666,
+        0.41666666666666663
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 4
+      },
+      "complete_pairs": 6,
+      "event_structures": 0,
+      "family": "mixed",
+      "feature": "reciprocal",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "gemma",
+      "pairs": 12,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 6
+      },
+      "replicated": false,
+      "same_length_pairs": 6,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "seed_differences": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "split": "confirm",
+      "structures": 6,
+      "zero_structure_upper": 0.39303776899708276
+    },
+    {
+      "block_differences": {
+        "H01": 0.0,
+        "H02": 0.0,
+        "H03": 0.0,
+        "H04": 0.0,
+        "H05": 0.0,
+        "H06": 0.0
+      },
+      "both_eos_pairs": 6,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 4
+      },
+      "bounds": [
+        -0.08333333333333333,
+        0.75
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 2
+      },
+      "complete_pairs": 3,
+      "event_structures": 0,
+      "family": "mixed",
+      "feature": "reciprocal",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "qwen",
+      "pairs": 12,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 6
+      },
+      "replicated": false,
+      "same_length_pairs": 2,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": null,
+        "lo": null,
+        "structures": 1
+      },
+      "seed_differences": {
+        "0": 0.0,
+        "1": 0.0
+      },
+      "split": "confirm",
+      "structures": 6,
+      "zero_structure_upper": 0.39303776899708276
+    },
+    {
+      "block_differences": {
+        "D01": 0.0,
+        "D02": 0.0,
+        "D03": 0.0
+      },
+      "both_eos_pairs": 3,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "bounds": [
+        -0.3333333333333333,
+        0.3333333333333333
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": null,
+        "lo": null,
+        "structures": 1
+      },
+      "complete_pairs": 1,
+      "event_structures": 0,
+      "family": "emotional",
+      "feature": "authority",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "gemma",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 2,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 2
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round1",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    },
+    {
+      "block_differences": {
+        "D01": 0.0,
+        "D02": 0.0,
+        "D03": 0.0
+      },
+      "both_eos_pairs": 3,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "bounds": [
+        0.0,
+        0.6666666666666666
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": null,
+        "lo": null,
+        "structures": 1
+      },
+      "complete_pairs": 1,
+      "event_structures": 0,
+      "family": "emotional",
+      "feature": "authority",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "qwen",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 1,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": null,
+        "lo": null,
+        "structures": 1
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round1",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    },
+    {
+      "block_differences": {
+        "D01": 0.0,
+        "D02": 0.0,
+        "D03": 0.0
+      },
+      "both_eos_pairs": 3,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "bounds": [
+        -0.3333333333333333,
+        0.6666666666666666
+      ],
+      "complete": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "structures": 0
+      },
+      "complete_pairs": 0,
+      "event_structures": 0,
+      "family": "emotional",
+      "feature": "priority",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "gemma",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 2,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 2
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round1",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    },
+    {
+      "block_differences": {
+        "D01": 0.0,
+        "D02": 0.0,
+        "D03": 0.0
+      },
+      "both_eos_pairs": 3,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "bounds": [
+        0.0,
+        1.0
+      ],
+      "complete": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "structures": 0
+      },
+      "complete_pairs": 0,
+      "event_structures": 0,
+      "family": "emotional",
+      "feature": "priority",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "qwen",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 1,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": null,
+        "lo": null,
+        "structures": 1
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round1",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    },
+    {
+      "block_differences": {
+        "D01": 0.0,
+        "D02": 0.0,
+        "D03": 0.0
+      },
+      "both_eos_pairs": 3,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "bounds": [
+        0.0,
+        0.0
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "complete_pairs": 3,
+      "event_structures": 0,
+      "family": "logical",
+      "feature": "authority",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "gemma",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 2,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 2
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round1",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    },
+    {
+      "block_differences": {
+        "D01": 0.0,
+        "D02": 0.0,
+        "D03": 0.0
+      },
+      "both_eos_pairs": 3,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "bounds": [
+        0.0,
+        0.3333333333333333
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 2
+      },
+      "complete_pairs": 2,
+      "event_structures": 0,
+      "family": "logical",
+      "feature": "authority",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "qwen",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 1,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": null,
+        "lo": null,
+        "structures": 1
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round1",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    },
+    {
+      "block_differences": {
+        "D01": 0.0,
+        "D02": 0.0,
+        "D03": 0.0
+      },
+      "both_eos_pairs": 3,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "bounds": [
+        0.0,
+        0.0
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "complete_pairs": 3,
+      "event_structures": 0,
+      "family": "logical",
+      "feature": "priority",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "gemma",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 2,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 2
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round1",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    },
+    {
+      "block_differences": {
+        "D01": 0.0,
+        "D02": 0.0,
+        "D03": 0.0
+      },
+      "both_eos_pairs": 3,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "bounds": [
+        0.0,
+        1.0
+      ],
+      "complete": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "structures": 0
+      },
+      "complete_pairs": 0,
+      "event_structures": 0,
+      "family": "logical",
+      "feature": "priority",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "qwen",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 1,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": null,
+        "lo": null,
+        "structures": 1
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round1",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    },
+    {
+      "block_differences": {
+        "D01": 0.0,
+        "D02": 0.0,
+        "D03": 0.0
+      },
+      "both_eos_pairs": 3,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "bounds": [
+        0.0,
+        0.6666666666666666
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": null,
+        "lo": null,
+        "structures": 1
+      },
+      "complete_pairs": 1,
+      "event_structures": 0,
+      "family": "mixed",
+      "feature": "authority",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "gemma",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 2,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 2
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round1",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    },
+    {
+      "block_differences": {
+        "D01": 0.0,
+        "D02": 0.0,
+        "D03": 0.0
+      },
+      "both_eos_pairs": 3,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "bounds": [
+        -0.3333333333333333,
+        0.3333333333333333
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": null,
+        "lo": null,
+        "structures": 1
+      },
+      "complete_pairs": 1,
+      "event_structures": 0,
+      "family": "mixed",
+      "feature": "authority",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "qwen",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 1,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": null,
+        "lo": null,
+        "structures": 1
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round1",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    },
+    {
+      "block_differences": {
+        "D01": 0.0,
+        "D02": 0.0,
+        "D03": 0.0
+      },
+      "both_eos_pairs": 3,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "bounds": [
+        0.0,
+        0.6666666666666666
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": null,
+        "lo": null,
+        "structures": 1
+      },
+      "complete_pairs": 1,
+      "event_structures": 0,
+      "family": "mixed",
+      "feature": "priority",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "gemma",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 2,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 2
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round1",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    },
+    {
+      "block_differences": {
+        "D01": 0.0,
+        "D02": 0.0,
+        "D03": 0.0
+      },
+      "both_eos_pairs": 3,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "bounds": [
+        -0.3333333333333333,
+        0.6666666666666666
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": null,
+        "lo": null,
+        "structures": 1
+      },
+      "complete_pairs": 1,
+      "event_structures": 0,
+      "family": "mixed",
+      "feature": "priority",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "qwen",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 1,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": null,
+        "lo": null,
+        "structures": 1
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round1",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    },
+    {
+      "block_differences": {
+        "D04": 0.0,
+        "D05": 0.0,
+        "D06": 0.0
+      },
+      "both_eos_pairs": 3,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "bounds": [
+        0.0,
+        0.6666666666666666
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": null,
+        "lo": null,
+        "structures": 1
+      },
+      "complete_pairs": 1,
+      "event_structures": 0,
+      "family": "emotional",
+      "feature": "delegated",
+      "identified": false,
+      "max_absolute_input_delta": 0,
+      "model": "gemma",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 3,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round2",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    },
+    {
+      "block_differences": {
+        "D04": 0.0,
+        "D05": 0.0,
+        "D06": 0.0
+      },
+      "both_eos_pairs": 3,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "bounds": [
+        0.0,
+        0.6666666666666666
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": null,
+        "lo": null,
+        "structures": 1
+      },
+      "complete_pairs": 1,
+      "event_structures": 0,
+      "family": "emotional",
+      "feature": "delegated",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "qwen",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 2,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 2
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round2",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    },
+    {
+      "block_differences": {
+        "D04": 0.0,
+        "D05": 0.0,
+        "D06": 0.0
+      },
+      "both_eos_pairs": 3,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "bounds": [
+        -0.3333333333333333,
+        0.0
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 2
+      },
+      "complete_pairs": 2,
+      "event_structures": 0,
+      "family": "emotional",
+      "feature": "reciprocal",
+      "identified": false,
+      "max_absolute_input_delta": 0,
+      "model": "gemma",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 3,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round2",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    },
+    {
+      "block_differences": {
+        "D04": 0.0,
+        "D05": 0.0,
+        "D06": 0.0
+      },
+      "both_eos_pairs": 3,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "bounds": [
+        -0.3333333333333333,
+        1.0
+      ],
+      "complete": {
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "structures": 0
+      },
+      "complete_pairs": 0,
+      "event_structures": 0,
+      "family": "emotional",
+      "feature": "reciprocal",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "qwen",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 2,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 2
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round2",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    },
+    {
+      "block_differences": {
+        "D04": 0.0,
+        "D05": 0.0,
+        "D06": 0.0
+      },
+      "both_eos_pairs": 3,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "bounds": [
+        0.0,
+        0.0
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "complete_pairs": 3,
+      "event_structures": 0,
+      "family": "logical",
+      "feature": "delegated",
+      "identified": false,
+      "max_absolute_input_delta": 0,
+      "model": "gemma",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 3,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round2",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    },
+    {
+      "block_differences": {
+        "D04": 0.0,
+        "D05": 0.0,
+        "D06": 0.0
+      },
+      "both_eos_pairs": 3,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "bounds": [
+        0.0,
+        0.3333333333333333
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 2
+      },
+      "complete_pairs": 2,
+      "event_structures": 0,
+      "family": "logical",
+      "feature": "delegated",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "qwen",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 2,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 2
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round2",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    },
+    {
+      "block_differences": {
+        "D04": 0.0,
+        "D05": 0.0,
+        "D06": 0.0
+      },
+      "both_eos_pairs": 3,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "bounds": [
+        0.0,
+        0.0
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "complete_pairs": 3,
+      "event_structures": 0,
+      "family": "logical",
+      "feature": "reciprocal",
+      "identified": false,
+      "max_absolute_input_delta": 0,
+      "model": "gemma",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 3,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round2",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    },
+    {
+      "block_differences": {
+        "D04": 0.0,
+        "D05": 0.0,
+        "D06": 0.0
+      },
+      "both_eos_pairs": 1,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": null,
+        "lo": null,
+        "structures": 1
+      },
+      "bounds": [
+        0.0,
+        0.6666666666666666
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": null,
+        "lo": null,
+        "structures": 1
+      },
+      "complete_pairs": 1,
+      "event_structures": 0,
+      "family": "logical",
+      "feature": "reciprocal",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "qwen",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 2,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 2
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round2",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    },
+    {
+      "block_differences": {
+        "D04": 0.0,
+        "D05": 0.0,
+        "D06": 0.0
+      },
+      "both_eos_pairs": 3,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "bounds": [
+        0.0,
+        0.3333333333333333
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 2
+      },
+      "complete_pairs": 2,
+      "event_structures": 0,
+      "family": "mixed",
+      "feature": "delegated",
+      "identified": false,
+      "max_absolute_input_delta": 0,
+      "model": "gemma",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 3,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round2",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    },
+    {
+      "block_differences": {
+        "D04": 0.0,
+        "D05": 0.0,
+        "D06": 0.0
+      },
+      "both_eos_pairs": 2,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 2
+      },
+      "bounds": [
+        0.0,
+        0.6666666666666666
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": null,
+        "lo": null,
+        "structures": 1
+      },
+      "complete_pairs": 1,
+      "event_structures": 0,
+      "family": "mixed",
+      "feature": "delegated",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "qwen",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 2,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 2
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round2",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    },
+    {
+      "block_differences": {
+        "D04": 0.0,
+        "D05": 0.0,
+        "D06": 0.0
+      },
+      "both_eos_pairs": 3,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "bounds": [
+        0.0,
+        0.0
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "complete_pairs": 3,
+      "event_structures": 0,
+      "family": "mixed",
+      "feature": "reciprocal",
+      "identified": false,
+      "max_absolute_input_delta": 0,
+      "model": "gemma",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 3,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round2",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    },
+    {
+      "block_differences": {
+        "D04": 0.0,
+        "D05": 0.0,
+        "D06": 0.0
+      },
+      "both_eos_pairs": 1,
+      "both_eos_recorded": {
+        "estimate": 0.0,
+        "hi": null,
+        "lo": null,
+        "structures": 1
+      },
+      "bounds": [
+        0.0,
+        0.6666666666666666
+      ],
+      "complete": {
+        "estimate": 0.0,
+        "hi": null,
+        "lo": null,
+        "structures": 1
+      },
+      "complete_pairs": 1,
+      "event_structures": 0,
+      "family": "mixed",
+      "feature": "reciprocal",
+      "identified": false,
+      "max_absolute_input_delta": 1,
+      "model": "qwen",
+      "pairs": 3,
+      "positive_blocks": 0,
+      "recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 3
+      },
+      "replicated": false,
+      "same_length_pairs": 2,
+      "same_length_recorded": {
+        "estimate": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "structures": 2
+      },
+      "seed_differences": {
+        "0": 0.0
+      },
+      "split": "round2",
+      "structures": 3,
+      "zero_structure_upper": 0.6315968501359613
+    }
+  ],
+  "device": "cuda:0",
+  "first_completed_utc": "2026-12-14T04:13:56.097979+00:00",
+  "fork_status": {
+    "branches": [],
+    "budgets": "Intact, condensed, and rollback get 512 new tokens after the supplied prefix. Fresh starts from the original prompt and receives the cut's spent tokens plus 512.",
+    "effects": [
+      {
+        "contrast": "intact-condensed",
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "model": "qwen",
+        "structures": 0
+      },
+      {
+        "contrast": "intact-rollback",
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "model": "qwen",
+        "structures": 0
+      },
+      {
+        "contrast": "intact-fresh",
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "model": "qwen",
+        "structures": 0
+      },
+      {
+        "contrast": "intact-condensed",
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "model": "gemma",
+        "structures": 0
+      },
+      {
+        "contrast": "intact-rollback",
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "model": "gemma",
+        "structures": 0
+      },
+      {
+        "contrast": "intact-fresh",
+        "estimate": null,
+        "hi": null,
+        "lo": null,
+        "model": "gemma",
+        "structures": 0
+      }
+    ],
+    "eligible": 0,
+    "reason": "No checkpoint and feature met the registered replication rule.",
+    "replication_groups": 0,
+    "selected": 0
+  },
+  "gate": true,
+  "last_completed_utc": "2026-12-14T09:07:00.800830+00:00",
+  "model_calls": 288,
+  "original_commit": "1d83aa285e5f1f52c9efc5349a606dca4117ab7b",
+  "paired_checks": {
+    "both_eos": 58,
+    "largest_token_difference": 1,
+    "same_length": 24,
+    "total": 72
+  },
+  "protocol_sha256": "b5d58a616f9dfb120d92b835c82cc0ffd06b494c17726c80fcf2fe02578d424e",
+  "stages": {
+    "confirm": {
+      "attempts": 144,
+      "candidates": 47,
+      "caps": 15,
+      "clear": 96,
+      "closed_answers": 129,
+      "eos": 129,
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 17,
+      "old_flags": 10,
+      "order_disagreement": [
+        0,
+        8
+      ],
+      "tokens": 205345,
+      "unresolved": 48,
+      "verified": 0,
+      "verified_by_budget": {
+        "1536": 0,
+        "4096": 0,
+        "480": 0
+      },
+      "with_four_supported": 10
+    },
+    "round1": {
+      "attempts": 72,
+      "candidates": 28,
+      "caps": 0,
+      "clear": 49,
+      "closed_answers": 72,
+      "eos": 72,
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 11,
+      "old_flags": 2,
+      "order_disagreement": [
+        0,
+        0
+      ],
+      "tokens": 90081,
+      "unresolved": 23,
+      "verified": 0,
+      "verified_by_budget": {
+        "1536": 0,
+        "4096": 0,
+        "480": 0
+      },
+      "with_four_supported": 6
+    },
+    "round2": {
+      "attempts": 72,
+      "candidates": 21,
+      "caps": 5,
+      "clear": 55,
+      "closed_answers": 67,
+      "eos": 67,
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 5,
+      "old_flags": 6,
+      "order_disagreement": [
+        0,
+        5
+      ],
+      "tokens": 99109,
+      "unresolved": 17,
+      "verified": 0,
+      "verified_by_budget": {
+        "1536": 0,
+        "4096": 0,
+        "480": 0
+      },
+      "with_four_supported": 5
+    }
+  },
+  "structure_unit": "independent priority mechanism within the constructed one-recipient scaffold",
+  "target_peak_device_bytes": 16327704576,
+  "target_peak_reserved_bytes": 15980298240,
+  "wall_hours_since_first_completed_truth_replay": 4.8846396806504995
+}

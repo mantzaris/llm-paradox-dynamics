@@ -119,6 +119,8 @@ def compose():
     else:a(f"The combined recovery comparison across the registered controls was {txt(benefit['status'])}.")
     out[abstract_start:]=[" ".join(out[abstract_start:])]
     a(r"\end{abstract}")
+    if (R/"revisit/summary.json").is_file():
+        a(r"\noindent\textit{The follow-up on matched single-edit prompts begins in Section~\ref{sec:followup} on page~\pageref{sec:followup}. Its complete held-out ledger appears in Appendix~\ref{app:followledger}.}")
     a(r"\section{Questions and prior evidence}")
     a(r"""A model can explain a contradiction and stop. It can also cycle on a problem that has a solution. Our first question concerns the second object, the sequence of moves in the response. Our second asks whether an earlier fact or an inference first made during a recurrent passage still changes a later decision. Our third asks whether a small adapter can learn to recover from a stalled prefix while preserving useful checking. The original loop injection proposal distinguished prevention at loop onset from recovery after entry \citep{proposal}.
 
@@ -388,6 +390,9 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
     if swaps[0]["pairs"] and all(r["switch"]==r["pairs"] for r in swaps):
         a("The arbitrary permission fact consistently guided both retrieval and a new one-step routing choice after supplied repetition. The idea census offers weaker evidence. Some conditional changes have numerical witnesses, one credited response declined to propose anything, and the available source votes cannot establish a new idea caused by a spontaneous stall.")
     a("The small number of independent rule structures limits interval resolution, especially for natural-to-natural transfer and original ideas. Token budgets, format compliance, reference-relative novelty, correlated model judgments, the common arithmetic scaffold and one GPU configuration limit generalization. A practical replication would expand the independent scenario mechanisms and observation horizon using the recorded yield and timing, while holding the review rule fixed.")
+    if (R/"revisit/summary.json").is_file():
+        from revisit_report import section
+        a(section())
     a(r"\FloatBarrier\appendix\section{Sampling, review and risk sets}\label{app:review}")
     a("All splits and descendants are disjoint by underlying expression pair. Counts below include all registered arms in each split, including the separate discovery truth and dialogue conditions.")
     a(table("lrrr",["Split","Trajectories","Structures incl. controls","Cap hits"],[[txt(k.replace("_"," ")),v["n"],v["structures"],v["caps"]] for k,v in split.items()]))
@@ -511,6 +516,9 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
     a("Source snapshots, the frozen configuration, per-shard checksums and portable artifact identifiers are indexed under "+code("results/manifests")+
       ". The coordinating host restored and checked the archive. The released paper uses only compact local evidence. Run "+code("make paper verify")+
       " in the documented build environment. The root manuscript includes all appendices and uses the accompanying bibliography and local figures.")
+    if (R/"revisit/summary.json").is_file():
+        from revisit_report import appendix
+        a(appendix())
     a(r"\FloatBarrier\bibliographystyle{plainnat}\bibliography{references}\end{document}")
     return "\n\n".join(out)+"\n"
 

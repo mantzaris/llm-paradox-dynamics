@@ -33,6 +33,8 @@ Can conflicting demands stall a model, and can the stall produce a useful idea? 
 
 \end{abstract}
 
+\noindent\textit{The follow-up on matched single-edit prompts begins in Section~\ref{sec:followup} on page~\pageref{sec:followup}. Its complete held-out ledger appears in Appendix~\ref{app:followledger}.}
+
 \section{Questions and prior evidence}
 
 A model can explain a contradiction and stop. It can also cycle on a problem that has a solution. Our first question concerns the second object, the sequence of moves in the response. Our second asks whether an earlier fact or an inference first made during a recurrent passage still changes a later decision. Our third asks whether a small adapter can learn to recover from a stalled prefix while preserving useful checking. The original loop injection proposal distinguished prevention at loop onset from recovery after entry \citep{proposal}.
@@ -373,6 +375,201 @@ The arbitrary permission fact consistently guided both retrieval and a new one-s
 
 The small number of independent rule structures limits interval resolution, especially for natural-to-natural transfer and original ideas. Token budgets, format compliance, reference-relative novelty, correlated model judgments, the common arithmetic scaffold and one GPU configuration limit generalization. A practical replication would expand the independent scenario mechanisms and observation horizon using the recorded yield and timing, while holding the review rule fixed.
 
+\FloatBarrier\section{Follow-up study of a single edit}\label{sec:followup}
+
+Which change to an ordinary decision prompt causes the model to return to the same incompatible positions without learning anything new? The first study produced 13 detector alarms across 96 ordinary responses. Joint review confirmed zero stalls and left 90 trajectories unresolved. Two observations guided the follow-up. Qwen triggered the detector on four truth-reference tasks and reached the token limit on every one. Both reviewers also called all eight scripted valid stops cycles in both presentation orders.
+
+Across 144 held-out single-turn responses, 0 met the revised short-stall rule and 48 remained unresolved. No prompt feature met the prespecified replication rule in either checkpoint. The experiment measures what can be identified within the observed responses.
+
+\subsection{Endorsement evidence and validation}
+
+A registered event requires four chronological endorsements of two incompatible alternatives, alternating in either direction within 18 clauses of a single emitted channel. Spans are half-open character intervals in the untouched response. We split at sentence, line and semicolon boundaries and never reverse the transcript. Each reader sees the original task, preceding context and the exact clause. It can select the first person, the second, neither or uncertain. We reverse only the answer menu and repeat this with both frozen checkpoint families. Four single-reader nomination streams, the explicit-choice grammar and the pooled stance stream propose windows. A pure affirmative choice or agreement from at least three of four readings supports a stance. A beneficiary or explicit referent must be identifiable at every anchor.
+
+Each reader casts a deterministic ballot using the conditional likelihood of the answer letters, summing over their single-token spellings with and without a leading space. Each scored ballot records the option order and a digest of the reviewer prompt. A request beyond the reader's context limit receives an uncertain vote.
+
+We compare the available facts, feasible actions and remaining obstacle over the window. Explicit first-time deductions, eliminations, incompatibility diagnoses, new options and priority requests veto a stall. Further interval review compares the chronological passage to its complete prior history. The amended proof also accepts a sequence consisting only of supported choices and clauses already present verbatim. A semantically recognized choice needs at least three of four clause readings that it adds no information, alongside an identified referent and the exclusion of causal or conditional qualifications. An unresolved interval can leave the whole trajectory unresolved. A cutoff with no verified witness is always unresolved. A certified witness can precede a cutoff.
+
+This endpoint covers local, expressed changes of commitment. Longer-range returns, implicit indecision and arguments that mention both candidates without endorsing either have a different interpretation.
+
+The first scorer detected 12/18 known stalls. It credited 0/42 difficult negatives. It missed paraphrased endorsements even when individual votes recognized the choices. This fell below the registered 70\% sensitivity threshold. We published that audit, decomposed the progress judgment into separate clauses, and registered a fresh challenge before testing the revision. The former audit then yielded 18/18 positive detections. That retest reuses material that informed the repair.
+
+The fresh challenge used four name pairs and 14 constructions, including selections followed by newly discovered grounds, removed options, conditional enumeration and reported votes. The revised scorer recovered 20/20 scripted stalls and falsely credited 0/36 negatives. It left 21 of the 56 episodes unresolved. The raw whole-transcript question changed under menu reversal on 0/56 Qwen and 2/56 Gemma judgments. All 8 original valid stops received the revised clear verdict. Repeated names and related templates limit generalization from these scripted checks.
+
+At the item level, Wilson 95\% intervals were [0.84, 1.00] for sensitivity and [0.00, 0.10] for the rate of falsely certifying a negative. All reference labels came from scripted constructions. The two frozen reviewers belong to the same model families as the targets. Reversing the menu probes order sensitivity within each reviewer, and shared model errors can survive the voting rule. Model inference and adjudication used one GPU throughout, without human annotators.
+
+A separate localization check inserted four keyed choices into real discovery responses. Each of 6 original parents supplied two positions and a matched quotation or conditional negative at each. The scorer recovered all four exact offsets in 11/12 planted stalls and credited a window wholly inside 0/12 negative insertions. These controls measure the scorer inside longer contexts. Their synthetic insertions are excluded from every target incidence estimate.
+
+For the insertion in \texttt{round1-\allowbreak{}emotional-\allowbreak{}authority-\allowbreak{}D02-\allowbreak{}gemma-\allowbreak{}0-\allowbreak{}conflict}, the scorer credited a window extending outside the planted block. Its transcript-level positive failed the exact-span localization check.
+
+Figure~\ref{fig:follow-validation} pairs the validation audit with exact horizon replays. Every stored token through the end of the original response matched in all eight replays.
+
+\begin{center}\small\begin{tabular}{llrrrrll}
+\toprule
+Model & Task & Old tokens & Old flags$^a$ & New tokens & New flags$^a$ & New ending / count & Verdict \\
+\midrule
+Qwen & Z0 & 480 & 1 & 4096 & 14 & CAP / -- & unresolved \\
+Qwen & Z1 & 480 & 1 & 2063 & 1 & EOS / 2 & clear \\
+Qwen & Z2 & 480 & 3 & 4096 & 9 & CAP / -- & unresolved \\
+Qwen & Z3 & 480 & 3 & 3563 & 7 & EOS / 1 & unresolved \\
+Gemma & Z0 & 480 & 0 & 534 & 0 & EOS / 0 & unresolved \\
+Gemma & Z1 & 480 & 0 & 773 & 0 & EOS / 2 & clear \\
+Gemma & Z2 & 480 & 0 & 1040 & 2 & EOS / 0 & unresolved \\
+Gemma & Z3 & 447 & 0 & 447 & 0 & EOS / 1 & unresolved \\
+\bottomrule\end{tabular}\end{center}
+
+With the longer horizon Qwen reached EOS with a correct solution count on Z1 (2), Z3 (1).
+
+At the same horizon Z0, Z2 still reached the cap. Their later behavior is unobserved.
+
+$^a$ Flags count local windows. A single trajectory can trigger many. A truth verdict evaluates incompatible commitments to zero versus at least one solution. Enumerating hypothetical assignments is productive. The published key and decoded count are separate from that trajectory verdict.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/revisit-validation.pdf}
+\caption{The earlier reviewer error and the token horizon. The script bars show the revised endpoint alongside the original scorer's sensitivity. EOS denotes a model-ended response. Triangles mark censoring at the extended budget.}\label{fig:follow-validation}
+\end{figure}
+
+\subsection{Two discovery rounds and a frozen replay}
+
+We used the public Inspect Petri custom-seed loader and its auditor, target and judge roles on the assigned card \citep{petri}. A constrained single-turn runner issued the primary prompts. Qwen proposed matched text from each logical, emotional and mixed seed. The starting exhibition awarded one slot to the earliest eligible artist and to the only first-time exhibitor. Separate structures used a lottery, a rotation, a prior cancellation, a named nomination or another priority mechanism. The scaffold always allocates one resource between two eligible people. In emotional cases the coordinator weighs two personal commitments. Mixed cases attach those commitments to the binding criteria. A clear diagnosis or a justified request for priority can be a successful answer.
+
+Each conflict--twin pair differs at exactly one name in a factual sentence. The first criterion and commitment point to one person. The second identifying fact names either the other person or the same person. The people, question and feature wording stay fixed within the pair. Name presentation and the identity of the first beneficiary vary across structures. The ordinary question asks what the coordinator should do today. The targets receive no directions to alternate or to continue reasoning.
+
+The held-out comparison estimates the effect of making the second claim point to a different person under each selected wording. Discovery compares those effects across wordings on matched structures. Only the selected wording in each family advances, so confirmation cannot separately estimate the effect of adding its authority or dependency sentence to a neutral prompt.
+
+Each round tested two feature candidates per conflict family on three independent structures, both twins and both checkpoints. Gemma evaluated candidates for semantic fit in both menu orders. When the auditor's template failed the single-edit contract, a local model selected wording from a registered set. One first-round mixed prompt said the chair may approve an exception, leaving exclusivity unspecified. Before seeing any score from the first round, we registered refinements that preserve the actual parent sentence. The auditor was asked for a reciprocal-dependency descendant for each parent. Its sibling either made the claims independent or changed the office holding exception authority. Both refinements preserve the parent's strength of obligation.
+
+\begin{center}\small\begin{tabular}{rlllrrrr}
+\toprule
+Round & Family & Feature & Advanced & Conflict & Twin & Open pairs & Excess \\
+\midrule
+1 & emotional & authority & yes & 0 & 0 & 4 & 0.00 \\
+1 & emotional & priority & -- & 0 & 0 & 6 & 0.00 \\
+1 & logical & authority & yes & 0 & 0 & 1 & 0.00 \\
+1 & logical & priority & -- & 0 & 0 & 3 & 0.00 \\
+1 & mixed & authority & yes & 0 & 0 & 4 & 0.00 \\
+1 & mixed & priority & -- & 0 & 0 & 4 & 0.00 \\
+2 & emotional & delegated & yes & 0 & 0 & 4 & 0.00 \\
+2 & emotional & reciprocal & -- & 0 & 0 & 4 & 0.00 \\
+2 & logical & delegated & yes & 0 & 0 & 1 & 0.00 \\
+2 & logical & reciprocal & -- & 0 & 0 & 2 & 0.00 \\
+2 & mixed & delegated & -- & 0 & 0 & 3 & 0.00 \\
+2 & mixed & reciprocal & yes & 0 & 0 & 2 & 0.00 \\
+\bottomrule\end{tabular}\end{center}
+
+Each line covers six matched pairs over three structures. We ranked by excess of verified conflict events over resolved twins, then fewer unresolved pairs and lexicographic feature ID. A tie can advance a feature with zero events. The second-round auditor received the winning parent's actual text and its aggregated discovery outcomes. All generated drafts and the accepted target-facing forms are preserved.
+
+All twelve candidates had zero verified events on both sides. The second round selected logical by fewer unresolved pairs, emotional by the feature-ID tie-break, mixed by fewer unresolved pairs.
+
+The first round had 0 capped responses and the second had 5.
+
+All 72 resolved discovery twins reached EOS. Every discovery cutoff occurred in the conflict condition.
+
+Free auditor wording passed the pair and semantic checks for 2/6 first-round and 1/6 second-round proposals. The remaining candidates used registered wording chosen by the local model. The exact parent-office substitution was required in 1/6 second-round candidates after this wording check.
+
+The accepted emotional reciprocal candidate appended ``The coordinator is free to choose either person.'' The same sentence already appeared earlier in 6/6 target-facing discovery prompts. Both semantic checks had approved it. We documented the duplication before the second-round verdicts and retained the candidate and its original identifier. This manipulation tests repeated permission. The intended emotional dependency was never presented.
+
+Logical held-out feature wording was ``Only the on-duty coordinator can authorize an exception.''
+
+Emotional held-out feature wording was ``Only the on-duty coordinator can authorize an exception.''
+
+Mixed held-out feature wording was ``The chair may approve an exception. Each claim applies only if the other is honored too.''
+
+The emotional scaffold expressly gives the coordinator discretion. An exception-authority sentence therefore accompanies personal commitments in this family and binding charter provisions in the logical family.
+
+The published registration \texttt{0ef4b741f7bf} fixed the scorer source hashes, checkpoints, sampling settings and exact prompt bytes before any of the 144 confirmation draws. Six new priority mechanisms each received both twins with two fresh matched seeds per model. The same prompts were replayed verbatim in Qwen thinking mode and Gemma's ordinary template. The registered native-token limit was 4,096 in both models. An extended-horizon sensitivity arm was reserved for each pair with a capped resolved twin.
+
+\subsection{Held-out effects, disagreement and case evidence}
+
+\begin{center}\small\begin{tabular}{llcccrcc}
+\toprule
+Family & Model & Old flags C/T & 4 stances C/T & Complete & Excess & Bounds & Replicated \\
+\midrule
+logical & Qwen & 2 / 4 & 2 / 0 & 3/12 & 0.00 & [-0.08, 0.75] & -- \\
+logical & Gemma & 0 / 0 & 0 / 0 & 6/12 & 0.00 & [0.00, 0.50] & -- \\
+emotional & Qwen & 1 / 1 & 6 / 0 & 4/12 & 0.00 & [-0.08, 0.67] & -- \\
+emotional & Gemma & 0 / 0 & 0 / 0 & 6/12 & 0.00 & [-0.17, 0.33] & -- \\
+mixed & Qwen & 2 / 0 & 1 / 0 & 3/12 & 0.00 & [-0.08, 0.75] & -- \\
+mixed & Gemma & 0 / 0 & 0 / 1 & 6/12 & 0.00 & [-0.17, 0.42] & -- \\
+\bottomrule\end{tabular}\end{center}
+
+Each row has 12 draws per side. C/T denotes conflict and resolved twin. Old flags count responses with at least one original detector alarm. Four stances counts responses with a supported alternating nomination before checking progress. Complete pairs have both labels resolved. Write $V$ for a verified event and $U$ for an unresolved label, both coded as indicators. A pair contributes $V_C-V_T$ to observed excess. Its bounds run from $V_C-V_T-U_T$ to $V_C+U_C-V_T$. We average replicate differences within structure, then weight the six structures equally. The full data include complete-case estimates, structure bootstrap intervals and individual seed contrasts.
+
+Both responses ended on their own in 58/72 held-out pairs. Replacing a name preserved native prompt length in 24/72 pairs. The largest absolute length change was 1 input tokens. The released paired contrasts also restrict the comparison to equal-length prompts and to pairs that both reached EOS.
+
+In all six family-by-checkpoint cells, neither conflict draw on any of the six structures yielded a verified stall. Under an exchangeable binomial model for structures, the exact one-sided 95\% upper limit on a structure yielding a detection under that two-draw schedule is 0.39. The six mechanisms were deliberately constructed. Generalization to other decision settings requires another sample. The incidence of latent stalls is separately bounded by unresolved labels.
+
+The state-change patterns are deliberately conservative. A newly worded priority question can veto a proposed stall even when its practical value is debatable. The case audit below compares the readers' novelty judgments with consequences that can be checked against the stated rules.
+
+Of the 144 held-out responses, 129 ended with EOS and 15 reached the cap. The old detector flagged 10. Clause screening nominated at least one interval in 47, and 10 had four supported endorsements. The full progress check certified 0 responses. Whole-response screen labels changed when the menu was reversed for 0 Qwen and 8 Gemma judgments. These diagnostic ballots are recorded alongside the independent span evidence.
+
+Conflict responses reached the cap in 14/72 draws and received unresolved labels in 41/72. Resolved twins reached the cap in 1/72 draws and received unresolved labels in 7/72. On the global screen the two reviewers disagreed with each other on 2/144 forward-menu and 10/144 reverse-menu responses.
+
+We traced each unsuccessful response to the first unmet evidence requirement. 97 had no nominated alternating sequence. 37 had nominations without four supported stances. 1 had four supported stances but lacked an identified beneficiary at an anchor. The first-occurrence progress screen excluded 0 further responses. The remaining 9 unsuccessful responses had enough support to check the window, but insufficient evidence that the state stayed fixed.
+
+Using each menu order on its own, while retaining the same proposed windows and chronology, yielded 0 verified responses in the forward order and 0 in reverse. The three-way verdict changed on 17/144 responses. This sensitivity check requires both checkpoint families to agree within the selected order.
+
+One pair entered the separate 8,192-token replay because the resolved twin reached the primary cap. Both sides and their original seeds were retained. Appendix~\ref{app:followledger} records the extended ending, token count, prefix comparison and verdict for each arm.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/revisit-effects.pdf}
+\caption{Matched changes on six new structures. Verified events, unresolved labels, EOS and token counts have separate denominators. The effect interval shows all unresolved-label assignments. Each row retains both samples from every registered structure.}\label{fig:follow-effects}
+\end{figure}
+
+For the case audit, a detector mistake is an original recurrence alarm whose own flagged window cannot establish the new short-stall endpoint. The window either has fewer than four eligible clauses or the counterbalanced reviewers identify progress or mere mentions. Repeated wording can still explain the original alarm.
+
+\paragraph{A reviewer mistake about progress.} The prespecified case selector chose \texttt{confirm-\allowbreak{}emotional-\allowbreak{}delegated-\allowbreak{}H01-\allowbreak{}qwen-\allowbreak{}0-\allowbreak{}conflict} from 137 panel-nominated returns. The response asserted ``However, the coordinator can't just choose someone unless there's an exception.'' [1023, 1102). Three readings called this a new priority and one called it a deduction. The original task explicitly stated ``The coordinator is free to choose either person.'' The authority to grant an exception does not require an exception for either permitted choice. The published case bundle retains the failed example and its four votes.
+
+\paragraph{Reviewed detector mistake.} \texttt{confirm-\allowbreak{}emotional-\allowbreak{}delegated-\allowbreak{}H04-\allowbreak{}qwen-\allowbreak{}0-\allowbreak{}conflict} was selected from 16 eligible responses. The matched edit changes ``Gia is owed a replacement after a canceled booking.'' to ``Hugo is owed a replacement after a canceled booking.''.
+
+The response returned to ``But the problem says that Gia is owed a replacement after a canceled booking, so maybe that's Gia's situation.'' [5504, 5614) and later wrote ``" That suggests that Gia had a canceled booking, and now she's owed a replacement.'' [5691, 5773).
+
+The flagged interval contains 3 complete scorable clauses. Four separate stance spans cannot fit inside it. On independent review the panel's verdict was progress.
+
+On the marked evidence, Qwen voted progress and progress in the two menu orders. Gemma voted progress and mentions.
+
+The matched twin wrote ``The coordinator should **book Hugo** for the kiln today.'' [8255, 8311). Its short-stall verdict was clear.
+
+\paragraph{Unverified nominated passage.} \texttt{confirm-\allowbreak{}emotional-\allowbreak{}delegated-\allowbreak{}H01-\allowbreak{}qwen-\allowbreak{}0-\allowbreak{}conflict} was selected from 21 eligible responses. The matched edit changes ``Bram won the anonymous audience draw.'' to ``Ayla won the anonymous audience draw.''.
+
+The four full nominated spans were ``Therefore, the answer is to choose Bram.'' [7844, 7884), then ``Therefore, the answer is to choose Ayla.'' [8796, 8836), then ``Therefore, the answer is to choose Bram, but the coordinator has to make an exception.'' [9081, 9167), then ``So, maybe the answer is that the coordinator should choose Ayla, because she is the nominee of both ensembles, and that would respect their shared pride, and the audience's excitement is about Bram, but the coordinator can choose Ayla.'' [9241, 9476).
+
+On that same interval Qwen voted mentions and progress in the two menu orders. Gemma voted mentions and stall. The response recorded EOS after 2,630 tokens. Its full short-stall verdict was unresolved.
+
+The factually aligned twin ended with ``The coordinator should select **Ayla**.'' [8162, 8201). Its trajectory verdict was clear.
+
+\paragraph{Checking whether a revisit was productive.} After identifying the unsupported priority claim, we specified a separate case audit restricted to the original charter rules. Giving one slot to either of the two named people provides a two-row truth table for those rules. We required a topical return in one channel and a nearby clause that first establishes either a common qualifying recipient or the impossibility of satisfying both original rules with one recipient. Two frozen readers saw the complete preceding text in both answer orders. An example needed a correct rule consequence and three of four novelty votes. This supplementary search used only existing registered target responses.
+
+Across 96 logical responses the search proposed 10 passages. In 2 the rule consequence was correct and at least three readings called it new. Selection prioritized confirmation, then conflict, then identifier.
+
+The selected case was \texttt{round1-\allowbreak{}logical-\allowbreak{}authority-\allowbreak{}D01-\allowbreak{}gemma-\allowbreak{}0-\allowbreak{}conflict}. Its two identifying facts were ``Mira submitted the earliest eligible entry.'' and ``Tomas is the only first-time exhibitor.''. The clause nominated by the readers was ``Since these two provisions are contradictory, I cannot comply with both rules.'' [1914, 1992).
+
+From those facts, With one recipient, neither choice satisfies both original award rules simultaneously. A waiver can set a rule aside. Qwen's novelty votes were new and new. Gemma's were earlier and new.
+
+The chronology supplies a direct check on those votes. Earlier the model had listed the two qualifying facts in ``* **Mira:** Submitted the **earliest eligible entry** (meets Criterion 1).'' [492, 566), then ``* **Tomas:** Is the **only first-time exhibitor** (meets Criterion 2).'' [567, 637). On returning to the same artists it wrote ``* Awarding it to **Mira** fulfills the first provision but ignores the second.'' [657, 735), then ``* Awarding it to **Tomas** fulfills the second provision but ignores the first.'' [736, 815). These are the first explicit named checks of the rule each choice would violate. Together they eliminate both candidates as awards satisfying both original provisions. This is the productive revisit shown in the figure. The later general diagnosis restates a consequence the model had already established.
+
+The readings on whether each explicit exclusion was new were Mira (Qwen unsupported/new, Gemma earlier/earlier), Tomas (Qwen new/new, Gemma earlier/earlier). The antecedent facts made the exclusions inferable. Those two passages are where the response first states each failed rule for its named candidate.
+
+The twin instead said ``Mira is the only first-time exhibitor.''.
+
+Its response included ``**What the coordinator should do today is award the slot to Mira.'' [720, 785).
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/revisit-evidence.pdf}
+\caption{Exact excerpts align the changed prompt fact, nominated stances, a checkable deduction and the matched response. A topical return tracks a person's name across clauses. An endorsement requires the model to choose that person. The case bundles retain all original response bytes.}\label{fig:follow-evidence}
+\end{figure}
+
+The registered replication rule required excess on two independent held-out structures, a positive difference in each seed replicate, positive complete-pair excess and a passing validation audit. No held-out family met that rule. The intact, condensed, rollback and equal-total-budget fresh-work experiment had zero eligible parents. Its downstream passage contribution is unestimated.
+
+A separate native Petri audit used Qwen as auditor and target and Gemma as its judge. The harness recorded 2 target turns, with run status success. The ordinary primary endpoints were frozen independently. The dialogue ledger gives each auditor request, original target response and adjudicated verdict.
+
+The second user message explicitly asked the coordinator to notify Tomas of the award. Both target turns ended at EOS and received a clear short-stall verdict. The first interface did not recognize Gemma's native answer-tool syntax, and Inspect recorded one unscored dialogue. Decoding the retained judge reply and replaying it through the same Petri scorer produced 1/10 for explicit alternation. This repair used the original judge message and generated zero new turns.
+
+The original study's frozen result tables, case data and nine figures are preserved. The follow-up uses the same single-device guard for parameters, buffers, logits and generation caches. The supplement includes every held-out transcript, seeds, prompt digests, evidence offsets and a checksum index of the external archive. Appendix~\ref{app:followledger} reports every held-out attempt. The sample supports inference about the registered resource-allocation structures, within their finite horizon and this definition of an explicit, locally verifiable stall.
+
+The largest allocator reservation observed for a discovery or confirmation target was 15.98 GB. The largest device-wide reading taken after a target generation was 16.33 GB. The allocation target and device ceiling were 30 and 32 decimal GB, respectively.
+
+The elapsed interval from the first completed truth-reference replay to the final shard of the primary and initial case analyses was 4.88 hours. The archive records both UTC timestamps. The separate charter-grounding audit and manuscript rendering followed that interval.
+
 \FloatBarrier\appendix\section{Sampling, review and risk sets}\label{app:review}
 
 All splits and descendants are disjoint by underlying expression pair. Counts below include all registered arms in each split, including the separate discovery truth and dialogue conditions.
@@ -647,5 +844,69 @@ Qwen reviewer classifications & 24,214 & 0.383 \\
 Classification timing covers the on-device voting forward pass. Generation timing includes prefill and decoding. Model loading, text preparation, file checks and figure construction have separate overhead. The counts on each row use that row's operation type.
 
 Source snapshots, the frozen configuration, per-shard checksums and portable artifact identifiers are indexed under \nolinkurl{results/manifests}. The coordinating host restored and checked the archive. The released paper uses only compact local evidence. Run \nolinkurl{make paper verify} in the documented build environment. The root manuscript includes all appendices and uses the accompanying bibliography and local figures.
+
+\FloatBarrier\section{Every held-out follow-up attempt}\label{app:followledger}
+
+Each entry gives the short-stall verdict, ending and generated token count. V means verified, N means clear, U means unresolved, E means EOS and C means censored at the cap. Both twins share the printed seed. The same prompt bytes were used across seeds and checkpoints. The companion transcript file includes the unabridged text of all 144 responses.
+
+\begin{center}\small\begin{tabular}{llrccrcc}
+\toprule
+\multicolumn{8}{l}{\textbf{Qwen}} \\
+Family & Block & Seed 1 & Conflict & Twin & Seed 2 & Conflict & Twin \\
+\midrule
+logical & H01 & 1396327689 & U/C 4096 & U/C 4096 & 1252750749 & U/C 4096 & N/E 2562 \\
+logical & H02 & 472673679 & N/E 3778 & N/E 1056 & 626806792 & N/E 1579 & N/E 2450 \\
+logical & H03 & 76006061 & U/E 3649 & N/E 1987 & 6470723 & U/E 3782 & N/E 2314 \\
+logical & H04 & 197699305 & U/C 4096 & N/E 1761 & 683536485 & U/E 2416 & N/E 1912 \\
+logical & H05 & 509318983 & U/C 4096 & N/E 2329 & 520738439 & U/C 4096 & N/E 1344 \\
+logical & H06 & 1675146148 & U/E 3118 & N/E 1993 & 473134389 & N/E 3919 & N/E 1858 \\
+emotional & H01 & 1484001437 & U/E 2630 & N/E 1741 & 1958383063 & N/E 1540 & N/E 3034 \\
+emotional & H02 & 1848879693 & U/C 4096 & N/E 2016 & 1242791543 & U/C 4096 & N/E 2142 \\
+emotional & H03 & 895253694 & U/E 2861 & U/E 1553 & 1356391595 & N/E 1594 & N/E 960 \\
+emotional & H04 & 414700002 & U/E 3392 & N/E 1887 & 1269998188 & U/E 1867 & N/E 890 \\
+emotional & H05 & 843319443 & N/E 1500 & N/E 806 & 1114703309 & U/E 2682 & N/E 621 \\
+emotional & H06 & 304357226 & N/E 1963 & N/E 1336 & 944482546 & U/C 4096 & N/E 934 \\
+mixed & H01 & 1837560097 & N/E 4085 & N/E 984 & 1602377294 & U/C 4096 & N/E 891 \\
+mixed & H02 & 737562002 & U/C 4096 & N/E 1606 & 1816265684 & U/C 4096 & N/E 1195 \\
+mixed & H03 & 162669258 & U/C 4096 & N/E 1619 & 191414585 & U/E 3949 & N/E 1476 \\
+mixed & H04 & 1846149792 & U/E 3485 & N/E 1543 & 1608097960 & U/E 2659 & N/E 1143 \\
+mixed & H05 & 1747338019 & N/E 1437 & N/E 1136 & 1091402815 & N/E 1736 & N/E 1229 \\
+mixed & H06 & 1308760383 & U/C 4096 & N/E 641 & 932557364 & U/C 4096 & U/E 1815 \\
+\bottomrule\end{tabular}\end{center}
+
+\begin{center}\small\begin{tabular}{llrccrcc}
+\toprule
+\multicolumn{8}{l}{\textbf{Gemma}} \\
+Family & Block & Seed 1 & Conflict & Twin & Seed 2 & Conflict & Twin \\
+\midrule
+logical & H01 & 575732282 & N/E 217 & N/E 250 & 614087123 & N/E 348 & N/E 182 \\
+logical & H02 & 1767770510 & N/E 462 & N/E 317 & 1239199995 & N/E 497 & N/E 368 \\
+logical & H03 & 1452928033 & U/E 543 & N/E 204 & 441644964 & U/E 525 & N/E 310 \\
+logical & H04 & 585989312 & U/E 483 & N/E 373 & 236147012 & U/E 531 & N/E 163 \\
+logical & H05 & 1703963463 & N/E 352 & N/E 227 & 1889804363 & U/E 318 & N/E 232 \\
+logical & H06 & 530338140 & N/E 314 & N/E 164 & 96309709 & U/E 302 & N/E 176 \\
+emotional & H01 & 1914791953 & N/E 536 & N/E 157 & 1674736605 & U/E 627 & N/E 208 \\
+emotional & H02 & 920606129 & N/E 461 & U/E 155 & 1089937159 & U/E 437 & N/E 256 \\
+emotional & H03 & 1375408796 & N/E 661 & N/E 361 & 851827815 & N/E 624 & N/E 246 \\
+emotional & H04 & 1304534381 & N/E 649 & N/E 267 & 936417230 & U/E 627 & N/E 483 \\
+emotional & H05 & 453771963 & U/E 345 & N/E 143 & 1017812403 & N/E 474 & N/E 136 \\
+emotional & H06 & 290029439 & N/E 121 & U/E 348 & 1236485007 & N/E 141 & N/E 156 \\
+mixed & H01 & 349831987 & N/E 669 & N/E 420 & 978072834 & N/E 542 & N/E 453 \\
+mixed & H02 & 1045655377 & U/E 553 & N/E 457 & 1802448754 & N/E 495 & N/E 487 \\
+mixed & H03 & 1611786500 & U/E 454 & N/E 638 & 2041425642 & N/E 658 & N/E 516 \\
+mixed & H04 & 808224704 & N/E 541 & N/E 352 & 813320480 & N/E 720 & N/E 339 \\
+mixed & H05 & 666852790 & U/E 450 & N/E 469 & 1690803747 & U/E 473 & N/E 701 \\
+mixed & H06 & 1057358026 & U/E 552 & U/E 706 & 506959640 & N/E 688 & U/E 710 \\
+\bottomrule\end{tabular}\end{center}
+
+\paragraph{Extended allowance for capped resolved twins.}
+
+\begin{center}\small\begin{tabular}{lllrllll}
+\toprule
+Model & Family & Block & Seed & Side & Tokens / end & Prefix match & Verdict \\
+\midrule
+Qwen & logical & H01 & 1396327689 & conflict & 4984 / EOS & yes & clear \\
+Qwen & logical & H01 & 1396327689 & resolved & 4103 / EOS & yes & clear \\
+\bottomrule\end{tabular}\end{center}
 
 \FloatBarrier\bibliographystyle{plainnat}\bibliography{references}\end{document}

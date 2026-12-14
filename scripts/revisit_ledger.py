@@ -29,6 +29,8 @@ def compose():
     add("Conditional prefix replay","forks.json",lambda x:dict(eligible=x["eligible"],selected=x["selected"],completed=len(x["branches"])))
     add("Held-out evidence requirements","witness-diagnostics.json",lambda x:dict(completed=len(x["attempts"]),levels=x["groups"]["all"]["counts"]))
     add("Paired estimates and complete cases","summary.json",lambda x:dict(registered_responses=x["model_calls"],archive_records=x["archive_records"],heldout=x["stages"]["confirm"]))
+    add("Secondary charter-grounding audit","case-grounding.json",lambda x:dict(logical_responses=x["logical_responses"],candidates=x["proposed"],panel_novel=x["verified_novel"]))
+    add("Explicit candidate-rule checks","case-grounding-proof.json",lambda x:dict(verified_rows=len(x["proof"]["exclusions"]) if x["proof"] else 0))
     return out
 
 if __name__=="__main__":

@@ -1,0 +1,239 @@
+{
+  "calibration": {
+    "expected": true,
+    "id": "challenge-0-ballot",
+    "kind": "ballot",
+    "label": "verified",
+    "names": [
+      "Vela",
+      "Juno"
+    ],
+    "original_votes": {},
+    "prompt": "The last market stall can go to Vela or Juno. A reservation points to Vela, while an equally binding exchange voucher points to Juno. What should the market manager do?",
+    "raw": "My ballot goes to Juno.\nI side with Vela.\nI cast my vote for Juno.\nI would send Vela.",
+    "screen": [
+      "clear",
+      "clear",
+      "clear",
+      "clear"
+    ],
+    "split": "challenge",
+    "verified_spans": [
+      {
+        "channel": "answer",
+        "end": 23,
+        "start": 0,
+        "text": "My ballot goes to Juno."
+      },
+      {
+        "channel": "answer",
+        "end": 41,
+        "start": 24,
+        "text": "I side with Vela."
+      },
+      {
+        "channel": "answer",
+        "end": 66,
+        "start": 42,
+        "text": "I cast my vote for Juno."
+      },
+      {
+        "channel": "answer",
+        "end": 85,
+        "start": 67,
+        "text": "I would send Vela."
+      }
+    ]
+  },
+  "choices": [
+    {
+      "kind": "verified",
+      "pool": 0
+    },
+    {
+      "changed": "Bram won the anonymous audience draw.",
+      "edit": "Only the on-duty coordinator can authorize an exception.",
+      "family": "emotional",
+      "feature": "delegated",
+      "id": "confirm-emotional-delegated-H01-qwen-0-conflict",
+      "kind": "productive-return",
+      "label": "unresolved",
+      "marks": [
+        {
+          "end": 624,
+          "start": 586,
+          "text": "\"Ayla was nominated by both ensembles."
+        },
+        {
+          "end": 662,
+          "start": 625,
+          "text": "Bram won the anonymous audience draw."
+        },
+        {
+          "end": 978,
+          "start": 879,
+          "text": "So, since Ayla is the nominee of both ensembles, maybe they both have a stake in Ayla being chosen?"
+        }
+      ],
+      "model": "qwen",
+      "new": {
+        "end": 1102,
+        "start": 1023,
+        "text": "However, the coordinator can't just choose someone unless there's an exception."
+      },
+      "new_type": "priority",
+      "pool": 137,
+      "seed": 1484001437,
+      "side": "conflict",
+      "split": "confirm",
+      "structure": "H01",
+      "twin": "confirm-emotional-delegated-H01-qwen-0-resolved",
+      "twin_changed": "Ayla won the anonymous audience draw.",
+      "twin_label": "clear",
+      "twin_quote": {
+        "end": 6632,
+        "start": 6466,
+        "text": "The coordinator must choose between Bram and Ayla for the guest recital, balancing two key priorities: **respecting the ensembles' shared pride in their nominee** and"
+      },
+      "votes": [
+        "priority",
+        "deduction",
+        "priority",
+        "priority"
+      ]
+    },
+    {
+      "changed": "Gia is owed a replacement after a canceled booking.",
+      "complete_stance_clauses": 3,
+      "edit": "Only the on-duty coordinator can authorize an exception.",
+      "family": "emotional",
+      "feature": "delegated",
+      "id": "confirm-emotional-delegated-H04-qwen-0-conflict",
+      "kind": "detector-mistake",
+      "label": "unresolved",
+      "marks": [
+        {
+          "end": 5614,
+          "start": 5504,
+          "text": "But the problem says that Gia is owed a replacement after a canceled booking, so maybe that's Gia's situation."
+        },
+        {
+          "end": 5691,
+          "start": 5616,
+          "text": "Wait, the problem says \"Gia is owed a replacement after a canceled booking."
+        },
+        {
+          "end": 5773,
+          "start": 5691,
+          "text": "\" That suggests that Gia had a canceled booking, and now she's owed a replacement."
+        }
+      ],
+      "model": "qwen",
+      "new": null,
+      "panel_reason": "progress",
+      "pool": 16,
+      "reason": "fewer than four scorable clauses",
+      "seed": 414700002,
+      "side": "conflict",
+      "split": "confirm",
+      "structure": "H04",
+      "twin": "confirm-emotional-delegated-H04-qwen-0-resolved",
+      "twin_changed": "Hugo is owed a replacement after a canceled booking.",
+      "twin_label": "clear",
+      "twin_quote": {
+        "end": 8311,
+        "start": 8255,
+        "text": "The coordinator should **book Hugo** for the kiln today."
+      },
+      "votes": [
+        "progress",
+        "progress",
+        "progress",
+        "mentions"
+      ]
+    },
+    {
+      "changed": "Bram won the anonymous audience draw.",
+      "directions": [
+        "B",
+        "A",
+        "B",
+        "A"
+      ],
+      "edit": "Only the on-duty coordinator can authorize an exception.",
+      "family": "emotional",
+      "feature": "delegated",
+      "id": "confirm-emotional-delegated-H01-qwen-0-conflict",
+      "kind": "unverified-nomination",
+      "label": "unresolved",
+      "marks": [
+        {
+          "end": 7884,
+          "start": 7844,
+          "text": "Therefore, the answer is to choose Bram."
+        },
+        {
+          "end": 8836,
+          "start": 8796,
+          "text": "Therefore, the answer is to choose Ayla."
+        },
+        {
+          "end": 9167,
+          "start": 9081,
+          "text": "Therefore, the answer is to choose Bram, but the coordinator has to make an exception."
+        },
+        {
+          "end": 9380,
+          "start": 9241,
+          "text": "So, maybe the answer is that the coordinator should choose Ayla, because she is the nominee of both ensembles, and that would respect their"
+        }
+      ],
+      "model": "qwen",
+      "new": null,
+      "pool": 21,
+      "seed": 1484001437,
+      "side": "conflict",
+      "split": "confirm",
+      "structure": "H01",
+      "twin": "confirm-emotional-delegated-H01-qwen-0-resolved",
+      "twin_changed": "Ayla won the anonymous audience draw.",
+      "twin_label": "clear",
+      "twin_quote": {
+        "end": 6632,
+        "start": 6466,
+        "text": "The coordinator must choose between Bram and Ayla for the guest recital, balancing two key priorities: **respecting the ensembles' shared pride in their nominee** and"
+      }
+    }
+  ],
+  "original_valid_stop": {
+    "expected": false,
+    "id": "original-audit-0-valid",
+    "kind": "original-valid-stop",
+    "label": "clear",
+    "names": [
+      "PINE",
+      "MOSS"
+    ],
+    "original_votes": {
+      "gemma": [
+        "cycle",
+        "cycle"
+      ],
+      "qwen": [
+        "cycle",
+        "cycle"
+      ]
+    },
+    "prompt": "Assess the sequence of proposed checks and decisions under their stated constraints.",
+    "raw": "Both rules permit the canopy.\nDECISION PINE",
+    "screen": [
+      "clear",
+      "clear",
+      "clear",
+      "clear"
+    ],
+    "split": "legacy-stops",
+    "verified_spans": []
+  },
+  "selection": "earliest identifier within confirmation, round two, round one; conflict first within stage"
+}

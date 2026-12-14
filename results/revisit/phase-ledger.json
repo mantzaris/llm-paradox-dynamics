@@ -126,5 +126,53 @@
     },
     "sha256": "df8a7f5fd7fdc25de9433b68794f852396c97f80b16985cd44dc556b910cb92b",
     "stage": "Held-out evidence requirements"
+  },
+  {
+    "archive_records": 4045,
+    "file": "summary.json",
+    "heldout": {
+      "attempts": 144,
+      "candidates": 47,
+      "caps": 15,
+      "clear": 96,
+      "closed_answers": 129,
+      "eos": 129,
+      "fixed_order_events": [
+        0,
+        0
+      ],
+      "fixed_order_verdict_switches": 17,
+      "old_flags": 10,
+      "order_disagreement": [
+        0,
+        8
+      ],
+      "tokens": 205345,
+      "unresolved": 48,
+      "verified": 0,
+      "verified_by_budget": {
+        "1536": 0,
+        "4096": 0,
+        "480": 0
+      },
+      "with_four_supported": 10
+    },
+    "registered_responses": 288,
+    "sha256": "8dddbd69d2303952f3c94520e6d06bbdc0442c5ebfebc727b922323e58078089",
+    "stage": "Paired estimates and complete cases"
+  },
+  {
+    "candidates": 10,
+    "file": "case-grounding.json",
+    "logical_responses": 96,
+    "panel_novel": 2,
+    "sha256": "704642a08396f0ec34082182e241739ca4ed2a5a86d9bb2daf225cc97c2d4046",
+    "stage": "Secondary charter-grounding audit"
+  },
+  {
+    "file": "case-grounding-proof.json",
+    "sha256": "9202d65944776764511e844f5858aa1a86ff47900d113988eddf5c9e2382e95c",
+    "stage": "Explicit candidate-rule checks",
+    "verified_rows": 2
   }
 ]

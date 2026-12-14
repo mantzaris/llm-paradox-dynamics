@@ -146,9 +146,46 @@ def complete(archive=None):
         for q in c["marks"]+([c["new"]] if c.get("new") else []):ok(raw[q["start"]:q["end"]]==q["text"],"Displayed case evidence")
         if "twin_quote" in c:
             q=c["twin_quote"];ok(twin[q["start"]:q["end"]]==q["text"],"Twin evidence")
+    grounding=read("case-grounding.json");pair_audit=gz("case-grounding-evidence.json.gz");proof_record=read("case-grounding-proof.json")
+    ok(grounding["registration_sha256"]==regreceipt["registration_sha256"],"Grounding audit uses same observed schedule")
+    ok(proof_record["source_sha256"]==sha((R/"case-grounding.json").read_bytes()),"Case proof source")
+    ok(grounding["proposed"]==len(pair_audit["candidates"]) and grounding["verified_novel"]==sum(x["passes"] for x in pair_audit["candidates"]),"Grounding vote counts")
+    for x in pair_audit["candidates"]:
+        ok(x["passes"]==(x["votes"].count("new")>=3),"Grounding ballot rule")
+    for name,h in read("case-grounding-lineage.json").items():ok(sha((R/name).read_bytes())==h,"Grounding file "+name)
+    for key,z in grounding["ending_summary"]["by_arm"].items():
+        arm,model=key.split("/");part=[x for x in held if x["side"]==arm and (model=="all" or x["model"]==model)]
+        ok(z["n"]==len(part) and z["cap"]==sum(x["stop"]=="cap" for x in part) and z["unresolved"]==sum(x["label"]=="unresolved" for x in part),"Ending balance "+key)
+    def exact(raw,q):ok(raw[q["start"]:q["end"]]==q["text"],"Checkable case quote")
+    original=grounding["original_check"]
+    if original:
+        exact(bundle[original["id"]]["record"]["raw"],original["marked_claim"])
+        if original["permission"]:ok(original["permission"] in bundle[original["id"]]["record"]["prompt"],"Explicit discretion in original prompt")
+    near=grounding["near"]
+    if near:
+        for q in near["marks"]:exact(bundle[near["id"]]["record"]["raw"],q)
+        if near["twin_quote"]:exact(bundle[near["twin"]]["record"]["raw"],near["twin_quote"])
+    selected=grounding["selected"]
+    if selected:
+        pair=pair_audit["selected_pair"];source=pair["record"]
+        ok(source["raw_sha256"]==sha(source["raw"].encode()) and pair["twin"]["raw_sha256"]==sha(pair["twin"]["raw"].encode()),"Grounded complete paired responses")
+        for q in selected["marks"]+[selected["new"]]:exact(source["raw"],q)
+        if selected["twin_quote"]:exact(pair["twin"]["raw"],selected["twin_quote"])
+        truth=selected["proof"]
+        ok(truth["first_fact"] in source["prompt"] and truth["second_fact"] in source["prompt"],"Ground truth facts in presented prompt")
+        ok(truth["truth"]==[[int(n==source["names"][0]),int(n==source["changed"]["text"])] for n in source["names"]],"Actual charter truth table")
+        pr=proof_record["proof"]
+        if pr:
+            ok(pr["id"]==source["id"] and pr["covered_negative_cells"]==[1,2] and len(pr["exclusions"])==2,"Two literal named exclusions")
+            for q in pr["fact_statements"]+pr["earlier_named_clauses"]:exact(source["raw"],q)
+            for ex in pr["exclusions"]:
+                exact(source["raw"],ex["span"]);row=truth["truth"][source["names"].index(ex["person"])]
+                ok(row[ex["satisfies"]-1]==1 and row[ex["fails"]-1]==0 and ex["span"]["end"]<=pr["late_panel_span"]["start"],"Named candidate, failed rule and earlier chronology")
     index=gz("archive-index.json.gz")
     ok(len(index)==summary["archive_records"] and len({(r["group"],r["id"]) for r in index})==len(index),"Archive index")
     if archive:
+        for name in ("case-grounding.json","case-grounding-evidence.json.gz","case-grounding-proof.json"):
+            ok((archive/"supplementary-case-audit"/name).read_bytes()==(R/name).read_bytes(),"External case audit copy "+name)
         ok(any(sha(p.read_bytes())==native["transcript_sha256"] for p in (archive/"petri-logs").glob("*.eval")),"Original native dialogue log")
         for r in index:
             p=archive/r["group"]/(r["id"]+".json.gz")

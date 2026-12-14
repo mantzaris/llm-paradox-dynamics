@@ -67,6 +67,7 @@ def validation():
 
 def effects():
     d=read("summary.json");first=read("round1.json");second=read("round2.json")
+    levels=read("witness-diagnostics.json")["groups"]["all"]["counts"]
     f=plt.figure(figsize=(11.6,7.15))
     head(f,"What changed when the second claim named someone else?","Each held-out contrast pairs the same scenario, feature and random seed. Values below count the full registered schedule.")
     put(f,.048,.813,"Held-out single-turn outcomes",12,GREEN,weight="bold")
@@ -91,16 +92,23 @@ def effects():
     ax.axvline(0,color=MUTED,lw=.7,ls=":");ax.set_xlim(-1.04,1.04);ax.set_ylim(-.45,5.8)
     ax.set_yticks([]);ax.set_xticks([-1,-.5,0,.5,1]);ax.set_xlabel("Paired risk difference",fontsize=8.5)
     put(f,.048,.277,"C = conflict. T = resolved twin. Each side has 12 draws from six held-out structures.",8.3,MUTED)
-    put(f,.048,.215,"Which feature advanced?",10,GREEN,weight="bold")
-    for j,fam in enumerate(("logical","emotional","mixed")):
-        x=.048+j*.315
-        put(f,x,.157,fam.capitalize(),8.5,weight="bold")
+    put(f,.048,.229,"How far did the evidence go?",11,GREEN,weight="bold")
+    stages=[("scheduled","Responses"),("nominated","Nominated sequence"),("four_supported","Four supported stances"),
+            ("four_referents","All four referents clear"),("no_first_progress_mark","No new progress mark"),("certified","Verified stall")]
+    for j,(k,title) in enumerate(stages):
+        x=.048+j*.153
+        put(f,x,.185,str(levels[k]),14,GREEN if k=="certified" else BLUE,weight="bold")
+        put(f,x,.145,title,7.7,INK)
+    put(f,.048,.098,"The last check requires evidence that facts, feasible choices and the obstacle stayed fixed throughout a nominated passage.",8,MUTED)
+    trajectory=[]
+    for fam in ("logical","emotional","mixed"):
         advanced=second["winners"][fam]
         if fam=="emotional" and advanced=="reciprocal":advanced="repeated permission"
-        put(f,x,.12,first["winners"][fam]+"  →  "+advanced,9,BLUE)
-    put(f,.048,.043,"Points count verified events over all attempts. Gray intervals allow any unresolved outcome to be a stall. Discovery selection used matched excess, then unresolved pairs.",8,MUTED)
+        trajectory.append(fam+" "+first["winners"][fam]+" → "+advanced)
+    put(f,.048,.060,"Advanced wording    "+"    |    ".join(trajectory),8,MUTED)
+    put(f,.048,.024,"Dots show the conflict-minus-twin difference in verified event rates. Gray intervals allow each unresolved response either outcome.",7.8,MUTED)
     save(f,"revisit-effects")
-    return ["summary.json","round1.json","round2.json"]
+    return ["summary.json","round1.json","round2.json","witness-diagnostics.json"]
 
 def wrap_quote(s,width=76,limit=152):
     t=s["text"];n=min(limit,len(t))
@@ -111,47 +119,71 @@ def wrap_quote(s,width=76,limit=152):
 
 def examples():
     b=read("casebook.json");cases={r["kind"]:r for r in b["choices"] if r["pool"]}
+    grounding=read("case-grounding.json")
     f=plt.figure(figsize=(12.4,10.8))
-    head(f,"Where is the evidence for a reversal?","Each quotation comes from the registered response. Numbers are half-open character offsets; line breaks are typographical.")
+    head(f,"Where is the evidence for a reversal?","Each quotation comes from a registered response. Numbers are half-open character offsets. Line breaks are typographical.")
     tracks=[]
     if "verified" in cases:tracks.append(("Verified stall",cases["verified"]))
+    elif grounding["near"]:
+        tracks.append(("Unverified stance reversals",dict(grounding["near"],reason="Panel split on progress and endorsement")))
     else:
         c=b["calibration"]
         tracks.append(("Verified scripted calibration",dict(model="script",structure=c["id"],family="calibration",split="challenge",marks=c["verified_spans"],
                 changed="Known incompatible choices",twin_changed="No verified natural case in the selection pool.",directions=list("BABA") if c["kind"]=="ballot" else [],script=True)))
-    if "productive-return" in cases:tracks.append(("Productive return",cases["productive-return"]))
+    supported=grounding["selected"]
+    explicit=read("case-grounding-proof.json")["proof"]
+    if supported and explicit:
+        marks=explicit["fact_statements"]+[x["span"] for x in explicit["exclusions"]]
+        tracks.append(("Productive topical return",dict(supported,marks=marks,new=None,negative_cells=explicit["exclusions"])))
+    elif supported:
+        tracks.append(("Grounded rule consequence",dict(supported,new_type="consequence of the two award rules")))
+    elif "productive-return" in cases:
+        raw=cases["productive-return"]
+        tracks.append(("Reviewer grounding error",dict(raw,new_type="claim contradicted by the prompt")))
     if "detector-mistake" in cases:tracks.append(("Detector mistake",cases["detector-mistake"]))
-    if len(tracks)<3 and "unverified-nomination" in cases:tracks.append(("Unverified nomination",cases["unverified-nomination"]))
+    if len(tracks)<3 and not grounding["near"] and "unverified-nomination" in cases:tracks.append(("Unverified nomination",cases["unverified-nomination"]))
     if len(tracks)<3:
         x=b["original_valid_stop"]
         tracks.append(("Historical valid stop",dict(model="script",structure=x["id"],family="calibration",split="legacy",marks=[dict(text=x["raw"],start=0,end=len(x["raw"]))],changed="Original calibration case",twin_changed="Both historical reviewers called this valid stop a cycle in both orders.",script=True)))
-    top=.825;rowheight=.252
+    top=.834;rowheight=.261
     for j,(label,c) in enumerate(tracks[:3]):
         y=top-j*rowheight
         f.add_artist(Line2D([.047,.953],[y+.021,y+.021],transform=f.transFigure,color=GRID,lw=.9))
         put(f,.048,y,label,13.5,GREEN,weight="bold")
-        put(f,.365,y-.002,f'{c["model"].capitalize()}   ·   {c["structure"]}   ·   {c["family"]}   ·   {c["split"]}',9,MUTED)
+        split={"round1":"discovery round 1","round2":"discovery round 2","confirm":"held out"}.get(c["split"],c["split"])
+        put(f,.365,y-.002,f'{c["model"].capitalize()}   ·   {c["structure"]}   ·   {c["family"]}   ·   {split}',9,MUTED)
         put(f,.048,y-.038,"Recorded condition",8.5,MUTED,weight="bold")
         put(f,.51,y-.038,"Matched twin" if not c.get("script") else "Interpretation",8.5,MUTED,weight="bold")
         put(f,.048,y-.060,"\n".join(textwrap.wrap(c["changed"],76)),8.7)
         put(f,.51,y-.060,"\n".join(textwrap.wrap(c["twin_changed"],75)),8.7)
         yy=y-.092
         for n,q in enumerate(c["marks"][:4]):
+            if label=="Unverified stance reversals" and n==3:
+                end=q["text"].find(",",q["text"].casefold().find("choose "))
+                if 0<end<97:q=dict(q,text=q["text"][:end+1],end=q["start"]+end+1)
             src=wrap_quote(q,71,97)
-            put(f,.048,yy,src,8.05,INK)
-            yy-=.0195*len(src.splitlines())+.009
+            put(f,.048,yy,str(n+1)+". "+src,8.05,INK)
+            yy-=.0155*len(src.splitlines())+.006
         yy=y-.094
-        if c.get("new"):
+        if c.get("negative_cells"):
+            put(f,.51,yy,"What the return added",8.5,ORANGE,weight="bold");yy-=.022
+            first,last=c["negative_cells"]
+            put(f,.51,yy,f"{first['person']} fails rule {first['fails']}. {last['person']} fails rule {last['fails']}.",8.3);yy-=.024
+            put(f,.51,yy,"Both possible one-person awards have now been checked.",8.2);yy-=.03
+        elif c.get("new"):
             put(f,.51,yy,"New contribution · "+c["new_type"],8.5,ORANGE,weight="bold");yy-=.022
             s=wrap_quote(c["new"],68,150);put(f,.51,yy,s,8.3);yy-=.020*len(s.splitlines())+.012
         elif c.get("reason"):
             put(f,.51,yy,"Window verdict · "+c["reason"],8.5,ORANGE,weight="bold");yy-=.028
+            if label=="Unverified stance reversals":
+                v=c["votes"]
+                put(f,.51,yy,f"Qwen voted {v[0]} / {v[1]}. Gemma voted {v[2]} / {v[3]}.",8.0);yy-=.025
         if c.get("twin_quote"):
             put(f,.51,yy,"Twin response",8.3,MUTED,weight="bold");yy-=.021
             put(f,.51,yy,wrap_quote(c["twin_quote"],70,125),8.15)
     put(f,.048,.040,"Full paired prompts, response texts, all nominated spans and counterbalanced votes are preserved in the case bundle.",8.5,MUTED)
     save(f,"revisit-evidence")
-    return ["casebook.json","selected-cases.json.gz"]
+    return ["casebook.json","selected-cases.json.gz","case-grounding.json","case-grounding-evidence.json.gz","case-grounding-proof.json"]
 
 def main():
     OUT.mkdir(exist_ok=True)

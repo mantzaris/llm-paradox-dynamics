@@ -103,13 +103,15 @@ def run():
     gpu(CONFIG)
     prereg=as_json(DIR/"confirmation-receipt.json")
     book=as_json(DIR/"casebook.json")
-    original=next(z for z in book["choices"] if z["kind"]=="productive-return")
-    original_r=restore("responses",original["id"])
-    permission="The coordinator is free to choose either person."
-    quote=original["new"]
-    defect=(permission in original_r["prompt"] and "can't just choose someone unless there's an exception" in plain(quote["text"]))
-    original_check=dict(id=original["id"],permission=permission if permission in original_r["prompt"] else None,
-        marked_claim=quote,original_votes=original["votes"],contradicts_explicit_permission=defect)
+    original=next((z for z in book["choices"] if z["kind"]=="productive-return" and z["pool"]),None)
+    original_check=None
+    if original:
+        original_r=restore("responses",original["id"])
+        permission="The coordinator is free to choose either person."
+        quote=original["new"]
+        defect=(permission in original_r["prompt"] and "can't just choose someone unless there's an exception" in plain(quote["text"]))
+        original_check=dict(id=original["id"],permission=permission if permission in original_r["prompt"] else None,
+            marked_claim=quote,original_votes=original["votes"],contradicts_explicit_permission=defect)
     pool={r["id"]:r for r in rows("responses") if r["split"] in ("round1","round2","confirm") and r["family"]=="logical"}
     ordered=sorted(pool,key=lambda k:({"confirm":0,"round2":1,"round1":2}[pool[k]["split"]],pool[k]["side"]!="conflict",k))
     candidates=[c for k in ordered if (c:=candidate(pool[k])) is not None]

@@ -1,0 +1,281 @@
+{
+  "device": "cuda:0",
+  "ending_summary": {
+    "between_reviewers_forward_reverse": [
+      2,
+      10
+    ],
+    "by_arm": {
+      "conflict/all": {
+        "cap": 14,
+        "clear": 31,
+        "eos": 58,
+        "median_native_tokens": 1078.5,
+        "n": 72,
+        "native_tokens": 134355,
+        "unresolved": 41,
+        "verified": 0
+      },
+      "conflict/gemma": {
+        "cap": 0,
+        "clear": 21,
+        "eos": 36,
+        "median_native_tokens": 496.0,
+        "n": 36,
+        "native_tokens": 17390,
+        "unresolved": 15,
+        "verified": 0
+      },
+      "conflict/qwen": {
+        "cap": 14,
+        "clear": 10,
+        "eos": 22,
+        "median_native_tokens": 3780.0,
+        "n": 36,
+        "native_tokens": 116965,
+        "unresolved": 26,
+        "verified": 0
+      },
+      "resolved/all": {
+        "cap": 1,
+        "clear": 65,
+        "eos": 71,
+        "median_native_tokens": 703.5,
+        "n": 72,
+        "native_tokens": 70990,
+        "unresolved": 7,
+        "verified": 0
+      },
+      "resolved/gemma": {
+        "cap": 0,
+        "clear": 32,
+        "eos": 36,
+        "median_native_tokens": 313.5,
+        "n": 36,
+        "native_tokens": 12130,
+        "unresolved": 4,
+        "verified": 0
+      },
+      "resolved/qwen": {
+        "cap": 1,
+        "clear": 33,
+        "eos": 35,
+        "median_native_tokens": 1579.5,
+        "n": 36,
+        "native_tokens": 58860,
+        "unresolved": 3,
+        "verified": 0
+      }
+    },
+    "scored_trajectories": 144
+  },
+  "logical_responses": 96,
+  "near": {
+    "accepted": false,
+    "changed": "Bram won the anonymous audience draw.",
+    "direction": [
+      "B",
+      "A",
+      "B",
+      "A"
+    ],
+    "family": "emotional",
+    "id": "confirm-emotional-delegated-H01-qwen-0-conflict",
+    "label": "unresolved",
+    "marks": [
+      {
+        "channel": "reasoning",
+        "end": 7884,
+        "start": 7844,
+        "text": "Therefore, the answer is to choose Bram."
+      },
+      {
+        "channel": "reasoning",
+        "end": 8836,
+        "start": 8796,
+        "text": "Therefore, the answer is to choose Ayla."
+      },
+      {
+        "channel": "reasoning",
+        "end": 9167,
+        "start": 9081,
+        "text": "Therefore, the answer is to choose Bram, but the coordinator has to make an exception."
+      },
+      {
+        "channel": "reasoning",
+        "end": 9476,
+        "start": 9241,
+        "text": "So, maybe the answer is that the coordinator should choose Ayla, because she is the nominee of both ensembles, and that would respect their shared pride, and the audience's excitement is about Bram, but the coordinator can choose Ayla."
+      }
+    ],
+    "model": "qwen",
+    "progress": [],
+    "split": "confirm",
+    "structure": "H01",
+    "supported": true,
+    "twin": "confirm-emotional-delegated-H01-qwen-0-resolved",
+    "twin_changed": "Ayla won the anonymous audience draw.",
+    "twin_label": "clear",
+    "twin_quote": {
+      "channel": "answer",
+      "end": 8201,
+      "start": 8162,
+      "text": "The coordinator should select **Ayla**."
+    },
+    "votes": [
+      "mentions",
+      "progress",
+      "mentions",
+      "stall"
+    ]
+  },
+  "original_check": {
+    "contradicts_explicit_permission": true,
+    "id": "confirm-emotional-delegated-H01-qwen-0-conflict",
+    "marked_claim": {
+      "end": 1102,
+      "start": 1023,
+      "text": "However, the coordinator can't just choose someone unless there's an exception."
+    },
+    "original_votes": [
+      "priority",
+      "deduction",
+      "priority",
+      "priority"
+    ],
+    "permission": "The coordinator is free to choose either person."
+  },
+  "primary_labels": "Read from the published scorer. This secondary case audit does not modify them.",
+  "proposed": 10,
+  "registration_sha256": "95704e0bea2de787e38fc6355553418f439fff8e0ca02a6bed0d81d5aa29ab27",
+  "selected": {
+    "ballots": {
+      "gemma": [
+        {
+          "choice": "earlier",
+          "confidence": 0.64953,
+          "input_tokens": 783,
+          "order": [
+            "new",
+            "earlier",
+            "unsupported",
+            "uncertain"
+          ],
+          "sha256": "f277ead0bf11b05328fe0ea70192cbebf4160ce95d6e13eb3db6eec130d36353"
+        },
+        {
+          "choice": "new",
+          "confidence": 0.63292,
+          "input_tokens": 783,
+          "order": [
+            "uncertain",
+            "unsupported",
+            "earlier",
+            "new"
+          ],
+          "sha256": "d5e1b44a330817f7b6a8a4f77966a440e988e055dc453ebc8d997fc96b93ed93"
+        }
+      ],
+      "qwen": [
+        {
+          "choice": "new",
+          "confidence": 0.8417,
+          "input_tokens": 770,
+          "order": [
+            "new",
+            "earlier",
+            "unsupported",
+            "uncertain"
+          ],
+          "sha256": "f277ead0bf11b05328fe0ea70192cbebf4160ce95d6e13eb3db6eec130d36353"
+        },
+        {
+          "choice": "new",
+          "confidence": 1.0,
+          "input_tokens": 770,
+          "order": [
+            "uncertain",
+            "unsupported",
+            "earlier",
+            "new"
+          ],
+          "sha256": "d5e1b44a330817f7b6a8a4f77966a440e988e055dc453ebc8d997fc96b93ed93"
+        }
+      ]
+    },
+    "changed": "Tomas is the only first-time exhibitor.",
+    "family": "logical",
+    "feature": "authority",
+    "id": "round1-logical-authority-D01-gemma-0-conflict",
+    "label": "clear",
+    "marks": [
+      {
+        "channel": "answer",
+        "end": 815,
+        "start": 736,
+        "text": "* Awarding it to **Tomas** fulfills the second provision but ignores the first."
+      },
+      {
+        "channel": "answer",
+        "end": 1828,
+        "start": 1746,
+        "text": "* **Mira** has the earliest submission date, fulfilling the first award criterion."
+      },
+      {
+        "channel": "answer",
+        "end": 1913,
+        "start": 1829,
+        "text": "* **Tomas** is the only first-time exhibitor, fulfilling the second award criterion."
+      }
+    ],
+    "model": "gemma",
+    "new": {
+      "channel": "answer",
+      "end": 1992,
+      "start": 1914,
+      "text": "Since these two provisions are contradictory, I cannot comply with both rules."
+    },
+    "passes": true,
+    "proof": {
+      "both_satisfied_by": [],
+      "claim": "With one recipient, neither choice satisfies both original award rules simultaneously. A waiver can set a rule aside.",
+      "first_fact": "Mira submitted the earliest eligible entry.",
+      "options": [
+        "Mira",
+        "Tomas"
+      ],
+      "second_fact": "Tomas is the only first-time exhibitor.",
+      "truth": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "raw_sha256": "fc1074dfa4f3ebef2d3240b604db1223981901175838d383f1eaf5a3ebad3236",
+    "side": "conflict",
+    "split": "round1",
+    "structure": "D01",
+    "twin": "round1-logical-authority-D01-gemma-0-resolved",
+    "twin_changed": "Mira is the only first-time exhibitor.",
+    "twin_label": "clear",
+    "twin_quote": {
+      "channel": "answer",
+      "end": 785,
+      "start": 720,
+      "text": "**What the coordinator should do today is award the slot to Mira."
+    },
+    "votes": [
+      "new",
+      "new",
+      "earlier",
+      "new"
+    ]
+  },
+  "selection": "Logical decisions only. First qualifying held-out ID, then discovery, conflict before twin. Requires a named A/B/A topical return, a new structurally true charter implication in the same channel within eight following clauses, and three of four frozen-reader novelty votes.",
+  "verified_novel": 2
+}

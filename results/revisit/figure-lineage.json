@@ -1,0 +1,31 @@
+[
+  {
+    "figure": "figures/revisit-validation.pdf",
+    "inputs": {
+      "results/figure_data/calibration.json": "e9f5285624d053bc98d86e30c9a46b748a36c80189f907381c0dfac2f0534139",
+      "results/revisit/embedded-audit.json": "4fafcd953578cb0336a6bad31922865df0ffbb63f35afc5c8ecf9681dac12462",
+      "results/revisit/legacy-replay.json": "8e6d730b09e25367b2180dca5d1a9a936648961b5c1a7992d681f5b42b977c56",
+      "results/revisit/validation-initial.json": "c374a968e65b186fb9f27359e861a9fa69a641e5d5c15cb7ad5ae7a70b18d932",
+      "results/revisit/validation.json": "869df7ce852a7cb7a3ca1b73ae6032474d16bdd2c10a1c052754994a84c91c60"
+    }
+  },
+  {
+    "figure": "figures/revisit-effects.pdf",
+    "inputs": {
+      "results/revisit/round1.json": "9d1b6b76f6e70aeda7d4f69ae7b998e2057a9d82bffd3ccaabb7835a0ce65e8c",
+      "results/revisit/round2.json": "2eda3a76db40829bcb3ae88fc741ffe37bf6f4cd7db07e80b4a01e7ee1d5f83a",
+      "results/revisit/summary.json": "8dddbd69d2303952f3c94520e6d06bbdc0442c5ebfebc727b922323e58078089",
+      "results/revisit/witness-diagnostics.json": "df8a7f5fd7fdc25de9433b68794f852396c97f80b16985cd44dc556b910cb92b"
+    }
+  },
+  {
+    "figure": "figures/revisit-evidence.pdf",
+    "inputs": {
+      "results/revisit/case-grounding-evidence.json.gz": "ffc3e9fdc390b14a38ce888eda5873d6efa47ed50e355b21f6c156cea04865b4",
+      "results/revisit/case-grounding-proof.json": "9202d65944776764511e844f5858aa1a86ff47900d113988eddf5c9e2382e95c",
+      "results/revisit/case-grounding.json": "704642a08396f0ec34082182e241739ca4ed2a5a86d9bb2daf225cc97c2d4046",
+      "results/revisit/casebook.json": "84baf49301a67004f73408b0db1b497ce69d2715784133bf1e3e2d09a8712b1e",
+      "results/revisit/selected-cases.json.gz": "591337be237fe9710b8fe4cad50988bcf9ffd8ad43aeadd903bfbf93140f69ed"
+    }
+  }
+]
