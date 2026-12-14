@@ -103,7 +103,8 @@ def literal_proof(r,units,c,atoms):
     prior={u["text"].strip().casefold() for u in units[:first] if u["channel"]==units[first]["channel"]}
     return all(atoms[i] or units[i]["text"].strip().casefold() in prior for i in range(first,last+1)) and all(atoms[i]==s for i,s in zip(c["anchors"],c["direction"]))
 
-def verdict(r,units,initial,candidates,atoms,extra):
+def verdict(r,units,initial,candidates,atoms,extra,atomic):
+    from .atomicity import certify
     marks=progress_marks(units)
     reasons=[];positive=None;productive=None
     for j,c in enumerate(candidates):
@@ -111,10 +112,13 @@ def verdict(r,units,initial,candidates,atoms,extra):
         changed=[p for p in marks if start<p["at"]<=end]
         v=[z["choice"] for m in ("qwen","gemma") for z in extra[m][j]]
         syntactic=literal_proof(r,units,c,atoms)
-        accepted=c["supported"] and not changed and (syntactic or v.count("stall")>=3)
+        links,checks=certify(r,units,c,atoms,initial,atomic)
+        decomposed=all(x!="additional content or uncertain" for x in checks)
+        accepted=c["supported"] and links and not changed and (syntactic or decomposed or v.count("stall")>=3)
         if accepted and positive is None:positive=j
         if c["supported"] and (changed or v.count("progress")>=3) and productive is None:productive=j
-        reasons.append(dict(**c,progress=changed,votes=v,literal_proof=syntactic,accepted=accepted))
+        reasons.append(dict(**c,progress=changed,votes=v,literal_proof=syntactic,identified_referents=links,
+                           state_checks=checks,decomposed_proof=decomposed,accepted=accepted))
     screen=[v["choice"] for m in ("qwen","gemma") for v in initial[m][-2]]
     outcome=[v["choice"] for m in ("qwen","gemma") for v in initial[m][-1]]
     short=max((sum(u["channel"]==ch for u in units) for ch in ("reasoning","answer")),default=0)<4
