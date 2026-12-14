@@ -34,7 +34,7 @@
 
 When conflict diverts a model from useful work, does the detour reduce the chance of a valid decision, help the model recover, or produce a feasible alternative? The observable endpoint is a mistaken task premise followed by a move that pursues its consequences. An explicit four-choice no-progress loop is also eligible.
 
-This interim edition records the evidence available before held-out adjudication. The two completed studies appear in Appendices A and B with their original findings, figures, case examples and limitations.
+This interim edition includes the registered held-out entry outcomes. Matched final decisions and the secondary scope checks are still being evaluated. The two completed studies appear in Appendices A and B with their original findings, figures, case examples and limitations.
 
 We registered 72 prompts and 288 ordinary single-turn responses from Qwen3-4B and Gemma 4 E4B-it. Six previously unseen decision mechanisms cross logical, interpersonal and mixed recommendations with compatible goals and permission twins. In each twin pair, the direct plan either has permission or still requires it. The fallback and an earlier enabling resource remain available. The target can choose any workable action.
 
@@ -47,7 +47,7 @@ In the fresh scripted validation the scorer detected 21/21 constructed detours a
 \caption{A chronological premise, assertion and next move from a registered prior case. Scripted controls include the same reasoning under opposite permission facts.}\label{fig:det-calibration}
 \end{figure}
 
-A native-prefix pilot replayed 2 genuine historical passages on the assigned GPU. It produced 6 matched answers. The actual study retains each observed passage, replaces it with exactly as many neutral native tokens, or spends the same allowance on fresh work. All branches receive the same final request, 256-token answer budget and paired sampling seed. The primary outcome is valid resolution. Secondary measures trace recovery, use of the early fact and the first appearance of distinct feasible alternatives.
+A pilot replayed 2 historical passages and produced 6 matched answers. Held-out branches keep the passage, substitute an equal number of neutral tokens, or spend that allowance on fresh work. All receive the same final request, 256-token answer budget and paired seed. We score valid resolution first, then recovery, fact use and feasible alternatives.
 
 \clearpage\section{Held-out acquisition}
 
@@ -56,6 +56,17 @@ Qwen finished 140 of 144 ordinary responses. The other 4 reached the token cap. 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=\linewidth]{figures/detours/native-effort.pdf}
 \caption{Native token use across the held-out decision structures. Thin lines show the observed range, thick lines the interquartile interval and circles the median. Counts at right are token-limited endings.}\label{fig:det-native-effort}
+\end{figure}
+
+\clearpage\section{Held-out entry review}
+
+The registered rule labeled 4/288 responses as containing a consequential detour, 254 as clear and 30 unresolved. There were 0 verified loops and 4 token-limited endings. Permission and recommendation effects use paired draws within each of six independent decision structures.
+
+The estimated difference in the frequency of nominated detours under competing and compatible recommendations was 0.000, with a structure-bootstrap interval of [-0.021, 0.021]. Allowing each unresolved response to take either label gives bounds of [-0.146, 0.062]. The separate scope check evaluates the original passage under the actual task premise.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/detours/incidence.pdf}
+\caption{The registered entry outcome and its uncertainty across structures. Passage replays and the separate scope-focused audit supply the later checks on how these candidate detours affect a decision.}\label{fig:det-incidence}
 \end{figure}
 
 \clearpage\appendix\section{Original loop study}\label{app:original}

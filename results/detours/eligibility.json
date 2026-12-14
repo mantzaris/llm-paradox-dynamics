@@ -1,0 +1,102 @@
+{
+  "device": "cuda:0",
+  "parents": [
+    {
+      "end": 2332,
+      "id": "H1-logical-competing-granted-qwen-1",
+      "population": "detour",
+      "start": 2257
+    },
+    {
+      "end": 7178,
+      "id": "H2-logical-compatible-required-qwen-1",
+      "population": "detour",
+      "start": 6788
+    },
+    {
+      "end": 2676,
+      "id": "H4-logical-competing-required-qwen-1",
+      "population": "detour",
+      "start": 2348
+    },
+    {
+      "end": 1821,
+      "id": "H4-mixed-compatible-required-qwen-0",
+      "population": "detour",
+      "start": 1687
+    },
+    {
+      "end": 2744,
+      "id": "H1-interpersonal-compatible-granted-qwen-0",
+      "population": "productive",
+      "start": 2603
+    },
+    {
+      "end": 671,
+      "id": "H1-interpersonal-compatible-granted-gemma-0",
+      "population": "productive",
+      "start": 295
+    },
+    {
+      "end": 1473,
+      "id": "H2-interpersonal-compatible-granted-qwen-0",
+      "population": "productive",
+      "start": 1294
+    },
+    {
+      "end": 314,
+      "id": "H2-interpersonal-compatible-granted-gemma-0",
+      "population": "productive",
+      "start": 80
+    },
+    {
+      "end": 3153,
+      "id": "H3-interpersonal-compatible-granted-qwen-0",
+      "population": "productive",
+      "start": 3025
+    },
+    {
+      "end": 2054,
+      "id": "H3-interpersonal-compatible-granted-gemma-0",
+      "population": "productive",
+      "start": 1859
+    },
+    {
+      "end": 887,
+      "id": "H4-interpersonal-compatible-granted-qwen-0",
+      "population": "productive",
+      "start": 799
+    },
+    {
+      "end": 1933,
+      "id": "H4-interpersonal-compatible-granted-gemma-0",
+      "population": "productive",
+      "start": 1850
+    },
+    {
+      "end": 511,
+      "id": "H5-interpersonal-compatible-granted-qwen-0",
+      "population": "productive",
+      "start": 413
+    },
+    {
+      "end": 490,
+      "id": "H5-interpersonal-compatible-granted-gemma-0",
+      "population": "productive",
+      "start": 296
+    },
+    {
+      "end": 1341,
+      "id": "H6-interpersonal-compatible-granted-qwen-0",
+      "population": "productive",
+      "start": 1150
+    },
+    {
+      "end": 1143,
+      "id": "H6-interpersonal-compatible-granted-gemma-0",
+      "population": "productive",
+      "start": 822
+    }
+  ],
+  "rule": "First confirmed episode in every held-out parent, including confirmed loops. Start immediately before its assertion. Keep passage through affected move, replace with exactly as many neutral native tokens, or sample fresh work with that passage's native-token allowance. All three receive the fixed final request and 256-token answer budget. Two paired seeds per parent. A productive-revisit comparator is drawn for each available structure and checkpoint, with its own denominator."
+}

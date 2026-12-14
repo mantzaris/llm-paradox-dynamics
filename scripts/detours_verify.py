@@ -76,6 +76,9 @@ if __name__=="__main__":
         snap=read("entry-snapshot.json");check(snap["device"]=="cuda:0" and snap["entry"]["counts"]["n"]==288,"Held-out entry snapshot")
         for name,h in snap["inputs"].items():check(sha((OUT/name).read_bytes())==h,"Entry snapshot source "+name)
         if (OUT/"summary.json").exists():check(snap["entry"]==read("summary.json")["entry"],"Final and interim entry estimates differ")
+    if (OUT/"same-move-twins.json.gz").exists() or (OUT/"eligibility.json").exists():
+        from detours_release_checks import paired_design
+        paired_design()
     if (OUT/"summary.json").exists():
         from detours_release_checks import complete,external,remote_history
         complete()

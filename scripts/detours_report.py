@@ -72,6 +72,24 @@ def effort_report():
         text.append(end+f" The median was {s['median']:g} native tokens, with the middle half between {s['p25']:g} and {s['p75']:g}.")
     return [" ".join(text),figure("native-effort","Native token use across the held-out decision structures. Thin lines show the observed range, thick lines the interquartile interval and circles the median. Counts at right are token-limited endings.")]
 
+def nominated_passages(audit):
+    events = [row for row in read("entry-confirmation.json.gz") if row["first"]]
+    if not events:
+        return []
+    checked = {row["parent"]:row for row in audit["items"] if row["source"] == "detour"}
+    paragraphs = [r"\subsection{Every passage selected for a detour intervention}",
+                  "Each entry gives the original task premise, then the full assertion and following move used by the registered rule. The two intervals index characters in the original response. The secondary verdict uses only the prefix through the second interval."]
+    for row in events:
+        event = row["first"]
+        secondary = checked[row["parent"]]
+        verdict = ("The secondary check corroborated this detour." if secondary["corroborated_detour"] else
+                   "The secondary check classified this passage as productive." if secondary["corroborated_progress"] else
+                   "The secondary check left both the detour and productive-return interpretations unsupported.")
+        paragraphs.append(r"\noindent\textbf{"+code(row["parent"])+r".} The cited premise was "+phrase(event["premise"])+
+                          " The response moved from "+evidence(event["statement"],len(event["statement"]["text"]))+" to "+
+                          evidence(event["next"],len(event["next"]["text"]))+". "+verdict)
+    return paragraphs
+
 def compose():
     head,old1,old2,end=historical(previous_manuscript())
     head=head.replace("What survives a reasoning loop?","When a model solves the wrong problem").replace("Conflict, retained context and recovery in two small language models","Conflict, permission and the value of a reasoning detour")
@@ -86,14 +104,16 @@ def compose():
           "Each positive requires the actual task premise, exact model statement and the move it affected. Reviewers see only the text through that move. In the guest-recital example the coordinator could choose either artist. Qwen claimed a waiver was necessary, then identified who could authorize one. In the earlier exhibition task, Gemma returned to the same two artists to establish which provision each award would violate.",
           f"In the fresh scripted validation the scorer detected {count(metrics['detour']['confirmed'],metrics['detour']['n'])} constructed detours and {count(metrics['loop']['loop'],metrics['loop']['n'])} loops. It recognized {count(metrics['productive']['productive'],metrics['productive']['n'])} productive revisits. Among ordinary negatives it called {count(metrics['ordinary']['confirmed'],metrics['ordinary']['n'])} detours and {count(metrics['ordinary']['productive'],metrics['ordinary']['n'])} productive revisits. The final-answer instrument assigned {o['correct']}/{o['n']} correct three-way verdicts and made {o['false_valid']} false-valid calls.",
           figure("calibration","A chronological premise, assertion and next move from a registered prior case. Scripted controls include the same reasoning under opposite permission facts."),
-          f"A native-prefix pilot replayed {len(pilot['cuts'])} genuine historical passages on the assigned GPU. It produced {len(pilot['answers'])} matched answers. The actual study retains each observed passage, replaces it with exactly as many neutral native tokens, or spends the same allowance on fresh work. All branches receive the same final request, 256-token answer budget and paired sampling seed. The primary outcome is valid resolution. Secondary measures trace recovery, use of the early fact and the first appearance of distinct feasible alternatives.",
+          f"A pilot replayed {len(pilot['cuts'])} historical passages and produced {len(pilot['answers'])} matched answers. Held-out branches keep the passage, substitute an equal number of neutral tokens, or spend that allowance on fresh work. All receive the same final request, 256-token answer budget and paired seed. We score valid resolution first, then recovery, fact use and feasible alternatives.",
         ]
         effort=effort_report()
         if effort:front.extend([r"\clearpage\section{Held-out acquisition}",*effort])
         if (DATA/"entry-snapshot.json").exists():
-            c=read("entry-snapshot.json")["entry"]["counts"]
+            entry=read("entry-snapshot.json")["entry"];c=entry["counts"]
+            contrast=next(r for r in entry["effects"] if (r["model"],r["family"],r["contrast"])==("all","all","competing-compatible"))
             front.extend([r"\clearpage\section{Held-out entry review}",
                 f"The registered rule labeled {c['confirmed']}/{c['n']} responses as containing a consequential detour, {c['clear']} as clear and {c['unresolved']} unresolved. There were {c['loops']} verified loops and {c['cap']} token-limited endings. Permission and recommendation effects use paired draws within each of six independent decision structures.",
+                "The estimated difference in the frequency of nominated detours under competing and compatible recommendations was "+num(contrast['estimate'])+", with a structure-bootstrap interval of "+ci(contrast['ci'])+". Allowing each unresolved response to take either label gives bounds of "+ci(contrast['bounds'])+". The separate scope check evaluates the original passage under the actual task premise.",
                 figure("incidence","The registered entry outcome and its uncertainty across structures. Passage replays and the separate scope-focused audit supply the later checks on how these candidate detours affect a decision.")])
         return "\n\n".join([head,*front,old1,old2,end])+"\n"
     S=read("summary.json");entries=S["entry"];base=entries["counts"];B=S["branches"];index=read("case-index.json");reg=read("registration.json")
@@ -172,6 +192,7 @@ def compose():
        [[k.capitalize()]+[s[k+"/"+v] for v in ("detour","productive","ordinary","uncertain")] for k in ("detour","productive")]))
     g=cor["groups"];a(f"A separately registered prefix check corroborated {count(g['detour']['corroborated_detour'],g['detour']['n'])} primary detour cuts and {count(g['productive']['corroborated_progress'],g['productive']['n'])} sampled productive returns. It required agreement on the exact premise and on the next move's consequence. In {g['unscreened']['n']} sampled adjacent windows outside the primary screen from {g['unscreened']['parents']} responses, it found {g['unscreened']['corroborated_detour']} additional detour calls. The sampling unit here is a window, so the rate of missed episodes per response remains unknown.")
     a("This second reading was specified during acquisition after the scripted tests exposed false productive calls and before held-out entry review. It used the same two checkpoints. Each supplied two answers to the same chronological evidence under opposite option orders. Dependence between these readings limits what model agreement can establish.")
+    out.extend(nominated_passages(cor))
     agree=sup["reader_disagreement"]
     a(table("lrrrrrr",["Question","Asked","All four read","Qwen flips","Gemma flips","Families differ$^*$","Any dissent"],
         [[title,z["n"],z["complete"],z["qwen_order"],z["gemma_order"],z["families_forward"],z["any_dissent"]]

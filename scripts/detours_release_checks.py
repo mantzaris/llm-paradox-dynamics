@@ -20,6 +20,49 @@ def quote(raw,mark):
     check(0<=mark["start"]<mark["end"]<=len(raw) and raw[mark["start"]:mark["end"]]==mark["text"],"Quote is not contiguous in its source")
 def canonical(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
 
+def paired_design():
+    reg=read("registration.json")
+    schedule={s["id"]:s for s in reg["schedule"]}
+    labels={r["parent"]:r for r in read("entry-confirmation.json.gz")}
+    eligible={};controls={};gate_examples={}
+    for uid,spec in schedule.items():
+        outcome=labels[uid];first=outcome["first"]
+        if first:
+            eligible[uid]=("detour",first)
+        else:
+            productive=[e for e in outcome["evidence"] if e["label"]=="productive"]
+            if productive:
+                mark=min(productive,key=lambda e:(e["cutoff"],e["statement"]["start"],e["basis"]))
+                key=(reg["tasks"][spec["prompt_sha256"]]["structure"],spec["model"])
+                if key not in controls or uid<controls[key][0]:controls[key]=(uid,mark)
+        gate=first or next((e for e in outcome["evidence"] if e["label"]=="productive" and e["basis"]=="gate"),None)
+        if gate and gate["basis"]=="gate":gate_examples[uid]=gate
+    if (OUT/"same-move-twins.json.gz").exists():
+        swaps=read("same-move-twins.json.gz");texts=read("transcripts.json.gz")
+        check([r["id"] for r in swaps]==list(gate_examples),"Eligibility and ordering of identical-passage permission replays")
+        for r in swaps:
+            uid=r["id"];event=gate_examples[uid];raw=texts[uid]["raw"]
+            task=reg["tasks"][schedule[uid]["prompt_sha256"]]
+            opposite="required" if task["permission"]=="granted" else "granted"
+            twin_id=uid.replace("-"+task["permission"]+"-","-"+opposite+"-")
+            twin=reg["tasks"][schedule[twin_id]["prompt_sha256"]]
+            check(r["original_premise"]==task["premises"]["gate"] and r["counterfactual_premise"]==twin["premises"]["gate"],"Opposite registered permission "+uid)
+            check(task["prompt"].replace(r["original_premise"],r["counterfactual_premise"])==twin["prompt"],"One factual edit "+uid)
+            check(r["source"]==event["label"] and all(r[k]==event[k] for k in ("statement","next","cutoff")),"Same original event "+uid)
+            check(sha(raw[:r["cutoff"]].encode())==r["same_prefix_sha256"],"Same chronological prefix "+uid)
+            ev=r["swapped_evidence"]
+            if ev:
+                check(ev["cutoff"]==r["cutoff"] and ev["statement"]["start"]==r["statement"]["start"] and ev["premise"]==r["counterfactual_premise"],"Counterfactual adjudication "+uid)
+            check(r["swapped"]==(ev["label"] if ev else "ordinary"),"Counterfactual verdict "+uid)
+        print("Verified",len(swaps),"same-passage replays against the opposite registered permission and the unchanged source text")
+    if (OUT/"eligibility.json").exists():
+        eligible.update({uid:("productive",mark) for uid,mark in controls.values()})
+        records=read("eligibility.json")["parents"]
+        expected={uid:(pop,ev["statement"]["start"],ev["cutoff"]) for uid,(pop,ev) in eligible.items()}
+        actual={r["id"]:(r["population"],r["start"],r["end"]) for r in records}
+        check(len(records)==len(expected) and actual==expected,"Registered selection of earliest detours and fixed productive controls")
+        print("Verified all",len(records),"eligible native intervention cuts")
+
 def entry_archive(directory):
     reg=read("registration.json");observed=read("entry-confirmation.json.gz")
     check([x["parent"] for x in observed]==[r["id"] for r in reg["schedule"]],"Registered order of held-out labels")

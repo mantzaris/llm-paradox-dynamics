@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end_unix": 1797290868.6593935,
+  "max_device_bytes": 697303040,
+  "samples": 2,
+  "stage": "entry-snapshot",
+  "start_unix": 1797290868.032277,
+  "status": "completed"
+}

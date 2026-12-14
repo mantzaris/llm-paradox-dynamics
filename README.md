@@ -38,7 +38,7 @@ python scripts/detours_audit.py
 python scripts/detours_supplement.py
 ```
 
-Each command acquires the same device lock. Completed raw shards are reusable after interruption once their hashes verify. The primary review and branch stages retain all confirmed parents. The supplemental audit examines the original cut and sampled adjacent moves outside the lexical screen. Its additional replays have their own archive groups and denominators. `python scripts/detours_verify.py --git . --archive "$STUDY_DATA_ROOT"` checks the registration history, raw study records, native prefix ancestry, and quoted evidence in a released checkout.
+The inference and analysis commands share a device lock. The reader-checkpoint command verifies stored ballot files and their checksums. Completed raw shards are reusable after interruption once their hashes verify. The primary review and branch stages retain all confirmed parents. The supplemental audit examines the original cut and sampled adjacent moves outside the lexical screen. Its additional replays have their own archive groups and denominators. `python scripts/detours_verify.py --git . --archive "$STUDY_DATA_ROOT"` checks the registration history, raw study records, native prefix ancestry, and quoted evidence in a released checkout.
 
 ## Reproduce the original loop study
 
