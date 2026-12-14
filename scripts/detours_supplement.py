@@ -34,6 +34,7 @@ def extra_branches(misses):
                  start_char=left,end_char=right,start_token=a,end_token=b,population="screen miss",before=base,observed=r["raw"][left:right],device=str(DEVICE)))
             cuts[uid]=cut
             segs.extend([segment(uid+"-prefix",uid,"prefix",base,P,"",t),segment(uid+"-passage",uid,"passage",cut["observed"],L,base,t)])
+            segs.append(segment(uid+"-natural-tail",uid,"natural-tail",r["raw"][right:],r["tokens"][b:],r["raw"][:right],t,observed=row))
             for rep in range(SPEC["fork_draws"]):
                 fid=uid+"-fresh-"+str(rep);fresh=restore("extra-fresh",fid)
                 if not fresh:
@@ -105,6 +106,7 @@ def extra_traces(segs):
                 near=raw[left:u["end"]]
                 if not match(CATALOG[st]["asset_regex"],near):label="uncertain"
                 elif label=="key" and not all(match(p,near) for p in MECHANISMS[st]["necessary"]):label="fact"
+            if kind=="repair" and label=="repair" and v.count("repair")<4:label="uncertain"
             if label in (None,"none") and kind!="action":continue
             _,nt,_,_=cut_points(decoder,s["tokens"],raw,u["start"],u["end"])
             obs.append(dict(kind=kind,label=label or "uncertain",votes=v,start=u["start"],end=u["end"],text=u["text"],
@@ -139,11 +141,13 @@ def supplemental_ledger(misses):
             paired.append(trip)
     effects={c:estimate([(v["intact"]["structure"],*compare(v["intact"],v[c],"valid","unresolved","validity")) for v in paired],"extra-"+c) for c in ("neutral","fresh")}
     counts={arm:{k:total(r["arm"]==arm and r["validity"]==k for r in scored) for k in ("valid","invalid","unresolved")} for arm in ("intact","neutral","fresh")}
-    classes={k:[] for k in ("harmful","helpful")}
+    classes={k:[] for k in ("harmful","helpful","self-correction")}
     for trip in paired:
         a,b,f=[trip[k] for k in ("intact","neutral","fresh")];p=[x["validity"] for x in (a,b,f)]
         if p==["invalid","valid","valid"]:classes["harmful"].append(a["id"])
         if p==["valid","invalid","invalid"] or any(i["origin"]=="work" and i["fresh"]=="absent" and i["neutral"]=="absent" for i in a["ideas"]):classes["helpful"].append(a["id"])
+        if a["rep"]==0 and any(o["kind"]=="repair" and o["label"]=="repair" for o in traces[a["parent"]+"-natural-tail"]["observations"]):
+            classes["self-correction"].append(a["id"])
     write("screen-miss-branches.json.gz",dict(parents=parents,cuts=cuts,answers=answers,decisions=decisions,traces=traces,matches=matches,scores=scored,
               fresh=rows("extra-fresh"),effects=effects,counts=counts,case_classes=classes))
     return dict(eligible=len(parents),branches=len(scored),counts=counts,effects=effects,case_classes=classes)
@@ -201,6 +205,28 @@ def structure_yields(outcomes,cuts,corroborated):
         result[k]=dict(eligible=sorted(frame),with_event=sorted(hits),n=len(frame),k=len(hits),zero_upper95=upper)
     return result
 
+def supported_cases(accepted,scores):
+    primary=jsonfile("case-index.json")
+    selected={r["selected"]["parent"] for r in primary.values() if r["selected"]}
+    pairs=[r for r in blob("matched-outcomes.json.gz") if r["parent"] in accepted]
+    traced=blob("trace-evidence.json.gz")
+    pools={"harmful":[],"helpful":[],"self-correction":[],"short-detour":[]}
+    for r in pairs:
+        if r["pattern"]==["invalid","valid","valid"]:pools["harmful"].append(r)
+        if r["pattern"]==["valid","invalid","invalid"] or r["helpful_idea"]:pools["helpful"].append(r)
+        if r["rep"]==0:
+            pools["short-detour"].append(r)
+            if any(x["kind"]=="repair" and x["label"]=="repair" for x in traced[r["parent"]+"-natural-tail"]["observations"]):
+                pools["self-correction"].append(r)
+    index={};book={}
+    for kind,rows_ in pools.items():
+        pick=min(rows_,key=lambda r:(r["structure"],r["parent"],r["rep"])) if rows_ else None
+        index[kind]=dict(pool=len(rows_),selected=pick)
+        if pick and pick["parent"] not in selected and pick["parent"] not in book:
+            book[pick["parent"]]=case_bundle(pick["parent"],scores)
+    write("corroborated-detour-cases.json.gz",book)
+    return index
+
 def reduce():
     audit=blob("corroboration.json.gz");scores=blob("branch-scores.json.gz");cut=blob("passages.json.gz")
     secondary=supplemental_ledger([r for r in audit["items"] if r["source"]=="unscreened" and r["corroborated_detour"]])
@@ -230,9 +256,11 @@ def reduce():
                    spent_less=total(x["spent"]<x["allowance"] for x in v),censored_recovery=total(x["recovery_tokens"] is None for x in v)) for k,v in arm_total.items()}
     timing,origins=timing_and_origins(scores,accepted)
     yields=structure_yields(outcome_labels,cut,accepted)
+    cases=supported_cases(accepted,scores)
     source={name:digest(Path(__file__).with_name(name).read_bytes()) for name in ("detours_audit.py","detours_supplement.py")}
-    write("supplement-summary.json",dict(device=str(DEVICE),source=source,corroborated_parents=len(accepted),corroborated_effects=effects,
-                  matched_recovery=timing,origin_by_fresh=origins,structure_yields=yields,
+    rules={n:digest((OUT/n).read_bytes()) for n in ("case-display-rule.json","corroboration-plan.json")}
+    write("supplement-summary.json",dict(device=str(DEVICE),source=source,rules=rules,corroborated_parents=len(accepted),corroborated_effects=effects,
+                  matched_recovery=timing,origin_by_fresh=origins,structure_yields=yields,corroborated_cases=cases,
                   passage_lengths=durations,effort=effort,endings=endings,productive_exemplar=chosen,extra=secondary))
     prior={x["path"] for x in blob("archive-index.json.gz")};extra=[]
     root=data_root()

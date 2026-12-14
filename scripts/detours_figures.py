@@ -225,7 +225,7 @@ def case(kind):
         qq,n=excerpt(txt,45,175);put(f,x,.451,qq,8.9)
         put(f,x,.321,f"Final answer [{start}, {start+n})",7.6,MUTED)
     rule(f,.045,.285,.903)
-    if kind=="self-correction":
+    if kind.endswith("self-correction"):
         tail=next(x for x in book["traces"] if x["part"]=="natural-tail")
         s=next(x for x in tail["observations"] if x["kind"]=="repair" and x["label"]=="repair")
         qq,n=excerpt(s["text"],98,178);put(f,.046,.253,"Later unprompted repair",9.4,TEAL,weight="bold");put(f,.046,.21,qq,8.5)

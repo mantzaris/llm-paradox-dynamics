@@ -1,0 +1,5 @@
+{
+  "timing": "Added after the first 36 original Qwen targets were checksum-verified and before held-out entry adjudication or passage replay.",
+  "selection": "Keep the registered primary examples. For each originally registered detour case class, record the first qualifying parent and draw in the subset whose original premise and downstream consequence meet the separately specified corroboration check. Preserve both when the nominees differ. Report zero eligible classes; sampled screen misses retain separate examples and denominators.",
+  "repair": "For an extra corroborated screen miss examine the later unprompted original response with the same published repair question and four-vote threshold as a primary parent."
+}

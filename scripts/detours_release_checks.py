@@ -23,6 +23,7 @@ def canonical(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,separator
 def supplemental(cor,reg,texts,primary_cuts,primary_answers):
     study=read("supplement-summary.json");ledger=read("screen-miss-branches.json.gz")
     for path,h in study["source"].items():check(sha((ROOT/"scripts"/path).read_bytes())==h,"Executed supplement source "+path)
+    for path,h in study["rules"].items():check(sha((OUT/path).read_bytes())==h,"Supplemental case rule "+path)
     ids={r["id"] for r in cor["items"] if r["source"]=="unscreened" and r["corroborated_detour"]}
     check(set(ledger["cuts"])==set(ledger["parents"])==ids,"All corroborated screen misses replayed")
     all_ids={f"{uid}-{arm}-{rep}" for uid in ids for arm in ("intact","neutral","fresh") for rep in range(2)}
@@ -31,6 +32,14 @@ def supplemental(cor,reg,texts,primary_cuts,primary_answers):
     check(study["extra"]["case_classes"]==ledger["case_classes"] and all(set(vals)<=all_ids for vals in ledger["case_classes"].values()),"Supplemental case selection")
     supported={r["parent"] for r in cor["items"] if r["source"]=="detour" and r["corroborated_detour"]}
     check(study["corroborated_parents"]==len(supported) and supported<=set(primary_cuts),"Corroborated primary denominator")
+    extra_cases=read("corroborated-detour-cases.json.gz");registered_book=read("selected-cases.json.gz")
+    for cat,row in study["corroborated_cases"].items():
+        picked=row["selected"]
+        if not picked:check(row["pool"]==0,"Absent corroborated class "+cat);continue
+        uid=picked["parent"];check(uid in supported and row["pool"]>0,"Corroborated case "+cat)
+        x=registered_book[uid] if uid in registered_book else extra_cases[uid]
+        check(x["parent"]["raw"]==texts[uid]["raw"] and x["twin"]["raw"]==texts[x["twin"]["id"]]["raw"],"Recoded case transcripts")
+        check(len(x["branches"])==6 and all(b["raw_sha256"]==primary_answers[b["id"]]["raw_sha256"] for b in x["branches"]),"Recoded case branches")
     for m in ("qwen","gemma"):
         effort=read("native-effort-"+m+".json")
         check(effort["device"]=="cuda:0" and effort["all"]["n"]==144 and effort["all"]["eos"]+effort["all"]["cap"]==144,"Native-effort denominator")
@@ -40,7 +49,8 @@ def supplemental(cor,reg,texts,primary_cuts,primary_answers):
         check(r["raw"]==texts[r["id"]]["raw"] and e["premise"] in r["task"]["prompt"],"Screen-miss source")
         check(r["tokens"][:c["end_token"]]==c["prefix_tokens"]+c["passage_tokens"] and c["observed"]==r["raw"][c["start_char"]:c["end_char"]],"Screen-miss cut")
         check(len(c["passage_tokens"])==len(c["neutral_tokens"])==c["end_token"]-c["start_token"],"Length-matched extra passage")
-        segs={uid+"-prefix":("",c["before"]),uid+"-passage":(c["before"],c["observed"])}
+        segs={uid+"-prefix":("",c["before"]),uid+"-passage":(c["before"],c["observed"]),
+              uid+"-natural-tail":(r["raw"][:c["end_char"]],r["raw"][c["end_char"]:])}
         for rep in range(2):
             restored=[ledger["answers"][f"{uid}-{arm}-{rep}"] for arm in ("intact","neutral","fresh")]
             check(len({a["seed"] for a in restored})==1,"Supplementary answer seed")

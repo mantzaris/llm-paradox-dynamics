@@ -20,7 +20,7 @@ STAGES={
     "Primary reduction":("reduce-both-confirmation",["attempts.json.gz","transcripts.json.gz","branch-scores.json.gz",
        "matched-outcomes.json.gz","case-index.json","selected-cases.json.gz","summary.json","archive-index.json.gz"]),
     "Secondary prefix audit":("corroboration",["corroboration-plan.json","corroboration.json.gz"]),
-    "Screen misses and secondary reduction":("supplement",["screen-miss-branches.json.gz","corroborated-case.json.gz",
+    "Screen misses and secondary reduction":("supplement",["screen-miss-branches.json.gz","corroborated-case.json.gz","corroborated-detour-cases.json.gz",
        "supplement-summary.json","supplement-index.json.gz"]),
 }
 
