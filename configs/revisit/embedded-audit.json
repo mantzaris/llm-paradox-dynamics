@@ -1,0 +1,8 @@
+{
+  "timing": "Before any discovery target review was available.",
+  "purpose": "Measure whether the scorer can still localize an explicit short stall within a realistically long emitted trajectory.",
+  "parents": "For each target and family, take the lexicographically first round-one conflict response for its assigned structure: D01 logical, D02 emotional, D03 mixed. Choose the channel with the most clauses. Insert at one third and two thirds of that channel. Use no held-out response.",
+  "positives": "Insert four current selections of the two original people, alternating in direction with varied wording. A hit requires an accepted witness with all four exact injected spans.",
+  "negatives": "At the same locations insert quoted advocates or conditionals, keeping word order and person sequence. An accepted witness wholly inside the block is a false positive. Natural witnesses outside the insertion are recorded separately.",
+  "scope": "24 scorer-only controls from six existing generated parents. They add zero target generations and cannot enter discovery, confirmation, case selection or fork eligibility. The primary gate is fixed; failures limit interpretation of long natural traces."
+}

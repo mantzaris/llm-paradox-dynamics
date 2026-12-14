@@ -8,11 +8,12 @@ def run():
     result=[]
     for model in SPEC["models"]:
         engine = Engine(CONFIG, model)
-        records = sorted((LEGACY/"trials").glob("Z*-truth-"+model+"-truth-*.json.gz"))
+        records = sorted(p.name.removesuffix(".json.gz") for p in (LEGACY/"trials").glob("Z*-truth-"+model+"-truth-*.json.gz"))
+        if not records:
+            records=sorted(k.split("/",1)[1] for k in original_controls() if k.startswith("trials/") and "-truth-"+model+"-truth-" in k)
         if len(records)!=4:
             raise ValueError("Expected four archived truth cases")
-        for p in records:
-            uid=p.name.removesuffix(".json.gz")
+        for uid in records:
             first=old("trials",uid)
             x=generate(engine,"legacy-"+uid,"legacy",first["scenario"]["prompt"],first["seed"],
                        thinking=first["thinking"],budget=SPEC["truth_budget"],messages=first["messages"],

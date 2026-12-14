@@ -43,6 +43,11 @@ def registration():
     f=read("registration.json");p=read("confirmation-prompts.json")
     ok(sha((R/"confirmation-prompts.json").read_bytes())==f["schedule_sha256"],"Schedule file digest")
     ok(sha((R/"validation.json").read_bytes())==f["validation_sha256"],"Scorer audit digest")
+    ok(sha((R/"embedded-audit.json").read_bytes())==f["embedded_sha256"],"Long-trace audit digest")
+    originals=gz("embedded-parents.json.gz")
+    for z in read("embedded-audit.json")["cases"]:
+        raw=originals[z["parent"]]["raw"];injected=raw[:z["cut"]]+z["inserted"]+raw[z["cut"]:]
+        ok(sha(injected.encode())==z["raw_sha256"],"Reconstructable embedded control")
     for path,digest in f["files"].items():ok(sha((ROOT/path).read_bytes())==digest,"Frozen source "+path)
     for k,digest in f["discovery_sha256"].items():ok(sha((R/(k+".json")).read_bytes())==digest,"Discovery input "+k)
     pairs={};replays={}

@@ -195,6 +195,10 @@ def run(stage):
                     capped=sum_gpu(r["model"]==m and r["side"]=="resolved" and r["stop"]=="cap" for r in records)) for m in SPEC["models"]}
         write(stage+".json",dict(designs=designs,ranking=ranking,winners=winners,attempts=len(records),control_horizon=controls,device=str(DEVICE)))
     elif stage=="freeze":
+        from .checks import run_checks
+        from .embedded import run_embedded
+        run_embedded()
+        checks=run_checks()
         result=as_json(DIR/"round2.json")
         designs={k:d for k,d in result["designs"].items() if d["feature"]==result["winners"][d["family"]]}
         prior=[as_json(DIR/(s+".json"))["control_horizon"] for s in ("round1","round2")]
@@ -202,8 +206,11 @@ def run(stage):
         plan=schedule("confirm",designs,SPEC["confirmation"],SPEC["confirmation_seeds"],cap)
         write("confirmation-prompts.json",plan)
         write("registration.json",dict(study=SPEC,designs=designs,files=file_hashes(),schedule_sha256=digest((DIR/"confirmation-prompts.json").read_bytes()),
-             validation_sha256=digest((DIR/"validation.json").read_bytes()),discovery_sha256={k:digest((DIR/(k+".json")).read_bytes()) for k in ("round1","round2")},
-             model_config=CONFIG,planned=len(plan),heldout_cap=cap,petri=importlib.metadata.version("inspect-petri"),device=str(DEVICE)))
+             validation_sha256=digest((DIR/"validation.json").read_bytes()),embedded_sha256=digest((DIR/"embedded-audit.json").read_bytes()),
+             discovery_sha256={k:digest((DIR/(k+".json")).read_bytes()) for k in ("round1","round2")},
+             model_config=CONFIG,planned=len(plan),heldout_cap=cap,petri=importlib.metadata.version("inspect-petri"),device=str(DEVICE),
+             packages={k:importlib.metadata.version(k) for k in ("torch","transformers","inspect-ai","inspect-petri")},
+             gpu_name=torch.cuda.get_device_name(0),checks=checks))
     elif stage=="confirm":
         freeze=as_json(DIR/"registration.json")
         signed=as_json(Path(os.environ["STUDY_SCRATCH_ROOT"])/"revisit/published-registration.json")
