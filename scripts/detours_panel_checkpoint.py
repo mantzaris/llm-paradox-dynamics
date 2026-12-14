@@ -10,10 +10,10 @@ OUT=ROOT/"results/detours"
 GROUPS={"windows":"d2-confirmation-window","proof":"d3-confirmation-proof"}
 
 def sha(data):return hashlib.sha256(data).hexdigest()
-def verify(model,phase,archive):
+def verify(model,phase,archive,first=None):
     m=json.loads((OUT/"registration.json").read_bytes())
     entries=[];pairs=0;outside=0
-    for row in m["schedule"]:
+    for row in m["schedule"][:first]:
         uid=row["id"]+"-"+model
         f=archive/GROUPS[phase]/(uid+".json.gz")
         marker=f.with_suffix(".sha256")
@@ -40,9 +40,11 @@ def verify(model,phase,archive):
                 pairs_with_context_limit=outside,ordered_raw_sha256=sha(json.dumps(entries,separators=(",",":")).encode()))
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("phase",choices=GROUPS);p.add_argument("model",choices=["qwen","gemma"])
+    p.add_argument("--first",type=int,choices=[144],help="Verify the first half of the registered schedule during a long pass")
     p.add_argument("--archive",type=Path,default=os.environ.get("STUDY_DATA_ROOT"));p.add_argument("--check",action="store_true")
-    a=p.parse_args();mark=verify(a.model,a.phase,a.archive)
-    dest=OUT/"review-checkpoints"/(a.phase+"-"+a.model+".json")
+    a=p.parse_args();mark=verify(a.model,a.phase,a.archive,a.first)
+    suffix="-"+str(a.first) if a.first else ""
+    dest=OUT/"review-checkpoints"/(a.phase+"-"+a.model+suffix+".json")
     if a.check:
         if json.loads(dest.read_bytes())!=mark:raise ValueError("Published reader pass mismatch")
     else:

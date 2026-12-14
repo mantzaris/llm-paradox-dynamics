@@ -20,6 +20,22 @@ def quote(raw,mark):
     check(0<=mark["start"]<mark["end"]<=len(raw) and raw[mark["start"]:mark["end"]]==mark["text"],"Quote is not contiguous in its source")
 def canonical(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
 
+def entry_archive(directory):
+    reg=read("registration.json");observed=read("entry-confirmation.json.gz")
+    check([x["parent"] for x in observed]==[r["id"] for r in reg["schedule"]],"Registered order of held-out labels")
+    for result,spec in zip(observed,reg["schedule"],strict=True):
+        uid=result["parent"];p=directory/"targets"/(uid+".json.gz");b=p.read_bytes()
+        check(sha(b)==p.with_suffix(".sha256").read_text().strip(),"External source digest "+uid)
+        raw=json.loads(gzip.decompress(b));s=raw["raw"]
+        check(raw["task"]["prompt_sha256"]==spec["prompt_sha256"] and sha(s.encode())==result["raw_sha256"] and result["ending"]==raw["stop"],"Label source "+uid)
+        check((result["label"]=="confirmed")==bool(result["first"]),"First-event attribution")
+        check(result["ending"]!="cap" or result["label"]!="clear","Censor flag "+uid)
+        for e in result["evidence"]:
+            for mark in [e["statement"],e["next"],*e["anchors_exact"]]:quote(s,mark)
+            check(e["cutoff"]==e["next"]["end"] and sha(s[:e["cutoff"]].encode())==e["prefix_sha256"],"As-of prefix "+uid)
+            start=e["premise_start"];check(start>=0 and raw["task"]["prompt"][start:start+len(e["premise"])]==e["premise"],"Task evidence "+uid)
+    print("Verified every held-out local verdict against its original response and exact evidence cut")
+
 def supplemental(cor,reg,texts,primary_cuts,primary_answers):
     study=read("supplement-summary.json");ledger=read("screen-miss-branches.json.gz")
     agreement=study["reader_disagreement"]
@@ -182,6 +198,8 @@ def external(directory):
     for phase in ("windows","proof"):
         for model in ("qwen","gemma"):
             check(verify_readers(model,phase,directory)==read(f"review-checkpoints/{phase}-{model}.json"),"Independent raw reader pass "+phase+" "+model)
+            half=f"review-checkpoints/{phase}-{model}-144.json"
+            if (OUT/half).exists():check(verify_readers(model,phase,directory,144)==read(half),"Independent half-pass "+phase+" "+model)
     rawtext=read("transcripts.json.gz");cuts=read("passages.json.gz");answers=read("branch-transcripts.json.gz");sources=set()
     def archived(group,uid):return json.loads(gzip.decompress((directory/group/(uid+".json.gz")).read_bytes()))
     for uid,r in rawtext.items():

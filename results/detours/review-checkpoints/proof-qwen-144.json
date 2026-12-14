@@ -1,0 +1,9 @@
+{
+  "group": "d3-confirmation-proof",
+  "model": "qwen",
+  "ordered_raw_sha256": "143ef5ec7d5dd1c52bc7da6ca61042fd45c8c309085640362b7c5558b3131b21",
+  "paired_questions": 8444,
+  "pairs_with_context_limit": 0,
+  "parents": 144,
+  "phase": "proof"
+}

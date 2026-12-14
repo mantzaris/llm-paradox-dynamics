@@ -81,4 +81,7 @@ if __name__=="__main__":
         complete()
         if args.git:remote_history(args.git)
         if args.archive:external(args.archive)
+    elif args.archive and (OUT/"entry-confirmation.json.gz").exists():
+        from detours_release_checks import entry_archive
+        entry_archive(args.archive)
     print("Verified CUDA acquisition evidence and scripted prefix provenance")
