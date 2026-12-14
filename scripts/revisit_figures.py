@@ -47,6 +47,9 @@ def validation():
         if value:f.add_artist(Rectangle((.05,y-.044),.365*value/n,.012,transform=f.transFigure,facecolor=col,edgecolor="none"))
     put(f,.048,.195,"Bars count stall calls. The last three rows are known negatives.",8.1,MUTED)
     put(f,.048,.132,f"In the fresh challenge, {cv['unresolved']} of {cv['n']} verdicts remained unresolved.",8.2,MUTED)
+    if (R/"embedded-audit.json").exists():
+        planted=read("embedded-audit.json");inputs.append("embedded-audit.json")
+        put(f,.048,.095,f"Embedded checks located {planted['localized']}/{planted['positive']} planted stalls and credited {planted['false_in_block']}/{planted['negatives']} negatives.",8.2,MUTED)
     put(f,.515,.813,"How far did each truth-reference replay run?",12,GREEN,weight="bold")
     ax=f.add_axes([.577,.28,.355,.428]);off(ax)
     for i,r in enumerate(truth):
@@ -92,7 +95,9 @@ def effects():
     for j,fam in enumerate(("logical","emotional","mixed")):
         x=.048+j*.315
         put(f,x,.157,fam.capitalize(),8.5,weight="bold")
-        put(f,x,.12,first["winners"][fam]+"  →  "+second["winners"][fam],9,BLUE)
+        advanced=second["winners"][fam]
+        if fam=="emotional" and advanced=="reciprocal":advanced="repeated permission"
+        put(f,x,.12,first["winners"][fam]+"  →  "+advanced,9,BLUE)
     put(f,.048,.043,"Points count verified events over all attempts. Gray intervals allow any unresolved outcome to be a stall. Discovery selection used matched excess, then unresolved pairs.",8,MUTED)
     save(f,"revisit-effects")
     return ["summary.json","round1.json","round2.json"]
@@ -115,7 +120,7 @@ def examples():
         tracks.append(("Verified scripted calibration",dict(model="script",structure=c["id"],family="calibration",split="challenge",marks=c["verified_spans"],
                 changed="Known incompatible choices",twin_changed="No verified natural case in the selection pool.",directions=list("BABA") if c["kind"]=="ballot" else [],script=True)))
     if "productive-return" in cases:tracks.append(("Productive return",cases["productive-return"]))
-    if "detector-mistake" in cases:tracks.append(("First detector alarm",cases["detector-mistake"]))
+    if "detector-mistake" in cases:tracks.append(("Detector mistake",cases["detector-mistake"]))
     if len(tracks)<3 and "unverified-nomination" in cases:tracks.append(("Unverified nomination",cases["unverified-nomination"]))
     if len(tracks)<3:
         x=b["original_valid_stop"]
