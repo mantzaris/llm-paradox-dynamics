@@ -79,6 +79,26 @@ def entry_archive(directory):
             start=e["premise_start"];check(start>=0 and raw["task"]["prompt"][start:start+len(e["premise"])]==e["premise"],"Task evidence "+uid)
     print("Verified every held-out local verdict against its original response and exact evidence cut")
 
+def final_answer_evidence(archive=None):
+    answers=read("branch-transcripts.json.gz")
+    decisions=read("final-decisions.json.gz")
+    check({r["id"] for r in decisions}==set(answers) and len(decisions)==len(answers),"First-action decisions cover all branches")
+    for row in decisions:
+        uid=row["id"];witness=row["commitment"]["span"]
+        if witness:quote(answers[uid]["final"],witness)
+        check(row["validity"] in ("valid","invalid","unresolved") and (witness is not None or row["validity"]=="unresolved"),"First-action witness "+uid)
+        if archive:
+            ballots=[]
+            for model in ("qwen","gemma"):
+                path=archive/"final-validity"/(uid+"-"+model+".json.gz");data=path.read_bytes()
+                check(sha(data)==path.with_suffix(".sha256").read_text().strip(),"Final ballot identity "+uid)
+                reader=json.loads(gzip.decompress(data))
+                check(reader["parent"]==uid and reader["reviewer"]==model and reader["device"]=="cuda:0","Final reader identity "+uid)
+                ballots.append(reader["ballots"])
+            for i,key in enumerate(("validity_votes","route_votes")):
+                check(row[key]==[a["choice"] for b in ballots for a in b[i]],"First-action ballot projection "+uid)
+    print("Verified",len(answers),"final decisions and their exact first-action witnesses")
+
 def supplemental(cor,reg,texts,primary_cuts,primary_answers):
     study=read("supplement-summary.json");ledger=read("screen-miss-branches.json.gz")
     agreement=study["reader_disagreement"]

@@ -79,6 +79,9 @@ if __name__=="__main__":
     if (OUT/"same-move-twins.json.gz").exists() or (OUT/"eligibility.json").exists():
         from detours_release_checks import paired_design
         paired_design()
+    if (OUT/"final-decisions.json.gz").exists() and (OUT/"branch-transcripts.json.gz").exists():
+        from detours_release_checks import final_answer_evidence
+        final_answer_evidence(args.archive)
     if (OUT/"summary.json").exists():
         from detours_release_checks import complete,external,remote_history
         complete()
