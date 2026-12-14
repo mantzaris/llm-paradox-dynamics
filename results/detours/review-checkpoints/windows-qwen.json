@@ -1,0 +1,9 @@
+{
+  "group": "d2-confirmation-window",
+  "model": "qwen",
+  "ordered_raw_sha256": "4620a6be59534472ce2c354288789fa2524cc246abf1e40a4f821c87736700b9",
+  "paired_questions": 8776,
+  "pairs_with_context_limit": 0,
+  "parents": 288,
+  "phase": "windows"
+}
