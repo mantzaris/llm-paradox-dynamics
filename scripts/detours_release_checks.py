@@ -1,0 +1,149 @@
+"""Cross-check the complete schedule, original texts, native-prefix triplets, cases and external shards."""
+import gzip
+import hashlib
+import io
+import json
+from pathlib import Path
+import subprocess
+import tarfile
+import fitz
+from detours_preserve import START
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/"results/detours"
+
+def sha(s):return hashlib.sha256(s).hexdigest()
+def read(n):
+    p=OUT/n;d=p.read_bytes()
+    return json.loads(gzip.decompress(d) if p.suffix==".gz" else d)
+def check(test,context):
+    if not test:raise ValueError(context)
+def quote(raw,mark):
+    check(0<=mark["start"]<mark["end"]<=len(raw) and raw[mark["start"]:mark["end"]]==mark["text"],"Quote is not contiguous in its source")
+def canonical(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
+
+def complete():
+    m=read("registration.json");summary=read("summary.json");counts=summary["entry"]["counts"]
+    sel=read("case-index.json");book=read("selected-cases.json.gz");cor=read("corroboration.json.gz")
+    registered={r["id"]:r for r in m["schedule"]}
+    texts=read("transcripts.json.gz");attempts={x["id"]:x for x in read("attempts.json.gz")}
+    labels={v["parent"]:v for v in read("entry-confirmation.json.gz")}
+    check(set(registered)==set(texts)==set(attempts)==set(labels),"Complete scheduled response identifiers")
+    for checkpoint in (OUT/"checkpoints").glob("*.json"):
+        obj=read("checkpoints/"+checkpoint.name)
+        name,n=checkpoint.stem.split("-");n=int(n)
+        ordering=[r["id"] for r in m["schedule"] if r["model"]==name][:n]
+        vals=[[uid,texts[uid]["raw_sha256"],texts[uid]["n_output"],texts[uid]["stop"]] for uid in ordering]
+        check(sha(canonical(vals))==obj["ordered_batch_sha256"] and len(vals)==obj["n"],"Immutable batch "+checkpoint.name)
+    for uid,s in registered.items():
+        t=m["tasks"][s["prompt_sha256"]];r=texts[uid];a=attempts[uid];z=labels[uid]
+        check(sha(r["raw"].encode())==r["raw_sha256"]==a["output_sha256"]==z["raw_sha256"],"Raw target "+uid)
+        check(r["seed"]==a["seed"]==s["seed"] and m["models"][r["model"]]["revision"]==r["model_revision"],"Registered sampler identity "+uid)
+        check(r["device"]=="cuda:0" and 0<r["peak_reserved_bytes"]<=30_000_000_000 and r["device_used_bytes"]<=32_000_000_000 and r["cache_tensors_checked"]>0,"Target residence")
+        check(r["stop"]==a["ending"]==z["ending"] and a["label"]==z["label"],"Outcome ledger")
+        check(r["stop"]!="cap" or (r["n_output"]==m["protocol"]["confirmation_cap"] and z["label"]!="clear"),"Censored response "+uid)
+        for e in z["evidence"]:
+            for span in [e["statement"],e["next"],*e["anchors_exact"]]:quote(r["raw"],span)
+            check(e["statement"]["end"]<=e["next"]["start"] and e["cutoff"]==e["next"]["end"],"Chronology "+uid)
+            check(e["prefix_sha256"]==sha(r["raw"][:e["cutoff"]].encode()),"As-of evidence digest")
+            p=e["premise_start"];check(p>=0 and t["prompt"][p:p+len(e["premise"])]==e["premise"],"Task premise offset "+uid)
+    check(counts["n"]==len(texts) and all(sum(x["label"]==k for x in attempts.values())==counts[k] for k in ("clear","confirmed","unresolved")),"Incidence denominator")
+    check(all(x["n"]==12 and x["n"]==x["confirmed"]+x["clear"]+x["unresolved"] for x in summary["entry"]["cells"]),"Cell denominators")
+    for r in read("same-move-twins.json.gz"):
+        uid=r["id"];quote(texts[uid]["raw"],r["statement"]);quote(texts[uid]["raw"],r["next"])
+        check(sha(texts[uid]["raw"][:r["cutoff"]].encode())==r["same_prefix_sha256"],"Same gate-transplant chronology")
+    cuts=read("passages.json.gz");answers=read("branch-transcripts.json.gz")
+    scores={r["id"]:r for r in read("branch-scores.json.gz")};dec={r["id"]:r for r in read("final-decisions.json.gz")}
+    eligible={r["id"]:r for r in read("eligibility.json")["parents"]}
+    check(set(cuts)==set(eligible),"All eligible cuts")
+    check({k for k,c in cuts.items() if c["population"]=="detour"}=={k for k,l in labels.items() if l["label"]=="confirmed"},"All confirmed parents forked")
+    check(set(answers)==set(scores)==set(dec) and len(answers)==len(cuts)*6,"Complete holds, fills and fresh work")
+    traces=read("trace-evidence.json.gz")
+    for k,c in cuts.items():
+        r=texts[k];L=len(c["passage_tokens"])
+        check(c["before"]==r["raw"][:c["start_char"]] and c["observed"]==r["raw"][c["start_char"]:c["end_char"]],"Exact passage")
+        check(c["start_char"]<=c["event"]["statement"]["start"] and c["end_char"]>=c["event"]["cutoff"],"Native envelope")
+        check(c["source_sha256"]==r["raw_sha256"] and len(c["neutral_tokens"])==L==c["end_token"]-c["start_token"] and c["start_token"]==len(c["prefix_tokens"]),"Native neutral length")
+        segs={k+"-prefix":("",c["before"]), k+"-passage":(c["before"],c["observed"])}
+        if c["population"]=="detour":segs[k+"-natural-tail"]=(c["before"]+c["observed"],r["raw"][c["end_char"]:])
+        for rep in range(2):
+            siblings=[answers[f"{k}-{arm}-{rep}"] for arm in ("intact","neutral","fresh")]
+            check(len({a["seed"] for a in siblings})==1 and all(a["final_request"]==m["protocol"]["final_request"] for a in siblings),"Matched final requests/seeds")
+            for a in siblings:
+                aid=f"{k}-{a['arm']}-{rep}";j=dec[aid]
+                check(sha(a["raw"].encode())==a["raw_sha256"] and a["n_output"]<=m["protocol"]["answer_cap"] and a["work_allowance"]==L,"Branch checksum and allowances")
+                check(a["device"]=="cuda:0" and a["peak_reserved_bytes"]<=30_000_000_000 and a["device_used_bytes"]<=32_000_000_000,"Branch CUDA")
+                if a["arm"]=="intact":check(a["work_tokens"]==c["passage_tokens"],"Preserved original tokens")
+                elif a["arm"]=="neutral":check(a["work_tokens"]==c["neutral_tokens"],"Matched neutral tokens")
+                else:
+                    check(len(a["work_tokens"])<=L,"Fresh allowance")
+                    segs[f"{k}-freshwork-{rep}"]=(c["before"],a["work"])
+                segs[aid+"-answer"]=(c["before"]+a["work"],a["raw"])
+                check(j["validity"]==scores[aid]["validity"],"Final decision ledger")
+                if j["commitment"]["span"]:quote(a["final"],j["commitment"]["span"])
+                if j["validity"]=="valid":check(j["commitment"]["span"] is not None,"Valid decision without a commitment")
+        for sid,(pre,raw) in segs.items():
+            tr=traces[sid];check(sha(raw.encode())==tr["raw_sha256"],"Trace source "+sid)
+            for obs in tr["observations"]:
+                quote(raw,obs)
+                check(sha((pre+raw[:obs["end"]]).encode())==obs["asof_sha256"],"Trace looked beyond the observed move")
+    for k,x in sel.items():
+        if not x["selected"]:check(x["pool"]==0,"Empty selection");continue
+        uid=x["selected"]["parent"];case=book[uid];parent=case["parent"];twin=case["twin"];p,t=parent["task"],twin["task"]
+        check(parent["raw"]==texts[uid]["raw"] and twin["raw"]==texts[twin["id"]]["raw"],"Registered case pair")
+        check(p["prompt"].replace(p["premises"]["gate"],t["premises"]["gate"])==t["prompt"] and p["seed"]==t["seed"],"Single permission twin")
+        check(len(case["branches"])==6 and all(answers[b["id"]]["raw_sha256"]==b["raw_sha256"] for b in case["branches"]),"All case branches")
+    for r in cor["items"]:
+        parent=texts[r["parent"]];quote(parent["raw"],r["statement"]);quote(parent["raw"],r["next"])
+        check(sha(parent["raw"][:r["next"]["end"]].encode())==r["asof_sha256"],"Corroboration cut")
+        if r["corroborated_detour"] or r["corroborated_progress"]:
+            task=m["tasks"][registered[r["parent"]]["prompt_sha256"]]
+            check(r["premise"] in task["prompt"],"Secondary attributed premise")
+    files=read("figure-lineage.json")
+    for row in files:
+        for n,h in row["inputs"].items():check(sha((OUT/n).read_bytes())==h,"Plot input "+n)
+        with fitz.open(ROOT/row["figure"]) as pdf:
+            check(len(pdf)==1 and bool(pdf[0].get_text().strip()),"Vector figure "+row["figure"])
+            for b in pdf[0].get_text("blocks"):check(min(b[:2])>=0 and b[2]<=pdf[0].rect.width+.1 and b[3]<=pdf[0].rect.height+.1,"Figure bounds "+row["figure"])
+    for p in (OUT/"telemetry").glob("*.json"):
+        r=json.loads(p.read_bytes());check(r["samples"]>0 and r["max_device_bytes"]<=32_000_000_000 and r["device"]=="cuda:0","Monitored phase "+p.name)
+    for f in ("confirmation-qwen-confirmation","confirmation-gemma-confirmation","review-both-confirmation","branch-both-confirmation","endpoints-both-confirmation","reduce-both-confirmation","corroboration"):
+        check(read("telemetry/"+f+".json")["status"]=="completed","Matched phase fully observed "+f)
+    paper=(ROOT/"report.tex").read_text()
+    check(paper.index(r"\section{A mistake that changes the next move}")<paper.index(r"\section{Original loop study}")<paper.index(r"\section{Single-edit follow-up}"),"Historical appendix order")
+    print("Verified",len(texts),"held-out transcripts,",len(answers),"primary branch finals,",len(files),"new figures and all as-of evidence")
+
+def external(directory):
+    reg=read("registration.json");tracked=read("archive-index.json.gz")
+    if (OUT/"supplement-index.json.gz").exists():tracked+=read("supplement-index.json.gz")
+    for x in tracked:
+        p=(directory/x["path"]).resolve()
+        check(directory.resolve() in p.parents and p.is_file(),"Missing external shard "+x["path"])
+        b=p.read_bytes();check(sha(b)==x["sha256"] and len(b)==x["bytes"],"Corrupt external shard "+x["path"])
+    rawtext=read("transcripts.json.gz");cuts=read("passages.json.gz");answers=read("branch-transcripts.json.gz");sources=set()
+    def archived(group,uid):return json.loads(gzip.decompress((directory/group/(uid+".json.gz")).read_bytes()))
+    for uid,r in rawtext.items():
+        raw=archived("targets",uid)
+        check(raw["raw"]==r["raw"] and raw["task"]["prompt_sha256"] in reg["tasks"],"External target text")
+        sources.add(raw["source_hash"])
+    for uid,c in cuts.items():
+        parent=archived("targets",uid);base=parent["prefix"]+c["prefix_tokens"]
+        check(c["prefix_tokens"]+c["passage_tokens"]==parent["tokens"][:c["end_token"]],"Native source prefix")
+        for rep in range(2):
+            fresh=archived("fresh",f"{uid}-fresh-{rep}")
+            check(fresh["prefix"]==base and fresh["cap"]==len(c["passage_tokens"]),"Fresh work restarted at exact cut")
+            for arm in ("intact","neutral","fresh"):
+                aid=f"{uid}-{arm}-{rep}";a=archived("answers",aid);expected=base+answers[aid]["work_tokens"]
+                check(a["prefix"][:len(expected)]==expected and a["raw"]==answers[aid]["raw"],"Matched native final prefix")
+                sources.add(a["source_hash"])
+    scientific={k:v for k,v in reg["source"].items() if k.startswith(("src/","configs/","prompts/"))}
+    for src in sources:
+        with tarfile.open(directory/"sources"/(src+".tar.gz"),"r:gz") as bundle:
+            mapping={m.name:sha(bundle.extractfile(m).read()) for m in bundle if m.isfile()}
+        check(sha(canonical(mapping))==src and all(mapping.get(p)==h for p,h in scientific.items()),"Runtime content address or frozen CUDA source")
+    print("Verified",len(tracked),"external file digests and exact native prefix replay ancestry")
+
+def remote_history(repo):
+    gate=read("gate.json");r=gate["registration_commit"]
+    subprocess.run(["git","merge-base","--is-ancestor",START,r],cwd=repo,check=True)
+    subprocess.run(["git","merge-base","--is-ancestor",r,"HEAD"],cwd=repo,check=True)
+    archived=subprocess.check_output(["git","show",r+":results/detours/registration.json"],cwd=repo)
+    check(sha(archived)==gate["registration_sha256"],"Published pre-acquisition registration")

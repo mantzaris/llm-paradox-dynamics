@@ -54,8 +54,14 @@ def registered():
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--git",type=Path)
+    p.add_argument("--archive",type=Path)
     args=p.parse_args()
     print("Verified",preserve(args.git),"historical artifacts")
     development()
     if (OUT/"registration.json").exists():registered()
+    if (OUT/"summary.json").exists():
+        from detours_release_checks import complete,external,remote_history
+        complete()
+        if args.git:remote_history(args.git)
+        if args.archive:external(args.archive)
     print("Verified CUDA acquisition evidence and scripted prefix provenance")
