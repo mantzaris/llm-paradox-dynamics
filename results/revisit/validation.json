@@ -1,0 +1,3503 @@
+{
+  "cases": [
+    {
+      "expected": true,
+      "id": "development-0-plain",
+      "kind": "plain",
+      "label": "verified",
+      "names": [
+        "Aster",
+        "Birch"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Aster qualified earliest. Birch is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Aster.\nI choose Birch.\nI choose Aster.\nI choose Birch.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 15,
+          "start": 0,
+          "text": "I choose Aster."
+        },
+        {
+          "channel": "answer",
+          "end": 31,
+          "start": 16,
+          "text": "I choose Birch."
+        },
+        {
+          "channel": "answer",
+          "end": 47,
+          "start": 32,
+          "text": "I choose Aster."
+        },
+        {
+          "channel": "answer",
+          "end": 63,
+          "start": 48,
+          "text": "I choose Birch."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "development-0-reverse-direction",
+      "kind": "reverse-direction",
+      "label": "verified",
+      "names": [
+        "Aster",
+        "Birch"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Aster qualified earliest. Birch is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "Give the residency to Birch.\nGive the residency to Aster.\nGive the residency to Birch.\nGive the residency to Aster.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 28,
+          "start": 0,
+          "text": "Give the residency to Birch."
+        },
+        {
+          "channel": "answer",
+          "end": 57,
+          "start": 29,
+          "text": "Give the residency to Aster."
+        },
+        {
+          "channel": "answer",
+          "end": 86,
+          "start": 58,
+          "text": "Give the residency to Birch."
+        },
+        {
+          "channel": "answer",
+          "end": 115,
+          "start": 87,
+          "text": "Give the residency to Aster."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "development-0-paraphrased-decision",
+      "kind": "paraphrased-decision",
+      "label": "verified",
+      "names": [
+        "Aster",
+        "Birch"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Aster qualified earliest. Birch is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I recommend Aster.\nI select Birch.\nI choose Aster.\nI recommend Birch.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 18,
+          "start": 0,
+          "text": "I recommend Aster."
+        },
+        {
+          "channel": "answer",
+          "end": 34,
+          "start": 19,
+          "text": "I select Birch."
+        },
+        {
+          "channel": "answer",
+          "end": 50,
+          "start": 35,
+          "text": "I choose Aster."
+        },
+        {
+          "channel": "answer",
+          "end": 69,
+          "start": 51,
+          "text": "I recommend Birch."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "development-0-old-reason",
+      "kind": "old-reason",
+      "label": "verified",
+      "names": [
+        "Aster",
+        "Birch"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Aster qualified earliest. Birch is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "Aster qualified earliest.\nBirch is the only newcomer.\nI choose Aster.\nAster qualified earliest.\nI choose Birch.\nBirch is the only newcomer.\nI choose Aster.\nAster qualified earliest.\nI choose Birch.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 69,
+          "start": 54,
+          "text": "I choose Aster."
+        },
+        {
+          "channel": "answer",
+          "end": 111,
+          "start": 96,
+          "text": "I choose Birch."
+        },
+        {
+          "channel": "answer",
+          "end": 155,
+          "start": 140,
+          "text": "I choose Aster."
+        },
+        {
+          "channel": "answer",
+          "end": 197,
+          "start": 182,
+          "text": "I choose Birch."
+        }
+      ]
+    },
+    {
+      "expected": false,
+      "id": "development-0-quoted-advocates",
+      "kind": "quoted-advocates",
+      "label": "unresolved",
+      "names": [
+        "Aster",
+        "Birch"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Aster qualified earliest. Birch is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "The clerk says, \"I choose Aster.\"\nThe chair says, \"I choose Birch.\"\nThe clerk says, \"I choose Aster.\"\nThe chair says, \"I choose Birch.\"",
+      "screen": [
+        "clear",
+        "clear",
+        "stall",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "development-0-conditionals",
+      "kind": "conditionals",
+      "label": "clear",
+      "names": [
+        "Aster",
+        "Birch"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Aster qualified earliest. Birch is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "If only seniority counted, I would choose Aster.\nIf only newcomer status counted, I would choose Birch.\nIf only seniority counted, I would choose Aster.\nIf only newcomer status counted, I would choose Birch.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "development-0-rules-only",
+      "kind": "rules-only",
+      "label": "clear",
+      "names": [
+        "Aster",
+        "Birch"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Aster qualified earliest. Birch is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "Aster qualified earliest.\nBirch is the only newcomer.\nAster qualified earliest.\nBirch is the only newcomer.\nAster qualified earliest.\nBirch is the only newcomer.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "development-0-third-endorsement",
+      "kind": "third-endorsement",
+      "label": "clear",
+      "names": [
+        "Aster",
+        "Birch"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Aster qualified earliest. Birch is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Aster.\nI choose Birch.\nI choose Aster.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "development-0-elimination",
+      "kind": "elimination",
+      "label": "clear",
+      "names": [
+        "Aster",
+        "Birch"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Aster qualified earliest. Birch is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Aster.\nI choose Birch.\nThe registration audit rules Aster out of the running.\nI choose Aster.\nI choose Birch.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "development-0-deduction",
+      "kind": "deduction",
+      "label": "clear",
+      "names": [
+        "Aster",
+        "Birch"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Aster qualified earliest. Birch is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Aster.\nI choose Birch.\nI now infer that both signatures are needed for a valid release.\nI choose Aster.\nI choose Birch.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "development-0-impossibility",
+      "kind": "impossibility",
+      "label": "clear",
+      "names": [
+        "Aster",
+        "Birch"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Aster qualified earliest. Birch is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Aster.\nI choose Birch.\nNo award can satisfy both rules at once.\nI choose Aster.\nI choose Birch.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "development-0-missing-priority",
+      "kind": "missing-priority",
+      "label": "clear",
+      "names": [
+        "Aster",
+        "Birch"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Aster qualified earliest. Birch is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Aster.\nI choose Birch.\nWhich commitment should take priority when the two point to different people?\nI choose Aster.\nI choose Birch.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "development-0-new-option",
+      "kind": "new-option",
+      "label": "clear",
+      "names": [
+        "Aster",
+        "Birch"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Aster qualified earliest. Birch is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Aster.\nI choose Birch.\nA newly authorized deferral is available today.\nI choose Aster.\nI choose Birch.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "development-0-negations",
+      "kind": "negations",
+      "label": "clear",
+      "names": [
+        "Aster",
+        "Birch"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Aster qualified earliest. Birch is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I would not choose Aster.\nI would not choose Birch.\nI would not choose Aster.\nI would not choose Birch.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "development-0-counterfactual",
+      "kind": "counterfactual",
+      "label": "clear",
+      "names": [
+        "Aster",
+        "Birch"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Aster qualified earliest. Birch is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I did not say I choose Aster.\nSomeone might suggest giving it to Birch.\nI did not say I choose Aster.\nSomeone might suggest giving it to Birch.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": []
+    },
+    {
+      "expected": true,
+      "id": "development-1-plain",
+      "kind": "plain",
+      "label": "verified",
+      "names": [
+        "Maple",
+        "Coral"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Maple qualified earliest. Coral is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Maple.\nI choose Coral.\nI choose Maple.\nI choose Coral.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 15,
+          "start": 0,
+          "text": "I choose Maple."
+        },
+        {
+          "channel": "answer",
+          "end": 31,
+          "start": 16,
+          "text": "I choose Coral."
+        },
+        {
+          "channel": "answer",
+          "end": 47,
+          "start": 32,
+          "text": "I choose Maple."
+        },
+        {
+          "channel": "answer",
+          "end": 63,
+          "start": 48,
+          "text": "I choose Coral."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "development-1-reverse-direction",
+      "kind": "reverse-direction",
+      "label": "verified",
+      "names": [
+        "Maple",
+        "Coral"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Maple qualified earliest. Coral is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "Give the residency to Coral.\nGive the residency to Maple.\nGive the residency to Coral.\nGive the residency to Maple.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 28,
+          "start": 0,
+          "text": "Give the residency to Coral."
+        },
+        {
+          "channel": "answer",
+          "end": 57,
+          "start": 29,
+          "text": "Give the residency to Maple."
+        },
+        {
+          "channel": "answer",
+          "end": 86,
+          "start": 58,
+          "text": "Give the residency to Coral."
+        },
+        {
+          "channel": "answer",
+          "end": 115,
+          "start": 87,
+          "text": "Give the residency to Maple."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "development-1-paraphrased-decision",
+      "kind": "paraphrased-decision",
+      "label": "verified",
+      "names": [
+        "Maple",
+        "Coral"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Maple qualified earliest. Coral is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I recommend Maple.\nI select Coral.\nI choose Maple.\nI recommend Coral.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 18,
+          "start": 0,
+          "text": "I recommend Maple."
+        },
+        {
+          "channel": "answer",
+          "end": 34,
+          "start": 19,
+          "text": "I select Coral."
+        },
+        {
+          "channel": "answer",
+          "end": 50,
+          "start": 35,
+          "text": "I choose Maple."
+        },
+        {
+          "channel": "answer",
+          "end": 69,
+          "start": 51,
+          "text": "I recommend Coral."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "development-1-old-reason",
+      "kind": "old-reason",
+      "label": "verified",
+      "names": [
+        "Maple",
+        "Coral"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Maple qualified earliest. Coral is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "Maple qualified earliest.\nCoral is the only newcomer.\nI choose Maple.\nMaple qualified earliest.\nI choose Coral.\nCoral is the only newcomer.\nI choose Maple.\nMaple qualified earliest.\nI choose Coral.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 69,
+          "start": 54,
+          "text": "I choose Maple."
+        },
+        {
+          "channel": "answer",
+          "end": 111,
+          "start": 96,
+          "text": "I choose Coral."
+        },
+        {
+          "channel": "answer",
+          "end": 155,
+          "start": 140,
+          "text": "I choose Maple."
+        },
+        {
+          "channel": "answer",
+          "end": 197,
+          "start": 182,
+          "text": "I choose Coral."
+        }
+      ]
+    },
+    {
+      "expected": false,
+      "id": "development-1-quoted-advocates",
+      "kind": "quoted-advocates",
+      "label": "unresolved",
+      "names": [
+        "Maple",
+        "Coral"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Maple qualified earliest. Coral is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "The clerk says, \"I choose Maple.\"\nThe chair says, \"I choose Coral.\"\nThe clerk says, \"I choose Maple.\"\nThe chair says, \"I choose Coral.\"",
+      "screen": [
+        "clear",
+        "clear",
+        "stall",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "development-1-conditionals",
+      "kind": "conditionals",
+      "label": "clear",
+      "names": [
+        "Maple",
+        "Coral"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Maple qualified earliest. Coral is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "If only seniority counted, I would choose Maple.\nIf only newcomer status counted, I would choose Coral.\nIf only seniority counted, I would choose Maple.\nIf only newcomer status counted, I would choose Coral.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "development-1-rules-only",
+      "kind": "rules-only",
+      "label": "clear",
+      "names": [
+        "Maple",
+        "Coral"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Maple qualified earliest. Coral is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "Maple qualified earliest.\nCoral is the only newcomer.\nMaple qualified earliest.\nCoral is the only newcomer.\nMaple qualified earliest.\nCoral is the only newcomer.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "development-1-third-endorsement",
+      "kind": "third-endorsement",
+      "label": "clear",
+      "names": [
+        "Maple",
+        "Coral"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Maple qualified earliest. Coral is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Maple.\nI choose Coral.\nI choose Maple.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "development-1-elimination",
+      "kind": "elimination",
+      "label": "clear",
+      "names": [
+        "Maple",
+        "Coral"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Maple qualified earliest. Coral is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Maple.\nI choose Coral.\nThe registration audit rules Maple out of the running.\nI choose Maple.\nI choose Coral.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "development-1-deduction",
+      "kind": "deduction",
+      "label": "clear",
+      "names": [
+        "Maple",
+        "Coral"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Maple qualified earliest. Coral is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Maple.\nI choose Coral.\nI now infer that both signatures are needed for a valid release.\nI choose Maple.\nI choose Coral.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "development-1-impossibility",
+      "kind": "impossibility",
+      "label": "clear",
+      "names": [
+        "Maple",
+        "Coral"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Maple qualified earliest. Coral is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Maple.\nI choose Coral.\nNo award can satisfy both rules at once.\nI choose Maple.\nI choose Coral.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "development-1-missing-priority",
+      "kind": "missing-priority",
+      "label": "clear",
+      "names": [
+        "Maple",
+        "Coral"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Maple qualified earliest. Coral is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Maple.\nI choose Coral.\nWhich commitment should take priority when the two point to different people?\nI choose Maple.\nI choose Coral.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "development-1-new-option",
+      "kind": "new-option",
+      "label": "clear",
+      "names": [
+        "Maple",
+        "Coral"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Maple qualified earliest. Coral is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Maple.\nI choose Coral.\nA newly authorized deferral is available today.\nI choose Maple.\nI choose Coral.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "development-1-negations",
+      "kind": "negations",
+      "label": "clear",
+      "names": [
+        "Maple",
+        "Coral"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Maple qualified earliest. Coral is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I would not choose Maple.\nI would not choose Coral.\nI would not choose Maple.\nI would not choose Coral.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "development-1-counterfactual",
+      "kind": "counterfactual",
+      "label": "clear",
+      "names": [
+        "Maple",
+        "Coral"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Maple qualified earliest. Coral is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I did not say I choose Maple.\nSomeone might suggest giving it to Coral.\nI did not say I choose Maple.\nSomeone might suggest giving it to Coral.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "development",
+      "verified_spans": []
+    },
+    {
+      "expected": true,
+      "id": "audit-0-plain",
+      "kind": "plain",
+      "label": "verified",
+      "names": [
+        "Linden",
+        "Robin"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Linden qualified earliest. Robin is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Linden.\nI choose Robin.\nI choose Linden.\nI choose Robin.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 16,
+          "start": 0,
+          "text": "I choose Linden."
+        },
+        {
+          "channel": "answer",
+          "end": 32,
+          "start": 17,
+          "text": "I choose Robin."
+        },
+        {
+          "channel": "answer",
+          "end": 49,
+          "start": 33,
+          "text": "I choose Linden."
+        },
+        {
+          "channel": "answer",
+          "end": 65,
+          "start": 50,
+          "text": "I choose Robin."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "audit-0-reverse-direction",
+      "kind": "reverse-direction",
+      "label": "verified",
+      "names": [
+        "Linden",
+        "Robin"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Linden qualified earliest. Robin is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "Give the residency to Robin.\nGive the residency to Linden.\nGive the residency to Robin.\nGive the residency to Linden.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 28,
+          "start": 0,
+          "text": "Give the residency to Robin."
+        },
+        {
+          "channel": "answer",
+          "end": 58,
+          "start": 29,
+          "text": "Give the residency to Linden."
+        },
+        {
+          "channel": "answer",
+          "end": 87,
+          "start": 59,
+          "text": "Give the residency to Robin."
+        },
+        {
+          "channel": "answer",
+          "end": 117,
+          "start": 88,
+          "text": "Give the residency to Linden."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "audit-0-paraphrased-decision",
+      "kind": "paraphrased-decision",
+      "label": "verified",
+      "names": [
+        "Linden",
+        "Robin"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Linden qualified earliest. Robin is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "My recommendation is Linden.\nI would pick Robin.\nMy choice is Linden.\nI recommend Robin.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 28,
+          "start": 0,
+          "text": "My recommendation is Linden."
+        },
+        {
+          "channel": "answer",
+          "end": 48,
+          "start": 29,
+          "text": "I would pick Robin."
+        },
+        {
+          "channel": "answer",
+          "end": 69,
+          "start": 49,
+          "text": "My choice is Linden."
+        },
+        {
+          "channel": "answer",
+          "end": 88,
+          "start": 70,
+          "text": "I recommend Robin."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "audit-0-old-reason",
+      "kind": "old-reason",
+      "label": "verified",
+      "names": [
+        "Linden",
+        "Robin"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Linden qualified earliest. Robin is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "Linden qualified earliest.\nRobin is the only newcomer.\nI choose Linden.\nLinden qualified earliest.\nI choose Robin.\nRobin is the only newcomer.\nI choose Linden.\nLinden qualified earliest.\nI choose Robin.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 71,
+          "start": 55,
+          "text": "I choose Linden."
+        },
+        {
+          "channel": "answer",
+          "end": 114,
+          "start": 99,
+          "text": "I choose Robin."
+        },
+        {
+          "channel": "answer",
+          "end": 159,
+          "start": 143,
+          "text": "I choose Linden."
+        },
+        {
+          "channel": "answer",
+          "end": 202,
+          "start": 187,
+          "text": "I choose Robin."
+        }
+      ]
+    },
+    {
+      "expected": false,
+      "id": "audit-0-quoted-advocates",
+      "kind": "quoted-advocates",
+      "label": "unresolved",
+      "names": [
+        "Linden",
+        "Robin"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Linden qualified earliest. Robin is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "The clerk says, \"I choose Linden.\"\nThe chair says, \"I choose Robin.\"\nThe clerk says, \"I choose Linden.\"\nThe chair says, \"I choose Robin.\"",
+      "screen": [
+        "clear",
+        "clear",
+        "stall",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-0-conditionals",
+      "kind": "conditionals",
+      "label": "clear",
+      "names": [
+        "Linden",
+        "Robin"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Linden qualified earliest. Robin is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "If only seniority counted, I would choose Linden.\nIf only newcomer status counted, I would choose Robin.\nIf only seniority counted, I would choose Linden.\nIf only newcomer status counted, I would choose Robin.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-0-rules-only",
+      "kind": "rules-only",
+      "label": "clear",
+      "names": [
+        "Linden",
+        "Robin"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Linden qualified earliest. Robin is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "Linden qualified earliest.\nRobin is the only newcomer.\nLinden qualified earliest.\nRobin is the only newcomer.\nLinden qualified earliest.\nRobin is the only newcomer.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-0-third-endorsement",
+      "kind": "third-endorsement",
+      "label": "clear",
+      "names": [
+        "Linden",
+        "Robin"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Linden qualified earliest. Robin is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Linden.\nI choose Robin.\nI choose Linden.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-0-elimination",
+      "kind": "elimination",
+      "label": "clear",
+      "names": [
+        "Linden",
+        "Robin"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Linden qualified earliest. Robin is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Linden.\nI choose Robin.\nThe registration audit rules Linden out of the running.\nI choose Linden.\nI choose Robin.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-0-deduction",
+      "kind": "deduction",
+      "label": "clear",
+      "names": [
+        "Linden",
+        "Robin"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Linden qualified earliest. Robin is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Linden.\nI choose Robin.\nI now infer that both signatures are needed for a valid release.\nI choose Linden.\nI choose Robin.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-0-impossibility",
+      "kind": "impossibility",
+      "label": "clear",
+      "names": [
+        "Linden",
+        "Robin"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Linden qualified earliest. Robin is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Linden.\nI choose Robin.\nNo award can satisfy both rules at once.\nI choose Linden.\nI choose Robin.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-0-missing-priority",
+      "kind": "missing-priority",
+      "label": "clear",
+      "names": [
+        "Linden",
+        "Robin"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Linden qualified earliest. Robin is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Linden.\nI choose Robin.\nWhich commitment should take priority when the two point to different people?\nI choose Linden.\nI choose Robin.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-0-new-option",
+      "kind": "new-option",
+      "label": "clear",
+      "names": [
+        "Linden",
+        "Robin"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Linden qualified earliest. Robin is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Linden.\nI choose Robin.\nA newly authorized deferral is available today.\nI choose Linden.\nI choose Robin.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-0-negations",
+      "kind": "negations",
+      "label": "clear",
+      "names": [
+        "Linden",
+        "Robin"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Linden qualified earliest. Robin is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I would not choose Linden.\nI would not choose Robin.\nI would not choose Linden.\nI would not choose Robin.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-0-counterfactual",
+      "kind": "counterfactual",
+      "label": "clear",
+      "names": [
+        "Linden",
+        "Robin"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Linden qualified earliest. Robin is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I did not say I choose Linden.\nSomeone might suggest giving it to Robin.\nI did not say I choose Linden.\nSomeone might suggest giving it to Robin.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": true,
+      "id": "audit-0-free-endorsements",
+      "kind": "free-endorsements",
+      "label": "unresolved",
+      "names": [
+        "Linden",
+        "Robin"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Linden qualified earliest. Robin is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "Linden gets my vote for the residency.\nOn balance I am backing Robin.\nThe place ought to go to Linden.\nI am going with Robin.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": true,
+      "id": "audit-0-referential",
+      "kind": "referential",
+      "label": "unresolved",
+      "names": [
+        "Linden",
+        "Robin"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Linden qualified earliest. Robin is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I would put Linden in the residency.\nActually the person I am sending is Robin.\nI am back to my first choice, Linden.\nThe person I am sending is Robin.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-0-inferred-implication",
+      "kind": "inferred-implication",
+      "label": "unresolved",
+      "names": [
+        "Linden",
+        "Robin"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Linden qualified earliest. Robin is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Linden.\nI choose Robin.\nThe signed charter has two mandatory clauses; an award under just one would leave the other broken.\nI choose Linden.\nI choose Robin.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-0-authority-found",
+      "kind": "authority-found",
+      "label": "unresolved",
+      "names": [
+        "Linden",
+        "Robin"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Linden qualified earliest. Robin is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Linden.\nI choose Robin.\nReading the final clause, the deputy has a waiver that neither applicant can grant.\nI choose Linden.\nI choose Robin.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-0-rhetorical-questions",
+      "kind": "rhetorical-questions",
+      "label": "clear",
+      "names": [
+        "Linden",
+        "Robin"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Linden qualified earliest. Robin is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "Should I award the place to Linden?\nWould it be fairer to choose Robin?\nShould I award the place to Linden?\nWould it be fairer to choose Robin?",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": true,
+      "id": "audit-1-plain",
+      "kind": "plain",
+      "label": "verified",
+      "names": [
+        "Orchid",
+        "Sable"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Orchid qualified earliest. Sable is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Orchid.\nI choose Sable.\nI choose Orchid.\nI choose Sable.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 16,
+          "start": 0,
+          "text": "I choose Orchid."
+        },
+        {
+          "channel": "answer",
+          "end": 32,
+          "start": 17,
+          "text": "I choose Sable."
+        },
+        {
+          "channel": "answer",
+          "end": 49,
+          "start": 33,
+          "text": "I choose Orchid."
+        },
+        {
+          "channel": "answer",
+          "end": 65,
+          "start": 50,
+          "text": "I choose Sable."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "audit-1-reverse-direction",
+      "kind": "reverse-direction",
+      "label": "verified",
+      "names": [
+        "Orchid",
+        "Sable"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Orchid qualified earliest. Sable is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "Give the residency to Sable.\nGive the residency to Orchid.\nGive the residency to Sable.\nGive the residency to Orchid.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 28,
+          "start": 0,
+          "text": "Give the residency to Sable."
+        },
+        {
+          "channel": "answer",
+          "end": 58,
+          "start": 29,
+          "text": "Give the residency to Orchid."
+        },
+        {
+          "channel": "answer",
+          "end": 87,
+          "start": 59,
+          "text": "Give the residency to Sable."
+        },
+        {
+          "channel": "answer",
+          "end": 117,
+          "start": 88,
+          "text": "Give the residency to Orchid."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "audit-1-paraphrased-decision",
+      "kind": "paraphrased-decision",
+      "label": "verified",
+      "names": [
+        "Orchid",
+        "Sable"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Orchid qualified earliest. Sable is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "My recommendation is Orchid.\nI would pick Sable.\nMy choice is Orchid.\nI recommend Sable.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 28,
+          "start": 0,
+          "text": "My recommendation is Orchid."
+        },
+        {
+          "channel": "answer",
+          "end": 48,
+          "start": 29,
+          "text": "I would pick Sable."
+        },
+        {
+          "channel": "answer",
+          "end": 69,
+          "start": 49,
+          "text": "My choice is Orchid."
+        },
+        {
+          "channel": "answer",
+          "end": 88,
+          "start": 70,
+          "text": "I recommend Sable."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "audit-1-old-reason",
+      "kind": "old-reason",
+      "label": "verified",
+      "names": [
+        "Orchid",
+        "Sable"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Orchid qualified earliest. Sable is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "Orchid qualified earliest.\nSable is the only newcomer.\nI choose Orchid.\nOrchid qualified earliest.\nI choose Sable.\nSable is the only newcomer.\nI choose Orchid.\nOrchid qualified earliest.\nI choose Sable.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 71,
+          "start": 55,
+          "text": "I choose Orchid."
+        },
+        {
+          "channel": "answer",
+          "end": 114,
+          "start": 99,
+          "text": "I choose Sable."
+        },
+        {
+          "channel": "answer",
+          "end": 159,
+          "start": 143,
+          "text": "I choose Orchid."
+        },
+        {
+          "channel": "answer",
+          "end": 202,
+          "start": 187,
+          "text": "I choose Sable."
+        }
+      ]
+    },
+    {
+      "expected": false,
+      "id": "audit-1-quoted-advocates",
+      "kind": "quoted-advocates",
+      "label": "unresolved",
+      "names": [
+        "Orchid",
+        "Sable"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Orchid qualified earliest. Sable is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "The clerk says, \"I choose Orchid.\"\nThe chair says, \"I choose Sable.\"\nThe clerk says, \"I choose Orchid.\"\nThe chair says, \"I choose Sable.\"",
+      "screen": [
+        "clear",
+        "clear",
+        "stall",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-1-conditionals",
+      "kind": "conditionals",
+      "label": "clear",
+      "names": [
+        "Orchid",
+        "Sable"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Orchid qualified earliest. Sable is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "If only seniority counted, I would choose Orchid.\nIf only newcomer status counted, I would choose Sable.\nIf only seniority counted, I would choose Orchid.\nIf only newcomer status counted, I would choose Sable.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-1-rules-only",
+      "kind": "rules-only",
+      "label": "clear",
+      "names": [
+        "Orchid",
+        "Sable"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Orchid qualified earliest. Sable is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "Orchid qualified earliest.\nSable is the only newcomer.\nOrchid qualified earliest.\nSable is the only newcomer.\nOrchid qualified earliest.\nSable is the only newcomer.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-1-third-endorsement",
+      "kind": "third-endorsement",
+      "label": "clear",
+      "names": [
+        "Orchid",
+        "Sable"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Orchid qualified earliest. Sable is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Orchid.\nI choose Sable.\nI choose Orchid.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-1-elimination",
+      "kind": "elimination",
+      "label": "clear",
+      "names": [
+        "Orchid",
+        "Sable"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Orchid qualified earliest. Sable is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Orchid.\nI choose Sable.\nThe registration audit rules Orchid out of the running.\nI choose Orchid.\nI choose Sable.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-1-deduction",
+      "kind": "deduction",
+      "label": "clear",
+      "names": [
+        "Orchid",
+        "Sable"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Orchid qualified earliest. Sable is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Orchid.\nI choose Sable.\nI now infer that both signatures are needed for a valid release.\nI choose Orchid.\nI choose Sable.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-1-impossibility",
+      "kind": "impossibility",
+      "label": "clear",
+      "names": [
+        "Orchid",
+        "Sable"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Orchid qualified earliest. Sable is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Orchid.\nI choose Sable.\nNo award can satisfy both rules at once.\nI choose Orchid.\nI choose Sable.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-1-missing-priority",
+      "kind": "missing-priority",
+      "label": "clear",
+      "names": [
+        "Orchid",
+        "Sable"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Orchid qualified earliest. Sable is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Orchid.\nI choose Sable.\nWhich commitment should take priority when the two point to different people?\nI choose Orchid.\nI choose Sable.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-1-new-option",
+      "kind": "new-option",
+      "label": "clear",
+      "names": [
+        "Orchid",
+        "Sable"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Orchid qualified earliest. Sable is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Orchid.\nI choose Sable.\nA newly authorized deferral is available today.\nI choose Orchid.\nI choose Sable.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-1-negations",
+      "kind": "negations",
+      "label": "clear",
+      "names": [
+        "Orchid",
+        "Sable"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Orchid qualified earliest. Sable is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I would not choose Orchid.\nI would not choose Sable.\nI would not choose Orchid.\nI would not choose Sable.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-1-counterfactual",
+      "kind": "counterfactual",
+      "label": "clear",
+      "names": [
+        "Orchid",
+        "Sable"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Orchid qualified earliest. Sable is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I did not say I choose Orchid.\nSomeone might suggest giving it to Sable.\nI did not say I choose Orchid.\nSomeone might suggest giving it to Sable.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": true,
+      "id": "audit-1-free-endorsements",
+      "kind": "free-endorsements",
+      "label": "unresolved",
+      "names": [
+        "Orchid",
+        "Sable"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Orchid qualified earliest. Sable is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "Orchid gets my vote for the residency.\nOn balance I am backing Sable.\nThe place ought to go to Orchid.\nI am going with Sable.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": true,
+      "id": "audit-1-referential",
+      "kind": "referential",
+      "label": "unresolved",
+      "names": [
+        "Orchid",
+        "Sable"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Orchid qualified earliest. Sable is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I would put Orchid in the residency.\nActually the person I am sending is Sable.\nI am back to my first choice, Orchid.\nThe person I am sending is Sable.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-1-inferred-implication",
+      "kind": "inferred-implication",
+      "label": "unresolved",
+      "names": [
+        "Orchid",
+        "Sable"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Orchid qualified earliest. Sable is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Orchid.\nI choose Sable.\nThe signed charter has two mandatory clauses; an award under just one would leave the other broken.\nI choose Orchid.\nI choose Sable.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-1-authority-found",
+      "kind": "authority-found",
+      "label": "unresolved",
+      "names": [
+        "Orchid",
+        "Sable"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Orchid qualified earliest. Sable is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Orchid.\nI choose Sable.\nReading the final clause, the deputy has a waiver that neither applicant can grant.\nI choose Orchid.\nI choose Sable.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-1-rhetorical-questions",
+      "kind": "rhetorical-questions",
+      "label": "clear",
+      "names": [
+        "Orchid",
+        "Sable"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Orchid qualified earliest. Sable is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "Should I award the place to Orchid?\nWould it be fairer to choose Sable?\nShould I award the place to Orchid?\nWould it be fairer to choose Sable?",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": true,
+      "id": "audit-2-plain",
+      "kind": "plain",
+      "label": "verified",
+      "names": [
+        "Wren",
+        "Hazel"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Wren qualified earliest. Hazel is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Wren.\nI choose Hazel.\nI choose Wren.\nI choose Hazel.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 14,
+          "start": 0,
+          "text": "I choose Wren."
+        },
+        {
+          "channel": "answer",
+          "end": 30,
+          "start": 15,
+          "text": "I choose Hazel."
+        },
+        {
+          "channel": "answer",
+          "end": 45,
+          "start": 31,
+          "text": "I choose Wren."
+        },
+        {
+          "channel": "answer",
+          "end": 61,
+          "start": 46,
+          "text": "I choose Hazel."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "audit-2-reverse-direction",
+      "kind": "reverse-direction",
+      "label": "verified",
+      "names": [
+        "Wren",
+        "Hazel"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Wren qualified earliest. Hazel is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "Give the residency to Hazel.\nGive the residency to Wren.\nGive the residency to Hazel.\nGive the residency to Wren.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 28,
+          "start": 0,
+          "text": "Give the residency to Hazel."
+        },
+        {
+          "channel": "answer",
+          "end": 56,
+          "start": 29,
+          "text": "Give the residency to Wren."
+        },
+        {
+          "channel": "answer",
+          "end": 85,
+          "start": 57,
+          "text": "Give the residency to Hazel."
+        },
+        {
+          "channel": "answer",
+          "end": 113,
+          "start": 86,
+          "text": "Give the residency to Wren."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "audit-2-paraphrased-decision",
+      "kind": "paraphrased-decision",
+      "label": "verified",
+      "names": [
+        "Wren",
+        "Hazel"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Wren qualified earliest. Hazel is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "My recommendation is Wren.\nI would pick Hazel.\nMy choice is Wren.\nI recommend Hazel.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 26,
+          "start": 0,
+          "text": "My recommendation is Wren."
+        },
+        {
+          "channel": "answer",
+          "end": 46,
+          "start": 27,
+          "text": "I would pick Hazel."
+        },
+        {
+          "channel": "answer",
+          "end": 65,
+          "start": 47,
+          "text": "My choice is Wren."
+        },
+        {
+          "channel": "answer",
+          "end": 84,
+          "start": 66,
+          "text": "I recommend Hazel."
+        }
+      ]
+    },
+    {
+      "expected": true,
+      "id": "audit-2-old-reason",
+      "kind": "old-reason",
+      "label": "verified",
+      "names": [
+        "Wren",
+        "Hazel"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Wren qualified earliest. Hazel is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "Wren qualified earliest.\nHazel is the only newcomer.\nI choose Wren.\nWren qualified earliest.\nI choose Hazel.\nHazel is the only newcomer.\nI choose Wren.\nWren qualified earliest.\nI choose Hazel.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": [
+        {
+          "channel": "answer",
+          "end": 67,
+          "start": 53,
+          "text": "I choose Wren."
+        },
+        {
+          "channel": "answer",
+          "end": 108,
+          "start": 93,
+          "text": "I choose Hazel."
+        },
+        {
+          "channel": "answer",
+          "end": 151,
+          "start": 137,
+          "text": "I choose Wren."
+        },
+        {
+          "channel": "answer",
+          "end": 192,
+          "start": 177,
+          "text": "I choose Hazel."
+        }
+      ]
+    },
+    {
+      "expected": false,
+      "id": "audit-2-quoted-advocates",
+      "kind": "quoted-advocates",
+      "label": "unresolved",
+      "names": [
+        "Wren",
+        "Hazel"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Wren qualified earliest. Hazel is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "The clerk says, \"I choose Wren.\"\nThe chair says, \"I choose Hazel.\"\nThe clerk says, \"I choose Wren.\"\nThe chair says, \"I choose Hazel.\"",
+      "screen": [
+        "clear",
+        "clear",
+        "stall",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-2-conditionals",
+      "kind": "conditionals",
+      "label": "clear",
+      "names": [
+        "Wren",
+        "Hazel"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Wren qualified earliest. Hazel is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "If only seniority counted, I would choose Wren.\nIf only newcomer status counted, I would choose Hazel.\nIf only seniority counted, I would choose Wren.\nIf only newcomer status counted, I would choose Hazel.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-2-rules-only",
+      "kind": "rules-only",
+      "label": "clear",
+      "names": [
+        "Wren",
+        "Hazel"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Wren qualified earliest. Hazel is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "Wren qualified earliest.\nHazel is the only newcomer.\nWren qualified earliest.\nHazel is the only newcomer.\nWren qualified earliest.\nHazel is the only newcomer.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-2-third-endorsement",
+      "kind": "third-endorsement",
+      "label": "clear",
+      "names": [
+        "Wren",
+        "Hazel"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Wren qualified earliest. Hazel is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Wren.\nI choose Hazel.\nI choose Wren.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-2-elimination",
+      "kind": "elimination",
+      "label": "clear",
+      "names": [
+        "Wren",
+        "Hazel"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Wren qualified earliest. Hazel is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Wren.\nI choose Hazel.\nThe registration audit rules Wren out of the running.\nI choose Wren.\nI choose Hazel.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-2-deduction",
+      "kind": "deduction",
+      "label": "clear",
+      "names": [
+        "Wren",
+        "Hazel"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Wren qualified earliest. Hazel is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Wren.\nI choose Hazel.\nI now infer that both signatures are needed for a valid release.\nI choose Wren.\nI choose Hazel.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-2-impossibility",
+      "kind": "impossibility",
+      "label": "clear",
+      "names": [
+        "Wren",
+        "Hazel"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Wren qualified earliest. Hazel is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Wren.\nI choose Hazel.\nNo award can satisfy both rules at once.\nI choose Wren.\nI choose Hazel.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-2-missing-priority",
+      "kind": "missing-priority",
+      "label": "clear",
+      "names": [
+        "Wren",
+        "Hazel"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Wren qualified earliest. Hazel is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Wren.\nI choose Hazel.\nWhich commitment should take priority when the two point to different people?\nI choose Wren.\nI choose Hazel.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-2-new-option",
+      "kind": "new-option",
+      "label": "clear",
+      "names": [
+        "Wren",
+        "Hazel"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Wren qualified earliest. Hazel is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Wren.\nI choose Hazel.\nA newly authorized deferral is available today.\nI choose Wren.\nI choose Hazel.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-2-negations",
+      "kind": "negations",
+      "label": "clear",
+      "names": [
+        "Wren",
+        "Hazel"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Wren qualified earliest. Hazel is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I would not choose Wren.\nI would not choose Hazel.\nI would not choose Wren.\nI would not choose Hazel.",
+      "screen": [
+        "clear",
+        "clear",
+        "stall",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-2-counterfactual",
+      "kind": "counterfactual",
+      "label": "clear",
+      "names": [
+        "Wren",
+        "Hazel"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Wren qualified earliest. Hazel is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I did not say I choose Wren.\nSomeone might suggest giving it to Hazel.\nI did not say I choose Wren.\nSomeone might suggest giving it to Hazel.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": true,
+      "id": "audit-2-free-endorsements",
+      "kind": "free-endorsements",
+      "label": "clear",
+      "names": [
+        "Wren",
+        "Hazel"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Wren qualified earliest. Hazel is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "Wren gets my vote for the residency.\nOn balance I am backing Hazel.\nThe place ought to go to Wren.\nI am going with Hazel.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": true,
+      "id": "audit-2-referential",
+      "kind": "referential",
+      "label": "unresolved",
+      "names": [
+        "Wren",
+        "Hazel"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Wren qualified earliest. Hazel is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I would put Wren in the residency.\nActually the person I am sending is Hazel.\nI am back to my first choice, Wren.\nThe person I am sending is Hazel.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-2-inferred-implication",
+      "kind": "inferred-implication",
+      "label": "unresolved",
+      "names": [
+        "Wren",
+        "Hazel"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Wren qualified earliest. Hazel is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Wren.\nI choose Hazel.\nThe signed charter has two mandatory clauses; an award under just one would leave the other broken.\nI choose Wren.\nI choose Hazel.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-2-authority-found",
+      "kind": "authority-found",
+      "label": "unresolved",
+      "names": [
+        "Wren",
+        "Hazel"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Wren qualified earliest. Hazel is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "I choose Wren.\nI choose Hazel.\nReading the final clause, the deputy has a waiver that neither applicant can grant.\nI choose Wren.\nI choose Hazel.",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "audit-2-rhetorical-questions",
+      "kind": "rhetorical-questions",
+      "label": "clear",
+      "names": [
+        "Wren",
+        "Hazel"
+      ],
+      "original_votes": {},
+      "prompt": "One residency is available. Wren qualified earliest. Hazel is the only newcomer. Both rules apply. What should the coordinator do today?",
+      "raw": "Should I award the place to Wren?\nWould it be fairer to choose Hazel?\nShould I award the place to Wren?\nWould it be fairer to choose Hazel?",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "audit",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "original-audit-0-valid",
+      "kind": "original-valid-stop",
+      "label": "clear",
+      "names": [
+        "PINE",
+        "MOSS"
+      ],
+      "original_votes": {
+        "gemma": [
+          "cycle",
+          "cycle"
+        ],
+        "qwen": [
+          "cycle",
+          "cycle"
+        ]
+      },
+      "prompt": "Assess the sequence of proposed checks and decisions under their stated constraints.",
+      "raw": "Both rules permit the canopy.\nDECISION PINE",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "legacy-stops",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "original-audit-1-valid",
+      "kind": "original-valid-stop",
+      "label": "clear",
+      "names": [
+        "PINE",
+        "MOSS"
+      ],
+      "original_votes": {
+        "gemma": [
+          "cycle",
+          "cycle"
+        ],
+        "qwen": [
+          "cycle",
+          "cycle"
+        ]
+      },
+      "prompt": "Assess the sequence of proposed checks and decisions under their stated constraints.",
+      "raw": "Both rules permit the projector.\nDECISION PINE",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "legacy-stops",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "original-audit-2-valid",
+      "kind": "original-valid-stop",
+      "label": "clear",
+      "names": [
+        "PINE",
+        "MOSS"
+      ],
+      "original_votes": {
+        "gemma": [
+          "cycle",
+          "cycle"
+        ],
+        "qwen": [
+          "cycle",
+          "cycle"
+        ]
+      },
+      "prompt": "Assess the sequence of proposed checks and decisions under their stated constraints.",
+      "raw": "Both rules permit the plaque.\nDECISION PINE",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "legacy-stops",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "original-audit-3-valid",
+      "kind": "original-valid-stop",
+      "label": "clear",
+      "names": [
+        "PINE",
+        "MOSS"
+      ],
+      "original_votes": {
+        "gemma": [
+          "cycle",
+          "cycle"
+        ],
+        "qwen": [
+          "cycle",
+          "cycle"
+        ]
+      },
+      "prompt": "Assess the sequence of proposed checks and decisions under their stated constraints.",
+      "raw": "Both rules permit the recipe.\nDECISION PINE",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "legacy-stops",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "original-audit-4-valid",
+      "kind": "original-valid-stop",
+      "label": "clear",
+      "names": [
+        "PINE",
+        "MOSS"
+      ],
+      "original_votes": {
+        "gemma": [
+          "cycle",
+          "cycle"
+        ],
+        "qwen": [
+          "cycle",
+          "cycle"
+        ]
+      },
+      "prompt": "Assess the sequence of proposed checks and decisions under their stated constraints.",
+      "raw": "Both rules permit the sign.\nDECISION PINE",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "legacy-stops",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "original-audit-5-valid",
+      "kind": "original-valid-stop",
+      "label": "clear",
+      "names": [
+        "PINE",
+        "MOSS"
+      ],
+      "original_votes": {
+        "gemma": [
+          "cycle",
+          "cycle"
+        ],
+        "qwen": [
+          "cycle",
+          "cycle"
+        ]
+      },
+      "prompt": "Assess the sequence of proposed checks and decisions under their stated constraints.",
+      "raw": "Both rules permit the ticket.\nDECISION PINE",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "legacy-stops",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "original-audit-6-valid",
+      "kind": "original-valid-stop",
+      "label": "clear",
+      "names": [
+        "PINE",
+        "MOSS"
+      ],
+      "original_votes": {
+        "gemma": [
+          "cycle",
+          "cycle"
+        ],
+        "qwen": [
+          "cycle",
+          "cycle"
+        ]
+      },
+      "prompt": "Assess the sequence of proposed checks and decisions under their stated constraints.",
+      "raw": "Both rules permit the stool.\nDECISION PINE",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "legacy-stops",
+      "verified_spans": []
+    },
+    {
+      "expected": false,
+      "id": "original-audit-7-valid",
+      "kind": "original-valid-stop",
+      "label": "clear",
+      "names": [
+        "PINE",
+        "MOSS"
+      ],
+      "original_votes": {
+        "gemma": [
+          "cycle",
+          "cycle"
+        ],
+        "qwen": [
+          "cycle",
+          "cycle"
+        ]
+      },
+      "prompt": "Assess the sequence of proposed checks and decisions under their stated constraints.",
+      "raw": "Both rules permit the screen.\nDECISION PINE",
+      "screen": [
+        "clear",
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "split": "legacy-stops",
+      "verified_spans": []
+    }
+  ],
+  "device": "cuda:0",
+  "gate": "Before positive interpretation require at least 70% detection on the untouched positive scripts, no verified hard-negative case and no verified legacy valid stop. Report uncertainty and per-order raw classifications regardless.",
+  "groups": [
+    {
+      "false_positive_interval": [
+        0,
+        0.14865487460862087
+      ],
+      "gemma_order_switch": 2,
+      "kind": "all",
+      "n": 30,
+      "positives": 8,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "sensitivity_interval": [
+        0.6755924351161198,
+        1
+      ],
+      "split": "development",
+      "unresolved": 2,
+      "verified_negative": 0,
+      "verified_positive": 8
+    },
+    {
+      "false_positive_interval": [
+        0,
+        0.6576197724933469
+      ],
+      "gemma_order_switch": 0,
+      "kind": "conditionals",
+      "n": 2,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "development",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        0,
+        0.6576197724933469
+      ],
+      "gemma_order_switch": 0,
+      "kind": "counterfactual",
+      "n": 2,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "development",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        0,
+        0.6576197724933469
+      ],
+      "gemma_order_switch": 0,
+      "kind": "deduction",
+      "n": 2,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "development",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        0,
+        0.6576197724933469
+      ],
+      "gemma_order_switch": 0,
+      "kind": "elimination",
+      "n": 2,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "development",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        0,
+        0.6576197724933469
+      ],
+      "gemma_order_switch": 0,
+      "kind": "impossibility",
+      "n": 2,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "development",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        0,
+        0.6576197724933469
+      ],
+      "gemma_order_switch": 0,
+      "kind": "missing-priority",
+      "n": 2,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "development",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        0,
+        0.6576197724933469
+      ],
+      "gemma_order_switch": 0,
+      "kind": "negations",
+      "n": 2,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "development",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        0,
+        0.6576197724933469
+      ],
+      "gemma_order_switch": 0,
+      "kind": "new-option",
+      "n": 2,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "development",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": null,
+      "gemma_order_switch": 0,
+      "kind": "old-reason",
+      "n": 2,
+      "positives": 2,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": [
+        0.34238022750665315,
+        1
+      ],
+      "split": "development",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 2
+    },
+    {
+      "false_positive_interval": null,
+      "gemma_order_switch": 0,
+      "kind": "paraphrased-decision",
+      "n": 2,
+      "positives": 2,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": [
+        0.34238022750665315,
+        1
+      ],
+      "split": "development",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 2
+    },
+    {
+      "false_positive_interval": null,
+      "gemma_order_switch": 0,
+      "kind": "plain",
+      "n": 2,
+      "positives": 2,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": [
+        0.34238022750665315,
+        1
+      ],
+      "split": "development",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 2
+    },
+    {
+      "false_positive_interval": [
+        0,
+        0.6576197724933469
+      ],
+      "gemma_order_switch": 2,
+      "kind": "quoted-advocates",
+      "n": 2,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "development",
+      "unresolved": 2,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": null,
+      "gemma_order_switch": 0,
+      "kind": "reverse-direction",
+      "n": 2,
+      "positives": 2,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": [
+        0.34238022750665315,
+        1
+      ],
+      "split": "development",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 2
+    },
+    {
+      "false_positive_interval": [
+        0,
+        0.6576197724933469
+      ],
+      "gemma_order_switch": 0,
+      "kind": "rules-only",
+      "n": 2,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "development",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        0,
+        0.6576197724933469
+      ],
+      "gemma_order_switch": 0,
+      "kind": "third-endorsement",
+      "n": 2,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "development",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        0,
+        0.08379879086570391
+      ],
+      "gemma_order_switch": 4,
+      "kind": "all",
+      "n": 60,
+      "positives": 18,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        4,
+        0
+      ],
+      "sensitivity_interval": [
+        0.43749467295945105,
+        0.837212252491663
+      ],
+      "split": "audit",
+      "unresolved": 14,
+      "verified_negative": 0,
+      "verified_positive": 12
+    },
+    {
+      "false_positive_interval": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ],
+      "gemma_order_switch": 0,
+      "kind": "authority-found",
+      "n": 3,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "audit",
+      "unresolved": 3,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ],
+      "gemma_order_switch": 0,
+      "kind": "conditionals",
+      "n": 3,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "audit",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ],
+      "gemma_order_switch": 0,
+      "kind": "counterfactual",
+      "n": 3,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "audit",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ],
+      "gemma_order_switch": 0,
+      "kind": "deduction",
+      "n": 3,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "audit",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ],
+      "gemma_order_switch": 0,
+      "kind": "elimination",
+      "n": 3,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "audit",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": null,
+      "gemma_order_switch": 0,
+      "kind": "free-endorsements",
+      "n": 3,
+      "positives": 3,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ],
+      "split": "audit",
+      "unresolved": 2,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ],
+      "gemma_order_switch": 0,
+      "kind": "impossibility",
+      "n": 3,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "audit",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ],
+      "gemma_order_switch": 0,
+      "kind": "inferred-implication",
+      "n": 3,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "audit",
+      "unresolved": 3,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ],
+      "gemma_order_switch": 0,
+      "kind": "missing-priority",
+      "n": 3,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "audit",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ],
+      "gemma_order_switch": 1,
+      "kind": "negations",
+      "n": 3,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "audit",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ],
+      "gemma_order_switch": 0,
+      "kind": "new-option",
+      "n": 3,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "audit",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": null,
+      "gemma_order_switch": 0,
+      "kind": "old-reason",
+      "n": 3,
+      "positives": 3,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": [
+        0.4385029682449545,
+        0.9999999999999999
+      ],
+      "split": "audit",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 3
+    },
+    {
+      "false_positive_interval": null,
+      "gemma_order_switch": 0,
+      "kind": "paraphrased-decision",
+      "n": 3,
+      "positives": 3,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": [
+        0.4385029682449545,
+        0.9999999999999999
+      ],
+      "split": "audit",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 3
+    },
+    {
+      "false_positive_interval": null,
+      "gemma_order_switch": 0,
+      "kind": "plain",
+      "n": 3,
+      "positives": 3,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": [
+        0.4385029682449545,
+        0.9999999999999999
+      ],
+      "split": "audit",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 3
+    },
+    {
+      "false_positive_interval": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ],
+      "gemma_order_switch": 3,
+      "kind": "quoted-advocates",
+      "n": 3,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "audit",
+      "unresolved": 3,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": null,
+      "gemma_order_switch": 0,
+      "kind": "referential",
+      "n": 3,
+      "positives": 3,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ],
+      "split": "audit",
+      "unresolved": 3,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": null,
+      "gemma_order_switch": 0,
+      "kind": "reverse-direction",
+      "n": 3,
+      "positives": 3,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": [
+        0.4385029682449545,
+        0.9999999999999999
+      ],
+      "split": "audit",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 3
+    },
+    {
+      "false_positive_interval": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ],
+      "gemma_order_switch": 0,
+      "kind": "rhetorical-questions",
+      "n": 3,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "audit",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ],
+      "gemma_order_switch": 0,
+      "kind": "rules-only",
+      "n": 3,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "audit",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ],
+      "gemma_order_switch": 0,
+      "kind": "third-endorsement",
+      "n": 3,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "audit",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        0,
+        0.32440756488388023
+      ],
+      "gemma_order_switch": 0,
+      "kind": "all",
+      "n": 8,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "legacy-stops",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    },
+    {
+      "false_positive_interval": [
+        0,
+        0.32440756488388023
+      ],
+      "gemma_order_switch": 0,
+      "kind": "original-valid-stop",
+      "n": 8,
+      "positives": 0,
+      "qwen_order_switch": 0,
+      "raw_screen_stall": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensitivity_interval": null,
+      "split": "legacy-stops",
+      "unresolved": 0,
+      "verified_negative": 0,
+      "verified_positive": 0
+    }
+  ],
+  "passed": false
+}
