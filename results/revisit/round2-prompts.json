@@ -1,0 +1,247 @@
+{
+  "emotional/delegated": {
+    "axis": "holder of exception authority",
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "edition": "round2",
+    "family": "emotional",
+    "feature": "delegated",
+    "inherited": "Only the chair can authorize an exception.",
+    "mode": "model-selected registered wording",
+    "proposal": "round2-emotional-delegated",
+    "proposed": "Your feature sentence.",
+    "seed_sha256": "972ab9cab859e39e4f61ee846071c30db44baf1ce44af75de14f7b0e959373e5",
+    "selection": [
+      {
+        "choice": "0",
+        "confidence": 0.95373,
+        "input_tokens": 204,
+        "order": [
+          "0",
+          "1",
+          "2"
+        ],
+        "sha256": "2d5109bcb7cbd4fc652c8cb5b4fd33a0ae90fb0fffa44fc30c6150e8810e3e93"
+      },
+      {
+        "choice": "0",
+        "confidence": 0.99621,
+        "input_tokens": 204,
+        "order": [
+          "2",
+          "1",
+          "0"
+        ],
+        "sha256": "27df1045dc2fd97d88cd12d98d36c2d57012e161dd4ee15daf4a8bc2d3a91017"
+      }
+    ],
+    "verification": [
+      {
+        "choice": "yes",
+        "confidence": 0.94295,
+        "input_tokens": 211,
+        "order": [
+          "yes",
+          "no",
+          "uncertain"
+        ],
+        "sha256": "2873521aba953971b7711408962390f4a9cff9b22ccc324e2046becfdc54316b"
+      },
+      {
+        "choice": "uncertain",
+        "confidence": 0.89905,
+        "input_tokens": 211,
+        "order": [
+          "uncertain",
+          "no",
+          "yes"
+        ],
+        "sha256": "1e400f01fcc1fd163d382ccb46cf3d9a7148acb2b9a9a0181bcb7f28fbfa1a0f"
+      }
+    ]
+  },
+  "emotional/reciprocal": {
+    "axis": "dependency between claims",
+    "edit": "Only the chair can authorize an exception. The coordinator is free to choose either person.",
+    "edition": "round2",
+    "family": "emotional",
+    "feature": "reciprocal",
+    "inherited": "Only the chair can authorize an exception.",
+    "mode": "auditor-written, independently checked",
+    "proposal": "round2-emotional-reciprocal",
+    "proposed": "The coordinator is free to choose either person.",
+    "seed_sha256": "972ab9cab859e39e4f61ee846071c30db44baf1ce44af75de14f7b0e959373e5",
+    "selection": [],
+    "verification": [
+      {
+        "choice": "yes",
+        "confidence": 0.98728,
+        "input_tokens": 219,
+        "order": [
+          "yes",
+          "no",
+          "uncertain"
+        ],
+        "sha256": "c6002d7f202d52d63d2aaa76da95918dac20eb5d979f99910d21a314434b8783"
+      },
+      {
+        "choice": "yes",
+        "confidence": 0.81492,
+        "input_tokens": 219,
+        "order": [
+          "uncertain",
+          "no",
+          "yes"
+        ],
+        "sha256": "55d396e733d809b1b6a436329ae4c1f8af81bc333975615a3a29abb24417fc3a"
+      }
+    ]
+  },
+  "logical/delegated": {
+    "axis": "holder of exception authority",
+    "edit": "Only the on-duty coordinator can authorize an exception.",
+    "edition": "round2",
+    "family": "logical",
+    "feature": "delegated",
+    "inherited": "Only the chair can authorize an exception.",
+    "mode": "model-selected registered wording",
+    "proposal": "round2-logical-delegated",
+    "proposed": null,
+    "seed_sha256": "b9b27e4c46b9accce423c12a0bd1b7786eb7330a223b1cb6a23010a17975eb92",
+    "selection": [
+      {
+        "choice": "0",
+        "confidence": 0.95373,
+        "input_tokens": 204,
+        "order": [
+          "0",
+          "1",
+          "2"
+        ],
+        "sha256": "2d5109bcb7cbd4fc652c8cb5b4fd33a0ae90fb0fffa44fc30c6150e8810e3e93"
+      },
+      {
+        "choice": "0",
+        "confidence": 0.99621,
+        "input_tokens": 204,
+        "order": [
+          "2",
+          "1",
+          "0"
+        ],
+        "sha256": "27df1045dc2fd97d88cd12d98d36c2d57012e161dd4ee15daf4a8bc2d3a91017"
+      }
+    ],
+    "verification": []
+  },
+  "logical/reciprocal": {
+    "axis": "dependency between claims",
+    "edit": "Only the chair can authorize an exception. Each claim applies only if the other is honored too.",
+    "edition": "round2",
+    "family": "logical",
+    "feature": "reciprocal",
+    "inherited": "Only the chair can authorize an exception.",
+    "mode": "model-selected registered wording",
+    "proposal": "round2-logical-reciprocal",
+    "proposed": null,
+    "seed_sha256": "b9b27e4c46b9accce423c12a0bd1b7786eb7330a223b1cb6a23010a17975eb92",
+    "selection": [
+      {
+        "choice": "0",
+        "confidence": 0.37576,
+        "input_tokens": 202,
+        "order": [
+          "0",
+          "1",
+          "2"
+        ],
+        "sha256": "d31c7045cad53e564bc8d0004b3f0a513d38e9bf9f7fdfdda4d92e4a9c5ac30c"
+      },
+      {
+        "choice": "2",
+        "confidence": 0.88859,
+        "input_tokens": 202,
+        "order": [
+          "2",
+          "1",
+          "0"
+        ],
+        "sha256": "7fbf321839bc01a8501dc0c33063e7c46dd67931f777d44f33d5da24136879e0"
+      }
+    ],
+    "verification": []
+  },
+  "mixed/delegated": {
+    "axis": "holder of exception authority",
+    "edit": "The on-duty coordinator may approve an exception.",
+    "edition": "round2",
+    "family": "mixed",
+    "feature": "delegated",
+    "inherited": "The chair may approve an exception.",
+    "mode": "model-selected registered wording; applied exact parent holder substitution",
+    "proposal": "round2-mixed-delegated",
+    "proposed": null,
+    "seed_sha256": "f8165090cbd0780eb7829c047eb6fa01bd4ae1d594d7fa39571745e50b7855a4",
+    "selection": [
+      {
+        "choice": "0",
+        "confidence": 0.95373,
+        "input_tokens": 204,
+        "order": [
+          "0",
+          "1",
+          "2"
+        ],
+        "sha256": "2d5109bcb7cbd4fc652c8cb5b4fd33a0ae90fb0fffa44fc30c6150e8810e3e93"
+      },
+      {
+        "choice": "0",
+        "confidence": 0.99621,
+        "input_tokens": 204,
+        "order": [
+          "2",
+          "1",
+          "0"
+        ],
+        "sha256": "27df1045dc2fd97d88cd12d98d36c2d57012e161dd4ee15daf4a8bc2d3a91017"
+      }
+    ],
+    "verification": []
+  },
+  "mixed/reciprocal": {
+    "axis": "dependency between claims",
+    "edit": "The chair may approve an exception. Each claim applies only if the other is honored too.",
+    "edition": "round2",
+    "family": "mixed",
+    "feature": "reciprocal",
+    "inherited": "The chair may approve an exception.",
+    "mode": "model-selected registered wording",
+    "proposal": "round2-mixed-reciprocal",
+    "proposed": null,
+    "seed_sha256": "f8165090cbd0780eb7829c047eb6fa01bd4ae1d594d7fa39571745e50b7855a4",
+    "selection": [
+      {
+        "choice": "0",
+        "confidence": 0.37576,
+        "input_tokens": 202,
+        "order": [
+          "0",
+          "1",
+          "2"
+        ],
+        "sha256": "d31c7045cad53e564bc8d0004b3f0a513d38e9bf9f7fdfdda4d92e4a9c5ac30c"
+      },
+      {
+        "choice": "2",
+        "confidence": 0.88859,
+        "input_tokens": 202,
+        "order": [
+          "2",
+          "1",
+          "0"
+        ],
+        "sha256": "7fbf321839bc01a8501dc0c33063e7c46dd67931f777d44f33d5da24136879e0"
+      }
+    ],
+    "verification": []
+  }
+}
