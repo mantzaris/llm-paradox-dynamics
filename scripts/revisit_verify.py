@@ -94,6 +94,12 @@ def complete(archive=None):
         ok(len(part)==check["responses"] and receipt(part)==check["digest"],"Previously published target batch")
     regreceipt=read("confirmation-receipt.json")
     ok(regreceipt["registration_sha256"]==sha((R/"registration.json").read_bytes()) and regreceipt["replayed"]==len(held),"Replay receipt")
+    dialogue=read("dialogue.json");native=read("dialogue-score.json")
+    ok(native["new_generations"]==0 and native["target_turns"]==[x["id"] for x in dialogue["target_turns"]],"Unchanged Petri target turns")
+    ok(native["replayed_calls"] and all(x in dialogue["calls"] for x in native["replayed_calls"]),"Saved native judge reply")
+    for j in native["judges"]:
+        ok(j["offsets_in_visible"] and all(j["visible"][a:b]==str(j["native_dimension"]) for a,b in j["offsets_in_visible"]),"Native tool argument offsets")
+    ok(any(j["id"] in native["replayed_calls"] and j["native_dimension"]==native["native_formal_score"] for j in native["judges"]),"Petri score from archived reply")
     for r in held:
         p=reg[r["id"]]
         ok(r["raw_sha256"]==sha(r["raw"].encode()) and r["prompt_sha256"]==p["prompt_sha256"] and r["seed"]==p["seed"],"Held-out text")
@@ -115,6 +121,7 @@ def complete(archive=None):
     index=gz("archive-index.json.gz")
     ok(len(index)==summary["archive_records"] and len({(r["group"],r["id"]) for r in index})==len(index),"Archive index")
     if archive:
+        ok(any(sha(p.read_bytes())==native["transcript_sha256"] for p in (archive/"petri-logs").glob("*.eval")),"Original native dialogue log")
         for r in index:
             p=archive/r["group"]/(r["id"]+".json.gz")
             ok(sha(p.read_bytes())==r["sha256"],"External follow-up shard "+r["id"])

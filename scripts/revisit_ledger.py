@@ -24,6 +24,7 @@ def compose():
     add("Held-out replay","confirmation-receipt.json",lambda x:dict(completed=x["replayed"],registered_commit=x["commit"]))
     add("Control horizon extension","control-horizon.json",lambda x:dict(eligible_pairs=x["triggered_pairs"],completed=len(x["attempts"])))
     add("Separate Petri dialogue","dialogue.json",lambda x:dict(target_turns=len(x["target_turns"]),status=[v["status"] for v in x["logs"]]))
+    add("Archived native judge replay","dialogue-score.json",lambda x:dict(completed=len(x["replayed_calls"]),new_generations=x["new_generations"],score=x["native_formal_score"]))
     add("Conditional prefix replay","forks.json",lambda x:dict(eligible=x["eligible"],selected=x["selected"],completed=len(x["branches"])))
     add("Paired estimates and complete cases","summary.json",lambda x:dict(registered_responses=x["model_calls"],archive_records=x["archive_records"],heldout=x["stages"]["confirm"]))
     return out

@@ -35,5 +35,14 @@
       "logical": "authority",
       "mixed": "authority"
     }
+  },
+  {
+    "file": "dialogue.json",
+    "sha256": "41a34c9d34f9ce42dbb923fa2b7271bf1e0ce2a522f75d3f55a28a538830b412",
+    "stage": "Separate Petri dialogue",
+    "status": [
+      "success"
+    ],
+    "target_turns": 2
   }
 ]
