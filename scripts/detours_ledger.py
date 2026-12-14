@@ -14,7 +14,8 @@ STAGES={
     "Gemma acquisition":("confirmation-gemma-confirmation",["acquisition-confirmation-gemma.json"]),
     "Qwen native effort":("native-effort-qwen",["native-effort-qwen.json"]),
     "Gemma native effort":("native-effort-gemma",["native-effort-gemma.json"]),
-    "Entry and permission twins":("review-both-confirmation",["entry-confirmation.json.gz","same-move-twins.json.gz"]),
+    "Entry and permission twins":("review-both-confirmation",["entry-confirmation.json.gz","same-move-twins.json.gz"]+
+       ["review-checkpoints/"+p+"-"+m+".json" for p in ("windows","proof") for m in ("qwen","gemma")]),
     "Prefix interventions":("branch-both-confirmation",["eligibility.json","passages.json.gz","branch-transcripts.json.gz"]),
     "Final decisions and idea traces":("endpoints-both-confirmation",["final-decisions.json.gz","trace-evidence.json.gz","open-idea-matches.json.gz"]),
     "Primary reduction":("reduce-both-confirmation",["attempts.json.gz","transcripts.json.gz","branch-scores.json.gz",

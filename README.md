@@ -26,6 +26,10 @@ python scripts/detours_acquisition_profile.py qwen
 python scripts/detours_run.py confirmation --model gemma
 python scripts/detours_acquisition_profile.py gemma
 python scripts/detours_run.py review
+for phase in windows proof; do
+  python scripts/detours_panel_checkpoint.py "$phase" qwen
+  python scripts/detours_panel_checkpoint.py "$phase" gemma
+done
 python scripts/detours_run.py branch
 python scripts/detours_run.py endpoints
 python scripts/detours_run.py reduce

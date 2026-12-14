@@ -206,7 +206,9 @@ def interventions():
 def case(kind):
     item=display(kind);book=item["bundle"];d=item["decisions"]
     uid=item["uid"];rep=item["rep"];c=book["cut"];e=item["event"];twin=book["twin"]
-    f=canvas(item["title"],uid+"    ·    paired draw "+str(rep+1)+"    ·    "+str(len(c["passage_tokens"]))+" native passage tokens",8.25)
+    audit=item["audit"]
+    check="detour supported" if audit["corroborated_detour"] else "progress supported" if audit["corroborated_progress"] else "neither event supported"
+    f=canvas(item["title"],uid+"    ·    draw "+str(rep+1)+"    ·    "+str(len(c["passage_tokens"]))+" passage tokens    ·    scope check "+check,8.25)
     parts=[("Task premise",e["premise"],None),("Model statement",e["statement"]["text"],e["statement"]["start"]),
            ("Next move",e["next"]["text"],e["next"]["start"])]
     for i,(h,s,o) in enumerate(parts):

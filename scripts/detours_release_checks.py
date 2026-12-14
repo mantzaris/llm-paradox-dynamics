@@ -168,12 +168,16 @@ def complete():
     print("Verified",len(texts),"held-out transcripts,",len(answers),"primary branch finals,",len(files),"new figures and all as-of evidence")
 
 def external(directory):
+    from detours_panel_checkpoint import verify as verify_readers
     reg=read("registration.json");tracked=read("archive-index.json.gz")
     if (OUT/"supplement-index.json.gz").exists():tracked+=read("supplement-index.json.gz")
     for x in tracked:
         p=(directory/x["path"]).resolve()
         check(directory.resolve() in p.parents and p.is_file(),"Missing external shard "+x["path"])
         b=p.read_bytes();check(sha(b)==x["sha256"] and len(b)==x["bytes"],"Corrupt external shard "+x["path"])
+    for phase in ("windows","proof"):
+        for model in ("qwen","gemma"):
+            check(verify_readers(model,phase,directory)==read(f"review-checkpoints/{phase}-{model}.json"),"Independent raw reader pass "+phase+" "+model)
     rawtext=read("transcripts.json.gz");cuts=read("passages.json.gz");answers=read("branch-transcripts.json.gz");sources=set()
     def archived(group,uid):return json.loads(gzip.decompress((directory/group/(uid+".json.gz")).read_bytes()))
     for uid,r in rawtext.items():
