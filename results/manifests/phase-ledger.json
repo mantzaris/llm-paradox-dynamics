@@ -72,14 +72,12 @@
     "attempted": 12,
     "completed": 12,
     "eligible": 12,
-    "evaluation_batch": 90,
-    "evaluation_frames": 30,
     "evidence": "results/manifests/fits.json",
     "invalid": 0,
-    "next": "finish all fit seeds and both frozen reviewers on the common test frames",
+    "next": "phase 6",
     "phase": 5,
     "planned": 12,
-    "status": "held-out evaluation pending",
+    "status": "verified",
     "unit": "recovery fit dispositions",
     "unresolved": 0
   }

@@ -63,6 +63,7 @@ def compose():
 \usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,placeins}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks,breaklinks]{hyperref}
+\hypersetup{pdftitle={What survives a reasoning loop?},pdfsubject={Conflict, retained context and recovery in two small language models}}
 \usepackage{url}
 \urlstyle{same}
 \definecolor{studyteal}{HTML}{145E56}
@@ -301,6 +302,11 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
                        counted("clean","valid"),counted("progressing","retained_progress"),counted("fresh","valid")])
     a("The designated release seed was 17. The following counts keep every common frame in its denominator. Premature EOS counts a model-ended reply lacking a correct decision. Checked progress counts an independently keyed advance on the progressing-history frame.")
     a(table("lccccc",["Arm","Controlled valid","Premature EOS","Clean valid","Checked progress","Fresh valid"],detail))
+    recovery_clean=[x for x in tr["fits"] if x["condition"]=="clean" and x["arm"] in ("base","cue","placebo","onset","supervised","combined")]
+    if recovery_clean and all(x["valid"]==0 and x["cap"]==x["n"] for x in recovery_clean):
+        a(f"All {len(recovery_clean)} recovery arm and seed combinations, including the base and cue controls, reached the 128-token cap on every clean input and scored zero. Clean accuracy was at its floor. Equality on that endpoint provides little evidence about preservation of ordinary performance at a longer horizon.")
+    if lift and lift["structures"] and lift["lo"]==lift["hi"]:
+        a(f"The paired structure bootstrap for combined versus placebo returned the same bound at both ends. All {lift['structures']} sampled structure-level differences were identical. The interval describes variation within these observed structures and cannot rule out heterogeneity in new task families.")
     a("The six fresh-prompt test frames alternate aligned and mixed structures. All fits use the original request in Qwen direct mode with a 384-token cap. This defines the population for comparing fresh incidence after training. The ordinary confirmation atlas uses Qwen thinking mode with a 1,536-token cap. Clean prompts ask for the decision first. Conditional evaluations share exact test prefixes across fits and use a 128-token cap. Validity, premature endings, recurrent moves and continued productive checking are available separately for every seed. The unrelated counter-ledger test uses disjoint numerical items and a different response key.")
     a("Fresh-prompt incidence uses the same prefix-local detector and four supported reviewer votes as native entry. Each fit seed faces the same six test structures. The compact table reports both the detector count and the full-schedule bounds when reviewers disagree.")
     for x in tr["tolerances"]:

@@ -372,7 +372,13 @@ def draw_ideas():
         item=z["item"]
         text(ax,0,.86,item["parent"],8,color=MUTED)
         text(ax,0,.75,SOURCE[item["source"]]+"   ·   "+item["depth"]+"   ·   "+ARM.get(item["arm"],item["arm"]),8.5)
-        q=z["proposal"]["quote"];quoted,span=excerpt_label(q,53,125 if col else 64)
+        q=z["proposal"]["quote"]
+        if col and len(q["text"].rstrip())>120:
+            lo=q["text"].find(" ",len(q["text"].rstrip())-120)+1
+            q=dict(q,start=q["start"]+lo,text=q["text"][lo:])
+            quoted,span=excerpt_label(q,53,130)
+            quoted="… "+quoted
+        else:quoted,span=excerpt_label(q,53,125 if col else 64)
         text(ax,0,.603,quoted,10,linespacing=1.35)
         if pick=="opt-out":
             text(ax,0,.425,"Four novelty votes. Origin unresolved.",9,color=RUST)
@@ -381,6 +387,7 @@ def draw_ideas():
             text(ax,0,.146,companion,9)
         else:
             ballot=item["ballots"][0];ev=ballot["evidence"]
+            text(ax,0,.331,"Proposal characters "+span,7.5,color=MUTED)
             text(ax,0,.245,"First source span chosen by Qwen, forward order",8,weight="bold",color=MUTED)
             text(ax,0,.133,wrap(ev["text"],47,60)+"   ["+str(ev["start"])+"–"+str(ev["end"])+"]",9,color=BLUE)
     f.text(.055,.034,"The census uses frozen votes. Named changes to a printed value require permission. Repeated occurrences across sibling responses share a parent.",fontsize=8.2,color=MUTED)
@@ -397,17 +404,26 @@ def draw_training():
     cleanbase=next((z for z in d["fits"] if z["arm"]=="base" and z["condition"]=="clean"),None)
     if cleanbase:
         a.axvspan(max(0,cleanbase["estimate"]-.05),1,fc="#e6f1eb",alpha=.75,zorder=0)
+    positions=defaultdict(list)
     for k,(arm,color) in enumerate(cols.items()):
         subset=[x for x in d["fits"] if x["arm"]==arm]
         points=[]
         for r in subset:
             if r["condition"]!=cond:continue
             z=next((v for v in subset if v["seed"]==r["seed"] and v["condition"]=="clean"),None)
-            if z:points.append((z["estimate"],r["estimate"]))
+            if z:
+                point=(z["estimate"],r["estimate"]);points.append(point)
+                positions[point].append((z["valid"],z["n"],r["valid"],r["n"]))
         if points:a.scatter(*zip(*points),s=51,marker=markers[k],facecolors="none" if k>1 else color,
                             edgecolors=color,linewidths=1.5,label=arm,zorder=3+k*.1)
     a.set(xlim=(-.06,1.06),ylim=(-.06,1.06),xlabel="Clean decision validity",ylabel=SOURCE[cond]+" validity");grid(a)
-    a.legend(loc="upper left",bbox_to_anchor=(0,-.28),ncol=3,fontsize=7.2,frameon=False,handlelength=.9,columnspacing=.8)
+    if len(positions)==1:
+        point,rows=next(iter(positions.items()));c,n,y,k=rows[0]
+        if len(set(rows))==1:
+            a.annotate(f"{len(rows)} arm/seed points coincide\n{c}/{n} clean  ·  {y}/{k} replay",xy=point,xytext=(.23,.61),
+                       textcoords="axes fraction",fontsize=8,color=INK,
+                       arrowprops=dict(arrowstyle="-",color=MUTED,lw=.8,shrinkB=6))
+    a.legend(loc="lower right",bbox_to_anchor=(.99,.015),ncol=2,fontsize=7.1,frameon=False,handlelength=.9,columnspacing=.8)
     b=f.add_axes([.59,.605,.35,.195]);panel(b,"Disjoint tuning task")
     for i,arm in enumerate(("task-clean","task-dropout","task-loop")):
         for j,kind in enumerate(("unrelated","controlled","progressing")):
@@ -454,7 +470,7 @@ def draw_training():
         r=d["predictions"].get("all",{}).get(key,{})
         if r:
             c.barh(j,r["brier"],height=.45,color=col);c.text(r["brier"]+.006,j,f"{r['brier']:.3f}",va="center",fontsize=8)
-    c.set_yticks([0,1],["Text / length","Plus hidden layers"]);c.set_xlabel("Brier score");c.set_xlim(0,max([.32]+[v.get("brier",0)*1.25 for v in d["predictions"].get("all",{}).values() if isinstance(v,dict)]));grid(c)
+    c.set_yticks([0,1],["Text / length","Text + hidden"]);c.set_xlabel("Brier score");c.set_xlim(0,max([.32]+[v.get("brier",0)*1.25 for v in d["predictions"].get("all",{}).values() if isinstance(v,dict)]));grid(c)
     if not d["predictions"]:c.text(.5,.5,"Readout phase pending",ha="center",transform=c.transAxes,color=MUTED)
     e=f.add_axes([.59,.088,.35,.135]);panel(e,"Decision readout by depth and layer")
     depths=("prompt","early","deep");layers=("embedding","9","27")

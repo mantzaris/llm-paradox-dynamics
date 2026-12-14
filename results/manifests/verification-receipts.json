@@ -6,5 +6,9 @@
   "recover": {
     "sorted_index_sha256": "77e5f7b248170d4294d354989ec45fbc440343fbffc35ac493169d15ab176bf2",
     "verified_shards": 19
+  },
+  "test": {
+    "sorted_index_sha256": "97a2b852fac58d067c9b519862f76c7faa2e2561eaa6cf4065b28e24797be463",
+    "verified_shards": 1669
   }
 }

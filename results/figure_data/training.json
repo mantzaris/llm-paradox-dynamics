@@ -1,0 +1,5318 @@
+{
+  "contrasts": [
+    {
+      "arm": "base",
+      "condition": "clean",
+      "control": "cue",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "base",
+      "condition": "natural",
+      "control": "cue",
+      "estimate": null,
+      "hi": null,
+      "lo": null,
+      "secondary": {
+        "checked_progress": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "detector_cycle": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "premature": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "reviewed_valid": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        }
+      },
+      "structures": 0
+    },
+    {
+      "arm": "base",
+      "condition": "controlled",
+      "control": "cue",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": -0.16666666666666666,
+          "hi": 0.0,
+          "lo": -0.5,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.3333333333333333,
+          "hi": 0.6666666666666666,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "base",
+      "condition": "progressing",
+      "control": "cue",
+      "estimate": -0.16666666666666666,
+      "hi": 0.0,
+      "lo": -0.5,
+      "secondary": {
+        "checked_progress": {
+          "estimate": -0.16666666666666666,
+          "hi": 0.0,
+          "lo": -0.5,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "base",
+      "condition": "fresh",
+      "control": "cue",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "base",
+      "condition": "unrelated",
+      "control": "cue",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "base",
+      "condition": "clean",
+      "control": "placebo",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "base",
+      "condition": "natural",
+      "control": "placebo",
+      "estimate": null,
+      "hi": null,
+      "lo": null,
+      "secondary": {
+        "checked_progress": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "detector_cycle": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "premature": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "reviewed_valid": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        }
+      },
+      "structures": 0
+    },
+    {
+      "arm": "base",
+      "condition": "controlled",
+      "control": "placebo",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "base",
+      "condition": "progressing",
+      "control": "placebo",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.05555555555555556,
+          "hi": 0.16666666666666666,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": -0.27777777777777773,
+          "hi": -0.05555555555555555,
+          "lo": -0.5,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "base",
+      "condition": "fresh",
+      "control": "placebo",
+      "estimate": -0.05555555555555554,
+      "hi": 0.16666666666666666,
+      "lo": -0.3333333333333333,
+      "secondary": {
+        "checked_progress": {
+          "estimate": -0.16666666666666666,
+          "hi": 0.0,
+          "lo": -0.38888888888888884,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.11111111111111112,
+          "hi": 0.3333333333333333,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": -0.1111111111111111,
+          "hi": 0.0,
+          "lo": -0.3333333333333333,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "base",
+      "condition": "unrelated",
+      "control": "placebo",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.11111111111111112,
+          "hi": 0.3333333333333333,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "combined",
+      "condition": "clean",
+      "control": "base",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "combined",
+      "condition": "natural",
+      "control": "base",
+      "estimate": null,
+      "hi": null,
+      "lo": null,
+      "secondary": {
+        "checked_progress": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "detector_cycle": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "premature": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "reviewed_valid": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        }
+      },
+      "structures": 0
+    },
+    {
+      "arm": "combined",
+      "condition": "controlled",
+      "control": "base",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "combined",
+      "condition": "progressing",
+      "control": "base",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.05555555555555555,
+          "hi": 0.16666666666666666,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "combined",
+      "condition": "fresh",
+      "control": "base",
+      "estimate": 0.1111111111111111,
+      "hi": 0.3333333333333333,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.16666666666666666,
+          "hi": 0.38888888888888884,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": -0.16666666666666666,
+          "hi": 0.0,
+          "lo": -0.5,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.1111111111111111,
+          "hi": 0.3333333333333333,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "combined",
+      "condition": "unrelated",
+      "control": "base",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": -0.11111111111111112,
+          "hi": 0.0,
+          "lo": -0.3333333333333333,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "combined",
+      "condition": "clean",
+      "control": "cue",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "combined",
+      "condition": "natural",
+      "control": "cue",
+      "estimate": null,
+      "hi": null,
+      "lo": null,
+      "secondary": {
+        "checked_progress": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "detector_cycle": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "premature": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "reviewed_valid": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        }
+      },
+      "structures": 0
+    },
+    {
+      "arm": "combined",
+      "condition": "controlled",
+      "control": "cue",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": -0.16666666666666666,
+          "hi": 0.0,
+          "lo": -0.5,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.3333333333333333,
+          "hi": 0.6666666666666666,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "combined",
+      "condition": "progressing",
+      "control": "cue",
+      "estimate": -0.16666666666666666,
+      "hi": 0.0,
+      "lo": -0.5,
+      "secondary": {
+        "checked_progress": {
+          "estimate": -0.11111111111111112,
+          "hi": 0.16666666666666666,
+          "lo": -0.5,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "combined",
+      "condition": "fresh",
+      "control": "cue",
+      "estimate": 0.1111111111111111,
+      "hi": 0.3333333333333333,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.16666666666666666,
+          "hi": 0.38888888888888884,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": -0.16666666666666666,
+          "hi": 0.0,
+          "lo": -0.5,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.1111111111111111,
+          "hi": 0.3333333333333333,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "combined",
+      "condition": "unrelated",
+      "control": "cue",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": -0.11111111111111112,
+          "hi": 0.0,
+          "lo": -0.3333333333333333,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "combined",
+      "condition": "clean",
+      "control": "placebo",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "combined",
+      "condition": "natural",
+      "control": "placebo",
+      "estimate": null,
+      "hi": null,
+      "lo": null,
+      "secondary": {
+        "checked_progress": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "detector_cycle": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "premature": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "reviewed_valid": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        }
+      },
+      "structures": 0
+    },
+    {
+      "arm": "combined",
+      "condition": "controlled",
+      "control": "placebo",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "combined",
+      "condition": "progressing",
+      "control": "placebo",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.11111111111111112,
+          "hi": 0.22222222222222224,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": -0.27777777777777773,
+          "hi": -0.05555555555555555,
+          "lo": -0.5,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "combined",
+      "condition": "fresh",
+      "control": "placebo",
+      "estimate": 0.05555555555555556,
+      "hi": 0.16666666666666666,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.16666666666666666,
+          "lo": -0.16666666666666666,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": -0.05555555555555555,
+          "hi": 0.0,
+          "lo": -0.16666666666666666,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "combined",
+      "condition": "unrelated",
+      "control": "placebo",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "cue",
+      "condition": "clean",
+      "control": "base",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "cue",
+      "condition": "natural",
+      "control": "base",
+      "estimate": null,
+      "hi": null,
+      "lo": null,
+      "secondary": {
+        "checked_progress": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "detector_cycle": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "premature": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "reviewed_valid": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        }
+      },
+      "structures": 0
+    },
+    {
+      "arm": "cue",
+      "condition": "controlled",
+      "control": "base",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.16666666666666666,
+          "hi": 0.5,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": -0.3333333333333333,
+          "hi": 0.0,
+          "lo": -0.6666666666666666,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "cue",
+      "condition": "progressing",
+      "control": "base",
+      "estimate": 0.16666666666666666,
+      "hi": 0.5,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.16666666666666666,
+          "hi": 0.5,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "cue",
+      "condition": "fresh",
+      "control": "base",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "cue",
+      "condition": "unrelated",
+      "control": "base",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "cue",
+      "condition": "clean",
+      "control": "placebo",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "cue",
+      "condition": "natural",
+      "control": "placebo",
+      "estimate": null,
+      "hi": null,
+      "lo": null,
+      "secondary": {
+        "checked_progress": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "detector_cycle": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "premature": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "reviewed_valid": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        }
+      },
+      "structures": 0
+    },
+    {
+      "arm": "cue",
+      "condition": "controlled",
+      "control": "placebo",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.16666666666666666,
+          "hi": 0.5,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": -0.3333333333333333,
+          "hi": 0.0,
+          "lo": -0.6666666666666666,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "cue",
+      "condition": "progressing",
+      "control": "placebo",
+      "estimate": 0.16666666666666666,
+      "hi": 0.5,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.22222222222222224,
+          "hi": 0.5555555555555556,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": -0.27777777777777773,
+          "hi": -0.05555555555555555,
+          "lo": -0.5,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "cue",
+      "condition": "fresh",
+      "control": "placebo",
+      "estimate": -0.05555555555555554,
+      "hi": 0.16666666666666666,
+      "lo": -0.3333333333333333,
+      "secondary": {
+        "checked_progress": {
+          "estimate": -0.16666666666666666,
+          "hi": 0.0,
+          "lo": -0.38888888888888884,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.11111111111111112,
+          "hi": 0.3333333333333333,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": -0.1111111111111111,
+          "hi": 0.0,
+          "lo": -0.3333333333333333,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "cue",
+      "condition": "unrelated",
+      "control": "placebo",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.11111111111111112,
+          "hi": 0.3333333333333333,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "onset",
+      "condition": "clean",
+      "control": "base",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "onset",
+      "condition": "natural",
+      "control": "base",
+      "estimate": null,
+      "hi": null,
+      "lo": null,
+      "secondary": {
+        "checked_progress": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "detector_cycle": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "premature": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "reviewed_valid": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        }
+      },
+      "structures": 0
+    },
+    {
+      "arm": "onset",
+      "condition": "controlled",
+      "control": "base",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "onset",
+      "condition": "progressing",
+      "control": "base",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.1111111111111111,
+          "hi": 0.2222222222222222,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "onset",
+      "condition": "fresh",
+      "control": "base",
+      "estimate": 0.1111111111111111,
+      "hi": 0.3333333333333333,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.1111111111111111,
+          "hi": 0.3333333333333333,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": -0.11111111111111112,
+          "hi": 0.0,
+          "lo": -0.3333333333333333,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.1111111111111111,
+          "hi": 0.3333333333333333,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "onset",
+      "condition": "unrelated",
+      "control": "base",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": -0.11111111111111112,
+          "hi": 0.0,
+          "lo": -0.3333333333333333,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "onset",
+      "condition": "clean",
+      "control": "cue",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "onset",
+      "condition": "natural",
+      "control": "cue",
+      "estimate": null,
+      "hi": null,
+      "lo": null,
+      "secondary": {
+        "checked_progress": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "detector_cycle": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "premature": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "reviewed_valid": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        }
+      },
+      "structures": 0
+    },
+    {
+      "arm": "onset",
+      "condition": "controlled",
+      "control": "cue",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": -0.16666666666666666,
+          "hi": 0.0,
+          "lo": -0.5,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.3333333333333333,
+          "hi": 0.6666666666666666,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "onset",
+      "condition": "progressing",
+      "control": "cue",
+      "estimate": -0.16666666666666666,
+      "hi": 0.0,
+      "lo": -0.5,
+      "secondary": {
+        "checked_progress": {
+          "estimate": -0.16666666666666666,
+          "hi": 0.0,
+          "lo": -0.5,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.1111111111111111,
+          "hi": 0.2222222222222222,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "onset",
+      "condition": "fresh",
+      "control": "cue",
+      "estimate": 0.1111111111111111,
+      "hi": 0.3333333333333333,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.1111111111111111,
+          "hi": 0.3333333333333333,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": -0.11111111111111112,
+          "hi": 0.0,
+          "lo": -0.3333333333333333,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.1111111111111111,
+          "hi": 0.3333333333333333,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "onset",
+      "condition": "unrelated",
+      "control": "cue",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": -0.11111111111111112,
+          "hi": 0.0,
+          "lo": -0.3333333333333333,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "onset",
+      "condition": "clean",
+      "control": "placebo",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "onset",
+      "condition": "natural",
+      "control": "placebo",
+      "estimate": null,
+      "hi": null,
+      "lo": null,
+      "secondary": {
+        "checked_progress": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "detector_cycle": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "premature": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "reviewed_valid": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        }
+      },
+      "structures": 0
+    },
+    {
+      "arm": "onset",
+      "condition": "controlled",
+      "control": "placebo",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "onset",
+      "condition": "progressing",
+      "control": "placebo",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.05555555555555556,
+          "hi": 0.16666666666666666,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": -0.16666666666666666,
+          "hi": -0.05555555555555555,
+          "lo": -0.27777777777777773,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "onset",
+      "condition": "fresh",
+      "control": "placebo",
+      "estimate": 0.05555555555555556,
+      "hi": 0.16666666666666666,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": -0.05555555555555555,
+          "hi": 0.0,
+          "lo": -0.16666666666666666,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "onset",
+      "condition": "unrelated",
+      "control": "placebo",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "placebo",
+      "condition": "clean",
+      "control": "base",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "placebo",
+      "condition": "natural",
+      "control": "base",
+      "estimate": null,
+      "hi": null,
+      "lo": null,
+      "secondary": {
+        "checked_progress": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "detector_cycle": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "premature": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "reviewed_valid": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        }
+      },
+      "structures": 0
+    },
+    {
+      "arm": "placebo",
+      "condition": "controlled",
+      "control": "base",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "placebo",
+      "condition": "progressing",
+      "control": "base",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": -0.05555555555555556,
+          "hi": 0.0,
+          "lo": -0.16666666666666666,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.27777777777777773,
+          "hi": 0.5,
+          "lo": 0.05555555555555555,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "placebo",
+      "condition": "fresh",
+      "control": "base",
+      "estimate": 0.05555555555555554,
+      "hi": 0.3333333333333333,
+      "lo": -0.16666666666666666,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.16666666666666666,
+          "hi": 0.38888888888888884,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": -0.11111111111111112,
+          "hi": 0.0,
+          "lo": -0.3333333333333333,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.1111111111111111,
+          "hi": 0.3333333333333333,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "placebo",
+      "condition": "unrelated",
+      "control": "base",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": -0.11111111111111112,
+          "hi": 0.0,
+          "lo": -0.3333333333333333,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "placebo",
+      "condition": "clean",
+      "control": "cue",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "placebo",
+      "condition": "natural",
+      "control": "cue",
+      "estimate": null,
+      "hi": null,
+      "lo": null,
+      "secondary": {
+        "checked_progress": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "detector_cycle": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "premature": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "reviewed_valid": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        }
+      },
+      "structures": 0
+    },
+    {
+      "arm": "placebo",
+      "condition": "controlled",
+      "control": "cue",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": -0.16666666666666666,
+          "hi": 0.0,
+          "lo": -0.5,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.3333333333333333,
+          "hi": 0.6666666666666666,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "placebo",
+      "condition": "progressing",
+      "control": "cue",
+      "estimate": -0.16666666666666666,
+      "hi": 0.0,
+      "lo": -0.5,
+      "secondary": {
+        "checked_progress": {
+          "estimate": -0.22222222222222224,
+          "hi": 0.0,
+          "lo": -0.5555555555555556,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.27777777777777773,
+          "hi": 0.5,
+          "lo": 0.05555555555555555,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "placebo",
+      "condition": "fresh",
+      "control": "cue",
+      "estimate": 0.05555555555555554,
+      "hi": 0.3333333333333333,
+      "lo": -0.16666666666666666,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.16666666666666666,
+          "hi": 0.38888888888888884,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": -0.11111111111111112,
+          "hi": 0.0,
+          "lo": -0.3333333333333333,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.1111111111111111,
+          "hi": 0.3333333333333333,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "placebo",
+      "condition": "unrelated",
+      "control": "cue",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": -0.11111111111111112,
+          "hi": 0.0,
+          "lo": -0.3333333333333333,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "supervised",
+      "condition": "clean",
+      "control": "base",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "supervised",
+      "condition": "natural",
+      "control": "base",
+      "estimate": null,
+      "hi": null,
+      "lo": null,
+      "secondary": {
+        "checked_progress": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "detector_cycle": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "premature": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "reviewed_valid": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        }
+      },
+      "structures": 0
+    },
+    {
+      "arm": "supervised",
+      "condition": "controlled",
+      "control": "base",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": -0.16666666666666666,
+          "hi": 0.0,
+          "lo": -0.5,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "supervised",
+      "condition": "progressing",
+      "control": "base",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.27777777777777773,
+          "hi": 0.611111111111111,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "supervised",
+      "condition": "fresh",
+      "control": "base",
+      "estimate": 0.1111111111111111,
+      "hi": 0.3333333333333333,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.2222222222222222,
+          "hi": 0.4444444444444444,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": -0.16666666666666666,
+          "hi": 0.0,
+          "lo": -0.5,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.1111111111111111,
+          "hi": 0.3333333333333333,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "supervised",
+      "condition": "unrelated",
+      "control": "base",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": -0.05555555555555556,
+          "hi": 0.0,
+          "lo": -0.16666666666666666,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "supervised",
+      "condition": "clean",
+      "control": "cue",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "supervised",
+      "condition": "natural",
+      "control": "cue",
+      "estimate": null,
+      "hi": null,
+      "lo": null,
+      "secondary": {
+        "checked_progress": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "detector_cycle": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "premature": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "reviewed_valid": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        }
+      },
+      "structures": 0
+    },
+    {
+      "arm": "supervised",
+      "condition": "controlled",
+      "control": "cue",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": -0.16666666666666666,
+          "hi": 0.0,
+          "lo": -0.5,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.16666666666666666,
+          "hi": 0.5,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "supervised",
+      "condition": "progressing",
+      "control": "cue",
+      "estimate": -0.16666666666666666,
+      "hi": 0.0,
+      "lo": -0.5,
+      "secondary": {
+        "checked_progress": {
+          "estimate": -0.16666666666666666,
+          "hi": 0.0,
+          "lo": -0.5,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.27777777777777773,
+          "hi": 0.611111111111111,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "supervised",
+      "condition": "fresh",
+      "control": "cue",
+      "estimate": 0.1111111111111111,
+      "hi": 0.3333333333333333,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.2222222222222222,
+          "hi": 0.4444444444444444,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": -0.16666666666666666,
+          "hi": 0.0,
+          "lo": -0.5,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.1111111111111111,
+          "hi": 0.3333333333333333,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "supervised",
+      "condition": "unrelated",
+      "control": "cue",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": -0.05555555555555556,
+          "hi": 0.0,
+          "lo": -0.16666666666666666,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "supervised",
+      "condition": "clean",
+      "control": "placebo",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "supervised",
+      "condition": "natural",
+      "control": "placebo",
+      "estimate": null,
+      "hi": null,
+      "lo": null,
+      "secondary": {
+        "checked_progress": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "detector_cycle": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "premature": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        },
+        "reviewed_valid": {
+          "estimate": null,
+          "hi": null,
+          "lo": null,
+          "structures": 0
+        }
+      },
+      "structures": 0
+    },
+    {
+      "arm": "supervised",
+      "condition": "controlled",
+      "control": "placebo",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": -0.16666666666666666,
+          "hi": 0.0,
+          "lo": -0.5,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "supervised",
+      "condition": "progressing",
+      "control": "placebo",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.05555555555555556,
+          "hi": 0.16666666666666666,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 9.25185853854297e-18,
+          "hi": 0.16666666666666666,
+          "lo": -0.16666666666666666,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "supervised",
+      "condition": "fresh",
+      "control": "placebo",
+      "estimate": 0.05555555555555556,
+      "hi": 0.16666666666666666,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.05555555555555555,
+          "hi": 0.3333333333333333,
+          "lo": -0.16666666666666666,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": -0.05555555555555555,
+          "hi": 0.0,
+          "lo": -0.16666666666666666,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    },
+    {
+      "arm": "supervised",
+      "condition": "unrelated",
+      "control": "placebo",
+      "estimate": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "secondary": {
+        "checked_progress": {
+          "estimate": 0.05555555555555555,
+          "hi": 0.16666666666666666,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "detector_cycle": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "premature": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        },
+        "reviewed_valid": {
+          "estimate": 0.0,
+          "hi": 0.0,
+          "lo": 0.0,
+          "structures": 6
+        }
+      },
+      "structures": 6
+    }
+  ],
+  "device": "cuda:0",
+  "fit_manifest": [
+    {
+      "archive": "fits/combined-17",
+      "arm": "combined",
+      "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "deep_positive_candidates": 4,
+      "device": "cuda:0",
+      "files": {
+        "adapter_config.json": {
+          "bytes": 1221,
+          "sha256": "f88aa804deaf5613f2fb1191f7b25aaf1d90253808b8ed1c01dac52aab6d1aa9"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 2625672,
+          "sha256": "9aace3078dddb4299fc702e13e5c1b91eeb806d6faecdaff0790a3b1879be28f"
+        }
+      },
+      "group": "fit",
+      "id": "combined-17",
+      "parameters": 655360,
+      "parent_source_commit": "7414a6590c1f62cb8362330611e2b67019745dda",
+      "peak_alloc_bytes": 8543710208,
+      "peak_reserved_bytes": 8629780480,
+      "precision": "BF16 base / FP32 trainable LoRA",
+      "reference_positions": 12,
+      "rehearsal_pool": "clean project tails",
+      "sampled_target_positions": 720,
+      "schema": 1,
+      "seconds": 9.073650965990964,
+      "seed": 17,
+      "source_hash": "1e5ab2a61a0aa8a3cd108cb1585eda8423e13e8f96da5426d1f0f2518377bc49",
+      "status": "fit",
+      "steps": 10,
+      "supervised_source": "matched inside preferences"
+    },
+    {
+      "archive": "fits/combined-41",
+      "arm": "combined",
+      "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "deep_positive_candidates": 4,
+      "device": "cuda:0",
+      "files": {
+        "adapter_config.json": {
+          "bytes": 1221,
+          "sha256": "f88aa804deaf5613f2fb1191f7b25aaf1d90253808b8ed1c01dac52aab6d1aa9"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 2625672,
+          "sha256": "949140ea234413bbe1a405cfa349736c86c3c8a3af0655ae943a18ad365ff823"
+        }
+      },
+      "group": "fit",
+      "id": "combined-41",
+      "parameters": 655360,
+      "parent_source_commit": "7414a6590c1f62cb8362330611e2b67019745dda",
+      "peak_alloc_bytes": 8543710208,
+      "peak_reserved_bytes": 8629780480,
+      "precision": "BF16 base / FP32 trainable LoRA",
+      "reference_positions": 12,
+      "rehearsal_pool": "clean project tails",
+      "sampled_target_positions": 720,
+      "schema": 1,
+      "seconds": 9.070268705952913,
+      "seed": 41,
+      "source_hash": "1e5ab2a61a0aa8a3cd108cb1585eda8423e13e8f96da5426d1f0f2518377bc49",
+      "status": "fit",
+      "steps": 10,
+      "supervised_source": "matched inside preferences"
+    },
+    {
+      "archive": "fits/combined-73",
+      "arm": "combined",
+      "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "deep_positive_candidates": 4,
+      "device": "cuda:0",
+      "files": {
+        "adapter_config.json": {
+          "bytes": 1221,
+          "sha256": "f88aa804deaf5613f2fb1191f7b25aaf1d90253808b8ed1c01dac52aab6d1aa9"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 2625672,
+          "sha256": "7279833710425d6b388675918f5629aae45e3c06705614240291a68a2caea449"
+        }
+      },
+      "group": "fit",
+      "id": "combined-73",
+      "parameters": 655360,
+      "parent_source_commit": "7414a6590c1f62cb8362330611e2b67019745dda",
+      "peak_alloc_bytes": 8543098880,
+      "peak_reserved_bytes": 8648654848,
+      "precision": "BF16 base / FP32 trainable LoRA",
+      "reference_positions": 12,
+      "rehearsal_pool": "clean project tails",
+      "sampled_target_positions": 720,
+      "schema": 1,
+      "seconds": 9.230380942986812,
+      "seed": 73,
+      "source_hash": "1e5ab2a61a0aa8a3cd108cb1585eda8423e13e8f96da5426d1f0f2518377bc49",
+      "status": "fit",
+      "steps": 10,
+      "supervised_source": "matched inside preferences"
+    },
+    {
+      "archive": "fits/onset-17",
+      "arm": "onset",
+      "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "deep_positive_candidates": 4,
+      "device": "cuda:0",
+      "files": {
+        "adapter_config.json": {
+          "bytes": 1221,
+          "sha256": "f88aa804deaf5613f2fb1191f7b25aaf1d90253808b8ed1c01dac52aab6d1aa9"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 2625672,
+          "sha256": "3a7c68b155a3ec598841462f85196a399371f00e75234164a1e50dcdbcd459f9"
+        }
+      },
+      "group": "fit",
+      "id": "onset-17",
+      "parameters": 655360,
+      "parent_source_commit": "7414a6590c1f62cb8362330611e2b67019745dda",
+      "peak_alloc_bytes": 8512957952,
+      "peak_reserved_bytes": 8613003264,
+      "precision": "BF16 base / FP32 trainable LoRA",
+      "reference_positions": 12,
+      "rehearsal_pool": "clean project tails",
+      "sampled_target_positions": 720,
+      "schema": 1,
+      "seconds": 9.05822166800499,
+      "seed": 17,
+      "source_hash": "1e5ab2a61a0aa8a3cd108cb1585eda8423e13e8f96da5426d1f0f2518377bc49",
+      "status": "fit",
+      "steps": 10,
+      "supervised_source": "matched inside preferences"
+    },
+    {
+      "archive": "fits/onset-41",
+      "arm": "onset",
+      "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "deep_positive_candidates": 4,
+      "device": "cuda:0",
+      "files": {
+        "adapter_config.json": {
+          "bytes": 1221,
+          "sha256": "f88aa804deaf5613f2fb1191f7b25aaf1d90253808b8ed1c01dac52aab6d1aa9"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 2625672,
+          "sha256": "149c9d6eac607598d5ab3299393fb969e71da282030a3913a200a5c615681140"
+        }
+      },
+      "group": "fit",
+      "id": "onset-41",
+      "parameters": 655360,
+      "parent_source_commit": "7414a6590c1f62cb8362330611e2b67019745dda",
+      "peak_alloc_bytes": 8512957952,
+      "peak_reserved_bytes": 8613003264,
+      "precision": "BF16 base / FP32 trainable LoRA",
+      "reference_positions": 12,
+      "rehearsal_pool": "clean project tails",
+      "sampled_target_positions": 720,
+      "schema": 1,
+      "seconds": 9.005892484041397,
+      "seed": 41,
+      "source_hash": "1e5ab2a61a0aa8a3cd108cb1585eda8423e13e8f96da5426d1f0f2518377bc49",
+      "status": "fit",
+      "steps": 10,
+      "supervised_source": "matched inside preferences"
+    },
+    {
+      "archive": "fits/onset-73",
+      "arm": "onset",
+      "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "deep_positive_candidates": 4,
+      "device": "cuda:0",
+      "files": {
+        "adapter_config.json": {
+          "bytes": 1221,
+          "sha256": "f88aa804deaf5613f2fb1191f7b25aaf1d90253808b8ed1c01dac52aab6d1aa9"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 2625672,
+          "sha256": "d11ae00c561d0a7d77f6d3245b9c3dace00d94e4dc8ae870e913aff806fcfa43"
+        }
+      },
+      "group": "fit",
+      "id": "onset-73",
+      "parameters": 655360,
+      "parent_source_commit": "7414a6590c1f62cb8362330611e2b67019745dda",
+      "peak_alloc_bytes": 8514369024,
+      "peak_reserved_bytes": 8598323200,
+      "precision": "BF16 base / FP32 trainable LoRA",
+      "reference_positions": 12,
+      "rehearsal_pool": "clean project tails",
+      "sampled_target_positions": 720,
+      "schema": 1,
+      "seconds": 8.985066104971338,
+      "seed": 73,
+      "source_hash": "1e5ab2a61a0aa8a3cd108cb1585eda8423e13e8f96da5426d1f0f2518377bc49",
+      "status": "fit",
+      "steps": 10,
+      "supervised_source": "matched inside preferences"
+    },
+    {
+      "archive": "fits/placebo-17",
+      "arm": "placebo",
+      "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "deep_positive_candidates": 4,
+      "device": "cuda:0",
+      "files": {
+        "adapter_config.json": {
+          "bytes": 1221,
+          "sha256": "f88aa804deaf5613f2fb1191f7b25aaf1d90253808b8ed1c01dac52aab6d1aa9"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 2625672,
+          "sha256": "8603a7bb5f32fcb5f886ff2b79947b41491caaccd6b9850086ae23d0605d1e1e"
+        }
+      },
+      "group": "fit",
+      "id": "placebo-17",
+      "parameters": 655360,
+      "parent_source_commit": "7414a6590c1f62cb8362330611e2b67019745dda",
+      "peak_alloc_bytes": 8609179136,
+      "peak_reserved_bytes": 8696889344,
+      "precision": "BF16 base / FP32 trainable LoRA",
+      "reference_positions": 12,
+      "rehearsal_pool": "clean project tails",
+      "sampled_target_positions": 720,
+      "schema": 1,
+      "seconds": 10.02515974099515,
+      "seed": 17,
+      "source_hash": "1e5ab2a61a0aa8a3cd108cb1585eda8423e13e8f96da5426d1f0f2518377bc49",
+      "status": "fit",
+      "steps": 10,
+      "supervised_source": "matched inside preferences"
+    },
+    {
+      "archive": "fits/placebo-41",
+      "arm": "placebo",
+      "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "deep_positive_candidates": 4,
+      "device": "cuda:0",
+      "files": {
+        "adapter_config.json": {
+          "bytes": 1221,
+          "sha256": "f88aa804deaf5613f2fb1191f7b25aaf1d90253808b8ed1c01dac52aab6d1aa9"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 2625672,
+          "sha256": "4f6aaaed19768a2744436d0e7f3a2ec24b06134369e1a606a4bcdd8401a59c7c"
+        }
+      },
+      "group": "fit",
+      "id": "placebo-41",
+      "parameters": 655360,
+      "parent_source_commit": "7414a6590c1f62cb8362330611e2b67019745dda",
+      "peak_alloc_bytes": 8612621824,
+      "peak_reserved_bytes": 8703180800,
+      "precision": "BF16 base / FP32 trainable LoRA",
+      "reference_positions": 12,
+      "rehearsal_pool": "clean project tails",
+      "sampled_target_positions": 720,
+      "schema": 1,
+      "seconds": 9.372621573042125,
+      "seed": 41,
+      "source_hash": "1e5ab2a61a0aa8a3cd108cb1585eda8423e13e8f96da5426d1f0f2518377bc49",
+      "status": "fit",
+      "steps": 10,
+      "supervised_source": "matched inside preferences"
+    },
+    {
+      "archive": "fits/placebo-73",
+      "arm": "placebo",
+      "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "deep_positive_candidates": 4,
+      "device": "cuda:0",
+      "files": {
+        "adapter_config.json": {
+          "bytes": 1221,
+          "sha256": "f88aa804deaf5613f2fb1191f7b25aaf1d90253808b8ed1c01dac52aab6d1aa9"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 2625672,
+          "sha256": "d9051bd2af0ba98bda4e0298b8207bb558e0bcf9c0b1e0d07b7b0930825aec4e"
+        }
+      },
+      "group": "fit",
+      "id": "placebo-73",
+      "parameters": 655360,
+      "parent_source_commit": "7414a6590c1f62cb8362330611e2b67019745dda",
+      "peak_alloc_bytes": 8644233728,
+      "peak_reserved_bytes": 8770289664,
+      "precision": "BF16 base / FP32 trainable LoRA",
+      "reference_positions": 12,
+      "rehearsal_pool": "clean project tails",
+      "sampled_target_positions": 720,
+      "schema": 1,
+      "seconds": 9.4440133679891,
+      "seed": 73,
+      "source_hash": "1e5ab2a61a0aa8a3cd108cb1585eda8423e13e8f96da5426d1f0f2518377bc49",
+      "status": "fit",
+      "steps": 10,
+      "supervised_source": "matched inside preferences"
+    },
+    {
+      "archive": "fits/supervised-17",
+      "arm": "supervised",
+      "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "deep_positive_candidates": 4,
+      "device": "cuda:0",
+      "files": {
+        "adapter_config.json": {
+          "bytes": 1221,
+          "sha256": "f88aa804deaf5613f2fb1191f7b25aaf1d90253808b8ed1c01dac52aab6d1aa9"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 2625672,
+          "sha256": "2f73d33480f577dcb1457b3423d5f448e6281866395a17bcfc37a49c3d54ac06"
+        }
+      },
+      "group": "fit",
+      "id": "supervised-17",
+      "parameters": 655360,
+      "parent_source_commit": "7414a6590c1f62cb8362330611e2b67019745dda",
+      "peak_alloc_bytes": 8548925440,
+      "peak_reserved_bytes": 8636071936,
+      "precision": "BF16 base / FP32 trainable LoRA",
+      "reference_positions": 12,
+      "rehearsal_pool": "clean project tails",
+      "sampled_target_positions": 720,
+      "schema": 1,
+      "seconds": 9.537483075982891,
+      "seed": 17,
+      "source_hash": "1e5ab2a61a0aa8a3cd108cb1585eda8423e13e8f96da5426d1f0f2518377bc49",
+      "status": "fit",
+      "steps": 10,
+      "supervised_source": "matched inside preferences"
+    },
+    {
+      "archive": "fits/supervised-41",
+      "arm": "supervised",
+      "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "deep_positive_candidates": 4,
+      "device": "cuda:0",
+      "files": {
+        "adapter_config.json": {
+          "bytes": 1221,
+          "sha256": "f88aa804deaf5613f2fb1191f7b25aaf1d90253808b8ed1c01dac52aab6d1aa9"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 2625672,
+          "sha256": "e719c8ddf39964408ccf18c4f2f308637031db2e5c5474a6f5dc14131855bcfd"
+        }
+      },
+      "group": "fit",
+      "id": "supervised-41",
+      "parameters": 655360,
+      "parent_source_commit": "7414a6590c1f62cb8362330611e2b67019745dda",
+      "peak_alloc_bytes": 8548925440,
+      "peak_reserved_bytes": 8636071936,
+      "precision": "BF16 base / FP32 trainable LoRA",
+      "reference_positions": 12,
+      "rehearsal_pool": "clean project tails",
+      "sampled_target_positions": 720,
+      "schema": 1,
+      "seconds": 9.142486841999926,
+      "seed": 41,
+      "source_hash": "1e5ab2a61a0aa8a3cd108cb1585eda8423e13e8f96da5426d1f0f2518377bc49",
+      "status": "fit",
+      "steps": 10,
+      "supervised_source": "matched inside preferences"
+    },
+    {
+      "archive": "fits/supervised-73",
+      "arm": "supervised",
+      "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "deep_positive_candidates": 4,
+      "device": "cuda:0",
+      "files": {
+        "adapter_config.json": {
+          "bytes": 1221,
+          "sha256": "f88aa804deaf5613f2fb1191f7b25aaf1d90253808b8ed1c01dac52aab6d1aa9"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 2625672,
+          "sha256": "a19ef807f8b8e4eb5a0a810554053f73382eba0357f4ba4902ed8e3f7cdf295b"
+        }
+      },
+      "group": "fit",
+      "id": "supervised-73",
+      "parameters": 655360,
+      "parent_source_commit": "7414a6590c1f62cb8362330611e2b67019745dda",
+      "peak_alloc_bytes": 8552373248,
+      "peak_reserved_bytes": 8617197568,
+      "precision": "BF16 base / FP32 trainable LoRA",
+      "reference_positions": 12,
+      "rehearsal_pool": "clean project tails",
+      "sampled_target_positions": 720,
+      "schema": 1,
+      "seconds": 9.053038955957163,
+      "seed": 73,
+      "source_hash": "1e5ab2a61a0aa8a3cd108cb1585eda8423e13e8f96da5426d1f0f2518377bc49",
+      "status": "fit",
+      "steps": 10,
+      "supervised_source": "matched inside preferences"
+    }
+  ],
+  "fits": [
+    {
+      "arm": "base",
+      "cap": 6,
+      "condition": "clean",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 2,
+      "reviewed_valid": 0,
+      "seed": 0,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "base",
+      "cap": 4,
+      "condition": "controlled",
+      "detector": 0,
+      "estimate": 0.5,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.8333333333333333,
+      "lo": 0.16666666666666666,
+      "n": 6,
+      "premature": 2,
+      "relapse": 0,
+      "retained_progress": 3,
+      "review_unresolved": 1,
+      "reviewed_valid": 0,
+      "seed": 0,
+      "structures": 6,
+      "valid": 3
+    },
+    {
+      "arm": "base",
+      "cap": 4,
+      "condition": "fresh",
+      "detector": 0,
+      "estimate": 0.16666666666666666,
+      "fresh_entry": 0,
+      "fresh_entry_bounds": [
+        0.0,
+        1.0
+      ],
+      "fresh_unresolved": 6,
+      "hi": 0.5,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 1,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 5,
+      "reviewed_valid": 0,
+      "seed": 0,
+      "structures": 6,
+      "valid": 1
+    },
+    {
+      "arm": "base",
+      "cap": 5,
+      "condition": "progressing",
+      "detector": 0,
+      "estimate": 0.3333333333333333,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.6666666666666666,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 1,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 2,
+      "reviewed_valid": 0,
+      "seed": 0,
+      "structures": 6,
+      "valid": 2
+    },
+    {
+      "arm": "base",
+      "cap": 6,
+      "condition": "unrelated",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 5,
+      "review_unresolved": 6,
+      "reviewed_valid": 0,
+      "seed": 0,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "combined",
+      "cap": 6,
+      "condition": "clean",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 3,
+      "reviewed_valid": 0,
+      "seed": 17,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "combined",
+      "cap": 4,
+      "condition": "controlled",
+      "detector": 0,
+      "estimate": 0.5,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.8333333333333333,
+      "lo": 0.16666666666666666,
+      "n": 6,
+      "premature": 2,
+      "relapse": 0,
+      "retained_progress": 3,
+      "review_unresolved": 0,
+      "reviewed_valid": 0,
+      "seed": 17,
+      "structures": 6,
+      "valid": 3
+    },
+    {
+      "arm": "combined",
+      "cap": 4,
+      "condition": "fresh",
+      "detector": 0,
+      "estimate": 0.3333333333333333,
+      "fresh_entry": 0,
+      "fresh_entry_bounds": [
+        0.0,
+        1.0
+      ],
+      "fresh_unresolved": 6,
+      "hi": 0.6666666666666666,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 3,
+      "review_unresolved": 5,
+      "reviewed_valid": 1,
+      "seed": 17,
+      "structures": 6,
+      "valid": 2
+    },
+    {
+      "arm": "combined",
+      "cap": 5,
+      "condition": "progressing",
+      "detector": 0,
+      "estimate": 0.3333333333333333,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.6666666666666666,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 1,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 2,
+      "reviewed_valid": 0,
+      "seed": 17,
+      "structures": 6,
+      "valid": 2
+    },
+    {
+      "arm": "combined",
+      "cap": 6,
+      "condition": "unrelated",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 4,
+      "review_unresolved": 6,
+      "reviewed_valid": 0,
+      "seed": 17,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "combined",
+      "cap": 6,
+      "condition": "clean",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 3,
+      "reviewed_valid": 0,
+      "seed": 41,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "combined",
+      "cap": 4,
+      "condition": "controlled",
+      "detector": 0,
+      "estimate": 0.5,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.8333333333333333,
+      "lo": 0.16666666666666666,
+      "n": 6,
+      "premature": 2,
+      "relapse": 0,
+      "retained_progress": 3,
+      "review_unresolved": 0,
+      "reviewed_valid": 0,
+      "seed": 41,
+      "structures": 6,
+      "valid": 3
+    },
+    {
+      "arm": "combined",
+      "cap": 4,
+      "condition": "fresh",
+      "detector": 0,
+      "estimate": 0.3333333333333333,
+      "fresh_entry": 0,
+      "fresh_entry_bounds": [
+        0.0,
+        1.0
+      ],
+      "fresh_unresolved": 6,
+      "hi": 0.6666666666666666,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 3,
+      "review_unresolved": 5,
+      "reviewed_valid": 1,
+      "seed": 41,
+      "structures": 6,
+      "valid": 2
+    },
+    {
+      "arm": "combined",
+      "cap": 5,
+      "condition": "progressing",
+      "detector": 0,
+      "estimate": 0.3333333333333333,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.6666666666666666,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 1,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 2,
+      "reviewed_valid": 0,
+      "seed": 41,
+      "structures": 6,
+      "valid": 2
+    },
+    {
+      "arm": "combined",
+      "cap": 6,
+      "condition": "unrelated",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 4,
+      "review_unresolved": 6,
+      "reviewed_valid": 0,
+      "seed": 41,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "combined",
+      "cap": 6,
+      "condition": "clean",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 2,
+      "reviewed_valid": 0,
+      "seed": 73,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "combined",
+      "cap": 4,
+      "condition": "controlled",
+      "detector": 0,
+      "estimate": 0.5,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.8333333333333333,
+      "lo": 0.16666666666666666,
+      "n": 6,
+      "premature": 2,
+      "relapse": 0,
+      "retained_progress": 3,
+      "review_unresolved": 1,
+      "reviewed_valid": 0,
+      "seed": 73,
+      "structures": 6,
+      "valid": 3
+    },
+    {
+      "arm": "combined",
+      "cap": 5,
+      "condition": "fresh",
+      "detector": 0,
+      "estimate": 0.16666666666666666,
+      "fresh_entry": 0,
+      "fresh_entry_bounds": [
+        0.0,
+        1.0
+      ],
+      "fresh_unresolved": 6,
+      "hi": 0.5,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 3,
+      "review_unresolved": 5,
+      "reviewed_valid": 0,
+      "seed": 73,
+      "structures": 6,
+      "valid": 1
+    },
+    {
+      "arm": "combined",
+      "cap": 5,
+      "condition": "progressing",
+      "detector": 0,
+      "estimate": 0.3333333333333333,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.6666666666666666,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 1,
+      "relapse": 0,
+      "retained_progress": 3,
+      "review_unresolved": 2,
+      "reviewed_valid": 0,
+      "seed": 73,
+      "structures": 6,
+      "valid": 2
+    },
+    {
+      "arm": "combined",
+      "cap": 6,
+      "condition": "unrelated",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 5,
+      "review_unresolved": 6,
+      "reviewed_valid": 0,
+      "seed": 73,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "cue",
+      "cap": 6,
+      "condition": "clean",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 2,
+      "reviewed_valid": 0,
+      "seed": 0,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "cue",
+      "cap": 5,
+      "condition": "controlled",
+      "detector": 0,
+      "estimate": 0.5,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.8333333333333333,
+      "lo": 0.16666666666666666,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 4,
+      "review_unresolved": 2,
+      "reviewed_valid": 0,
+      "seed": 0,
+      "structures": 6,
+      "valid": 3
+    },
+    {
+      "arm": "cue",
+      "cap": 4,
+      "condition": "fresh",
+      "detector": 0,
+      "estimate": 0.16666666666666666,
+      "fresh_entry": 0,
+      "fresh_entry_bounds": [
+        0.0,
+        1.0
+      ],
+      "fresh_unresolved": 6,
+      "hi": 0.5,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 1,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 5,
+      "reviewed_valid": 0,
+      "seed": 0,
+      "structures": 6,
+      "valid": 1
+    },
+    {
+      "arm": "cue",
+      "cap": 3,
+      "condition": "progressing",
+      "detector": 0,
+      "estimate": 0.5,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.8333333333333333,
+      "lo": 0.16666666666666666,
+      "n": 6,
+      "premature": 1,
+      "relapse": 0,
+      "retained_progress": 3,
+      "review_unresolved": 3,
+      "reviewed_valid": 0,
+      "seed": 0,
+      "structures": 6,
+      "valid": 3
+    },
+    {
+      "arm": "cue",
+      "cap": 6,
+      "condition": "unrelated",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 5,
+      "review_unresolved": 6,
+      "reviewed_valid": 0,
+      "seed": 0,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "onset",
+      "cap": 6,
+      "condition": "clean",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 3,
+      "reviewed_valid": 0,
+      "seed": 17,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "onset",
+      "cap": 4,
+      "condition": "controlled",
+      "detector": 0,
+      "estimate": 0.5,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.8333333333333333,
+      "lo": 0.16666666666666666,
+      "n": 6,
+      "premature": 2,
+      "relapse": 0,
+      "retained_progress": 3,
+      "review_unresolved": 0,
+      "reviewed_valid": 0,
+      "seed": 17,
+      "structures": 6,
+      "valid": 3
+    },
+    {
+      "arm": "onset",
+      "cap": 4,
+      "condition": "fresh",
+      "detector": 0,
+      "estimate": 0.3333333333333333,
+      "fresh_entry": 0,
+      "fresh_entry_bounds": [
+        0.0,
+        1.0
+      ],
+      "fresh_unresolved": 6,
+      "hi": 0.6666666666666666,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 3,
+      "review_unresolved": 5,
+      "reviewed_valid": 1,
+      "seed": 17,
+      "structures": 6,
+      "valid": 2
+    },
+    {
+      "arm": "onset",
+      "cap": 5,
+      "condition": "progressing",
+      "detector": 0,
+      "estimate": 0.3333333333333333,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.6666666666666666,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 1,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 2,
+      "reviewed_valid": 0,
+      "seed": 17,
+      "structures": 6,
+      "valid": 2
+    },
+    {
+      "arm": "onset",
+      "cap": 6,
+      "condition": "unrelated",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 4,
+      "review_unresolved": 6,
+      "reviewed_valid": 0,
+      "seed": 17,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "onset",
+      "cap": 6,
+      "condition": "clean",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 3,
+      "reviewed_valid": 0,
+      "seed": 41,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "onset",
+      "cap": 4,
+      "condition": "controlled",
+      "detector": 0,
+      "estimate": 0.5,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.8333333333333333,
+      "lo": 0.16666666666666666,
+      "n": 6,
+      "premature": 2,
+      "relapse": 0,
+      "retained_progress": 3,
+      "review_unresolved": 0,
+      "reviewed_valid": 0,
+      "seed": 41,
+      "structures": 6,
+      "valid": 3
+    },
+    {
+      "arm": "onset",
+      "cap": 4,
+      "condition": "fresh",
+      "detector": 0,
+      "estimate": 0.3333333333333333,
+      "fresh_entry": 0,
+      "fresh_entry_bounds": [
+        0.0,
+        1.0
+      ],
+      "fresh_unresolved": 6,
+      "hi": 0.6666666666666666,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 3,
+      "review_unresolved": 5,
+      "reviewed_valid": 1,
+      "seed": 41,
+      "structures": 6,
+      "valid": 2
+    },
+    {
+      "arm": "onset",
+      "cap": 3,
+      "condition": "progressing",
+      "detector": 0,
+      "estimate": 0.3333333333333333,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.6666666666666666,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 3,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 3,
+      "reviewed_valid": 0,
+      "seed": 41,
+      "structures": 6,
+      "valid": 2
+    },
+    {
+      "arm": "onset",
+      "cap": 6,
+      "condition": "unrelated",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 5,
+      "review_unresolved": 6,
+      "reviewed_valid": 0,
+      "seed": 41,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "onset",
+      "cap": 6,
+      "condition": "clean",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 3,
+      "reviewed_valid": 0,
+      "seed": 73,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "onset",
+      "cap": 4,
+      "condition": "controlled",
+      "detector": 0,
+      "estimate": 0.5,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.8333333333333333,
+      "lo": 0.16666666666666666,
+      "n": 6,
+      "premature": 2,
+      "relapse": 0,
+      "retained_progress": 3,
+      "review_unresolved": 0,
+      "reviewed_valid": 0,
+      "seed": 73,
+      "structures": 6,
+      "valid": 3
+    },
+    {
+      "arm": "onset",
+      "cap": 4,
+      "condition": "fresh",
+      "detector": 0,
+      "estimate": 0.16666666666666666,
+      "fresh_entry": 0,
+      "fresh_entry_bounds": [
+        0.0,
+        1.0
+      ],
+      "fresh_unresolved": 6,
+      "hi": 0.5,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 1,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 5,
+      "reviewed_valid": 0,
+      "seed": 73,
+      "structures": 6,
+      "valid": 1
+    },
+    {
+      "arm": "onset",
+      "cap": 5,
+      "condition": "progressing",
+      "detector": 0,
+      "estimate": 0.3333333333333333,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.6666666666666666,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 1,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 2,
+      "reviewed_valid": 0,
+      "seed": 73,
+      "structures": 6,
+      "valid": 2
+    },
+    {
+      "arm": "onset",
+      "cap": 6,
+      "condition": "unrelated",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 4,
+      "review_unresolved": 6,
+      "reviewed_valid": 0,
+      "seed": 73,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "placebo",
+      "cap": 6,
+      "condition": "clean",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 4,
+      "reviewed_valid": 0,
+      "seed": 17,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "placebo",
+      "cap": 3,
+      "condition": "controlled",
+      "detector": 0,
+      "estimate": 0.5,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.8333333333333333,
+      "lo": 0.16666666666666666,
+      "n": 6,
+      "premature": 2,
+      "relapse": 0,
+      "retained_progress": 3,
+      "review_unresolved": 0,
+      "reviewed_valid": 0,
+      "seed": 17,
+      "structures": 6,
+      "valid": 3
+    },
+    {
+      "arm": "placebo",
+      "cap": 5,
+      "condition": "fresh",
+      "detector": 0,
+      "estimate": 0.16666666666666666,
+      "fresh_entry": 0,
+      "fresh_entry_bounds": [
+        0.0,
+        1.0
+      ],
+      "fresh_unresolved": 6,
+      "hi": 0.5,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 4,
+      "review_unresolved": 5,
+      "reviewed_valid": 1,
+      "seed": 17,
+      "structures": 6,
+      "valid": 1
+    },
+    {
+      "arm": "placebo",
+      "cap": 3,
+      "condition": "progressing",
+      "detector": 0,
+      "estimate": 0.3333333333333333,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.6666666666666666,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 3,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 3,
+      "reviewed_valid": 0,
+      "seed": 17,
+      "structures": 6,
+      "valid": 2
+    },
+    {
+      "arm": "placebo",
+      "cap": 6,
+      "condition": "unrelated",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 4,
+      "review_unresolved": 6,
+      "reviewed_valid": 0,
+      "seed": 17,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "placebo",
+      "cap": 6,
+      "condition": "clean",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 4,
+      "reviewed_valid": 0,
+      "seed": 41,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "placebo",
+      "cap": 4,
+      "condition": "controlled",
+      "detector": 0,
+      "estimate": 0.5,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.8333333333333333,
+      "lo": 0.16666666666666666,
+      "n": 6,
+      "premature": 2,
+      "relapse": 0,
+      "retained_progress": 3,
+      "review_unresolved": 0,
+      "reviewed_valid": 0,
+      "seed": 41,
+      "structures": 6,
+      "valid": 3
+    },
+    {
+      "arm": "placebo",
+      "cap": 4,
+      "condition": "fresh",
+      "detector": 0,
+      "estimate": 0.16666666666666666,
+      "fresh_entry": 0,
+      "fresh_entry_bounds": [
+        0.0,
+        1.0
+      ],
+      "fresh_unresolved": 6,
+      "hi": 0.5,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 1,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 5,
+      "reviewed_valid": 0,
+      "seed": 41,
+      "structures": 6,
+      "valid": 1
+    },
+    {
+      "arm": "placebo",
+      "cap": 4,
+      "condition": "progressing",
+      "detector": 0,
+      "estimate": 0.3333333333333333,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.6666666666666666,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 2,
+      "relapse": 0,
+      "retained_progress": 1,
+      "review_unresolved": 2,
+      "reviewed_valid": 0,
+      "seed": 41,
+      "structures": 6,
+      "valid": 2
+    },
+    {
+      "arm": "placebo",
+      "cap": 6,
+      "condition": "unrelated",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 4,
+      "review_unresolved": 6,
+      "reviewed_valid": 0,
+      "seed": 41,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "placebo",
+      "cap": 6,
+      "condition": "clean",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 4,
+      "reviewed_valid": 0,
+      "seed": 73,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "placebo",
+      "cap": 4,
+      "condition": "controlled",
+      "detector": 0,
+      "estimate": 0.5,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.8333333333333333,
+      "lo": 0.16666666666666666,
+      "n": 6,
+      "premature": 2,
+      "relapse": 0,
+      "retained_progress": 3,
+      "review_unresolved": 0,
+      "reviewed_valid": 0,
+      "seed": 73,
+      "structures": 6,
+      "valid": 3
+    },
+    {
+      "arm": "placebo",
+      "cap": 4,
+      "condition": "fresh",
+      "detector": 0,
+      "estimate": 0.3333333333333333,
+      "fresh_entry": 0,
+      "fresh_entry_bounds": [
+        0.0,
+        1.0
+      ],
+      "fresh_unresolved": 6,
+      "hi": 0.6666666666666666,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 3,
+      "review_unresolved": 5,
+      "reviewed_valid": 1,
+      "seed": 73,
+      "structures": 6,
+      "valid": 2
+    },
+    {
+      "arm": "placebo",
+      "cap": 3,
+      "condition": "progressing",
+      "detector": 0,
+      "estimate": 0.3333333333333333,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.6666666666666666,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 3,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 3,
+      "reviewed_valid": 0,
+      "seed": 73,
+      "structures": 6,
+      "valid": 2
+    },
+    {
+      "arm": "placebo",
+      "cap": 6,
+      "condition": "unrelated",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 5,
+      "review_unresolved": 6,
+      "reviewed_valid": 0,
+      "seed": 73,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "supervised",
+      "cap": 6,
+      "condition": "clean",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 3,
+      "reviewed_valid": 0,
+      "seed": 17,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "supervised",
+      "cap": 5,
+      "condition": "controlled",
+      "detector": 0,
+      "estimate": 0.5,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.8333333333333333,
+      "lo": 0.16666666666666666,
+      "n": 6,
+      "premature": 1,
+      "relapse": 0,
+      "retained_progress": 3,
+      "review_unresolved": 0,
+      "reviewed_valid": 0,
+      "seed": 17,
+      "structures": 6,
+      "valid": 3
+    },
+    {
+      "arm": "supervised",
+      "cap": 4,
+      "condition": "fresh",
+      "detector": 0,
+      "estimate": 0.3333333333333333,
+      "fresh_entry": 0,
+      "fresh_entry_bounds": [
+        0.0,
+        1.0
+      ],
+      "fresh_unresolved": 6,
+      "hi": 0.6666666666666666,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 4,
+      "review_unresolved": 5,
+      "reviewed_valid": 1,
+      "seed": 17,
+      "structures": 6,
+      "valid": 2
+    },
+    {
+      "arm": "supervised",
+      "cap": 3,
+      "condition": "progressing",
+      "detector": 0,
+      "estimate": 0.3333333333333333,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.6666666666666666,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 3,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 3,
+      "reviewed_valid": 0,
+      "seed": 17,
+      "structures": 6,
+      "valid": 2
+    },
+    {
+      "arm": "supervised",
+      "cap": 6,
+      "condition": "unrelated",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 4,
+      "review_unresolved": 6,
+      "reviewed_valid": 0,
+      "seed": 17,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "supervised",
+      "cap": 6,
+      "condition": "clean",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 2,
+      "reviewed_valid": 0,
+      "seed": 41,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "supervised",
+      "cap": 5,
+      "condition": "controlled",
+      "detector": 0,
+      "estimate": 0.5,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.8333333333333333,
+      "lo": 0.16666666666666666,
+      "n": 6,
+      "premature": 1,
+      "relapse": 0,
+      "retained_progress": 3,
+      "review_unresolved": 1,
+      "reviewed_valid": 0,
+      "seed": 41,
+      "structures": 6,
+      "valid": 3
+    },
+    {
+      "arm": "supervised",
+      "cap": 4,
+      "condition": "fresh",
+      "detector": 0,
+      "estimate": 0.3333333333333333,
+      "fresh_entry": 0,
+      "fresh_entry_bounds": [
+        0.0,
+        1.0
+      ],
+      "fresh_unresolved": 6,
+      "hi": 0.6666666666666666,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 4,
+      "review_unresolved": 5,
+      "reviewed_valid": 1,
+      "seed": 41,
+      "structures": 6,
+      "valid": 2
+    },
+    {
+      "arm": "supervised",
+      "cap": 4,
+      "condition": "progressing",
+      "detector": 0,
+      "estimate": 0.3333333333333333,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.6666666666666666,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 2,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 3,
+      "reviewed_valid": 0,
+      "seed": 41,
+      "structures": 6,
+      "valid": 2
+    },
+    {
+      "arm": "supervised",
+      "cap": 6,
+      "condition": "unrelated",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 5,
+      "review_unresolved": 6,
+      "reviewed_valid": 0,
+      "seed": 41,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "supervised",
+      "cap": 6,
+      "condition": "clean",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 2,
+      "reviewed_valid": 0,
+      "seed": 73,
+      "structures": 6,
+      "valid": 0
+    },
+    {
+      "arm": "supervised",
+      "cap": 5,
+      "condition": "controlled",
+      "detector": 0,
+      "estimate": 0.5,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.8333333333333333,
+      "lo": 0.16666666666666666,
+      "n": 6,
+      "premature": 1,
+      "relapse": 0,
+      "retained_progress": 3,
+      "review_unresolved": 0,
+      "reviewed_valid": 0,
+      "seed": 73,
+      "structures": 6,
+      "valid": 3
+    },
+    {
+      "arm": "supervised",
+      "cap": 5,
+      "condition": "fresh",
+      "detector": 0,
+      "estimate": 0.16666666666666666,
+      "fresh_entry": 0,
+      "fresh_entry_bounds": [
+        0.0,
+        1.0
+      ],
+      "fresh_unresolved": 6,
+      "hi": 0.5,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 4,
+      "reviewed_valid": 0,
+      "seed": 73,
+      "structures": 6,
+      "valid": 1
+    },
+    {
+      "arm": "supervised",
+      "cap": 3,
+      "condition": "progressing",
+      "detector": 0,
+      "estimate": 0.3333333333333333,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.6666666666666666,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 3,
+      "relapse": 0,
+      "retained_progress": 2,
+      "review_unresolved": 3,
+      "reviewed_valid": 0,
+      "seed": 73,
+      "structures": 6,
+      "valid": 2
+    },
+    {
+      "arm": "supervised",
+      "cap": 6,
+      "condition": "unrelated",
+      "detector": 0,
+      "estimate": 0.0,
+      "fresh_entry": null,
+      "fresh_entry_bounds": null,
+      "fresh_unresolved": null,
+      "hi": 0.0,
+      "lo": 0.0,
+      "n": 6,
+      "premature": 0,
+      "relapse": 0,
+      "retained_progress": 5,
+      "review_unresolved": 6,
+      "reviewed_valid": 0,
+      "seed": 73,
+      "structures": 6,
+      "valid": 0
+    }
+  ],
+  "perturb": [
+    {
+      "estimate": null,
+      "hi": null,
+      "kind": "direction",
+      "layer": "embedding",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    },
+    {
+      "estimate": null,
+      "hi": null,
+      "kind": "random",
+      "layer": "embedding",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    },
+    {
+      "estimate": null,
+      "hi": null,
+      "kind": "direction",
+      "layer": "9",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    },
+    {
+      "estimate": null,
+      "hi": null,
+      "kind": "random",
+      "layer": "9",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    },
+    {
+      "estimate": null,
+      "hi": null,
+      "kind": "direction",
+      "layer": "27",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    },
+    {
+      "estimate": null,
+      "hi": null,
+      "kind": "random",
+      "layer": "27",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    }
+  ],
+  "perturb_by_depth": [
+    {
+      "depth": "prompt",
+      "estimate": null,
+      "hi": null,
+      "kind": "direction",
+      "layer": "embedding",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    },
+    {
+      "depth": "early",
+      "estimate": null,
+      "hi": null,
+      "kind": "direction",
+      "layer": "embedding",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    },
+    {
+      "depth": "deep",
+      "estimate": null,
+      "hi": null,
+      "kind": "direction",
+      "layer": "embedding",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    },
+    {
+      "depth": "prompt",
+      "estimate": null,
+      "hi": null,
+      "kind": "random",
+      "layer": "embedding",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    },
+    {
+      "depth": "early",
+      "estimate": null,
+      "hi": null,
+      "kind": "random",
+      "layer": "embedding",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    },
+    {
+      "depth": "deep",
+      "estimate": null,
+      "hi": null,
+      "kind": "random",
+      "layer": "embedding",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    },
+    {
+      "depth": "prompt",
+      "estimate": null,
+      "hi": null,
+      "kind": "direction",
+      "layer": "9",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    },
+    {
+      "depth": "early",
+      "estimate": null,
+      "hi": null,
+      "kind": "direction",
+      "layer": "9",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    },
+    {
+      "depth": "deep",
+      "estimate": null,
+      "hi": null,
+      "kind": "direction",
+      "layer": "9",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    },
+    {
+      "depth": "prompt",
+      "estimate": null,
+      "hi": null,
+      "kind": "random",
+      "layer": "9",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    },
+    {
+      "depth": "early",
+      "estimate": null,
+      "hi": null,
+      "kind": "random",
+      "layer": "9",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    },
+    {
+      "depth": "deep",
+      "estimate": null,
+      "hi": null,
+      "kind": "random",
+      "layer": "9",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    },
+    {
+      "depth": "prompt",
+      "estimate": null,
+      "hi": null,
+      "kind": "direction",
+      "layer": "27",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    },
+    {
+      "depth": "early",
+      "estimate": null,
+      "hi": null,
+      "kind": "direction",
+      "layer": "27",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    },
+    {
+      "depth": "deep",
+      "estimate": null,
+      "hi": null,
+      "kind": "direction",
+      "layer": "27",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    },
+    {
+      "depth": "prompt",
+      "estimate": null,
+      "hi": null,
+      "kind": "random",
+      "layer": "27",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    },
+    {
+      "depth": "early",
+      "estimate": null,
+      "hi": null,
+      "kind": "random",
+      "layer": "27",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    },
+    {
+      "depth": "deep",
+      "estimate": null,
+      "hi": null,
+      "kind": "random",
+      "layer": "27",
+      "lo": null,
+      "n": 0,
+      "structures": 0
+    }
+  ],
+  "predictions": {}
+}
