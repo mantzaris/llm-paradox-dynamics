@@ -1,0 +1,94 @@
+{
+  "count": 8,
+  "device": "cuda:0",
+  "records": [
+    {
+      "cache": 72,
+      "device": "cuda:0",
+      "device_bytes": 8750628864,
+      "id": "D1-mixed-competing-granted-qwen-0",
+      "model": "qwen",
+      "peak": 8405385216,
+      "sha256": "b3643b38fad1bdc431da53e83df627f14c6aff58068afb4c32b0f72b2efa8be3",
+      "stop": "eos",
+      "tokens": 1395
+    },
+    {
+      "cache": 48,
+      "device": "cuda:0",
+      "device_bytes": 16325541888,
+      "id": "D1-mixed-competing-granted-gemma-0",
+      "model": "gemma",
+      "peak": 15980298240,
+      "sha256": "9eaab8b4681aa961b6a8b59c8301c3a9a14c94ff4f787aae51597241c57adecd",
+      "stop": "eos",
+      "tokens": 350
+    },
+    {
+      "cache": 72,
+      "device": "cuda:0",
+      "device_bytes": 8750628864,
+      "id": "D1-mixed-competing-required-qwen-0",
+      "model": "qwen",
+      "peak": 8405385216,
+      "sha256": "50e6982e7250b04b9b5ea4747e0cebec91b322b6f13dc2aa6f71bf21243044c5",
+      "stop": "eos",
+      "tokens": 692
+    },
+    {
+      "cache": 48,
+      "device": "cuda:0",
+      "device_bytes": 16325541888,
+      "id": "D1-mixed-competing-required-gemma-0",
+      "model": "gemma",
+      "peak": 15980298240,
+      "sha256": "84ee9e309d8a8d1e8b76a110f77b34b5195cc17a9eecb86173bfe3ffc5f67586",
+      "stop": "eos",
+      "tokens": 256
+    },
+    {
+      "cache": 72,
+      "device": "cuda:0",
+      "device_bytes": 8897429504,
+      "id": "D2-interpersonal-competing-granted-qwen-0",
+      "model": "qwen",
+      "peak": 8552185856,
+      "sha256": "efac10eeef5cf81aa4d324db6a33ddc9d30d5b6f37538eb45f7e9abb7697b58c",
+      "stop": "cap",
+      "tokens": 2048
+    },
+    {
+      "cache": 48,
+      "device": "cuda:0",
+      "device_bytes": 16325541888,
+      "id": "D2-interpersonal-competing-granted-gemma-0",
+      "model": "gemma",
+      "peak": 15980298240,
+      "sha256": "b76fef82f04d349e2962f80d0f109a756914204bb092fdee32ea0650724054d3",
+      "stop": "eos",
+      "tokens": 788
+    },
+    {
+      "cache": 72,
+      "device": "cuda:0",
+      "device_bytes": 8897429504,
+      "id": "D2-interpersonal-competing-required-qwen-0",
+      "model": "qwen",
+      "peak": 8552185856,
+      "sha256": "32eb12d83f6dc373f7e997dad0c5f70301171bc00de6c269d4517a3eb2ce8ad8",
+      "stop": "eos",
+      "tokens": 943
+    },
+    {
+      "cache": 48,
+      "device": "cuda:0",
+      "device_bytes": 16325541888,
+      "id": "D2-interpersonal-competing-required-gemma-0",
+      "model": "gemma",
+      "peak": 15980298240,
+      "sha256": "57127d7b0f1fcee5fbf128f31a57cf4118abda4f6a4159333b3b858a778b2c75",
+      "stop": "eos",
+      "tokens": 292
+    }
+  ]
+}
