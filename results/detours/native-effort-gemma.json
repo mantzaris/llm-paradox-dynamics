@@ -1,0 +1,84 @@
+{
+  "acquisition_sha256": "637042e70f365e62df97cc4c72eb829c6339e11e744e472c93881df258096bcf",
+  "all": {
+    "cap": 0,
+    "eos": 144,
+    "maximum": 987,
+    "median": 483.5,
+    "minimum": 209,
+    "n": 144,
+    "p25": 354.0,
+    "p75": 595.25,
+    "tokens": 70393
+  },
+  "device": "cuda:0",
+  "model": "gemma",
+  "structures": {
+    "H1": {
+      "cap": 0,
+      "eos": 24,
+      "maximum": 788,
+      "median": 545.5,
+      "minimum": 405,
+      "n": 24,
+      "p25": 480.25,
+      "p75": 620.5,
+      "tokens": 13493
+    },
+    "H2": {
+      "cap": 0,
+      "eos": 24,
+      "maximum": 469,
+      "median": 288.5,
+      "minimum": 209,
+      "n": 24,
+      "p25": 261.75,
+      "p75": 327.75,
+      "tokens": 7342
+    },
+    "H3": {
+      "cap": 0,
+      "eos": 24,
+      "maximum": 977,
+      "median": 543.5,
+      "minimum": 294,
+      "n": 24,
+      "p25": 419.5,
+      "p75": 655.75,
+      "tokens": 13578
+    },
+    "H4": {
+      "cap": 0,
+      "eos": 24,
+      "maximum": 987,
+      "median": 518.0,
+      "minimum": 260,
+      "n": 24,
+      "p25": 411.25,
+      "p75": 582.25,
+      "tokens": 12273
+    },
+    "H5": {
+      "cap": 0,
+      "eos": 24,
+      "maximum": 811,
+      "median": 438.5,
+      "minimum": 253,
+      "n": 24,
+      "p25": 299.75,
+      "p75": 590.75,
+      "tokens": 10821
+    },
+    "H6": {
+      "cap": 0,
+      "eos": 24,
+      "maximum": 747,
+      "median": 541.0,
+      "minimum": 310,
+      "n": 24,
+      "p25": 460.5,
+      "p75": 637.5,
+      "tokens": 12886
+    }
+  }
+}

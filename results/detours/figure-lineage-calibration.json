@@ -12,6 +12,7 @@
   {
     "figure": "figures/detours/native-effort.pdf",
     "inputs": {
+      "native-effort-gemma.json": "1796185a59a684fd8c7ac1a28c821ff46f41dc3936ec85a4dee372c870b242b6",
       "native-effort-qwen.json": "d828c17966a6f975f122b807ca794effc8ce3c323cbf910589a3e6ac54946946"
     }
   }

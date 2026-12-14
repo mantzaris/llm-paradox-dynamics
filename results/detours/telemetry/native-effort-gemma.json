@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end_unix": 1797280531.2739062,
+  "max_device_bytes": 697303040,
+  "samples": 2,
+  "stage": "native-effort-gemma",
+  "start_unix": 1797280530.9837286,
+  "status": "completed"
+}

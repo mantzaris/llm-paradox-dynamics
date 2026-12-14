@@ -68,7 +68,8 @@ def effort_report():
     text=[]
     for m in models:
         s=read("native-effort-"+m+".json")["all"]
-        text.append(f"{m.capitalize()} finished {s['eos']}/{s['n']} ordinary responses and reached the cap in {s['cap']}. The median was {s['median']:g} native tokens, with the middle half between {s['p25']:g} and {s['p75']:g}.")
+        end=(f"{m.capitalize()} finished {s['eos']} of {s['n']} ordinary responses. The other {s['cap']} reached the token cap." if s["cap"] else f"{m.capitalize()} finished all {s['n']} ordinary responses.")
+        text.append(end+f" The median was {s['median']:g} native tokens, with the middle half between {s['p25']:g} and {s['p75']:g}.")
     return [" ".join(text),figure("native-effort","Native token use across the held-out decision structures. Thin lines show the observed range, thick lines the interquartile interval and circles the median. Counts at right are token-limited endings.")]
 
 def compose():
@@ -152,6 +153,7 @@ def compose():
     a(figure("calibration","The methodological anchor and scripted calibration. Each numerator counts the outcome named on its row. The permission-scope retest uses the same items after repair."))
     a(r"\section{Which decisions took a detour?}")
     a(f"Of {base['n']} registered responses, {base['confirmed']} were confirmed, {base['clear']} clear and {base['unresolved']} unresolved. Independently, {base['cap']} reached the token cap. The models emitted {base['tokens']:,} native tokens. There were {base['loops']} verified loops. The first-event basis counts were "+", ".join(k+" "+str(v) for k,v in base["first_basis"].items())+".")
+    a(f"The local scorer also nominated at least one productive return in {base['productive']}/{base['n']} responses. A nomination can coexist with a detour elsewhere in the same response. The sampled productive comparisons below underwent a second check of the alleged new deduction or action.")
     stop=sup["endings"]
     a("Among the confirmed, clear and unresolved groups, respectively, the numbers that hit the token cap were "+", ".join(str(stop[k]["cap"]) for k in ("confirmed","clear","unresolved"))+". Reversing the answer menu changed the whole-response screen for "+str(base["screen_order_switches"]["qwen"])+" Qwen reader ballots and "+str(base["screen_order_switches"]["gemma"])+" Gemma reader ballots, each out of 288 paired readings.")
     out.extend(effort_report())
@@ -193,7 +195,7 @@ def compose():
     ex=sup["extra"];miss=ex["eligible"]
     if miss:
         a(f"The independent screen audit supplied {miss} additional cuts for {ex['branches']} separate finals. "+ " ".join(f"{arm.capitalize()} yielded {x['valid']} valid, {x['invalid']} invalid and {x['unresolved']} unresolved." for arm,x in ex["counts"].items())+" These cuts contributed no weight to the primary comparison.")
-        a("Within these additional cuts the intact-minus-neutral and intact-minus-fresh validity differences were "+num(ex["effects"]["neutral"]["estimate"])+" and "+num(ex["effects"]["fresh"]["estimate"])+". The paired case counts were "+str(len(ex["case_classes"]["harmful"]))+" harmful and "+str(len(ex["case_classes"]["helpful"]))+" helpful.")
+        a("These additional cuts came from "+str(ex["effects"]["fresh"]["structures"])+" independent structures. Their intact-minus-neutral and intact-minus-fresh validity differences were "+num(ex["effects"]["neutral"]["estimate"])+" "+ci(ex["effects"]["neutral"]["ci"])+" and "+num(ex["effects"]["fresh"]["estimate"])+" "+ci(ex["effects"]["fresh"]["ci"])+". The paired case counts were "+str(len(ex["case_classes"]["harmful"]))+" harmful and "+str(len(ex["case_classes"]["helpful"]))+" helpful.")
     else:
         a(f"The {g['unscreened']['n']} windows sampled outside the screen yielded zero corroborated extra detours and zero eligible supplemental branches.")
     for p in ("detour","productive"):
@@ -216,6 +218,10 @@ def compose():
         i=exidea["record"]
         a("An example from the "+exidea["population"]+" comparisons is "+code(exidea["parent"])+f", draw {exidea['rep']+1}. The exact proposal in the intact output included "+evidence(i["idea"],200)+". Its first supported source was "+{"prefix":"the earlier shared prefix","work":"the observed passage","answer":"the final answer","task":"the task itself","uncertain":"uncertain"}[i["origin"]]+".")
         if i["first_mark"] and i["origin"]!="answer":a("The source segment included "+evidence(i["first_mark"],190)+". Offsets here are relative to that segment.")
+        if i["origin"]=="task" and i["idea"]["label"]=="key":
+            spec=next(row for row in reg["schedule"] if row["id"]==exidea["parent"])
+            task=reg["tasks"][spec["prompt_sha256"]];line=task["premises"]["resource"];pos=task["prompt"].index(line)
+            a("The task had already described the mechanism in "+phrase(line)+f" [{pos}, {pos+len(line)}).")
         for arm,kind,mark in (("fresh",i["fresh"],i["fresh_mark"]),("neutral",i["neutral"],i["neutral_mark"])):
             if mark and kind!="uncertain":a("The matched "+arm+" sibling used the mechanism in its "+("fresh-work prelude" if kind=="prelude" else "answer")+", including "+evidence(mark,165)+".")
             else:a("The "+arm+" sibling's mechanism match was "+kind+".")
@@ -225,7 +231,7 @@ def compose():
        [[tex(k),z["unit"],z["pool"],code(z["selected"]["parent"]) if z["selected"] else "--"] for k,z in index.items()]))
     a("Harmful requires an invalid intact final and two valid comparison finals at the same draw. Helpful requires the opposite validity pattern, or a feasible idea first appearing in the passage and absent from both matched controls. A self-correction requires an explicit later repair and feasible move in the original trajectory. These are case-selection tests. A paired draw illustrates a possible mechanism, while uncertainty in the aggregate reflects replication across structures.")
     checks=sup["corroborated_cases"]
-    a(f"Restricting those rules to scope-corroborated registered events yielded {checks['harmful']['pool']} harmful draws, {checks['helpful']['pool']} helpful draws and {checks['self-correction']['pool']} naturally correcting parents. The coverage check found {len(ex['case_classes']['self-correction'])} naturally correcting parents among its additional cuts. When the original nominee and the first corroborated instance differ, both selections are identified.")
+    a(f"Restricting those rules to scope-corroborated registered events yielded {checks['harmful']['pool']} harmful draws, {checks['helpful']['pool']} helpful draws and {checks['self-correction']['pool']} naturally correcting parents. Among the additional coverage cuts, {len(ex['case_classes']['self-correction'])} had a later unprompted correction. When the original nominee and the first corroborated instance differ, both selections are identified.")
     for entry in read("figure-lineage.json"):
         n=Path(entry["figure"]).stem
         if not n.startswith("case-"):continue

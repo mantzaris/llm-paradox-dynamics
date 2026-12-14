@@ -159,7 +159,8 @@ def native_effort():
         row=profiles[m]["all"]
         words.append(f"{m.capitalize()}   {row['eos']}/{row['n']} finished    ·    median {row['median']:g} tokens")
     put(f,.047,.098,"         ".join(words),10,INK,weight="bold")
-    put(f,.047,.043,"Qwen used its native thinking template. Token counts use each checkpoint's own tokenizer.",8.1,MUTED)
+    foot=("Qwen is the upper interval and Gemma the lower interval in each row. " if len(models)==2 else "Qwen used its native thinking template. ")
+    put(f,.047,.043,foot+"Token counts use each checkpoint's own tokenizer.",8.1,MUTED)
     save(f,"native-effort")
     return ["native-effort-"+m+".json" for m in models]
 
@@ -185,11 +186,11 @@ def interventions():
     put(f,.046,.194,"Counts follow valid / invalid / unresolved. Each parent has two paired draws.",7.6,MUTED)
     pop="detour" if data["parents"]["detour"] else "productive"
     ax=f.add_axes([.611,.36,.301,.317])
-    for arm,c in (("intact",TEAL),("neutral",GOLD),("fresh",BLUE)):
+    for arm,c,style in (("intact",TEAL,"-"),("neutral",GOLD,"--"),("fresh",BLUE,"-.")):
         row=next(r for r in data["panels"] if (r["population"],r["model"],r["arm"])==(pop,"all",arm))
         if not row["n"]:continue
         pts=[z for z in row["curve"] if z["token"]<=256]
-        ax.step([z["token"] for z in pts],[z["recovered"]/row["n"] for z in pts],where="post",color=c,lw=1.7,label=arm.capitalize())
+        ax.step([z["token"] for z in pts],[z["recovered"]/row["n"] for z in pts],where="post",color=c,ls=style,lw=1.8,label=arm.capitalize())
     ax.set(xlim=(0,256),ylim=(-.02,1.02),xlabel="Native work and answer tokens since the cut",ylabel="Fraction recovered",xticks=[0,64,128,192,256],yticks=[0,.5,1])
     ax.tick_params(labelsize=7.7);ax.xaxis.label.set_size(8);ax.yaxis.label.set_size(8)
     for k in ("top","right"):ax.spines[k].set_visible(False)
