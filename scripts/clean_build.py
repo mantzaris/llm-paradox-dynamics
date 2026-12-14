@@ -48,6 +48,21 @@ def main():
         for source in reviewer_sources:
             if runtime["snapshots"][source][path]!=expected:raise ValueError("Frozen review source differs: "+path)
     print("Verified frozen rubrics, model revisions, detector and review code across",len(reviewer_sources),"runtime snapshots")
+    def first_result(path):
+        value=subprocess.check_output(["git","log","-1","--diff-filter=A","--format=%H",commit,"--",path],cwd=ROOT,text=True).strip()
+        if not value:raise ValueError("Missing first published result "+path)
+        return subprocess.check_output(["git","show",value+":"+path],cwd=ROOT)
+    # Later fitting and supplementary case inspection must preserve the first reported comparisons.
+    for path in ("results/metrics/forks.csv","results/metrics/fork-summary.json","results/metrics/branch-coverage.json"):
+        if first_result(path)!=(ROOT/path).read_bytes():raise ValueError("Changed published fork result "+path)
+    path="results/metrics/incidence.json"
+    first=json.loads(first_result(path));current=json.loads((ROOT/path).read_bytes())
+    for field in ("cells","contrasts","block_events","dynamics","social","sensitivity","dialogue_paths"):
+        if first[field]!=current[field]:raise ValueError("Changed published confirmation result "+field)
+    path="results/cases/selection.json"
+    if json.loads(first_result(path))["choices"]!=json.loads((ROOT/path).read_bytes())["choices"]:
+        raise ValueError("Changed original case selection")
+    print("Verified the original published entry contrasts, fork outcomes, eligibility and case selections")
     with tempfile.TemporaryDirectory() as tmp:
         base=Path(tmp);project=base/"tree";project.mkdir()
         data=subprocess.check_output(["git","archive","--format=tar",commit],cwd=ROOT)

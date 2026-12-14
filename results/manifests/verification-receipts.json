@@ -2,5 +2,9 @@
   "mine": {
     "sorted_index_sha256": "10b047c0ff28bb016a19836e3799b37255a0ff8276cd0fdf037edb01b715c5c3",
     "verified_shards": 714
+  },
+  "recover": {
+    "sorted_index_sha256": "77e5f7b248170d4294d354989ec45fbc440343fbffc35ac493169d15ab176bf2",
+    "verified_shards": 19
   }
 }

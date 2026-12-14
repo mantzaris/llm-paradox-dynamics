@@ -98,8 +98,22 @@ def verify(stage, archive, record_batch=False):
         batch = dict(phase=4, unit="generated branch response", completed=sum(k.startswith("forks/") for k in evidence),
                      planned=None, family="qwen", eligible_cuts=len(active), distinct_parents=len(parents),
                      next="finish Gemma prefix replays and both automated reviewers")
+    elif stage=="heldout-batch":
+        frames=read(manifest/"evaluation-frame.json")["frames"]
+        arms=[("base",0),("cue",0)]
+        fit=next(v for v in read(manifest/"fits.json") if v["arm"]=="combined" and v["seed"]==17)
+        if fit["status"]=="fit":arms.append(("combined",17))
+        require(len(frames)==len(set(frames)) and frames,"Common test frames")
+        for fid in frames:
+            frame=load("evalframes",fid)
+            require(frame["split"]=="posttraining_test","Held-out frame isolation")
+            for arm,seed in arms:
+                row=load("evaluation",f"{arm}-{seed}-{fid}")
+                require(row["frame"]==fid and row["seed"]==frame["seed"] and row["structure"]==frame["structure"],"Matched held-out draw")
+        batch=dict(phase=5,unit="held-out continuation",completed=len(frames)*len(arms),frames=len(frames),
+                   arms=arms,next="finish all fit seeds and both frozen reviewers on the common test frames")
     split = {"device-profile": "discovery", "calibration": "calibration", "entry": "confirmation",
-             "mine": "train", "test": "posttraining_test"}.get(stage)
+             "mine": "train", "test": "posttraining_test","heldout-batch":"posttraining_test"}.get(stage)
     if stage=="first-review":
         finished=ids("reviews")
         qwen=[uid for uid in finished if uid.endswith("-qwen")]
@@ -134,7 +148,7 @@ def verify(stage, archive, record_batch=False):
                 load("profiles", profile[model][key])
             require(profile[model]["classify_tokens"] == config["context"] - 1, "Judge stress length")
         require(profile["qwen"]["training_tokens"] >= 2 and profile["qwen"]["training_seconds"] > 0, "Training step")
-    elif stage in ("calibration", "entry", "mine", "test"):
+    elif stage in ("calibration", "entry", "mine", "test","heldout-batch"):
         cohort = set(selected)
         if stage == "calibration":
             cohort.update(uid for uid in ids("trials") if uid.startswith(("D","Z")))
@@ -254,6 +268,11 @@ def verify(stage, archive, record_batch=False):
         ledger_path = manifest / "phase-ledger.json"
         ledger = read(ledger_path)
         previous = [r for r in ledger if r["phase"] == batch["phase"]]
+        if stage=="heldout-batch":
+            require(len(previous)==1 and previous[0]["phase"]==5,"Missing recovery checkpoint")
+            previous[0].update(evaluation_batch=batch["completed"],evaluation_frames=batch["frames"],next=batch["next"])
+            ledger_path.write_text(json.dumps(ledger,indent=2,sort_keys=True)+"\n")
+            return
         require(not previous or previous[0]["status"] == "in progress", "A later phase receipt already exists")
         updated = [r for r in ledger if r["phase"] != batch["phase"]]
         updated.append(dict(phase=batch["phase"], unit=batch["unit"], planned=batch["planned"], attempted=batch["completed"],
@@ -264,7 +283,7 @@ def verify(stage, archive, record_batch=False):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("stage",choices=("device-profile","first-review","calibration","entry-batch","entry-family","entry","fork-batch","forks","mine","recover","test","regularization"))
+    p.add_argument("stage",choices=("device-profile","first-review","calibration","entry-batch","entry-family","entry","fork-batch","forks","mine","recover","heldout-batch","test","regularization"))
     p.add_argument("--archive",type=Path,required=True)
     p.add_argument("--record-batch",action="store_true")
     a=p.parse_args()

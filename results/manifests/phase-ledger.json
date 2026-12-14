@@ -69,18 +69,16 @@
     "unresolved": 226
   },
   {
-    "attempted": 40,
-    "completed": 40,
-    "eligible": 40,
-    "eligible_preference_pairs": 2,
-    "evidence": "results/manifests/training-pairs.json",
+    "attempted": 12,
+    "completed": 12,
+    "eligible": 12,
+    "evidence": "results/manifests/fits.json",
     "invalid": 0,
-    "next": "fit the four registered recovery arms",
+    "next": "score common held-out frames and controls",
     "phase": 5,
-    "planned": 40,
-    "sampled_tails": 136,
-    "status": "mining verified, recovery fits pending",
-    "unit": "native training trajectory",
+    "planned": 12,
+    "status": "held-out evaluation pending",
+    "unit": "recovery fit dispositions",
     "unresolved": 0
   }
 ]
