@@ -111,8 +111,17 @@ def complete(archive=None):
     for path in batches:
         check=json.loads(path.read_bytes());part=[r for r in measure if r["model"]==check["model"] and r["split"]==check["split"]]
         ok(len(part)==check["responses"] and receipt(part)==check["digest"],"Previously published target batch")
+    for path in sorted(R.glob("family-confirm-*.json")):
+        check=json.loads(path.read_bytes())
+        part=[r for r in held if (r["model"],r["family"])==(check["model"],check["family"])]
+        ok(len(part)==check["responses"]==24 and receipt(part)==check["digest"],"Previously published family batch")
     regreceipt=read("confirmation-receipt.json")
     ok(regreceipt["registration_sha256"]==sha((R/"registration.json").read_bytes()) and regreceipt["replayed"]==len(held),"Replay receipt")
+    diagnostic=read("witness-diagnostics.json");funnel=diagnostic["groups"]["all"]["counts"]
+    ok({x["id"] for x in diagnostic["attempts"]}==set(reg) and diagnostic["registration_sha256"]==regreceipt["registration_sha256"],"Evidence cascade coverage")
+    ok([funnel[k] for k in ("scheduled","nominated","four_supported","certified")]==[len(held),sum(bool(r["candidates"]) for r in held),sum(bool(r["supported_candidates"]) for r in held),sum(r["label"]=="verified" for r in held)],"Frozen evidence cascade endpoints")
+    for k,n in diagnostic["groups"]["all"]["first_blocked"].items():
+        ok(n==sum(x["first_unmet"]==k for x in diagnostic["attempts"]),"First unmet witness requirement "+k)
     dialogue=read("dialogue.json");native=read("dialogue-score.json")
     ok(native["new_generations"]==0 and native["target_turns"]==[x["id"] for x in dialogue["target_turns"]],"Unchanged Petri target turns")
     ok(native["replayed_calls"] and all(x in dialogue["calls"] for x in native["replayed_calls"]),"Saved native judge reply")
