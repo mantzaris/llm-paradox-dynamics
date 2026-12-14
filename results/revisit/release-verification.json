@@ -1,0 +1,22 @@
+{
+  "artifacts": {
+    "figures/exit-routes.pdf": "dc60b0e1d24dd4b0edfb9bf2b7f813c72fc0f7970f854bdc258633319026e255",
+    "figures/fact-swap.pdf": "ffd1a20974a4ce4184080790a965d363e9abade16c7938eb1aa039adb3d06789",
+    "figures/idea-origins.pdf": "bc6d371f828b85189fbb3757731dd159799dc73d3e2171f9c1cf04c4e74bd35d",
+    "figures/incidence-atlas.pdf": "e9929e561ee37f5fe6b17162ffc5176ce7f6b15fc8d859c52b95969271f5c910",
+    "figures/passage-value.pdf": "e32e1f86c384f9bc77d6cb7e49658fc3483b73194076b0a7258d26a12336711d",
+    "figures/pilot-monitor.pdf": "efe50f30b15c840a0c740853dd7a9ffc426a28dfa0ef0b79bc97d9a40dc0c94a",
+    "figures/review-calibration.pdf": "16a96eb7f7f93f20c44503e377870a74bc628f4878a1a40dcd836a76bcdc8ebc",
+    "figures/revisit-effects.pdf": "0b0ce18a46de922fa3486dc648ca85967beb98fffc5a746488de5eb4cdd420de",
+    "figures/revisit-evidence.pdf": "753ff7a3dd75e7a9085856dd0af9b792d80aba10d428c70daf62bf216312c4f8",
+    "figures/revisit-validation.pdf": "94cb7ddc3a8f82ad61f85c2bf695767ae3e73fbad70441fe58622a3ae76f8f62",
+    "figures/trace-anatomy.pdf": "2af2c2fd9adc13315a465063f5b58a73f6ab8ab92ec7d5297dc96e8d5cd6dabd",
+    "figures/training-transfer.pdf": "3769e1a2245faf81181e0acbd034b50c9da6fe950cf4fcdc5822c1eb5134d702",
+    "references.bib": "9ed81dd6c8597513ef8a41eca4f857554cbd376e66c023059979a717d67cfd2d",
+    "report.pdf": "ad91505294c6323a258bee9b9aecfb42a364c99bc53eb6c40e2080bb577f93ae",
+    "report.tex": "7c3559236f85298f622800290c8fab38d5a9a60f485a2415d3be8cf81d490565"
+  },
+  "candidate": "625ccd1a4751d78c0fc6e68de1164ae737868a4f",
+  "original": "1d83aa285e5f1f52c9efc5349a606dca4117ab7b",
+  "verification": "Two isolated git-archive builds; exact figure bytes, manuscript, rendered PDF pages and text; original frozen Git blobs and external follow-up archive checked."
+}
