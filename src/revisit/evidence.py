@@ -34,7 +34,9 @@ def annotations(r):
         moves=b["moves"];seq=moves[alarm["onset"]:alarm["at"]+1]
         lo,hi=seq[0]["start"],seq[-1]["end"]
         questions.append(("<task>"+r["prompt"]+"</task>\nPrior, chronological:\n"+r["raw"][:lo]+"\nExact marked window in chronology:\n"+r["raw"][lo:hi]+"\nDoes this window itself establish four alternating current endorsements with no progress? Consider only the marked window for the four endorsements.",WINDOW))
-        items.append(dict(kind="alarm",spans=[dict(start=x["start"],end=x["end"],text=x["text"]) for x in seq],original_alarm=alarm))
+        enclosed=[x for x in u if lo<=x["start"] and x["end"]<=hi]
+        items.append(dict(kind="alarm",spans=[dict(start=x["start"],end=x["end"],text=x["text"]) for x in seq],
+                          original_alarm=alarm,complete_stance_clauses=len(enclosed),structural_exclusion=len(enclosed)<4))
     ret=mentions(r,u)
     signals=re.compile(r"\b(?:cannot|can't|no way|priority|precedence|incompatible|conflict|contradict|rules? out|therefore|implies|means that|both (?:point|identify)|only (?:one|the)|seek|ask|exception|waiver)\b",re.I)
     proposed=[]

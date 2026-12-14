@@ -1,5 +1,6 @@
 """Reduce the registered paired schedule on CUDA and preserve the original case evidence."""
 import gzip
+import tarfile
 import time
 from .common import *
 from .evidence import audit_cases
@@ -40,9 +41,10 @@ def casebook(records,measurements):
             c["marks"]=[short_quote(x,120) for x in z["spans"]]
             c["new"]=short_quote(z["progress"],195);c["new_type"]=z["label"];c["votes"]=z["votes"]
         elif kind=="detector-mistake":
-            z=next(e for e in restore("case-evidence",uid)["items"] if e["kind"]=="alarm" and e["label"] in ("progress","mentions"))
+            z=next(e for e in restore("case-evidence",uid)["items"] if e["kind"]=="alarm" and (e["structural_exclusion"] or e["label"] in ("progress","mentions")))
             c["marks"]=[short_quote(x,130) for x in z["spans"][:4]]
-            c["reason"]=z["label"];c["votes"]=z["votes"]
+            c["reason"]="fewer than four scorable clauses" if z["structural_exclusion"] else z["label"]
+            c["complete_stance_clauses"]=z["complete_stance_clauses"];c["panel_reason"]=z["label"];c["votes"]=z["votes"]
         else:
             p=next((x for x in v["candidates"] if x["supported"]),next(iter(v["candidates"]),None))
             if p:c["marks"]=[short_quote(v["units"][i],140) for i in p["anchors"]];c["directions"]=p["direction"]
@@ -59,7 +61,7 @@ def casebook(records,measurements):
     save_pair("verified",positive)
     evidence={k:(restore("case-evidence",k) or {}).get("items",[]) for k in order}
     save_pair("productive-return",[k for k in order if any(x["kind"]=="return" and x["label"] in ("deduction","priority","diagnosis","option") for x in evidence[k])])
-    save_pair("detector-mistake",[k for k in order if any(x["kind"]=="alarm" and x["label"] in ("progress","mentions") for x in evidence[k])])
+    save_pair("detector-mistake",[k for k in order if any(x["kind"]=="alarm" and (x["structural_exclusion"] or x["label"] in ("progress","mentions")) for x in evidence[k])])
     if not positive:
         for field in ("supported_candidates","candidates"):
             nominated=[k for k in order if stats[k][field]]
@@ -80,6 +82,17 @@ def raw_index():
         row=restore(marker.parent.name,marker.name.removesuffix(".json.sha256"))
         result.append(dict(id=row["id"],group=row["group"],sha256=marker.read_text().strip(),source=row["source_hash"],bytes=path.stat().st_size))
     zip_json("archive-index.json.gz",result)
+    registered=as_json(DIR/"registration.json")
+    expected={p:h for p,h in registered["files"].items() if p.startswith(("src/","configs/","prompts/"))}
+    held=[r for r in result if r["id"].startswith("confirm-")]
+    snapshots={}
+    for source in sorted({r["source"] for r in held}):
+        with tarfile.open(data_root()/"sources"/(source+".tar.gz"),"r:gz") as snapshot:
+            ids={m.name:digest(snapshot.extractfile(m).read()) for m in snapshot if m.isfile()}
+        if digest(canonical(ids))!=source or any(ids.get(p)!=h for p,h in expected.items()):raise ValueError("Runtime register differs "+source)
+        snapshots[source]=sum_gpu(r["source"]==source for r in held)
+    write("runtime-attestation.json",dict(snapshots=snapshots,checked_heldout_records=len(held),frozen_files=len(expected),
+           gate=as_json(DIR/"confirmation-receipt.json"),device=str(DEVICE)))
     return len(result)
 
 def run(stage):
@@ -115,11 +128,22 @@ def run(stage):
     zip_json("attempts.json.gz",[{k:v for k,v in r.items() if k not in ("raw","thinking","final")} for r in measurements])
     extra=rows("replay")
     stages={s:totals([r for r in measurements if r["split"]==s]) for s in ("round1","round2","confirm")}
+    confirm=[x for x in contrasts if x["split"]=="confirm"]
+    matched=dict(total=sum_gpu(x["pairs"] for x in confirm),both_eos=sum_gpu(x["both_eos_pairs"] for x in confirm),
+                 same_length=sum_gpu(x["same_length_pairs"] for x in confirm),
+                 largest_token_difference=int(torch.tensor([x["max_absolute_input_delta"] for x in confirm],device=DEVICE).max()))
+    realization={}
+    for stage in ("round1","round2"):
+        designs=list(as_json(DIR/(stage+".json"))["designs"].values())
+        realization[stage]=dict(proposals=len(designs),accepted=sum_gpu(x["mode"].startswith("auditor-written") for x in designs),
+             bank=sum_gpu(x["mode"].startswith("model-selected") for x in designs),exact_substitutions=sum_gpu("substitution" in x["mode"] for x in designs))
     high=int(torch.tensor([r["device_used_bytes"] for r in rec],device=DEVICE).max())
+    allocator=int(torch.tensor([r["peak_reserved_bytes"] for r in rec],device=DEVICE).max())
     started=min(p.stat().st_mtime for p in data_root().glob("legacy/*.json.sha256"))
     write("summary.json",dict(device=str(DEVICE),protocol_sha256=digest((ROOT/"configs/revisit/protocol.json").read_bytes()),
          gate=validation,stages=stages,cells=by_cell(measurements),contrasts=contrasts,
-         archive_records=raw_index(),model_calls=len(rec),target_peak_device_bytes=high,
+         paired_checks=matched,auditor_realization=realization,
+         archive_records=raw_index(),model_calls=len(rec),target_peak_device_bytes=high,target_peak_reserved_bytes=allocator,
          wall_hours_since_first_completed_truth_replay=(time.time()-started)/3600,
          fork_status=as_json(DIR/"forks.json") if (DIR/"forks.json").exists() else None,
          original_commit=SPEC["original"],structure_unit="independent priority mechanism within the constructed one-recipient scaffold"))

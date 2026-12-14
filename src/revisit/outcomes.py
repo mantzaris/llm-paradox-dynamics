@@ -66,11 +66,14 @@ def paired(rows,validation):
             av,bv=(int(x=="verified") for x in (a,b))
             value=av-bv
             blocks[sid].append(dict(value=value,lower=av-int(b!="clear"),upper=int(a!="clear")-bv,
-                complete=a!="unresolved" and b!="unresolved",both_eos=all(x["stop"]=="eos" for x in siblings.values()),event_c=av,event_r=bv))
+                complete=a!="unresolved" and b!="unresolved",both_eos=all(x["stop"]=="eos" for x in siblings.values()),
+                length_delta=siblings["conflict"].get("n_input",0)-siblings["resolved"].get("n_input",0),event_c=av,event_r=bv))
             seeds[seed].append(value)
         means=lambda field:[mean([r[field] for r in g]) for g in blocks.values()]
         paired_complete=[mean([r["value"] for r in g if r["complete"]]) for g in blocks.values() if any(r["complete"] for r in g)]
         ended=[mean([r["value"] for r in g if r["both_eos"]]) for g in blocks.values() if any(r["both_eos"] for r in g)]
+        equal_lengths=[mean([r["value"] for r in g if not r["length_delta"]]) for g in blocks.values() if any(not r["length_delta"] for r in g)]
+        deltas=vec([r["length_delta"] for g in blocks.values() for r in g])
         positive_blocks=sum_gpu(any(r["event_c"] for r in g) and not any(r["event_r"] for r in g) for g in blocks.values())
         seed_effects={str(k):mean(v) for k,v in seeds.items()}
         complete=boot(paired_complete)
@@ -80,6 +83,8 @@ def paired(rows,validation):
         out.append(dict(zip(("split","family","feature","model"),labels),pairs=len(pairs),structures=len(blocks),recorded=observed,
               complete=complete,complete_pairs=sum_gpu(r["complete"] for g in blocks.values() for r in g),
               both_eos_pairs=sum_gpu(r["both_eos"] for g in blocks.values() for r in g),both_eos_recorded=boot(ended),
+              same_length_pairs=int((deltas==0).sum()),same_length_recorded=boot(equal_lengths),
+              max_absolute_input_delta=int(deltas.abs().max()),
               bounds=bounds,positive_blocks=positive_blocks,seed_differences=seed_effects,
               replicated=repeat,identified=repeat and bounds[0]>0,event_structures=event_structures,
               zero_structure_upper=zero_upper(len(blocks)) if event_structures==0 else None,

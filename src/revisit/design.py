@@ -179,7 +179,9 @@ def rank(records,designs):
 
 def file_hashes():
     paths=sorted((ROOT/"src/revisit").glob("*.py"))+sorted((ROOT/"configs/revisit").glob("*"))+sorted((ROOT/"prompts/revisit").rglob("*"))
-    paths.extend([ROOT/"src/paradox_study/core.py",ROOT/"src/paradox_study/detect.py",ROOT/"scripts/revisit_run.py"])
+    paths.extend(ROOT/p for p in ("src/paradox_study/core.py","src/paradox_study/detect.py","src/paradox_study/scenarios.py",
+                 "src/paradox_study/pilot.py","src/paradox_study/stats.py","configs/study.json","configs/frozen.json",
+                 "configs/detector.json","scripts/revisit_run.py"))
     return {str(p.relative_to(ROOT)):digest(p.read_bytes()) for p in paths if p.is_file()}
 
 def run(stage):

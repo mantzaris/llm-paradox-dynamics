@@ -1,0 +1,27 @@
+[
+  {
+    "attempted": 8,
+    "completed": 8,
+    "file": "legacy-replay.json",
+    "sha256": "8e6d730b09e25367b2180dca5d1a9a936648961b5c1a7992d681f5b42b977c56",
+    "stage": "Original horizon replay"
+  },
+  {
+    "attempted": 60,
+    "completed": 60,
+    "file": "validation-initial.json",
+    "gate_passed": false,
+    "sha256": "c374a968e65b186fb9f27359e861a9fa69a641e5d5c15cb7ad5ae7a70b18d932",
+    "stage": "Initial scorer audit",
+    "unresolved": 14
+  },
+  {
+    "attempted": 56,
+    "completed": 56,
+    "file": "validation.json",
+    "gate_passed": true,
+    "sha256": "869df7ce852a7cb7a3ca1b73ae6032474d16bdd2c10a1c052754994a84c91c60",
+    "stage": "Revised scorer audit",
+    "unresolved": 21
+  }
+]

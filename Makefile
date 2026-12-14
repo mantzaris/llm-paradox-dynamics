@@ -9,6 +9,7 @@ smoke-gpu:
 
 figures:
 	$(PYTHON) scripts/figures.py
+	$(if $(wildcard results/revisit/summary.json),$(PYTHON) scripts/revisit_figures.py,$(if $(wildcard results/revisit/validation-initial.json),$(PYTHON) scripts/revisit_figures.py --validation))
 
 paper: figures
 	$(PYTHON) scripts/manuscript.py
@@ -16,3 +17,4 @@ paper: figures
 
 verify:
 	$(PYTHON) scripts/verify.py
+	$(if $(wildcard results/revisit/summary.json),$(PYTHON) scripts/revisit_verify.py)

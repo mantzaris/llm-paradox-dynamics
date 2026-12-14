@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import tarfile
 import fitz
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -82,9 +83,15 @@ def historical(commit):
     print("Original frozen blobs and published registration verified",len(frozen),reg["commit"])
 
 def complete(archive=None):
+    from revisit_ledger import compose
+    ok(read("phase-ledger.json")==compose(),"Reconstructable phase ledger")
     reg=registration();measure=gz("attempts.json.gz");held=gz("heldout-transcripts.json.gz");summary=read("summary.json")
     ok({r["id"] for r in held}==set(reg),"Every held-out attempt")
     ok(len(measure)==288 and len({r["id"] for r in measure})==288,"Complete acquisition budget")
+    from revisit_checkpoint import receipt
+    for path in sorted(R.glob("acquisition-*.json")):
+        check=json.loads(path.read_bytes());part=[r for r in measure if r["model"]==check["model"] and r["split"]==check["split"]]
+        ok(len(part)==check["responses"] and receipt(part)==check["digest"],"Previously published target batch")
     regreceipt=read("confirmation-receipt.json")
     ok(regreceipt["registration_sha256"]==sha((R/"registration.json").read_bytes()) and regreceipt["replayed"]==len(held),"Replay receipt")
     for r in held:
@@ -111,6 +118,14 @@ def complete(archive=None):
         for r in index:
             p=archive/r["group"]/(r["id"]+".json.gz")
             ok(sha(p.read_bytes())==r["sha256"],"External follow-up shard "+r["id"])
+        paths={p:d for p,d in read("registration.json")["files"].items() if p.startswith(("src/","configs/","prompts/"))}
+        for source in read("runtime-attestation.json")["snapshots"]:
+            with tarfile.open(archive/"sources"/(source+".tar.gz"),"r:gz") as snapshot:
+                mapping={m.name:sha(snapshot.extractfile(m).read()) for m in snapshot if m.isfile()}
+            ok(sha(json.dumps(mapping,sort_keys=True,separators=(",",":")).encode())==source,"Runtime content address")
+            ok(all(mapping.get(p)==d for p,d in paths.items()),"Resident scoring implementation")
+    evidence=read("runtime-attestation.json")
+    ok(sum(evidence["snapshots"].values())==evidence["checked_heldout_records"]==sum(r["id"].startswith("confirm-") for r in index),"Held-out runtime coverage")
     for c in read("figure-lineage.json"):
         for path,d in c["inputs"].items():ok(sha((ROOT/path).read_bytes())==d,"Figure input "+path)
         with fitz.open(ROOT/c["figure"]) as doc:
