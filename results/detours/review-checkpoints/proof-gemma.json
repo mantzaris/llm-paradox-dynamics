@@ -1,0 +1,9 @@
+{
+  "group": "d3-confirmation-proof",
+  "model": "gemma",
+  "ordered_raw_sha256": "b38250836c45af38ec13dfc0b744331d6cf3f8c38313050befbdb2bf8da9ef6b",
+  "paired_questions": 16946,
+  "pairs_with_context_limit": 0,
+  "parents": 288,
+  "phase": "proof"
+}
