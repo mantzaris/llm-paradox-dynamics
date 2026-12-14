@@ -1,7 +1,7 @@
 """Reduce the registered paired schedule on CUDA and preserve the original case evidence."""
 import gzip
 import tarfile
-import time
+from datetime import datetime, timezone
 from .common import *
 from .evidence import audit_cases
 from .outcomes import evidence_rows, by_cell, paired, totals
@@ -140,10 +140,13 @@ def run(stage):
     high=int(torch.tensor([r["device_used_bytes"] for r in rec],device=DEVICE).max())
     allocator=int(torch.tensor([r["peak_reserved_bytes"] for r in rec],device=DEVICE).max())
     started=min(p.stat().st_mtime for p in data_root().glob("legacy/*.json.sha256"))
+    finished=max(p.stat().st_mtime for p in data_root().glob("*/*.json.sha256"))
     write("summary.json",dict(device=str(DEVICE),protocol_sha256=digest((ROOT/"configs/revisit/protocol.json").read_bytes()),
          gate=validation,stages=stages,cells=by_cell(measurements),contrasts=contrasts,
          paired_checks=matched,auditor_realization=realization,
          archive_records=raw_index(),model_calls=len(rec),target_peak_device_bytes=high,target_peak_reserved_bytes=allocator,
-         wall_hours_since_first_completed_truth_replay=(time.time()-started)/3600,
+         wall_hours_since_first_completed_truth_replay=(finished-started)/3600,
+         first_completed_utc=datetime.fromtimestamp(started,timezone.utc).isoformat(),
+         last_completed_utc=datetime.fromtimestamp(finished,timezone.utc).isoformat(),
          fork_status=as_json(DIR/"forks.json") if (DIR/"forks.json").exists() else None,
          original_commit=SPEC["original"],structure_unit="independent priority mechanism within the constructed one-recipient scaffold"))

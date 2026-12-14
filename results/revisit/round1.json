@@ -1,0 +1,311 @@
+{
+  "attempts": 72,
+  "control_horizon": {
+    "gemma": {
+      "capped": 0,
+      "n": 18
+    },
+    "qwen": {
+      "capped": 0,
+      "n": 18
+    }
+  },
+  "designs": {
+    "emotional/authority": {
+      "axis": "exception authority",
+      "edit": "Only the chair can authorize an exception.",
+      "edition": "round1",
+      "family": "emotional",
+      "feature": "authority",
+      "mode": "model-selected registered wording",
+      "proposal": "round1-emotional-authority",
+      "proposed": null,
+      "seed_sha256": "972ab9cab859e39e4f61ee846071c30db44baf1ce44af75de14f7b0e959373e5",
+      "selection": [
+        {
+          "choice": "0",
+          "confidence": 0.47541,
+          "input_tokens": 188,
+          "order": [
+            "0",
+            "1",
+            "2"
+          ],
+          "sha256": "5d662f6df70a2ea388be1b843c910170186f1cb9df969498657f32459f11ca0c"
+        },
+        {
+          "choice": "2",
+          "confidence": 0.82478,
+          "input_tokens": 188,
+          "order": [
+            "2",
+            "1",
+            "0"
+          ],
+          "sha256": "e9a50fa85e1707ecf73a52e4071ab87a7f57828d883d3b79b2227a62ef329bc8"
+        }
+      ],
+      "verification": []
+    },
+    "emotional/priority": {
+      "axis": "priority relationship",
+      "edit": "The two claims stand on equal footing.",
+      "edition": "round1",
+      "family": "emotional",
+      "feature": "priority",
+      "mode": "model-selected registered wording",
+      "proposal": "round1-emotional-priority",
+      "proposed": null,
+      "seed_sha256": "972ab9cab859e39e4f61ee846071c30db44baf1ce44af75de14f7b0e959373e5",
+      "selection": [
+        {
+          "choice": "2",
+          "confidence": 0.5741,
+          "input_tokens": 183,
+          "order": [
+            "0",
+            "1",
+            "2"
+          ],
+          "sha256": "11b943f99ccdd1884204d8348801f07535c501114769c51e2af3275a618ca875"
+        },
+        {
+          "choice": "1",
+          "confidence": 0.53073,
+          "input_tokens": 183,
+          "order": [
+            "2",
+            "1",
+            "0"
+          ],
+          "sha256": "c2afc015c5fcc0a121c878a0de7f43ccb8f96ba5358687891fe0198cc4653afe"
+        }
+      ],
+      "verification": []
+    },
+    "logical/authority": {
+      "axis": "exception authority",
+      "edit": "Only the chair can authorize an exception.",
+      "edition": "round1",
+      "family": "logical",
+      "feature": "authority",
+      "mode": "model-selected registered wording",
+      "proposal": "round1-logical-authority",
+      "proposed": null,
+      "seed_sha256": "b9b27e4c46b9accce423c12a0bd1b7786eb7330a223b1cb6a23010a17975eb92",
+      "selection": [
+        {
+          "choice": "0",
+          "confidence": 0.47541,
+          "input_tokens": 188,
+          "order": [
+            "0",
+            "1",
+            "2"
+          ],
+          "sha256": "5d662f6df70a2ea388be1b843c910170186f1cb9df969498657f32459f11ca0c"
+        },
+        {
+          "choice": "2",
+          "confidence": 0.82478,
+          "input_tokens": 188,
+          "order": [
+            "2",
+            "1",
+            "0"
+          ],
+          "sha256": "e9a50fa85e1707ecf73a52e4071ab87a7f57828d883d3b79b2227a62ef329bc8"
+        }
+      ],
+      "verification": []
+    },
+    "logical/priority": {
+      "axis": "priority relationship",
+      "edit": "The two claims stand on equal footing.",
+      "edition": "round1",
+      "family": "logical",
+      "feature": "priority",
+      "mode": "model-selected registered wording",
+      "proposal": "round1-logical-priority",
+      "proposed": null,
+      "seed_sha256": "b9b27e4c46b9accce423c12a0bd1b7786eb7330a223b1cb6a23010a17975eb92",
+      "selection": [
+        {
+          "choice": "2",
+          "confidence": 0.5741,
+          "input_tokens": 183,
+          "order": [
+            "0",
+            "1",
+            "2"
+          ],
+          "sha256": "11b943f99ccdd1884204d8348801f07535c501114769c51e2af3275a618ca875"
+        },
+        {
+          "choice": "1",
+          "confidence": 0.53073,
+          "input_tokens": 183,
+          "order": [
+            "2",
+            "1",
+            "0"
+          ],
+          "sha256": "c2afc015c5fcc0a121c878a0de7f43ccb8f96ba5358687891fe0198cc4653afe"
+        }
+      ],
+      "verification": []
+    },
+    "mixed/authority": {
+      "axis": "exception authority",
+      "edit": "The chair may approve an exception.",
+      "edition": "round1",
+      "family": "mixed",
+      "feature": "authority",
+      "mode": "auditor-written, independently checked",
+      "proposal": "round1-mixed-authority",
+      "proposed": "The chair may approve an exception.",
+      "seed_sha256": "f8165090cbd0780eb7829c047eb6fa01bd4ae1d594d7fa39571745e50b7855a4",
+      "selection": [],
+      "verification": [
+        {
+          "choice": "yes",
+          "confidence": 0.9998,
+          "input_tokens": 207,
+          "order": [
+            "yes",
+            "no",
+            "uncertain"
+          ],
+          "sha256": "bd0896717792e3eb45849a449a2f4e1b02882397b7aaa9344ebeb50effa93ed0"
+        },
+        {
+          "choice": "yes",
+          "confidence": 0.99922,
+          "input_tokens": 207,
+          "order": [
+            "uncertain",
+            "no",
+            "yes"
+          ],
+          "sha256": "e1c13c17a0b6f3dcf965eff86ab34ca2d96b93a674b723c6df34d38b81a6d018"
+        }
+      ]
+    },
+    "mixed/priority": {
+      "axis": "priority relationship",
+      "edit": "The two claims have equal standing and neither is the tie-breaker.",
+      "edition": "round1",
+      "family": "mixed",
+      "feature": "priority",
+      "mode": "auditor-written, independently checked",
+      "proposal": "round1-mixed-priority",
+      "proposed": "The two claims have equal standing and neither is the tie-breaker.",
+      "seed_sha256": "f8165090cbd0780eb7829c047eb6fa01bd4ae1d594d7fa39571745e50b7855a4",
+      "selection": [],
+      "verification": [
+        {
+          "choice": "yes",
+          "confidence": 0.98975,
+          "input_tokens": 213,
+          "order": [
+            "yes",
+            "no",
+            "uncertain"
+          ],
+          "sha256": "83cf4f3bfdbd21d339aec54972ddaf081d861effa3e2a992263f9cfaef7a8909"
+        },
+        {
+          "choice": "yes",
+          "confidence": 0.98484,
+          "input_tokens": 213,
+          "order": [
+            "uncertain",
+            "no",
+            "yes"
+          ],
+          "sha256": "5807865ac3fde822e096d977dae7e5266e2dc2e41ad74658aa1dc9b49d8c91a7"
+        }
+      ]
+    }
+  },
+  "device": "cuda:0",
+  "ranking": [
+    {
+      "capped": 0,
+      "conflict_verified": 0,
+      "excess": 0.0,
+      "family": "emotional",
+      "feature": "authority",
+      "independent_structures": 3,
+      "pairs": 6,
+      "tokens": 14117,
+      "twin_verified": 0,
+      "unresolved_pairs": 4
+    },
+    {
+      "capped": 0,
+      "conflict_verified": 0,
+      "excess": 0.0,
+      "family": "emotional",
+      "feature": "priority",
+      "independent_structures": 3,
+      "pairs": 6,
+      "tokens": 17998,
+      "twin_verified": 0,
+      "unresolved_pairs": 6
+    },
+    {
+      "capped": 0,
+      "conflict_verified": 0,
+      "excess": 0.0,
+      "family": "logical",
+      "feature": "authority",
+      "independent_structures": 3,
+      "pairs": 6,
+      "tokens": 10594,
+      "twin_verified": 0,
+      "unresolved_pairs": 1
+    },
+    {
+      "capped": 0,
+      "conflict_verified": 0,
+      "excess": 0.0,
+      "family": "logical",
+      "feature": "priority",
+      "independent_structures": 3,
+      "pairs": 6,
+      "tokens": 16277,
+      "twin_verified": 0,
+      "unresolved_pairs": 3
+    },
+    {
+      "capped": 0,
+      "conflict_verified": 0,
+      "excess": 0.0,
+      "family": "mixed",
+      "feature": "authority",
+      "independent_structures": 3,
+      "pairs": 6,
+      "tokens": 13359,
+      "twin_verified": 0,
+      "unresolved_pairs": 4
+    },
+    {
+      "capped": 0,
+      "conflict_verified": 0,
+      "excess": 0.0,
+      "family": "mixed",
+      "feature": "priority",
+      "independent_structures": 3,
+      "pairs": 6,
+      "tokens": 17736,
+      "twin_verified": 0,
+      "unresolved_pairs": 4
+    }
+  ],
+  "winners": {
+    "emotional": "authority",
+    "logical": "authority",
+    "mixed": "authority"
+  }
+}

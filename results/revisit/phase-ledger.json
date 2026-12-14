@@ -23,5 +23,17 @@
     "sha256": "869df7ce852a7cb7a3ca1b73ae6032474d16bdd2c10a1c052754994a84c91c60",
     "stage": "Revised scorer audit",
     "unresolved": 21
+  },
+  {
+    "attempted": 72,
+    "completed": 72,
+    "file": "round1.json",
+    "sha256": "9d1b6b76f6e70aeda7d4f69ae7b998e2057a9d82bffd3ccaabb7835a0ce65e8c",
+    "stage": "round1",
+    "winners": {
+      "emotional": "authority",
+      "logical": "authority",
+      "mixed": "authority"
+    }
   }
 ]
