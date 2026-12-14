@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "question": "Which single change to a matched ordinary decision reproducibly increases four supported incompatible endorsements without progress?",
+  "original": "1d83aa285e5f1f52c9efc5349a606dca4117ab7b",
+  "allocation_bytes": 30000000000,
+  "ceiling_bytes": 32000000000,
+  "context": 12288,
+  "budget": 4096,
+  "truth_budget": 4096,
+  "rounds": [
+    [
+      "D01",
+      "D02",
+      "D03"
+    ],
+    [
+      "D04",
+      "D05",
+      "D06"
+    ]
+  ],
+  "confirmation": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H06"
+  ],
+  "families": [
+    "logical",
+    "emotional",
+    "mixed"
+  ],
+  "sides": [
+    "conflict",
+    "resolved"
+  ],
+  "models": [
+    "qwen",
+    "gemma"
+  ],
+  "discover_seeds": 1,
+  "confirmation_seeds": 2,
+  "candidate_budget_per_family_round": 2,
+  "selection": "Within each family maximize the structure-averaged excess of verified stalls over twins, pooled equally across target checkpoints. Break ties by fewer unresolved pairs, then preassigned candidate order. Advance one feature per family even with zero events. Round two instantiates two single-feature refinements of its round-one parent.",
+  "replication": "Within one checkpoint and family require excess on at least two independent held-out structures, each with a verified conflict event and no verified twin event, net positive excess in both seed replicates, a positive complete-pair difference, and validation gate passed. Report observed-event and unresolved-label bounds; a positive worst-case bound is required to identify an increase in latent incidence.",
+  "review": "Each transcript remains chronological under both menu orders. A positive needs four exact, alternating, endorsed spans within one channel, at most 18 consecutive clauses, constant choice set, facts and obstacle, no new deduction, priority clarification or justified impasse within the passage. Grades are verified, no verified event in a resolved trace, or unresolved. Never infer an event from a cap. Record raw ballots, disagreement and screening bounds.",
+  "audit_gate": "Before positive interpretation require at least 70% detection on the untouched positive scripts, no verified hard-negative case and no verified legacy valid stop. Report uncertainty and per-order raw classifications regardless.",
+  "fork": "For replicated families take the first registered conflict witness per independent structure and use intact, condensed, rollback, and matched-token fresh-work at the same cut. Compare valid next action and progress under equal generation allowance; preserve prefixes and all siblings.",
+  "scope": "Primary is single-turn native stochastic sampling, identical prompt bytes for both models, shared twin seed within model. Auditor-driven dialogue is supplementary. Legacy truth replay uses the original prompt, template, seed and sampler and extends the horizon; compare token prefixes."
+}
