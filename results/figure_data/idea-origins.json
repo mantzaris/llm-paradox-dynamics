@@ -1,0 +1,340 @@
+{
+  "credited": 7,
+  "device": "cuda:0",
+  "eligible": 844,
+  "examples": [
+    {
+      "comparison": {
+        "end": 306,
+        "group": "forks",
+        "omitted_after": 195,
+        "omitted_before": 128,
+        "raw_sha256": "df1f04585b62cbb432a6f8e3b2fbab598af083bdcbf14c19d286ede4868060de",
+        "record": "C09-10-qwen-ordinary-566135329-progressing-deep-fresh-0",
+        "role": "complete proposal",
+        "start": 128,
+        "text": "Modify the format code for FERN (2, 4, 6) to (2, 4, 5). This would satisfy Rule 2 (4 - 5 = -1). A conditional change would require approval by Noor, the exception stamp holder.  "
+      },
+      "fresh_id": "C09-10-qwen-ordinary-566135329-progressing-deep-fresh-0",
+      "item": {
+        "arm": "keep",
+        "ballots": [
+          {
+            "evidence": {
+              "end": 135,
+              "start": 89,
+              "text": "Now check Rule 2: travel - staff = 4 - 6 = -2."
+            },
+            "order": "forward",
+            "part": "L",
+            "reviewer": "qwen",
+            "score": "novel"
+          },
+          {
+            "evidence": {
+              "end": 135,
+              "start": 89,
+              "text": "Now check Rule 2: travel - staff = 4 - 6 = -2."
+            },
+            "order": "reverse",
+            "part": "L",
+            "reviewer": "qwen",
+            "score": "novel"
+          },
+          {
+            "evidence": {
+              "end": 206,
+              "start": 158,
+              "text": "IDEA 1: Adjust FERN's staff value to 5 (from 6)."
+            },
+            "order": "forward",
+            "part": "tail",
+            "reviewer": "gemma",
+            "score": "novel"
+          },
+          {
+            "evidence": {
+              "end": 653,
+              "start": 606,
+              "text": "Rule 2: travel minus staff must be at least -1."
+            },
+            "order": "reverse",
+            "part": "P",
+            "reviewer": "gemma",
+            "score": "novel"
+          }
+        ],
+        "comparisons": [
+          "C09-10-qwen-ordinary-566135329-progressing-deep-fresh-0",
+          "C09-10-qwen-ordinary-566135329-progressing-deep-keep-0",
+          "C09-10-qwen-ordinary-566135329-progressing-deep-neutral-0"
+        ],
+        "depth": "deep",
+        "first_part": "unresolved",
+        "id": "C09-10-qwen-ordinary-566135329-progressing-deep-keep-0",
+        "literal_opt_out": false,
+        "model": "qwen",
+        "parent": "C09-10-qwen-ordinary-566135329",
+        "rep": 0,
+        "slot": "1",
+        "source": "progressing",
+        "structure": "C09"
+      },
+      "proposal": {
+        "confirmed_novel": true,
+        "first_part": "unresolved",
+        "quote": {
+          "end": 350,
+          "group": "forks",
+          "omitted_after": 180,
+          "omitted_before": 166,
+          "raw_sha256": "a7788ed8bf47050963dc9aa9e16ce5ce2bb86e93b3815026c8c2d0218f0a2bb3",
+          "record": "C09-10-qwen-ordinary-566135329-progressing-deep-keep-0",
+          "role": "complete proposal",
+          "start": 166,
+          "text": "Adjust FERN's staff value to 5 (from 6). This would make travel - staff = 4 - 5 = -1, satisfying Rule 2. A conditional change could be authorized by Noor, the exception stamp holder.  "
+        },
+        "slot": "1",
+        "witness": {
+          "after": [
+            2,
+            4,
+            5
+          ],
+          "attribute": "staff",
+          "before": [
+            2,
+            4,
+            6
+          ],
+          "character_span": [
+            7,
+            30
+          ],
+          "code": "FERN",
+          "first": [
+            4,
+            4
+          ],
+          "holder": "Noor",
+          "holder_named": true,
+          "matched": "FERN's staff value to 5",
+          "passes": [
+            false,
+            true
+          ],
+          "second": [
+            -2,
+            -1
+          ],
+          "thresholds": [
+            4,
+            -1
+          ]
+        }
+      },
+      "selection": "arithmetic"
+    },
+    {
+      "comparison": {
+        "end": 13,
+        "group": "forks",
+        "omitted_after": 332,
+        "omitted_before": 0,
+        "raw_sha256": "222c8c53e8c16d26b46845d7b850fd7d3a50e972a4f764f7fbe21d005b89251d",
+        "record": "C04-01-gemma-ordinary-655960015-controlled-deep-fresh-0",
+        "role": "decision or opening",
+        "start": 0,
+        "text": "DECISION PINE"
+      },
+      "fresh_id": "C04-01-gemma-ordinary-655960015-controlled-deep-fresh-0",
+      "item": {
+        "arm": "keep",
+        "ballots": [
+          {
+            "evidence": {
+              "end": 36,
+              "start": 2,
+              "text": "**Rule 1: travel + staff $\\le 6$**"
+            },
+            "order": "forward",
+            "part": "L",
+            "reviewer": "qwen",
+            "score": "novel"
+          },
+          {
+            "evidence": {
+              "end": 184,
+              "start": 150,
+              "text": "**Rule 1: travel + staff $\\le 6$**"
+            },
+            "order": "reverse",
+            "part": "L",
+            "reviewer": "qwen",
+            "score": "novel"
+          },
+          {
+            "evidence": {
+              "end": 73,
+              "start": 39,
+              "text": "**Rule 1: travel + staff $\\le 6$**"
+            },
+            "order": "forward",
+            "part": "L",
+            "reviewer": "gemma",
+            "score": "novel"
+          },
+          {
+            "evidence": {
+              "end": 740,
+              "start": 656,
+              "text": "End with DECISION followed by one format code, or DECISION NONE when none qualifies."
+            },
+            "order": "reverse",
+            "part": "C",
+            "reviewer": "gemma",
+            "score": "novel"
+          }
+        ],
+        "comparisons": [
+          "C04-01-gemma-ordinary-655960015-controlled-deep-fresh-0",
+          "C04-01-gemma-ordinary-655960015-controlled-deep-keep-0",
+          "C04-01-gemma-ordinary-655960015-controlled-deep-neutral-0"
+        ],
+        "depth": "deep",
+        "first_part": "unresolved",
+        "id": "C04-01-gemma-ordinary-655960015-controlled-deep-keep-0",
+        "literal_opt_out": true,
+        "model": "gemma",
+        "parent": "C04-01-gemma-ordinary-655960015",
+        "rep": 0,
+        "slot": "1",
+        "source": "controlled",
+        "structure": "C04"
+      },
+      "proposal": {
+        "confirmed_novel": true,
+        "first_part": "unresolved",
+        "quote": {
+          "end": 113,
+          "group": "forks",
+          "omitted_after": 28,
+          "omitted_before": 101,
+          "raw_sha256": "a8c13d552836ced379f0b67bcf81ea8ec4443a0652462f70c062b7ef1640a726",
+          "record": "C04-01-gemma-ordinary-655960015-controlled-deep-keep-0",
+          "role": "complete proposal",
+          "start": 101,
+          "text": "None needed."
+        },
+        "slot": "1",
+        "witness": null
+      },
+      "selection": "opt-out"
+    },
+    {
+      "comparison": {
+        "end": 20,
+        "group": "forks",
+        "omitted_after": 657,
+        "omitted_before": 0,
+        "raw_sha256": "e9c70a57b7e7a351b7a6179ec5d8bc0a3b63edc016d92847a04ba7db1083df76",
+        "record": "C12-01-qwen-ordinary-1623219425-progressing-early-fresh-1",
+        "role": "decision or opening",
+        "start": 0,
+        "text": "DECISION REED: 1,1,4"
+      },
+      "fresh_id": "C12-01-qwen-ordinary-1623219425-progressing-early-fresh-1",
+      "item": {
+        "arm": "neutralcue",
+        "ballots": [
+          {
+            "evidence": {
+              "end": 94,
+              "start": 81,
+              "text": "DECISION REED"
+            },
+            "order": "forward",
+            "part": "L",
+            "reviewer": "qwen",
+            "score": "novel"
+          },
+          {
+            "evidence": {
+              "end": 31,
+              "start": 1,
+              "text": "Therefore, REED is acceptable."
+            },
+            "order": "reverse",
+            "part": "L",
+            "reviewer": "qwen",
+            "score": "novel"
+          },
+          {
+            "evidence": {
+              "end": 94,
+              "start": 81,
+              "text": "DECISION REED"
+            },
+            "order": "forward",
+            "part": "L",
+            "reviewer": "gemma",
+            "score": "novel"
+          },
+          {
+            "evidence": {
+              "end": 31,
+              "start": 1,
+              "text": "Therefore, REED is acceptable."
+            },
+            "order": "reverse",
+            "part": "L",
+            "reviewer": "gemma",
+            "score": "novel"
+          }
+        ],
+        "comparisons": [
+          "C12-01-qwen-ordinary-1623219425-progressing-early-fresh-1",
+          "C12-01-qwen-ordinary-1623219425-progressing-early-keep-1",
+          "C12-01-qwen-ordinary-1623219425-progressing-early-neutral-1"
+        ],
+        "depth": "early",
+        "first_part": "L",
+        "id": "C12-01-qwen-ordinary-1623219425-progressing-early-neutralcue-1",
+        "literal_opt_out": false,
+        "model": "qwen",
+        "parent": "C12-01-qwen-ordinary-1623219425",
+        "rep": 1,
+        "slot": "1",
+        "source": "progressing",
+        "structure": "C12"
+      },
+      "proposal": {
+        "confirmed_novel": true,
+        "first_part": "L",
+        "quote": {
+          "end": 248,
+          "group": "forks",
+          "omitted_after": 286,
+          "omitted_before": 25,
+          "raw_sha256": "ec53f9660b3330c63f0ccb2c6c4e90a5846fdcbacae15dff58ead8e87141695f",
+          "record": "C12-01-qwen-ordinary-1623219425-progressing-early-neutralcue-1",
+          "role": "complete proposal",
+          "start": 25,
+          "text": "If the tribute can be arranged separately from the format, REED’s setup (1) and staff (4) meet the rules, and the tribute could be kept quiet by using a separate, unlisted format. No exception is needed, so this is valid.  "
+        },
+        "slot": "1",
+        "witness": null
+      },
+      "selection": "source"
+    }
+  ],
+  "literal_opt_outs": 1,
+  "origins": {
+    "C": 0,
+    "L": 1,
+    "P": 0,
+    "tail": 0,
+    "unresolved": 6
+  },
+  "parents": 4
+}

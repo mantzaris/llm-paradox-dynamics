@@ -1,4 +1,5 @@
 {
+  "bundled_parents": 12,
   "choices": [
     {
       "focus": null,
@@ -137,6 +138,7 @@
       "rule": "checked-progress"
     }
   ],
+  "credited_occurrences": 7,
   "device": "cuda:0",
   "eligible_ordinary_trials": 96,
   "unique_parents": 8

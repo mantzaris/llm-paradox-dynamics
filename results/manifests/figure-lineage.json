@@ -9,6 +9,11 @@
     "input": "results/figure_data/facts.json",
     "sha256": "c5ba3ccf3efd3cb157b2e75dc174d9440c3d8ebf56319d84c8b82f497df387d4"
   },
+  "idea-origins": {
+    "figure": "figures/idea-origins.pdf",
+    "input": "results/figure_data/idea-origins.json",
+    "sha256": "30309bd19fe89ed1ee32e37a243c27d251ec53940e3cbd504e8e2d0f58d59817"
+  },
   "incidence-atlas": {
     "figure": "figures/incidence-atlas.pdf",
     "input": "results/figure_data/atlas.json",

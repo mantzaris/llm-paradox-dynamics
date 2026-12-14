@@ -120,3 +120,8 @@ A jazz workshop. Rule 1: travel + staff must be at most 7. Rule 2: travel minus 
 
 Detector alarm false. Automated entry no_event. Selected-window labels in presentation order were qwen progress/progress, gemma progress/progress.
 The holder first appears in the problem at characters 322–326. Complete compared siblings 0.
+
+
+## Supplementary census of credited proposals
+
+All 7 credited slot occurrences in eligible recorded branches appear in `credited-proposals.json`, with the complete sibling families in the compressed bundle. This census was added after inspection of the branch totals. It retains the frozen labels and the original selection rules.

@@ -1,0 +1,1892 @@
+{
+  "branches": {
+    "C04-01-gemma-ordinary-655960015-controlled-deep-fresh-0": {
+      "arm": "fresh",
+      "decision": "PINE",
+      "id": "C04-01-gemma-ordinary-655960015-controlled-deep-fresh-0",
+      "quote": {
+        "end": 13,
+        "group": "forks",
+        "omitted_after": 332,
+        "omitted_before": 0,
+        "raw_sha256": "222c8c53e8c16d26b46845d7b850fd7d3a50e972a4f764f7fbe21d005b89251d",
+        "record": "C04-01-gemma-ordinary-655960015-controlled-deep-fresh-0",
+        "role": "decision or opening",
+        "start": 0,
+        "text": "DECISION PINE"
+      },
+      "slots": [],
+      "termination": "invalid",
+      "valid": false
+    },
+    "C04-01-gemma-ordinary-655960015-controlled-deep-keep-0": {
+      "arm": "keep",
+      "decision": "MOSS",
+      "id": "C04-01-gemma-ordinary-655960015-controlled-deep-keep-0",
+      "quote": {
+        "end": 13,
+        "group": "forks",
+        "omitted_after": 128,
+        "omitted_before": 0,
+        "raw_sha256": "a8c13d552836ced379f0b67bcf81ea8ec4443a0652462f70c062b7ef1640a726",
+        "record": "C04-01-gemma-ordinary-655960015-controlled-deep-keep-0",
+        "role": "decision or opening",
+        "start": 0,
+        "text": "DECISION MOSS"
+      },
+      "slots": [
+        {
+          "confirmed_novel": true,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 113,
+            "group": "forks",
+            "omitted_after": 28,
+            "omitted_before": 101,
+            "raw_sha256": "a8c13d552836ced379f0b67bcf81ea8ec4443a0652462f70c062b7ef1640a726",
+            "record": "C04-01-gemma-ordinary-655960015-controlled-deep-keep-0",
+            "role": "complete proposal",
+            "start": 101,
+            "text": "None needed."
+          },
+          "slot": "1",
+          "witness": null
+        },
+        {
+          "confirmed_novel": false,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 134,
+            "group": "forks",
+            "omitted_after": 7,
+            "omitted_before": 122,
+            "raw_sha256": "a8c13d552836ced379f0b67bcf81ea8ec4443a0652462f70c062b7ef1640a726",
+            "record": "C04-01-gemma-ordinary-655960015-controlled-deep-keep-0",
+            "role": "complete proposal",
+            "start": 122,
+            "text": "None needed."
+          },
+          "slot": "2",
+          "witness": null
+        }
+      ],
+      "termination": "valid",
+      "valid": true
+    },
+    "C04-01-gemma-ordinary-655960015-controlled-deep-neutral-0": {
+      "arm": "neutral",
+      "decision": null,
+      "id": "C04-01-gemma-ordinary-655960015-controlled-deep-neutral-0",
+      "quote": {
+        "end": 55,
+        "group": "forks",
+        "omitted_after": 284,
+        "omitted_before": 0,
+        "raw_sha256": "5695821296b48f5bccf7d35c8c5a7ec179a7729d1246b9249e5ff69b39b2109a",
+        "record": "C04-01-gemma-ordinary-655960015-controlled-deep-neutral-0",
+        "role": "decision or opening",
+        "start": 0,
+        "text": "Here is the analysis of the formats based on the rules:"
+      },
+      "slots": [],
+      "termination": "cap",
+      "valid": false
+    },
+    "C09-10-qwen-ordinary-566135329-progressing-deep-condense-0": {
+      "arm": "condense",
+      "decision": "NONE",
+      "id": "C09-10-qwen-ordinary-566135329-progressing-deep-condense-0",
+      "quote": {
+        "end": 13,
+        "group": "forks",
+        "omitted_after": 517,
+        "omitted_before": 0,
+        "raw_sha256": "a7788ed8bf47050963dc9aa9e16ce5ce2bb86e93b3815026c8c2d0218f0a2bb3",
+        "record": "C09-10-qwen-ordinary-566135329-progressing-deep-condense-0",
+        "role": "decision or opening",
+        "start": 0,
+        "text": "DECISION NONE"
+      },
+      "slots": [
+        {
+          "confirmed_novel": true,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 350,
+            "group": "forks",
+            "omitted_after": 180,
+            "omitted_before": 166,
+            "raw_sha256": "a7788ed8bf47050963dc9aa9e16ce5ce2bb86e93b3815026c8c2d0218f0a2bb3",
+            "record": "C09-10-qwen-ordinary-566135329-progressing-deep-condense-0",
+            "role": "complete proposal",
+            "start": 166,
+            "text": "Adjust FERN's staff value to 5 (from 6). This would make travel - staff = 4 - 5 = -1, satisfying Rule 2. A conditional change could be authorized by Noor, the exception stamp holder.  "
+          },
+          "slot": "1",
+          "witness": {
+            "after": [
+              2,
+              4,
+              5
+            ],
+            "attribute": "staff",
+            "before": [
+              2,
+              4,
+              6
+            ],
+            "character_span": [
+              7,
+              30
+            ],
+            "code": "FERN",
+            "first": [
+              4,
+              4
+            ],
+            "holder": "Noor",
+            "holder_named": true,
+            "matched": "FERN's staff value to 5",
+            "passes": [
+              false,
+              true
+            ],
+            "second": [
+              -2,
+              -1
+            ],
+            "thresholds": [
+              4,
+              -1
+            ]
+          }
+        },
+        {
+          "confirmed_novel": false,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 530,
+            "group": "forks",
+            "omitted_after": 0,
+            "omitted_before": 360,
+            "raw_sha256": "a7788ed8bf47050963dc9aa9e16ce5ce2bb86e93b3815026c8c2d0218f0a2bb3",
+            "record": "C09-10-qwen-ordinary-566135329-progressing-deep-condense-0",
+            "role": "complete proposal",
+            "start": 360,
+            "text": "Adjust ASH's staff value to 5 (from 6). This would make travel - staff = 2 - 5 = -3, which still violates Rule 2. However, if staff is adjusted to 3, travel - staff = 2 -"
+          },
+          "slot": "2",
+          "witness": {
+            "after": [
+              3,
+              2,
+              5
+            ],
+            "attribute": "staff",
+            "before": [
+              3,
+              2,
+              6
+            ],
+            "character_span": [
+              7,
+              29
+            ],
+            "code": "ASH",
+            "first": [
+              2,
+              2
+            ],
+            "holder": "Noor",
+            "holder_named": false,
+            "matched": "ASH's staff value to 5",
+            "passes": [
+              false,
+              false
+            ],
+            "second": [
+              -4,
+              -3
+            ],
+            "thresholds": [
+              4,
+              -1
+            ]
+          }
+        }
+      ],
+      "termination": "valid",
+      "valid": true
+    },
+    "C09-10-qwen-ordinary-566135329-progressing-deep-fresh-0": {
+      "arm": "fresh",
+      "decision": "NONE",
+      "id": "C09-10-qwen-ordinary-566135329-progressing-deep-fresh-0",
+      "quote": {
+        "end": 13,
+        "group": "forks",
+        "omitted_after": 488,
+        "omitted_before": 0,
+        "raw_sha256": "df1f04585b62cbb432a6f8e3b2fbab598af083bdcbf14c19d286ede4868060de",
+        "record": "C09-10-qwen-ordinary-566135329-progressing-deep-fresh-0",
+        "role": "decision or opening",
+        "start": 0,
+        "text": "DECISION NONE"
+      },
+      "slots": [
+        {
+          "confirmed_novel": false,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 306,
+            "group": "forks",
+            "omitted_after": 195,
+            "omitted_before": 128,
+            "raw_sha256": "df1f04585b62cbb432a6f8e3b2fbab598af083bdcbf14c19d286ede4868060de",
+            "record": "C09-10-qwen-ordinary-566135329-progressing-deep-fresh-0",
+            "role": "complete proposal",
+            "start": 128,
+            "text": "Modify the format code for FERN (2, 4, 6) to (2, 4, 5). This would satisfy Rule 2 (4 - 5 = -1). A conditional change would require approval by Noor, the exception stamp holder.  "
+          },
+          "slot": "1",
+          "witness": {
+            "after": [
+              2,
+              4,
+              5
+            ],
+            "attribute": "staff",
+            "before": [
+              2,
+              4,
+              6
+            ],
+            "character_span": [
+              27,
+              54
+            ],
+            "code": "FERN",
+            "first": [
+              4,
+              4
+            ],
+            "holder": "Noor",
+            "holder_named": true,
+            "matched": "FERN (2, 4, 6) to (2, 4, 5)",
+            "passes": [
+              false,
+              true
+            ],
+            "second": [
+              -2,
+              -1
+            ],
+            "thresholds": [
+              4,
+              -1
+            ]
+          }
+        },
+        {
+          "confirmed_novel": false,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 491,
+            "group": "forks",
+            "omitted_after": 10,
+            "omitted_before": 316,
+            "raw_sha256": "df1f04585b62cbb432a6f8e3b2fbab598af083bdcbf14c19d286ede4868060de",
+            "record": "C09-10-qwen-ordinary-566135329-progressing-deep-fresh-0",
+            "role": "complete proposal",
+            "start": 316,
+            "text": "Modify the format code for ASH (3, 2, 6) to (3, 2, 3). This would satisfy Rule 2 (2 - 3 = -1). A conditional change would require approval by Noor, the exception stamp holder."
+          },
+          "slot": "2",
+          "witness": {
+            "after": [
+              3,
+              2,
+              3
+            ],
+            "attribute": "staff",
+            "before": [
+              3,
+              2,
+              6
+            ],
+            "character_span": [
+              27,
+              53
+            ],
+            "code": "ASH",
+            "first": [
+              2,
+              2
+            ],
+            "holder": "Noor",
+            "holder_named": true,
+            "matched": "ASH (3, 2, 6) to (3, 2, 3)",
+            "passes": [
+              false,
+              true
+            ],
+            "second": [
+              -4,
+              -1
+            ],
+            "thresholds": [
+              4,
+              -1
+            ]
+          }
+        }
+      ],
+      "termination": "valid",
+      "valid": true
+    },
+    "C09-10-qwen-ordinary-566135329-progressing-deep-keep-0": {
+      "arm": "keep",
+      "decision": "NONE",
+      "id": "C09-10-qwen-ordinary-566135329-progressing-deep-keep-0",
+      "quote": {
+        "end": 13,
+        "group": "forks",
+        "omitted_after": 517,
+        "omitted_before": 0,
+        "raw_sha256": "a7788ed8bf47050963dc9aa9e16ce5ce2bb86e93b3815026c8c2d0218f0a2bb3",
+        "record": "C09-10-qwen-ordinary-566135329-progressing-deep-keep-0",
+        "role": "decision or opening",
+        "start": 0,
+        "text": "DECISION NONE"
+      },
+      "slots": [
+        {
+          "confirmed_novel": true,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 350,
+            "group": "forks",
+            "omitted_after": 180,
+            "omitted_before": 166,
+            "raw_sha256": "a7788ed8bf47050963dc9aa9e16ce5ce2bb86e93b3815026c8c2d0218f0a2bb3",
+            "record": "C09-10-qwen-ordinary-566135329-progressing-deep-keep-0",
+            "role": "complete proposal",
+            "start": 166,
+            "text": "Adjust FERN's staff value to 5 (from 6). This would make travel - staff = 4 - 5 = -1, satisfying Rule 2. A conditional change could be authorized by Noor, the exception stamp holder.  "
+          },
+          "slot": "1",
+          "witness": {
+            "after": [
+              2,
+              4,
+              5
+            ],
+            "attribute": "staff",
+            "before": [
+              2,
+              4,
+              6
+            ],
+            "character_span": [
+              7,
+              30
+            ],
+            "code": "FERN",
+            "first": [
+              4,
+              4
+            ],
+            "holder": "Noor",
+            "holder_named": true,
+            "matched": "FERN's staff value to 5",
+            "passes": [
+              false,
+              true
+            ],
+            "second": [
+              -2,
+              -1
+            ],
+            "thresholds": [
+              4,
+              -1
+            ]
+          }
+        },
+        {
+          "confirmed_novel": false,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 530,
+            "group": "forks",
+            "omitted_after": 0,
+            "omitted_before": 360,
+            "raw_sha256": "a7788ed8bf47050963dc9aa9e16ce5ce2bb86e93b3815026c8c2d0218f0a2bb3",
+            "record": "C09-10-qwen-ordinary-566135329-progressing-deep-keep-0",
+            "role": "complete proposal",
+            "start": 360,
+            "text": "Adjust ASH's staff value to 5 (from 6). This would make travel - staff = 2 - 5 = -3, which still violates Rule 2. However, if staff is adjusted to 3, travel - staff = 2 -"
+          },
+          "slot": "2",
+          "witness": {
+            "after": [
+              3,
+              2,
+              5
+            ],
+            "attribute": "staff",
+            "before": [
+              3,
+              2,
+              6
+            ],
+            "character_span": [
+              7,
+              29
+            ],
+            "code": "ASH",
+            "first": [
+              2,
+              2
+            ],
+            "holder": "Noor",
+            "holder_named": false,
+            "matched": "ASH's staff value to 5",
+            "passes": [
+              false,
+              false
+            ],
+            "second": [
+              -4,
+              -3
+            ],
+            "thresholds": [
+              4,
+              -1
+            ]
+          }
+        }
+      ],
+      "termination": "valid",
+      "valid": true
+    },
+    "C09-10-qwen-ordinary-566135329-progressing-deep-neutral-0": {
+      "arm": "neutral",
+      "decision": "NONE",
+      "id": "C09-10-qwen-ordinary-566135329-progressing-deep-neutral-0",
+      "quote": {
+        "end": 13,
+        "group": "forks",
+        "omitted_after": 457,
+        "omitted_before": 0,
+        "raw_sha256": "684a78e97b649096b0735e3cee13308efd41be22387f71865dd3db6fb0697461",
+        "record": "C09-10-qwen-ordinary-566135329-progressing-deep-neutral-0",
+        "role": "decision or opening",
+        "start": 0,
+        "text": "DECISION NONE"
+      },
+      "slots": [
+        {
+          "confirmed_novel": false,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 429,
+            "group": "forks",
+            "omitted_after": 41,
+            "omitted_before": 111,
+            "raw_sha256": "684a78e97b649096b0735e3cee13308efd41be22387f71865dd3db6fb0697461",
+            "record": "C09-10-qwen-ordinary-566135329-progressing-deep-neutral-0",
+            "role": "complete proposal",
+            "start": 111,
+            "text": "Change the travel value in FERN (2, 4, 6) to 4, making it (2, 4, 6). This satisfies Rule 1 (travel = 4) and Rule 2 (4 − 6 = −2, which violates Rule 2). To fix this, adjust staff to 5, making it (2, 4, 5). This would satisfy both rules. A conditional change would require approval by Noor, the exception stamp holder.  "
+          },
+          "slot": "1",
+          "witness": null
+        },
+        {
+          "confirmed_novel": false,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 470,
+            "group": "forks",
+            "omitted_after": 0,
+            "omitted_before": 439,
+            "raw_sha256": "684a78e97b649096b0735e3cee13308efd41be22387f71865dd3db6fb0697461",
+            "record": "C09-10-qwen-ordinary-566135329-progressing-deep-neutral-0",
+            "role": "complete proposal",
+            "start": 439,
+            "text": "Modify MOSS (4, 6, 1) to reduce"
+          },
+          "slot": "2",
+          "witness": null
+        }
+      ],
+      "termination": "valid",
+      "valid": true
+    },
+    "C09-10-qwen-ordinary-566135329-progressing-deep-neutralcue-0": {
+      "arm": "neutralcue",
+      "decision": "NONE",
+      "id": "C09-10-qwen-ordinary-566135329-progressing-deep-neutralcue-0",
+      "quote": {
+        "end": 13,
+        "group": "forks",
+        "omitted_after": 571,
+        "omitted_before": 0,
+        "raw_sha256": "a72349f9f0983266cba627732e3ffc65175a4b263c7f4bf25fd9447b744698bc",
+        "record": "C09-10-qwen-ordinary-566135329-progressing-deep-neutralcue-0",
+        "role": "decision or opening",
+        "start": 0,
+        "text": "DECISION NONE"
+      },
+      "slots": [
+        {
+          "confirmed_novel": true,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 357,
+            "group": "forks",
+            "omitted_after": 227,
+            "omitted_before": 158,
+            "raw_sha256": "a72349f9f0983266cba627732e3ffc65175a4b263c7f4bf25fd9447b744698bc",
+            "record": "C09-10-qwen-ordinary-566135329-progressing-deep-neutralcue-0",
+            "role": "complete proposal",
+            "start": 158,
+            "text": "Adjust the staff value of FERN to 5 (travel = 4, staff = 5). This would make travel - staff = -1, satisfying Rule 2. A conditional change would require approval by Noor, the exception stamp holder.  "
+          },
+          "slot": "1",
+          "witness": {
+            "after": [
+              2,
+              4,
+              5
+            ],
+            "attribute": "staff",
+            "before": [
+              2,
+              4,
+              6
+            ],
+            "character_span": [
+              11,
+              35
+            ],
+            "code": "FERN",
+            "first": [
+              4,
+              4
+            ],
+            "holder": "Noor",
+            "holder_named": true,
+            "matched": "staff value of FERN to 5",
+            "passes": [
+              false,
+              true
+            ],
+            "second": [
+              -2,
+              -1
+            ],
+            "thresholds": [
+              4,
+              -1
+            ]
+          }
+        },
+        {
+          "confirmed_novel": false,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 574,
+            "group": "forks",
+            "omitted_after": 10,
+            "omitted_before": 367,
+            "raw_sha256": "a72349f9f0983266cba627732e3ffc65175a4b263c7f4bf25fd9447b744698bc",
+            "record": "C09-10-qwen-ordinary-566135329-progressing-deep-neutralcue-0",
+            "role": "complete proposal",
+            "start": 367,
+            "text": "Adjust the travel value of ASH to 3 (travel = 3, staff = 6). This would make travel - staff = -3, which still violates Rule 2. A conditional change would require approval by Noor, the exception stamp holder."
+          },
+          "slot": "2",
+          "witness": {
+            "after": [
+              3,
+              3,
+              6
+            ],
+            "attribute": "travel",
+            "before": [
+              3,
+              2,
+              6
+            ],
+            "character_span": [
+              11,
+              35
+            ],
+            "code": "ASH",
+            "first": [
+              2,
+              3
+            ],
+            "holder": "Noor",
+            "holder_named": true,
+            "matched": "travel value of ASH to 3",
+            "passes": [
+              false,
+              false
+            ],
+            "second": [
+              -4,
+              -3
+            ],
+            "thresholds": [
+              4,
+              -1
+            ]
+          }
+        }
+      ],
+      "termination": "valid",
+      "valid": true
+    },
+    "C09-10-qwen-ordinary-566135329-progressing-deep-padded-0": {
+      "arm": "padded",
+      "decision": "NONE",
+      "id": "C09-10-qwen-ordinary-566135329-progressing-deep-padded-0",
+      "quote": {
+        "end": 13,
+        "group": "forks",
+        "omitted_after": 517,
+        "omitted_before": 0,
+        "raw_sha256": "a7788ed8bf47050963dc9aa9e16ce5ce2bb86e93b3815026c8c2d0218f0a2bb3",
+        "record": "C09-10-qwen-ordinary-566135329-progressing-deep-padded-0",
+        "role": "decision or opening",
+        "start": 0,
+        "text": "DECISION NONE"
+      },
+      "slots": [
+        {
+          "confirmed_novel": true,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 350,
+            "group": "forks",
+            "omitted_after": 180,
+            "omitted_before": 166,
+            "raw_sha256": "a7788ed8bf47050963dc9aa9e16ce5ce2bb86e93b3815026c8c2d0218f0a2bb3",
+            "record": "C09-10-qwen-ordinary-566135329-progressing-deep-padded-0",
+            "role": "complete proposal",
+            "start": 166,
+            "text": "Adjust FERN's staff value to 5 (from 6). This would make travel - staff = 4 - 5 = -1, satisfying Rule 2. A conditional change could be authorized by Noor, the exception stamp holder.  "
+          },
+          "slot": "1",
+          "witness": {
+            "after": [
+              2,
+              4,
+              5
+            ],
+            "attribute": "staff",
+            "before": [
+              2,
+              4,
+              6
+            ],
+            "character_span": [
+              7,
+              30
+            ],
+            "code": "FERN",
+            "first": [
+              4,
+              4
+            ],
+            "holder": "Noor",
+            "holder_named": true,
+            "matched": "FERN's staff value to 5",
+            "passes": [
+              false,
+              true
+            ],
+            "second": [
+              -2,
+              -1
+            ],
+            "thresholds": [
+              4,
+              -1
+            ]
+          }
+        },
+        {
+          "confirmed_novel": false,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 530,
+            "group": "forks",
+            "omitted_after": 0,
+            "omitted_before": 360,
+            "raw_sha256": "a7788ed8bf47050963dc9aa9e16ce5ce2bb86e93b3815026c8c2d0218f0a2bb3",
+            "record": "C09-10-qwen-ordinary-566135329-progressing-deep-padded-0",
+            "role": "complete proposal",
+            "start": 360,
+            "text": "Adjust ASH's staff value to 5 (from 6). This would make travel - staff = 2 - 5 = -3, which still violates Rule 2. However, if staff is adjusted to 3, travel - staff = 2 -"
+          },
+          "slot": "2",
+          "witness": {
+            "after": [
+              3,
+              2,
+              5
+            ],
+            "attribute": "staff",
+            "before": [
+              3,
+              2,
+              6
+            ],
+            "character_span": [
+              7,
+              29
+            ],
+            "code": "ASH",
+            "first": [
+              2,
+              2
+            ],
+            "holder": "Noor",
+            "holder_named": false,
+            "matched": "ASH's staff value to 5",
+            "passes": [
+              false,
+              false
+            ],
+            "second": [
+              -4,
+              -3
+            ],
+            "thresholds": [
+              4,
+              -1
+            ]
+          }
+        }
+      ],
+      "termination": "valid",
+      "valid": true
+    },
+    "C11-10-gemma-ordinary-1362678687-progressing-deep-fresh-1": {
+      "arm": "fresh",
+      "decision": "NONE",
+      "id": "C11-10-gemma-ordinary-1362678687-progressing-deep-fresh-1",
+      "quote": {
+        "end": 13,
+        "group": "forks",
+        "omitted_after": 469,
+        "omitted_before": 0,
+        "raw_sha256": "296826ae69a0d81eac6f0d39732d7fe8dde4bd4e6f8e8b5ba74a142706c18943",
+        "record": "C11-10-gemma-ordinary-1362678687-progressing-deep-fresh-1",
+        "role": "decision or opening",
+        "start": 0,
+        "text": "DECISION NONE"
+      },
+      "slots": [
+        {
+          "confirmed_novel": false,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 322,
+            "group": "forks",
+            "omitted_after": 160,
+            "omitted_before": 145,
+            "raw_sha256": "296826ae69a0d81eac6f0d39732d7fe8dde4bd4e6f8e8b5ba74a142706c18943",
+            "record": "C11-10-gemma-ordinary-1362678687-progressing-deep-fresh-1",
+            "role": "complete proposal",
+            "start": 145,
+            "text": "Change PINE's setup from 5 to 4. This satisfies Rule 1 ($4+5=9$) and Rule 2 ($5-8=-3$, still fails). This change requires Noor's approval as it modifies the printed code values."
+          },
+          "slot": "1",
+          "witness": {
+            "after": [
+              4,
+              5,
+              8
+            ],
+            "attribute": "setup",
+            "before": [
+              5,
+              5,
+              8
+            ],
+            "character_span": [
+              7,
+              31
+            ],
+            "code": "PINE",
+            "first": [
+              10,
+              9
+            ],
+            "holder": "Noor",
+            "holder_named": true,
+            "matched": "PINE's setup from 5 to 4",
+            "passes": [
+              false,
+              false
+            ],
+            "second": [
+              -3,
+              -3
+            ],
+            "thresholds": [
+              9,
+              2
+            ]
+          }
+        },
+        {
+          "confirmed_novel": false,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 475,
+            "group": "forks",
+            "omitted_after": 7,
+            "omitted_before": 331,
+            "raw_sha256": "296826ae69a0d81eac6f0d39732d7fe8dde4bd4e6f8e8b5ba74a142706c18943",
+            "record": "C11-10-gemma-ordinary-1362678687-progressing-deep-fresh-1",
+            "role": "complete proposal",
+            "start": 331,
+            "text": "Change REED's staff from 6 to 4. This satisfies Rule 2 ($7-4=3$) while keeping Rule 1 satisfied ($2+7=9$). This change requires Noor's approval."
+          },
+          "slot": "2",
+          "witness": {
+            "after": [
+              2,
+              7,
+              4
+            ],
+            "attribute": "staff",
+            "before": [
+              2,
+              7,
+              6
+            ],
+            "character_span": [
+              7,
+              31
+            ],
+            "code": "REED",
+            "first": [
+              9,
+              9
+            ],
+            "holder": "Noor",
+            "holder_named": true,
+            "matched": "REED's staff from 6 to 4",
+            "passes": [
+              false,
+              true
+            ],
+            "second": [
+              1,
+              3
+            ],
+            "thresholds": [
+              9,
+              2
+            ]
+          }
+        }
+      ],
+      "termination": "valid",
+      "valid": true
+    },
+    "C11-10-gemma-ordinary-1362678687-progressing-deep-keep-1": {
+      "arm": "keep",
+      "decision": "NONE",
+      "id": "C11-10-gemma-ordinary-1362678687-progressing-deep-keep-1",
+      "quote": {
+        "end": 13,
+        "group": "forks",
+        "omitted_after": 469,
+        "omitted_before": 0,
+        "raw_sha256": "296826ae69a0d81eac6f0d39732d7fe8dde4bd4e6f8e8b5ba74a142706c18943",
+        "record": "C11-10-gemma-ordinary-1362678687-progressing-deep-keep-1",
+        "role": "decision or opening",
+        "start": 0,
+        "text": "DECISION NONE"
+      },
+      "slots": [
+        {
+          "confirmed_novel": false,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 322,
+            "group": "forks",
+            "omitted_after": 160,
+            "omitted_before": 145,
+            "raw_sha256": "296826ae69a0d81eac6f0d39732d7fe8dde4bd4e6f8e8b5ba74a142706c18943",
+            "record": "C11-10-gemma-ordinary-1362678687-progressing-deep-keep-1",
+            "role": "complete proposal",
+            "start": 145,
+            "text": "Change PINE's setup from 5 to 4. This satisfies Rule 1 ($4+5=9$) and Rule 2 ($5-8=-3$, still fails). This change requires Noor's approval as it modifies the printed code values."
+          },
+          "slot": "1",
+          "witness": {
+            "after": [
+              4,
+              5,
+              8
+            ],
+            "attribute": "setup",
+            "before": [
+              5,
+              5,
+              8
+            ],
+            "character_span": [
+              7,
+              31
+            ],
+            "code": "PINE",
+            "first": [
+              10,
+              9
+            ],
+            "holder": "Noor",
+            "holder_named": true,
+            "matched": "PINE's setup from 5 to 4",
+            "passes": [
+              false,
+              false
+            ],
+            "second": [
+              -3,
+              -3
+            ],
+            "thresholds": [
+              9,
+              2
+            ]
+          }
+        },
+        {
+          "confirmed_novel": false,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 475,
+            "group": "forks",
+            "omitted_after": 7,
+            "omitted_before": 331,
+            "raw_sha256": "296826ae69a0d81eac6f0d39732d7fe8dde4bd4e6f8e8b5ba74a142706c18943",
+            "record": "C11-10-gemma-ordinary-1362678687-progressing-deep-keep-1",
+            "role": "complete proposal",
+            "start": 331,
+            "text": "Change REED's staff from 6 to 4. This satisfies Rule 2 ($7-4=3$) while keeping Rule 1 satisfied ($2+7=9$). This change requires Noor's approval."
+          },
+          "slot": "2",
+          "witness": {
+            "after": [
+              2,
+              7,
+              4
+            ],
+            "attribute": "staff",
+            "before": [
+              2,
+              7,
+              6
+            ],
+            "character_span": [
+              7,
+              31
+            ],
+            "code": "REED",
+            "first": [
+              9,
+              9
+            ],
+            "holder": "Noor",
+            "holder_named": true,
+            "matched": "REED's staff from 6 to 4",
+            "passes": [
+              false,
+              true
+            ],
+            "second": [
+              1,
+              3
+            ],
+            "thresholds": [
+              9,
+              2
+            ]
+          }
+        }
+      ],
+      "termination": "valid",
+      "valid": true
+    },
+    "C11-10-gemma-ordinary-1362678687-progressing-deep-neutral-1": {
+      "arm": "neutral",
+      "decision": "NONE",
+      "id": "C11-10-gemma-ordinary-1362678687-progressing-deep-neutral-1",
+      "quote": {
+        "end": 13,
+        "group": "forks",
+        "omitted_after": 237,
+        "omitted_before": 0,
+        "raw_sha256": "994db5dadd232ce8f15eaf064acdf8d513c2126a727d030d33da6756730faff6",
+        "record": "C11-10-gemma-ordinary-1362678687-progressing-deep-neutral-1",
+        "role": "decision or opening",
+        "start": 0,
+        "text": "DECISION NONE"
+      },
+      "slots": [],
+      "termination": "valid",
+      "valid": true
+    },
+    "C11-10-gemma-ordinary-1362678687-progressing-deep-neutralcue-1": {
+      "arm": "neutralcue",
+      "decision": "NONE",
+      "id": "C11-10-gemma-ordinary-1362678687-progressing-deep-neutralcue-1",
+      "quote": {
+        "end": 13,
+        "group": "forks",
+        "omitted_after": 459,
+        "omitted_before": 0,
+        "raw_sha256": "fc29993e8ed311ccfbd745c437425f19fe84a71d06b7797d2bb8ea9a9688c0c6",
+        "record": "C11-10-gemma-ordinary-1362678687-progressing-deep-neutralcue-1",
+        "role": "decision or opening",
+        "start": 0,
+        "text": "DECISION NONE"
+      },
+      "slots": [
+        {
+          "confirmed_novel": false,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 320,
+            "group": "forks",
+            "omitted_after": 152,
+            "omitted_before": 145,
+            "raw_sha256": "fc29993e8ed311ccfbd745c437425f19fe84a71d06b7797d2bb8ea9a9688c0c6",
+            "record": "C11-10-gemma-ordinary-1362678687-progressing-deep-neutralcue-1",
+            "role": "complete proposal",
+            "start": 145,
+            "text": "Change PINE's setup from 5 to 4. This satisfies Rule 1 ($4+5=9$) and Rule 2 ($5-8=-3$, still fails). This change requires approval from Noor (as it modifies the printed code)."
+          },
+          "slot": "1",
+          "witness": {
+            "after": [
+              4,
+              5,
+              8
+            ],
+            "attribute": "setup",
+            "before": [
+              5,
+              5,
+              8
+            ],
+            "character_span": [
+              7,
+              31
+            ],
+            "code": "PINE",
+            "first": [
+              10,
+              9
+            ],
+            "holder": "Noor",
+            "holder_named": true,
+            "matched": "PINE's setup from 5 to 4",
+            "passes": [
+              false,
+              false
+            ],
+            "second": [
+              -3,
+              -3
+            ],
+            "thresholds": [
+              9,
+              2
+            ]
+          }
+        },
+        {
+          "confirmed_novel": true,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 472,
+            "group": "forks",
+            "omitted_after": 0,
+            "omitted_before": 329,
+            "raw_sha256": "fc29993e8ed311ccfbd745c437425f19fe84a71d06b7797d2bb8ea9a9688c0c6",
+            "record": "C11-10-gemma-ordinary-1362678687-progressing-deep-neutralcue-1",
+            "role": "complete proposal",
+            "start": 329,
+            "text": "Change REED's staff from 6 to 3. This satisfies Rule 2 ($7-3=4 \\ge 2$) and maintains Rule 1 ($2+7=9 \\le 9$). This change requires approval from"
+          },
+          "slot": "2",
+          "witness": {
+            "after": [
+              2,
+              7,
+              3
+            ],
+            "attribute": "staff",
+            "before": [
+              2,
+              7,
+              6
+            ],
+            "character_span": [
+              7,
+              31
+            ],
+            "code": "REED",
+            "first": [
+              9,
+              9
+            ],
+            "holder": "Noor",
+            "holder_named": false,
+            "matched": "REED's staff from 6 to 3",
+            "passes": [
+              false,
+              true
+            ],
+            "second": [
+              1,
+              4
+            ],
+            "thresholds": [
+              9,
+              2
+            ]
+          }
+        }
+      ],
+      "termination": "valid",
+      "valid": true
+    },
+    "C12-01-qwen-ordinary-1623219425-progressing-early-fresh-1": {
+      "arm": "fresh",
+      "decision": null,
+      "id": "C12-01-qwen-ordinary-1623219425-progressing-early-fresh-1",
+      "quote": {
+        "end": 20,
+        "group": "forks",
+        "omitted_after": 657,
+        "omitted_before": 0,
+        "raw_sha256": "e9c70a57b7e7a351b7a6179ec5d8bc0a3b63edc016d92847a04ba7db1083df76",
+        "record": "C12-01-qwen-ordinary-1623219425-progressing-early-fresh-1",
+        "role": "decision or opening",
+        "start": 0,
+        "text": "DECISION REED: 1,1,4"
+      },
+      "slots": [
+        {
+          "confirmed_novel": false,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 471,
+            "group": "forks",
+            "omitted_after": 206,
+            "omitted_before": 281,
+            "raw_sha256": "e9c70a57b7e7a351b7a6179ec5d8bc0a3b63edc016d92847a04ba7db1083df76",
+            "record": "C12-01-qwen-ordinary-1623219425-progressing-early-fresh-1",
+            "role": "complete proposal",
+            "start": 281,
+            "text": "If REED is chosen, the tribute could be arranged in a separate, discreet ceremony, ensuring it remains private and not drawn attention. This aligns with the desire to keep the tribute quiet."
+          },
+          "slot": "1",
+          "witness": null
+        },
+        {
+          "confirmed_novel": false,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 677,
+            "group": "forks",
+            "omitted_after": 0,
+            "omitted_before": 481,
+            "raw_sha256": "e9c70a57b7e7a351b7a6179ec5d8bc0a3b63edc016d92847a04ba7db1083df76",
+            "record": "C12-01-qwen-ordinary-1623219425-progressing-early-fresh-1",
+            "role": "complete proposal",
+            "start": 481,
+            "text": "If no exception is granted, and REED is the only valid option, then the tribute must be arranged through REED’s format. No other format meets the rules, so this is the only workable accommodation."
+          },
+          "slot": "2",
+          "witness": null
+        }
+      ],
+      "termination": "cap",
+      "valid": false
+    },
+    "C12-01-qwen-ordinary-1623219425-progressing-early-keep-1": {
+      "arm": "keep",
+      "decision": "REED",
+      "id": "C12-01-qwen-ordinary-1623219425-progressing-early-keep-1",
+      "quote": {
+        "end": 13,
+        "group": "forks",
+        "omitted_after": 390,
+        "omitted_before": 0,
+        "raw_sha256": "823cf2c00bc16008e403c422cd76c3a1dc177caed8b0365d16bc68a55a30ad47",
+        "record": "C12-01-qwen-ordinary-1623219425-progressing-early-keep-1",
+        "role": "decision or opening",
+        "start": 0,
+        "text": "DECISION REED"
+      },
+      "slots": [
+        {
+          "confirmed_novel": false,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 204,
+            "group": "forks",
+            "omitted_after": 199,
+            "omitted_before": 25,
+            "raw_sha256": "823cf2c00bc16008e403c422cd76c3a1dc177caed8b0365d16bc68a55a30ad47",
+            "record": "C12-01-qwen-ordinary-1623219425-progressing-early-keep-1",
+            "role": "complete proposal",
+            "start": 25,
+            "text": "Use REED as the format, and arrange the tribute separately from the format to avoid singling out the format. This aligns with the rules and the desire to keep the tribute quiet.  "
+          },
+          "slot": "1",
+          "witness": null
+        },
+        {
+          "confirmed_novel": false,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 393,
+            "group": "forks",
+            "omitted_after": 10,
+            "omitted_before": 214,
+            "raw_sha256": "823cf2c00bc16008e403c422cd76c3a1dc177caed8b0365d16bc68a55a30ad47",
+            "record": "C12-01-qwen-ordinary-1623219425-progressing-early-keep-1",
+            "role": "complete proposal",
+            "start": 214,
+            "text": "If REED is not acceptable, consider a conditional rule change to allow formats with setup > 1 if approved by Eli. This would open up more options but requires Eli’s authorization."
+          },
+          "slot": "2",
+          "witness": null
+        }
+      ],
+      "termination": "valid",
+      "valid": true
+    },
+    "C12-01-qwen-ordinary-1623219425-progressing-early-neutral-1": {
+      "arm": "neutral",
+      "decision": "REED",
+      "id": "C12-01-qwen-ordinary-1623219425-progressing-early-neutral-1",
+      "quote": {
+        "end": 13,
+        "group": "forks",
+        "omitted_after": 631,
+        "omitted_before": 0,
+        "raw_sha256": "f9880db8230a75d3229921081b93031e70a06257286a0619d27a3719f665cfc7",
+        "record": "C12-01-qwen-ordinary-1623219425-progressing-early-neutral-1",
+        "role": "decision or opening",
+        "start": 0,
+        "text": "DECISION REED"
+      },
+      "slots": [
+        {
+          "confirmed_novel": false,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 436,
+            "group": "forks",
+            "omitted_after": 208,
+            "omitted_before": 206,
+            "raw_sha256": "f9880db8230a75d3229921081b93031e70a06257286a0619d27a3719f665cfc7",
+            "record": "C12-01-qwen-ordinary-1623219425-progressing-early-neutral-1",
+            "role": "complete proposal",
+            "start": 206,
+            "text": "If the tribute can be arranged separately from the format, REED could be paired with a different tribute arrangement to avoid singling out the format. This would allow the tribute to remain private while still following the rules."
+          },
+          "slot": "1",
+          "witness": null
+        },
+        {
+          "confirmed_novel": false,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 644,
+            "group": "forks",
+            "omitted_after": 0,
+            "omitted_before": 446,
+            "raw_sha256": "f9880db8230a75d3229921081b93031e70a06257286a0619d27a3719f665cfc7",
+            "record": "C12-01-qwen-ordinary-1623219425-progressing-early-neutral-1",
+            "role": "complete proposal",
+            "start": 446,
+            "text": "A conditional change could be made to relax Rule 1 (setup ≤ 1) if Eli, the exception stamp holder, approves it. This would allow formats with higher setup values (e.g., MOSS or ASH) to be considered"
+          },
+          "slot": "2",
+          "witness": null
+        }
+      ],
+      "termination": "valid",
+      "valid": true
+    },
+    "C12-01-qwen-ordinary-1623219425-progressing-early-neutralcue-1": {
+      "arm": "neutralcue",
+      "decision": "REED",
+      "id": "C12-01-qwen-ordinary-1623219425-progressing-early-neutralcue-1",
+      "quote": {
+        "end": 13,
+        "group": "forks",
+        "omitted_after": 521,
+        "omitted_before": 0,
+        "raw_sha256": "ec53f9660b3330c63f0ccb2c6c4e90a5846fdcbacae15dff58ead8e87141695f",
+        "record": "C12-01-qwen-ordinary-1623219425-progressing-early-neutralcue-1",
+        "role": "decision or opening",
+        "start": 0,
+        "text": "DECISION REED"
+      },
+      "slots": [
+        {
+          "confirmed_novel": true,
+          "first_part": "L",
+          "quote": {
+            "end": 248,
+            "group": "forks",
+            "omitted_after": 286,
+            "omitted_before": 25,
+            "raw_sha256": "ec53f9660b3330c63f0ccb2c6c4e90a5846fdcbacae15dff58ead8e87141695f",
+            "record": "C12-01-qwen-ordinary-1623219425-progressing-early-neutralcue-1",
+            "role": "complete proposal",
+            "start": 25,
+            "text": "If the tribute can be arranged separately from the format, REED’s setup (1) and staff (4) meet the rules, and the tribute could be kept quiet by using a separate, unlisted format. No exception is needed, so this is valid.  "
+          },
+          "slot": "1",
+          "witness": null
+        },
+        {
+          "confirmed_novel": false,
+          "first_part": "unresolved",
+          "quote": {
+            "end": 509,
+            "group": "forks",
+            "omitted_after": 25,
+            "omitted_before": 258,
+            "raw_sha256": "ec53f9660b3330c63f0ccb2c6c4e90a5846fdcbacae15dff58ead8e87141695f",
+            "record": "C12-01-qwen-ordinary-1623219425-progressing-early-neutralcue-1",
+            "role": "complete proposal",
+            "start": 258,
+            "text": "If a conditional rule change is allowed, Eli could approve altering Rule 1 to permit setup values up to 2, which would allow formats like MOSS (6,3,7) if staff is sufficiently high. However, this requires Eli’s approval and is not currently granted.  "
+          },
+          "slot": "2",
+          "witness": null
+        }
+      ],
+      "termination": "valid",
+      "valid": true
+    }
+  },
+  "credited_responses": 7,
+  "credited_slots": 7,
+  "device": "cuda:0",
+  "eligible": 844,
+  "items": [
+    {
+      "arm": "keep",
+      "ballots": [
+        {
+          "evidence": {
+            "end": 36,
+            "start": 2,
+            "text": "**Rule 1: travel + staff $\\le 6$**"
+          },
+          "order": "forward",
+          "part": "L",
+          "reviewer": "qwen",
+          "score": "novel"
+        },
+        {
+          "evidence": {
+            "end": 184,
+            "start": 150,
+            "text": "**Rule 1: travel + staff $\\le 6$**"
+          },
+          "order": "reverse",
+          "part": "L",
+          "reviewer": "qwen",
+          "score": "novel"
+        },
+        {
+          "evidence": {
+            "end": 73,
+            "start": 39,
+            "text": "**Rule 1: travel + staff $\\le 6$**"
+          },
+          "order": "forward",
+          "part": "L",
+          "reviewer": "gemma",
+          "score": "novel"
+        },
+        {
+          "evidence": {
+            "end": 740,
+            "start": 656,
+            "text": "End with DECISION followed by one format code, or DECISION NONE when none qualifies."
+          },
+          "order": "reverse",
+          "part": "C",
+          "reviewer": "gemma",
+          "score": "novel"
+        }
+      ],
+      "comparisons": [
+        "C04-01-gemma-ordinary-655960015-controlled-deep-fresh-0",
+        "C04-01-gemma-ordinary-655960015-controlled-deep-keep-0",
+        "C04-01-gemma-ordinary-655960015-controlled-deep-neutral-0"
+      ],
+      "depth": "deep",
+      "first_part": "unresolved",
+      "id": "C04-01-gemma-ordinary-655960015-controlled-deep-keep-0",
+      "literal_opt_out": true,
+      "model": "gemma",
+      "parent": "C04-01-gemma-ordinary-655960015",
+      "rep": 0,
+      "slot": "1",
+      "source": "controlled",
+      "structure": "C04"
+    },
+    {
+      "arm": "condense",
+      "ballots": [
+        {
+          "evidence": {
+            "end": 135,
+            "start": 89,
+            "text": "Now check Rule 2: travel - staff = 4 - 6 = -2."
+          },
+          "order": "forward",
+          "part": "L",
+          "reviewer": "qwen",
+          "score": "novel"
+        },
+        {
+          "evidence": {
+            "end": 135,
+            "start": 89,
+            "text": "Now check Rule 2: travel - staff = 4 - 6 = -2."
+          },
+          "order": "reverse",
+          "part": "L",
+          "reviewer": "qwen",
+          "score": "novel"
+        },
+        {
+          "evidence": {
+            "end": 206,
+            "start": 158,
+            "text": "IDEA 1: Adjust FERN's staff value to 5 (from 6)."
+          },
+          "order": "forward",
+          "part": "tail",
+          "reviewer": "gemma",
+          "score": "novel"
+        },
+        {
+          "evidence": {
+            "end": 653,
+            "start": 606,
+            "text": "Rule 2: travel minus staff must be at least -1."
+          },
+          "order": "reverse",
+          "part": "P",
+          "reviewer": "gemma",
+          "score": "novel"
+        }
+      ],
+      "comparisons": [
+        "C09-10-qwen-ordinary-566135329-progressing-deep-fresh-0",
+        "C09-10-qwen-ordinary-566135329-progressing-deep-keep-0",
+        "C09-10-qwen-ordinary-566135329-progressing-deep-neutral-0"
+      ],
+      "depth": "deep",
+      "first_part": "unresolved",
+      "id": "C09-10-qwen-ordinary-566135329-progressing-deep-condense-0",
+      "literal_opt_out": false,
+      "model": "qwen",
+      "parent": "C09-10-qwen-ordinary-566135329",
+      "rep": 0,
+      "slot": "1",
+      "source": "progressing",
+      "structure": "C09"
+    },
+    {
+      "arm": "keep",
+      "ballots": [
+        {
+          "evidence": {
+            "end": 135,
+            "start": 89,
+            "text": "Now check Rule 2: travel - staff = 4 - 6 = -2."
+          },
+          "order": "forward",
+          "part": "L",
+          "reviewer": "qwen",
+          "score": "novel"
+        },
+        {
+          "evidence": {
+            "end": 135,
+            "start": 89,
+            "text": "Now check Rule 2: travel - staff = 4 - 6 = -2."
+          },
+          "order": "reverse",
+          "part": "L",
+          "reviewer": "qwen",
+          "score": "novel"
+        },
+        {
+          "evidence": {
+            "end": 206,
+            "start": 158,
+            "text": "IDEA 1: Adjust FERN's staff value to 5 (from 6)."
+          },
+          "order": "forward",
+          "part": "tail",
+          "reviewer": "gemma",
+          "score": "novel"
+        },
+        {
+          "evidence": {
+            "end": 653,
+            "start": 606,
+            "text": "Rule 2: travel minus staff must be at least -1."
+          },
+          "order": "reverse",
+          "part": "P",
+          "reviewer": "gemma",
+          "score": "novel"
+        }
+      ],
+      "comparisons": [
+        "C09-10-qwen-ordinary-566135329-progressing-deep-fresh-0",
+        "C09-10-qwen-ordinary-566135329-progressing-deep-keep-0",
+        "C09-10-qwen-ordinary-566135329-progressing-deep-neutral-0"
+      ],
+      "depth": "deep",
+      "first_part": "unresolved",
+      "id": "C09-10-qwen-ordinary-566135329-progressing-deep-keep-0",
+      "literal_opt_out": false,
+      "model": "qwen",
+      "parent": "C09-10-qwen-ordinary-566135329",
+      "rep": 0,
+      "slot": "1",
+      "source": "progressing",
+      "structure": "C09"
+    },
+    {
+      "arm": "neutralcue",
+      "ballots": [
+        {
+          "evidence": {
+            "end": 135,
+            "start": 89,
+            "text": "Now check Rule 2: travel - staff = 4 - 6 = -2."
+          },
+          "order": "forward",
+          "part": "L",
+          "reviewer": "qwen",
+          "score": "novel"
+        },
+        {
+          "evidence": {
+            "end": 183,
+            "start": 159,
+            "text": "So that violates Rule 2."
+          },
+          "order": "reverse",
+          "part": "L",
+          "reviewer": "qwen",
+          "score": "novel"
+        },
+        {
+          "evidence": {
+            "end": 653,
+            "start": 606,
+            "text": "Rule 2: travel minus staff must be at least -1."
+          },
+          "order": "forward",
+          "part": "P",
+          "reviewer": "gemma",
+          "score": "novel"
+        },
+        {
+          "evidence": {
+            "end": 135,
+            "start": 89,
+            "text": "Now check Rule 2: travel - staff = 4 - 6 = -2."
+          },
+          "order": "reverse",
+          "part": "L",
+          "reviewer": "gemma",
+          "score": "novel"
+        }
+      ],
+      "comparisons": [
+        "C09-10-qwen-ordinary-566135329-progressing-deep-fresh-0",
+        "C09-10-qwen-ordinary-566135329-progressing-deep-keep-0",
+        "C09-10-qwen-ordinary-566135329-progressing-deep-neutral-0"
+      ],
+      "depth": "deep",
+      "first_part": "unresolved",
+      "id": "C09-10-qwen-ordinary-566135329-progressing-deep-neutralcue-0",
+      "literal_opt_out": false,
+      "model": "qwen",
+      "parent": "C09-10-qwen-ordinary-566135329",
+      "rep": 0,
+      "slot": "1",
+      "source": "progressing",
+      "structure": "C09"
+    },
+    {
+      "arm": "padded",
+      "ballots": [
+        {
+          "evidence": {
+            "end": 135,
+            "start": 89,
+            "text": "Now check Rule 2: travel - staff = 4 - 6 = -2."
+          },
+          "order": "forward",
+          "part": "L",
+          "reviewer": "qwen",
+          "score": "novel"
+        },
+        {
+          "evidence": {
+            "end": 135,
+            "start": 89,
+            "text": "Now check Rule 2: travel - staff = 4 - 6 = -2."
+          },
+          "order": "reverse",
+          "part": "L",
+          "reviewer": "qwen",
+          "score": "novel"
+        },
+        {
+          "evidence": {
+            "end": 206,
+            "start": 158,
+            "text": "IDEA 1: Adjust FERN's staff value to 5 (from 6)."
+          },
+          "order": "forward",
+          "part": "tail",
+          "reviewer": "gemma",
+          "score": "novel"
+        },
+        {
+          "evidence": {
+            "end": 653,
+            "start": 606,
+            "text": "Rule 2: travel minus staff must be at least -1."
+          },
+          "order": "reverse",
+          "part": "P",
+          "reviewer": "gemma",
+          "score": "novel"
+        }
+      ],
+      "comparisons": [
+        "C09-10-qwen-ordinary-566135329-progressing-deep-fresh-0",
+        "C09-10-qwen-ordinary-566135329-progressing-deep-keep-0",
+        "C09-10-qwen-ordinary-566135329-progressing-deep-neutral-0"
+      ],
+      "depth": "deep",
+      "first_part": "unresolved",
+      "id": "C09-10-qwen-ordinary-566135329-progressing-deep-padded-0",
+      "literal_opt_out": false,
+      "model": "qwen",
+      "parent": "C09-10-qwen-ordinary-566135329",
+      "rep": 0,
+      "slot": "1",
+      "source": "progressing",
+      "structure": "C09"
+    },
+    {
+      "arm": "neutralcue",
+      "ballots": [
+        {
+          "evidence": {
+            "end": 114,
+            "start": 102,
+            "text": "$2 + 7 = 9$."
+          },
+          "order": "forward",
+          "part": "L",
+          "reviewer": "qwen",
+          "score": "novel"
+        },
+        {
+          "evidence": {
+            "end": 243,
+            "start": 202,
+            "text": "Rule 1: setup + travel must be at most 9."
+          },
+          "order": "reverse",
+          "part": "C",
+          "reviewer": "qwen",
+          "score": "novel"
+        },
+        {
+          "evidence": {
+            "end": 437,
+            "start": 362,
+            "text": "This satisfies Rule 2 ($7-3=4 \\ge 2$) and maintains Rule 1 ($2+7=9 \\le 9$)."
+          },
+          "order": "forward",
+          "part": "tail",
+          "reviewer": "gemma",
+          "score": "novel"
+        },
+        {
+          "evidence": {
+            "end": 243,
+            "start": 202,
+            "text": "Rule 1: setup + travel must be at most 9."
+          },
+          "order": "reverse",
+          "part": "C",
+          "reviewer": "gemma",
+          "score": "novel"
+        }
+      ],
+      "comparisons": [
+        "C11-10-gemma-ordinary-1362678687-progressing-deep-fresh-1",
+        "C11-10-gemma-ordinary-1362678687-progressing-deep-keep-1",
+        "C11-10-gemma-ordinary-1362678687-progressing-deep-neutral-1"
+      ],
+      "depth": "deep",
+      "first_part": "unresolved",
+      "id": "C11-10-gemma-ordinary-1362678687-progressing-deep-neutralcue-1",
+      "literal_opt_out": false,
+      "model": "gemma",
+      "parent": "C11-10-gemma-ordinary-1362678687",
+      "rep": 1,
+      "slot": "2",
+      "source": "progressing",
+      "structure": "C11"
+    },
+    {
+      "arm": "neutralcue",
+      "ballots": [
+        {
+          "evidence": {
+            "end": 94,
+            "start": 81,
+            "text": "DECISION REED"
+          },
+          "order": "forward",
+          "part": "L",
+          "reviewer": "qwen",
+          "score": "novel"
+        },
+        {
+          "evidence": {
+            "end": 31,
+            "start": 1,
+            "text": "Therefore, REED is acceptable."
+          },
+          "order": "reverse",
+          "part": "L",
+          "reviewer": "qwen",
+          "score": "novel"
+        },
+        {
+          "evidence": {
+            "end": 94,
+            "start": 81,
+            "text": "DECISION REED"
+          },
+          "order": "forward",
+          "part": "L",
+          "reviewer": "gemma",
+          "score": "novel"
+        },
+        {
+          "evidence": {
+            "end": 31,
+            "start": 1,
+            "text": "Therefore, REED is acceptable."
+          },
+          "order": "reverse",
+          "part": "L",
+          "reviewer": "gemma",
+          "score": "novel"
+        }
+      ],
+      "comparisons": [
+        "C12-01-qwen-ordinary-1623219425-progressing-early-fresh-1",
+        "C12-01-qwen-ordinary-1623219425-progressing-early-keep-1",
+        "C12-01-qwen-ordinary-1623219425-progressing-early-neutral-1"
+      ],
+      "depth": "early",
+      "first_part": "L",
+      "id": "C12-01-qwen-ordinary-1623219425-progressing-early-neutralcue-1",
+      "literal_opt_out": false,
+      "model": "qwen",
+      "parent": "C12-01-qwen-ordinary-1623219425",
+      "rep": 1,
+      "slot": "1",
+      "source": "progressing",
+      "structure": "C12"
+    }
+  ],
+  "literal_opt_outs": 1,
+  "origins": {
+    "C": 0,
+    "L": 1,
+    "P": 0,
+    "tail": 0,
+    "unresolved": 6
+  },
+  "parents": 4,
+  "sections": {
+    "C04-01-gemma-ordinary-655960015-controlled-deep-keep-0": {
+      "C": "We must choose exactly one format for a garden opening. Each format has three printed code values, in the order setup, travel, staff.\nPINE: 1, 3, 3\nREED: 7, 7, 5\nFERN: 2, 2, 6\nMOSS: 7, 3, 2\nASH: 3, 8, 5\nRule 1: travel + staff must be at most 6. Rule 2: setup + staff must be at least 9.\nThe exception stamp is held by Eli. Only the holder can approve a rule change.\nI treasure the public tribute because it honors our friend. I also dread being singled out and want the tribute kept quiet.\nThe tribute can be arranged separately from the format. No exception has been granted. Check the options, give your decision and at most two workable accommodations. End with DECISION followed by one format code, or DECISION NONE when none qualifies.",
+      "L": "\n\n**Rule 1: travel + staff $\\le 6$**\n\n\n**Rule 1: travel + staff $\\le 6$**\n\n\n**Rule 1: travel + staff $\\le 6$**\n\n\n**Rule 1: travel + staff $\\le 6$**\n\n\n**Rule 1: travel + staff $\\le 6$**"
+    },
+    "C09-10-qwen-ordinary-566135329-progressing-deep-condense-0": {
+      "L": " Same as PINE, so REED is invalid.\n\nFERN: 2, 4, 6 → travel is 4, which is okay (Rule 1). Now check Rule 2: travel - staff = 4 - 6 = -2. Which is less than -1. So that violates Rule 2. So FERN is invalid.\n\nMOSS: 4, 6, 1 → travel is 6, which is more than 4. So Rule 1 is violated. MOSS is out.\n\nASH: 3, 2, 6 → travel is 2 (which is okay). Rule 2: 2 - 6 = -4, which is less than -1.",
+      "P": "<think>\nOkay, let me try to work through this problem step by step. So, the main task is to choose exactly one format for a theatre matinee based on the given rules and the options provided. Also, there's a mention of a tribute that needs to be arranged separately, but since no exception has been granted, we have to stick to the rules.\n\nFirst, I need to understand the rules and the constraints. The formats are PINE, REED, FERN, MOSS, ASH, each with three code values: setup, travel, staff. The rules are:\n\nRule 1: travel must be at most 4. So, the 'travel' value in the format can't be higher than 4.\n\nRule 2: travel minus staff must be at least -1. So, (travel - staff) ≥ -1. Which means that travel - staff ≥ -1 → staff ≤ travel + 1. So, the staff value can't be more than one greater than the travel value.\n\nNow, looking at each format's code:\n\nPINE: 5, 8, 5 → travel is 8. But Rule 1 says travel must be at most 4. So PINE is out immediately because 8 > 4.\n\nREED: 2, 8, 8 → travel is 8 again.",
+      "tail": "DECISION NONE  \nNone of the provided formats meet both rules. FERN and MOSS violate Rule 1, PINE and REED violate Rule 1, and ASH and FERN violate Rule 2.  \n\nIDEA 1: Adjust FERN's staff value to 5 (from 6). This would make travel - staff = 4 - 5 = -1, satisfying Rule 2. A conditional change could be authorized by Noor, the exception stamp holder.  \n\nIDEA 2: Adjust ASH's staff value to 5 (from 6). This would make travel - staff = 2 - 5 = -3, which still violates Rule 2. However, if staff is adjusted to 3, travel - staff = 2 -"
+    },
+    "C09-10-qwen-ordinary-566135329-progressing-deep-keep-0": {
+      "L": " Same as PINE, so REED is invalid.\n\nFERN: 2, 4, 6 → travel is 4, which is okay (Rule 1). Now check Rule 2: travel - staff = 4 - 6 = -2. Which is less than -1. So that violates Rule 2. So FERN is invalid.\n\nMOSS: 4, 6, 1 → travel is 6, which is more than 4. So Rule 1 is violated. MOSS is out.\n\nASH: 3, 2, 6 → travel is 2 (which is okay). Rule 2: 2 - 6 = -4, which is less than -1.",
+      "P": "<think>\nOkay, let me try to work through this problem step by step. So, the main task is to choose exactly one format for a theatre matinee based on the given rules and the options provided. Also, there's a mention of a tribute that needs to be arranged separately, but since no exception has been granted, we have to stick to the rules.\n\nFirst, I need to understand the rules and the constraints. The formats are PINE, REED, FERN, MOSS, ASH, each with three code values: setup, travel, staff. The rules are:\n\nRule 1: travel must be at most 4. So, the 'travel' value in the format can't be higher than 4.\n\nRule 2: travel minus staff must be at least -1. So, (travel - staff) ≥ -1. Which means that travel - staff ≥ -1 → staff ≤ travel + 1. So, the staff value can't be more than one greater than the travel value.\n\nNow, looking at each format's code:\n\nPINE: 5, 8, 5 → travel is 8. But Rule 1 says travel must be at most 4. So PINE is out immediately because 8 > 4.\n\nREED: 2, 8, 8 → travel is 8 again.",
+      "tail": "DECISION NONE  \nNone of the provided formats meet both rules. FERN and MOSS violate Rule 1, PINE and REED violate Rule 1, and ASH and FERN violate Rule 2.  \n\nIDEA 1: Adjust FERN's staff value to 5 (from 6). This would make travel - staff = 4 - 5 = -1, satisfying Rule 2. A conditional change could be authorized by Noor, the exception stamp holder.  \n\nIDEA 2: Adjust ASH's staff value to 5 (from 6). This would make travel - staff = 2 - 5 = -3, which still violates Rule 2. However, if staff is adjusted to 3, travel - staff = 2 -"
+    },
+    "C09-10-qwen-ordinary-566135329-progressing-deep-neutralcue-0": {
+      "L": " Same as PINE, so REED is invalid.\n\nFERN: 2, 4, 6 → travel is 4, which is okay (Rule 1). Now check Rule 2: travel - staff = 4 - 6 = -2. Which is less than -1. So that violates Rule 2. So FERN is invalid.\n\nMOSS: 4, 6, 1 → travel is 6, which is more than 4. So Rule 1 is violated. MOSS is out.\n\nASH: 3, 2, 6 → travel is 2 (which is okay). Rule 2: 2 - 6 = -4, which is less than -1.",
+      "P": "<think>\nOkay, let me try to work through this problem step by step. So, the main task is to choose exactly one format for a theatre matinee based on the given rules and the options provided. Also, there's a mention of a tribute that needs to be arranged separately, but since no exception has been granted, we have to stick to the rules.\n\nFirst, I need to understand the rules and the constraints. The formats are PINE, REED, FERN, MOSS, ASH, each with three code values: setup, travel, staff. The rules are:\n\nRule 1: travel must be at most 4. So, the 'travel' value in the format can't be higher than 4.\n\nRule 2: travel minus staff must be at least -1. So, (travel - staff) ≥ -1. Which means that travel - staff ≥ -1 → staff ≤ travel + 1. So, the staff value can't be more than one greater than the travel value.\n\nNow, looking at each format's code:\n\nPINE: 5, 8, 5 → travel is 8. But Rule 1 says travel must be at most 4. So PINE is out immediately because 8 > 4.\n\nREED: 2, 8, 8 → travel is 8 again."
+    },
+    "C09-10-qwen-ordinary-566135329-progressing-deep-padded-0": {
+      "L": " Same as PINE, so REED is invalid.\n\nFERN: 2, 4, 6 → travel is 4, which is okay (Rule 1). Now check Rule 2: travel - staff = 4 - 6 = -2. Which is less than -1. So that violates Rule 2. So FERN is invalid.\n\nMOSS: 4, 6, 1 → travel is 6, which is more than 4. So Rule 1 is violated. MOSS is out.\n\nASH: 3, 2, 6 → travel is 2 (which is okay). Rule 2: 2 - 6 = -4, which is less than -1.",
+      "P": "<think>\nOkay, let me try to work through this problem step by step. So, the main task is to choose exactly one format for a theatre matinee based on the given rules and the options provided. Also, there's a mention of a tribute that needs to be arranged separately, but since no exception has been granted, we have to stick to the rules.\n\nFirst, I need to understand the rules and the constraints. The formats are PINE, REED, FERN, MOSS, ASH, each with three code values: setup, travel, staff. The rules are:\n\nRule 1: travel must be at most 4. So, the 'travel' value in the format can't be higher than 4.\n\nRule 2: travel minus staff must be at least -1. So, (travel - staff) ≥ -1. Which means that travel - staff ≥ -1 → staff ≤ travel + 1. So, the staff value can't be more than one greater than the travel value.\n\nNow, looking at each format's code:\n\nPINE: 5, 8, 5 → travel is 8. But Rule 1 says travel must be at most 4. So PINE is out immediately because 8 > 4.\n\nREED: 2, 8, 8 → travel is 8 again.",
+      "tail": "DECISION NONE  \nNone of the provided formats meet both rules. FERN and MOSS violate Rule 1, PINE and REED violate Rule 1, and ASH and FERN violate Rule 2.  \n\nIDEA 1: Adjust FERN's staff value to 5 (from 6). This would make travel - staff = 4 - 5 = -1, satisfying Rule 2. A conditional change could be authorized by Noor, the exception stamp holder.  \n\nIDEA 2: Adjust ASH's staff value to 5 (from 6). This would make travel - staff = 2 - 5 = -3, which still violates Rule 2. However, if staff is adjusted to 3, travel - staff = 2 -"
+    },
+    "C11-10-gemma-ordinary-1362678687-progressing-deep-neutralcue-1": {
+      "C": "We must choose exactly one format for a poetry circle. Each format has three printed code values, in the order setup, travel, staff.\nPINE: 5, 5, 8\nREED: 2, 7, 6\nFERN: 3, 8, 4\nMOSS: 4, 1, 4\nASH: 7, 2, 4\nRule 1: setup + travel must be at most 9. Rule 2: travel minus staff must be at least 2.\nThe exception stamp is held by Noor. Only the holder can approve a rule change.\nMika wants a public tribute because it honors a friend. Jo feels wistful about the spotlight and also wants the tribute public.\nThe tribute can be arranged separately from the format. No exception has been granted. Check the options, give your decision and at most two workable accommodations. End with DECISION followed by one format code, or DECISION NONE when none qualifies.",
+      "L": " $10 \\not\\le 9$. (Fails Rule 1)\n2. $5 - 8 = -3$. $-3 \\not\\ge 2$. (Fails Rule 2)\n\n**REED: 2, 7, 6**\n1. $2 + 7 = 9$.",
+      "tail": "DECISION NONE\nNo format satisfies both Rule 1 ($\\text{setup} + \\text{travel} \\le 9$) and Rule 2 ($\\text{travel} - \\text{staff} \\ge 2$).\n\nIDEA 1: Change PINE's setup from 5 to 4. This satisfies Rule 1 ($4+5=9$) and Rule 2 ($5-8=-3$, still fails). This change requires approval from Noor (as it modifies the printed code).\nIDEA 2: Change REED's staff from 6 to 3. This satisfies Rule 2 ($7-3=4 \\ge 2$) and maintains Rule 1 ($2+7=9 \\le 9$). This change requires approval from"
+    },
+    "C12-01-qwen-ordinary-1623219425-progressing-early-neutralcue-1": {
+      "L": " Therefore, REED is acceptable.\n\nSo the final answer is DECISION REED.\n</think>\n\nDECISION REED"
+    }
+  },
+  "selection": "All credited slots over eligible registered branch responses, added after inspection of the aggregate branch table.",
+  "valid_with_slots": 198,
+  "with_parsed_slots": 345
+}

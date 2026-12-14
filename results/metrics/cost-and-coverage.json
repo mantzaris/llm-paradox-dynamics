@@ -1,0 +1,456 @@
+{
+  "archive_bytes": 75615400,
+  "device": "cuda:0",
+  "elapsed_from_first_shard_hours": 6.099748453829023,
+  "generation_fit_seconds": {
+    "cue-calibration": 91.40515834483085,
+    "edits": 54.66017350304173,
+    "enriched": 188.8004316270817,
+    "evaluation": 3170.6462227094453,
+    "fit": 192.54383557994151,
+    "forks": 2768.332560394774,
+    "fresh": 126.71615452057449,
+    "profiles": 120.81467329000589,
+    "smoke": 2.9623148000100628,
+    "task-data": 24.77492176188389,
+    "train-tails": 397.5463940537302,
+    "trials": 10660.108964276791
+  },
+  "group_counts": {
+    "cue-calibration": 24,
+    "detected": 628,
+    "detected-enriched": 16,
+    "detected-trained-fresh": 138,
+    "dialogue": 8,
+    "dialogue-reviews": 16,
+    "dynamics-evaluation": 690,
+    "dynamics-forks": 846,
+    "dynamics-train-tails": 136,
+    "edit-checks": 31,
+    "edits": 31,
+    "enriched": 16,
+    "enriched-reviews": 32,
+    "evalframes": 30,
+    "evaluation": 690,
+    "exclude-forks": 79,
+    "fit": 21,
+    "forks": 846,
+    "fresh": 62,
+    "keyed-reviews": 128,
+    "profiles": 4,
+    "quality-evaluation": 1380,
+    "quality-forks": 1692,
+    "quality-train-tails": 272,
+    "reference": 15,
+    "reviews": 1256,
+    "smoke": 2,
+    "task-data": 10,
+    "train-tails": 136,
+    "trained-fresh-reviews": 276,
+    "trials": 628
+  },
+  "immutable_shard_bytes": 19056974,
+  "peaks": {
+    "cue-calibration": 15957751808,
+    "dynamics-evaluation": 126519296,
+    "dynamics-forks": 136673792,
+    "dynamics-train-tails": 118425088,
+    "edits": 15925348352,
+    "enriched": 15940535808,
+    "enriched-reviews": 16008655360,
+    "evaluation": 8407123968,
+    "fit": 8644233728,
+    "forks": 15998573568,
+    "fresh": 15959893504,
+    "profiles": 15967007232,
+    "quality-evaluation": 16006862848,
+    "quality-forks": 16128783872,
+    "quality-train-tails": 15976781824,
+    "reference": 8115402240,
+    "reviews": 16174013952,
+    "smoke": 8078109184,
+    "task-data": 8083803648,
+    "train-tails": 8219075584,
+    "trained-fresh-reviews": 16006862848,
+    "trials": 16014345728
+  },
+  "reviewer_cost": {
+    "gemma": {
+      "measured_calls": 23274,
+      "over_context": 0,
+      "seconds": 1230.4524659111048
+    },
+    "qwen": {
+      "measured_calls": 24214,
+      "over_context": 0,
+      "seconds": 1380.4324167110026
+    }
+  },
+  "source_hashes": [
+    "0c85c02d6dd45dc85601bedafe728d341f03e920235b49061b07594307d5d573",
+    "10d76a6633c644ebafc978f7300a7003fe9744644896dd2fe0948c89b677b06b",
+    "191781a6db266a4b96db90c28c48403e4dfc64cdceb79cd6e0b6bcb93bb5948c",
+    "1e5ab2a61a0aa8a3cd108cb1585eda8423e13e8f96da5426d1f0f2518377bc49",
+    "44b7f6b02a0426452fc0eb3b2604a330218a95223dcdadfbe6749ba5e46ca2bf",
+    "7d2d575551c66e340b8d42aac70ed683bcee158e857e5c1c3a1d04eb1ba32474",
+    "83fbe22333f97eef49d188a7fb34d79c6bc3cbed6787b55815007028c2cde58d",
+    "949d48b60dbea76534bbaaca64dfb991baec53fffa3d14d90b525cc119e30f05",
+    "b3d8072e3c43294385a1460a1ae35e56915551677b3ce3be2129d80f4b02cb45",
+    "d549d85dfd5cfacf18c0cf20518af0cc2f21dc9c361c89af62119868803d642b"
+  ],
+  "splits": {
+    "calibration": {
+      "caps": 32,
+      "n": 32,
+      "structures": 4
+    },
+    "confirmation": {
+      "caps": 36,
+      "n": 156,
+      "structures": 12
+    },
+    "discovery": {
+      "caps": 348,
+      "n": 352,
+      "structures": 16
+    },
+    "posttraining_test": {
+      "caps": 7,
+      "n": 48,
+      "structures": 6
+    },
+    "train": {
+      "caps": 40,
+      "n": 40,
+      "structures": 10
+    }
+  },
+  "test_runs": [
+    {
+      "exit_code": 0,
+      "log_sha256": "6658100ee34f3a56f335a5448dc536ca66aa3da17812ed154591afda0221c22e",
+      "stage": "device-profile",
+      "tests": 7
+    },
+    {
+      "exit_code": 0,
+      "log_sha256": "d3918d1db1ce4c32fad9fc0c950ca302bb8d67724bff3ed856feff942a0b5e7a",
+      "stage": "analysis",
+      "tests": 7
+    }
+  ],
+  "workload_seconds": [
+    {
+      "exit_code": 0,
+      "phase": "profile",
+      "seconds": 144.6533327102661,
+      "stage": "device-profile"
+    },
+    {
+      "exit_code": 0,
+      "phase": "progress",
+      "seconds": 2.814829111099243,
+      "stage": "device-profile"
+    },
+    {
+      "exit_code": 0,
+      "phase": "tests",
+      "seconds": 6.106691122055054,
+      "stage": "device-profile"
+    },
+    {
+      "exit_code": 0,
+      "phase": "checkpoint",
+      "seconds": 2.746295213699341,
+      "stage": "device-profile"
+    },
+    {
+      "exit_code": 0,
+      "phase": "pilot",
+      "seconds": 396.39560079574585,
+      "stage": "calibration"
+    },
+    {
+      "exit_code": 0,
+      "phase": "detect",
+      "seconds": 14.628691911697388,
+      "stage": "calibration"
+    },
+    {
+      "exit_code": 0,
+      "phase": "review",
+      "seconds": 873.8989918231964,
+      "stage": "calibration"
+    },
+    {
+      "exit_code": 0,
+      "phase": "cues",
+      "seconds": 110.4122543334961,
+      "stage": "calibration"
+    },
+    {
+      "exit_code": 0,
+      "phase": "freeze",
+      "seconds": 267.51820707321167,
+      "stage": "calibration"
+    },
+    {
+      "exit_code": 0,
+      "phase": "panels",
+      "seconds": 2.743318557739258,
+      "stage": "calibration"
+    },
+    {
+      "exit_code": 0,
+      "phase": "checkpoint",
+      "seconds": 2.6992499828338623,
+      "stage": "calibration"
+    },
+    {
+      "exit_code": 0,
+      "phase": "pilot",
+      "seconds": 4443.355015993118,
+      "stage": "entry"
+    },
+    {
+      "exit_code": 0,
+      "phase": "detect",
+      "seconds": 24.866926431655884,
+      "stage": "entry"
+    },
+    {
+      "exit_code": 0,
+      "phase": "review",
+      "seconds": 554.8378381729126,
+      "stage": "entry"
+    },
+    {
+      "exit_code": 0,
+      "phase": "analysis",
+      "seconds": 4.061823129653931,
+      "stage": "entry"
+    },
+    {
+      "exit_code": 0,
+      "phase": "panels",
+      "seconds": 2.9974260330200195,
+      "stage": "entry"
+    },
+    {
+      "exit_code": 0,
+      "phase": "checkpoint",
+      "seconds": 2.7982730865478516,
+      "stage": "entry"
+    },
+    {
+      "exit_code": 0,
+      "phase": "fork",
+      "seconds": 2977.839568376541,
+      "stage": "forks"
+    },
+    {
+      "exit_code": 0,
+      "phase": "branchscore",
+      "seconds": 514.3533911705017,
+      "stage": "forks"
+    },
+    {
+      "exit_code": 0,
+      "phase": "analysis",
+      "seconds": 3.948425769805908,
+      "stage": "forks"
+    },
+    {
+      "exit_code": 0,
+      "phase": "casebook",
+      "seconds": 5.002607345581055,
+      "stage": "forks"
+    },
+    {
+      "exit_code": 0,
+      "phase": "panels",
+      "seconds": 3.2444729804992676,
+      "stage": "forks"
+    },
+    {
+      "exit_code": 0,
+      "phase": "checkpoint",
+      "seconds": 2.897798776626587,
+      "stage": "forks"
+    },
+    {
+      "exit_code": 0,
+      "phase": "pilot",
+      "seconds": 420.2724537849426,
+      "stage": "mine"
+    },
+    {
+      "exit_code": 0,
+      "phase": "detect",
+      "seconds": 5.613386392593384,
+      "stage": "mine"
+    },
+    {
+      "exit_code": 0,
+      "phase": "review",
+      "seconds": 110.30331325531006,
+      "stage": "mine"
+    },
+    {
+      "exit_code": 0,
+      "phase": "mining",
+      "seconds": 433.1113975048065,
+      "stage": "mine"
+    },
+    {
+      "exit_code": 0,
+      "phase": "branchscore",
+      "seconds": 73.23598051071167,
+      "stage": "mine"
+    },
+    {
+      "exit_code": 0,
+      "phase": "mining",
+      "seconds": 2.7906007766723633,
+      "stage": "mine"
+    },
+    {
+      "exit_code": 0,
+      "phase": "checkpoint",
+      "seconds": 2.849797487258911,
+      "stage": "mine"
+    },
+    {
+      "exit_code": 0,
+      "phase": "fit",
+      "seconds": 193.68569111824036,
+      "stage": "recover"
+    },
+    {
+      "exit_code": 0,
+      "phase": "checkpoint",
+      "seconds": 2.7973978519439697,
+      "stage": "recover"
+    },
+    {
+      "exit_code": 0,
+      "phase": "pilot",
+      "seconds": 1462.6910943984985,
+      "stage": "test"
+    },
+    {
+      "exit_code": 0,
+      "phase": "detect",
+      "seconds": 12.310665130615234,
+      "stage": "test"
+    },
+    {
+      "exit_code": 0,
+      "phase": "review",
+      "seconds": 193.4467294216156,
+      "stage": "test"
+    },
+    {
+      "exit_code": 0,
+      "phase": "evaluation",
+      "seconds": 2027.5813190937042,
+      "stage": "test"
+    },
+    {
+      "exit_code": 0,
+      "phase": "branchscore",
+      "seconds": 321.5335011482239,
+      "stage": "test"
+    },
+    {
+      "exit_code": 0,
+      "phase": "analysis",
+      "seconds": 3.566514253616333,
+      "stage": "test"
+    },
+    {
+      "exit_code": 0,
+      "phase": "panels",
+      "seconds": 3.29801082611084,
+      "stage": "test"
+    },
+    {
+      "exit_code": 0,
+      "phase": "checkpoint",
+      "seconds": 2.847808837890625,
+      "stage": "test"
+    },
+    {
+      "exit_code": 0,
+      "phase": "fit",
+      "seconds": 148.61548614501953,
+      "stage": "regularization"
+    },
+    {
+      "exit_code": 0,
+      "phase": "evaluation",
+      "seconds": 1395.014229297638,
+      "stage": "regularization"
+    },
+    {
+      "exit_code": 0,
+      "phase": "branchscore",
+      "seconds": 215.56652116775513,
+      "stage": "regularization"
+    },
+    {
+      "exit_code": 0,
+      "phase": "representation",
+      "seconds": 18.218594312667847,
+      "stage": "regularization"
+    },
+    {
+      "exit_code": 0,
+      "phase": "analysis",
+      "seconds": 4.014675617218018,
+      "stage": "regularization"
+    },
+    {
+      "exit_code": 0,
+      "phase": "panels",
+      "seconds": 3.5481081008911133,
+      "stage": "regularization"
+    },
+    {
+      "exit_code": 0,
+      "phase": "checkpoint",
+      "seconds": 2.897156238555908,
+      "stage": "regularization"
+    },
+    {
+      "exit_code": 0,
+      "phase": "progress",
+      "seconds": 2.878730297088623,
+      "stage": "analysis"
+    },
+    {
+      "exit_code": 0,
+      "phase": "analysis",
+      "seconds": 6.25435996055603,
+      "stage": "analysis"
+    },
+    {
+      "exit_code": 0,
+      "phase": "casebook",
+      "seconds": 8.70511531829834,
+      "stage": "analysis"
+    },
+    {
+      "exit_code": 0,
+      "phase": "tests",
+      "seconds": 6.144434452056885,
+      "stage": "analysis"
+    },
+    {
+      "exit_code": 0,
+      "phase": "release",
+      "seconds": 10.461678743362427,
+      "stage": "analysis"
+    }
+  ]
+}

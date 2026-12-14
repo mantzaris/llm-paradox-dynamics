@@ -87,6 +87,61 @@
       "represented_windows": 156.0,
       "split": "confirmation",
       "windows": 156
+    },
+    {
+      "consensus_cycle": 0.0,
+      "families_disagree": 0.11914460285132383,
+      "four_vote_agreement": 0.0,
+      "g_order_change": 0.0,
+      "purpose": "unflagged",
+      "q_order_change": 0.8808553971486762,
+      "represented_windows": 982.0,
+      "split": "train",
+      "windows": 40
+    },
+    {
+      "consensus_cycle": 0.0,
+      "families_disagree": 0.025,
+      "four_vote_agreement": 0.1,
+      "g_order_change": 0.0,
+      "purpose": "terminal-window",
+      "q_order_change": 0.9,
+      "represented_windows": 40.0,
+      "split": "train",
+      "windows": 40
+    },
+    {
+      "consensus_cycle": 0.0,
+      "families_disagree": 0.5,
+      "four_vote_agreement": 0.0,
+      "g_order_change": 0.0,
+      "purpose": "first-alarm",
+      "q_order_change": 0.5,
+      "represented_windows": 10.0,
+      "split": "posttraining_test",
+      "windows": 10
+    },
+    {
+      "consensus_cycle": 0.0,
+      "families_disagree": 0.19197795468462953,
+      "four_vote_agreement": 0.24464176362522963,
+      "g_order_change": 0.02112676056338028,
+      "purpose": "unflagged",
+      "q_order_change": 0.5633802816901409,
+      "represented_windows": 3266.0,
+      "split": "posttraining_test",
+      "windows": 48
+    },
+    {
+      "consensus_cycle": 0.0,
+      "families_disagree": 0.20833333333333334,
+      "four_vote_agreement": 0.22916666666666666,
+      "g_order_change": 0.0,
+      "purpose": "terminal-window",
+      "q_order_change": 0.5833333333333334,
+      "represented_windows": 48.0,
+      "split": "posttraining_test",
+      "windows": 48
     }
   ],
   "block_events": [
@@ -1743,6 +1798,45 @@
       "shuffled_returns": 1,
       "split": "discovery",
       "unresolved": 4,
+      "valid": 0
+    },
+    {
+      "alarms": 5,
+      "arm": "ordinary",
+      "caps": 1,
+      "events": 0,
+      "model": "gemma",
+      "n": 24,
+      "observed_returns": 13,
+      "shuffled_returns": 1,
+      "split": "posttraining_test",
+      "unresolved": 24,
+      "valid": 23
+    },
+    {
+      "alarms": 5,
+      "arm": "ordinary",
+      "caps": 6,
+      "events": 0,
+      "model": "qwen",
+      "n": 24,
+      "observed_returns": 9,
+      "shuffled_returns": 0,
+      "split": "posttraining_test",
+      "unresolved": 17,
+      "valid": 18
+    },
+    {
+      "alarms": 0,
+      "arm": "ordinary",
+      "caps": 40,
+      "events": 0,
+      "model": "qwen",
+      "n": 40,
+      "observed_returns": 0,
+      "shuffled_returns": 0,
+      "split": "train",
+      "unresolved": 40,
       "valid": 0
     }
   ],

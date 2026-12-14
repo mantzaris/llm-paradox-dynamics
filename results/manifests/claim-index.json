@@ -1,0 +1,45 @@
+{
+  "all_credited_slots": {
+    "file": "results/cases/credited-proposals.json",
+    "population": "supplementary census of eligible branches",
+    "table": "items"
+  },
+  "case_quotes": {
+    "file": "results/cases/records.json.gz",
+    "index": "results/cases/index.jsonl"
+  },
+  "context": {
+    "file": "results/metrics/fork-summary.json",
+    "table": "facts"
+  },
+  "entry_primary": {
+    "file": "results/metrics/incidence.json",
+    "select": {
+      "arm": "ordinary",
+      "contrast": "mixed-neutral",
+      "model": "qwen"
+    }
+  },
+  "ideas": {
+    "file": "results/metrics/fork-summary.json",
+    "table": "novelty"
+  },
+  "passage_primary": {
+    "file": "results/metrics/fork-summary.json",
+    "select": {
+      "arm": "keep",
+      "control": "neutral",
+      "depth": "early",
+      "model": "qwen",
+      "source": "natural"
+    }
+  },
+  "recovery": {
+    "file": "results/metrics/training.json",
+    "table": "contrasts"
+  },
+  "representation": {
+    "file": "results/metrics/representation.json",
+    "table": "predictions"
+  }
+}

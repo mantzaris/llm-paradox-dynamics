@@ -8,9 +8,9 @@
     "next": "phase 1",
     "phase": 0,
     "planned": 2,
-    "status": "verified",
-    "unit": "generation and automated review",
-    "unresolved": 0
+    "status": "measured",
+    "unit": "smoke generation and review",
+    "unresolved_or_empty": 0
   },
   {
     "attempted": 352,
@@ -21,22 +21,22 @@
     "next": "phase 2",
     "phase": 1,
     "planned": 352,
-    "status": "verified",
-    "unit": "discovery trajectory",
-    "unresolved": 0
+    "status": "measured",
+    "unit": "discovery generation",
+    "unresolved_or_empty": 0
   },
   {
-    "attempted": 156,
-    "completed": 156,
-    "eligible": 156,
-    "evidence": "results/manifests/frozen-design.json",
+    "attempted": 32,
+    "completed": 32,
+    "eligible": 32,
+    "evidence": "results/manifests/calibration.json",
     "invalid": 0,
     "next": "phase 3",
     "phase": 2,
-    "planned": 156,
-    "status": "verified",
-    "unit": "registered confirmation condition",
-    "unresolved": 0
+    "planned": 32,
+    "status": "measured",
+    "unit": "native calibration trajectories",
+    "unresolved_or_empty": 0
   },
   {
     "attempted": 156,
@@ -48,9 +48,9 @@
     "next": "phase 4",
     "phase": 3,
     "planned": 156,
-    "status": "verified",
-    "unit": "confirmation trajectory",
-    "unresolved": 144
+    "status": "measured",
+    "unit": "confirmation trajectories",
+    "unresolved_or_empty": 144
   },
   {
     "attempted": 1014,
@@ -63,10 +63,10 @@
     "next": "phase 5",
     "phase": 4,
     "planned": 1014,
-    "status": "verified",
+    "status": "measured",
     "unit": "branch assignment at a selected cut",
     "unparsed_fact_responses": 0,
-    "unresolved": 226
+    "unresolved_or_empty": 226
   },
   {
     "attempted": 12,
@@ -77,9 +77,9 @@
     "next": "phase 6",
     "phase": 5,
     "planned": 12,
-    "status": "verified",
-    "unit": "recovery fit dispositions",
-    "unresolved": 0
+    "status": "measured",
+    "unit": "planned recovery fits",
+    "unresolved_or_empty": 0
   },
   {
     "attempted": 9,
@@ -90,8 +90,21 @@
     "next": "phase 7",
     "phase": 6,
     "planned": 9,
-    "status": "verified",
-    "unit": "regularization fit dispositions",
-    "unresolved": 0
+    "status": "measured",
+    "unit": "planned regularizer fits",
+    "unresolved_or_empty": 0
+  },
+  {
+    "attempted": 17,
+    "completed": 17,
+    "eligible": 8,
+    "evidence": "results/cases/selection.json",
+    "invalid": 0,
+    "next": "release reconstruction",
+    "phase": 7,
+    "planned": 17,
+    "status": "measured",
+    "unit": "registered empirical selection rules",
+    "unresolved_or_empty": 9
   }
 ]

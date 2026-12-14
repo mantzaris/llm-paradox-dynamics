@@ -1,0 +1,12 @@
+{
+  "earliest_generation_started_unix": 1797202098.217399,
+  "freeze_commit": "d56b07b125156aba052143451d435f533b121861",
+  "freeze_unix": 1797202016.3376732,
+  "frozen_sha256": "e15e7a2231506aa7253c9495c6211969f4d60d9f27e9834676723206d69411f1",
+  "schedule_sha256": "d19b1ac3c4405019a7530f66f8cc26b642e54c2e149fc600797148ef6fac7db0",
+  "source_bases": [
+    "d56b07b125156aba052143451d435f533b121861"
+  ],
+  "time_basis": "worker completion marker minus measured decoding seconds",
+  "verified_trajectories": 156
+}

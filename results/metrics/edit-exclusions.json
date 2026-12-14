@@ -1,0 +1,22 @@
+[
+  {
+    "arm": "fact-swap",
+    "n": 5,
+    "reason": "intervening history names one of the holders"
+  },
+  {
+    "arm": "paraphrase",
+    "n": 16,
+    "reason": "length, entity preservation or completion check"
+  },
+  {
+    "arm": "remove-distinction",
+    "n": 31,
+    "reason": "no unique compatible idea-bearing span"
+  },
+  {
+    "arm": "remove-pre",
+    "n": 27,
+    "reason": "no compatible verified pre-span inference"
+  }
+]
