@@ -1,0 +1,20 @@
+{
+  "artifacts": {
+    "figures/exit-routes.pdf": "dc60b0e1d24dd4b0edfb9bf2b7f813c72fc0f7970f854bdc258633319026e255",
+    "figures/fact-swap.pdf": "ffd1a20974a4ce4184080790a965d363e9abade16c7938eb1aa039adb3d06789",
+    "figures/idea-origins.pdf": "bc6d371f828b85189fbb3757731dd159799dc73d3e2171f9c1cf04c4e74bd35d",
+    "figures/incidence-atlas.pdf": "e9929e561ee37f5fe6b17162ffc5176ce7f6b15fc8d859c52b95969271f5c910",
+    "figures/passage-value.pdf": "e32e1f86c384f9bc77d6cb7e49658fc3483b73194076b0a7258d26a12336711d",
+    "figures/pilot-monitor.pdf": "efe50f30b15c840a0c740853dd7a9ffc426a28dfa0ef0b79bc97d9a40dc0c94a",
+    "figures/review-calibration.pdf": "16a96eb7f7f93f20c44503e377870a74bc628f4878a1a40dcd836a76bcdc8ebc",
+    "figures/trace-anatomy.pdf": "2af2c2fd9adc13315a465063f5b58a73f6ab8ab92ec7d5297dc96e8d5cd6dabd",
+    "figures/training-transfer.pdf": "3769e1a2245faf81181e0acbd034b50c9da6fe950cf4fcdc5822c1eb5134d702",
+    "references.bib": "1872a23fdedeb25e54617167ae42ea914422e437b49493ff5c1a5266af0834bb",
+    "report.pdf": "d514d85c5cd335bbff5d114f74bcf0fdc906ef3a8d28213904d6957c936e13a8",
+    "report.tex": "9f2fe2298269ccb655d0dfe07888236d23d8ddbcf98598271a8c21276cc75de1"
+  },
+  "build": "git archive HEAD; fresh figures and latexmk PDF; make verify",
+  "comparison": "All figure bytes, complete manuscript text, and every PDF page raster and extracted text matched the committed artifact.",
+  "network": "isolated Linux user and network namespace",
+  "release_candidate": "0eb46d109aa5f08c2f44b0132b3f41139c2e5708"
+}
