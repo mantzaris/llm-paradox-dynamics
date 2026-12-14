@@ -217,9 +217,9 @@ def verify(stage, archive, record_batch=False):
             require(win["valid_key"] and not lose["valid_key"], "Preference key")
             require(p["prefix_sha256"]==win["prefix_sha256"]==lose["prefix_sha256"] and
                     1<=p["length_ratio"]<=1.5 and win["parent"]==p["parent"]==lose["parent"],"Preference match")
-    if stage in ("recover","test","regularization"):
+    if stage in ("recover","test","regularizer-fits","regularization"):
         members=read(manifest / "fits.json")
-        require(len(members)==(21 if stage=="regularization" else 12), "Missing fit dispositions")
+        require(len(members)==(21 if stage in ("regularizer-fits","regularization") else 12), "Missing fit dispositions")
         for fit in members:
             record=load("fit",fit["id"])
             if record["status"]=="fit":
@@ -246,7 +246,7 @@ def verify(stage, archive, record_batch=False):
     # The digest identifies the exact set of integrity checks performed for this milestone.
     b=json.dumps(evidence,sort_keys=True,separators=(",",":")).encode()
     print(stage,"verified",len(evidence),"unique returned shards, SHA-256",digest(b))
-    if stage in ("mine","recover","test","regularization"):
+    if stage in ("mine","recover","test","regularizer-fits","regularization"):
         receipts_path=manifest/"verification-receipts.json"
         receipts=read(receipts_path) if receipts_path.exists() else {}
         receipt={"verified_shards":len(evidence),"sorted_index_sha256":digest(b)}
@@ -258,6 +258,15 @@ def verify(stage, archive, record_batch=False):
             for row in ledger:
                 if row["phase"]==5:
                     row["next"]="fit the four registered recovery arms" if stage=="mine" else "score common held-out frames and controls"
+            ledger_path.write_text(json.dumps(ledger,indent=2,sort_keys=True)+"\n")
+        if stage=="regularizer-fits":
+            ledger_path=manifest/"phase-ledger.json";ledger=read(ledger_path)
+            reg=[r for r in members if r["arm"].startswith("task-")]
+            require(len(reg)==9,"Regularization arm and seed coverage")
+            ledger=[r for r in ledger if r["phase"]!=6]+[dict(phase=6,unit="disjoint-task fit disposition",
+                    planned=9,attempted=len(reg),completed=len(reg),eligible=sum(r["status"]=="fit" for r in reg),
+                    invalid=0,unresolved=sum(r["status"]!="fit" for r in reg),status="held-out scoring and representation pending",
+                    evidence="results/manifests/fits.json",next="finish disjoint-task evaluation and layer perturbations")]
             ledger_path.write_text(json.dumps(ledger,indent=2,sort_keys=True)+"\n")
     if record_batch:
         require(batch is not None, "Only a partial acquisition uses this receipt")
@@ -283,7 +292,7 @@ def verify(stage, archive, record_batch=False):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("stage",choices=("device-profile","first-review","calibration","entry-batch","entry-family","entry","fork-batch","forks","mine","recover","heldout-batch","test","regularization"))
+    p.add_argument("stage",choices=("device-profile","first-review","calibration","entry-batch","entry-family","entry","fork-batch","forks","mine","recover","heldout-batch","test","regularizer-fits","regularization"))
     p.add_argument("--archive",type=Path,required=True)
     p.add_argument("--record-batch",action="store_true")
     a=p.parse_args()

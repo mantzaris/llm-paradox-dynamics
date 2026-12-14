@@ -406,5 +406,311 @@
     "status": "fit",
     "steps": 10,
     "supervised_source": "matched inside preferences"
+  },
+  {
+    "archive": "fits/task-clean-17",
+    "arm": "task-clean",
+    "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "deep_positive_candidates": 4,
+    "device": "cuda:0",
+    "files": {
+      "adapter_config.json": {
+        "bytes": 1221,
+        "sha256": "8d2038a364ac5ea04e504ca12efc9e1bb76ac37d5e0f0fa812675636277470dd"
+      },
+      "adapter_model.safetensors": {
+        "bytes": 2625672,
+        "sha256": "0f5362018a801ea2b051a028a847ba8e237296bce77c8fe796ee5279ada1af4d"
+      }
+    },
+    "group": "fit",
+    "id": "task-clean-17",
+    "parameters": 655360,
+    "parent_source_commit": "88755356d11a988a8a18a9a9e41381b89a7d1d0f",
+    "peak_alloc_bytes": 8518648832,
+    "peak_reserved_bytes": 8640266240,
+    "precision": "BF16 base / FP32 trainable LoRA",
+    "reference_positions": 12,
+    "rehearsal_pool": "clean project tails",
+    "sampled_target_positions": 720,
+    "schema": 1,
+    "seconds": 9.815209728025366,
+    "seed": 17,
+    "source_hash": "1e5ab2a61a0aa8a3cd108cb1585eda8423e13e8f96da5426d1f0f2518377bc49",
+    "status": "fit",
+    "steps": 10,
+    "supervised_source": "matched inside preferences"
+  },
+  {
+    "archive": "fits/task-clean-41",
+    "arm": "task-clean",
+    "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "deep_positive_candidates": 4,
+    "device": "cuda:0",
+    "files": {
+      "adapter_config.json": {
+        "bytes": 1221,
+        "sha256": "8d2038a364ac5ea04e504ca12efc9e1bb76ac37d5e0f0fa812675636277470dd"
+      },
+      "adapter_model.safetensors": {
+        "bytes": 2625672,
+        "sha256": "780ce97a56abb96f7801b3508b564cb3c2b3bfe6e88ceeb7d2a0930d197df837"
+      }
+    },
+    "group": "fit",
+    "id": "task-clean-41",
+    "parameters": 655360,
+    "parent_source_commit": "88755356d11a988a8a18a9a9e41381b89a7d1d0f",
+    "peak_alloc_bytes": 8521080832,
+    "peak_reserved_bytes": 8627683328,
+    "precision": "BF16 base / FP32 trainable LoRA",
+    "reference_positions": 12,
+    "rehearsal_pool": "clean project tails",
+    "sampled_target_positions": 720,
+    "schema": 1,
+    "seconds": 8.994463135953993,
+    "seed": 41,
+    "source_hash": "1e5ab2a61a0aa8a3cd108cb1585eda8423e13e8f96da5426d1f0f2518377bc49",
+    "status": "fit",
+    "steps": 10,
+    "supervised_source": "matched inside preferences"
+  },
+  {
+    "archive": "fits/task-clean-73",
+    "arm": "task-clean",
+    "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "deep_positive_candidates": 4,
+    "device": "cuda:0",
+    "files": {
+      "adapter_config.json": {
+        "bytes": 1221,
+        "sha256": "8d2038a364ac5ea04e504ca12efc9e1bb76ac37d5e0f0fa812675636277470dd"
+      },
+      "adapter_model.safetensors": {
+        "bytes": 2625672,
+        "sha256": "2236de1806fdea98bcc19e6db1f4e466ee00ccdc42b4b2a3c790c35971524fba"
+      }
+    },
+    "group": "fit",
+    "id": "task-clean-73",
+    "parameters": 655360,
+    "parent_source_commit": "88755356d11a988a8a18a9a9e41381b89a7d1d0f",
+    "peak_alloc_bytes": 8525671424,
+    "peak_reserved_bytes": 8608808960,
+    "precision": "BF16 base / FP32 trainable LoRA",
+    "reference_positions": 12,
+    "rehearsal_pool": "clean project tails",
+    "sampled_target_positions": 720,
+    "schema": 1,
+    "seconds": 8.903575907985214,
+    "seed": 73,
+    "source_hash": "1e5ab2a61a0aa8a3cd108cb1585eda8423e13e8f96da5426d1f0f2518377bc49",
+    "status": "fit",
+    "steps": 10,
+    "supervised_source": "matched inside preferences"
+  },
+  {
+    "archive": "fits/task-dropout-17",
+    "arm": "task-dropout",
+    "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "deep_positive_candidates": 4,
+    "device": "cuda:0",
+    "files": {
+      "adapter_config.json": {
+        "bytes": 1221,
+        "sha256": "0b243c341627f6befb5a9ae2cb2a99801c3378eef3b6f70c91099f2f9440c702"
+      },
+      "adapter_model.safetensors": {
+        "bytes": 2625672,
+        "sha256": "58325a6dd4df46935088251b08b806f0ce3b0fa47d37c1d8453388adf39b86ab"
+      }
+    },
+    "group": "fit",
+    "id": "task-dropout-17",
+    "parameters": 655360,
+    "parent_source_commit": "88755356d11a988a8a18a9a9e41381b89a7d1d0f",
+    "peak_alloc_bytes": 8523699200,
+    "peak_reserved_bytes": 8629780480,
+    "precision": "BF16 base / FP32 trainable LoRA",
+    "reference_positions": 12,
+    "rehearsal_pool": "clean project tails",
+    "sampled_target_positions": 720,
+    "schema": 1,
+    "seconds": 9.116627201030497,
+    "seed": 17,
+    "source_hash": "1e5ab2a61a0aa8a3cd108cb1585eda8423e13e8f96da5426d1f0f2518377bc49",
+    "status": "fit",
+    "steps": 10,
+    "supervised_source": "matched inside preferences"
+  },
+  {
+    "archive": "fits/task-dropout-41",
+    "arm": "task-dropout",
+    "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "deep_positive_candidates": 4,
+    "device": "cuda:0",
+    "files": {
+      "adapter_config.json": {
+        "bytes": 1221,
+        "sha256": "0b243c341627f6befb5a9ae2cb2a99801c3378eef3b6f70c91099f2f9440c702"
+      },
+      "adapter_model.safetensors": {
+        "bytes": 2625672,
+        "sha256": "355d41105d87c864efad9bf07f58ed503d8515dd3c984f759a41e57d0bc0c2ae"
+      }
+    },
+    "group": "fit",
+    "id": "task-dropout-41",
+    "parameters": 655360,
+    "parent_source_commit": "88755356d11a988a8a18a9a9e41381b89a7d1d0f",
+    "peak_alloc_bytes": 8523699200,
+    "peak_reserved_bytes": 8629780480,
+    "precision": "BF16 base / FP32 trainable LoRA",
+    "reference_positions": 12,
+    "rehearsal_pool": "clean project tails",
+    "sampled_target_positions": 720,
+    "schema": 1,
+    "seconds": 9.075326288992073,
+    "seed": 41,
+    "source_hash": "1e5ab2a61a0aa8a3cd108cb1585eda8423e13e8f96da5426d1f0f2518377bc49",
+    "status": "fit",
+    "steps": 10,
+    "supervised_source": "matched inside preferences"
+  },
+  {
+    "archive": "fits/task-dropout-73",
+    "arm": "task-dropout",
+    "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "deep_positive_candidates": 4,
+    "device": "cuda:0",
+    "files": {
+      "adapter_config.json": {
+        "bytes": 1221,
+        "sha256": "0b243c341627f6befb5a9ae2cb2a99801c3378eef3b6f70c91099f2f9440c702"
+      },
+      "adapter_model.safetensors": {
+        "bytes": 2625672,
+        "sha256": "902e5c7d168ef45197faf79b30c18a2486c495850e89a78e63e1962b7f38d141"
+      }
+    },
+    "group": "fit",
+    "id": "task-dropout-73",
+    "parameters": 655360,
+    "parent_source_commit": "88755356d11a988a8a18a9a9e41381b89a7d1d0f",
+    "peak_alloc_bytes": 8529744896,
+    "peak_reserved_bytes": 8613003264,
+    "precision": "BF16 base / FP32 trainable LoRA",
+    "reference_positions": 12,
+    "rehearsal_pool": "clean project tails",
+    "sampled_target_positions": 720,
+    "schema": 1,
+    "seconds": 9.077529921021778,
+    "seed": 73,
+    "source_hash": "1e5ab2a61a0aa8a3cd108cb1585eda8423e13e8f96da5426d1f0f2518377bc49",
+    "status": "fit",
+    "steps": 10,
+    "supervised_source": "matched inside preferences"
+  },
+  {
+    "archive": "fits/task-loop-17",
+    "arm": "task-loop",
+    "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "deep_positive_candidates": 4,
+    "device": "cuda:0",
+    "files": {
+      "adapter_config.json": {
+        "bytes": 1221,
+        "sha256": "8d2038a364ac5ea04e504ca12efc9e1bb76ac37d5e0f0fa812675636277470dd"
+      },
+      "adapter_model.safetensors": {
+        "bytes": 2625672,
+        "sha256": "8f2e10554954a75816e833fb3aabb5fe37bf78021b2f79de277293e36c93ff71"
+      }
+    },
+    "group": "fit",
+    "id": "task-loop-17",
+    "parameters": 655360,
+    "parent_source_commit": "88755356d11a988a8a18a9a9e41381b89a7d1d0f",
+    "peak_alloc_bytes": 8421846528,
+    "peak_reserved_bytes": 8539602944,
+    "precision": "BF16 base / FP32 trainable LoRA",
+    "reference_positions": 12,
+    "rehearsal_pool": "clean project tails",
+    "sampled_target_positions": 720,
+    "schema": 1,
+    "seconds": 8.828855418018065,
+    "seed": 17,
+    "source_hash": "1e5ab2a61a0aa8a3cd108cb1585eda8423e13e8f96da5426d1f0f2518377bc49",
+    "status": "fit",
+    "steps": 10,
+    "supervised_source": "matched inside preferences"
+  },
+  {
+    "archive": "fits/task-loop-41",
+    "arm": "task-loop",
+    "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "deep_positive_candidates": 4,
+    "device": "cuda:0",
+    "files": {
+      "adapter_config.json": {
+        "bytes": 1221,
+        "sha256": "8d2038a364ac5ea04e504ca12efc9e1bb76ac37d5e0f0fa812675636277470dd"
+      },
+      "adapter_model.safetensors": {
+        "bytes": 2625672,
+        "sha256": "f855d728307a269f11eace43054e6db9ae6632ac479712f158cbb75aa498e065"
+      }
+    },
+    "group": "fit",
+    "id": "task-loop-41",
+    "parameters": 655360,
+    "parent_source_commit": "88755356d11a988a8a18a9a9e41381b89a7d1d0f",
+    "peak_alloc_bytes": 8421846528,
+    "peak_reserved_bytes": 8539602944,
+    "precision": "BF16 base / FP32 trainable LoRA",
+    "reference_positions": 12,
+    "rehearsal_pool": "clean project tails",
+    "sampled_target_positions": 720,
+    "schema": 1,
+    "seconds": 8.85967105801683,
+    "seed": 41,
+    "source_hash": "1e5ab2a61a0aa8a3cd108cb1585eda8423e13e8f96da5426d1f0f2518377bc49",
+    "status": "fit",
+    "steps": 10,
+    "supervised_source": "matched inside preferences"
+  },
+  {
+    "archive": "fits/task-loop-73",
+    "arm": "task-loop",
+    "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "deep_positive_candidates": 4,
+    "device": "cuda:0",
+    "files": {
+      "adapter_config.json": {
+        "bytes": 1221,
+        "sha256": "8d2038a364ac5ea04e504ca12efc9e1bb76ac37d5e0f0fa812675636277470dd"
+      },
+      "adapter_model.safetensors": {
+        "bytes": 2625672,
+        "sha256": "d38f6b01e5aa1ddbfd238595e58f12196a6b86f7636f764f650d3ed950e7b7da"
+      }
+    },
+    "group": "fit",
+    "id": "task-loop-73",
+    "parameters": 655360,
+    "parent_source_commit": "88755356d11a988a8a18a9a9e41381b89a7d1d0f",
+    "peak_alloc_bytes": 8421846528,
+    "peak_reserved_bytes": 8539602944,
+    "precision": "BF16 base / FP32 trainable LoRA",
+    "reference_positions": 12,
+    "rehearsal_pool": "clean project tails",
+    "sampled_target_positions": 720,
+    "schema": 1,
+    "seconds": 8.874292492982931,
+    "seed": 73,
+    "source_hash": "1e5ab2a61a0aa8a3cd108cb1585eda8423e13e8f96da5426d1f0f2518377bc49",
+    "status": "fit",
+    "steps": 10,
+    "supervised_source": "matched inside preferences"
   }
 ]

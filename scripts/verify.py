@@ -207,6 +207,9 @@ def audit(archive=None):
             must(digest((ROOT/extra["path"]).read_bytes())==extra["sha256"],"Supplementary figure input "+name)
         with fitz.open(ROOT/f["figure"]) as d:
             must(len(d)==1 and bool(d[0].get_text().strip()),"Figure has no rendered labels")
+            page=d[0]
+            for x0,y0,x1,y1,*rest in page.get_text("blocks"):
+                must(x0>=1 and y0>=1 and x1<=page.rect.width-1 and y1<=page.rect.height-1,"Clipped figure text "+name)
     tex=(ROOT/"report.tex").read_text()
     must(tex==compose(),"Manuscript no longer agrees with committed result rows")
     for name in figs:must("figures/"+name+".pdf" in tex,"Missing figure reference "+name)

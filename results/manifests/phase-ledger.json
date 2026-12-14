@@ -80,5 +80,18 @@
     "status": "verified",
     "unit": "recovery fit dispositions",
     "unresolved": 0
+  },
+  {
+    "attempted": 9,
+    "completed": 9,
+    "eligible": 9,
+    "evidence": "results/manifests/fits.json",
+    "invalid": 0,
+    "next": "finish disjoint-task evaluation and layer perturbations",
+    "phase": 6,
+    "planned": 9,
+    "status": "held-out scoring and representation pending",
+    "unit": "disjoint-task fit disposition",
+    "unresolved": 0
   }
 ]

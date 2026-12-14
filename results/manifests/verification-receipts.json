@@ -7,6 +7,10 @@
     "sorted_index_sha256": "77e5f7b248170d4294d354989ec45fbc440343fbffc35ac493169d15ab176bf2",
     "verified_shards": 19
   },
+  "regularizer-fits": {
+    "sorted_index_sha256": "1021a9bb241e95be5ef1d2194226a8101643e771bf9b3229beb21394e30e2600",
+    "verified_shards": 29
+  },
   "test": {
     "sorted_index_sha256": "97a2b852fac58d067c9b519862f76c7faa2e2561eaa6cf4065b28e24797be463",
     "verified_shards": 1669
