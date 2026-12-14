@@ -13,10 +13,10 @@
     "figures/trace-anatomy.pdf": "2af2c2fd9adc13315a465063f5b58a73f6ab8ab92ec7d5297dc96e8d5cd6dabd",
     "figures/training-transfer.pdf": "3769e1a2245faf81181e0acbd034b50c9da6fe950cf4fcdc5822c1eb5134d702",
     "references.bib": "9ed81dd6c8597513ef8a41eca4f857554cbd376e66c023059979a717d67cfd2d",
-    "report.pdf": "ad91505294c6323a258bee9b9aecfb42a364c99bc53eb6c40e2080bb577f93ae",
-    "report.tex": "7c3559236f85298f622800290c8fab38d5a9a60f485a2415d3be8cf81d490565"
+    "report.pdf": "d3c6d70f7a8992879e7cddacdd2ab34af3c3779e8d6dbca7fe9e2548bd004ba7",
+    "report.tex": "72b5f6089c13fac2f82d60352c2b1560781690693b6b35ee4127beb9b80da47e"
   },
-  "candidate": "625ccd1a4751d78c0fc6e68de1164ae737868a4f",
+  "candidate": "9968424dd980b811ba0a980c3221beda4eeffccd",
   "original": "1d83aa285e5f1f52c9efc5349a606dca4117ab7b",
   "verification": "Two isolated git-archive builds; exact figure bytes, manuscript, rendered PDF pages and text; original frozen Git blobs and external follow-up archive checked."
 }
