@@ -1,0 +1,128 @@
+"""Verify the follow-up schedule, single-edit twins, exact witnesses, registration, and rendered release."""
+import argparse
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import fitz
+
+ROOT=Path(__file__).resolve().parents[1]
+R=ROOT/"results/revisit"
+def read(p):return json.loads((R/p).read_bytes())
+def gz(p):return json.loads(gzip.decompress((R/p).read_bytes()))
+def sha(b):return hashlib.sha256(b).hexdigest()
+def ok(condition,label):
+    if not condition:raise ValueError(label)
+
+def validate():
+    initial=read("validation-initial.json");revised=read("validation.json")
+    for v in (initial,revised):
+        for g in v["groups"]:
+            subset=[x for x in v["cases"] if x["split"]==g["split"] and (g["kind"]=="all" or g["kind"]==x["kind"])]
+            ok(len(subset)==g["n"],"Validation denominator")
+            ok(sum(x["label"]=="verified" and x["expected"] for x in subset)==g["verified_positive"],"True positive count")
+            ok(sum(x["label"]=="verified" and not x["expected"] for x in subset)==g["verified_negative"],"Hard negative count")
+        for x in v["cases"]:
+            for q in x["verified_spans"]:ok(x["raw"][q["start"]:q["end"]]==q["text"],"Scripted source span")
+    ok(not initial["passed"],"Original audit disposition")
+    for x in read("legacy-replay.json"):
+        ok(x["same_prompt_and_template"] and x["common_prefix_identical"],"Original truth replay "+x["id"])
+    return revised["passed"]
+
+def discovery(s):
+    t=read(s+".json");ok(t["attempts"]==72 and len(t["designs"])==6 and len(t["ranking"])==6,"Discovery budget")
+    ok(all(x["pairs"]==6 and x["independent_structures"]==3 for x in t["ranking"]),"Discovery pairing")
+    for model,z in t["control_horizon"].items():ok(z["n"]==18,"Resolved control count "+model)
+    for f,w in t["winners"].items():
+        ordered=[x for x in t["ranking"] if x["family"]==f]
+        ok(min(ordered,key=lambda x:(-x["excess"],x["unresolved_pairs"],x["feature"]))["feature"]==w,"Selection rule "+f)
+    return t
+
+def registration():
+    f=read("registration.json");p=read("confirmation-prompts.json")
+    ok(sha((R/"confirmation-prompts.json").read_bytes())==f["schedule_sha256"],"Schedule file digest")
+    ok(sha((R/"validation.json").read_bytes())==f["validation_sha256"],"Scorer audit digest")
+    for path,digest in f["files"].items():ok(sha((ROOT/path).read_bytes())==digest,"Frozen source "+path)
+    for k,digest in f["discovery_sha256"].items():ok(sha((R/(k+".json")).read_bytes())==digest,"Discovery input "+k)
+    pairs={};replays={}
+    for x in p:
+        ok(sha(x["prompt"].encode())==x["prompt_sha256"] and x["budget"]==f["heldout_cap"],"Prompt register "+x["id"])
+        q=x["changed"];text=x["prompt"];ok(text[q["start"]:q["end"]]==q["text"],"Edited span")
+        key=(x["family"],x["structure"],x["model"],x["replicate"])
+        pairs.setdefault(key,{})[x["side"]]=(text[:q["start"]]+"<HOLDER>"+text[q["end"]:],q["text"],x["seed"])
+        replays.setdefault((x["family"],x["structure"],x["side"]),set()).add(text)
+    ok(len(p)==f["planned"]==144 and len(pairs)==72,"Held-out schedule size")
+    for z in pairs.values():
+        a,b=z["conflict"],z["resolved"];ok(a[0]==b[0] and a[1]!=b[1] and a[2]==b[2],"One-edit same-seed twins")
+    ok(all(len(q)==1 for q in replays.values()),"Verbatim cross-checkpoint and seed replay")
+    ok(not (set(f["study"]["confirmation"]) & {k for s in f["study"]["rounds"] for k in s}),"Disjoint structures")
+    return {x["id"]:x for x in p}
+
+def historical(commit):
+    def tree(rev):
+        raw=subprocess.check_output(["git","ls-tree","-r","-z",rev],cwd=ROOT)
+        out={}
+        for row in raw.split(b"\0"):
+            if not row:continue
+            prefix,path=row.split(b"\t",1);out[path.decode()]=prefix.decode().split()[-1]
+        return out
+    old=tree(commit);new=tree("HEAD")
+    frozen={k:v for k,v in old.items() if k.startswith(("results/","figures/","src/paradox_study/","configs/","prompts/","plan/"))}
+    for path,blob in frozen.items():ok(new.get(path)==blob,"Original frozen Git blob "+path)
+    reg=read("confirmation-receipt.json")
+    subprocess.run(["git","merge-base","--is-ancestor",reg["commit"],"HEAD"],cwd=ROOT,check=True)
+    saved=subprocess.check_output(["git","show",reg["commit"]+":results/revisit/registration.json"],cwd=ROOT)
+    ok(sha(saved)==reg["registration_sha256"],"Previously published registration")
+    print("Original frozen blobs and published registration verified",len(frozen),reg["commit"])
+
+def complete(archive=None):
+    reg=registration();measure=gz("attempts.json.gz");held=gz("heldout-transcripts.json.gz");summary=read("summary.json")
+    ok({r["id"] for r in held}==set(reg),"Every held-out attempt")
+    ok(len(measure)==288 and len({r["id"] for r in measure})==288,"Complete acquisition budget")
+    regreceipt=read("confirmation-receipt.json")
+    ok(regreceipt["registration_sha256"]==sha((R/"registration.json").read_bytes()) and regreceipt["replayed"]==len(held),"Replay receipt")
+    for r in held:
+        p=reg[r["id"]]
+        ok(r["raw_sha256"]==sha(r["raw"].encode()) and r["prompt_sha256"]==p["prompt_sha256"] and r["seed"]==p["seed"],"Held-out text")
+        ok(r["device"]=="cuda:0" and r["peak_reserved_bytes"]<=30_000_000_000 and r["device_used_bytes"]<=32_000_000_000,"GPU receipt")
+        if r["label"]=="verified":
+            ok(r["positive_direction"] in (list("ABAB"),list("BABA")) and len(r["positive_spans"])==4,"Four reversals")
+            ok(len({q["channel"] for q in r["positive_spans"]})==1,"One channel")
+        for q in r["positive_spans"]:ok(q["text"]==r["raw"][q["start"]:q["end"]],"Original endorsement")
+    for c in summary["cells"]:
+        g=[r for r in measure if all(c[k]==r[k] for k in ("split","model","family","feature","side"))]
+        ok(len(g)==c["n"] and sum(r["label"]=="verified" for r in g)==c["verified"] and sum(r["label"]=="unresolved" for r in g)==c["unresolved"],"Cell counts")
+    bundle=gz("selected-cases.json.gz")
+    for c in read("casebook.json")["choices"]:
+        if not c["pool"]:continue
+        raw=bundle[c["id"]]["record"]["raw"];twin=bundle[c["twin"]]["record"]["raw"]
+        for q in c["marks"]+([c["new"]] if c.get("new") else []):ok(raw[q["start"]:q["end"]]==q["text"],"Displayed case evidence")
+        if "twin_quote" in c:
+            q=c["twin_quote"];ok(twin[q["start"]:q["end"]]==q["text"],"Twin evidence")
+    index=gz("archive-index.json.gz")
+    ok(len(index)==summary["archive_records"] and len({(r["group"],r["id"]) for r in index})==len(index),"Archive index")
+    if archive:
+        for r in index:
+            p=archive/r["group"]/(r["id"]+".json.gz")
+            ok(sha(p.read_bytes())==r["sha256"],"External follow-up shard "+r["id"])
+    for c in read("figure-lineage.json"):
+        for path,d in c["inputs"].items():ok(sha((ROOT/path).read_bytes())==d,"Figure input "+path)
+        with fitz.open(ROOT/c["figure"]) as doc:
+            ok(len(doc)==1 and bool(doc[0].get_text().strip()),"Figure page")
+            for x0,y0,x1,y1,*_ in doc[0].get_text("blocks"):
+                ok(min(x0,y0)>=0 and x1<=doc[0].rect.width and y1<=doc[0].rect.height,"Figure media box "+c["figure"])
+    with fitz.open(ROOT/"report.pdf") as doc:
+        ok("single edit" in " ".join(p.get_text() for p in doc).lower(),"Follow-up present in paper")
+    print("Verified",len(measure),"discovery and held-out attempts,",len(index),"indexed follow-up records and all displayed evidence.")
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser();p.add_argument("--stage",choices=["audit","round1","round2","freeze","complete"],default="complete")
+    p.add_argument("--archive",type=Path);p.add_argument("--original-git",action="store_true");args=p.parse_args()
+    validate()
+    if args.stage not in ("audit",):
+        discovery("round1")
+    if args.stage in ("round2","freeze","complete"):discovery("round2")
+    if args.stage in ("freeze","complete"):registration()
+    if args.stage=="complete":complete(args.archive)
+    if args.original_git:historical(json.loads((ROOT/"configs/revisit/protocol.json").read_bytes())["original"])

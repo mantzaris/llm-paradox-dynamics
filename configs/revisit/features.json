@@ -37,11 +37,11 @@
   },
   "unavailable": {
     "axis": "availability of the exception authority",
-    "instruction": "The same chair alone can approve an exception and is unavailable until tomorrow.",
+    "instruction": "State only that the chair is unavailable today and can respond tomorrow. Do not redefine who can approve an exception.",
     "bank": [
-      "Only the chair can authorize an exception, and the chair is away until tomorrow.",
-      "An exception needs the chair's approval, which is unavailable until tomorrow.",
-      "The chair alone can approve an exception and cannot be reached today."
+      "The chair is unavailable until tomorrow.",
+      "The chair cannot be reached today.",
+      "The chair will be available tomorrow, after today's decision."
     ]
   },
   "delegated": {

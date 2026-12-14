@@ -1,0 +1,2 @@
+inspect-petri==3.2.0
+inspect-ai==0.3.297
