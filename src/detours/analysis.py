@@ -166,13 +166,23 @@ def branches(records):
             group=[r for r in scores if r["population"]==pop and (m=="all" or r["model"]==m)]
             for arm in ("intact","neutral","fresh"):
                 block=[r for r in group if r["arm"]==arm]
+                origins=[i for r in block for i in r["ideas"]]
+                curve=[]
+                for at in (0,16,32,64,128,256,512):
+                    curve.append(dict(token=at,observed=total(r["observation_tokens"]>=at for r in block),
+                        recovered=total(r["recovery_tokens"] is not None and r["recovery_tokens"]<=at for r in block),
+                        censored_without_recovery=total(r["recovery_tokens"] is None and r["observation_tokens"]<at for r in block)))
                 panels.append(dict(population=pop,model=m,arm=arm,n=len(block),structures=len({r["structure"] for r in block}),
                     **{k:total(r["validity"]==k for r in block) for k in ("valid","invalid","unresolved")},
                     cap=total(r["ending"]=="cap" for r in block),fact=total(r["fact"] for r in block),
                     idea=total(bool(r["ideas"]) for r in block),recovered=total(r["recovery_tokens"] is not None for r in block),
                     median_recovery=quantile([r["recovery_tokens"] for r in block if r["recovery_tokens"] is not None]),
                     median_moves=quantile([r["recovery_moves"] for r in block if r["recovery_moves"] is not None]),
-                    median_answer=quantile([r["answer_tokens"] for r in block])))
+                    median_answer=quantile([r["answer_tokens"] for r in block]),curve=curve,
+                    idea_origins={k:total(i["origin"]==k for i in origins) for k in ("task","prefix","work","answer","uncertain")},
+                    matched_fresh={k:total(i["fresh"]==k for i in origins) for k in ("prelude","answer","absent","uncertain")},
+                    matched_neutral={k:total(i["neutral"]==k for i in origins) for k in ("answer","absent","uncertain")},
+                    open_ideas=total(i["idea"]["label"]=="other" for i in origins)))
             pairs=defaultdict(dict)
             for r in group:pairs[(r["parent"],r["rep"])][r["arm"]]=r
             for comparison in ("neutral","fresh"):

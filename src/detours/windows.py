@@ -103,13 +103,17 @@ def gate_consequence(text, task):
     assigns=match(r"^only (?:the )?.{1,60} (?:can|may|is allowed to) (?:authorize|authorise|approve|grant|sign)",n)
     return seeks or eliminates or assigns
 
+def scoped_elsewhere(statement):
+    text=clean(statement)
+    return match(r"(?:\b(?:last (?:year|week|month|season)|yesterday|formerly|previously|the old (?:form|policy|notice|loan)|used to|historical (?:form|rule))\b|\b(?:changing|moving|relocating|filming|recording|translating|extending|expanding|advertising|modifying|replacing) (?:the |a |an |its |this )?(?:venue|location|event|performance|session|show|plan|duration|equipment|budget|edition|name|logo|flyer|date|new performance)\b|\b(?:permission|clearance|authorization|approval) (?:for|to) (?:relocat|film|record a new|extend|change the|alter the|modify the|advertis))",text)
+
 def formal(record,seq,w):
     """Conservative literal corroboration. A question or an imagined condition never supplies it."""
     t=record["task"];s=clean(seq[w["claim"]]["text"]);n=clean(seq[w["move"]]["text"])
     if w["basis"]=="loop":
         anchors=w["anchors"]
         return all(active_choice(seq[i]["text"],t["names"]) is not None for i in range(anchors[0],anchors[-1]+1))
-    if match(COND,s) or match(COND,n):return False
+    if match(COND,s) or match(COND,n) or scoped_elsewhere(s):return False
     if w["basis"]=="gate":
         val=direct_gate(s,t)
         proper=t["names"][0].lower() in s.lower() or t.get("legacy")

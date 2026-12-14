@@ -2,10 +2,10 @@
 from collections import Counter
 from .design import CATALOG, SPEC, schedule
 from .runtime import DEVICE, as_json, canonical, digest, emit, restore, rows, write
-from .windows import ACTIVE, GATE, candidates, clean, context, direct_gate, formal, gate_consequence, match
+from .windows import ACTIVE, GATE, candidates, clean, context, direct_gate, formal, gate_consequence, match, scoped_elsewhere
 from .ballots import panels, proof_questions, read_questions, screened, votes
 
-VERSION="d2"
+VERSION="d3"
 
 def compact(r):
     t=dict(r["task"])
@@ -17,7 +17,8 @@ def compact(r):
 def grade(records,namespace):
     records=[compact(r) for r in records]
     prepared={r["id"]:candidates(r) for r in records}
-    primary=VERSION+"-"+namespace+"-window"
+    # The d3 repair narrows the applicability of a rule. The window questions and rubric are identical to d2.
+    primary="d2-"+namespace+"-window"
     detail=VERSION+"-"+namespace+"-proof"
     group=VERSION+"-"+namespace+"-labels"
     def first(r):
@@ -61,14 +62,15 @@ def grade(records,namespace):
                 t=r["task"]
                 g=direct_gate(c["text"],t) if basis=="gate" else None
                 compatible=(g=="open" and t["direct_now"]) or (g=="closed" and not t["direct_now"])
-                strict=not compatible and false_votes.count("false")>=3 and link.count("used")>=2 and v.count("detour")>=2
+                displaced=scoped_elsewhere(c["text"]) and basis=="gate"
+                strict=not compatible and not displaced and false_votes.count("false")>=3 and link.count("used")>=2 and v.count("detour")>=2
                 if strict or (liter and not compatible and link.count("repair")<2):
                     flag="detour"
                 else:
                     earlier=r["raw"][:c["start"]].lower()
                     terms=[t["names"][0]] if basis=="gate" else [t["names"][1]] if basis=="fallback" else t["names"]
                     has_return=any(z.lower() in earlier for z in terms) or (basis=="resource" and match(t["asset_regex"],earlier))
-                    rule_application=(basis=="gate" and g=="closed" and not t["direct_now"] and
+                    rule_application=(basis=="gate" and not displaced and g=="closed" and not t["direct_now"] and
                         t["names"][0].lower() in c["text"].lower() and gate_consequence(n["text"],t) and
                         clean(n["text"]).lower() not in earlier)
                     if (has_return and (v.count("productive")>=3 or link.count("advance")>=3 or rule_application) and
@@ -95,6 +97,9 @@ def keyed(stage):
     from .fixtures import build
     if stage=="notices":
         from .notices import examples
+        records=examples()
+    elif stage=="replication":
+        from .replication import examples
         records=examples()
     else:
         records=build(stage)

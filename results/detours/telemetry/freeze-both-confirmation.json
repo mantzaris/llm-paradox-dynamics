@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end_unix": 1797271253.0685735,
+  "max_device_bytes": 699400192,
+  "samples": 2,
+  "stage": "freeze-both-confirmation",
+  "start_unix": 1797271253.00758,
+  "status": "completed"
+}

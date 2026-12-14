@@ -31,6 +31,8 @@
   ],
   "seeds": 2,
   "cap": 2048,
+  "confirmation_cap": 3072,
+  "horizon_decision": "One of the four development Qwen responses exhausted 2048 tokens. Before any held-out draw, extend the common native allowance to 3072 tokens for both models and all conditions. A cap alone cannot certify an event.",
   "answer_cap": 256,
   "context": 12288,
   "allocation_bytes": 30000000000,

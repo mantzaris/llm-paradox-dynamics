@@ -1,0 +1,18 @@
+{
+  "device": "cuda:0",
+  "parents": [
+    {
+      "end": 1159,
+      "id": "pilot-qwen-detour",
+      "population": "detour",
+      "start": 1023
+    },
+    {
+      "end": 815,
+      "id": "pilot-gemma-productive",
+      "population": "productive",
+      "start": 657
+    }
+  ],
+  "rule": "First confirmed episode in every held-out parent, including confirmed loops. Start immediately before its assertion. Keep passage through affected move, replace with exactly as many neutral native tokens, or sample fresh work with that passage's native-token allowance. All three receive the fixed final request and 256-token answer budget. Two paired seeds per parent. A productive-revisit comparator is drawn for each available structure and checkpoint, with its own denominator."
+}

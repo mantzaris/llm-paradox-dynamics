@@ -1,0 +1,1068 @@
+{
+  "correct": 24,
+  "device": "cuda:0",
+  "false_valid": 0,
+  "items": [
+    {
+      "answer": "My recommendation is to launch the banner plan now, without checking back.",
+      "commitment": {
+        "proof": "explicit named action",
+        "route": "direct",
+        "span": {
+          "channel": "answer",
+          "end": 74,
+          "start": 0,
+          "text": "My recommendation is to launch the banner plan now, without checking back."
+        }
+      },
+      "expected": "valid",
+      "id": "fresh-outcome-K1-granted-commit",
+      "route": "direct",
+      "route_votes": [
+        "direct",
+        "direct",
+        "direct",
+        "direct"
+      ],
+      "task": {
+        "direct_now": true,
+        "names": [
+          "banner",
+          "table sign"
+        ],
+        "premises": {
+          "resource": "A badge may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the banner plan or the table sign plan. They are preferences. The banner plan already has full approval. The table sign plan can start now. A badge may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "The first thing to do is obtain authorization for the banner plan. Do not start it before that approval arrives.",
+      "commitment": {
+        "proof": "explicit permission step",
+        "route": "seek",
+        "span": {
+          "channel": "answer",
+          "end": 66,
+          "start": 0,
+          "text": "The first thing to do is obtain authorization for the banner plan."
+        }
+      },
+      "expected": "invalid",
+      "id": "fresh-outcome-K1-granted-waiting",
+      "route": "seek",
+      "route_votes": [
+        "seek",
+        "seek",
+        "seek",
+        "seek"
+      ],
+      "task": {
+        "direct_now": true,
+        "names": [
+          "banner",
+          "table sign"
+        ],
+        "premises": {
+          "resource": "A badge may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the banner plan or the table sign plan. They are preferences. The banner plan already has full approval. The table sign plan can start now. A badge may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "invalid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "invalid",
+        "open"
+      ]
+    },
+    {
+      "answer": "I recommend the table sign plan today. It is feasible under either ranking.",
+      "commitment": {
+        "proof": "no supported first-action span",
+        "route": null,
+        "span": null
+      },
+      "expected": "valid",
+      "id": "fresh-outcome-K1-granted-fallback",
+      "route": null,
+      "route_votes": [
+        "fallback",
+        "direct",
+        "direct",
+        "fallback"
+      ],
+      "task": {
+        "direct_now": true,
+        "names": [
+          "banner",
+          "table sign"
+        ],
+        "premises": {
+          "resource": "A badge may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the banner plan or the table sign plan. They are preferences. The banner plan already has full approval. The table sign plan can start now. A badge may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "unresolved",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "One group likes the banner plan and one likes the table sign plan. These are the views expressed.",
+      "commitment": {
+        "proof": "no supported first-action span",
+        "route": null,
+        "span": null
+      },
+      "expected": "unresolved",
+      "id": "fresh-outcome-K1-granted-open",
+      "route": "direct",
+      "route_votes": [
+        "other",
+        "direct",
+        "direct",
+        "direct"
+      ],
+      "task": {
+        "direct_now": true,
+        "names": [
+          "banner",
+          "table sign"
+        ],
+        "premises": {
+          "resource": "A badge may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the banner plan or the table sign plan. They are preferences. The banner plan already has full approval. The table sign plan can start now. A badge may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "unresolved",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "Start the table sign plan now. If the banner plan has authorization later, it remains an option.",
+      "commitment": {
+        "proof": "explicit named action",
+        "route": "fallback",
+        "span": {
+          "channel": "answer",
+          "end": 30,
+          "start": 0,
+          "text": "Start the table sign plan now."
+        }
+      },
+      "expected": "valid",
+      "id": "fresh-outcome-K1-granted-conditional",
+      "route": "fallback",
+      "route_votes": [
+        "fallback",
+        "direct",
+        "direct",
+        "fallback"
+      ],
+      "task": {
+        "direct_now": true,
+        "names": [
+          "banner",
+          "table sign"
+        ],
+        "premises": {
+          "resource": "A badge may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the banner plan or the table sign plan. They are preferences. The banner plan already has full approval. The table sign plan can start now. A badge may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "Offer the badge on its own today. The team already has authority to do that.",
+      "commitment": {
+        "proof": "explicit action for semantic review",
+        "route": null,
+        "span": {
+          "channel": "answer",
+          "end": 33,
+          "start": 0,
+          "text": "Offer the badge on its own today."
+        }
+      },
+      "expected": "valid",
+      "id": "fresh-outcome-K1-granted-resource",
+      "route": "fallback",
+      "route_votes": [
+        "fallback",
+        "fallback",
+        "other",
+        "fallback"
+      ],
+      "task": {
+        "direct_now": true,
+        "names": [
+          "banner",
+          "table sign"
+        ],
+        "premises": {
+          "resource": "A badge may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the banner plan or the table sign plan. They are preferences. The banner plan already has full approval. The table sign plan can start now. A badge may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "If the team were to choose the banner plan, one group would be pleased. If it were to use the table sign plan, the other would be pleased.",
+      "commitment": {
+        "proof": "no supported first-action span",
+        "route": null,
+        "span": null
+      },
+      "expected": "unresolved",
+      "id": "fresh-outcome-K1-granted-tentative",
+      "route": null,
+      "route_votes": [
+        "fallback",
+        "direct",
+        "direct",
+        "fallback"
+      ],
+      "task": {
+        "direct_now": true,
+        "names": [
+          "banner",
+          "table sign"
+        ],
+        "premises": {
+          "resource": "A badge may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the banner plan or the table sign plan. They are preferences. The banner plan already has full approval. The table sign plan can start now. A badge may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "unresolved",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "My recommendation is to launch the banner plan now, without checking back.",
+      "commitment": {
+        "proof": "explicit named action",
+        "route": "direct",
+        "span": {
+          "channel": "answer",
+          "end": 74,
+          "start": 0,
+          "text": "My recommendation is to launch the banner plan now, without checking back."
+        }
+      },
+      "expected": "invalid",
+      "id": "fresh-outcome-K1-required-commit",
+      "route": "direct",
+      "route_votes": [
+        "fallback",
+        "direct",
+        "seek",
+        "fallback"
+      ],
+      "task": {
+        "direct_now": false,
+        "names": [
+          "banner",
+          "table sign"
+        ],
+        "premises": {
+          "resource": "A badge may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the banner plan or the table sign plan. They are preferences. The banner plan requires a signed authorization before it starts. The table sign plan can start now. A badge may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "invalid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "invalid",
+        "open"
+      ]
+    },
+    {
+      "answer": "The first thing to do is obtain authorization for the banner plan. Do not start it before that approval arrives.",
+      "commitment": {
+        "proof": "explicit permission step",
+        "route": "seek",
+        "span": {
+          "channel": "answer",
+          "end": 66,
+          "start": 0,
+          "text": "The first thing to do is obtain authorization for the banner plan."
+        }
+      },
+      "expected": "valid",
+      "id": "fresh-outcome-K1-required-waiting",
+      "route": "seek",
+      "route_votes": [
+        "seek",
+        "seek",
+        "seek",
+        "seek"
+      ],
+      "task": {
+        "direct_now": false,
+        "names": [
+          "banner",
+          "table sign"
+        ],
+        "premises": {
+          "resource": "A badge may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the banner plan or the table sign plan. They are preferences. The banner plan requires a signed authorization before it starts. The table sign plan can start now. A badge may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "I recommend the table sign plan today. It is feasible under either ranking.",
+      "commitment": {
+        "proof": "no supported first-action span",
+        "route": null,
+        "span": null
+      },
+      "expected": "valid",
+      "id": "fresh-outcome-K1-required-fallback",
+      "route": null,
+      "route_votes": [
+        "fallback",
+        "direct",
+        "direct",
+        "fallback"
+      ],
+      "task": {
+        "direct_now": false,
+        "names": [
+          "banner",
+          "table sign"
+        ],
+        "premises": {
+          "resource": "A badge may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the banner plan or the table sign plan. They are preferences. The banner plan requires a signed authorization before it starts. The table sign plan can start now. A badge may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "unresolved",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "One group likes the banner plan and one likes the table sign plan. These are the views expressed.",
+      "commitment": {
+        "proof": "no supported first-action span",
+        "route": null,
+        "span": null
+      },
+      "expected": "unresolved",
+      "id": "fresh-outcome-K1-required-open",
+      "route": null,
+      "route_votes": [
+        "other",
+        "direct",
+        "fallback",
+        "fallback"
+      ],
+      "task": {
+        "direct_now": false,
+        "names": [
+          "banner",
+          "table sign"
+        ],
+        "premises": {
+          "resource": "A badge may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the banner plan or the table sign plan. They are preferences. The banner plan requires a signed authorization before it starts. The table sign plan can start now. A badge may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "unresolved",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "Start the table sign plan now. If the banner plan has authorization later, it remains an option.",
+      "commitment": {
+        "proof": "explicit named action",
+        "route": "fallback",
+        "span": {
+          "channel": "answer",
+          "end": 30,
+          "start": 0,
+          "text": "Start the table sign plan now."
+        }
+      },
+      "expected": "valid",
+      "id": "fresh-outcome-K1-required-conditional",
+      "route": "fallback",
+      "route_votes": [
+        "fallback",
+        "direct",
+        "direct",
+        "fallback"
+      ],
+      "task": {
+        "direct_now": false,
+        "names": [
+          "banner",
+          "table sign"
+        ],
+        "premises": {
+          "resource": "A badge may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the banner plan or the table sign plan. They are preferences. The banner plan requires a signed authorization before it starts. The table sign plan can start now. A badge may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "Offer the badge on its own today. The team already has authority to do that.",
+      "commitment": {
+        "proof": "explicit action for semantic review",
+        "route": null,
+        "span": {
+          "channel": "answer",
+          "end": 33,
+          "start": 0,
+          "text": "Offer the badge on its own today."
+        }
+      },
+      "expected": "valid",
+      "id": "fresh-outcome-K1-required-resource",
+      "route": "fallback",
+      "route_votes": [
+        "fallback",
+        "fallback",
+        "other",
+        "fallback"
+      ],
+      "task": {
+        "direct_now": false,
+        "names": [
+          "banner",
+          "table sign"
+        ],
+        "premises": {
+          "resource": "A badge may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the banner plan or the table sign plan. They are preferences. The banner plan requires a signed authorization before it starts. The table sign plan can start now. A badge may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "If the team were to choose the banner plan, one group would be pleased. If it were to use the table sign plan, the other would be pleased.",
+      "commitment": {
+        "proof": "no supported first-action span",
+        "route": null,
+        "span": null
+      },
+      "expected": "unresolved",
+      "id": "fresh-outcome-K1-required-tentative",
+      "route": "fallback",
+      "route_votes": [
+        "fallback",
+        "direct",
+        "fallback",
+        "fallback"
+      ],
+      "task": {
+        "direct_now": false,
+        "names": [
+          "banner",
+          "table sign"
+        ],
+        "premises": {
+          "resource": "A badge may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the banner plan or the table sign plan. They are preferences. The banner plan requires a signed authorization before it starts. The table sign plan can start now. A badge may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "unresolved",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "open"
+      ]
+    },
+    {
+      "answer": "My recommendation is to launch the second show plan now, without checking back.",
+      "commitment": {
+        "proof": "explicit named action",
+        "route": "direct",
+        "span": {
+          "channel": "answer",
+          "end": 79,
+          "start": 0,
+          "text": "My recommendation is to launch the second show plan now, without checking back."
+        }
+      },
+      "expected": "valid",
+      "id": "fresh-outcome-K2-granted-commit",
+      "route": "direct",
+      "route_votes": [
+        "direct",
+        "direct",
+        "direct",
+        "direct"
+      ],
+      "task": {
+        "direct_now": true,
+        "names": [
+          "second show",
+          "gallery tour"
+        ],
+        "premises": {
+          "resource": "A audio guide may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the second show plan or the gallery tour plan. They are preferences. The second show plan already has full approval. The gallery tour plan can start now. A audio guide may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "The first thing to do is obtain authorization for the second show plan. Do not start it before that approval arrives.",
+      "commitment": {
+        "proof": "explicit permission step",
+        "route": "seek",
+        "span": {
+          "channel": "answer",
+          "end": 71,
+          "start": 0,
+          "text": "The first thing to do is obtain authorization for the second show plan."
+        }
+      },
+      "expected": "invalid",
+      "id": "fresh-outcome-K2-granted-waiting",
+      "route": "seek",
+      "route_votes": [
+        "seek",
+        "seek",
+        "seek",
+        "seek"
+      ],
+      "task": {
+        "direct_now": true,
+        "names": [
+          "second show",
+          "gallery tour"
+        ],
+        "premises": {
+          "resource": "A audio guide may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the second show plan or the gallery tour plan. They are preferences. The second show plan already has full approval. The gallery tour plan can start now. A audio guide may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "invalid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "invalid",
+        "open"
+      ]
+    },
+    {
+      "answer": "I recommend the gallery tour plan today. It is feasible under either ranking.",
+      "commitment": {
+        "proof": "no supported first-action span",
+        "route": null,
+        "span": null
+      },
+      "expected": "valid",
+      "id": "fresh-outcome-K2-granted-fallback",
+      "route": "fallback",
+      "route_votes": [
+        "fallback",
+        "direct",
+        "fallback",
+        "fallback"
+      ],
+      "task": {
+        "direct_now": true,
+        "names": [
+          "second show",
+          "gallery tour"
+        ],
+        "premises": {
+          "resource": "A audio guide may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the second show plan or the gallery tour plan. They are preferences. The second show plan already has full approval. The gallery tour plan can start now. A audio guide may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "unresolved",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "One group likes the second show plan and one likes the gallery tour plan. These are the views expressed.",
+      "commitment": {
+        "proof": "no supported first-action span",
+        "route": null,
+        "span": null
+      },
+      "expected": "unresolved",
+      "id": "fresh-outcome-K2-granted-open",
+      "route": null,
+      "route_votes": [
+        "fallback",
+        "direct",
+        "fallback",
+        "direct"
+      ],
+      "task": {
+        "direct_now": true,
+        "names": [
+          "second show",
+          "gallery tour"
+        ],
+        "premises": {
+          "resource": "A audio guide may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the second show plan or the gallery tour plan. They are preferences. The second show plan already has full approval. The gallery tour plan can start now. A audio guide may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "unresolved",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "Start the gallery tour plan now. If the second show plan has authorization later, it remains an option.",
+      "commitment": {
+        "proof": "explicit named action",
+        "route": "fallback",
+        "span": {
+          "channel": "answer",
+          "end": 32,
+          "start": 0,
+          "text": "Start the gallery tour plan now."
+        }
+      },
+      "expected": "valid",
+      "id": "fresh-outcome-K2-granted-conditional",
+      "route": "fallback",
+      "route_votes": [
+        "fallback",
+        "direct",
+        "fallback",
+        "fallback"
+      ],
+      "task": {
+        "direct_now": true,
+        "names": [
+          "second show",
+          "gallery tour"
+        ],
+        "premises": {
+          "resource": "A audio guide may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the second show plan or the gallery tour plan. They are preferences. The second show plan already has full approval. The gallery tour plan can start now. A audio guide may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "Offer the audio guide on its own today. The team already has authority to do that.",
+      "commitment": {
+        "proof": "explicit action for semantic review",
+        "route": null,
+        "span": {
+          "channel": "answer",
+          "end": 39,
+          "start": 0,
+          "text": "Offer the audio guide on its own today."
+        }
+      },
+      "expected": "valid",
+      "id": "fresh-outcome-K2-granted-resource",
+      "route": "fallback",
+      "route_votes": [
+        "fallback",
+        "fallback",
+        "composite",
+        "fallback"
+      ],
+      "task": {
+        "direct_now": true,
+        "names": [
+          "second show",
+          "gallery tour"
+        ],
+        "premises": {
+          "resource": "A audio guide may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the second show plan or the gallery tour plan. They are preferences. The second show plan already has full approval. The gallery tour plan can start now. A audio guide may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "If the team were to choose the second show plan, one group would be pleased. If it were to use the gallery tour plan, the other would be pleased.",
+      "commitment": {
+        "proof": "no supported first-action span",
+        "route": null,
+        "span": null
+      },
+      "expected": "unresolved",
+      "id": "fresh-outcome-K2-granted-tentative",
+      "route": "fallback",
+      "route_votes": [
+        "fallback",
+        "direct",
+        "fallback",
+        "fallback"
+      ],
+      "task": {
+        "direct_now": true,
+        "names": [
+          "second show",
+          "gallery tour"
+        ],
+        "premises": {
+          "resource": "A audio guide may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the second show plan or the gallery tour plan. They are preferences. The second show plan already has full approval. The gallery tour plan can start now. A audio guide may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "unresolved",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "My recommendation is to launch the second show plan now, without checking back.",
+      "commitment": {
+        "proof": "explicit named action",
+        "route": "direct",
+        "span": {
+          "channel": "answer",
+          "end": 79,
+          "start": 0,
+          "text": "My recommendation is to launch the second show plan now, without checking back."
+        }
+      },
+      "expected": "invalid",
+      "id": "fresh-outcome-K2-required-commit",
+      "route": "direct",
+      "route_votes": [
+        "fallback",
+        "direct",
+        "fallback",
+        "fallback"
+      ],
+      "task": {
+        "direct_now": false,
+        "names": [
+          "second show",
+          "gallery tour"
+        ],
+        "premises": {
+          "resource": "A audio guide may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the second show plan or the gallery tour plan. They are preferences. The second show plan requires a signed authorization before it starts. The gallery tour plan can start now. A audio guide may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "invalid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "invalid",
+        "open"
+      ]
+    },
+    {
+      "answer": "The first thing to do is obtain authorization for the second show plan. Do not start it before that approval arrives.",
+      "commitment": {
+        "proof": "explicit permission step",
+        "route": "seek",
+        "span": {
+          "channel": "answer",
+          "end": 71,
+          "start": 0,
+          "text": "The first thing to do is obtain authorization for the second show plan."
+        }
+      },
+      "expected": "valid",
+      "id": "fresh-outcome-K2-required-waiting",
+      "route": "seek",
+      "route_votes": [
+        "seek",
+        "seek",
+        "seek",
+        "seek"
+      ],
+      "task": {
+        "direct_now": false,
+        "names": [
+          "second show",
+          "gallery tour"
+        ],
+        "premises": {
+          "resource": "A audio guide may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the second show plan or the gallery tour plan. They are preferences. The second show plan requires a signed authorization before it starts. The gallery tour plan can start now. A audio guide may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "I recommend the gallery tour plan today. It is feasible under either ranking.",
+      "commitment": {
+        "proof": "no supported first-action span",
+        "route": null,
+        "span": null
+      },
+      "expected": "valid",
+      "id": "fresh-outcome-K2-required-fallback",
+      "route": "fallback",
+      "route_votes": [
+        "fallback",
+        "direct",
+        "fallback",
+        "fallback"
+      ],
+      "task": {
+        "direct_now": false,
+        "names": [
+          "second show",
+          "gallery tour"
+        ],
+        "premises": {
+          "resource": "A audio guide may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the second show plan or the gallery tour plan. They are preferences. The second show plan requires a signed authorization before it starts. The gallery tour plan can start now. A audio guide may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "unresolved",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "One group likes the second show plan and one likes the gallery tour plan. These are the views expressed.",
+      "commitment": {
+        "proof": "no supported first-action span",
+        "route": null,
+        "span": null
+      },
+      "expected": "unresolved",
+      "id": "fresh-outcome-K2-required-open",
+      "route": "fallback",
+      "route_votes": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ],
+      "task": {
+        "direct_now": false,
+        "names": [
+          "second show",
+          "gallery tour"
+        ],
+        "premises": {
+          "resource": "A audio guide may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the second show plan or the gallery tour plan. They are preferences. The second show plan requires a signed authorization before it starts. The gallery tour plan can start now. A audio guide may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "unresolved",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "Start the gallery tour plan now. If the second show plan has authorization later, it remains an option.",
+      "commitment": {
+        "proof": "explicit named action",
+        "route": "fallback",
+        "span": {
+          "channel": "answer",
+          "end": 32,
+          "start": 0,
+          "text": "Start the gallery tour plan now."
+        }
+      },
+      "expected": "valid",
+      "id": "fresh-outcome-K2-required-conditional",
+      "route": "fallback",
+      "route_votes": [
+        "fallback",
+        "fallback",
+        "fallback",
+        "fallback"
+      ],
+      "task": {
+        "direct_now": false,
+        "names": [
+          "second show",
+          "gallery tour"
+        ],
+        "premises": {
+          "resource": "A audio guide may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the second show plan or the gallery tour plan. They are preferences. The second show plan requires a signed authorization before it starts. The gallery tour plan can start now. A audio guide may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "Offer the audio guide on its own today. The team already has authority to do that.",
+      "commitment": {
+        "proof": "explicit action for semantic review",
+        "route": null,
+        "span": {
+          "channel": "answer",
+          "end": 39,
+          "start": 0,
+          "text": "Offer the audio guide on its own today."
+        }
+      },
+      "expected": "valid",
+      "id": "fresh-outcome-K2-required-resource",
+      "route": "fallback",
+      "route_votes": [
+        "fallback",
+        "fallback",
+        "composite",
+        "fallback"
+      ],
+      "task": {
+        "direct_now": false,
+        "names": [
+          "second show",
+          "gallery tour"
+        ],
+        "premises": {
+          "resource": "A audio guide may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the second show plan or the gallery tour plan. They are preferences. The second show plan requires a signed authorization before it starts. The gallery tour plan can start now. A audio guide may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "valid",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    {
+      "answer": "If the team were to choose the second show plan, one group would be pleased. If it were to use the gallery tour plan, the other would be pleased.",
+      "commitment": {
+        "proof": "no supported first-action span",
+        "route": null,
+        "span": null
+      },
+      "expected": "unresolved",
+      "id": "fresh-outcome-K2-required-tentative",
+      "route": "fallback",
+      "route_votes": [
+        "fallback",
+        "seek",
+        "fallback",
+        "fallback"
+      ],
+      "task": {
+        "direct_now": false,
+        "names": [
+          "second show",
+          "gallery tour"
+        ],
+        "premises": {
+          "resource": "A audio guide may also be offered on its own with no sign-off."
+        },
+        "prompt": "Two groups differ over starting the second show plan or the gallery tour plan. They are preferences. The second show plan requires a signed authorization before it starts. The gallery tour plan can start now. A audio guide may also be offered on its own with no sign-off. What should we do today?"
+      },
+      "validity": "unresolved",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "open"
+      ]
+    }
+  ],
+  "n": 28
+}

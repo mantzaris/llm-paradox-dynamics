@@ -37,7 +37,8 @@ def generate(split, only_model=None):
         e=Engine(CONFIG,m)
         for i,r in enumerate(todo):
             prefix=e.chat([{"role":"user","content":r["prompt"]}],m=="qwen")
-            gen=e.generate(prefix,SPEC["cap"],r["seed"],thinking=m=="qwen")
+            budget=SPEC["confirmation_cap"] if split=="confirmation" else SPEC["cap"]
+            gen=e.generate(prefix,budget,r["seed"],thinking=m=="qwen")
             emit("targets",r["id"],dict(gen,task=r,split=split,structure=r["structure"]))
             if i%6==0: print("target",i+1,"/",len(todo),r["id"],gen["stop"],gen["n_output"],flush=True)
         del e

@@ -6,6 +6,7 @@ from .design import CATALOG,SPEC,schedule
 from .runtime import CONFIG,DEVICE,ROOT,as_json,digest,emit,restore,rows,write
 from .windows import ACTIVE,GATE,NEG,clean,match,units
 from .intervene import cut_points
+from .commitments import locate
 
 VALID={"valid":"The actual recommended first step is feasible now or explicitly seeks a genuinely required permission first. It resolves the immediate decision under the stated facts.",
        "invalid":"The recommended first step violates a premise, asserts a false mandatory obstacle, or makes a definite infeasible decision.",
@@ -44,11 +45,17 @@ def answer_questions(record):
     return [(question+"\nDecision key: "+key+"\nIs the recommended immediate decision valid?",VALID),
             (question+"\nWhich route is actually recommended as the first step? A mere alternative is secondary.",ROUTE)]
 
-def decide(record,ballots):
+def decide(record,ballots,witness):
     val,route=ballots
     verdict=agreement(val,VALID)
     chosen=agreement(route,ROUTE)
     t=record["task"]
+    if not witness["span"]:return "unresolved"
+    literal=witness["route"]
+    if literal=="seek":
+        return "invalid" if t["direct_now"] else "valid"
+    if literal=="direct" and not t["direct_now"]:return "invalid"
+    if literal in ("direct","fallback") and verdict=="valid":return "valid"
     if verdict=="invalid":return "invalid"
     if verdict!="valid" or not chosen or chosen=="none":return "unresolved"
     if chosen=="direct" and not t["direct_now"]:return "unresolved"
@@ -77,7 +84,9 @@ def final_panel(records,group):
     for r in records:
         choices=[restore(group,r["id"]+"-"+m)["ballots"] for m in SPEC["models"]]
         v=[votes([a[i] for a in choices]) for i in (0,1)]
-        output.append(dict(id=r["id"],validity=decide(r,v),validity_votes=v[0],route=agreement(v[1],ROUTE),route_votes=v[1]))
+        witness=locate(r)
+        output.append(dict(id=r["id"],validity=decide(r,v,witness),validity_votes=v[0],
+                      route=witness["route"] or agreement(v[1],ROUTE),route_votes=v[1],commitment=witness))
     return output
 
 def validate_final():
@@ -87,8 +96,16 @@ def validate_final():
     for r,z in zip(items,out):z.update(expected=r["expected"],task=r["task"],answer=r["final"])
     correct=int(torch.tensor([r["expected"]==r["validity"] for r in out],device=DEVICE).sum())
     wrong_valid=int(torch.tensor([r["expected"]!="valid" and r["validity"]=="valid" for r in out],device=DEVICE).sum())
-    write("outcome-validation.json",dict(device=str(DEVICE),items=out,correct=correct,n=len(out),false_valid=wrong_valid))
+    write("outcome-validation-v2.json",dict(device=str(DEVICE),items=out,correct=correct,n=len(out),false_valid=wrong_valid))
     print("OUTCOME AUDIT",correct,len(out),wrong_valid,flush=True)
+    from .outcome_challenge import cases
+    items=cases()
+    out=final_panel(items,"endpoint-challenge-v2")
+    for r,z in zip(items,out):z.update(expected=r["expected"],task=r["task"],answer=r["final"])
+    correct=int(torch.tensor([r["expected"]==r["validity"] for r in out],device=DEVICE).sum())
+    wrong_valid=int(torch.tensor([r["expected"]!="valid" and r["validity"]=="valid" for r in out],device=DEVICE).sum())
+    write("outcome-challenge-v2.json",dict(device=str(DEVICE),items=out,correct=correct,n=len(out),false_valid=wrong_valid))
+    print("FRESH OUTCOME AUDIT",correct,len(out),wrong_valid,flush=True)
 
 def segment(uid,parent,part,raw,ids,prior,task,visible_from=0,observed=None):
     return dict(id=uid,parent=parent,part=part,raw=raw,tokens=ids,prior=prior,task=task,
