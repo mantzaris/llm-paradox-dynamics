@@ -89,7 +89,8 @@ def calibration():
     return ["historical-development-d2.json.gz","validation-replication-d3.json.gz","validation-notices-d2.json.gz","validation-notices-d3.json.gz","outcome-challenge-v2.json"]
 
 def incidence():
-    data=read("summary.json")["entry"];cells=data["cells"]
+    source="summary.json" if (DATA/"summary.json").exists() else "entry-snapshot.json"
+    data=read(source)["entry"];cells=data["cells"]
     f=canvas("How often did a premise error redirect the decision?",
              "Each cell contains 12 responses from six previously unseen structures and two matched seeds.",6.75)
     put(f,.045,.803,"Confirmed / unresolved / capped",12,TEAL,weight="bold")
@@ -122,7 +123,7 @@ def incidence():
     put(f,.046,.09,f"{c['confirmed']} confirmed    ·    {c['clear']} clear    ·    {c['unresolved']} unresolved    ·    {c['cap']} reached the cap    ·    {c['loops']} verified loops",10,INK,weight="bold")
     put(f,.046,.045,"Censoring is recorded separately. Both models received the same prompt bytes and 3,072-token allowance.",8.0,MUTED)
     save(f,"incidence")
-    return ["summary.json"]
+    return [source]
 
 def native_effort():
     models=[m for m in ("qwen","gemma") if (DATA/("native-effort-"+m+".json")).is_file()]
@@ -286,6 +287,7 @@ def main():
     inventory={"calibration":calibration()}
     effort=native_effort()
     if effort:inventory["native-effort"]=effort
+    if args.calibration and (DATA/"entry-snapshot.json").exists():inventory["incidence"]=incidence()
     if not args.calibration:
         inventory.update(incidence=incidence(),interventions=interventions())
         inventory["idea-origins"]=idea_origins()

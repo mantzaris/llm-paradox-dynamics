@@ -35,7 +35,7 @@ def main():
         required.update("results/detours/"+n for n in ("registration.json","gate.json","preservation.json","attempts.json.gz",
                        "transcripts.json.gz","entry-confirmation.json.gz","passages.json.gz","branch-transcripts.json.gz","branch-scores.json.gz",
                        "selected-cases.json.gz","corroboration.json.gz","figure-lineage.json","archive-index.json.gz",
-                       "native-effort-qwen.json","native-effort-gemma.json","screen-miss-branches.json.gz",
+                       "native-effort-qwen.json","native-effort-gemma.json","entry-snapshot.json","screen-miss-branches.json.gz",
                        "corroborated-case.json.gz","corroborated-detour-cases.json.gz","supplement-summary.json","supplement-index.json.gz","phase-ledger.json"))
         required.update(row["figure"] for row in json.loads((ROOT/"results/detours/figure-lineage.json").read_bytes()))
     if required-tracked:raise ValueError(f"Missing required tracked artifacts {sorted(required-tracked)}")

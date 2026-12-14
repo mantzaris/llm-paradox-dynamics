@@ -59,6 +59,10 @@ if __name__=="__main__":
     print("Verified",preserve(args.git),"historical artifacts")
     development()
     if (OUT/"registration.json").exists():registered()
+    if (OUT/"entry-snapshot.json").exists():
+        snap=read("entry-snapshot.json");check(snap["device"]=="cuda:0" and snap["entry"]["counts"]["n"]==288,"Held-out entry snapshot")
+        for name,h in snap["inputs"].items():check(sha((OUT/name).read_bytes())==h,"Entry snapshot source "+name)
+        if (OUT/"summary.json").exists():check(snap["entry"]==read("summary.json")["entry"],"Final and interim entry estimates differ")
     if (OUT/"summary.json").exists():
         from detours_release_checks import complete,external,remote_history
         complete()

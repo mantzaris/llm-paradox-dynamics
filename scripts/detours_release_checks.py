@@ -42,6 +42,7 @@ def supplemental(cor,reg,texts,primary_cuts,primary_answers):
         check(len(x["branches"])==6 and all(b["raw_sha256"]==primary_answers[b["id"]]["raw_sha256"] for b in x["branches"]),"Recoded case branches")
     for m in ("qwen","gemma"):
         effort=read("native-effort-"+m+".json")
+        check(effort["acquisition_sha256"]==sha((OUT/("acquisition-confirmation-"+m+".json")).read_bytes()),"Native effort acquisition identity")
         check(effort["device"]=="cuda:0" and effort["all"]["n"]==144 and effort["all"]["eos"]+effort["all"]["cap"]==144,"Native-effort denominator")
         check(all(v["n"]==24 and v["n"]==v["cap"]+v["eos"] for v in effort["structures"].values()),"Native-effort structure frame")
     for uid in ids:
@@ -195,6 +196,8 @@ def external(directory):
                 check(a["prefix"][:len(expected)]==expected and a["raw"]==answers[aid]["raw"],"Matched native final prefix")
                 sources.add(a["source_hash"])
     scientific={k:v for k,v in reg["source"].items() if k.startswith(("src/","configs/","prompts/"))}
+    for inherited in ("src/revisit/common.py","configs/revisit/protocol.json","prompts/revisit/reviewer.txt"):
+        scientific[inherited]=sha((ROOT/inherited).read_bytes())
     for src in sources:
         with tarfile.open(directory/"sources"/(src+".tar.gz"),"r:gz") as bundle:
             mapping={m.name:sha(bundle.extractfile(m).read()) for m in bundle if m.isfile()}
@@ -207,3 +210,9 @@ def remote_history(repo):
     subprocess.run(["git","merge-base","--is-ancestor",r,"HEAD"],cwd=repo,check=True)
     archived=subprocess.check_output(["git","show",r+":results/detours/registration.json"],cwd=repo)
     check(sha(archived)==gate["registration_sha256"],"Published pre-acquisition registration")
+    commits={v["parent_source_commit"] for v in read("transcripts.json.gz").values()}
+    for commit in commits:
+        subprocess.run(["git","merge-base","--is-ancestor",r,commit],cwd=repo,check=True)
+        subprocess.run(["git","merge-base","--is-ancestor",commit,"HEAD"],cwd=repo,check=True)
+        receipt=subprocess.check_output(["git","show",commit+":results/detours/gate.json"],cwd=repo)
+        check(json.loads(receipt)==gate,"Every held-out generation descends from the published registration receipt")
