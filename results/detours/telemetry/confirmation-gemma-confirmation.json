@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end_unix": 1797280530.749593,
+  "max_device_bytes": 16614686720,
+  "samples": 3323,
+  "stage": "confirmation-gemma-confirmation",
+  "start_unix": 1797277786.0365233,
+  "status": "completed"
+}
