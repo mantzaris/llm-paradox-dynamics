@@ -1,0 +1,11 @@
+{
+  "all_prompt_sha256_match": true,
+  "commit": "0ef4b741f7bfa8ed1c6aa0ac516d584481994194",
+  "registration_sha256": "95704e0bea2de787e38fc6355553418f439fff8e0ca02a6bed0d81d5aa29ab27",
+  "replayed": 144,
+  "schedule_sha256": "9603f8a5558efbfbae5b434e9526dc4ccba9a47a4d0ed757d0d6c9453b1a7ed1",
+  "target_revisions": {
+    "gemma": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+    "qwen": "1cfa9a7208912126459214e8b04321603b3df60c"
+  }
+}

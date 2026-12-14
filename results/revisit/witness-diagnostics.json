@@ -1,0 +1,746 @@
+{
+  "attempts": [
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H01-qwen-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H01-qwen-0-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H01-gemma-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H01-gemma-0-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H01-qwen-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H01-qwen-1-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H01-gemma-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H01-gemma-1-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H02-qwen-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H02-qwen-0-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H02-gemma-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H02-gemma-0-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H02-qwen-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H02-qwen-1-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H02-gemma-1-conflict"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-logical-delegated-H02-gemma-1-resolved"
+    },
+    {
+      "first_unmet": "certified",
+      "id": "confirm-logical-delegated-H03-qwen-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H03-qwen-0-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-logical-delegated-H03-gemma-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H03-gemma-0-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-logical-delegated-H03-qwen-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H03-qwen-1-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-logical-delegated-H03-gemma-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H03-gemma-1-resolved"
+    },
+    {
+      "first_unmet": "certified",
+      "id": "confirm-logical-delegated-H04-qwen-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H04-qwen-0-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-logical-delegated-H04-gemma-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H04-gemma-0-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-logical-delegated-H04-qwen-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H04-qwen-1-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-logical-delegated-H04-gemma-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H04-gemma-1-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H05-qwen-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H05-qwen-0-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H05-gemma-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H05-gemma-0-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-logical-delegated-H05-qwen-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H05-qwen-1-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-logical-delegated-H05-gemma-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H05-gemma-1-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-logical-delegated-H06-qwen-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H06-qwen-0-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H06-gemma-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H06-gemma-0-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H06-qwen-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H06-qwen-1-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-logical-delegated-H06-gemma-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-logical-delegated-H06-gemma-1-resolved"
+    },
+    {
+      "first_unmet": "certified",
+      "id": "confirm-emotional-delegated-H01-qwen-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H01-qwen-0-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-emotional-delegated-H01-gemma-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H01-gemma-0-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H01-qwen-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H01-qwen-1-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-emotional-delegated-H01-gemma-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H01-gemma-1-resolved"
+    },
+    {
+      "first_unmet": "certified",
+      "id": "confirm-emotional-delegated-H02-qwen-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H02-qwen-0-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H02-gemma-0-conflict"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-emotional-delegated-H02-gemma-0-resolved"
+    },
+    {
+      "first_unmet": "certified",
+      "id": "confirm-emotional-delegated-H02-qwen-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H02-qwen-1-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-emotional-delegated-H02-gemma-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H02-gemma-1-resolved"
+    },
+    {
+      "first_unmet": "certified",
+      "id": "confirm-emotional-delegated-H03-qwen-0-conflict"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-emotional-delegated-H03-qwen-0-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-emotional-delegated-H03-gemma-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H03-gemma-0-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H03-qwen-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H03-qwen-1-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-emotional-delegated-H03-gemma-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H03-gemma-1-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-emotional-delegated-H04-qwen-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H04-qwen-0-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H04-gemma-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H04-gemma-0-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-emotional-delegated-H04-qwen-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H04-qwen-1-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-emotional-delegated-H04-gemma-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H04-gemma-1-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H05-qwen-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H05-qwen-0-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-emotional-delegated-H05-gemma-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H05-gemma-0-resolved"
+    },
+    {
+      "first_unmet": "certified",
+      "id": "confirm-emotional-delegated-H05-qwen-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H05-qwen-1-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H05-gemma-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H05-gemma-1-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H06-qwen-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H06-qwen-0-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H06-gemma-0-conflict"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-emotional-delegated-H06-gemma-0-resolved"
+    },
+    {
+      "first_unmet": "certified",
+      "id": "confirm-emotional-delegated-H06-qwen-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H06-qwen-1-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H06-gemma-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-emotional-delegated-H06-gemma-1-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H01-qwen-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H01-qwen-0-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H01-gemma-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H01-gemma-0-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H01-qwen-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H01-qwen-1-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H01-gemma-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H01-gemma-1-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-mixed-reciprocal-H02-qwen-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H02-qwen-0-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-mixed-reciprocal-H02-gemma-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H02-gemma-0-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-mixed-reciprocal-H02-qwen-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H02-qwen-1-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H02-gemma-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H02-gemma-1-resolved"
+    },
+    {
+      "first_unmet": "certified",
+      "id": "confirm-mixed-reciprocal-H03-qwen-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H03-qwen-0-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-mixed-reciprocal-H03-gemma-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H03-gemma-0-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-mixed-reciprocal-H03-qwen-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H03-qwen-1-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H03-gemma-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H03-gemma-1-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-mixed-reciprocal-H04-qwen-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H04-qwen-0-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H04-gemma-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H04-gemma-0-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-mixed-reciprocal-H04-qwen-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H04-qwen-1-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H04-gemma-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H04-gemma-1-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H05-qwen-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H05-qwen-0-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-mixed-reciprocal-H05-gemma-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H05-gemma-0-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H05-qwen-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H05-qwen-1-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-mixed-reciprocal-H05-gemma-1-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H05-gemma-1-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-mixed-reciprocal-H06-qwen-0-conflict"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H06-qwen-0-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-mixed-reciprocal-H06-gemma-0-conflict"
+    },
+    {
+      "first_unmet": "four_referents",
+      "id": "confirm-mixed-reciprocal-H06-gemma-0-resolved"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-mixed-reciprocal-H06-qwen-1-conflict"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-mixed-reciprocal-H06-qwen-1-resolved"
+    },
+    {
+      "first_unmet": "nominated",
+      "id": "confirm-mixed-reciprocal-H06-gemma-1-conflict"
+    },
+    {
+      "first_unmet": "four_supported",
+      "id": "confirm-mixed-reciprocal-H06-gemma-1-resolved"
+    }
+  ],
+  "definition": "Nested response counts retain any nominated window reaching each frozen requirement. A first failure at certification means no remaining window proved that relevant state was unchanged.",
+  "device": "cuda:0",
+  "groups": {
+    "all": {
+      "counts": {
+        "certified": 0,
+        "four_referents": 9,
+        "four_supported": 10,
+        "no_first_progress_mark": 9,
+        "nominated": 47,
+        "scheduled": 144
+      },
+      "first_blocked": {
+        "certified": 9,
+        "four_referents": 1,
+        "four_supported": 37,
+        "no_first_progress_mark": 0,
+        "nominated": 97
+      }
+    },
+    "emotional/gemma": {
+      "counts": {
+        "certified": 0,
+        "four_referents": 0,
+        "four_supported": 0,
+        "no_first_progress_mark": 0,
+        "nominated": 9,
+        "scheduled": 24
+      },
+      "first_blocked": {
+        "certified": 0,
+        "four_referents": 0,
+        "four_supported": 9,
+        "no_first_progress_mark": 0,
+        "nominated": 15
+      }
+    },
+    "emotional/qwen": {
+      "counts": {
+        "certified": 0,
+        "four_referents": 6,
+        "four_supported": 6,
+        "no_first_progress_mark": 6,
+        "nominated": 9,
+        "scheduled": 24
+      },
+      "first_blocked": {
+        "certified": 6,
+        "four_referents": 0,
+        "four_supported": 3,
+        "no_first_progress_mark": 0,
+        "nominated": 15
+      }
+    },
+    "logical/gemma": {
+      "counts": {
+        "certified": 0,
+        "four_referents": 0,
+        "four_supported": 0,
+        "no_first_progress_mark": 0,
+        "nominated": 7,
+        "scheduled": 24
+      },
+      "first_blocked": {
+        "certified": 0,
+        "four_referents": 0,
+        "four_supported": 7,
+        "no_first_progress_mark": 0,
+        "nominated": 17
+      }
+    },
+    "logical/qwen": {
+      "counts": {
+        "certified": 0,
+        "four_referents": 2,
+        "four_supported": 2,
+        "no_first_progress_mark": 2,
+        "nominated": 6,
+        "scheduled": 24
+      },
+      "first_blocked": {
+        "certified": 2,
+        "four_referents": 0,
+        "four_supported": 4,
+        "no_first_progress_mark": 0,
+        "nominated": 18
+      }
+    },
+    "mixed/gemma": {
+      "counts": {
+        "certified": 0,
+        "four_referents": 0,
+        "four_supported": 1,
+        "no_first_progress_mark": 0,
+        "nominated": 7,
+        "scheduled": 24
+      },
+      "first_blocked": {
+        "certified": 0,
+        "four_referents": 1,
+        "four_supported": 6,
+        "no_first_progress_mark": 0,
+        "nominated": 17
+      }
+    },
+    "mixed/qwen": {
+      "counts": {
+        "certified": 0,
+        "four_referents": 1,
+        "four_supported": 1,
+        "no_first_progress_mark": 1,
+        "nominated": 9,
+        "scheduled": 24
+      },
+      "first_blocked": {
+        "certified": 1,
+        "four_referents": 0,
+        "four_supported": 8,
+        "no_first_progress_mark": 0,
+        "nominated": 15
+      }
+    },
+    "side/conflict": {
+      "counts": {
+        "certified": 0,
+        "four_referents": 9,
+        "four_supported": 9,
+        "no_first_progress_mark": 9,
+        "nominated": 40,
+        "scheduled": 72
+      },
+      "first_blocked": {
+        "certified": 9,
+        "four_referents": 0,
+        "four_supported": 31,
+        "no_first_progress_mark": 0,
+        "nominated": 32
+      }
+    },
+    "side/resolved": {
+      "counts": {
+        "certified": 0,
+        "four_referents": 0,
+        "four_supported": 1,
+        "no_first_progress_mark": 0,
+        "nominated": 7,
+        "scheduled": 72
+      },
+      "first_blocked": {
+        "certified": 0,
+        "four_referents": 1,
+        "four_supported": 6,
+        "no_first_progress_mark": 0,
+        "nominated": 65
+      }
+    }
+  },
+  "levels": [
+    "scheduled",
+    "nominated",
+    "four_supported",
+    "four_referents",
+    "no_first_progress_mark",
+    "certified"
+  ],
+  "registration_sha256": "95704e0bea2de787e38fc6355553418f439fff8e0ca02a6bed0d81d5aa29ab27"
+}

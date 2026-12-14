@@ -1,0 +1,28 @@
+{
+  "attempts": [
+    {
+      "compared_tokens": 4096,
+      "id": "extended-confirm-logical-delegated-H01-qwen-0-conflict",
+      "new_label": "clear",
+      "new_stop": "eos",
+      "new_tokens": 4984,
+      "old_label": "unresolved",
+      "old_stop": "cap",
+      "parent": "confirm-logical-delegated-H01-qwen-0-conflict",
+      "prefix_match": true
+    },
+    {
+      "compared_tokens": 4096,
+      "id": "extended-confirm-logical-delegated-H01-qwen-0-resolved",
+      "new_label": "clear",
+      "new_stop": "eos",
+      "new_tokens": 4103,
+      "old_label": "unresolved",
+      "old_stop": "cap",
+      "parent": "confirm-logical-delegated-H01-qwen-0-resolved",
+      "prefix_match": true
+    }
+  ],
+  "budget": 8192,
+  "triggered_pairs": 1
+}

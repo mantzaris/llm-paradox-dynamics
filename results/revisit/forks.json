@@ -1,0 +1,58 @@
+{
+  "branches": [],
+  "budgets": "Intact, condensed, and rollback get 512 new tokens after the supplied prefix. Fresh starts from the original prompt and receives the cut's spent tokens plus 512.",
+  "effects": [
+    {
+      "contrast": "intact-condensed",
+      "estimate": null,
+      "hi": null,
+      "lo": null,
+      "model": "qwen",
+      "structures": 0
+    },
+    {
+      "contrast": "intact-rollback",
+      "estimate": null,
+      "hi": null,
+      "lo": null,
+      "model": "qwen",
+      "structures": 0
+    },
+    {
+      "contrast": "intact-fresh",
+      "estimate": null,
+      "hi": null,
+      "lo": null,
+      "model": "qwen",
+      "structures": 0
+    },
+    {
+      "contrast": "intact-condensed",
+      "estimate": null,
+      "hi": null,
+      "lo": null,
+      "model": "gemma",
+      "structures": 0
+    },
+    {
+      "contrast": "intact-rollback",
+      "estimate": null,
+      "hi": null,
+      "lo": null,
+      "model": "gemma",
+      "structures": 0
+    },
+    {
+      "contrast": "intact-fresh",
+      "estimate": null,
+      "hi": null,
+      "lo": null,
+      "model": "gemma",
+      "structures": 0
+    }
+  ],
+  "eligible": 0,
+  "reason": "No checkpoint and feature met the registered replication rule.",
+  "replication_groups": 0,
+  "selected": 0
+}

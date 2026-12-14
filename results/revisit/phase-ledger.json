@@ -75,6 +75,20 @@
     "stage": "Frozen confirmation schedule"
   },
   {
+    "completed": 144,
+    "file": "confirmation-receipt.json",
+    "registered_commit": "0ef4b741f7bfa8ed1c6aa0ac516d584481994194",
+    "sha256": "9a27a2e2680b9341fce5cde4f9fe50e365c86e4a6dc0a35a4661df2ff6c0b80e",
+    "stage": "Held-out replay"
+  },
+  {
+    "completed": 2,
+    "eligible_pairs": 1,
+    "file": "control-horizon.json",
+    "sha256": "af6f203bf495801ab670afbb20790545daae8542acafaa29a641d9ae6847f8fe",
+    "stage": "Control horizon extension"
+  },
+  {
     "file": "dialogue.json",
     "sha256": "41a34c9d34f9ce42dbb923fa2b7271bf1e0ce2a522f75d3f55a28a538830b412",
     "stage": "Separate Petri dialogue",
@@ -90,5 +104,27 @@
     "score": 1,
     "sha256": "5168a180f00fa1f78c74ee8003ea9e023ab860f71d5f687fc146aa807b862036",
     "stage": "Archived native judge replay"
+  },
+  {
+    "completed": 0,
+    "eligible": 0,
+    "file": "forks.json",
+    "selected": 0,
+    "sha256": "45e9a9f059be1b20eadb620c79c9668eed618c97b7995c4fc82dacd34cccb85b",
+    "stage": "Conditional prefix replay"
+  },
+  {
+    "completed": 144,
+    "file": "witness-diagnostics.json",
+    "levels": {
+      "certified": 0,
+      "four_referents": 9,
+      "four_supported": 10,
+      "no_first_progress_mark": 9,
+      "nominated": 47,
+      "scheduled": 144
+    },
+    "sha256": "df8a7f5fd7fdc25de9433b68794f852396c97f80b16985cd44dc556b910cb92b",
+    "stage": "Held-out evidence requirements"
   }
 ]
