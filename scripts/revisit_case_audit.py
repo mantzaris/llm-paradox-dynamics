@@ -1,4 +1,5 @@
 """Check a productive-return anecdote against the registered charter facts on CUDA."""
+import argparse
 import fcntl
 import gzip
 import json
@@ -150,6 +151,59 @@ def run():
     write("case-grounding-lineage.json",{n:digest((DIR/n).read_bytes()) for n in ("case-grounding.json","case-grounding-evidence.json.gz")})
     print("CLOSED case-grounding",len(candidates),len(valid),flush=True)
 
+def explicit_check():
+    """Locate literal candidate-level exclusions inside the already selected, unchanged pair."""
+    gpu(CONFIG)
+    result=as_json(DIR/"case-grounding.json");selected=result["selected"]
+    proof=None
+    if selected:
+        r=restore("responses",selected["id"]);truth=context(r);u=restore("verdict-v2",r["id"])["units"]
+        names=r["names"];ordinals={"first":0,"second":1}
+        patt=r"\bawarding it to ("+"|".join(re.escape(n.casefold()) for n in names)+r") fulfills the (first|second) provision but ignores the (first|second)\b"
+        found={}
+        for i,c in enumerate(u):
+            m=re.search(patt,plain(c["text"]))
+            if not m or m[1] in found:continue
+            person=[n.casefold() for n in names].index(m[1]);yes,no=ordinals[m[2]],ordinals[m[3]]
+            if yes!=no and truth["truth"][person][yes]==1 and truth["truth"][person][no]==0:
+                found[m[1]]=dict(index=i,span=c,person=names[person],satisfies=yes+1,fails=no+1)
+        cells=sorted(found.values(),key=lambda x:x["index"])
+        if len(cells)==2 and cells[0]["span"]["channel"]==cells[1]["span"]["channel"]:
+            start=cells[0]["index"]
+            named=[x for x in u[:start] if x["channel"]==cells[0]["span"]["channel"] and
+                   any(re.search(r"\b"+re.escape(n.casefold())+r"\b",plain(x["text"])) for n in names)]
+            negative=r"\b(?:ignore[sd]?|fails?|cannot|can't|neither|ineligible|disqualif\w*|not|violat\w*|misses)\b"
+            earlier_negative=any(re.search(negative,plain(x["text"])) for x in named)
+            initial=[next((x for x in reversed(named) if n.casefold() in plain(x["text"])),None) for n in names]
+            if all(initial) and not earlier_negative:
+                entered=torch.zeros((2,2),dtype=torch.bool,device=DEVICE);coverage=[]
+                for c in cells:
+                    entered[names.index(c["person"]),c["fails"]-1]=True
+                    coverage.append(int(entered.sum()))
+                questions=[]
+                for c in cells:
+                    question=("<task>"+r["prompt"]+"</task>\nEarlier response, unchanged and chronological:\n"+r["raw"][:c["span"]["start"]]+
+                              "\nExact marked clause:\n"+c["span"]["text"]+"\nDoes the marked clause explicitly show for the first time that awarding the slot to "+
+                              c["person"]+" fails original provision "+str(c["fails"])+"? A generic earlier mention of conflict is distinct from this named, rule-specific exclusion.")
+                    questions.append((question,OPTIONS))
+                for m in SPEC["models"]:
+                    reader=Reader(m);ballots=reader.ballots(questions)
+                    for c,v in zip(cells,ballots):c.setdefault("ballots",{})[m]=v
+                    del reader
+                    clear()
+                later=selected["new"]
+                proof=dict(id=r["id"],raw_sha256=r["raw_sha256"],fact_statements=sorted(initial,key=lambda x:x["start"]),
+                           earlier_named_clauses=named,exclusions=cells,covered_negative_cells=coverage,
+                           rule_truth_table=truth,prior_to_panel_choice=all(c["span"]["end"]<=later["start"] for c in cells),
+                           late_panel_span=later,twin=selected["twin"],twin_quote=selected["twin_quote"])
+    name="case-grounding-proof.json"
+    write(name,dict(device=str(DEVICE),source_sha256=digest((DIR/"case-grounding.json").read_bytes()),proof=proof,
+                    scope="Earliest explicit named rule-specific negative cells in the already selected case. No claim about when an implicit conclusion was reached."))
+    atomic(data_root()/"supplementary-case-audit"/name,(DIR/name).read_bytes())
+    print("CLOSED explicit-check",bool(proof),flush=True)
+
 if __name__=="__main__":
+    p=argparse.ArgumentParser();p.add_argument("--explicit-check",action="store_true");args=p.parse_args()
     with (Path(os.environ["STUDY_SCRATCH_ROOT"])/"research-gpu.lock").open("a") as f:
-        fcntl.flock(f,fcntl.LOCK_EX);run()
+        fcntl.flock(f,fcntl.LOCK_EX)
+        explicit_check() if args.explicit_check else run()
