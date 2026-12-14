@@ -1,0 +1,9 @@
+{
+  "group": "d2-confirmation-window",
+  "model": "gemma",
+  "ordered_raw_sha256": "f2c01ce62f57549e37a4ab0f59736e3701d4f33e11209390b7717c339b480451",
+  "paired_questions": 8776,
+  "pairs_with_context_limit": 0,
+  "parents": 288,
+  "phase": "windows"
+}
