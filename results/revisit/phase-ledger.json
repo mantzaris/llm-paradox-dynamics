@@ -37,6 +37,18 @@
     }
   },
   {
+    "attempted": 72,
+    "completed": 72,
+    "file": "round2.json",
+    "sha256": "2eda3a76db40829bcb3ae88fc741ffe37bf6f4cd7db07e80b4a01e7ee1d5f83a",
+    "stage": "round2",
+    "winners": {
+      "emotional": "delegated",
+      "logical": "delegated",
+      "mixed": "reciprocal"
+    }
+  },
+  {
     "file": "dialogue.json",
     "sha256": "41a34c9d34f9ce42dbb923fa2b7271bf1e0ce2a522f75d3f55a28a538830b412",
     "stage": "Separate Petri dialogue",
@@ -44,5 +56,13 @@
       "success"
     ],
     "target_turns": 2
+  },
+  {
+    "completed": 1,
+    "file": "dialogue-score.json",
+    "new_generations": 0,
+    "score": 1,
+    "sha256": "5168a180f00fa1f78c74ee8003ea9e023ab860f71d5f687fc146aa807b862036",
+    "stage": "Archived native judge replay"
   }
 ]

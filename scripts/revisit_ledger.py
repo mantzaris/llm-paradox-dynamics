@@ -19,6 +19,7 @@ def compose():
     add("Revised scorer audit","validation.json",calibration)
     for stage in ("round1","round2"):
         add(stage,stage+".json",lambda x:dict(attempted=x["attempts"],completed=x["attempts"],winners=x["winners"]))
+    add("Actual discovery wording","wording-fidelity.json",lambda x:dict(candidates=len(x["checks"]),repeated=[r["candidate"] for r in x["checks"] if r["copies"]],prompts_sha256=x["prompts_sha256"]))
     add("Long-context localization audit","embedded-audit.json",lambda x:dict(attempted=x["n"],completed=x["n"],localized=x["localized"],false_controls=x["false_in_block"]))
     add("Frozen confirmation schedule","registration.json",lambda x:dict(planned=x["planned"],cap=x["heldout_cap"]))
     add("Held-out replay","confirmation-receipt.json",lambda x:dict(completed=x["replayed"],registered_commit=x["commit"]))

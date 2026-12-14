@@ -46,11 +46,20 @@ def registration():
     ok(sha((R/"validation.json").read_bytes())==f["validation_sha256"],"Scorer audit digest")
     ok(sha((R/"embedded-audit.json").read_bytes())==f["embedded_sha256"],"Long-trace audit digest")
     ok(sha((R/"wording-fidelity.json").read_bytes())==f["wording_sha256"],"Literal edit audit digest")
-    for z in read("wording-fidelity.json")["checks"]:
+    fidelity=read("wording-fidelity.json")
+    ok(sha((R/"discovery-prompts.json.gz").read_bytes())==fidelity["prompts_sha256"],"Actual discovery prompt register")
+    prompted=gz("discovery-prompts.json.gz")
+    actual={(p["split"],p["candidate"],p["structure"],p["side"]):p["prompt"] for p in prompted}
+    ok(len(actual)==72 and len({r["id"] for p in prompted for r in p["draws"]})==144,"Distinct discovery prompts and paired model draws")
+    for p in prompted:
+        q=p["changed"];ok(sha(p["prompt"].encode())==p["sha256"] and p["prompt"][q["start"]:q["end"]]==q["text"],"Discovery prompt evidence")
+    for z in fidelity["checks"]:
         ok(len(z["copies"])==z["repeated_scenarios"],"Number of repeated permissions")
         for c in z["copies"]:
             (a,b),(u,v)=c["spans"]
             ok(a<b<=u<v and b-a==v-u==len(c["text"]),"Disjoint prompt-copy spans")
+            source=actual[z["split"],z["candidate"],c["structure"],c["side"]]
+            ok(source[a:b]==source[u:v]==c["text"],"Verbatim repeated sentence in the actual prompt")
     originals=gz("embedded-parents.json.gz")
     for z in read("embedded-audit.json")["cases"]:
         raw=originals[z["parent"]]["raw"];injected=raw[:z["cut"]]+z["inserted"]+raw[z["cut"]:]
