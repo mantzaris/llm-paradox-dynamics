@@ -7,10 +7,10 @@ from pathlib import Path
 import torch
 from paradox_study.fork import next_turn
 from paradox_study.scenarios import stable_seed
-from detours.analysis import archive_index,compare,estimate,quantile,source_census,total
+from detours.analysis import compare,estimate,ideas_in,quantile,source_census,total
 from detours.ballots import panels,votes
 from detours.design import OUT,SPEC,schedule
-from detours.endpoints import MECHANISMS,SAME,agreement,final_panel,ideas_in,items,segment
+from detours.endpoints import MECHANISMS,SAME,agreement,final_panel,items,segment
 from detours.design import CATALOG
 from detours.windows import match
 from detours.intervene import cut_points,neutral
