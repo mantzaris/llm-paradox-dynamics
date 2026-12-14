@@ -235,6 +235,8 @@ def compose():
             rr=next(b for b in r["branches"] if b["arm"]==arm and b["rep"]==rep);dd=decisions[rr["id"]];u=dd["commitment"]["span"]
             quo=evidence(u,145) if u else short(rr["final"],145)[0]
             a(arm.capitalize()+" received the "+dd["validity"]+" verdict. Its final answer included "+quo+".")
+        others=[next(b for b in r["branches"] if b["arm"]==arm and b["rep"]!=rep) for arm in ("intact","neutral","fresh")]
+        a("With the other registered answer seed, the intact, neutral and fresh verdicts were "+", ".join(decisions[b["id"]]["validity"] for b in others)+", respectively.")
         secondary=item["audit"]
         a("On scope-focused recoding of this cut the four claim votes were "+tex(", ".join(secondary["scope_votes"]))+". The four next-move votes were "+tex(", ".join(secondary["consequence_votes"]))+".")
         a(figure(n,"Verbatim excerpts from the "+{"coverage":"coverage audit","corroborated":"corroborated comparisons","recoded":"corroborated registered detours","registered":"registered case selection"}[item["source"]]+". All compared branches share the same final request and draw. The released evidence retains the complete parent, permission twin and both triplets."))

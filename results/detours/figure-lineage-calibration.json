@@ -8,5 +8,11 @@
       "validation-notices-d3.json.gz": "68c679b3db00a47d8eacc4c573a52ef585b6fd0d844909295aa7da34aaca85a7",
       "validation-replication-d3.json.gz": "e76766b5d93d2503c8d1271ed27188c02b84710143b8b860ae72e4cb1f8f7d4d"
     }
+  },
+  {
+    "figure": "figures/detours/native-effort.pdf",
+    "inputs": {
+      "native-effort-qwen.json": "d828c17966a6f975f122b807ca794effc8ce3c323cbf910589a3e6ac54946946"
+    }
   }
 ]

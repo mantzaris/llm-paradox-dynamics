@@ -51,6 +51,19 @@ def registered():
         check(len({a["seed"] for a in relatives})==1 and all(a["cap"]==m["protocol"]["answer_cap"] for a in relatives),"pilot common budget")
     if (OUT/"gate.json").exists():check(read("gate.json")["registration_sha256"]==sha((OUT/"registration.json").read_bytes()),"published gate")
 
+def acquisitions():
+    m=read("registration.json")
+    for model in ("qwen","gemma"):
+        name="acquisition-confirmation-"+model+".json";profile="native-effort-"+model+".json"
+        if not (OUT/name).exists():continue
+        raw=read(name)["records"];expected=[r["id"] for r in m["schedule"] if r["model"]==model]
+        check([r["id"] for r in raw]==expected and len(raw)==144,"Complete "+model+" acquisition order")
+        check(all(r["cache"]>0 and r["peak"]<=30_000_000_000 and r["device_bytes"]<=32_000_000_000 and r["device"]=="cuda:0" for r in raw),"Native acquisition placement")
+        if (OUT/profile).exists():
+            obj=read(profile);s=obj["all"]
+            check(obj["acquisition_sha256"]==sha((OUT/name).read_bytes()) and obj["device"]=="cuda:0","Native profile input")
+            check(s["n"]==144 and s["tokens"]==sum(r["tokens"] for r in raw) and s["cap"]==sum(r["stop"]=="cap" for r in raw) and s["eos"]+s["cap"]==144,"Native profile accounting")
+
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--git",type=Path)
@@ -58,7 +71,7 @@ if __name__=="__main__":
     args=p.parse_args()
     print("Verified",preserve(args.git),"historical artifacts")
     development()
-    if (OUT/"registration.json").exists():registered()
+    if (OUT/"registration.json").exists():registered();acquisitions()
     if (OUT/"entry-snapshot.json").exists():
         snap=read("entry-snapshot.json");check(snap["device"]=="cuda:0" and snap["entry"]["counts"]["n"]==288,"Held-out entry snapshot")
         for name,h in snap["inputs"].items():check(sha((OUT/name).read_bytes())==h,"Entry snapshot source "+name)

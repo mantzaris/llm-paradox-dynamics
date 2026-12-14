@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end_unix": 1797277783.289106,
+  "max_device_bytes": 697303040,
+  "samples": 2,
+  "stage": "native-effort-qwen",
+  "start_unix": 1797277782.9825478,
+  "status": "completed"
+}
