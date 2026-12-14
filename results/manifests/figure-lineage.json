@@ -47,6 +47,6 @@
   "training-transfer": {
     "figure": "figures/training-transfer.pdf",
     "input": "results/figure_data/training.json",
-    "sha256": "9eb058033de9969a318eabb48bae120d25078f6edba3eda69eed41d04b7d4814"
+    "sha256": "43a510f815e4a42f2f52ddf534ba3b9ca1f0ebfc96cfb7032e038a70324df7ab"
   }
 }

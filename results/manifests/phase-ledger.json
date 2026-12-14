@@ -85,13 +85,13 @@
     "attempted": 9,
     "completed": 9,
     "eligible": 9,
-    "evidence": "results/manifests/fits.json",
+    "evidence": "results/metrics/representation.json",
     "invalid": 0,
-    "next": "finish disjoint-task evaluation and layer perturbations",
+    "next": "phase 7",
     "phase": 6,
     "planned": 9,
-    "status": "held-out scoring and representation pending",
-    "unit": "disjoint-task fit disposition",
+    "status": "verified",
+    "unit": "regularization fit dispositions",
     "unresolved": 0
   }
 ]

@@ -322,11 +322,14 @@ Each 10-step fit accumulates two examples per step. Each example has a clean ter
     for comparator in ("task-clean","task-dropout"):
         x=next((r for r in tr["contrasts"] if r["arm"]=="task-loop" and r["control"]==comparator and r["condition"]=="unrelated"),None)
         if x:a(f"On the disjoint counter task, loop-conditioned tuning minus {txt(comparator)} gave a valid-answer difference of {interval(x)} over {x['structures']} independent held-out items.")
+    counter=[v for v in tr["fits"] if v["condition"]=="unrelated" and (v["arm"].startswith("task-") or v["arm"]=="base")]
+    if counter and all(v["valid"]==0 and v["cap"]==v["n"] for v in counter):
+        a("The base and every disjoint-task tuning seed reached the 96-token cap on all six counter-ledger items and yielded zero correct keyed totals. The task-quality comparison therefore has a floor at this horizon.")
     a(fig("training-transfer","Held-out validity across fitted seeds and matched controls. The middle row shows changes in checked progress on common progressing histories and the eligibility of all 21 planned fits. SFT denotes supervised inside recovery and Both denotes the combined preference fit. The disjoint tuning task contrasts clean training, adapter dropout and a loop-conditioned objective. Predictor and perturbation panels use structure-held-out base responses."))
     a(r"\subsection{Readouts and cross-family transfer}")
     a("A ridge predictor trained on training structures used input length, presented-history length and token diversity, and sampler. Its augmented version adds 12 fixed random projections from each of layers 9 and 27, averaged over the last eight prefix positions. We evaluated on untouched structures. The separate forced-digit decision readout applies 2\\% relative-norm perturbations at the embedding or selected residual layer, alongside matched-norm random directions. These local readouts measure conditional sensitivity.")
     pred=rep["predictions"]["all"]
-    a("The predictor scores weight each retained test frame once. Several frames can come from one structure. The paired behavioral contrasts first average descendants within each independent structure.")
+    a(f"The predictor was fit on {rep['train_structures']} training structures and evaluated on {rep['test_structures']} held-out structures. Each retained test frame receives one vote in its error measure. Lower Brier score means smaller squared probability error. Higher AUROC means better ranking of correct decisions. The paired behavioral contrasts first average descendants within each independent structure.")
     a(f"Across {pred['baseline']['n']} held-out Qwen frames, the text/length baseline had Brier score {fmt(pred['baseline']['brier'],3)} and the augmented predictor {fmt(pred['hidden']['brier'],3)}. Their AUROCs were {fmt(pred['baseline']['auc'])} and {fmt(pred['hidden']['auc'])}.")
     pred_rows=[]
     for src in ("natural","controlled","progressing","fresh","clean"):
