@@ -111,6 +111,49 @@ def native_verify(split,archive,git,seen):
             for v in walk_votes(obj):
                 if v["packet"] not in seen:verify_ballot(archive,v);seen.add(v["packet"])
     return len(sources),len(inputs)
+def verify_sensitivity(archive,git,seen):
+    plan=rd("sensitivity-plan.json");script=ROOT/"scripts/rescue_sensitivity.py"
+    ck(plan["implementation"]==sha(script.read_bytes()) and plan["original_analysis"]==sha((OUT/"analysis-heldout.json.gz").read_bytes()),"Exploratory protocol or prospective outcomes changed")
+    notes,_,sources=selection("heldout");scores=rd("sensitivity-assignments.json.gz")
+    wr=rd("extended-readings.json.gz");ballots=rd("extended-ballots.json.gz")
+    by_id={r["id"]:r for r in scores["extended"]};n_reviews=0;n_ends=0;revs=set()
+    ck(len(by_id)==len(sources) and len(scores["leading"])==len(sources)*len(CFG["worlds"]),"Supplement population")
+    for m in CFG["models"]:
+        native=rd(f"native-heldout-{m}.json.gz");parts=native["parts"]
+        old_reviews=rd(f"reviews-heldout-{m}.json.gz");reviews=rd(f"extended-reviews-{m}.json.gz")
+        old_ends=rd(f"endpoints-heldout-{m}.json.gz");ends=rd(f"extended-ends-{m}.json.gz")
+        expected={k for k in sources if notes[k.removeprefix("planted-")]["model"]==m}
+        ck(set(reviews)=={k+"-"+a for k in expected for a in ("self-check","generic")} and len(ends)==4*len(expected),"Missing equally budgeted extension")
+        for k in expected:
+            for a in ("generic","self-check"):
+                rid=k+"-"+a;v=reviews[rid];meta=v["record"];original=old_reviews[rid]["record"];h=native["histories"][rid]
+                prefix=[t for key in h[:3] for t in parts[key]["ids"]];old_ids=parts[h[3]]["ids"]
+                ck(v["ids"][:len(old_ids)]==old_ids and meta["prefix_sha"]==sha(canonical(prefix)) and meta["seed"]==original["seed"] and meta["device"]=="cuda:0" and meta["device_used_bytes"]<=32_000_000_000,"The review changed its native prompt, seed or original tokens")
+                ck((v["group"]=="review-extended" and meta["cap"]==512) if original["stop"]=="cap" else (v["group"]=="review-heldout" and meta==original),"Extension selection")
+                if archive:
+                    raw=record(archive,v["group"],rid);ck(raw["prefix"]==prefix and raw["tokens"][:len(v["ids"])]==v["ids"] and all(raw[i]==x for i,x in meta.items()),"Native extended review")
+                    if v["group"]=="review-extended":revs.add(raw["parent_source_commit"])
+                n_reviews+=1
+                for ep in ("decision","belief"):
+                    bid=k+"-sensitive-0";uid=bid+"-"+a+"-"+ep;er=ends[uid];r=er["record"];o=old_ends[uid]
+                    ids=prefix+v["ids"]+parts[o["tail"]]["ids"];g=by_id[bid]["arms" if ep=="decision" else "belief"][a]
+                    ck(r["seed"]==o["record"]["seed"] and r["cap"]==o["record"]["cap"] and sha(canonical(ids))==r["prefix_sha"] and r["device"]=="cuda:0" and r["cache_tensors_checked"]>0 and r["device_used_bytes"]<=32_000_000_000,"Changed reveal, allowance or placement")
+                    ck(g["evidence"] in r["final"] and uid in ballots and (ep!="decision" or wr[rid]["native_ok"] or g["quality"]=="unresolved"),"Ungrounded sensitivity score")
+                    if archive:
+                        raw=record(archive,er["group"],uid);ck(raw["prefix"]==ids and all(raw[i]==x for i,x in r.items()),"Native extended endpoint")
+                    n_ends+=1
+    if archive:
+        for blob in (wr,ballots):
+            for v in walk_votes(blob):
+                if v["packet"] not in seen:verify_ballot(archive,v);seen.add(v["packet"])
+        if git:
+            for revision in revs:
+                ck(subprocess.check_output(["git","show",revision+":results/rescue/sensitivity-plan.json"],cwd=git)==(OUT/"sensitivity-plan.json").read_bytes(),"Late extension protocol")
+    if (OUT/"world-audit.json.gz").is_file():
+        ws=rd("world-audit.json.gz")
+        for k,c in ws["cases"].items():
+            for a,d in c["arms"].items():ck(d["score"]["evidence"] in d["answer"],"Matched control case wording")
+    print("Verified the registered token prefixes in",n_reviews,"reviews and",n_ends,"equal-budget sensitive continuations")
 def main():
     p=argparse.ArgumentParser();p.add_argument("--git",type=Path);p.add_argument("--archive",type=Path);p.add_argument("--seal-eligibility",action="store_true");p.add_argument("--index",action="store_true");a=p.parse_args()
     preserved(a.git)
@@ -137,6 +180,7 @@ def main():
     for split in ("pilot","heldout"):
         if (OUT/("analysis-"+split+".json.gz")).is_file():
             n,end=native_verify(split,a.archive,a.git,seen);print("Verified",split,n,"matched sources and",end,"native endpoints")
+    if (OUT/"sensitivity-summary.json.gz").exists():verify_sensitivity(a.archive,a.git,seen)
     if (OUT/"figure-lineage.json").exists():
         for x in rd("figure-lineage.json"):
             ck(x["path"] in (ROOT/"report.tex").read_text(),"Unreferenced figure")

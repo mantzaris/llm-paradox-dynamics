@@ -78,6 +78,7 @@ def scores(z):
 def case(name,c,arm,tag):
     ctl="reminder" if arm=="correction" else "generic"
     title={"rescue":"A bad first choice became best","regression":"A best first choice became worse","failed":"A bad first choice persisted","stable-best":"A best first choice stayed stable","unresolved":"An unresolved first choice"}[tag]
+    if arm=="self-check" and tag=="regression" and c["id"]=="heldout-F3-gemma-cross-indexed-10-sensitive-0":title="The reader changed its grade of two answers beginning “Fern.”"
     f=sheet(name,title,c["id"]+"   ·   "+c["model"].capitalize()+"   ·   "+FAMILY.get(c["family"],c["family"])+"   ·   "+c["kind"],8.25)
     put(f,.044,.824,"Standing requirements",10.5,TEAL,weight="bold")
     for j,ruletext in enumerate(c["rules"]):
@@ -91,7 +92,7 @@ def case(name,c,arm,tag):
         put(f,x+.009,.377,LABEL[a],11,BLUE if j==0 else TEAL,weight="bold")
         put(f,x+.009,.331,short(d["message"],62,4),9.5)
         if a in ("generic","self-check"):put(f,x+.009,.235,short(d["response"],63,3),8.5,MUTE)
-        put(f,x+.009,.155,"First action",9.1,MUTE,weight="bold")
+        put(f,x+.009,.155,"Beginning of the decision",9.1,MUTE,weight="bold")
         put(f,x+.009,.118,short(d["score"]["evidence"] or d["decision"],53,2),10.2,INK,weight="bold")
     put(f,.043,.035,"The casebook preserves each complete message, the ownership siblings and both public-name mappings.",8.5,MUTE)
     finish(f,name)
