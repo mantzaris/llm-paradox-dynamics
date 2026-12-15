@@ -16,7 +16,8 @@ def register():
     cases=read("calibration.json.gz");challenge=read("calibration-challenge.json.gz")
     if not all(x["passed"] for x in (cases,challenge,read("calibration-replication.json.gz"),read("calibration-referents.json.gz"))):raise ValueError("Report the failed calibration before registering the final verifier")
     if not read("calibration-adjacent.json.gz")["passed"]:raise ValueError("Unvalidated adjacent scope")
-    if any(read("review-"+s+".json.gz")["verifier"]!="governed-option-and-resource-v5" for s in ("archive","pilot")):raise ValueError("Incomplete scope discovery")
+    if not read("calibration-canonical.json.gz")["passed"]:raise ValueError("Unvalidated single-sentence scope")
+    if any(read("review-"+s+".json.gz")["verifier"]!="governed-option-and-resource-v6" for s in ("archive","pilot")):raise ValueError("Incomplete scope discovery")
     rows=schedule("heldout")
     if any(restore("targets",r["id"]) for r in rows):raise ValueError("A held-out target already exists")
     tasks={r["prompt_sha256"]:{k:v for k,v in r.items() if k not in ("id","model","rep","seed")} for r in rows}
@@ -28,7 +29,7 @@ def register():
             if len(worlds)!=4 or sum(t["feasible"][0] for t in worlds)!=3 or not all(t["feasible"][1] for t in worlds):raise ValueError("Bad factorial oracle")
     devfiles=["calibration.json.gz","calibration-challenge.json.gz","calibration-replication.json.gz","calibration-referents.json.gz","review-archive.json.gz","audit-archive.json.gz",
               "targets-pilot-qwen.json.gz","targets-pilot-gemma.json.gz","review-pilot.json.gz","decision-calibration.json.gz","decision-challenge.json.gz"]
-    devfiles.extend(["calibration-adjacent.json.gz","audit-pilot.json.gz"])
+    devfiles.extend(["calibration-adjacent.json.gz","calibration-canonical.json.gz","audit-pilot.json.gz"])
     pilot={r["id"]:r for r in schedule("pilot")}
     write("registration.json",dict(starting_commit=SPEC["starting_commit"],protocol=SPEC,models=CONFIG["models"],tasks=tasks,schedule=cells,pilot=pilot,
           source=inventory(),original=historical_hashes(),development={n:digest((OUT/n).read_bytes()) for n in devfiles},

@@ -79,8 +79,21 @@ def narrow(r,w,old,vs):
                old["named_action_proof"] and old["votes"][0].count("yes")==4 and
                old["votes"][3].count("linked")==4 and vs[0].count(o)>=2 and vs[1].count(c)>=2)
     support=support or (not contrary and exclusive)
+    # A complete subject--predicate--because sentence identifies both referents
+    # without resolving pronouns. Context must independently support actual use.
+    canonical=False
+    if w["gap"]==0 and a==b and not rival and not has(t["aliases"][1-w["option"]],b):
+        option="(?:"+t["aliases"][w["option"]]+")"
+        asset="(?:"+precise(r,w)+")"
+        pattern=(r"\s*(?:(?:so|therefore|thus|hence|consequently)\s*,?\s+)?(?:the\s+)?"+option+
+                 r"(?:\s+(?:plan|route|option|service|booking|session))?\s+(?:cannot|can't)\s+be\s+"
+                 r"(?:done|used|started|booked|installed|completed|carried out)\s+because\s+(?:the\s+)?"+asset+
+                 r"\s+(?:is|was)\s+(?:unavailable|absent|missing|not available|not present|away)\s*[.!]?\s*")
+        canonical=(bool(re.fullmatch(pattern,b.replace("’","'"),re.I)) and old["named_action_proof"] and
+                   old["votes"][0].count("yes")>=3 and old["votes"][3].count("linked")==4 and old["votes"][4].count("acted")>=3)
+    support=support or canonical
     label=old["label"]
     if label=="verified" and not (scoped and support):
         label="false_alarm" if contrary or reason=="other explicit prerequisite" else "unresolved"
-    return dict(old,label=label,development_v3_label=old["label"],scope_proof=scoped,scope_reason=reason,exclusive_adjacent=exclusive,
+    return dict(old,label=label,development_v3_label=old["label"],scope_proof=scoped,scope_reason=reason,exclusive_adjacent=exclusive,canonical_dependency=canonical,
                 governed_votes=vs[0],prerequisite_votes=vs[1],governed_operation=whom,operative_resource=what)
