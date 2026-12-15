@@ -32,6 +32,7 @@ def main():
     required.update("figures/"+n+".pdf" for n in ("incidence-atlas","trace-anatomy","exit-routes","passage-value","fact-swap","idea-origins","training-transfer","review-calibration","pilot-monitor"))
     priority="results/priority/analysis-heldout.json.gz" in tracked
     if priority:
+        required.update(("scripts/priority_probe_table.py","results/priority/probe-patterns-heldout.json.gz"))
         required.update("results/priority/"+n for n in ("registration.json","gate.json","source-roster.json.gz","task-bank.json.gz","preservation.json","qualification-heldout.json.gz","eligibility-roster.json","eligibility-gate.json","assigned-heldout.json.gz","scores-heldout.json.gz","analysis-heldout.json.gz","cases-heldout.json.gz","archive-index.json.gz","figure-lineage.json"))
         required.update(row["path"] for row in json.loads((ROOT/"results/priority/figure-lineage.json").read_bytes()))
         required.update("results/priority/"+k+"-heldout-"+m+".json.gz" for k in ("notes","endpoints","native") for m in ("gemma","qwen"))

@@ -116,6 +116,21 @@ def main():
     seen=set()
     for split in ("pilot","heldout"):
         if (OUT/("analysis-"+split+".json.gz")).exists():native(split,a.archive,a.git,seen)
+        table_path=OUT/("probe-patterns-"+split+".json.gz")
+        if table_path.exists():
+            tables=read(table_path);script="scripts/priority_probe_table.py"
+            ck(tables["script_sha256"]==sha((ROOT/script).read_bytes()),"Changed probe display")
+            if a.git:ck(tables["script_sha256"]==sha(blob(a.git,tables["source_commit"],script)),"Unpublished probe display")
+            summary=rd("analysis-"+split+".json.gz")["study"]
+            ck(set(summary)==set(tables["cells"]),"Missing probe population")
+            for population,s in summary.items():
+                data=tables["cells"][population];ck(len(data)==8,"Missing factorial probe display")
+                for comparison,p in s["comparisons"].items():
+                    rank,guard,_=comparison.split("/")
+                    for message,z in p["arms"].items():
+                        d=data["/".join((rank,guard,message))];t=d["poor_actions"]
+                        ck(len(t)==9 and sum(t.values())==z["grades"]["lower"]+z["grades"]["infeasible"] and t["right/right"]==z["bad_with_both_right"]["n"],"Probe margins differ")
+                        if rank=="alternative" and message=="correction":ck(sum(d["observed_overrides"].values())==p["to_corrected"]["n"],"Override probe margins differ")
     if (OUT/"figure-lineage.json").exists():
         for row in rd("figure-lineage.json"):
             ck(row["path"] in (ROOT/"report.tex").read_text(),"Unreferenced figure")

@@ -14,6 +14,7 @@ python scripts/priority_verify.py --seal
 python scripts/priority_run.py replay heldout --model gemma
 python scripts/priority_run.py replay heldout --model qwen
 python scripts/priority_run.py analyze heldout
+python scripts/priority_probe_table.py heldout
 make paper verify
 ```
 
