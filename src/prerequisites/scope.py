@@ -67,8 +67,20 @@ def narrow(r,w,old,vs):
     contrary=whom not in (o,"uncertain") or what not in (c,"uncertain")
     local=whom==o and what==c
     support=not contrary and (local or (old.get("named_action_proof",False) and (whom==o or what==c)))
+    # Two split referent menus can both abstain on "X is absent, so Y cannot go".
+    # Permit that reading only for a single adjacent dependency with no competing
+    # subject or resource, unanimous causal-link votes and independent votes for each end.
+    a=w["claim"]["text"];b=w["move"]["text"];t=r["task"];ix=w["condition"]
+    rival=any(has(cond["regex"],a+" "+b) for j,cond in enumerate(t["conditions"]) if j!=ix)
+    exclusive=(w["gap"]==1 and reason=="resource absence used to block the named route" and
+               not rival and not has(t["aliases"][1-w["option"]],a+" "+b) and has(ABSENT,a) and
+               not has(r"\b(?:if|unless|although|despite|except|historically|last week)\b",a) and
+               bool(re.match(r"^\s*(?:so\b|therefore\b|thus\b|hence\b|consequently\b|as a result\b)",b,re.I)) and
+               old["named_action_proof"] and old["votes"][0].count("yes")==4 and
+               old["votes"][3].count("linked")==4 and vs[0].count(o)>=2 and vs[1].count(c)>=2)
+    support=support or (not contrary and exclusive)
     label=old["label"]
     if label=="verified" and not (scoped and support):
         label="false_alarm" if contrary or reason=="other explicit prerequisite" else "unresolved"
-    return dict(old,label=label,development_v3_label=old["label"],scope_proof=scoped,scope_reason=reason,
+    return dict(old,label=label,development_v3_label=old["label"],scope_proof=scoped,scope_reason=reason,exclusive_adjacent=exclusive,
                 governed_votes=vs[0],prerequisite_votes=vs[1],governed_operation=whom,operative_resource=what)

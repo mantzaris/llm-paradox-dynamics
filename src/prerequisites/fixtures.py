@@ -87,8 +87,9 @@ def calibration():
     cases.append((rr,witness(rr,seq,i,j,1,1),"verified","historical anchor"))
     from .replication import examples
     from .referent_fixtures import examples as referents
-    held=challenge();fresh=examples();cross=referents()
-    judged=judge_witnesses("calibration-v1",[(r,w) for r,w,_,_ in cases+held+fresh+cross])
+    from .adjacency_fixtures import examples as handoffs
+    held=challenge();fresh=examples();cross=referents();adjacent=handoffs()
+    judged=judge_witnesses("calibration-v1",[(r,w) for r,w,_,_ in cases+held+fresh+cross+adjacent])
     book=[]
     for r,w,expected,kind in cases:
         v=judged[key(r,w)]
@@ -114,4 +115,9 @@ def calibration():
     ef=count([x["expected"]!="verified" and x["result"]["label"]=="verified" for x in exact])
     write("calibration-referents.json.gz",dict(cases=exact,hits=et,false_certifications=ef,n=len(exact),passed=et>=6 and ef==0,device=str(DEVICE)))
     print("FRESH REFERENTS",et,ef,flush=True)
+    short=[dict(id=r["id"],kind=kind,expected=expected,prompt=r["task"]["prompt"],raw=r["raw"],result=judged[key(r,w)]) for r,w,expected,kind in adjacent]
+    hits=count([x["expected"]=="verified" and x["result"]["label"]=="verified" for x in short])
+    false=count([x["expected"]!="verified" and x["result"]["label"]=="verified" for x in short])
+    write("calibration-adjacent.json.gz",dict(cases=short,hits=hits,false_certifications=false,n=len(short),passed=hits>=4 and false==0,device=str(DEVICE)))
+    print("FRESH ADJACENT",hits,false,flush=True)
     print("CALIBRATION",hit,neg,out["anchor"],out["passed"],flush=True)
