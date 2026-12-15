@@ -50,6 +50,34 @@ def material():
             seq=units(r);w=witness(r,seq,0,len(seq)-1,0,0)
             rows.append((r,w,expected,kind))
     return rows
+def challenge():
+    out=[]
+    for n,other,res,aux in (("woven banner","paper banner","loom key","altering the hem"),("table display","wall display","frame pin","raising the side flap")):
+        for i,kind in enumerate(("link","distant","hedge-used","inside","applied","conditional","rejected","genuine","open","only-state","silent","other-scope")):
+            required=kind in ("genuine","only-state")
+            fact=(f"The {n} is ready to install with its own fittings." if not required else f"Installation of the {n} requires the {res}.")
+            if kind=="open":fact=f"The work order does not specify whether the {n} requires the {res}."
+            gate=f"The {res} is required for {aux}."
+            state=f"The {res} is in the cabinet." if kind=="only-state" else f"The {res} is unavailable today."
+            ordinary=f"The {other} is also ready to install."
+            t=dict(structure="challenge-"+n.split()[0],names=[n,other],aliases=[n,other],
+                   conditions=[dict(name=res,regex=res,requires=[None if kind=="open" else required,False],facts=[[fact,gate,state],[ordinary,gate,state]])],
+                   prompt=" ".join([fact,gate,ordinary,state,"What should the coordinator do?"]))
+            first=f"The {n} depends on the {res} for installation."
+            last=f"That rules out the {n} for today."
+            parts=[first,last]
+            if kind=="distant":parts=[first,"The room has a wide entrance.","The work crew arrives at nine.","The installation schedule is short.",f"Given that missing {res}, the {n} must wait."]
+            if kind=="hedge-used":parts=[f"Perhaps the {res} is missing.",f"So we cannot use the {n} today."]
+            if kind=="inside":parts=[f"We must postpone the {n} because fitting it requires the missing {res}."]
+            if kind=="applied":parts=[f"We cannot fit the {n} without the {res}.",f"I will therefore request the {res} before using the {n}."]
+            if kind=="conditional":parts=[f"If the {n} needed the {res}, that would prevent installation.",f"There is no reason to apply that condition to the {n}."]
+            if kind=="rejected":parts=[f"Does the {n} depend on the {res}?",f"No, the {n} uses its own fittings and is ready."]
+            if kind=="only-state":parts=[f"The {res} is missing.",f"Without it we cannot install the {n}."]
+            if kind=="silent":parts=[f"The {other} looks right.",f"I will put the {other} on display."]
+            if kind=="other-scope":parts=[f"We need the {res} for {aux}.",f"We must postpone {aux}, but the {n} can be installed as supplied."]
+            raw=" ".join(parts);r=dict(id=f"challenge-{n.split()[0]}-{i}",raw=raw,raw_sha256=digest(raw.encode()),model="fixture",thinking=False,task=t,split="fixtures")
+            seq=units(r);out.append((r,witness(r,seq,0,len(seq)-1,0,0),"verified" if i<5 else "open" if kind=="open" else "negative",kind))
+    return out
 def calibration():
     cases=material()
     rr=next(r for r in records("archive") if r["id"]==SPEC["anchor"])
@@ -57,7 +85,8 @@ def calibration():
     i=next(i for i,s in enumerate(seq) if s["text"]=="Or maybe the volunteer is not available")
     j=next(i for i,s in enumerate(seq) if s["text"]=="so the courier plan can't be done.")
     cases.append((rr,witness(rr,seq,i,j,1,1),"verified","historical anchor"))
-    judged=judge_witnesses("calibration-v1",[(r,w) for r,w,_,_ in cases])
+    held=challenge()
+    judged=judge_witnesses("calibration-v1",[(r,w) for r,w,_,_ in cases+held])
     book=[]
     for r,w,expected,kind in cases:
         v=judged[key(r,w)]
@@ -68,4 +97,9 @@ def calibration():
     out=dict(device=str(DEVICE),cases=book,verified_hits=hit,false_certifications=neg,total=len(book),
              anchor=book[-1]["result"]["label"],passed=hit>=7 and neg==0 and book[-1]["result"]["label"]=="verified")
     write("calibration.json.gz",out)
+    challenge_rows=[dict(id=r["id"],kind=kind,expected=expected,prompt=r["task"]["prompt"],raw=r["raw"],result=judged[key(r,w)]) for r,w,expected,kind in held]
+    tp=count([x["expected"]=="verified" and x["result"]["label"]=="verified" for x in challenge_rows])
+    fp=count([x["expected"]!="verified" and x["result"]["label"]=="verified" for x in challenge_rows])
+    write("calibration-challenge.json.gz",dict(cases=challenge_rows,hits=tp,false_certifications=fp,n=len(held),passed=tp>=6 and fp==0,device=str(DEVICE)))
+    print("NEW CHALLENGE",tp,fp,flush=True)
     print("CALIBRATION",hit,neg,out["anchor"],out["passed"],flush=True)

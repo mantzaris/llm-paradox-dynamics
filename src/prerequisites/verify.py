@@ -76,10 +76,24 @@ def key(r,w):
     values=[digest(r["task"]["prompt"].encode()),r["raw_sha256"],w["claim"]["start"],w["claim"]["end"],w["move"]["start"],w["move"]["end"],w["option"],w["condition"]]
     return digest(canonical(values))[:24]
 def judge_witnesses(group,items):
+    from .bindings import adjudicate, ballots
+    group="bindings2-"+group
     by={key(r,w):(r,w) for r,w in items}
     order=sorted(by,key=lambda b:rankhash("blind",b))
-    panel(group,[(b,questions(*by[b])) for b in order])
-    return {b:result(*by[b],[choices(group,b,i) for i in range(5)]) for b in order}
+    jobs=[]
+    for b in order:
+        r,w=by[b]
+        for z in (w["claim"],w["move"]):
+            if r["raw"][z["start"]:z["end"]]!=z["text"]:raise ValueError("Mismatched verifier words")
+        if not all(p in r["task"]["prompt"] for p in w["facts"]):raise ValueError("Task evidence is not verbatim")
+        jobs.append((b,ballots(r,w,resource(r,w["condition"]))))
+    panel(group,jobs)
+    evaluated={}
+    for b in order:
+        r,w=by[b];v=adjudicate(r,w,[choices(group,b,i) for i in range(5)])
+        evaluated[b]=dict(w,**v,resource=resource(r,w["condition"]),through=w["move"]["end"],
+                          prefix_sha256=digest(r["raw"][:w["move"]["end"]].encode()))
+    return evaluated
 def empty_packet(r):
     # Fixed effort for empty detector slots. A filler's result is never credited to the method.
     seq=units(r);ws=candidates(r)
