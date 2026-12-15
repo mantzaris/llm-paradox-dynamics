@@ -12,6 +12,37 @@ from priority_study.scoring import fixtures,printed
 from first_decision_verify import ck,record,verify_ballot,verify_source,walk_votes
 from priority_preserve import verify as preserved
 def rd(name):return read(OUT/name)
+MODEL_REVISIONS=read(ROOT/"configs/study.json")["models"]
+def verify_decoding(raw,model):
+    temperature,top_p,top_k=(1.0,.95,64) if model=="gemma" else (.7,.8,20)
+    ck(raw["model"]==model and raw["model_revision"]==MODEL_REVISIONS[model]["revision"] and raw["dtype"]=="bfloat16","Changed target checkpoint")
+    ck(raw["sampler"]=="ordinary" and raw["thinking"] is False and raw["sampling"]==dict(do_sample=True,temperature=temperature,top_p=top_p,top_k=top_k),"Changed target sampling")
+def verify_pairs(summary,assigned):
+    for population,study in summary["study"].items():
+        model,kind=population.split("/")
+        rows=[r for r in assigned.values() if r["model"]==model and r["kind"]==kind]
+        ck(len(rows)==study["n"],"Missing matched source")
+        for key,comparison in study["comparisons"].items():
+            rank,guard,_=key.split("/");before=rank+"/"+guard+"/neutral";after=rank+"/"+guard+"/correction"
+            expected={label:set() for label in ("rescue","regression","unchanged","changed-bad","unresolved")}
+            displaced=set()
+            for r in rows:
+                a=r["arms"][before]["decision"];b=r["arms"][after]["decision"]
+                if "unresolved" in (a["grade"],b["grade"]):label="unresolved"
+                elif a["value"]==b["value"]:label="unchanged"
+                elif a["grade"]=="best":label="regression"
+                elif b["grade"]=="best":label="rescue"
+                else:label="changed-bad"
+                expected[label].add(r["id"])
+                if label=="regression" and b["value"]==r["focal"]:displaced.add(r["id"])
+            for label,ids in expected.items():
+                support=comparison["flows"][label]
+                ck(set(support["ids"])==ids and support["n"]==len(ids),"Paired source ledger differs")
+            ck(set(comparison["to_corrected"]["ids"])==displaced,"Unverified displacement")
+        for flag,guard in (("False","neutral"),("True","ranking")):
+            plus=study["comparisons"]["corrected/"+guard+"/paired"]["flows"]["rescue"]
+            minus=study["comparisons"]["alternative/"+guard+"/paired"]["to_corrected"]
+            ck(set(study["behavior"][flag]["crossover"]["ids"])==set(plus["ids"]).intersection(minus["ids"]),"Unverified same-note crossover")
 def blob(repo,commit,p):return subprocess.check_output(["git","show",commit+":"+p],cwd=repo)
 def membership(split):
     q=rd("qualification-"+split+".json.gz");rows={};sources={};verified_accurate=[];audit=[]
@@ -68,10 +99,22 @@ def native(split,archive,git,seen):
                             ck(s==dict(parsed,grade=grade,stop=r["stop"])==assigned[k]["arms"][ak][ep],"First printed action or sibling grade changed")
                             if archive:
                                 raw=record(archive,"endpoints-"+split,uid)
+                                verify_decoding(raw,m)
                                 ck(raw["prefix"]==ids and all(raw[z]==v for z,v in r.items()),"Archived native response")
                                 if split=="heldout":origins[raw["parent_source_commit"]]="eligibility-gate.json";snapshots.add(raw["source_hash"])
         ck(len(ends)==sum(n["model"]==m for n in sources.values())*24,"Incomplete model acquisition")
     ck(set(scores)==set(checked) and len(scores)==summ["endpoints"]==24*len(sources) and len(assigned)==summ["sources"]==len(sources),"Incomplete factorial")
+    verify_pairs(summ,assigned)
+    expected_cases={}
+    for population,s in summ["study"].items():
+        b=s["behavior"]["False"];v=s["comparisons"]
+        groups={"crossover":b["crossover"],"stable":b["stable"],
+                "rescue":v["corrected/neutral/paired"]["flows"]["rescue"],
+                "harm":v["alternative/neutral/paired"]["flows"]["regression"],
+                "prevented":s["protection"]["harms"]["guarded_best"]}
+        for tag,group in groups.items():
+            if group["ids"]:expected_cases[population+"/"+tag]=min(group["ids"])
+    ck({tag:c["id"] for tag,c in casebook.items()}==expected_cases,"Changed prospective case selection")
     for c in casebook.values():
         ck(c["note"]==expected[c["id"]][2],"Selected original note")
         for a in c["arms"].values():
@@ -79,6 +122,7 @@ def native(split,archive,git,seen):
     if archive:
         for k,n in notes.items():
             raw=record(archive,"notes-"+split,k);ck(all(raw[t]==val for t,val in n["record"].items()),"Native acquisition changed")
+            verify_decoding(raw,n["model"])
             if split=="heldout":origins[raw["parent_source_commit"]]="gate.json";snapshots.add(raw["source_hash"])
         for item in (q,rd("validation.json.gz")):
             for packet in walk_votes(item):
