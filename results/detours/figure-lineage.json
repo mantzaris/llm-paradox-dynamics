@@ -1,0 +1,92 @@
+[
+  {
+    "figure": "figures/detours/calibration.pdf",
+    "inputs": {
+      "historical-development-d2.json.gz": "2e58845f85be5d993abe86207735b6a4dc6be20709c90a0dc75eced6b74b7130",
+      "outcome-challenge-v2.json": "1a22c7d6e184e8089a507debe39a5d3b2333650f96b6bfa285423c1be837cb7a",
+      "validation-notices-d2.json.gz": "6335a66a6bf8f0000ec35efe05c51e7edf98c8b6862b459d3e1ed48bd7fc902b",
+      "validation-notices-d3.json.gz": "68c679b3db00a47d8eacc4c573a52ef585b6fd0d844909295aa7da34aaca85a7",
+      "validation-replication-d3.json.gz": "e76766b5d93d2503c8d1271ed27188c02b84710143b8b860ae72e4cb1f8f7d4d"
+    }
+  },
+  {
+    "figure": "figures/detours/native-effort.pdf",
+    "inputs": {
+      "native-effort-gemma.json": "1796185a59a684fd8c7ac1a28c821ff46f41dc3936ec85a4dee372c870b242b6",
+      "native-effort-qwen.json": "d828c17966a6f975f122b807ca794effc8ce3c323cbf910589a3e6ac54946946"
+    }
+  },
+  {
+    "figure": "figures/detours/incidence.pdf",
+    "inputs": {
+      "summary.json": "02bbab4f9da3208049b80d9cec5454b92cba962eeebc3ac53e39a2c3e5630630"
+    }
+  },
+  {
+    "figure": "figures/detours/interventions.pdf",
+    "inputs": {
+      "summary.json": "02bbab4f9da3208049b80d9cec5454b92cba962eeebc3ac53e39a2c3e5630630"
+    }
+  },
+  {
+    "figure": "figures/detours/idea-origins.pdf",
+    "inputs": {
+      "supplement-summary.json": "fbde85b6cef866c74ed4fe612f5ef6dbb140e2d48a1e7ebf5276184f3ce494c3"
+    }
+  },
+  {
+    "figure": "figures/detours/productive-development.pdf",
+    "inputs": {
+      "branch-pilot.json.gz": "bb5fdd6a8965e8f02261fce9f6e14b581fcf0f10921b81459b9be1175fcf9d3a",
+      "illustration-sources.json": "863879bc082d503256a3ea5368beb0edcfec34ed3a2cefaaea9e0da9eebd661e",
+      "text-audit-summary.json": "02245dd438cc982015bb51521d356eb124bafa3490b5e02b17eedc8e4fbe462f"
+    }
+  },
+  {
+    "figure": "figures/detours/named-actions.pdf",
+    "inputs": {
+      "illustration-sources.json": "863879bc082d503256a3ea5368beb0edcfec34ed3a2cefaaea9e0da9eebd661e",
+      "named-action-summary.json": "f0d645caab3d9d5416f579d32d2bb31e34c27673f04b22e34b4668a07e24c39a",
+      "summary.json": "02bbab4f9da3208049b80d9cec5454b92cba962eeebc3ac53e39a2c3e5630630"
+    }
+  },
+  {
+    "figure": "figures/detours/case-productive-revisit.pdf",
+    "inputs": {
+      "case-index.json": "7d9a97483430b6e67a89c7f2d86ad2a6f6260ad1b2e4cf3e5e28e76c67d1a2d8",
+      "corroboration.json.gz": "c0bbb40931edc93f3aa12cd42f3d73c1bcd92cc2f96ef07c034b43ab28b93262",
+      "final-decisions.json.gz": "f27240dc7103ba89072e0d1460b3bbb4aee51e436bb598d595cb88b69249971e",
+      "illustration-sources.json": "863879bc082d503256a3ea5368beb0edcfec34ed3a2cefaaea9e0da9eebd661e",
+      "named-action-evidence.json.gz": "4e047c0230df477e5eba79984f7994bd37134af26758ac99cc04c4ba2c873409",
+      "selected-cases.json.gz": "de64e5ec63f79fc9c33d354c841012a326e70f04cda762f772a523014a038cc1",
+      "summary.json": "02bbab4f9da3208049b80d9cec5454b92cba962eeebc3ac53e39a2c3e5630630",
+      "text-audit.json.gz": "d163fb7d109bebbfa3c746cfe7e48d52932dbe426bf31aa8bf36884b1fa4a2ca"
+    }
+  },
+  {
+    "figure": "figures/detours/case-self-correction.pdf",
+    "inputs": {
+      "case-index.json": "7d9a97483430b6e67a89c7f2d86ad2a6f6260ad1b2e4cf3e5e28e76c67d1a2d8",
+      "corroboration.json.gz": "c0bbb40931edc93f3aa12cd42f3d73c1bcd92cc2f96ef07c034b43ab28b93262",
+      "final-decisions.json.gz": "f27240dc7103ba89072e0d1460b3bbb4aee51e436bb598d595cb88b69249971e",
+      "illustration-sources.json": "863879bc082d503256a3ea5368beb0edcfec34ed3a2cefaaea9e0da9eebd661e",
+      "named-action-evidence.json.gz": "4e047c0230df477e5eba79984f7994bd37134af26758ac99cc04c4ba2c873409",
+      "selected-cases.json.gz": "de64e5ec63f79fc9c33d354c841012a326e70f04cda762f772a523014a038cc1",
+      "summary.json": "02bbab4f9da3208049b80d9cec5454b92cba962eeebc3ac53e39a2c3e5630630",
+      "text-audit-summary.json": "02245dd438cc982015bb51521d356eb124bafa3490b5e02b17eedc8e4fbe462f"
+    }
+  },
+  {
+    "figure": "figures/detours/case-corroborated-productive.pdf",
+    "inputs": {
+      "case-index.json": "7d9a97483430b6e67a89c7f2d86ad2a6f6260ad1b2e4cf3e5e28e76c67d1a2d8",
+      "corroborated-case.json.gz": "7bb0e44000e6bf7e5ff99dd4e71b0ea4dde8e00f1d9ac7f74387f9136165fb89",
+      "corroboration.json.gz": "c0bbb40931edc93f3aa12cd42f3d73c1bcd92cc2f96ef07c034b43ab28b93262",
+      "final-decisions.json.gz": "f27240dc7103ba89072e0d1460b3bbb4aee51e436bb598d595cb88b69249971e",
+      "illustration-sources.json": "863879bc082d503256a3ea5368beb0edcfec34ed3a2cefaaea9e0da9eebd661e",
+      "named-action-evidence.json.gz": "4e047c0230df477e5eba79984f7994bd37134af26758ac99cc04c4ba2c873409",
+      "summary.json": "02bbab4f9da3208049b80d9cec5454b92cba962eeebc3ac53e39a2c3e5630630",
+      "text-audit.json.gz": "d163fb7d109bebbfa3c746cfe7e48d52932dbe426bf31aa8bf36884b1fa4a2ca"
+    }
+  }
+]

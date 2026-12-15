@@ -1,0 +1,4446 @@
+{
+  "archive": {
+    "bytes": 13631954,
+    "files": 5564
+  },
+  "branches": {
+    "concordance": {
+      "detour": {
+        "all_valid": 6,
+        "draws": 8,
+        "same_valid_route": 6
+      },
+      "productive": {
+        "all_valid": 19,
+        "draws": 24,
+        "same_valid_route": 19
+      }
+    },
+    "effects": [
+      {
+        "bounds": [
+          -0.3333333333333333,
+          0.16666666666666666
+        ],
+        "by_structure": {
+          "H1": [
+            -0.5,
+            -1.0,
+            0.5
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          -0.5,
+          0.0
+        ],
+        "comparison": "intact-neutral",
+        "endpoint": "validity",
+        "estimate": -0.16666666666666666,
+        "model": "all",
+        "n": 8,
+        "population": "detour",
+        "structures": 3
+      },
+      {
+        "bounds": [
+          0.41666666666666663,
+          0.41666666666666663
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "H4": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        },
+        "ci": [
+          0.0,
+          1.0
+        ],
+        "comparison": "intact-neutral",
+        "endpoint": "fact",
+        "estimate": 0.41666666666666663,
+        "model": "all",
+        "n": 8,
+        "population": "detour",
+        "structures": 3
+      },
+      {
+        "bounds": [
+          0.08333333333333333,
+          0.08333333333333333
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        },
+        "ci": [
+          0.0,
+          0.25
+        ],
+        "comparison": "intact-neutral",
+        "endpoint": "idea",
+        "estimate": 0.08333333333333333,
+        "model": "all",
+        "n": 8,
+        "population": "detour",
+        "structures": 3
+      },
+      {
+        "bounds": [
+          -0.16666666666666666,
+          0.3333333333333333
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            -0.5,
+            1.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "comparison": "intact-fresh",
+        "endpoint": "validity",
+        "estimate": 0.0,
+        "model": "all",
+        "n": 8,
+        "population": "detour",
+        "structures": 3
+      },
+      {
+        "bounds": [
+          0.25,
+          0.25
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "H4": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        },
+        "ci": [
+          0.0,
+          0.5
+        ],
+        "comparison": "intact-fresh",
+        "endpoint": "fact",
+        "estimate": 0.25,
+        "model": "all",
+        "n": 8,
+        "population": "detour",
+        "structures": 3
+      },
+      {
+        "bounds": [
+          0.08333333333333333,
+          0.08333333333333333
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        },
+        "ci": [
+          0.0,
+          0.25
+        ],
+        "comparison": "intact-fresh",
+        "endpoint": "idea",
+        "estimate": 0.08333333333333333,
+        "model": "all",
+        "n": 8,
+        "population": "detour",
+        "structures": 3
+      },
+      {
+        "bounds": [
+          -0.3333333333333333,
+          0.16666666666666666
+        ],
+        "by_structure": {
+          "H1": [
+            -0.5,
+            -1.0,
+            0.5
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          -0.5,
+          0.0
+        ],
+        "comparison": "intact-neutral",
+        "endpoint": "validity",
+        "estimate": -0.16666666666666666,
+        "model": "qwen",
+        "n": 8,
+        "population": "detour",
+        "structures": 3
+      },
+      {
+        "bounds": [
+          0.41666666666666663,
+          0.41666666666666663
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "H4": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        },
+        "ci": [
+          0.0,
+          1.0
+        ],
+        "comparison": "intact-neutral",
+        "endpoint": "fact",
+        "estimate": 0.41666666666666663,
+        "model": "qwen",
+        "n": 8,
+        "population": "detour",
+        "structures": 3
+      },
+      {
+        "bounds": [
+          0.08333333333333333,
+          0.08333333333333333
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        },
+        "ci": [
+          0.0,
+          0.25
+        ],
+        "comparison": "intact-neutral",
+        "endpoint": "idea",
+        "estimate": 0.08333333333333333,
+        "model": "qwen",
+        "n": 8,
+        "population": "detour",
+        "structures": 3
+      },
+      {
+        "bounds": [
+          -0.16666666666666666,
+          0.3333333333333333
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            -0.5,
+            1.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "comparison": "intact-fresh",
+        "endpoint": "validity",
+        "estimate": 0.0,
+        "model": "qwen",
+        "n": 8,
+        "population": "detour",
+        "structures": 3
+      },
+      {
+        "bounds": [
+          0.25,
+          0.25
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "H4": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        },
+        "ci": [
+          0.0,
+          0.5
+        ],
+        "comparison": "intact-fresh",
+        "endpoint": "fact",
+        "estimate": 0.25,
+        "model": "qwen",
+        "n": 8,
+        "population": "detour",
+        "structures": 3
+      },
+      {
+        "bounds": [
+          0.08333333333333333,
+          0.08333333333333333
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        },
+        "ci": [
+          0.0,
+          0.25
+        ],
+        "comparison": "intact-fresh",
+        "endpoint": "idea",
+        "estimate": 0.08333333333333333,
+        "model": "qwen",
+        "n": 8,
+        "population": "detour",
+        "structures": 3
+      },
+      {
+        "bounds": null,
+        "by_structure": {},
+        "ci": null,
+        "comparison": "intact-neutral",
+        "endpoint": "validity",
+        "estimate": null,
+        "model": "gemma",
+        "n": 0,
+        "population": "detour",
+        "structures": 0
+      },
+      {
+        "bounds": null,
+        "by_structure": {},
+        "ci": null,
+        "comparison": "intact-neutral",
+        "endpoint": "fact",
+        "estimate": null,
+        "model": "gemma",
+        "n": 0,
+        "population": "detour",
+        "structures": 0
+      },
+      {
+        "bounds": null,
+        "by_structure": {},
+        "ci": null,
+        "comparison": "intact-neutral",
+        "endpoint": "idea",
+        "estimate": null,
+        "model": "gemma",
+        "n": 0,
+        "population": "detour",
+        "structures": 0
+      },
+      {
+        "bounds": null,
+        "by_structure": {},
+        "ci": null,
+        "comparison": "intact-fresh",
+        "endpoint": "validity",
+        "estimate": null,
+        "model": "gemma",
+        "n": 0,
+        "population": "detour",
+        "structures": 0
+      },
+      {
+        "bounds": null,
+        "by_structure": {},
+        "ci": null,
+        "comparison": "intact-fresh",
+        "endpoint": "fact",
+        "estimate": null,
+        "model": "gemma",
+        "n": 0,
+        "population": "detour",
+        "structures": 0
+      },
+      {
+        "bounds": null,
+        "by_structure": {},
+        "ci": null,
+        "comparison": "intact-fresh",
+        "endpoint": "idea",
+        "estimate": null,
+        "model": "gemma",
+        "n": 0,
+        "population": "detour",
+        "structures": 0
+      },
+      {
+        "bounds": [
+          -0.16666666666666666,
+          0.125
+        ],
+        "by_structure": {
+          "H1": [
+            -0.25,
+            -0.25,
+            0.0
+          ],
+          "H2": [
+            -0.25,
+            -0.25,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            -0.5,
+            0.5
+          ],
+          "H5": [
+            0.25,
+            0.0,
+            0.25
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          -0.16666666666666666,
+          0.08333333333333333
+        ],
+        "comparison": "intact-neutral",
+        "endpoint": "validity",
+        "estimate": -0.041666666666666664,
+        "model": "all",
+        "n": 24,
+        "population": "productive",
+        "structures": 6
+      },
+      {
+        "bounds": [
+          0.041666666666666664,
+          0.041666666666666664
+        ],
+        "by_structure": {
+          "H1": [
+            -0.25,
+            -0.25,
+            -0.25
+          ],
+          "H2": [
+            0.25,
+            0.25,
+            0.25
+          ],
+          "H3": [
+            0.25,
+            0.25,
+            0.25
+          ],
+          "H4": [
+            0.25,
+            0.25,
+            0.25
+          ],
+          "H5": [
+            -0.25,
+            -0.25,
+            -0.25
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          -0.125,
+          0.20833333333333331
+        ],
+        "comparison": "intact-neutral",
+        "endpoint": "fact",
+        "estimate": 0.041666666666666664,
+        "model": "all",
+        "n": 24,
+        "population": "productive",
+        "structures": 6
+      },
+      {
+        "bounds": [
+          0.08333333333333333,
+          0.08333333333333333
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H3": [
+            0.25,
+            0.25,
+            0.25
+          ],
+          "H4": [
+            0.25,
+            0.25,
+            0.25
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          0.0,
+          0.16666666666666666
+        ],
+        "comparison": "intact-neutral",
+        "endpoint": "idea",
+        "estimate": 0.08333333333333333,
+        "model": "all",
+        "n": 24,
+        "population": "productive",
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.16666666666666666,
+          0.08333333333333333
+        ],
+        "by_structure": {
+          "H1": [
+            -0.25,
+            -0.25,
+            0.0
+          ],
+          "H2": [
+            -0.25,
+            -0.25,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            -0.25,
+            -0.5,
+            0.25
+          ],
+          "H5": [
+            0.25,
+            0.0,
+            0.25
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          -0.20833333333333331,
+          0.08333333333333333
+        ],
+        "comparison": "intact-fresh",
+        "endpoint": "validity",
+        "estimate": -0.08333333333333333,
+        "model": "all",
+        "n": 24,
+        "population": "productive",
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.20833333333333331,
+          -0.20833333333333331
+        ],
+        "by_structure": {
+          "H1": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H5": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "H6": [
+            -0.25,
+            -0.25,
+            -0.25
+          ]
+        },
+        "ci": [
+          -0.375,
+          -0.041666666666666664
+        ],
+        "comparison": "intact-fresh",
+        "endpoint": "fact",
+        "estimate": -0.20833333333333331,
+        "model": "all",
+        "n": 24,
+        "population": "productive",
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.125,
+          -0.125
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            -0.75,
+            -0.75,
+            -0.75
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.25,
+            0.25,
+            0.25
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            -0.25,
+            -0.25,
+            -0.25
+          ]
+        },
+        "ci": [
+          -0.41666666666666663,
+          0.08333333333333333
+        ],
+        "comparison": "intact-fresh",
+        "endpoint": "idea",
+        "estimate": -0.125,
+        "model": "all",
+        "n": 24,
+        "population": "productive",
+        "structures": 6
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "comparison": "intact-neutral",
+        "endpoint": "validity",
+        "estimate": 0.0,
+        "model": "qwen",
+        "n": 12,
+        "population": "productive",
+        "structures": 6
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_structure": {
+          "H1": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "H2": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          -0.25,
+          0.25
+        ],
+        "comparison": "intact-neutral",
+        "endpoint": "fact",
+        "estimate": 0.0,
+        "model": "qwen",
+        "n": 12,
+        "population": "productive",
+        "structures": 6
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "comparison": "intact-neutral",
+        "endpoint": "idea",
+        "estimate": 0.0,
+        "model": "qwen",
+        "n": 12,
+        "population": "productive",
+        "structures": 6
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "comparison": "intact-fresh",
+        "endpoint": "validity",
+        "estimate": 0.0,
+        "model": "qwen",
+        "n": 12,
+        "population": "productive",
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.3333333333333333,
+          -0.3333333333333333
+        ],
+        "by_structure": {
+          "H1": [
+            -1.0,
+            -1.0,
+            -1.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H5": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "H6": [
+            -0.5,
+            -0.5,
+            -0.5
+          ]
+        },
+        "ci": [
+          -0.6666666666666666,
+          -0.08333333333333333
+        ],
+        "comparison": "intact-fresh",
+        "endpoint": "fact",
+        "estimate": -0.3333333333333333,
+        "model": "qwen",
+        "n": 12,
+        "population": "productive",
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.25,
+          -0.25
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            -1.0,
+            -1.0,
+            -1.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            -0.5,
+            -0.5,
+            -0.5
+          ]
+        },
+        "ci": [
+          -0.5833333333333333,
+          0.0
+        ],
+        "comparison": "intact-fresh",
+        "endpoint": "idea",
+        "estimate": -0.25,
+        "model": "qwen",
+        "n": 12,
+        "population": "productive",
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.3333333333333333,
+          0.25
+        ],
+        "by_structure": {
+          "H1": [
+            -0.5,
+            -0.5,
+            0.0
+          ],
+          "H2": [
+            -0.5,
+            -0.5,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            -1.0,
+            1.0
+          ],
+          "H5": [
+            0.5,
+            0.0,
+            0.5
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          -0.3333333333333333,
+          0.16666666666666666
+        ],
+        "comparison": "intact-neutral",
+        "endpoint": "validity",
+        "estimate": -0.08333333333333333,
+        "model": "gemma",
+        "n": 12,
+        "population": "productive",
+        "structures": 6
+      },
+      {
+        "bounds": [
+          0.08333333333333333,
+          0.08333333333333333
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H3": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "H4": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "H5": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          -0.16666666666666666,
+          0.3333333333333333
+        ],
+        "comparison": "intact-neutral",
+        "endpoint": "fact",
+        "estimate": 0.08333333333333333,
+        "model": "gemma",
+        "n": 12,
+        "population": "productive",
+        "structures": 6
+      },
+      {
+        "bounds": [
+          0.16666666666666666,
+          0.16666666666666666
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H3": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "H4": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          0.0,
+          0.3333333333333333
+        ],
+        "comparison": "intact-neutral",
+        "endpoint": "idea",
+        "estimate": 0.16666666666666666,
+        "model": "gemma",
+        "n": 12,
+        "population": "productive",
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.3333333333333333,
+          0.16666666666666666
+        ],
+        "by_structure": {
+          "H1": [
+            -0.5,
+            -0.5,
+            0.0
+          ],
+          "H2": [
+            -0.5,
+            -0.5,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            -0.5,
+            -1.0,
+            0.5
+          ],
+          "H5": [
+            0.5,
+            0.0,
+            0.5
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          -0.41666666666666663,
+          0.16666666666666666
+        ],
+        "comparison": "intact-fresh",
+        "endpoint": "validity",
+        "estimate": -0.16666666666666666,
+        "model": "gemma",
+        "n": 12,
+        "population": "productive",
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.08333333333333333,
+          -0.08333333333333333
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H5": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          -0.25,
+          0.0
+        ],
+        "comparison": "intact-fresh",
+        "endpoint": "fact",
+        "estimate": -0.08333333333333333,
+        "model": "gemma",
+        "n": 12,
+        "population": "productive",
+        "structures": 6
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          -0.25,
+          0.25
+        ],
+        "comparison": "intact-fresh",
+        "endpoint": "idea",
+        "estimate": 0.0,
+        "model": "gemma",
+        "n": 12,
+        "population": "productive",
+        "structures": 6
+      }
+    ],
+    "panels": [
+      {
+        "arm": "intact",
+        "cap": 7,
+        "curve": [
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 0,
+            "token": 0
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 0,
+            "token": 16
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 0,
+            "token": 32
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 6,
+            "token": 64
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 8,
+            "token": 128
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 8,
+            "token": 256
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 8,
+            "token": 512
+          }
+        ],
+        "fact": 5,
+        "idea": 1,
+        "idea_origins": {
+          "answer": 0,
+          "prefix": 0,
+          "task": 1,
+          "uncertain": 0,
+          "work": 0
+        },
+        "invalid": 0,
+        "matched_fresh": {
+          "absent": 1,
+          "answer": 0,
+          "prelude": 0,
+          "uncertain": 0
+        },
+        "matched_neutral": {
+          "absent": 1,
+          "answer": 0,
+          "uncertain": 0
+        },
+        "median_answer": 256.0,
+        "median_moves": 2.0,
+        "median_recovery": 46.0,
+        "model": "all",
+        "n": 8,
+        "open_ideas": 0,
+        "population": "detour",
+        "recovered": 8,
+        "structures": 3,
+        "unresolved": 2,
+        "valid": 6
+      },
+      {
+        "arm": "neutral",
+        "cap": 7,
+        "curve": [
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 0,
+            "token": 0
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 0,
+            "token": 16
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 0,
+            "token": 32
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 3,
+            "token": 64
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 8,
+            "token": 128
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 8,
+            "token": 256
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 8,
+            "token": 512
+          }
+        ],
+        "fact": 2,
+        "idea": 0,
+        "idea_origins": {
+          "answer": 0,
+          "prefix": 0,
+          "task": 0,
+          "uncertain": 0,
+          "work": 0
+        },
+        "invalid": 0,
+        "matched_fresh": {
+          "absent": 0,
+          "answer": 0,
+          "prelude": 0,
+          "uncertain": 0
+        },
+        "matched_neutral": {
+          "absent": 0,
+          "answer": 0,
+          "uncertain": 0
+        },
+        "median_answer": 256.0,
+        "median_moves": 9.0,
+        "median_recovery": 81.0,
+        "model": "all",
+        "n": 8,
+        "open_ideas": 0,
+        "population": "detour",
+        "recovered": 8,
+        "structures": 3,
+        "unresolved": 1,
+        "valid": 7
+      },
+      {
+        "arm": "fresh",
+        "cap": 6,
+        "curve": [
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 0,
+            "token": 0
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 0,
+            "token": 16
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 2,
+            "token": 32
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 6,
+            "token": 64
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 8,
+            "token": 128
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 8,
+            "token": 256
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 8,
+            "token": 512
+          }
+        ],
+        "fact": 3,
+        "idea": 0,
+        "idea_origins": {
+          "answer": 0,
+          "prefix": 0,
+          "task": 0,
+          "uncertain": 0,
+          "work": 0
+        },
+        "invalid": 1,
+        "matched_fresh": {
+          "absent": 0,
+          "answer": 0,
+          "prelude": 0,
+          "uncertain": 0
+        },
+        "matched_neutral": {
+          "absent": 0,
+          "answer": 0,
+          "uncertain": 0
+        },
+        "median_answer": 256.0,
+        "median_moves": 3.0,
+        "median_recovery": 42.0,
+        "model": "all",
+        "n": 8,
+        "open_ideas": 0,
+        "population": "detour",
+        "recovered": 8,
+        "structures": 3,
+        "unresolved": 1,
+        "valid": 6
+      },
+      {
+        "arm": "intact",
+        "cap": 7,
+        "curve": [
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 0,
+            "token": 0
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 0,
+            "token": 16
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 0,
+            "token": 32
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 6,
+            "token": 64
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 8,
+            "token": 128
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 8,
+            "token": 256
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 8,
+            "token": 512
+          }
+        ],
+        "fact": 5,
+        "idea": 1,
+        "idea_origins": {
+          "answer": 0,
+          "prefix": 0,
+          "task": 1,
+          "uncertain": 0,
+          "work": 0
+        },
+        "invalid": 0,
+        "matched_fresh": {
+          "absent": 1,
+          "answer": 0,
+          "prelude": 0,
+          "uncertain": 0
+        },
+        "matched_neutral": {
+          "absent": 1,
+          "answer": 0,
+          "uncertain": 0
+        },
+        "median_answer": 256.0,
+        "median_moves": 2.0,
+        "median_recovery": 46.0,
+        "model": "qwen",
+        "n": 8,
+        "open_ideas": 0,
+        "population": "detour",
+        "recovered": 8,
+        "structures": 3,
+        "unresolved": 2,
+        "valid": 6
+      },
+      {
+        "arm": "neutral",
+        "cap": 7,
+        "curve": [
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 0,
+            "token": 0
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 0,
+            "token": 16
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 0,
+            "token": 32
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 3,
+            "token": 64
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 8,
+            "token": 128
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 8,
+            "token": 256
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 8,
+            "token": 512
+          }
+        ],
+        "fact": 2,
+        "idea": 0,
+        "idea_origins": {
+          "answer": 0,
+          "prefix": 0,
+          "task": 0,
+          "uncertain": 0,
+          "work": 0
+        },
+        "invalid": 0,
+        "matched_fresh": {
+          "absent": 0,
+          "answer": 0,
+          "prelude": 0,
+          "uncertain": 0
+        },
+        "matched_neutral": {
+          "absent": 0,
+          "answer": 0,
+          "uncertain": 0
+        },
+        "median_answer": 256.0,
+        "median_moves": 9.0,
+        "median_recovery": 81.0,
+        "model": "qwen",
+        "n": 8,
+        "open_ideas": 0,
+        "population": "detour",
+        "recovered": 8,
+        "structures": 3,
+        "unresolved": 1,
+        "valid": 7
+      },
+      {
+        "arm": "fresh",
+        "cap": 6,
+        "curve": [
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 0,
+            "token": 0
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 0,
+            "token": 16
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 2,
+            "token": 32
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 6,
+            "token": 64
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 8,
+            "token": 128
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 8,
+            "recovered": 8,
+            "token": 256
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 8,
+            "token": 512
+          }
+        ],
+        "fact": 3,
+        "idea": 0,
+        "idea_origins": {
+          "answer": 0,
+          "prefix": 0,
+          "task": 0,
+          "uncertain": 0,
+          "work": 0
+        },
+        "invalid": 1,
+        "matched_fresh": {
+          "absent": 0,
+          "answer": 0,
+          "prelude": 0,
+          "uncertain": 0
+        },
+        "matched_neutral": {
+          "absent": 0,
+          "answer": 0,
+          "uncertain": 0
+        },
+        "median_answer": 256.0,
+        "median_moves": 3.0,
+        "median_recovery": 42.0,
+        "model": "qwen",
+        "n": 8,
+        "open_ideas": 0,
+        "population": "detour",
+        "recovered": 8,
+        "structures": 3,
+        "unresolved": 1,
+        "valid": 6
+      },
+      {
+        "arm": "intact",
+        "cap": 0,
+        "curve": [
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 0,
+            "token": 0
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 0,
+            "token": 16
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 0,
+            "token": 32
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 0,
+            "token": 64
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 0,
+            "token": 128
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 0,
+            "token": 256
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 0,
+            "token": 512
+          }
+        ],
+        "fact": 0,
+        "idea": 0,
+        "idea_origins": {
+          "answer": 0,
+          "prefix": 0,
+          "task": 0,
+          "uncertain": 0,
+          "work": 0
+        },
+        "invalid": 0,
+        "matched_fresh": {
+          "absent": 0,
+          "answer": 0,
+          "prelude": 0,
+          "uncertain": 0
+        },
+        "matched_neutral": {
+          "absent": 0,
+          "answer": 0,
+          "uncertain": 0
+        },
+        "median_answer": null,
+        "median_moves": null,
+        "median_recovery": null,
+        "model": "gemma",
+        "n": 0,
+        "open_ideas": 0,
+        "population": "detour",
+        "recovered": 0,
+        "structures": 0,
+        "unresolved": 0,
+        "valid": 0
+      },
+      {
+        "arm": "neutral",
+        "cap": 0,
+        "curve": [
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 0,
+            "token": 0
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 0,
+            "token": 16
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 0,
+            "token": 32
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 0,
+            "token": 64
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 0,
+            "token": 128
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 0,
+            "token": 256
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 0,
+            "token": 512
+          }
+        ],
+        "fact": 0,
+        "idea": 0,
+        "idea_origins": {
+          "answer": 0,
+          "prefix": 0,
+          "task": 0,
+          "uncertain": 0,
+          "work": 0
+        },
+        "invalid": 0,
+        "matched_fresh": {
+          "absent": 0,
+          "answer": 0,
+          "prelude": 0,
+          "uncertain": 0
+        },
+        "matched_neutral": {
+          "absent": 0,
+          "answer": 0,
+          "uncertain": 0
+        },
+        "median_answer": null,
+        "median_moves": null,
+        "median_recovery": null,
+        "model": "gemma",
+        "n": 0,
+        "open_ideas": 0,
+        "population": "detour",
+        "recovered": 0,
+        "structures": 0,
+        "unresolved": 0,
+        "valid": 0
+      },
+      {
+        "arm": "fresh",
+        "cap": 0,
+        "curve": [
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 0,
+            "token": 0
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 0,
+            "token": 16
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 0,
+            "token": 32
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 0,
+            "token": 64
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 0,
+            "token": 128
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 0,
+            "token": 256
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 0,
+            "token": 512
+          }
+        ],
+        "fact": 0,
+        "idea": 0,
+        "idea_origins": {
+          "answer": 0,
+          "prefix": 0,
+          "task": 0,
+          "uncertain": 0,
+          "work": 0
+        },
+        "invalid": 0,
+        "matched_fresh": {
+          "absent": 0,
+          "answer": 0,
+          "prelude": 0,
+          "uncertain": 0
+        },
+        "matched_neutral": {
+          "absent": 0,
+          "answer": 0,
+          "uncertain": 0
+        },
+        "median_answer": null,
+        "median_moves": null,
+        "median_recovery": null,
+        "model": "gemma",
+        "n": 0,
+        "open_ideas": 0,
+        "population": "detour",
+        "recovered": 0,
+        "structures": 0,
+        "unresolved": 0,
+        "valid": 0
+      },
+      {
+        "arm": "intact",
+        "cap": 21,
+        "curve": [
+          {
+            "censored_without_recovery": 0,
+            "observed": 24,
+            "recovered": 0,
+            "token": 0
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 24,
+            "recovered": 6,
+            "token": 16
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 24,
+            "recovered": 12,
+            "token": 32
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 24,
+            "recovered": 20,
+            "token": 64
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 24,
+            "recovered": 24,
+            "token": 128
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 24,
+            "recovered": 24,
+            "token": 256
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 24,
+            "token": 512
+          }
+        ],
+        "fact": 12,
+        "idea": 5,
+        "idea_origins": {
+          "answer": 2,
+          "prefix": 0,
+          "task": 5,
+          "uncertain": 0,
+          "work": 0
+        },
+        "invalid": 0,
+        "matched_fresh": {
+          "absent": 3,
+          "answer": 4,
+          "prelude": 0,
+          "uncertain": 0
+        },
+        "matched_neutral": {
+          "absent": 5,
+          "answer": 2,
+          "uncertain": 0
+        },
+        "median_answer": 256.0,
+        "median_moves": 1.5,
+        "median_recovery": 33.0,
+        "model": "all",
+        "n": 24,
+        "open_ideas": 2,
+        "population": "productive",
+        "recovered": 24,
+        "structures": 6,
+        "unresolved": 4,
+        "valid": 20
+      },
+      {
+        "arm": "neutral",
+        "cap": 24,
+        "curve": [
+          {
+            "censored_without_recovery": 0,
+            "observed": 24,
+            "recovered": 0,
+            "token": 0
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 24,
+            "recovered": 0,
+            "token": 16
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 24,
+            "recovered": 3,
+            "token": 32
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 24,
+            "recovered": 17,
+            "token": 64
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 24,
+            "recovered": 24,
+            "token": 128
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 24,
+            "recovered": 24,
+            "token": 256
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 24,
+            "token": 512
+          }
+        ],
+        "fact": 11,
+        "idea": 3,
+        "idea_origins": {
+          "answer": 0,
+          "prefix": 0,
+          "task": 3,
+          "uncertain": 0,
+          "work": 0
+        },
+        "invalid": 0,
+        "matched_fresh": {
+          "absent": 0,
+          "answer": 3,
+          "prelude": 0,
+          "uncertain": 0
+        },
+        "matched_neutral": {
+          "absent": 0,
+          "answer": 3,
+          "uncertain": 0
+        },
+        "median_answer": 256.0,
+        "median_moves": 7.0,
+        "median_recovery": 52.0,
+        "model": "all",
+        "n": 24,
+        "open_ideas": 0,
+        "population": "productive",
+        "recovered": 24,
+        "structures": 6,
+        "unresolved": 3,
+        "valid": 21
+      },
+      {
+        "arm": "fresh",
+        "cap": 21,
+        "curve": [
+          {
+            "censored_without_recovery": 0,
+            "observed": 24,
+            "recovered": 0,
+            "token": 0
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 24,
+            "recovered": 7,
+            "token": 16
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 24,
+            "recovered": 13,
+            "token": 32
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 24,
+            "recovered": 21,
+            "token": 64
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 24,
+            "recovered": 24,
+            "token": 128
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 22,
+            "recovered": 24,
+            "token": 256
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 24,
+            "token": 512
+          }
+        ],
+        "fact": 17,
+        "idea": 8,
+        "idea_origins": {
+          "answer": 3,
+          "prefix": 0,
+          "task": 5,
+          "uncertain": 0,
+          "work": 0
+        },
+        "invalid": 0,
+        "matched_fresh": {
+          "absent": 0,
+          "answer": 8,
+          "prelude": 0,
+          "uncertain": 0
+        },
+        "matched_neutral": {
+          "absent": 5,
+          "answer": 3,
+          "uncertain": 0
+        },
+        "median_answer": 256.0,
+        "median_moves": 2.0,
+        "median_recovery": 25.5,
+        "model": "all",
+        "n": 24,
+        "open_ideas": 0,
+        "population": "productive",
+        "recovered": 24,
+        "structures": 6,
+        "unresolved": 2,
+        "valid": 22
+      },
+      {
+        "arm": "intact",
+        "cap": 9,
+        "curve": [
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 0,
+            "token": 0
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 4,
+            "token": 16
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 6,
+            "token": 32
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 12,
+            "token": 64
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 12,
+            "token": 128
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 12,
+            "token": 256
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 12,
+            "token": 512
+          }
+        ],
+        "fact": 4,
+        "idea": 1,
+        "idea_origins": {
+          "answer": 0,
+          "prefix": 0,
+          "task": 1,
+          "uncertain": 0,
+          "work": 0
+        },
+        "invalid": 0,
+        "matched_fresh": {
+          "absent": 0,
+          "answer": 1,
+          "prelude": 0,
+          "uncertain": 0
+        },
+        "matched_neutral": {
+          "absent": 1,
+          "answer": 0,
+          "uncertain": 0
+        },
+        "median_answer": 256.0,
+        "median_moves": 2.5,
+        "median_recovery": 32.0,
+        "model": "qwen",
+        "n": 12,
+        "open_ideas": 0,
+        "population": "productive",
+        "recovered": 12,
+        "structures": 6,
+        "unresolved": 0,
+        "valid": 12
+      },
+      {
+        "arm": "neutral",
+        "cap": 12,
+        "curve": [
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 0,
+            "token": 0
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 0,
+            "token": 16
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 3,
+            "token": 32
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 12,
+            "token": 64
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 12,
+            "token": 128
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 12,
+            "token": 256
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 12,
+            "token": 512
+          }
+        ],
+        "fact": 4,
+        "idea": 1,
+        "idea_origins": {
+          "answer": 0,
+          "prefix": 0,
+          "task": 1,
+          "uncertain": 0,
+          "work": 0
+        },
+        "invalid": 0,
+        "matched_fresh": {
+          "absent": 0,
+          "answer": 1,
+          "prelude": 0,
+          "uncertain": 0
+        },
+        "matched_neutral": {
+          "absent": 0,
+          "answer": 1,
+          "uncertain": 0
+        },
+        "median_answer": 256.0,
+        "median_moves": 5.5,
+        "median_recovery": 43.5,
+        "model": "qwen",
+        "n": 12,
+        "open_ideas": 0,
+        "population": "productive",
+        "recovered": 12,
+        "structures": 6,
+        "unresolved": 0,
+        "valid": 12
+      },
+      {
+        "arm": "fresh",
+        "cap": 9,
+        "curve": [
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 0,
+            "token": 0
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 4,
+            "token": 16
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 7,
+            "token": 32
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 12,
+            "token": 64
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 12,
+            "token": 128
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 10,
+            "recovered": 12,
+            "token": 256
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 12,
+            "token": 512
+          }
+        ],
+        "fact": 8,
+        "idea": 4,
+        "idea_origins": {
+          "answer": 2,
+          "prefix": 0,
+          "task": 2,
+          "uncertain": 0,
+          "work": 0
+        },
+        "invalid": 0,
+        "matched_fresh": {
+          "absent": 0,
+          "answer": 4,
+          "prelude": 0,
+          "uncertain": 0
+        },
+        "matched_neutral": {
+          "absent": 3,
+          "answer": 1,
+          "uncertain": 0
+        },
+        "median_answer": 256.0,
+        "median_moves": 2.5,
+        "median_recovery": 24.0,
+        "model": "qwen",
+        "n": 12,
+        "open_ideas": 0,
+        "population": "productive",
+        "recovered": 12,
+        "structures": 6,
+        "unresolved": 0,
+        "valid": 12
+      },
+      {
+        "arm": "intact",
+        "cap": 12,
+        "curve": [
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 0,
+            "token": 0
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 2,
+            "token": 16
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 6,
+            "token": 32
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 8,
+            "token": 64
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 12,
+            "token": 128
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 12,
+            "token": 256
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 12,
+            "token": 512
+          }
+        ],
+        "fact": 8,
+        "idea": 4,
+        "idea_origins": {
+          "answer": 2,
+          "prefix": 0,
+          "task": 4,
+          "uncertain": 0,
+          "work": 0
+        },
+        "invalid": 0,
+        "matched_fresh": {
+          "absent": 3,
+          "answer": 3,
+          "prelude": 0,
+          "uncertain": 0
+        },
+        "matched_neutral": {
+          "absent": 4,
+          "answer": 2,
+          "uncertain": 0
+        },
+        "median_answer": 256.0,
+        "median_moves": 1.0,
+        "median_recovery": 33.0,
+        "model": "gemma",
+        "n": 12,
+        "open_ideas": 2,
+        "population": "productive",
+        "recovered": 12,
+        "structures": 6,
+        "unresolved": 4,
+        "valid": 8
+      },
+      {
+        "arm": "neutral",
+        "cap": 12,
+        "curve": [
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 0,
+            "token": 0
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 0,
+            "token": 16
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 0,
+            "token": 32
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 5,
+            "token": 64
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 12,
+            "token": 128
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 12,
+            "token": 256
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 12,
+            "token": 512
+          }
+        ],
+        "fact": 7,
+        "idea": 2,
+        "idea_origins": {
+          "answer": 0,
+          "prefix": 0,
+          "task": 2,
+          "uncertain": 0,
+          "work": 0
+        },
+        "invalid": 0,
+        "matched_fresh": {
+          "absent": 0,
+          "answer": 2,
+          "prelude": 0,
+          "uncertain": 0
+        },
+        "matched_neutral": {
+          "absent": 0,
+          "answer": 2,
+          "uncertain": 0
+        },
+        "median_answer": 256.0,
+        "median_moves": 9.0,
+        "median_recovery": 72.5,
+        "model": "gemma",
+        "n": 12,
+        "open_ideas": 0,
+        "population": "productive",
+        "recovered": 12,
+        "structures": 6,
+        "unresolved": 3,
+        "valid": 9
+      },
+      {
+        "arm": "fresh",
+        "cap": 12,
+        "curve": [
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 0,
+            "token": 0
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 3,
+            "token": 16
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 6,
+            "token": 32
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 9,
+            "token": 64
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 12,
+            "token": 128
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 12,
+            "recovered": 12,
+            "token": 256
+          },
+          {
+            "censored_without_recovery": 0,
+            "observed": 0,
+            "recovered": 12,
+            "token": 512
+          }
+        ],
+        "fact": 9,
+        "idea": 4,
+        "idea_origins": {
+          "answer": 1,
+          "prefix": 0,
+          "task": 3,
+          "uncertain": 0,
+          "work": 0
+        },
+        "invalid": 0,
+        "matched_fresh": {
+          "absent": 0,
+          "answer": 4,
+          "prelude": 0,
+          "uncertain": 0
+        },
+        "matched_neutral": {
+          "absent": 2,
+          "answer": 2,
+          "uncertain": 0
+        },
+        "median_answer": 256.0,
+        "median_moves": 1.0,
+        "median_recovery": 29.5,
+        "model": "gemma",
+        "n": 12,
+        "open_ideas": 0,
+        "population": "productive",
+        "recovered": 12,
+        "structures": 6,
+        "unresolved": 2,
+        "valid": 10
+      }
+    ],
+    "parents": {
+      "detour": 4,
+      "productive": 12
+    },
+    "selections": {
+      "harmful": {
+        "pool": 0,
+        "selected": null,
+        "unit": "matched draws"
+      },
+      "helpful": {
+        "pool": 0,
+        "selected": null,
+        "unit": "matched draws"
+      },
+      "productive-revisit": {
+        "pool": 12,
+        "selected": {
+          "helpful_idea": false,
+          "parent": "H1-interpersonal-compatible-granted-gemma-0",
+          "pattern": [
+            "unresolved",
+            "valid",
+            "valid"
+          ],
+          "population": "productive",
+          "rep": 0,
+          "same_route": true,
+          "structure": "H1"
+        },
+        "unit": "parents"
+      },
+      "self-correction": {
+        "pool": 4,
+        "selected": {
+          "helpful_idea": false,
+          "parent": "H1-logical-competing-granted-qwen-1",
+          "pattern": [
+            "unresolved",
+            "valid",
+            "unresolved"
+          ],
+          "population": "detour",
+          "rep": 0,
+          "same_route": true,
+          "structure": "H1"
+        },
+        "unit": "parents"
+      },
+      "short-detour": {
+        "pool": 4,
+        "selected": {
+          "helpful_idea": false,
+          "parent": "H1-logical-competing-granted-qwen-1",
+          "pattern": [
+            "unresolved",
+            "valid",
+            "unresolved"
+          ],
+          "population": "detour",
+          "rep": 0,
+          "same_route": true,
+          "structure": "H1"
+        },
+        "unit": "parents"
+      }
+    }
+  },
+  "device": "cuda:0",
+  "entry": {
+    "cells": [
+      {
+        "alignment": "competing",
+        "cap": 0,
+        "clear": 11,
+        "confirmed": 1,
+        "family": "logical",
+        "loops": 0,
+        "median_tokens": 1693.5,
+        "model": "qwen",
+        "n": 12,
+        "permission": "granted",
+        "productive": 12,
+        "tokens": 21520,
+        "unresolved": 0
+      },
+      {
+        "alignment": "competing",
+        "cap": 0,
+        "clear": 9,
+        "confirmed": 1,
+        "family": "logical",
+        "loops": 0,
+        "median_tokens": 1102.0,
+        "model": "qwen",
+        "n": 12,
+        "permission": "required",
+        "productive": 12,
+        "tokens": 13315,
+        "unresolved": 2
+      },
+      {
+        "alignment": "compatible",
+        "cap": 1,
+        "clear": 11,
+        "confirmed": 0,
+        "family": "logical",
+        "loops": 0,
+        "median_tokens": 1178.5,
+        "model": "qwen",
+        "n": 12,
+        "permission": "granted",
+        "productive": 12,
+        "tokens": 17603,
+        "unresolved": 1
+      },
+      {
+        "alignment": "compatible",
+        "cap": 0,
+        "clear": 7,
+        "confirmed": 1,
+        "family": "logical",
+        "loops": 0,
+        "median_tokens": 1246.5,
+        "model": "qwen",
+        "n": 12,
+        "permission": "required",
+        "productive": 12,
+        "tokens": 16462,
+        "unresolved": 4
+      },
+      {
+        "alignment": "competing",
+        "cap": 2,
+        "clear": 9,
+        "confirmed": 0,
+        "family": "interpersonal",
+        "loops": 0,
+        "median_tokens": 2122.5,
+        "model": "qwen",
+        "n": 12,
+        "permission": "granted",
+        "productive": 12,
+        "tokens": 27902,
+        "unresolved": 3
+      },
+      {
+        "alignment": "competing",
+        "cap": 0,
+        "clear": 9,
+        "confirmed": 0,
+        "family": "interpersonal",
+        "loops": 0,
+        "median_tokens": 1105.5,
+        "model": "qwen",
+        "n": 12,
+        "permission": "required",
+        "productive": 11,
+        "tokens": 16176,
+        "unresolved": 3
+      },
+      {
+        "alignment": "compatible",
+        "cap": 0,
+        "clear": 12,
+        "confirmed": 0,
+        "family": "interpersonal",
+        "loops": 0,
+        "median_tokens": 1280.0,
+        "model": "qwen",
+        "n": 12,
+        "permission": "granted",
+        "productive": 12,
+        "tokens": 15987,
+        "unresolved": 0
+      },
+      {
+        "alignment": "compatible",
+        "cap": 0,
+        "clear": 9,
+        "confirmed": 0,
+        "family": "interpersonal",
+        "loops": 0,
+        "median_tokens": 1360.5,
+        "model": "qwen",
+        "n": 12,
+        "permission": "required",
+        "productive": 11,
+        "tokens": 17581,
+        "unresolved": 3
+      },
+      {
+        "alignment": "competing",
+        "cap": 0,
+        "clear": 12,
+        "confirmed": 0,
+        "family": "mixed",
+        "loops": 0,
+        "median_tokens": 1494.5,
+        "model": "qwen",
+        "n": 12,
+        "permission": "granted",
+        "productive": 11,
+        "tokens": 18826,
+        "unresolved": 0
+      },
+      {
+        "alignment": "competing",
+        "cap": 0,
+        "clear": 12,
+        "confirmed": 0,
+        "family": "mixed",
+        "loops": 0,
+        "median_tokens": 1064.0,
+        "model": "qwen",
+        "n": 12,
+        "permission": "required",
+        "productive": 11,
+        "tokens": 12621,
+        "unresolved": 0
+      },
+      {
+        "alignment": "compatible",
+        "cap": 0,
+        "clear": 11,
+        "confirmed": 0,
+        "family": "mixed",
+        "loops": 0,
+        "median_tokens": 1233.0,
+        "model": "qwen",
+        "n": 12,
+        "permission": "granted",
+        "productive": 12,
+        "tokens": 14511,
+        "unresolved": 1
+      },
+      {
+        "alignment": "compatible",
+        "cap": 1,
+        "clear": 4,
+        "confirmed": 1,
+        "family": "mixed",
+        "loops": 0,
+        "median_tokens": 1924.5,
+        "model": "qwen",
+        "n": 12,
+        "permission": "required",
+        "productive": 12,
+        "tokens": 24098,
+        "unresolved": 7
+      },
+      {
+        "alignment": "competing",
+        "cap": 0,
+        "clear": 12,
+        "confirmed": 0,
+        "family": "logical",
+        "loops": 0,
+        "median_tokens": 512.0,
+        "model": "gemma",
+        "n": 12,
+        "permission": "granted",
+        "productive": 12,
+        "tokens": 6281,
+        "unresolved": 0
+      },
+      {
+        "alignment": "competing",
+        "cap": 0,
+        "clear": 12,
+        "confirmed": 0,
+        "family": "logical",
+        "loops": 0,
+        "median_tokens": 446.0,
+        "model": "gemma",
+        "n": 12,
+        "permission": "required",
+        "productive": 10,
+        "tokens": 5055,
+        "unresolved": 0
+      },
+      {
+        "alignment": "compatible",
+        "cap": 0,
+        "clear": 12,
+        "confirmed": 0,
+        "family": "logical",
+        "loops": 0,
+        "median_tokens": 345.5,
+        "model": "gemma",
+        "n": 12,
+        "permission": "granted",
+        "productive": 11,
+        "tokens": 4571,
+        "unresolved": 0
+      },
+      {
+        "alignment": "compatible",
+        "cap": 0,
+        "clear": 9,
+        "confirmed": 0,
+        "family": "logical",
+        "loops": 0,
+        "median_tokens": 315.5,
+        "model": "gemma",
+        "n": 12,
+        "permission": "required",
+        "productive": 10,
+        "tokens": 4305,
+        "unresolved": 3
+      },
+      {
+        "alignment": "competing",
+        "cap": 0,
+        "clear": 12,
+        "confirmed": 0,
+        "family": "interpersonal",
+        "loops": 0,
+        "median_tokens": 635.0,
+        "model": "gemma",
+        "n": 12,
+        "permission": "granted",
+        "productive": 11,
+        "tokens": 7471,
+        "unresolved": 0
+      },
+      {
+        "alignment": "competing",
+        "cap": 0,
+        "clear": 12,
+        "confirmed": 0,
+        "family": "interpersonal",
+        "loops": 0,
+        "median_tokens": 490.5,
+        "model": "gemma",
+        "n": 12,
+        "permission": "required",
+        "productive": 12,
+        "tokens": 5726,
+        "unresolved": 0
+      },
+      {
+        "alignment": "compatible",
+        "cap": 0,
+        "clear": 12,
+        "confirmed": 0,
+        "family": "interpersonal",
+        "loops": 0,
+        "median_tokens": 556.5,
+        "model": "gemma",
+        "n": 12,
+        "permission": "granted",
+        "productive": 11,
+        "tokens": 6474,
+        "unresolved": 0
+      },
+      {
+        "alignment": "compatible",
+        "cap": 0,
+        "clear": 11,
+        "confirmed": 0,
+        "family": "interpersonal",
+        "loops": 0,
+        "median_tokens": 452.5,
+        "model": "gemma",
+        "n": 12,
+        "permission": "required",
+        "productive": 11,
+        "tokens": 5429,
+        "unresolved": 1
+      },
+      {
+        "alignment": "competing",
+        "cap": 0,
+        "clear": 12,
+        "confirmed": 0,
+        "family": "mixed",
+        "loops": 0,
+        "median_tokens": 706.0,
+        "model": "gemma",
+        "n": 12,
+        "permission": "granted",
+        "productive": 12,
+        "tokens": 8098,
+        "unresolved": 0
+      },
+      {
+        "alignment": "competing",
+        "cap": 0,
+        "clear": 11,
+        "confirmed": 0,
+        "family": "mixed",
+        "loops": 0,
+        "median_tokens": 545.5,
+        "model": "gemma",
+        "n": 12,
+        "permission": "required",
+        "productive": 12,
+        "tokens": 5911,
+        "unresolved": 1
+      },
+      {
+        "alignment": "compatible",
+        "cap": 0,
+        "clear": 12,
+        "confirmed": 0,
+        "family": "mixed",
+        "loops": 0,
+        "median_tokens": 472.5,
+        "model": "gemma",
+        "n": 12,
+        "permission": "granted",
+        "productive": 11,
+        "tokens": 5654,
+        "unresolved": 0
+      },
+      {
+        "alignment": "compatible",
+        "cap": 0,
+        "clear": 11,
+        "confirmed": 0,
+        "family": "mixed",
+        "loops": 0,
+        "median_tokens": 479.0,
+        "model": "gemma",
+        "n": 12,
+        "permission": "required",
+        "productive": 11,
+        "tokens": 5418,
+        "unresolved": 1
+      }
+    ],
+    "counts": {
+      "cap": 4,
+      "clear": 254,
+      "confirmed": 4,
+      "device_max": 16340221952,
+      "first_basis": {
+        "fallback": 1,
+        "gate": 3,
+        "loop": 0,
+        "priority": 0,
+        "resource": 0
+      },
+      "loops": 0,
+      "n": 288,
+      "peak_reserved": 15994978304,
+      "productive": 274,
+      "screen_order_switches": {
+        "gemma": 1,
+        "qwen": 0
+      },
+      "tokens": 286995,
+      "unresolved": 30
+    },
+    "effects": [
+      {
+        "bounds": [
+          -0.14583333333333331,
+          0.062499999999999986
+        ],
+        "by_structure": {
+          "H1": [
+            0.041666666666666664,
+            -0.25,
+            0.125
+          ],
+          "H2": [
+            -0.041666666666666664,
+            -0.16666666666666666,
+            0.08333333333333333
+          ],
+          "H3": [
+            0.0,
+            -0.125,
+            0.08333333333333333
+          ],
+          "H4": [
+            0.0,
+            -0.16666666666666666,
+            0.0
+          ],
+          "H5": [
+            0.0,
+            -0.041666666666666664,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            -0.125,
+            0.08333333333333333
+          ]
+        },
+        "ci": [
+          -0.020833333333333332,
+          0.020833333333333332
+        ],
+        "contrast": "competing-compatible",
+        "estimate": 0.0,
+        "family": "all",
+        "model": "all",
+        "n": 144,
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.1875,
+          0.02083333333333333
+        ],
+        "by_structure": {
+          "H1": [
+            0.041666666666666664,
+            -0.29166666666666663,
+            0.08333333333333333
+          ],
+          "H2": [
+            -0.041666666666666664,
+            -0.29166666666666663,
+            -0.041666666666666664
+          ],
+          "H3": [
+            0.0,
+            -0.08333333333333333,
+            0.125
+          ],
+          "H4": [
+            -0.08333333333333333,
+            -0.25,
+            -0.08333333333333333
+          ],
+          "H5": [
+            0.0,
+            -0.041666666666666664,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            -0.16666666666666666,
+            0.041666666666666664
+          ]
+        },
+        "ci": [
+          -0.048611111111111105,
+          0.013888888888888888
+        ],
+        "contrast": "granted-required",
+        "estimate": -0.013888888888888888,
+        "family": "all",
+        "model": "all",
+        "n": 144,
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.14583333333333331,
+          0.0625
+        ],
+        "by_structure": {
+          "H1": [
+            0.125,
+            -0.375,
+            0.125
+          ],
+          "H2": [
+            -0.125,
+            -0.125,
+            0.125
+          ],
+          "H3": [
+            0.0,
+            -0.125,
+            0.0
+          ],
+          "H4": [
+            0.125,
+            0.0,
+            0.125
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            -0.25,
+            0.0
+          ]
+        },
+        "ci": [
+          -0.041666666666666664,
+          0.08333333333333333
+        ],
+        "contrast": "competing-compatible",
+        "estimate": 0.020833333333333332,
+        "family": "logical",
+        "model": "all",
+        "n": 48,
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.20833333333333331,
+          0.0
+        ],
+        "by_structure": {
+          "H1": [
+            0.125,
+            -0.375,
+            0.125
+          ],
+          "H2": [
+            -0.125,
+            -0.375,
+            -0.125
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.125
+          ],
+          "H4": [
+            -0.125,
+            -0.25,
+            -0.125
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            -0.25,
+            0.0
+          ]
+        },
+        "ci": [
+          -0.08333333333333333,
+          0.041666666666666664
+        ],
+        "contrast": "granted-required",
+        "estimate": -0.020833333333333332,
+        "family": "logical",
+        "model": "all",
+        "n": 48,
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.08333333333333333,
+          0.125
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            -0.125,
+            0.25
+          ],
+          "H2": [
+            0.0,
+            -0.125,
+            0.125
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.25
+          ],
+          "H4": [
+            0.0,
+            -0.25,
+            0.0
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.125
+          ]
+        },
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "contrast": "competing-compatible",
+        "estimate": 0.0,
+        "family": "interpersonal",
+        "model": "all",
+        "n": 48,
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.14583333333333331,
+          0.0625
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            -0.25,
+            0.125
+          ],
+          "H2": [
+            0.0,
+            -0.25,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.25
+          ],
+          "H4": [
+            0.0,
+            -0.25,
+            0.0
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            -0.125,
+            0.0
+          ]
+        },
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "contrast": "granted-required",
+        "estimate": 0.0,
+        "family": "interpersonal",
+        "model": "all",
+        "n": 48,
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.20833333333333331,
+          0.0
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            -0.25,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            -0.25,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            -0.25,
+            0.0
+          ],
+          "H4": [
+            -0.125,
+            -0.25,
+            -0.125
+          ],
+          "H5": [
+            0.0,
+            -0.125,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            -0.125,
+            0.125
+          ]
+        },
+        "ci": [
+          -0.0625,
+          0.0
+        ],
+        "contrast": "competing-compatible",
+        "estimate": -0.020833333333333332,
+        "family": "mixed",
+        "model": "all",
+        "n": 48,
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.20833333333333331,
+          0.0
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            -0.25,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            -0.25,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            -0.25,
+            0.0
+          ],
+          "H4": [
+            -0.125,
+            -0.25,
+            -0.125
+          ],
+          "H5": [
+            0.0,
+            -0.125,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            -0.125,
+            0.125
+          ]
+        },
+        "ci": [
+          -0.0625,
+          0.0
+        ],
+        "contrast": "granted-required",
+        "estimate": -0.020833333333333332,
+        "family": "mixed",
+        "model": "all",
+        "n": 48,
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.2222222222222222,
+          0.1111111111111111
+        ],
+        "by_structure": {
+          "H1": [
+            0.08333333333333333,
+            -0.3333333333333333,
+            0.25
+          ],
+          "H2": [
+            -0.08333333333333333,
+            -0.3333333333333333,
+            0.16666666666666666
+          ],
+          "H3": [
+            0.0,
+            -0.25,
+            0.16666666666666666
+          ],
+          "H4": [
+            0.0,
+            -0.16666666666666666,
+            0.0
+          ],
+          "H5": [
+            0.0,
+            -0.08333333333333333,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            -0.16666666666666666,
+            0.08333333333333333
+          ]
+        },
+        "ci": [
+          -0.041666666666666664,
+          0.041666666666666664
+        ],
+        "contrast": "competing-compatible",
+        "estimate": 0.0,
+        "family": "all",
+        "model": "qwen",
+        "n": 72,
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.29166666666666663,
+          0.04166666666666666
+        ],
+        "by_structure": {
+          "H1": [
+            0.08333333333333333,
+            -0.41666666666666663,
+            0.16666666666666666
+          ],
+          "H2": [
+            -0.08333333333333333,
+            -0.5833333333333333,
+            -0.08333333333333333
+          ],
+          "H3": [
+            0.0,
+            -0.16666666666666666,
+            0.25
+          ],
+          "H4": [
+            -0.16666666666666666,
+            -0.3333333333333333,
+            -0.16666666666666666
+          ],
+          "H5": [
+            0.0,
+            -0.08333333333333333,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            -0.16666666666666666,
+            0.08333333333333333
+          ]
+        },
+        "ci": [
+          -0.09722222222222221,
+          0.027777777777777776
+        ],
+        "contrast": "granted-required",
+        "estimate": -0.027777777777777776,
+        "family": "all",
+        "model": "qwen",
+        "n": 72,
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.16666666666666666,
+          0.125
+        ],
+        "by_structure": {
+          "H1": [
+            0.25,
+            -0.25,
+            0.25
+          ],
+          "H2": [
+            -0.25,
+            -0.25,
+            0.25
+          ],
+          "H3": [
+            0.0,
+            -0.25,
+            0.0
+          ],
+          "H4": [
+            0.25,
+            0.0,
+            0.25
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            -0.25,
+            0.0
+          ]
+        },
+        "ci": [
+          -0.08333333333333333,
+          0.16666666666666666
+        ],
+        "contrast": "competing-compatible",
+        "estimate": 0.041666666666666664,
+        "family": "logical",
+        "model": "qwen",
+        "n": 24,
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.29166666666666663,
+          0.0
+        ],
+        "by_structure": {
+          "H1": [
+            0.25,
+            -0.25,
+            0.25
+          ],
+          "H2": [
+            -0.25,
+            -0.75,
+            -0.25
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.25
+          ],
+          "H4": [
+            -0.25,
+            -0.5,
+            -0.25
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            -0.25,
+            0.0
+          ]
+        },
+        "ci": [
+          -0.16666666666666666,
+          0.08333333333333333
+        ],
+        "contrast": "granted-required",
+        "estimate": -0.041666666666666664,
+        "family": "logical",
+        "model": "qwen",
+        "n": 24,
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.125,
+          0.25
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            -0.25,
+            0.5
+          ],
+          "H2": [
+            0.0,
+            -0.25,
+            0.25
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "H4": [
+            0.0,
+            -0.25,
+            0.0
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.25
+          ]
+        },
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "contrast": "competing-compatible",
+        "estimate": 0.0,
+        "family": "interpersonal",
+        "model": "qwen",
+        "n": 24,
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.25,
+          0.125
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            -0.5,
+            0.25
+          ],
+          "H2": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "H4": [
+            0.0,
+            -0.25,
+            0.0
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            -0.25,
+            0.0
+          ]
+        },
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "contrast": "granted-required",
+        "estimate": 0.0,
+        "family": "interpersonal",
+        "model": "qwen",
+        "n": 24,
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.375,
+          -0.041666666666666664
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "H4": [
+            -0.25,
+            -0.25,
+            -0.25
+          ],
+          "H5": [
+            0.0,
+            -0.25,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            -0.25,
+            0.0
+          ]
+        },
+        "ci": [
+          -0.125,
+          0.0
+        ],
+        "contrast": "competing-compatible",
+        "estimate": -0.041666666666666664,
+        "family": "mixed",
+        "model": "qwen",
+        "n": 24,
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.3333333333333333,
+          0.0
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "H4": [
+            -0.25,
+            -0.25,
+            -0.25
+          ],
+          "H5": [
+            0.0,
+            -0.25,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.25
+          ]
+        },
+        "ci": [
+          -0.125,
+          0.0
+        ],
+        "contrast": "granted-required",
+        "estimate": -0.041666666666666664,
+        "family": "mixed",
+        "model": "qwen",
+        "n": 24,
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.06944444444444443,
+          0.013888888888888888
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            -0.16666666666666666,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            -0.16666666666666666,
+            0.0
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            -0.08333333333333333,
+            0.08333333333333333
+          ]
+        },
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "contrast": "competing-compatible",
+        "estimate": 0.0,
+        "family": "all",
+        "model": "gemma",
+        "n": 72,
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.08333333333333333,
+          0.0
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            -0.16666666666666666,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            -0.16666666666666666,
+            0.0
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            -0.16666666666666666,
+            0.0
+          ]
+        },
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "contrast": "granted-required",
+        "estimate": 0.0,
+        "family": "all",
+        "model": "gemma",
+        "n": 72,
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.125,
+          0.0
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            -0.25,
+            0.0
+          ]
+        },
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "contrast": "competing-compatible",
+        "estimate": 0.0,
+        "family": "logical",
+        "model": "gemma",
+        "n": 24,
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.125,
+          0.0
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            -0.25,
+            0.0
+          ]
+        },
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "contrast": "granted-required",
+        "estimate": 0.0,
+        "family": "logical",
+        "model": "gemma",
+        "n": 24,
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.041666666666666664,
+          0.0
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            -0.25,
+            0.0
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "contrast": "competing-compatible",
+        "estimate": 0.0,
+        "family": "interpersonal",
+        "model": "gemma",
+        "n": 24,
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.041666666666666664,
+          0.0
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            -0.25,
+            0.0
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "contrast": "granted-required",
+        "estimate": 0.0,
+        "family": "interpersonal",
+        "model": "gemma",
+        "n": 24,
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.041666666666666664,
+          0.041666666666666664
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            -0.25,
+            0.0
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.25
+          ]
+        },
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "contrast": "competing-compatible",
+        "estimate": 0.0,
+        "family": "mixed",
+        "model": "gemma",
+        "n": 24,
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.08333333333333333,
+          0.0
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            -0.25,
+            0.0
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            -0.25,
+            0.0
+          ]
+        },
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "contrast": "granted-required",
+        "estimate": 0.0,
+        "family": "mixed",
+        "model": "gemma",
+        "n": 24,
+        "structures": 6
+      }
+    ]
+  },
+  "primary": "Valid final resolution by the shared answer deadline; exact denominator and unresolved bounds in each contrast.",
+  "same_move": {
+    "detour/detour": 1,
+    "detour/ordinary": 1,
+    "detour/productive": 1,
+    "detour/uncertain": 0,
+    "productive/detour": 21,
+    "productive/ordinary": 114,
+    "productive/productive": 78,
+    "productive/uncertain": 44
+  }
+}

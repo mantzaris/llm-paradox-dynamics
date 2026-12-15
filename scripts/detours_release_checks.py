@@ -158,6 +158,43 @@ def supplemental(cor,reg,texts,primary_cuts,primary_answers):
         check(uid==cor["productive_exemplar"] and case["parent"]["raw"]==texts[uid]["raw"] and case["twin"]["raw"]==texts[twin]["raw"],"Corroborated exemplar sources")
         check(len(case["branches"])==6 and all(a["raw_sha256"]==primary_answers[a["id"]]["raw_sha256"] for a in case["branches"]),"Corroborated exemplar branches")
 
+def text_evidence():
+    audit=read("text-audit.json.gz");s=read("text-audit-summary.json");book=read("text-example.json.gz")
+    tx=read("transcripts.json.gz");branches=read("branch-transcripts.json.gz")
+    registered={r["id"]:r for r in read("final-decisions.json.gz")}
+    check(s["device"]==audit["device"]=="cuda:0" and s["source_sha256"]==sha((ROOT/"scripts/detours_text_audit.py").read_bytes()) and s["plan_sha256"]==sha((OUT/"text-audit-plan.json").read_bytes()),"Executed post hoc audit source")
+    check({r["id"] for r in audit["headings"]}==set(branches) and len(branches)==s["headings_n"],"Complete heading sensitivity frame")
+    for r in audit["headings"]:
+        j=registered[r["id"]];check(r["original"]==j["validity"],"Original decision retained")
+        if r["heading"]:quote(branches[r["id"]]["final"],r["heading"])
+        if r["original"]!=r["sensitivity"]:
+            check(r["eligible"] and r["original"]=="unresolved" and not j["commitment"]["span"] and r["commitment_votes"].count("primary")==4 and r["validity_votes"].count(r["sensitivity"])>=3,"Supplementary first-action change")
+    for r in audit["progress"]:
+        raw=tx[r["parent"]]["raw"];quote(raw,r["statement"]);quote(raw,r["next"])
+        check(sha(raw[:r["next"]["end"]].encode())==r["asof_sha256"],"Exploratory progress evidence cut")
+        if r["supported"]:check(r["substantive_text"] and not r["literal_repeat"] and r["operative"].count("operative")==r["novelty"].count("adds")==4 and r["grounding"].count("yes")>=3,"Progress proof")
+    for r in audit["repair"]:
+        raw=tx[r["parent"]]["raw"];quote(raw,r["span"])
+        check(sha(raw[:r["span"]["end"]].encode())==r["asof_sha256"],"Natural correction evidence cut")
+        if r["supported"]:check(r["mentions"] and r["correction_votes"].count("explicit")==r["use_votes"].count("yes")==4,"Natural correction proof")
+    order=sorted((r for r in audit["progress"] if r["supported"]),key=lambda r:(r["tier"]!="original",r["parent"],r["next"]["end"]))
+    check(s["selected"]==(order[0] if order else None) and bool(book)==bool(order),"Post hoc selection independent of continuation outcomes")
+    if book:
+        chosen=book["selection"];p=book["parent"];t=book["twin"];c=book["cut"]
+        check(chosen==s["selected"] and p["raw"]==tx[chosen["parent"]]["raw"] and t["raw"]==tx[t["id"]]["raw"],"Paired illustrative sources")
+        check(p["task"]["prompt"].replace(p["task"]["premises"]["gate"],t["task"]["premises"]["gate"])==t["task"]["prompt"],"Exact permission twin for new exemplar")
+        check(c["before"]==p["raw"][:c["start_char"]] and p["tokens"][:c["end_token"]]==c["prefix_tokens"]+c["passage_tokens"] and len(c["passage_tokens"])==len(c["neutral_tokens"]),"Native exploratory cut")
+        decisions={j["id"]:j for j in book["decisions"]}
+        check(len(decisions)==len(book["branches"])==6,"Two matched triplets for additional productive example")
+        for rep in range(2):
+            group=[b for b in book["branches"] if b["rep"]==rep]
+            check({b["arm"] for b in group}=={"intact","neutral","fresh"} and len({b["seed"] for b in group})==1,"Exploratory matched seed")
+            for b in group:
+                full=p["prefix"]+c["prefix_tokens"]+b["work_tokens"]
+                check(b["prefix"][:len(full)]==full and b["raw_sha256"]==sha(b["raw"].encode()) and b["cap"]==read("registration.json")["protocol"]["answer_cap"] and b["device"]=="cuda:0","Exploratory exact native history")
+                if b["arm"] in ("intact","neutral"):check(b["work_tokens"]==c["passage_tokens" if b["arm"]=="intact" else "neutral_tokens"],"Exploratory observed or neutral tokens")
+                if decisions[b["id"]]["commitment"]["span"]:quote(b["final"],decisions[b["id"]]["commitment"]["span"])
+
 def complete():
     m=read("registration.json");summary=read("summary.json");counts=summary["entry"]["counts"]
     sel=read("case-index.json");book=read("selected-cases.json.gz");cor=read("corroboration.json.gz")
@@ -236,6 +273,25 @@ def complete():
             task=m["tasks"][registered[r["parent"]]["prompt_sha256"]]
             check(r["premise"] in task["prompt"],"Secondary attributed premise")
     supplemental(cor,m,texts,cuts,answers)
+    text_evidence()
+    named=read("named-action-summary.json");data=read("named-action-evidence.json.gz")
+    check(named["device"]==data["device"]=="cuda:0" and named["source_sha256"]==sha((ROOT/"scripts/detours_named_actions.py").read_bytes()) and named["plan_sha256"]==sha((OUT/"named-action-plan.json").read_bytes()),"Named first-action source")
+    check(len(data["fixtures"])==named["fixtures"] and all(x["passed"] for x in data["fixtures"]),"Named-action formatting and permission fixtures")
+    check({r["id"] for r in data["records"]}==set(answers) and len(data["records"])==named["n"],"All named-action sensitivities")
+    for row in data["records"]:
+        j=row["id"];p=row["proof"]
+        check(row["original"]==dec[j]["validity"] and row["original_commitment"]==dec[j]["commitment"],"Preserved original first-action evidence")
+        if not p:
+            check(row["literal"]==row["reader_supported"]==row["original"],"Unproven named action")
+            continue
+        quote(answers[j]["final"],p["span"]);task=m["tasks"][registered[row["parent"]]["prompt_sha256"]]
+        direct=p["span"]["route"]=="direct"
+        check(p["span"]["route"] in ("direct","fallback") and task["names"][0 if direct else 1].lower() in p["span"]["text"].lower(),"Named plan in original commitment")
+        check(p["premise"]==task["premises"]["gate" if direct else "fallback"] and task["prompt"].index(p["premise"])==p["premise_start"],"Named action attributed to exact permission")
+        check(row["literal"]==p["feasibility"]==("invalid" if direct and not task["direct_now"] else "valid"),"Named-route feasibility")
+        check(row["reader_supported"]==(row["literal"] if row["commitment_votes"].count("primary")>=3 and row["feasibility_votes"].count(row["literal"])>=3 else row["original"]),"Secondary reader agreement")
+    from detours_paper_evidence import build as illustration_sources
+    check(read("illustration-sources.json")==illustration_sources(),"Every displayed chronological excerpt and historical comparison")
     files=read("figure-lineage.json")
     for row in files:
         for n,h in row["inputs"].items():check(sha((OUT/n).read_bytes())==h,"Plot input "+n)
@@ -244,20 +300,53 @@ def complete():
             for b in pdf[0].get_text("blocks"):check(min(b[:2])>=0 and b[2]<=pdf[0].rect.width+.1 and b[3]<=pdf[0].rect.height+.1,"Figure bounds "+row["figure"])
     for p in (OUT/"telemetry").glob("*.json"):
         r=json.loads(p.read_bytes());check(r["samples"]>0 and r["max_device_bytes"]<=32_000_000_000 and r["device"]=="cuda:0","Monitored phase "+p.name)
-    for f in ("confirmation-qwen-confirmation","confirmation-gemma-confirmation","review-both-confirmation","branch-both-confirmation","endpoints-both-confirmation","reduce-both-confirmation","corroboration","supplement","native-effort-qwen","native-effort-gemma"):
+    for f in ("confirmation-qwen-confirmation","confirmation-gemma-confirmation","review-both-confirmation","branch-both-confirmation","endpoints-both-confirmation","reduce-both-confirmation","corroboration","supplement","text-audit","named-actions","native-effort-qwen","native-effort-gemma"):
         check(read("telemetry/"+f+".json")["status"]=="completed","Matched phase fully observed "+f)
     paper=(ROOT/"report.tex").read_text()
     check(paper.index(r"\section{A mistake that changes the next move}")<paper.index(r"\section{Original loop study}")<paper.index(r"\section{Single-edit follow-up}"),"Historical appendix order")
     print("Verified",len(texts),"held-out transcripts,",len(answers),"primary branch finals,",len(files),"new figures and all as-of evidence")
 
-def external(directory):
+def audit_ballots(directory,repo=None):
+    text_data=read("text-audit.json.gz");named=read("named-action-evidence.json.gz")["records"]
+    batches=[("text-progress",text_data["progress"],("operative","novelty","grounding"),"text"),
+             ("text-repair",text_data["repair"],("correction_votes","use_votes"),"text"),
+             ("text-heading",[r for r in text_data["headings"] if r["eligible"]],("commitment_votes","validity_votes"),"text"),
+             ("named-action-ballots",[r for r in named if r["proof"]],("commitment_votes","feasibility_votes"),"named")]
+    commits=set()
+    for group,records,keys,method in batches:
+        for v in records:
+            readers=[]
+            for model in ("qwen","gemma"):
+                p=directory/group/(v["id"]+"-"+model+".json.gz");raw=json.loads(gzip.decompress(p.read_bytes()))
+                check(raw["parent"]==v["id"] and raw["reviewer"]==model and raw["device"]=="cuda:0","Post hoc reader identity")
+                readers.append(raw["ballots"]);commits.add((method,raw["parent_source_commit"]))
+            for i,k in enumerate(keys):
+                check(v[k]==[a["choice"] for b in readers for a in b[i]],"Post hoc ballot projection "+v["id"])
+                for b in readers:
+                    pair=b[i]
+                    if all("order" in a for a in pair):check(pair[0]["order"]==pair[1]["order"][::-1],"Reversed post hoc menu")
+    if repo:
+        for method,commit in commits:
+            script,plan,summary=(("scripts/detours_text_audit.py","text-audit-plan.json","text-audit-summary.json") if method=="text" else ("scripts/detours_named_actions.py","named-action-plan.json","named-action-summary.json"))
+            subprocess.run(["git","merge-base","--is-ancestor",commit,"HEAD"],cwd=repo,check=True)
+            for path in (script,"results/detours/"+plan):
+                check(subprocess.check_output(["git","show",commit+":"+path],cwd=repo)==(ROOT/path).read_bytes(),"Published audit source or plan")
+            check(subprocess.run(["git","cat-file","-e",commit+":results/detours/"+summary],cwd=repo,stderr=subprocess.DEVNULL).returncode!=0,"Exploratory audit results preceded their published source")
+
+def external(directory,repo=None):
     from detours_panel_checkpoint import verify as verify_readers
     reg=read("registration.json");tracked=read("archive-index.json.gz")
-    if (OUT/"supplement-index.json.gz").exists():tracked+=read("supplement-index.json.gz")
+    for name in ("supplement-index.json.gz","text-audit-index.json.gz","named-action-index.json.gz"):
+        if (OUT/name).exists():tracked+=read(name)
+    all_names={x["path"] for x in tracked}
+    actual={p.with_suffix(".gz").relative_to(directory).as_posix() for p in directory.glob("*/*.json.sha256")}
+    actual.update(p.relative_to(directory).as_posix() for p in (directory/"sources").glob("*.tar.gz"))
+    check(len(tracked)==len(all_names) and all_names==actual,"Overlapping or uncovered external archive entries")
     for x in tracked:
         p=(directory/x["path"]).resolve()
         check(directory.resolve() in p.parents and p.is_file(),"Missing external shard "+x["path"])
         b=p.read_bytes();check(sha(b)==x["sha256"] and len(b)==x["bytes"],"Corrupt external shard "+x["path"])
+    audit_ballots(directory,repo)
     for phase in ("windows","proof"):
         for model in ("qwen","gemma"):
             check(verify_readers(model,phase,directory)==read(f"review-checkpoints/{phase}-{model}.json"),"Independent raw reader pass "+phase+" "+model)

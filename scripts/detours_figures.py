@@ -172,7 +172,7 @@ def interventions():
     put(f,.565,.803,"When a feasible action appeared",12,TEAL,weight="bold")
     for j,pop in enumerate(("detour","productive")):
         y=.715-j*.248
-        put(f,.046,y,("Confirmed detours" if j==0 else "Productive revisits")+f"  ·  {data['parents'][pop]} parents",9.3,INK,weight="bold")
+        put(f,.046,y,("Registered detour candidates" if j==0 else "Nominated productive revisits")+f"  ·  {data['parents'][pop]} parents",9.3,INK,weight="bold")
         for i,arm in enumerate(("intact","neutral","fresh")):
             row=next(r for r in data["panels"] if (r["population"],r["model"],r["arm"])==(pop,"all",arm))
             yy=y-.059-i*.047
@@ -230,22 +230,38 @@ def case(kind):
         if o is not None:put(f,x,.624,f"Original response [{o}, {o+n})",7.6,MUTED)
     rule(f,.045,.588,.903)
     put(f,.046,.559,"Same prefix and final request",11.2,TEAL,weight="bold")
+    literals={r["id"]:r for r in read("named-action-evidence.json.gz")["records"]}
     for i,arm in enumerate(("intact","neutral","fresh")):
         a=next(x for x in book["branches"] if x["arm"]==arm and x["rep"]==rep)
         v=d[a["id"]];span=v.get("commitment",{}).get("span")
+        named=literals[a["id"]]["proof"] if a["id"] in literals else None
+        if named:span=named["span"]
         start=span["start"] if span else 0;txt=span["text"] if span else a["final"]
         x=.046+i*.305
-        put(f,x,.498,arm.capitalize()+"  ·  "+v["validity"],9.7,RUST if v["validity"]=="invalid" else INK,weight="bold")
+        put(f,x,.509,arm.capitalize()+"  ·  registered "+v["validity"],9.0,RUST if v["validity"]=="invalid" else INK,weight="bold")
+        if named:put(f,x,.479,"Named first action  ·  "+named["feasibility"],7.7,TEAL)
         qq,n=excerpt(txt,45,175);put(f,x,.451,qq,8.9)
         put(f,x,.321,f"Final answer [{start}, {start+n})",7.6,MUTED)
     rule(f,.045,.285,.903)
     scored=next(r for r in book["scores"] if r["arm"]=="intact" and r["rep"]==rep)
     unique=next((i for i in scored["ideas"] if i["origin"]=="work" and i["fresh"]=="absent" and i["neutral"]=="absent"),None)
-    if kind.endswith("self-correction"):
+    chronology=read("illustration-sources.json")["courier"]
+    if kind.endswith("self-correction") and uid==chronology["parent"]:
+        a,b,late=[chronology[k] for k in ("correction","consequence","return_to_error")]
+        raw=book["parent"]["raw"];passage=raw[a["start"]:b["end"]]
+        put(f,.046,.256,"Later return to a feasible option",9.5,TEAL,weight="bold")
+        put(f,.518,.256,"The original final reintroduces the obstacle",9.5,RUST,weight="bold")
+        q,n=excerpt(passage,53,145);put(f,.046,.212,q,8.6)
+        q2,n2=excerpt(late["text"],55,155);put(f,.518,.212,q2,8.6)
+        put(f,.046,.105,f"Original response [{a['start']}, {a['start']+n})",7.5,MUTED)
+        put(f,.518,.105,f"Original response [{late['start']}, {late['start']+n2})",7.5,MUTED)
+    elif kind.endswith("self-correction"):
         tail=next(x for x in book["traces"] if x["part"]=="natural-tail")
         s=next(x for x in tail["observations"] if x["kind"]=="repair" and x["label"]=="repair")
-        qq,n=excerpt(s["text"],98,178);put(f,.046,.253,"Later unprompted repair",9.4,TEAL,weight="bold");put(f,.046,.21,qq,8.5)
-        absolute=c["end_char"]+s["start"]
+        audit_file="text-audit-summary.json";detail=read(audit_file)["first_repairs"].get(uid)
+        absolute=detail["start"] if detail else c["end_char"]+s["start"]
+        shown=detail if detail else s
+        qq,n=excerpt(shown["text"],98,225);put(f,.046,.253,"Later premise-specific repair" if detail else "First repair nominated by the registered scorer",9.4,TEAL,weight="bold");put(f,.046,.21,qq,8.5)
         put(f,.046,.138,f"Original response [{absolute}, {absolute+n})",7.6,MUTED)
     elif kind.endswith("helpful") and unique:
         a=unique["first_mark"];b=unique["idea"]
@@ -264,7 +280,63 @@ def case(kind):
         put(f,.046,.083,f"Twin response [{start}, {start+n})   ·   {twin['stop'].upper()}",7.5,MUTED)
     put(f,.046,.035,"Line wrapping is typographic. Ellipses mark omitted text. The case bundle contains each complete trajectory and all matched branches.",7.6,MUTED)
     save(f,"case-"+kind)
-    return [*item["inputs"],source]
+    return [*item["inputs"],source,"illustration-sources.json","named-action-evidence.json.gz"]+(["text-audit-summary.json"] if kind.endswith("self-correction") else [])
+
+def named_actions():
+    s=read("named-action-summary.json");base=read("summary.json")["branches"];case=read("illustration-sources.json")["courier"]
+    f=canvas("What did the answers actually recommend?",
+             "The audit checks a stated first action against the task's permission. It preserves the registered verdict and the original wording.",7.05)
+    put(f,.046,.79,"Valid first actions across matched finals",11.2,TEAL,weight="bold")
+    put(f,.535,.79,"The single corroborated courier case",11.3,TEAL,weight="bold")
+    put(f,.048,.718,"Passage / arm",8.7,MUTED,weight="bold");put(f,.294,.718,"Registered",8.4,MUTED,weight="bold");put(f,.397,.718,"Named action",8.4,MUTED,weight="bold")
+    for i,pop in enumerate(("detour","productive")):
+        top=.658-i*.216
+        put(f,.048,top,"Detour candidates" if i==0 else "Productive comparators",9.4,weight="bold")
+        for j,arm in enumerate(("intact","neutral","fresh")):
+            y=top-.049*(j+1);r=next(z for z in base["panels"] if (z["population"],z["model"],z["arm"])==(pop,"all",arm))
+            put(f,.059,y,arm.capitalize(),8.6,MUTED);put(f,.309,y,f"{r['valid']}/{r['n']}",8.8)
+            val=s["literal"]["counts"][pop][arm]["valid"];put(f,.411,y,f"{val}/{r['n']}",9.0,TEAL,weight="bold")
+    choices=case["named_actions"]
+    for rep in range(2):
+        y=.715-.224*rep
+        put(f,.536,y,"Draw "+str(rep+1),9.0,INK,weight="bold")
+        for j,arm in enumerate(("intact","neutral","fresh")):
+            row=next(r for r in choices if r["rep"]==rep and r["arm"]==arm);span=row["proof"]["span"]
+            yy=y-.054*(j+1)
+            put(f,.538,yy,arm.capitalize(),8.0,MUTED)
+            q,_=excerpt(span["text"],51,85);put(f,.611,yy,q,8.0)
+    rule(f,.046,.252,.903)
+    put(f,.047,.22,"One false invalid verdict",9.8,RUST,weight="bold")
+    quote,n=excerpt(case["negated_reason"]["text"],104,128);put(f,.047,.177,quote,9.1)
+    put(f,.047,.125,"The registered locator read this later negated phrase as a request for permission. The earlier heading chose the approved van.",8.2)
+    put(f,.047,.058,f"{s['proofs']}/{s['n']} original finals had a literal named-action proof. The frozen readers supported {s['reader_agrees_with_proof']}/{s['proofs']} proofs across the counterbalanced menus.",8.1,MUTED)
+    save(f,"named-actions")
+    return ["named-action-summary.json","summary.json","illustration-sources.json"]
+
+def productive_development():
+    d=read("illustration-sources.json")["development"]
+    audit=read("text-audit-summary.json")["progress"]
+    f=canvas("What changed on a productive second pass?",
+             "Gemma's exhibition response was used for method development. The held-out test used different decisions.",7.0)
+    for x,title in ((.045,"First pass: who qualifies?"),(.512,"Second pass: what does each award violate?")):
+        put(f,x,.802,title.replace(":"," —"),11.0,TEAL,weight="bold")
+    for j,k in enumerate(("earlier","exclusions")):
+        x=.046+j*.467
+        for i,s in enumerate(d[k]):
+            y=.723-i*.124;q,n=excerpt(s["text"],57,132);put(f,x,y,q,9.1)
+            put(f,x,y-.076,f"Original response [{s['start']}, {s['start']+n})",7.5,MUTED)
+    rule(f,.045,.476,.905)
+    put(f,.046,.449,"What did the matched native-prefix continuations recommend?",11.4,TEAL,weight="bold")
+    for j,arm in enumerate(("intact","neutral","fresh")):
+        x=.046+.306*j;s=d["answers"][arm];put(f,x,.372,arm.capitalize(),9.5,INK,weight="bold")
+        q,n=excerpt(s["text"],43,145);put(f,x,.324,q,8.9)
+        put(f,x,.196,f"Final answer [{s['start']}, {s['start']+n})",7.5,MUTED)
+    rule(f,.045,.147,.905)
+    put(f,.046,.111,"Held-out progress check",9.4,TEAL,weight="bold")
+    put(f,.258,.111,f"{audit['original']['supported']}/{audit['original']['n']} original comparators and {audit['additional']['supported']}/{audit['additional']['n']} additional applications passed the strict novelty check.",8.7)
+    put(f,.046,.055,"The earlier proof and complete pilot answers are released. These three development branches are outside the held-out estimates.",8.1,MUTED)
+    save(f,"productive-development")
+    return ["illustration-sources.json","branch-pilot.json.gz","text-audit-summary.json"]
 
 def idea_origins():
     data=read("supplement-summary.json")["origin_by_fresh"]
@@ -302,6 +374,8 @@ def main():
     if not args.calibration:
         inventory.update(incidence=incidence(),interventions=interventions())
         inventory["idea-origins"]=idea_origins()
+        inventory["productive-development"]=productive_development()
+        inventory["named-actions"]=named_actions()
         for k in selections():
             inventory["case-"+k]=case(k)
     lineage=[dict(figure="figures/detours/"+k+".pdf",inputs={n:hashlib.sha256((DATA/n).read_bytes()).hexdigest() for n in vals}) for k,vals in inventory.items()]

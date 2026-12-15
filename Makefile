@@ -9,6 +9,7 @@ smoke-gpu:
 
 figures:
 	$(if $(wildcard results/detours/supplement-summary.json),$(PYTHON) scripts/detours_ledger.py)
+	$(if $(wildcard results/detours/text-audit-summary.json),$(PYTHON) scripts/detours_paper_evidence.py)
 	$(PYTHON) scripts/figures.py
 	$(if $(wildcard results/revisit/summary.json),$(PYTHON) scripts/revisit_figures.py,$(if $(wildcard results/revisit/validation-initial.json),$(PYTHON) scripts/revisit_figures.py --validation))
 	$(if $(wildcard results/detours/summary.json),$(PYTHON) scripts/detours_figures.py,$(if $(wildcard results/detours/registration.json),$(PYTHON) scripts/detours_figures.py --calibration))

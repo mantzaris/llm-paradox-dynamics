@@ -2,7 +2,9 @@
 
 The detour study asks whether keeping a mistaken reasoning passage affects a later feasible decision. Six decision mechanisms cross logical, interpersonal and mixed recommendations with compatible controls and permission twins. The experiment compares intact passages, token-matched neutral replacements and equally budgeted fresh work on one GPU.
 
-The root paper opens with the detour study. Appendix A contains the original loop study and Appendix B the single-edit follow-up. Their frozen data and figures are checked against commit `991be677b68f96d577a5ae934a1cc1e3c7144c0a`. The held-out registration and scorer audits are under [results/detours](results/detours/). The interim manuscript records the calibration evidence while held-out work proceeds.
+Of 288 held-out responses, the registered scorer nominated four detours, with 254 clear and 30 unresolved. One Qwen courier decision survived the scope check. The model discounted an available courier because a volunteer might be absent, reopened the option, and later invoked the same concern. Across the four nominations, two paired draws per passage yielded 6/8 valid intact finals, 7/8 with neutral text and 6/8 with fresh work under the registered scorer. A later audit of explicit first actions found 8/8 feasible under each treatment. All six courier continuations explicitly chose the approved van before the answer cap. The experiment identified no harmful or helpful matched draw under its registered criteria.
+
+The root paper opens with the detour study. Appendix A contains the original loop study and Appendix B the single-edit follow-up. Their frozen data and figures are checked against commit `991be677b68f96d577a5ae934a1cc1e3c7144c0a`. The release includes all 288 target texts, all 96 matched continuations, exact evidence cuts, conflicting review votes, the post hoc text audit, and source records for each plotted case. [Paper](report.pdf) · [Evidence and registration](results/detours/) · [Figures](figures/detours/)
 
 ## Build the paper from the released evidence
 
@@ -36,6 +38,8 @@ python scripts/detours_run.py endpoints
 python scripts/detours_run.py reduce
 python scripts/detours_audit.py
 python scripts/detours_supplement.py
+python scripts/detours_text_audit.py
+python scripts/detours_named_actions.py
 ```
 
 The inference and analysis commands share a device lock. The reader-checkpoint command verifies stored ballot files and their checksums. Completed raw shards are reusable after interruption once their hashes verify. The primary review and branch stages retain all confirmed parents. The supplemental audit examines the original cut and sampled adjacent moves outside the lexical screen. Its additional replays have their own archive groups and denominators. `python scripts/detours_verify.py --git . --archive "$STUDY_DATA_ROOT"` checks the registration history, raw study records, native prefix ancestry, and quoted evidence in a released checkout.

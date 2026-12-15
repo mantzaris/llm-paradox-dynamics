@@ -36,7 +36,9 @@ def main():
                        "transcripts.json.gz","entry-confirmation.json.gz","passages.json.gz","branch-transcripts.json.gz","branch-scores.json.gz",
                        "selected-cases.json.gz","corroboration.json.gz","figure-lineage.json","archive-index.json.gz",
                        "native-effort-qwen.json","native-effort-gemma.json","entry-snapshot.json","screen-miss-branches.json.gz",
-                       "corroborated-case.json.gz","corroborated-detour-cases.json.gz","supplement-summary.json","supplement-index.json.gz","phase-ledger.json"))
+                       "corroborated-case.json.gz","corroborated-detour-cases.json.gz","supplement-summary.json","supplement-index.json.gz","phase-ledger.json",
+                       "text-audit-plan.json","text-audit-summary.json","text-audit.json.gz","text-example.json.gz","text-audit-index.json.gz","illustration-sources.json",
+                       "named-action-plan.json","named-action-summary.json","named-action-evidence.json.gz","named-action-index.json.gz"))
         required.update(row["figure"] for row in json.loads((ROOT/"results/detours/figure-lineage.json").read_bytes()))
     if required-tracked:raise ValueError(f"Missing required tracked artifacts {sorted(required-tracked)}")
     important=sorted(p for p in tracked if p in required or p.startswith(("src/","scripts/","tests/","configs/","prompts/","figures/","results/")))
@@ -84,7 +86,7 @@ def main():
         data=subprocess.check_output(["git","archive","--format=tar",commit],cwd=ROOT)
         with tarfile.open(fileobj=io.BytesIO(data)) as t:t.extractall(project,filter="data")
         paths=["report.tex","report.pdf","results/manifests/figure-lineage.json"]+sorted(str(p.relative_to(project)) for p in (project/"figures").rglob("*.pdf"))
-        if detours:paths.extend(["results/revisit/figure-lineage.json","results/detours/figure-lineage.json","results/detours/phase-ledger.json"])
+        if detours:paths.extend(["results/revisit/figure-lineage.json","results/detours/figure-lineage.json","results/detours/phase-ledger.json","results/detours/illustration-sources.json"])
         shipped={k:(project/k).read_bytes() for k in paths}
         # Operate only on the extracted copy. Force regeneration from empty build caches.
         for k in paths:(project/k).unlink()

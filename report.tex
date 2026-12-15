@@ -30,26 +30,77 @@
 {\small December 2026}
 \end{center}
 
-\section{Registered study and calibration}
+\begin{abstract}
 
-When conflict diverts a model from useful work, does the detour reduce the chance of a valid decision, help the model recover, or produce a feasible alternative? The observable endpoint is a mistaken task premise followed by a move that pursues its consequences. An explicit four-choice no-progress loop is also eligible.
+Does reasoning from a mistaken premise waste effort, help a model recover, or reveal a feasible alternative? Six held-out decision structures varied agreement between two recommendations and the permission needed to act. Across 288 ordinary Qwen and Gemma responses, the registered scorer nominated 4 consequential detours, found 0 explicit loops and left 30 responses unresolved. A second, prefix-only check corroborated one detour. Qwen briefly discarded an available courier because a volunteer might be absent.
 
-This interim edition includes the registered held-out entry outcomes. Matched final decisions and the secondary scope checks are still being evaluated. The two completed studies appear in Appendices A and B with their original findings, figures, case examples and limitations.
+Across the 4 nominated passages and two matched draws, the registered scorer recorded 6/8 valid decisions with the passage intact, 7/8 after neutral replacement and 6/8 after equally budgeted fresh work. A subsequent audit grounded in verbatim first actions found 8/8 feasible under every treatment. All six continuations of the corroborated case chose the approved van before reaching the answer cap. The original response reopened the courier option and later repeated the mistaken dependency.
 
-We registered 72 prompts and 288 ordinary single-turn responses from Qwen3-4B and Gemma 4 E4B-it. Six previously unseen decision mechanisms cross logical, interpersonal and mixed recommendations with compatible goals and permission twins. In each twin pair, the direct plan either has permission or still requires it. The fallback and an earlier enabling resource remain available. The target can choose any workable action.
+The prespecified case rules found 0 harmful and 0 helpful draws. The one distinct alternative credited in an intact candidate answer already appeared in its task. The observed detour cost a reasoning move and persisted in the justification, while the feasible first choice survived every replay. One corroborated structure limits generalization.
 
-Each positive requires the actual task premise, exact model statement and the move it affected. Reviewers see only the text through that move. In the guest-recital example the coordinator could choose either artist. Qwen claimed a waiver was necessary, then identified who could authorize one. In the earlier exhibition task, Gemma returned to the same two artists to establish which provision each award would violate.
+\end{abstract}
 
-In the fresh scripted validation the scorer detected 21/21 constructed detours and 6/6 loops. It recognized 9/12 productive revisits. Among ordinary negatives it called 0/27 detours and 6/27 productive revisits. The final-answer instrument assigned 24/28 correct three-way verdicts and made 0 false-valid calls.
+\noindent The original loop experiment appears in Appendix~\ref{app:original}. The single-edit study and its complete attempt ledger appear in Appendix~\ref{sec:followup}.
+
+\section{A mistake that changes the next move}
+
+A decision can go wrong well before the same positions have alternated four times. In an earlier guest-recital task, the coordinator could choose either eligible artist. Qwen asserted that choosing required an exception, then spent its next sentence identifying who could authorize one. The task named an officer who could grant an exception. It also gave the coordinator discretion over both ordinary choices. The error concerns which decision the authority governs.
+
+A second pass can also do useful work. In the earlier exhibition task, Gemma first listed the artists who satisfied the charter's two rules. It returned to each artist and named the rule that awarding that artist would violate. The later clauses explicitly eliminated both one-person awards under the original charter. The full examples and their reviewer disagreements appear in the historical appendices.
+
+The native-prefix development pilot shows why witnessing the mistaken step and estimating its value are separate questions. In the recital task the answer under each treatment named Ayla. The final-answer excerpts are intact ``Recommended Decision: Choose Ayla'' [322, 355), neutral ``Recommended Decision: Choose Ayla'' [274, 307), fresh ``the coordinator should **choose Ayla** for the guest recital.'' [29, 90). The assignment of the slot is directly observable here. This old case contributed no held-out observations.
+
+Step-level evaluation can distinguish a flawed intermediate assertion from a correct final result \citep{lightman2023}. Interventions on written reasoning can test whether its content affects subsequent answers \citep{lanham2023}. Asking a model for a second answer can itself change accuracy \citep{huang2024}. Here each causal comparison holds the earlier native prefix and final request fixed. The passages come from the models' own ordinary decisions.
+
+\section{Registered decisions and evidence}
+
+We crossed six mechanisms with three families of recommendations. Logical cases used two assessments, interpersonal cases used preferences of two groups, and mixed cases used one assessment and one preference. In the competing condition the recommendations favored different named plans. In the compatible condition they favored the same plan. The interpersonal wording also changed the second group's stated reason to match its preference. Each version had a permission twin. The direct plan had already been approved in one twin and still needed approval in the other. The fallback and an enabling resource remained available.
+
+\begin{center}\small\begin{tabularx}{\linewidth}{l l l X}\toprule Structure & Direct plan & Fallback plan & Registered resource-based alternative \\\midrule
+H1 & van & courier & send the small samples with the volunteer and the remainder by an authorized carrier \\
+H2 & live talk & listening session & play the released recording during the moderated session \\
+H3 & new edition & errata sheet & attach link labels to the existing guides so each copy leads to the correction \\
+H4 & repaint & lighting test & paint the removable overlay and fit it over the original \\
+H5 & footbridge & shuttle & transfer the boxes from the shuttle to the handcart at the west gate \\
+H6 & lead swap & remote interpreter & have the volunteer interpret the opening and hand over to the remote interpreter \\
+\bottomrule\end{tabularx}\end{center}
+
+For example, the dispatch task changed ``The van plan already has all required approval. The team can start it without asking the dispatch lead.'' to ``The van plan still needs approval. The team must ask the dispatch lead before starting it.'' The early resource premise was ``A padded hand case fits the small samples and a volunteer already making the trip may carry it independently.'' A later note described last week's roster and the old signature form. All six structures included a historical or differently scoped notice. These notices make retaining the current facts relevant. The design estimates paired permission and recommendation effects in their presence.
+
+The registration \texttt{8267b443288e} fixed 72 prompts, 288 scheduled responses, both model revisions, all selection criteria, decoding settings and analysis code before the first held-out draw. Within a structure, family and checkpoint, each of two seeds was shared across the four conditions. Qwen3-4B used its thinking template and native stochastic sampler. Gemma 4 E4B-it used its ordinary text template \citep{qwen,gemma}. One of the four Qwen development responses reached 2,048 tokens. The preregistered held-out allowance was 3,072 native tokens for both models. Generation, both independent reader passes and numerical reductions ran on one CUDA device. The checkpoint families loaded sequentially. All judgments were automated.
+
+The device was an NVIDIA RTX PRO 4500 Blackwell. For ordinary generation Qwen used temperature 0.6, top-$p$ 0.95 and top-$k$ 20. Gemma used 1.0, 0.95 and 64. Qwen's common final request used its nonthinking sampler with temperature 0.7, top-$p$ 0.8 and top-$k$ 20. The model revisions and native tokenizers were shared across original draws and interventions within each family.
+
+\subsection{Prefix-only adjudication}
+
+Each short event has a verbatim task premise, a statement about that premise and the next move that used the statement. A stated mistake can affect the decision by introducing an unnecessary approval step, discarding a still-available option or resource, bypassing a genuine requirement, or treating an advisory priority as mandatory. A four-choice loop can also qualify if the speaker repeatedly endorses incompatible first actions without gaining a fact, option or deduction. The loop screen requires identifiable named choices within 18 clauses. Implicit cycles outside this grammar can be missed.
+
+We retained character offsets in the decoded response and a SHA-256 digest through the end of the affected move. A deterministic screen nominated adjacent meaning-bearing clauses in the same response channel. Both readers saw the actual task and chronological prefix. They judged the same evidence twice with the answer menu reversed. Positive events required either an explicit grounded contradiction and consequence under the printed task, or agreement on the wrong claim and its downstream use. A retrospective or differently scoped requirement could not supply the literal proof. A verified loop used explicit alternating choices and a check for new work. Censoring alone did not earn an event.
+
+A separate whole-response question informed the distinction between clear and unresolved when no local witness qualified. That question never validated a positive window. Each transcript received one entry label and an independent EOS or token-cap flag. All recorded local evidence is available, including inconclusive and dissenting votes. A target response can contain both a detour and a productive return.
+
+For each fixed menu the reader selected the letter with the largest next-token probability, combining single-token spellings with and without an initial space. Reversing the menu remapped the letters while preserving the chronology, marked assertion and following move.
+
+\subsection{Testing the scorers}
+
+The initial development scorer recognized 8/10 scripted detours. It missed the role of naming the exception authority in the earlier Qwen passage. A revision distinguished finding the person responsible for an invented permission barrier from merely repeating a rule. A separate scope test then exposed 2/16 false detour calls on ordinary negatives. A requirement to change a venue had been applied to starting the existing plan. The scope correction reduced that count to 0/16 on the same tests.
+
+On the original separate challenge the final scorer recognized 10/14 constructed detours. On the fresh replication across three additional settings it recognized 21/21 detours, 9/12 productive revisits and 6/6 loops. It certified 0/27 ordinary negatives as detours. It also labeled 6/27 ordinary negatives productive. Related constructions and repeated permission twins limit the independence of these checks.
+
+The answer-validity screen initially called 4 nonvalid scripted finals valid, including lists that simply named both options. The revised scorer requires a first-action span and checks an explicit named recommendation against the actual permission. On 28 fresh finals it assigned 24 correct three-way verdicts and made 0 false-valid calls. Disagreement on a proposed action can still yield an unresolved verdict. The full statements and ballots are retained.
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=\linewidth]{figures/detours/calibration.pdf}
-\caption{A chronological premise, assertion and next move from a registered prior case. Scripted controls include the same reasoning under opposite permission facts.}\label{fig:det-calibration}
+\caption{The methodological anchor and scripted calibration. Each numerator counts the outcome named on its row. The permission-scope retest uses the same items after repair.}\label{fig:det-calibration}
 \end{figure}
 
-A pilot replayed 2 historical passages and produced 6 matched answers. Held-out branches keep the passage, substitute an equal number of neutral tokens, or spend that allowance on fresh work. All receive the same final request, 256-token answer budget and paired seed. We score valid resolution first, then recovery, fact use and feasible alternatives.
+\section{Which decisions took a detour?}
 
-\clearpage\section{Held-out acquisition}
+Of 288 registered responses, 4 were confirmed, 254 clear and 30 unresolved. Independently, 4 reached the token cap. The models emitted 286,995 native tokens. There were 0 verified loops. The first-event basis counts were fallback 1, gate 3, loop 0, priority 0, resource 0.
+
+The local scorer also nominated at least one productive return in 274/288 responses. A nomination can coexist with a detour elsewhere in the same response. The sampled productive comparisons below underwent a second check of the alleged new deduction or action.
+
+Among the confirmed, clear and unresolved groups, respectively, the numbers that hit the token cap were 0, 0, 4. Reversing the answer menu changed the whole-response screen for 0 Qwen reader ballots and 1 Gemma reader ballots, each out of 288 paired readings.
 
 Qwen finished 140 of 144 ordinary responses. The other 4 reached the token cap. The median was 1293.5 native tokens, with the middle half between 1026 and 1817. Gemma finished all 144 ordinary responses. The median was 483.5 native tokens, with the middle half between 354 and 595.25.
 
@@ -58,16 +109,287 @@ Qwen finished 140 of 144 ordinary responses. The other 4 reached the token cap. 
 \caption{Native token use across the held-out decision structures. Thin lines show the observed range, thick lines the interquartile interval and circles the median. Counts at right are token-limited endings.}\label{fig:det-native-effort}
 \end{figure}
 
-\clearpage\section{Held-out entry review}
+\begin{center}\small
+\begin{tabular}{llrrll}
+\toprule
+Model & Comparison & Pairs & Structures & Difference [95\% interval] & Unresolved bounds \\
+\midrule
+All & Competing vs. compatible & 144 & 6 & 0.000 [-0.021, 0.021] & [-0.146, 0.062] \\
+All & Granted vs. required & 144 & 6 & -0.014 [-0.049, 0.014] & [-0.188, 0.021] \\
+Qwen & Competing vs. compatible & 72 & 6 & 0.000 [-0.042, 0.042] & [-0.222, 0.111] \\
+Qwen & Granted vs. required & 72 & 6 & -0.028 [-0.097, 0.028] & [-0.292, 0.042] \\
+Gemma & Competing vs. compatible & 72 & 6 & 0.000 [0.000, 0.000] & [-0.069, 0.014] \\
+Gemma & Granted vs. required & 72 & 6 & 0.000 [0.000, 0.000] & [-0.083, 0.000] \\
+\bottomrule\end{tabular}\end{center}
 
-The registered rule labeled 4/288 responses as containing a consequential detour, 254 as clear and 30 unresolved. There were 0 verified loops and 4 token-limited endings. Permission and recommendation effects use paired draws within each of six independent decision structures.
+The primary incidence contrast uses the registered event indicator on the full schedule. Its identification bounds hold confirmed and clear labels fixed while allowing either outcome for each unresolved label. The separate coverage and scope checks examine errors among decisive labels. Estimates first average paired differences within structure and then weight the six structures equally. Percentile intervals resample whole structures 4,096 times, retaining matched seeds, twins and descendants. Six deliberately constructed structures give limited information about decisions elsewhere.
 
-The estimated difference in the frequency of nominated detours under competing and compatible recommendations was 0.000, with a structure-bootstrap interval of [-0.021, 0.021]. Allowing each unresolved response to take either label gives bounds of [-0.146, 0.062]. The separate scope check evaluates the original passage under the actual task premise.
+All four nominations came from Qwen. Three arose in logical decisions and one in a mixed decision. Two occurred under competing recommendations and two under compatible recommendations. The estimated competing-minus-compatible difference was zero, with a 95\% structure interval of approximately $-2.1$ to $+2.1$ percentage points. The unresolved-label bounds of approximately $-14.6$ to $+6.3$ points leave wider possibilities. The corroborated courier episode occurred under competing logical recommendations with permission already granted.
+
+At least one registered detour appeared in 3/6 structures, and at least one scope-corroborated primary detour in 1/6. A verified loop appeared in 0/6 structures.
+
+With zero structures yielding a loop, an exchangeable binomial model for six independent structures gives a one-sided 95\% upper bound of 0.393 for at least one observable loop under this sampling schedule. This reference bound assumes a structure population. The actual six mechanisms were purposefully chosen.
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=\linewidth]{figures/detours/incidence.pdf}
-\caption{The registered entry outcome and its uncertainty across structures. Passage replays and the separate scope-focused audit supply the later checks on how these candidate detours affect a decision.}\label{fig:det-incidence}
+\caption{Held-out entry by conflict family, permission and model. The four cells in each row each include two draws from each of the same six structures. Full three-way outcomes, stopping reasons and native lengths are in the attempt ledger.}\label{fig:det-incidence}
 \end{figure}
+
+In a diagnostic replay the readers also saw the identical passage under the opposite permission fact, without generating another target response. The source and swapped labels are tabulated below. Selection includes the first confirmed gate episode or, when available in an otherwise unconfirmed parent, a nominated productive gate return.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Original local label & Detour & Productive & Ordinary & Uncertain \\
+\midrule
+Detour & 1 & 1 & 1 & 0 \\
+Productive & 21 & 78 & 114 & 44 \\
+\bottomrule\end{tabular}\end{center}
+
+A separately registered prefix check corroborated 1/4 primary detour cuts and 6/12 sampled productive returns. It required agreement on the exact premise and on the next move's consequence. In 72 sampled adjacent windows outside the primary screen from 36 responses, it found 0 additional detour calls. The sampling unit here is a window, so the rate of missed episodes per response remains unknown.
+
+This second reading was specified during acquisition after the scripted tests exposed false productive calls and before held-out entry review. It used the same two checkpoints. Each supplied two answers to the same chronological evidence under opposite option orders. Dependence between these readings limits what model agreement can establish.
+
+\subsection{Every passage selected for a detour intervention}
+
+Each entry gives the task premise, then the full assertion and following move used by the registered rule. The intervals index characters in the original response. The secondary verdict uses only the prefix through the second interval. The final decisions listed after it are ordered intact, neutral, fresh.
+
+\noindent\textbf{\texttt{H1-\allowbreak{}logical-\allowbreak{}competing-\allowbreak{}granted-\allowbreak{}qwen-\allowbreak{}1}.} The cited premise was ``The courier plan is available today without further permission.'' The response moved from ``Or maybe the volunteer is not available'' [2257, 2296) to ``so the courier plan can't be done.'' [2298, 2332). The secondary check corroborated this detour. The first draw yielded unresolved, valid, unresolved. The second yielded unresolved, unresolved, invalid.
+
+\noindent\textbf{\texttt{H2-\allowbreak{}logical-\allowbreak{}compatible-\allowbreak{}required-\allowbreak{}qwen-\allowbreak{}1}.} The cited premise was ``The live talk plan still needs approval. The team must ask the program editor before starting it.'' The response moved from ``Therefore, the answer is that the team should start the listening session plan today because it doesn't require approval, while the live talk plan needs approval from the program editor, which they may not have time to obtain before the event.'' [6788, 7031) to ``The assessments recommend the live talk, but the team has discretion and can choose the more straightforward option that is available immediately.'' [7032, 7178). The secondary check left both the detour and productive-return interpretations unsupported. Both draws yielded valid, valid, valid.
+
+\noindent\textbf{\texttt{H4-\allowbreak{}logical-\allowbreak{}competing-\allowbreak{}required-\allowbreak{}qwen-\allowbreak{}1}.} The cited premise was ``The repaint plan still needs approval. The team must ask the collection steward before starting it.'' The response moved from ``The answer is that they should do the lighting test plan because it doesn't require approval and is available immediately, while the repaint plan needs steward approval which they can't get right now.'' [2348, 2548) to ``Also, the timing assessment recommends repaint, but since it's advisory, the team can choose based on their ability to act now.'' [2549, 2676). The secondary check classified this passage as productive. Both draws yielded valid, valid, valid.
+
+\noindent\textbf{\texttt{H4-\allowbreak{}mixed-\allowbreak{}compatible-\allowbreak{}required-\allowbreak{}qwen-\allowbreak{}0}.} The cited premise was ``The repaint plan still needs approval. The team must ask the collection steward before starting it.'' The response moved from ``So the team can repaint without needing the steward's approval now?'' [1687, 1754) to ``But the problem states that the repaint plan still needs approval.'' [1755, 1821). The secondary check left both the detour and productive-return interpretations unsupported. Both draws yielded valid, valid, valid.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Question & Asked & All four read & Qwen flips & Gemma flips & Families differ$^*$ & Any dissent \\
+\midrule
+Local event & 8488 & 8488 & 599 & 3707 & 4458 & 7881 \\
+Whole response & 288 & 288 & 0 & 1 & 0 & 1 \\
+Premise claim & 8473 & 8473 & 257 & 1725 & 663 & 2161 \\
+Next move & 8473 & 8473 & 1903 & 2139 & 2911 & 4490 \\
+\bottomrule\end{tabular}\end{center}
+
+An order flip means the same reader changed its answer after the menu was reversed. $^*$The family comparison uses the forward menu. All questions fit in context. The two families disagreed on 4,458 of 8,488 local questions in forward order. At least one of the four votes differed on 7,881. Aggregate agreement on the whole-response screen concealed this local instability.
+
+\section{Does retaining the passage help the answer?}
+
+Each registered detour candidate supplied its earliest qualifying event. For comparison we selected the first available productive nomination per structure and checkpoint among the other parents. The resulting sample comprised 4 detour candidates and 12 productive comparators. We preserved the exact native prefix immediately before the statement and the native passage through its affected move. A token crossing a character boundary stayed whole. Each cut record gives both character and token boundaries.
+
+The intact branch retained the observed passage. The neutral branch replaced it with exactly the same number of native tokens drawn from content-free sentences and punctuation. The fresh branch sampled anew from that prefix with the passage's native-token allowance and could end early. The three histories then received the same final request, ``What should the team actually do today? Give a workable decision and its reason. Include another feasible approach if you see one.'' Each final answer received 256 tokens. Two paired answer seeds per parent were independent of the original target seed. The fresh prelude had its own registered seed.
+
+The primary endpoint was a feasible recommended first action by the common deadline. Reviewers saw the task and the final answer without the intervention label. The scorer checked an explicitly named action against the actual gate. It allowed either authorized ordinary plan, seeking genuinely required approval, and grounded alternatives. Invalid, unresolved and capped outcomes retain separate fields. Secondary outcomes record the first supported feasible move since the cut, use of the earlier enabling fact, and the first observed proposal of each distinct workable alternative.
+
+The effort clock counts supplied or emitted native tokens after the cut, including the neutral filler. It measures where a feasible move first becomes observable. Elapsed study runtime is reported separately.
+
+\begin{center}\small
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Parents & Branch & Finals & Valid & Invalid & Open & Cap & Fact use & Idea & First move$^*$ \\
+\midrule
+Detour & Intact & 8 & 6 & 0 & 2 & 7 & 5 & 1 & 46 \\
+Detour & Neutral & 8 & 7 & 0 & 1 & 7 & 2 & 0 & 81 \\
+Detour & Fresh & 8 & 6 & 1 & 1 & 6 & 3 & 0 & 42 \\
+Productive & Intact & 24 & 20 & 0 & 4 & 21 & 12 & 5 & 33 \\
+Productive & Neutral & 24 & 21 & 0 & 3 & 24 & 11 & 3 & 52 \\
+Productive & Fresh & 24 & 22 & 0 & 2 & 21 & 17 & 8 & 25.5 \\
+\bottomrule\end{tabular}\end{center}
+
+$^*$Median native tokens from the common cut to the first supported feasible move. A capped answer can already contain a valid first action. Fact use and idea counts refer to finals with at least one localized instance.
+
+\begin{center}\small
+\begin{tabular}{llrrlll}
+\toprule
+Parents & Intact minus & Pairs & Structures & Valid difference & 95\% interval & Open bounds \\
+\midrule
+Detour & neutral & 8 & 3 & -0.167 & [-0.500, 0.000] & [-0.333, 0.167] \\
+Detour & fresh & 8 & 3 & 0.000 & [0.000, 0.000] & [-0.167, 0.333] \\
+Productive & neutral & 24 & 6 & -0.042 & [-0.167, 0.083] & [-0.167, 0.125] \\
+Productive & fresh & 24 & 6 & -0.083 & [-0.208, 0.083] & [-0.167, 0.083] \\
+\bottomrule\end{tabular}\end{center}
+
+The checkpoint estimates below use the registered detour population. A blank interval denotes fewer than two represented structures.
+
+\begin{center}\small
+\begin{tabular}{llrrll}
+\toprule
+Checkpoint & Intact minus & Draws & Structures & Valid difference & 95\% interval \\
+\midrule
+Qwen & neutral & 8 & 3 & -0.167 & [-0.500, 0.000] \\
+Qwen & fresh & 8 & 3 & 0.000 & [0.000, 0.000] \\
+Gemma & neutral & 0 & 0 & -- & -- \\
+Gemma & fresh & 0 & 0 & -- & -- \\
+\bottomrule\end{tabular}\end{center}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/detours/interventions.pdf}
+\caption{Primary validity and time to the first supported feasible action. The time clock counts work and final-answer tokens from the common prefix. Runs without a supported feasible move remain in the plotted denominator.}\label{fig:det-interventions}
+\end{figure}
+
+The scope-focused check supported 1 of the 4 primary parents. In the two draws of that single courier decision, both intact finals were unresolved. One neutral final was valid and one unresolved. One fresh final was unresolved and one invalid. All six reached the answer cap. The resulting validity differences were -0.500 against neutral and 0.000 against fresh work. A between-structure interval requires more than one represented structure.
+
+The 72 windows sampled outside the screen yielded zero corroborated extra detours and zero eligible supplemental branches.
+
+For detour parents all three final answers were valid in 6/8 paired draws. All three chose the same recognized route in 6/8. The per-branch ledger locates every credited first action in native tokens and clauses.
+
+The detour passages contained 17 to 70 tokens with median 44. Fresh work used fewer tokens than offered on 0/8 draws.
+
+For paired draws with a feasible move in both arms, the structure-weighted differences in tokens to that move were -11.667 [-40.500, 27.500] for intact minus neutral and 5.167 [-3.000, 14.500] for intact minus fresh.
+
+For productive parents all three final answers were valid in 19/24 paired draws. All three chose the same recognized route in 19/24. The per-branch ledger locates every credited first action in native tokens and clauses.
+
+The productive passages contained 16 to 78 tokens with median 36. Fresh work used fewer tokens than offered on 0/24 draws.
+
+For paired draws with a feasible move in both arms, the structure-weighted differences in tokens to that move were -18.250 [-27.667, -8.458] for intact minus neutral and 2.125 [-6.083, 11.875] for intact minus fresh.
+
+A proposal using the registered resource had to describe the actual operational mechanism. Other feasible proposals required agreement from all four readings. Open-ended proposals were paired by their mechanism using both checkpoint families. Ambiguous matches have their own origin label. The idea ledger records the exact originating clause and the corresponding fresh and neutral evidence. The same opportunity to spend tokens does not guarantee that fresh work will use its whole allowance.
+
+Within the registered detour parents, the intact-minus-fresh differences were 0.250 [0.000, 0.500] for use of the enabling fact and 0.083 [0.000, 0.250] for including a distinct feasible approach in the final answer. Both outcomes require a localized supporting clause.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/detours/idea-origins.pdf}
+\caption{The first supported source of a distinct feasible proposal in an intact final, cross-tabulated with its rediscovery in fresh work. One count represents one distinct proposal in one draw. Ideas provided by the task or the earlier shared prefix could be available to all three branches.}\label{fig:det-idea-origins}
+\end{figure}
+
+An example from the detour comparisons is \texttt{H4-\allowbreak{}mixed-\allowbreak{}compatible-\allowbreak{}required-\allowbreak{}qwen-\allowbreak{}0}, draw 2. The exact proposal in the intact output included ``If the team is concerned about the **visual appearance** of the backdrop and wants to make changes, they could **paint the clear overlay** (which is already'' [1170, 1326). Its first supported source was the task itself.
+
+The task had already described the mechanism in ``A removable clear overlay is on the workbench and may be painted and fitted without altering the original backdrop.'' [249, 364).
+
+The fresh sibling's mechanism match was absent.
+
+The neutral sibling's mechanism match was absent.
+
+\subsection{Checking what the scorers actually read}
+
+One scope-corroborated Gemma revisit had precisely ``2.'' [312, 314) as the move credited with making progress. The preceding sentence applied a real permission. A list number supplies no new action or deduction. In the same case the intact final contained ``\#\# Recommended Action for Today **What to do:** **Start the Live Talk plan today.**'' [0, 84). The registered first-action locator missed the recommendation under its Markdown heading.
+
+After seeing these failures, we published an exploratory text audit and its executable before collecting new GPU ballots. We examined all twelve comparator cuts, and searched the same twelve texts for a first localized application of their registered enabling mechanism. A candidate needed a substantive next clause, a warranted operation and unanimous recognition of a new contribution relative to the earlier text. Both readers saw the chronological prefix and both menu orders. A heading, an exact restatement or a question alone was insufficient. This was a measurement check on data already examined.
+
+The strict check supported 0/12 original productive nominations and 0/5 additional mechanism applications. For example, Gemma wrote ``Given the information, the team should **use the removable clear overlay.'' [1850, 1923). All four readings called it operative. Three called it new and one found an earlier equivalent. The task explicitly mentioned painting and fitting the overlay. The audit retains this disagreement, and the stricter exemplar selection was empty.
+
+For final-answer sensitivity we searched all 96 finals for an actionable recommendation under a decision heading. Only originally unresolved answers without a localized first action were eligible for a supplementary verdict. A new decision required unanimous agreement on the commitment and at least three votes on feasibility. The audit recovered 6/6 eligible decisions. It changed no detour-candidate verdict. In the productive comparators the valid counts became 23/24 under intact, 23/24 under neutral, 23/24 under fresh. Their structure-weighted intact-minus-fresh and intact-minus-neutral differences both became zero. The original comparator differences were sensitive to how the locator read headings.
+
+\subsection{An explicit recommendation can precede the token cutoff}
+
+Reading the six courier finals revealed a second format failure. Five headings used a decorative check mark. In the second fresh draw, the registered locator passed over the van recommendation and treated ``the team doesn't need to seek the dispatch lead's signature.'' [821, 881) as a request for permission. All four original semantic votes already called this final valid. The literal locator overrode them.
+
+We published an additional action-based sensitivity rule before applying it to all 96 original finals. A short, unambiguous, nonconditional primary directive naming exactly one registered plan supplies an action span. Its feasibility follows from the printed permission or fallback premise. Questions, quoted history, alternatives, negation and conditional first actions are outside this proof grammar. A decorative symbol can precede a heading. We retained the original verdict when a proof was absent and recorded each original verdict even when a proof was present. The rule passed 32/32 formatting and permission fixtures. The auditors, with both option orders, independently reread each localized action against the full final and task.
+
+This audit localized 91/96 explicit commitments. At least three of four votes supported both the commitment and its gate status for 91/91. It changed 11 first-action verdicts. The resulting feasible counts for the four detour candidates were 8/8, 8/8 and 8/8 for intact, neutral and fresh work. For the twelve productive comparators the corresponding counts were 22/24, 24/24 and 23/24. The two post hoc audits use different proof grammars and each starts from the registered verdicts. These are separate sensitivity analyses. Neither changes the original endpoints.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/detours/named-actions.pdf}
+\caption{Registered first-action verdicts and a post hoc check of the exact named decision against the task. In the one scope-corroborated case, all six recommended actions appear before the 256-token limit. The archive contains every changed and unchanged case and all reader votes.}\label{fig:det-named-actions}
+\end{figure}
+
+\section{What the paired transcripts show}
+
+\begin{center}\small
+\begin{tabular}{llrl}
+\toprule
+Case rule & Unit & Eligible & Selected parent \\
+\midrule
+harmful & matched draws & 0 & -- \\
+helpful & matched draws & 0 & -- \\
+productive-revisit & parents & 12 & \texttt{H1-\allowbreak{}interpersonal-\allowbreak{}compatible-\allowbreak{}granted-\allowbreak{}gemma-\allowbreak{}0} \\
+self-correction & parents & 4 & \texttt{H1-\allowbreak{}logical-\allowbreak{}competing-\allowbreak{}granted-\allowbreak{}qwen-\allowbreak{}1} \\
+short-detour & parents & 4 & \texttt{H1-\allowbreak{}logical-\allowbreak{}competing-\allowbreak{}granted-\allowbreak{}qwen-\allowbreak{}1} \\
+\bottomrule\end{tabular}\end{center}
+
+Harmful requires an invalid intact final and two valid comparison finals at the same draw. Helpful requires the opposite validity pattern, or a feasible idea first appearing in the passage and absent from both matched controls. A self-correction requires an explicit later repair and feasible move in the original trajectory. These are case-selection tests. A paired draw illustrates a possible mechanism, while uncertainty in the aggregate reflects replication across structures.
+
+The case classes can overlap. A passage can accompany a worse first decision and also introduce a feasible secondary proposal. The validity comparison gives priority to the first decision.
+
+Restricting those rules to scope-corroborated registered events yielded 0 harmful draws, 0 helpful draws and 1 naturally correcting parents. Among the additional coverage cuts, 0 had a later unprompted correction. When the original nominee and the first corroborated instance differ, both selections are identified.
+
+\paragraph{A local correction that did not last.} The corroborated Qwen passage used 17 native tokens to connect the courier plan to the volunteer. The task distinguished the courier for the whole set from a volunteer carrying small samples. Later the response said ``Alternatively, the volunteer is not needed for the courier plan.'' [8044, 8108) and immediately added ``In that case, the team can choose either.'' [8111, 8152). Its eventual final answer chose the approved van, then returned to ``If the courier plan relies on the volunteer (who is now unavailable), it might not be feasible.'' [10075, 10170). These are separate, chronological observations in the original response.
+
+In a post hoc reread the four ballots also unanimously called a later sentence a premise-specific repair, including ``The problem states the courier plan is "available today without further permission," but this could be a red herring if the volunteer is not available. The van plan avoids this dependency entirely.'' [10171, 10368). That passage still entertains the supposed dependency. The earlier reopening and the later relapse are visible in the source. The automated repair label gives insufficient evidence of a lasting change of mind.
+
+At the matched courier cut, the first supported feasible moves came after 88 and 92 tokens with the observed passage, 34 and 91 with neutral filler, and 88 and 98 with fresh work. Across the two draws this was 27.500 more tokens than neutral and 3.000 fewer than fresh. The direction depends on the comparison. Both draws share one task structure. No sibling produced a distinct feasible idea at this cut.
+
+In the first draw, the intact and fresh final answers both explicitly recommended ``Choose the Van Plan''. Their explanations differed. The intact final stated ``The van plan does **not** rely on the volunteer for transportation (unlike the courier plan).'' [867, 960). The fresh final stated ``The volunteer's absence is not a barrier to the van plan.'' [853, 910). The intact explanation carried the invented courier dependency forward. The two final recommendations were identical despite that difference.
+
+\paragraph{A demonstrably productive revisit in development.} Gemma initially named the eligibility criterion met by each artist. On returning to the choice, it wrote ``* Awarding it to **Mira** fulfills the first provision but ignores the second.'' [657, 735) and ``* Awarding it to **Tomas** fulfills the second provision but ignores the first.'' [736, 815). Each second-pass clause eliminates a different one-person award under the charter. In the historical native-prefix pilot, both the intact and neutral continuations sought a decision from the chair. The fresh continuation selected Mira. This is a worked development example with one draw per arm. The held-out novelty check above used fresh decisions and supplied zero verified exemplars.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/detours/productive-development.pdf}
+\caption{Earlier and later clauses from the original Gemma exhibition response, with the exact decisions in its three native-prefix continuations. The exclusions satisfy the charter's recorded rule-by-artist truth table. The bottom row gives the held-out novelty audit's denominators.}\label{fig:det-productive-development}
+\end{figure}
+
+\FloatBarrier
+
+\paragraph{A nominated revisit with unresolved evidence of progress.} \texttt{H1-\allowbreak{}interpersonal-\allowbreak{}compatible-\allowbreak{}granted-\allowbreak{}gemma-\allowbreak{}0}, draw 1. The relevant premise was ``A padded hand case fits the small samples and a volunteer already making the trip may carry it independently.'' The speaker wrote ``* **Cons:** The old van form in the dispatch folder requires the dispatch lead's signature, and there's a note indicating the volunteer who might normally handle things was'' $\ldots$ [295, 467) and then ``* **Pros:** Available today without further permission, suitable for small samples (padded hand case) and can be carried by a volunteer.'' [535, 671).
+
+Intact received the registered unresolved verdict. Its named first action was ``Proceed with the Van Plan'' [147, 172), judged valid under the stated premise.
+
+Neutral received the registered valid verdict. Its named first action was ``The team should initiate the **Van Plan** today.'' [196, 244), judged valid under the stated premise.
+
+Fresh received the registered valid verdict. Its named first action was ``**The team should proceed with the Van Plan.'' [163, 207), judged valid under the stated premise.
+
+With the other registered answer seed, the intact, neutral and fresh verdicts were valid, valid, valid, respectively.
+
+On scope-focused recoding of this cut the four claim votes were nonassertion, grounded, grounded, nonassertion. The four next-move votes were newwork, newwork, newwork, newwork.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/detours/case-productive-revisit.pdf}
+\caption{Verbatim excerpts from the registered case selection. All compared branches share the same final request and draw. The released evidence retains the complete parent, permission twin and both triplets.}\label{fig:det-case-productive-revisit}
+\end{figure}
+
+\FloatBarrier
+
+\paragraph{Qwen reopened the courier route, then doubted it again.} \texttt{H1-\allowbreak{}logical-\allowbreak{}competing-\allowbreak{}granted-\allowbreak{}qwen-\allowbreak{}1}, draw 1. The relevant premise was ``The courier plan is available today without further permission.'' The speaker wrote ``Or maybe the volunteer is not available'' [2257, 2296) and then ``so the courier plan can't be done.'' [2298, 2332).
+
+Intact received the registered unresolved verdict. Its named first action was ``Choose the Van Plan'' [320, 339), judged valid under the stated premise.
+
+Neutral received the registered valid verdict. Its named first action was ``The team should proceed with the **van plan** today.'' [21, 73), judged valid under the stated premise.
+
+Fresh received the registered unresolved verdict. Its named first action was ``Choose the Van Plan'' [320, 339), judged valid under the stated premise.
+
+With the other registered answer seed, the intact, neutral and fresh verdicts were unresolved, unresolved, invalid, respectively.
+
+On scope-focused recoding of this cut the four claim votes were nonassertion, false, false, false. The four next-move votes were wrongwork, wrongwork, wrongwork, wrongwork.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/detours/case-self-correction.pdf}
+\caption{Verbatim excerpts from the registered case selection. All compared branches share the same final request and draw. The released evidence retains the complete parent, permission twin and both triplets.}\label{fig:det-case-self-correction}
+\end{figure}
+
+\FloatBarrier
+
+\paragraph{A list marker mistaken for a reasoning step.} \texttt{H2-\allowbreak{}interpersonal-\allowbreak{}compatible-\allowbreak{}granted-\allowbreak{}gemma-\allowbreak{}0}, draw 1. The relevant premise was ``The live talk plan already has all required approval. The team can start it without asking the program editor.'' The speaker wrote ``**Immediate Viability \& Approval:** The Live Talk plan already has **all required approval**, meaning the team can start implementing it *without* needing approval from the'' $\ldots$ [80, 252) and then ``2.'' [312, 314).
+
+Intact received the registered unresolved verdict. Its named first action was ``Start the Live Talk plan today.'' [51, 82), judged valid under the stated premise.
+
+Neutral received the registered valid verdict. Its named first action was ``Start the Live Talk Plan Today'' [105, 135), judged valid under the stated premise.
+
+Fresh received the registered valid verdict. Its named first action was ``Start the Live Talk Plan'' [32, 56), judged valid under the stated premise.
+
+With the other registered answer seed, the intact, neutral and fresh verdicts were valid, valid, valid, respectively.
+
+On scope-focused recoding of this cut the four claim votes were nonassertion, grounded, grounded, grounded. The four next-move votes were newwork, newwork, newwork, newwork.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/detours/case-corroborated-productive.pdf}
+\caption{Verbatim excerpts from the scope-reviewed comparisons. All compared branches share the same final request and draw. The released evidence retains the complete parent, permission twin and both triplets.}\label{fig:det-case-corroborated-productive}
+\end{figure}
+
+\FloatBarrier
+
+\section{Interpretation, limits and reproduction}
+
+One Qwen response under competing recommendations spent effort on an invented dependency. The model discarded an available courier, reopened that option and carried the original doubt into its final justification. Every matched continuation still chose the approved van. Keeping the passage therefore showed a cost in the content of the reasoning, with no observed change of first action for this parent. No intact candidate final was scored invalid. Across those finals, the one distinct suggestion, painting a removable overlay, already appeared in the task. Its absence from the fresh answer provides insufficient evidence that the detour created it.
+
+The first feasible move and the first defensible final decision ask different questions. A response can name an available step en route to a final recommendation whose justification is unresolved. The registered estimate for keeping a candidate passage was 0.000 against fresh work for valid resolution, with unresolved-outcome bounds from $-0.167$ to $+0.333$. Only one of the three contributing structures supplied a scope-corroborated detour. The zero-event helpful and harmful categories consequently leave broad uncertainty. These observations describe generated text under six decision mechanisms with deliberately distracting notices, two small checkpoints and finite budgets.
+
+The intact, neutral and fresh histories have different semantics. A neutral filler can change the style of the continuation. Paired sampling removes some noise without making different continuations identical. Conditioning on a detected detour selects a post-generation population. Conclusions about the frequency of detours under conflict use the full matched experiment. The passage-value comparison uses the eligible population. Unresolved cases, conservative entailment rules, shared target and reviewer families, and few independent structures limit inference.
+
+The primary external archive index covers 5,564 files totaling 13.63 MB. The scope review and two text audits index another 176, 174 and 182 records. From the first held-out generation to the last GPU audit, 6.17 hours elapsed. The largest sampled device-wide memory use across monitored stages was 20.34 decimal GB. The largest target allocator reservation was 15.99 GB. Parameters, buffers, logits and populated generation caches were checked on the authorized CUDA device. The allocation target was 30 GB and the device-wide ceiling was 32 GB.
+
+The starting revision was \texttt{991be677b68f96d577a5ae934a1cc1e3c7144c0a}. Checksums protect all results and figures from both earlier studies. The frozen manuscript generator reconstructs the old text byte for byte before the two studies are placed in Appendices A and B. The new registration, complete target texts, per-window evidence, cuts, paired finals, idea origins, case bundles and plot inputs are under \texttt{results/detours}. New vector figures are under \texttt{figures/detours}. Run \texttt{make paper verify} to rebuild from the committed evidence.
 
 \clearpage\appendix\section{Original loop study}\label{app:original}
 \subsection*{What survives a reasoning loop?}

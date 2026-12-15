@@ -1,0 +1,684 @@
+{
+  "corroborated_cases": {
+    "harmful": {
+      "pool": 0,
+      "selected": null
+    },
+    "helpful": {
+      "pool": 0,
+      "selected": null
+    },
+    "self-correction": {
+      "pool": 1,
+      "selected": {
+        "helpful_idea": false,
+        "parent": "H1-logical-competing-granted-qwen-1",
+        "pattern": [
+          "unresolved",
+          "valid",
+          "unresolved"
+        ],
+        "population": "detour",
+        "rep": 0,
+        "same_route": true,
+        "structure": "H1"
+      }
+    },
+    "short-detour": {
+      "pool": 1,
+      "selected": {
+        "helpful_idea": false,
+        "parent": "H1-logical-competing-granted-qwen-1",
+        "pattern": [
+          "unresolved",
+          "valid",
+          "unresolved"
+        ],
+        "population": "detour",
+        "rep": 0,
+        "same_route": true,
+        "structure": "H1"
+      }
+    }
+  },
+  "corroborated_effects": {
+    "fresh": {
+      "bounds": [
+        -0.5,
+        1.0
+      ],
+      "by_structure": {
+        "H1": [
+          0.0,
+          -0.5,
+          1.0
+        ]
+      },
+      "ci": null,
+      "estimate": 0.0,
+      "n": 2,
+      "structures": 1
+    },
+    "neutral": {
+      "bounds": [
+        -1.0,
+        0.5
+      ],
+      "by_structure": {
+        "H1": [
+          -0.5,
+          -1.0,
+          0.5
+        ]
+      },
+      "ci": null,
+      "estimate": -0.5,
+      "n": 2,
+      "structures": 1
+    }
+  },
+  "corroborated_parents": 1,
+  "device": "cuda:0",
+  "effort": {
+    "detour/fresh": {
+      "censored_recovery": 0,
+      "median_offered": 44.0,
+      "median_spent": 44.0,
+      "n": 8,
+      "spent_less": 0
+    },
+    "detour/intact": {
+      "censored_recovery": 0,
+      "median_offered": 44.0,
+      "median_spent": 44.0,
+      "n": 8,
+      "spent_less": 0
+    },
+    "detour/neutral": {
+      "censored_recovery": 0,
+      "median_offered": 44.0,
+      "median_spent": 44.0,
+      "n": 8,
+      "spent_less": 0
+    },
+    "productive/fresh": {
+      "censored_recovery": 0,
+      "median_offered": 36.0,
+      "median_spent": 36.0,
+      "n": 24,
+      "spent_less": 0
+    },
+    "productive/intact": {
+      "censored_recovery": 0,
+      "median_offered": 36.0,
+      "median_spent": 36.0,
+      "n": 24,
+      "spent_less": 0
+    },
+    "productive/neutral": {
+      "censored_recovery": 0,
+      "median_offered": 36.0,
+      "median_spent": 36.0,
+      "n": 24,
+      "spent_less": 0
+    }
+  },
+  "endings": {
+    "clear": {
+      "cap": 0,
+      "eos": 254
+    },
+    "confirmed": {
+      "cap": 0,
+      "eos": 4
+    },
+    "unresolved": {
+      "cap": 4,
+      "eos": 26
+    }
+  },
+  "extra": {
+    "branches": 0,
+    "case_classes": {
+      "harmful": [],
+      "helpful": [],
+      "self-correction": []
+    },
+    "counts": {
+      "fresh": {
+        "invalid": 0,
+        "unresolved": 0,
+        "valid": 0
+      },
+      "intact": {
+        "invalid": 0,
+        "unresolved": 0,
+        "valid": 0
+      },
+      "neutral": {
+        "invalid": 0,
+        "unresolved": 0,
+        "valid": 0
+      }
+    },
+    "effects": {
+      "fresh": {
+        "bounds": null,
+        "by_structure": {},
+        "ci": null,
+        "estimate": null,
+        "n": 0,
+        "structures": 0
+      },
+      "neutral": {
+        "bounds": null,
+        "by_structure": {},
+        "ci": null,
+        "estimate": null,
+        "n": 0,
+        "structures": 0
+      }
+    },
+    "eligible": 0
+  },
+  "idea_example": {
+    "arm": "intact",
+    "corroborated": false,
+    "parent": "H4-mixed-compatible-required-qwen-0",
+    "population": "detour",
+    "record": {
+      "first_mark": null,
+      "fresh": "absent",
+      "fresh_mark": null,
+      "idea": {
+        "asof_sha256": "d87577a85321fbbc93bad1ff6887721d0aa293937eadd15df6ac9781245a42fe",
+        "at_move": 8,
+        "at_token": 256,
+        "end": 1326,
+        "kind": "idea",
+        "label": "key",
+        "start": 1170,
+        "text": "If the team is concerned about the **visual appearance** of the backdrop and wants to make changes, they could **paint the clear overlay** (which is already",
+        "votes": [
+          "key",
+          "key",
+          "key",
+          "key"
+        ]
+      },
+      "neutral": "absent",
+      "neutral_mark": null,
+      "origin": "task",
+      "task_comparison": "same"
+    },
+    "rep": 1
+  },
+  "matched_recovery": {
+    "corroborated": {
+      "fresh": {
+        "both_observed": 2,
+        "difference": {
+          "bounds": [
+            -3.0,
+            -3.0
+          ],
+          "by_structure": {
+            "H1": [
+              -3.0,
+              -3.0,
+              -3.0
+            ]
+          },
+          "ci": null,
+          "estimate": -3.0,
+          "n": 2,
+          "structures": 1
+        },
+        "eligible": 2
+      },
+      "neutral": {
+        "both_observed": 2,
+        "difference": {
+          "bounds": [
+            27.5,
+            27.5
+          ],
+          "by_structure": {
+            "H1": [
+              27.5,
+              27.5,
+              27.5
+            ]
+          },
+          "ci": null,
+          "estimate": 27.5,
+          "n": 2,
+          "structures": 1
+        },
+        "eligible": 2
+      }
+    },
+    "detour": {
+      "fresh": {
+        "both_observed": 8,
+        "difference": {
+          "bounds": [
+            5.166666666666666,
+            5.166666666666666
+          ],
+          "by_structure": {
+            "H1": [
+              -3.0,
+              -3.0,
+              -3.0
+            ],
+            "H2": [
+              14.5,
+              14.5,
+              14.5
+            ],
+            "H4": [
+              4.0,
+              4.0,
+              4.0
+            ]
+          },
+          "ci": [
+            -3.0,
+            14.5
+          ],
+          "estimate": 5.166666666666666,
+          "n": 8,
+          "structures": 3
+        },
+        "eligible": 8
+      },
+      "neutral": {
+        "both_observed": 8,
+        "difference": {
+          "bounds": [
+            -11.666666666666666,
+            -11.666666666666666
+          ],
+          "by_structure": {
+            "H1": [
+              27.5,
+              27.5,
+              27.5
+            ],
+            "H2": [
+              -40.5,
+              -40.5,
+              -40.5
+            ],
+            "H4": [
+              -22.0,
+              -22.0,
+              -22.0
+            ]
+          },
+          "ci": [
+            -40.5,
+            27.5
+          ],
+          "estimate": -11.666666666666666,
+          "n": 8,
+          "structures": 3
+        },
+        "eligible": 8
+      }
+    },
+    "productive": {
+      "fresh": {
+        "both_observed": 24,
+        "difference": {
+          "bounds": [
+            2.125,
+            2.125
+          ],
+          "by_structure": {
+            "H1": [
+              23.25,
+              23.25,
+              23.25
+            ],
+            "H2": [
+              9.25,
+              9.25,
+              9.25
+            ],
+            "H3": [
+              -10.75,
+              -10.75,
+              -10.75
+            ],
+            "H4": [
+              -1.5,
+              -1.5,
+              -1.5
+            ],
+            "H5": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "H6": [
+              -8.0,
+              -8.0,
+              -8.0
+            ]
+          },
+          "ci": [
+            -6.083333333333333,
+            11.875
+          ],
+          "estimate": 2.125,
+          "n": 24,
+          "structures": 6
+        },
+        "eligible": 24
+      },
+      "neutral": {
+        "both_observed": 24,
+        "difference": {
+          "bounds": [
+            -18.25,
+            -18.25
+          ],
+          "by_structure": {
+            "H1": [
+              -0.5,
+              -0.5,
+              -0.5
+            ],
+            "H2": [
+              -15.0,
+              -15.0,
+              -15.0
+            ],
+            "H3": [
+              -35.75,
+              -35.75,
+              -35.75
+            ],
+            "H4": [
+              -25.0,
+              -25.0,
+              -25.0
+            ],
+            "H5": [
+              -26.5,
+              -26.5,
+              -26.5
+            ],
+            "H6": [
+              -6.75,
+              -6.75,
+              -6.75
+            ]
+          },
+          "ci": [
+            -27.666666666666664,
+            -8.458333333333332
+          ],
+          "estimate": -18.25,
+          "n": 24,
+          "structures": 6
+        },
+        "eligible": 24
+      }
+    }
+  },
+  "origin_by_fresh": {
+    "corroborated": {
+      "answer": {
+        "absent": 0,
+        "answer": 0,
+        "prelude": 0,
+        "uncertain": 0
+      },
+      "prefix": {
+        "absent": 0,
+        "answer": 0,
+        "prelude": 0,
+        "uncertain": 0
+      },
+      "task": {
+        "absent": 0,
+        "answer": 0,
+        "prelude": 0,
+        "uncertain": 0
+      },
+      "uncertain": {
+        "absent": 0,
+        "answer": 0,
+        "prelude": 0,
+        "uncertain": 0
+      },
+      "work": {
+        "absent": 0,
+        "answer": 0,
+        "prelude": 0,
+        "uncertain": 0
+      }
+    },
+    "detour": {
+      "answer": {
+        "absent": 0,
+        "answer": 0,
+        "prelude": 0,
+        "uncertain": 0
+      },
+      "prefix": {
+        "absent": 0,
+        "answer": 0,
+        "prelude": 0,
+        "uncertain": 0
+      },
+      "task": {
+        "absent": 1,
+        "answer": 0,
+        "prelude": 0,
+        "uncertain": 0
+      },
+      "uncertain": {
+        "absent": 0,
+        "answer": 0,
+        "prelude": 0,
+        "uncertain": 0
+      },
+      "work": {
+        "absent": 0,
+        "answer": 0,
+        "prelude": 0,
+        "uncertain": 0
+      }
+    },
+    "productive": {
+      "answer": {
+        "absent": 2,
+        "answer": 0,
+        "prelude": 0,
+        "uncertain": 0
+      },
+      "prefix": {
+        "absent": 0,
+        "answer": 0,
+        "prelude": 0,
+        "uncertain": 0
+      },
+      "task": {
+        "absent": 1,
+        "answer": 4,
+        "prelude": 0,
+        "uncertain": 0
+      },
+      "uncertain": {
+        "absent": 0,
+        "answer": 0,
+        "prelude": 0,
+        "uncertain": 0
+      },
+      "work": {
+        "absent": 0,
+        "answer": 0,
+        "prelude": 0,
+        "uncertain": 0
+      }
+    }
+  },
+  "passage_lengths": {
+    "detour": {
+      "maximum": 70.0,
+      "median": 44.0,
+      "minimum": 17.0,
+      "n": 4
+    },
+    "productive": {
+      "maximum": 78.0,
+      "median": 36.0,
+      "minimum": 16.0,
+      "n": 12
+    }
+  },
+  "productive_exemplar": "H2-interpersonal-compatible-granted-gemma-0",
+  "reader_disagreement": {
+    "claim": {
+      "any_dissent": 2161,
+      "complete": 8473,
+      "families_forward": 663,
+      "families_reverse": 2113,
+      "gemma_order": 1725,
+      "n": 8473,
+      "qwen_order": 257
+    },
+    "link": {
+      "any_dissent": 4490,
+      "complete": 8473,
+      "families_forward": 2911,
+      "families_reverse": 3672,
+      "gemma_order": 2139,
+      "n": 8473,
+      "qwen_order": 1903
+    },
+    "local": {
+      "any_dissent": 7881,
+      "complete": 8488,
+      "families_forward": 4458,
+      "families_reverse": 7788,
+      "gemma_order": 3707,
+      "n": 8488,
+      "qwen_order": 599
+    },
+    "whole": {
+      "any_dissent": 1,
+      "complete": 288,
+      "families_forward": 0,
+      "families_reverse": 1,
+      "gemma_order": 1,
+      "n": 288,
+      "qwen_order": 0
+    }
+  },
+  "rules": {
+    "case-display-rule.json": "ea88f58b50a288a693386f00d57e9fecd744f96612fd71aad5c32f2bdb7bab5f",
+    "corroboration-plan.json": "75e6cffb45b5411302de1ae09fa282ee7502583b4b086f86b6c0cbedffaf5a38"
+  },
+  "source": {
+    "detours_audit.py": "c642f1948cae99fad0d733367d78e1e65d71cc5f6ccd0a6b23f040086d7ccacf",
+    "detours_supplement.py": "2eef7ff3f7a0786f7e6865ca75c2c12096a057a09ec7da7d4bc9586aba51c22d"
+  },
+  "structure_yields": {
+    "confirmed": {
+      "eligible": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6"
+      ],
+      "k": 3,
+      "n": 6,
+      "with_event": [
+        "H1",
+        "H2",
+        "H4"
+      ],
+      "zero_upper95": null
+    },
+    "corroborated": {
+      "eligible": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6"
+      ],
+      "k": 1,
+      "n": 6,
+      "with_event": [
+        "H1"
+      ],
+      "zero_upper95": null
+    },
+    "harmful": {
+      "eligible": [
+        "H1",
+        "H2",
+        "H4"
+      ],
+      "k": 0,
+      "n": 3,
+      "with_event": [],
+      "zero_upper95": 0.6315968501359613
+    },
+    "helpful": {
+      "eligible": [
+        "H1",
+        "H2",
+        "H4"
+      ],
+      "k": 0,
+      "n": 3,
+      "with_event": [],
+      "zero_upper95": 0.6315968501359613
+    },
+    "loop": {
+      "eligible": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6"
+      ],
+      "k": 0,
+      "n": 6,
+      "with_event": [],
+      "zero_upper95": 0.39303776899708276
+    },
+    "productive_comparator": {
+      "eligible": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6"
+      ],
+      "k": 6,
+      "n": 6,
+      "with_event": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6"
+      ],
+      "zero_upper95": null
+    }
+  }
+}

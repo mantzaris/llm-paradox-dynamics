@@ -24,6 +24,8 @@ STAGES={
     "Secondary prefix audit":("corroboration",["corroboration-plan.json","corroboration.json.gz"]),
     "Screen misses and secondary reduction":("supplement",["screen-miss-branches.json.gz","corroborated-case.json.gz","corroborated-detour-cases.json.gz",
        "supplement-summary.json","supplement-index.json.gz"]),
+    "Post hoc text evidence audit":("text-audit",["text-audit-plan.json","text-audit-summary.json","text-audit.json.gz","text-example.json.gz","text-audit-index.json.gz"]),
+    "Literal named first actions":("named-actions",["named-action-plan.json","named-action-summary.json","named-action-evidence.json.gz","named-action-index.json.gz"]),
 }
 
 def build():
@@ -42,7 +44,7 @@ def build():
         phases.append(phase)
     gate=json.loads((OUT/"gate.json").read_bytes())
     return dict(registration_commit=gate["registration_commit"],phases=phases,
-                acquisition_to_final_seconds=monitors["supplement"]["end_unix"]-monitors["confirmation-qwen-confirmation"]["start_unix"],
+                acquisition_to_final_seconds=monitors["named-actions"]["end_unix"]-monitors["confirmation-qwen-confirmation"]["start_unix"],
                 largest_observed_device_bytes=max(s["max_device_bytes"] for s in monitors.values()),
                 additional_monitor_receipts=sorted(set(monitors)-{m for m,_ in STAGES.values()}))
 if __name__=="__main__":

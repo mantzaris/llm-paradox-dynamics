@@ -86,6 +86,17 @@ def display(kind):
     }[kind]
     if kind == "productive-revisit" and audit["corroborated_progress"]:
         title = "A productive revisit supported by both checks"
+    if kind in ("productive-revisit","corroborated-productive") and (DATA/"text-audit.json.gz").exists():
+        measured = next(r for r in read("text-audit.json.gz")["progress"] if r["parent"]==uid and r["tier"]=="original")
+        if not measured["substantive_text"]:
+            title = "A list marker mistaken for a reasoning step" if e["next"]["text"].strip()=="2." else "A heading mistaken for a reasoning step"
+        elif not measured["supported"]:
+            title = "A nominated revisit with unresolved evidence of progress"
+        else:
+            title = "A return that added a feasible step"
+        inputs.append("text-audit.json.gz")
+    if kind=="self-correction" and uid=="H1-logical-competing-granted-qwen-1":
+        title="Qwen reopened the courier route, then doubted it again"
     if source == "recoded":inputs.append("supplement-summary.json")
     return dict(source=source, uid=uid, rep=rep, bundle=bundle, event=e, audit=audit,
                 decisions=decisions, title=title, inputs=[*inputs, "corroboration.json.gz"])

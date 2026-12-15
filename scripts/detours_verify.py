@@ -86,7 +86,7 @@ if __name__=="__main__":
         from detours_release_checks import complete,external,remote_history
         complete()
         if args.git:remote_history(args.git)
-        if args.archive:external(args.archive)
+        if args.archive:external(args.archive,args.git)
     elif args.archive and (OUT/"entry-confirmation.json.gz").exists():
         from detours_release_checks import entry_archive
         entry_archive(args.archive)

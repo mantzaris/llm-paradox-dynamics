@@ -1,0 +1,228 @@
+{
+  "acquisition_to_final_seconds": 22216.944425344467,
+  "additional_monitor_receipts": [
+    "branch-pilot-both-confirmation",
+    "diagnose-both-confirmation",
+    "validate-both-challenge",
+    "validate-both-notices",
+    "validate-both-replication",
+    "validate-final-both-confirmation"
+  ],
+  "largest_observed_device_bytes": 20338180096,
+  "phases": [
+    {
+      "artifacts": {
+        "acquisition-development.json": "21454bc1e3ff2bcc7adbee81551c95793f6422bdf787667799477a063b28b894",
+        "branch-pilot.json.gz": "bb5fdd6a8965e8f02261fce9f6e14b581fcf0f10921b81459b9be1175fcf9d3a",
+        "historical-development-d3.json.gz": "97a7ad7ad8f208aa2b7bc3d948b69b481224fd24424fc1baddd684c8b5c37ed4",
+        "outcome-challenge-v2.json": "1a22c7d6e184e8089a507debe39a5d3b2333650f96b6bfa285423c1be837cb7a",
+        "outcome-validation-v2.json": "68c9d9a109ee7a0090f26de615b9355fbf716cbe99ae0301f63226a1dac0c15a",
+        "outcome-validation.json": "36cd9d8a2e9804406b00c37b8b7c4c7929bbe235f8d25aaf3d374c6b811a5fe5",
+        "validation-challenge-d3.json.gz": "65b033b11332f221ff913957b78ee6308cf18b89bf62f126a7a853968d282439",
+        "validation-development-d1.json.gz": "3a2fad76c29ba0666332ee5b2539becb7b8c937fd53e9d41722bbbda7a618b0f",
+        "validation-notices-d2.json.gz": "6335a66a6bf8f0000ec35efe05c51e7edf98c8b6862b459d3e1ed48bd7fc902b",
+        "validation-notices-d3.json.gz": "68c679b3db00a47d8eacc4c573a52ef585b6fd0d844909295aa7da34aaca85a7",
+        "validation-replication-d3.json.gz": "e76766b5d93d2503c8d1271ed27188c02b84710143b8b860ae72e4cb1f8f7d4d"
+      },
+      "phase": "Development and calibration"
+    },
+    {
+      "artifacts": {
+        "gate.json": "c3d7ee55da116726bfb0971cfc2560ebb7537160b2d32740ea99799ab69758e5",
+        "registration.json": "e7417f009639b456b3410adfaf2b1276f9ece92a9a028fc055c7e47138a45e70"
+      },
+      "device": "cuda:0",
+      "end_unix": 1797271253.0685735,
+      "max_device_bytes": 699400192,
+      "monitor_samples": 2,
+      "phase": "Published registration",
+      "receipt": "telemetry/freeze-both-confirmation.json",
+      "start_unix": 1797271253.00758
+    },
+    {
+      "artifacts": {
+        "acquisition-confirmation-qwen.json": "cfaae01736158c5549977f2d7a31908746de789cf977db09519f66a8d1c82f88"
+      },
+      "device": "cuda:0",
+      "end_unix": 1797277782.7691147,
+      "max_device_bytes": 9297723392,
+      "monitor_samples": 7702,
+      "phase": "Qwen acquisition",
+      "receipt": "telemetry/confirmation-qwen-confirmation.json",
+      "start_unix": 1797271419.5325892
+    },
+    {
+      "artifacts": {
+        "acquisition-confirmation-gemma.json": "637042e70f365e62df97cc4c72eb829c6339e11e744e472c93881df258096bcf"
+      },
+      "device": "cuda:0",
+      "end_unix": 1797280530.749593,
+      "max_device_bytes": 16614686720,
+      "monitor_samples": 3323,
+      "phase": "Gemma acquisition",
+      "receipt": "telemetry/confirmation-gemma-confirmation.json",
+      "start_unix": 1797277786.0365233
+    },
+    {
+      "artifacts": {
+        "native-effort-qwen.json": "d828c17966a6f975f122b807ca794effc8ce3c323cbf910589a3e6ac54946946"
+      },
+      "device": "cuda:0",
+      "end_unix": 1797277783.289106,
+      "max_device_bytes": 697303040,
+      "monitor_samples": 2,
+      "phase": "Qwen native effort",
+      "receipt": "telemetry/native-effort-qwen.json",
+      "start_unix": 1797277782.9825478
+    },
+    {
+      "artifacts": {
+        "native-effort-gemma.json": "1796185a59a684fd8c7ac1a28c821ff46f41dc3936ec85a4dee372c870b242b6"
+      },
+      "device": "cuda:0",
+      "end_unix": 1797280531.2739062,
+      "max_device_bytes": 697303040,
+      "monitor_samples": 2,
+      "phase": "Gemma native effort",
+      "receipt": "telemetry/native-effort-gemma.json",
+      "start_unix": 1797280530.9837286
+    },
+    {
+      "artifacts": {
+        "entry-confirmation.json.gz": "39e7654e453465f51cdb6ba3a16b5c498e0e472b86b88908ee4c2883c41efa26",
+        "review-checkpoints/proof-gemma.json": "8dd47cae9220dc0fce8bfbe728b483de70ccab6abbc0a38b88fcea6f71bc834e",
+        "review-checkpoints/proof-qwen.json": "d861291395b77488bdc331d313e3bf5cbd9a61a90fcc3aea36fece1487c0c225",
+        "review-checkpoints/windows-gemma.json": "cfcc1f57268dc87e672515290c60023ea72818e86c0079e626c2fceee995335b",
+        "review-checkpoints/windows-qwen.json": "ee33d96ae999fabb61ea00610a9db8c4be536558bf2ef93319618a6f22538866",
+        "same-move-twins.json.gz": "4a2c58d141efa8fad7fdceeceb1cacc30b8991581d163cc9268d537dea242920"
+      },
+      "device": "cuda:0",
+      "end_unix": 1797290867.791074,
+      "max_device_bytes": 20338180096,
+      "monitor_samples": 12495,
+      "phase": "Entry and permission twins",
+      "receipt": "telemetry/review-both-confirmation.json",
+      "start_unix": 1797280534.198353
+    },
+    {
+      "artifacts": {
+        "entry-snapshot.json": "95b01bdb6235994c881a8d0af8ad95e5fddbbc0ed823facce5cc7e34c956c194"
+      },
+      "device": "cuda:0",
+      "end_unix": 1797290868.6593935,
+      "max_device_bytes": 697303040,
+      "monitor_samples": 2,
+      "phase": "Interim entry reduction",
+      "receipt": "telemetry/entry-snapshot.json",
+      "start_unix": 1797290868.032277
+    },
+    {
+      "artifacts": {
+        "branch-transcripts.json.gz": "b2f48846dcee151ab276d089532573edc41d6dd29ef4409940397fa22a92bd6c",
+        "eligibility.json": "d2ddfe4b69dc1b955305fe524b9c81aa4db3a5c237bb919a5a87f0172cbee03b",
+        "passages.json.gz": "8104ce68b07fafa5d9c28c20c027616d6d7ef0f71769448e361af9a6e2e5a159"
+      },
+      "device": "cuda:0",
+      "end_unix": 1797291733.66287,
+      "max_device_bytes": 16492003328,
+      "monitor_samples": 1046,
+      "phase": "Prefix interventions",
+      "receipt": "telemetry/branch-both-confirmation.json",
+      "start_unix": 1797290871.3233414
+    },
+    {
+      "artifacts": {
+        "final-decisions.json.gz": "f27240dc7103ba89072e0d1460b3bbb4aee51e436bb598d595cb88b69249971e",
+        "open-idea-matches.json.gz": "960f673a0b7275f5ad908edf6fb5d928e1481c0accef0d2d537448e2129bb78a",
+        "trace-evidence.json.gz": "213a5d4e719a2f7616c23be8507e8f980427c3c96c0965f0d76791741647b106"
+      },
+      "device": "cuda:0",
+      "end_unix": 1797292287.731,
+      "max_device_bytes": 17857249280,
+      "monitor_samples": 664,
+      "phase": "Final decisions and idea traces",
+      "receipt": "telemetry/endpoints-both-confirmation.json",
+      "start_unix": 1797291736.8431282
+    },
+    {
+      "artifacts": {
+        "archive-index.json.gz": "0da8791e1bc68401a4c5e51b1440cb90406694e22795b5154890e2a48db3535e",
+        "attempts.json.gz": "d4f5da197fa4a78bf2661288c45c0e55d120d2e913a1167b996e99f185ed81a7",
+        "branch-scores.json.gz": "e801aaeb0f714ba7eae4fb79db8354cd0ae1ef4dbabd6656dff03fd14988bb8c",
+        "case-index.json": "7d9a97483430b6e67a89c7f2d86ad2a6f6260ad1b2e4cf3e5e28e76c67d1a2d8",
+        "matched-outcomes.json.gz": "0d307c978572ca7329304c4aed0c34e7ef1d88a2b51725a7a044d998d522a482",
+        "selected-cases.json.gz": "de64e5ec63f79fc9c33d354c841012a326e70f04cda762f772a523014a038cc1",
+        "summary.json": "02bbab4f9da3208049b80d9cec5454b92cba962eeebc3ac53e39a2c3e5630630",
+        "transcripts.json.gz": "70d95c305b551a3c8d3ffdca9288b82a51305f0da867a9635216bd466ae3fe46"
+      },
+      "device": "cuda:0",
+      "end_unix": 1797292292.4011207,
+      "max_device_bytes": 335544320,
+      "monitor_samples": 3,
+      "phase": "Primary reduction",
+      "receipt": "telemetry/reduce-both-confirmation.json",
+      "start_unix": 1797292290.9764142
+    },
+    {
+      "artifacts": {
+        "corroboration-plan.json": "75e6cffb45b5411302de1ae09fa282ee7502583b4b086f86b6c0cbedffaf5a38",
+        "corroboration.json.gz": "c0bbb40931edc93f3aa12cd42f3d73c1bcd92cc2f96ef07c034b43ab28b93262"
+      },
+      "device": "cuda:0",
+      "end_unix": 1797292403.4361277,
+      "max_device_bytes": 18828230656,
+      "monitor_samples": 116,
+      "phase": "Secondary prefix audit",
+      "receipt": "telemetry/corroboration.json",
+      "start_unix": 1797292307.7039182
+    },
+    {
+      "artifacts": {
+        "corroborated-case.json.gz": "7bb0e44000e6bf7e5ff99dd4e71b0ea4dde8e00f1d9ac7f74387f9136165fb89",
+        "corroborated-detour-cases.json.gz": "73a1b438b0221511fb3dde18e019f5ab045811b2248d25d424e40980c683a9dc",
+        "screen-miss-branches.json.gz": "28e66318c79e07869700a3e42bd7add59804d66e21e4c875536993680177a949",
+        "supplement-index.json.gz": "5386c064047dbccf5625394316b589925bb41f8b183739a57b7a9b4d50c6b0dc",
+        "supplement-summary.json": "fbde85b6cef866c74ed4fe612f5ef6dbb140e2d48a1e7ebf5276184f3ce494c3"
+      },
+      "device": "cuda:0",
+      "end_unix": 1797292495.1324904,
+      "max_device_bytes": 335544320,
+      "monitor_samples": 3,
+      "phase": "Screen misses and secondary reduction",
+      "receipt": "telemetry/supplement.json",
+      "start_unix": 1797292494.1312146
+    },
+    {
+      "artifacts": {
+        "text-audit-index.json.gz": "853fdfdce9d730ac1e5c4000673bf616355f96f566533849ec7d0a813c44a551",
+        "text-audit-plan.json": "340766d4c9c4e608786031c71d4506233232a9a659501db319a03a486d3c287c",
+        "text-audit-summary.json": "02245dd438cc982015bb51521d356eb124bafa3490b5e02b17eedc8e4fbe462f",
+        "text-audit.json.gz": "d163fb7d109bebbfa3c746cfe7e48d52932dbe426bf31aa8bf36884b1fa4a2ca",
+        "text-example.json.gz": "73a1b438b0221511fb3dde18e019f5ab045811b2248d25d424e40980c683a9dc"
+      },
+      "device": "cuda:0",
+      "end_unix": 1797292949.9979517,
+      "max_device_bytes": 18656264192,
+      "monitor_samples": 160,
+      "phase": "Post hoc text evidence audit",
+      "receipt": "telemetry/text-audit.json",
+      "start_unix": 1797292815.7880805
+    },
+    {
+      "artifacts": {
+        "named-action-evidence.json.gz": "4e047c0230df477e5eba79984f7994bd37134af26758ac99cc04c4ba2c873409",
+        "named-action-index.json.gz": "64a561fccc4bbf3c5c0089d38e7d016935b834323c9afde01ba5e2fb51234535",
+        "named-action-plan.json": "c05e64057cca852930ace0e7da2463d2225be6874b626acc4dea95c0abcf7fa0",
+        "named-action-summary.json": "f0d645caab3d9d5416f579d32d2bb31e34c27673f04b22e34b4668a07e24c39a"
+      },
+      "device": "cuda:0",
+      "end_unix": 1797293636.4770145,
+      "max_device_bytes": 17532190720,
+      "monitor_samples": 63,
+      "phase": "Literal named first actions",
+      "receipt": "telemetry/named-actions.json",
+      "start_unix": 1797293584.5911808
+    }
+  ],
+  "registration_commit": "8267b443288edcf741abdc11153354f9c0934ade"
+}

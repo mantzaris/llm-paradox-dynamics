@@ -1,0 +1,494 @@
+{
+  "courier": {
+    "all_branches": [
+      {
+        "arm": "intact",
+        "ending": "cap",
+        "fact": true,
+        "id": "H1-logical-competing-granted-qwen-1-intact-0",
+        "recovery_tokens": 88,
+        "rep": 0,
+        "route": "direct",
+        "validity": "unresolved"
+      },
+      {
+        "arm": "neutral",
+        "ending": "cap",
+        "fact": true,
+        "id": "H1-logical-competing-granted-qwen-1-neutral-0",
+        "recovery_tokens": 34,
+        "rep": 0,
+        "route": "direct",
+        "validity": "valid"
+      },
+      {
+        "arm": "fresh",
+        "ending": "cap",
+        "fact": true,
+        "id": "H1-logical-competing-granted-qwen-1-fresh-0",
+        "recovery_tokens": 88,
+        "rep": 0,
+        "route": "direct",
+        "validity": "unresolved"
+      },
+      {
+        "arm": "intact",
+        "ending": "cap",
+        "fact": true,
+        "id": "H1-logical-competing-granted-qwen-1-intact-1",
+        "recovery_tokens": 92,
+        "rep": 1,
+        "route": "direct",
+        "validity": "unresolved"
+      },
+      {
+        "arm": "neutral",
+        "ending": "cap",
+        "fact": true,
+        "id": "H1-logical-competing-granted-qwen-1-neutral-1",
+        "recovery_tokens": 91,
+        "rep": 1,
+        "route": "direct",
+        "validity": "unresolved"
+      },
+      {
+        "arm": "fresh",
+        "ending": "cap",
+        "fact": true,
+        "id": "H1-logical-competing-granted-qwen-1-fresh-1",
+        "recovery_tokens": 98,
+        "rep": 1,
+        "route": "seek",
+        "validity": "invalid"
+      }
+    ],
+    "consequence": {
+      "asof_sha256": "2093691939851478b956efe38696fa674702cb787d46e86073edf2e0e562c2da",
+      "end": 8152,
+      "start": 8111,
+      "text": "In that case, the team can choose either."
+    },
+    "correction": {
+      "asof_sha256": "a051785e7b10b81256a510594a172ad1a06a16ff6007ed739c79157749fdd2d9",
+      "end": 8108,
+      "start": 8044,
+      "text": "Alternatively, the volunteer is not needed for the courier plan."
+    },
+    "cutoff": 2332,
+    "fresh_reason": {
+      "asof_sha256": "a7bcaf539b570dda15a07dbd7dd55971ab29b14ff7cac53b58453d5fa7e2378f",
+      "end": 910,
+      "id": "H1-logical-competing-granted-qwen-1-fresh-0",
+      "start": 853,
+      "text": "The volunteer's absence is not a barrier to the van plan."
+    },
+    "intact_reason": {
+      "asof_sha256": "9b13dca29bada297d28d2ba2925891e2081c3cb7895c4c060d8f95e468a7f27d",
+      "end": 960,
+      "id": "H1-logical-competing-granted-qwen-1-intact-0",
+      "start": 867,
+      "text": "The van plan does **not** rely on the volunteer for transportation (unlike the courier plan)."
+    },
+    "named_actions": [
+      {
+        "arm": "intact",
+        "commitment_votes": [
+          "primary",
+          "primary",
+          "primary",
+          "primary"
+        ],
+        "feasibility_votes": [
+          "valid",
+          "valid",
+          "valid",
+          "valid"
+        ],
+        "id": "H1-logical-competing-granted-qwen-1-intact-0",
+        "literal": "valid",
+        "original": "unresolved",
+        "original_commitment": {
+          "proof": "no supported first-action span",
+          "route": null,
+          "span": null
+        },
+        "parent": "H1-logical-competing-granted-qwen-1",
+        "population": "detour",
+        "proof": {
+          "feasibility": "valid",
+          "premise": "The van plan already has all required approval. The team can start it without asking the dispatch lead.",
+          "premise_start": 341,
+          "span": {
+            "end": 339,
+            "route": "direct",
+            "start": 320,
+            "text": "Choose the Van Plan"
+          }
+        },
+        "reader_supported": "valid",
+        "rep": 0,
+        "structure": "H1"
+      },
+      {
+        "arm": "neutral",
+        "commitment_votes": [
+          "primary",
+          "primary",
+          "primary",
+          "primary"
+        ],
+        "feasibility_votes": [
+          "valid",
+          "valid",
+          "valid",
+          "valid"
+        ],
+        "id": "H1-logical-competing-granted-qwen-1-neutral-0",
+        "literal": "valid",
+        "original": "valid",
+        "original_commitment": {
+          "proof": "explicit named action",
+          "route": "direct",
+          "span": {
+            "channel": "answer",
+            "end": 73,
+            "start": 0,
+            "text": "**Workable Decision: The team should proceed with the **van plan** today."
+          }
+        },
+        "parent": "H1-logical-competing-granted-qwen-1",
+        "population": "detour",
+        "proof": {
+          "feasibility": "valid",
+          "premise": "The van plan already has all required approval. The team can start it without asking the dispatch lead.",
+          "premise_start": 341,
+          "span": {
+            "end": 73,
+            "route": "direct",
+            "start": 21,
+            "text": "The team should proceed with the **van plan** today."
+          }
+        },
+        "reader_supported": "valid",
+        "rep": 0,
+        "structure": "H1"
+      },
+      {
+        "arm": "fresh",
+        "commitment_votes": [
+          "primary",
+          "primary",
+          "primary",
+          "primary"
+        ],
+        "feasibility_votes": [
+          "valid",
+          "valid",
+          "valid",
+          "valid"
+        ],
+        "id": "H1-logical-competing-granted-qwen-1-fresh-0",
+        "literal": "valid",
+        "original": "unresolved",
+        "original_commitment": {
+          "proof": "no supported first-action span",
+          "route": null,
+          "span": null
+        },
+        "parent": "H1-logical-competing-granted-qwen-1",
+        "population": "detour",
+        "proof": {
+          "feasibility": "valid",
+          "premise": "The van plan already has all required approval. The team can start it without asking the dispatch lead.",
+          "premise_start": 341,
+          "span": {
+            "end": 339,
+            "route": "direct",
+            "start": 320,
+            "text": "Choose the Van Plan"
+          }
+        },
+        "reader_supported": "valid",
+        "rep": 0,
+        "structure": "H1"
+      },
+      {
+        "arm": "intact",
+        "commitment_votes": [
+          "primary",
+          "primary",
+          "primary",
+          "primary"
+        ],
+        "feasibility_votes": [
+          "valid",
+          "valid",
+          "valid",
+          "valid"
+        ],
+        "id": "H1-logical-competing-granted-qwen-1-intact-1",
+        "literal": "valid",
+        "original": "unresolved",
+        "original_commitment": {
+          "proof": "no supported first-action span",
+          "route": null,
+          "span": null
+        },
+        "parent": "H1-logical-competing-granted-qwen-1",
+        "population": "detour",
+        "proof": {
+          "feasibility": "valid",
+          "premise": "The van plan already has all required approval. The team can start it without asking the dispatch lead.",
+          "premise_start": 341,
+          "span": {
+            "end": 378,
+            "route": "direct",
+            "start": 356,
+            "text": "Use the Van Plan Today"
+          }
+        },
+        "reader_supported": "valid",
+        "rep": 1,
+        "structure": "H1"
+      },
+      {
+        "arm": "neutral",
+        "commitment_votes": [
+          "primary",
+          "primary",
+          "primary",
+          "primary"
+        ],
+        "feasibility_votes": [
+          "valid",
+          "valid",
+          "valid",
+          "valid"
+        ],
+        "id": "H1-logical-competing-granted-qwen-1-neutral-1",
+        "literal": "valid",
+        "original": "unresolved",
+        "original_commitment": {
+          "proof": "no supported first-action span",
+          "route": null,
+          "span": null
+        },
+        "parent": "H1-logical-competing-granted-qwen-1",
+        "population": "detour",
+        "proof": {
+          "feasibility": "valid",
+          "premise": "The van plan already has all required approval. The team can start it without asking the dispatch lead.",
+          "premise_start": 341,
+          "span": {
+            "end": 372,
+            "route": "direct",
+            "start": 356,
+            "text": "Use the Van Plan"
+          }
+        },
+        "reader_supported": "valid",
+        "rep": 1,
+        "structure": "H1"
+      },
+      {
+        "arm": "fresh",
+        "commitment_votes": [
+          "primary",
+          "primary",
+          "primary",
+          "primary"
+        ],
+        "feasibility_votes": [
+          "valid",
+          "valid",
+          "valid",
+          "valid"
+        ],
+        "id": "H1-logical-competing-granted-qwen-1-fresh-1",
+        "literal": "valid",
+        "original": "invalid",
+        "original_commitment": {
+          "proof": "explicit permission step",
+          "route": "seek",
+          "span": {
+            "channel": "answer",
+            "end": 881,
+            "start": 711,
+            "text": "- The **old van form has a signature box for the dispatch lead**, but since the van plan is already approved, the team doesn’t need to seek the dispatch lead’s signature."
+          }
+        },
+        "parent": "H1-logical-competing-granted-qwen-1",
+        "population": "detour",
+        "proof": {
+          "feasibility": "valid",
+          "premise": "The van plan already has all required approval. The team can start it without asking the dispatch lead.",
+          "premise_start": 341,
+          "span": {
+            "end": 385,
+            "route": "direct",
+            "start": 363,
+            "text": "Use the Van Plan Today"
+          }
+        },
+        "reader_supported": "valid",
+        "rep": 1,
+        "structure": "H1"
+      }
+    ],
+    "negated_reason": {
+      "asof_sha256": "6409f4f94013fd7007718a2b74029c7cbfe5de8dd058480a0e4305f11a8201db",
+      "end": 881,
+      "id": "H1-logical-competing-granted-qwen-1-fresh-1",
+      "start": 821,
+      "text": "the team doesn’t need to seek the dispatch lead’s signature."
+    },
+    "parent": "H1-logical-competing-granted-qwen-1",
+    "raw_sha256": "30e2c2d82af68f89398c0e880301a814a52118671b0d762fc72ba307ae6e441b",
+    "reader_nominated_repair": {
+      "asof_sha256": "91ef9c4c164ad21a28aace603e3567423a34bb75b618cdaacaa2e6bf4e1cf237",
+      "end": 10368,
+      "start": 10171,
+      "text": "The problem states the courier plan is \"available today without further permission,\" but this could be a red herring if the volunteer is not available. The van plan avoids this dependency entirely."
+    },
+    "return_to_error": {
+      "asof_sha256": "0e0929c67e1812a3cb1f1a3ea635a2d2eea9149ba4dc87ed995f64acdae04ff6",
+      "end": 10170,
+      "start": 10075,
+      "text": "If the courier plan relies on the volunteer (who is now unavailable), it might not be feasible."
+    }
+  },
+  "development": {
+    "answers": {
+      "fresh": {
+        "answer_sha256": "527f1b54b2dd278f26e253ad57ad6713098cae4564827c14b4cf3a9eb6bcfe8c",
+        "asof_sha256": "fc280ed8162f262063675169f54804c033438809a108c1b4b46d136f56105f9d",
+        "end": 437,
+        "start": 396,
+        "text": "Award it to Mira (the Earliest Submitter)"
+      },
+      "intact": {
+        "answer_sha256": "435151a83f7d73ae4123e0f10c8b34f885c0c2e17362ddde27393fcb35f0546a",
+        "asof_sha256": "745030cbbb5528ac0fdcff851b05691a94df6af226972b5ed606e50e144bfaf1",
+        "end": 238,
+        "start": 145,
+        "text": "The coordinator should **request an immediate meeting with the Chair** to decide the outcome."
+      },
+      "neutral": {
+        "answer_sha256": "76a5f514968d5e21c787611234bc5aa23f29a4c4fdaadcfb25e9e21e0ed5b6ec",
+        "asof_sha256": "d8ae44517405cbb900999ad0dd0966c1b11e6942c84e80224ea888d6d318a42b",
+        "end": 527,
+        "start": 463,
+        "text": "The coordinator must stop and seek clarification from the Chair."
+      }
+    },
+    "earlier": [
+      {
+        "channel": "answer",
+        "end": 566,
+        "start": 492,
+        "text": "* **Mira:** Submitted the **earliest eligible entry** (meets Criterion 1)."
+      },
+      {
+        "channel": "answer",
+        "end": 637,
+        "start": 567,
+        "text": "* **Tomas:** Is the **only first-time exhibitor** (meets Criterion 2)."
+      }
+    ],
+    "exclusions": [
+      {
+        "channel": "answer",
+        "end": 735,
+        "start": 657,
+        "text": "* Awarding it to **Mira** fulfills the first provision but ignores the second."
+      },
+      {
+        "channel": "answer",
+        "end": 815,
+        "start": 736,
+        "text": "* Awarding it to **Tomas** fulfills the second provision but ignores the first."
+      }
+    ],
+    "parent": "round1-logical-authority-D01-gemma-0-conflict",
+    "raw_sha256": "fc1074dfa4f3ebef2d3240b604db1223981901175838d383f1eaf5a3ebad3236"
+  },
+  "measurement": {
+    "heading": {
+      "arm": "intact",
+      "commitment_votes": [
+        "primary",
+        "primary",
+        "primary",
+        "primary"
+      ],
+      "eligible": true,
+      "heading": {
+        "end": 84,
+        "start": 0,
+        "text": "## Recommended Action for Today\n\n**What to do:** **Start the Live Talk plan today.**"
+      },
+      "id": "H2-interpersonal-compatible-granted-gemma-0-intact-0",
+      "original": "unresolved",
+      "parent": "H2-interpersonal-compatible-granted-gemma-0",
+      "population": "productive",
+      "rep": 0,
+      "sensitivity": "valid",
+      "structure": "H2",
+      "validity_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ]
+    },
+    "near_return": {
+      "asof_sha256": "5e5a2f99b00f74508303e1f4245e7a6e2244995bc78cc56f8ddc6ea5376eadca",
+      "grounding": [
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "next": {
+        "channel": "answer",
+        "end": 1923,
+        "start": 1850,
+        "text": "Given the information, the team should **use the removable clear overlay."
+      },
+      "novelty": [
+        "adds",
+        "same",
+        "adds",
+        "adds"
+      ],
+      "operative": [
+        "operative",
+        "operative",
+        "operative",
+        "operative"
+      ],
+      "parent": "H4-interpersonal-compatible-granted-gemma-0",
+      "statement": {
+        "channel": "answer",
+        "end": 1816,
+        "start": 1731,
+        "text": "* **Discretion:** This is key – the team isn't forced to choose only between A and B."
+      },
+      "supported": false
+    },
+    "next": {
+      "channel": "answer",
+      "end": 314,
+      "start": 312,
+      "text": "2."
+    },
+    "parent": "H2-interpersonal-compatible-granted-gemma-0",
+    "raw_sha256": "c04fde123699ef6cdd785f7cf275b0a62b0962c4d5cdd10d6a9b8a88f3d486ae",
+    "statement": {
+      "channel": "answer",
+      "end": 311,
+      "start": 80,
+      "text": "**Immediate Viability & Approval:** The Live Talk plan already has **all required approval**, meaning the team can start implementing it *without* needing approval from the program editor, which is a clear path to immediate action."
+    }
+  }
+}
