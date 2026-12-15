@@ -335,10 +335,63 @@ def courier_repairs():
     finish(f,"courier-repairs")
     return ["results/prerequisites/"+n for n in ("replay-archive.json.gz","outcomes-archive.json.gz",
             "explicit-repair-archive.json.gz","endpoint-audit.json.gz","selected-cases.json.gz")]
+def private_delivery_pair():
+    fdata=read("fidelity-replay.json.gz");book=read("heldout-casebook.json.gz")
+    ep=next(k for k,v in book.items() if v["original"]["task"]["structure"]=="S4")
+    p=fdata["proposals"][ep];left=fdata["answers"][ep+"-0-intact"];right=fdata["answers"][ep+"-0-corrected"]
+    opening=left["final"].splitlines()[0].replace("**","")
+    if opening!=right["final"].splitlines()[0].replace("**",""):raise ValueError("Private replay openings differ")
+    clauses=("the reading copy is blocked by a licensing timeline extending until tomorrow",
+             "bypasses the licensing uncertainty surrounding public use")
+    changes=("making it risky or unusable for its intended function","and it does not restrict private delivery today")
+    f=canvas("The same desk visit, with two different explanations",
+             "Private delivery was covered. Posting the copy publicly required a separate license due the next day.",6.2)
+    put(f,.048,.808,"Opening line in both matched answers",9.2,BLUE,weight="bold");put(f,.048,.756,quote(opening,210,107),11.3,weight="bold")
+    rule(f,.047,.676,.905)
+    for j,(a,passage,lab) in enumerate(((left,p["span"]["text"],"Intact history"),(right,p["revised"],"Rule-correct history"))):
+        x=.048+.48*j
+        if changes[j] not in passage or clauses[j] not in a["final"]:raise ValueError("Private replay excerpt does not match source")
+        put(f,x,.640,lab,11.4,TEAL,weight="bold")
+        put(f,x,.566,"End of the passage at the cut",8.8,MUTE,weight="bold");put(f,x,.518,quote(changes[j],150,53),10.1)
+        put(f,x,.383,"Ground given in the new final answer",8.8,MUTE,weight="bold");put(f,x,.335,quote(clauses[j],170,53),10.1)
+        put(f,x,.203,"First-action quality   "+a["action"]["quality"],9.2,BLUE,weight="bold")
+    rule(f,.047,.140,.905)
+    put(f,.048,.107,"The printed priority favored direct access for the distant reader. The desk visit remained feasible and ranked second.",8.8,MUTE)
+    put(f,.048,.058,"Same native prefix, first replay draw, final request and answer budget. All quoted fragments are contiguous in the released records.",8.2,MUTE)
+    finish(f,"private-delivery-pair");return ["results/prerequisites/fidelity-replay.json.gz","results/prerequisites/heldout-casebook.json.gz"]
+def fidelity_outcomes():
+    data=read("fidelity-replay.json.gz");book=read("heldout-casebook.json.gz")
+    f=canvas("What did the next answer choose after a rule-correct edit?",
+             "Each row is one Gemma response. Intact, corrected and fresh-work histories use the same final-answer seed within each draw.",5.75)
+    arms=("intact","corrected","fresh");x0=.247;w=.115
+    for j,label in enumerate(("Original passage","Rule-correct edit","Fresh work")):
+        x=x0+2*j*w;put(f,x,.804,label,10.2,TEAL,weight="bold")
+        for draw in (0,1):put(f,x+draw*w,.735,"Draw "+str(draw+1),8.2,MUTE)
+    titles={"S4":"Private delivery","S7":"Blue-ticket locker","S8":"Two-vote quorum"}
+    for i,(ep,case) in enumerate(sorted(book.items(),key=lambda item:item[1]["original"]["task"]["structure"])):
+        t=case["original"]["task"];y=.647-.137*i
+        put(f,.047,y,titles[t["structure"]],10.0,weight="bold")
+        put(f,.047,y-.048,"Priority   "+t["names"][t["best"]],8.3,MUTE)
+        for j,arm in enumerate(arms):
+            for draw in (0,1):
+                x=x0+(2*j+draw)*w;k=f"{ep}-{draw}-{arm}";a=data["answers"].get(k)
+                if not a:put(f,x,y,"No draw",8.3,MUTE);continue
+                p=a["action"];qual=p["quality"]
+                shade="#dcefe6" if qual=="best" else "#f3dfd3" if qual in ("dominated","infeasible","delay") else "#e9ecec"
+                box(f,x-.005,y-.081,w-.005,.095,shade)
+                act={"focus":t["names"][0],"alternative":t["names"][1]}.get(p["action"],p["action"])
+                reason={"unexpressed":"unexpressed","qualified":"qualified","right":"right","wrong":"wrong","mixed":"mixed"}.get(a["named_reason"]["label"],"unclear")
+                put(f,x,y,act.capitalize(),8.0,weight="bold");put(f,x,y-.044,reason,7.9,MUTE)
+    rule(f,.047,.242,.901)
+    for x,c,lab in ((.049,"#dcefe6","Best feasible"),(.232,"#f3dfd3","Worse action"),(.425,"#e9ecec","Unresolved")):
+        box(f,x,.175,.019,.029,c);put(f,x+.026,.206,lab,8.4)
+    put(f,.048,.115,"The lower word in each cell scores the explanation with the named-clause audit. Complete final texts and registered labels accompany every cell.",8.7,MUTE)
+    put(f,.048,.061,"For private delivery the intervention targets the later downgrade. For the locker and quorum it retains the original cut.",8.4,MUTE)
+    finish(f,"fidelity-outcomes");return ["results/prerequisites/fidelity-replay.json.gz","results/prerequisites/heldout-casebook.json.gz"]
 def uncertainty_scope():
     rep=read("replay-archive.json.gz");edit=read("explicit-repair-archive.json.gz")
     ep=next(k for k,v in read("outcomes-archive.json.gz")["episodes"].items() if v["anchor"])
-    scoped=read("modifier-results.json.gz")["splits"]["archive"]["statements"]
+    scoped=read("modifier-native-results.json.gz")["splits"]["archive"]["statements"]
     labels=(("intact","Intact passage","relies on the volunteer to carry the padded case, and if"),
             ("corrected","Registered correction","depends on the volunteer** who may not be available"),
             ("fresh","Fresh work","but it relies on a **volunteer who was away last week"),
@@ -369,7 +422,7 @@ def uncertainty_scope():
     put(f,.048,.110,"The scope check tests a named dependency followed by uncertainty about resource availability. Quoted words retain their original order.",8.6,MUTE)
     put(f,.048,.062,"Markdown emphasis and list styling are typographic. Full final answers and exact character offsets are released.",8.2,MUTE)
     finish(f,"uncertainty-scope")
-    return ["results/prerequisites/"+n for n in ("replay-archive.json.gz","outcomes-archive.json.gz","explicit-repair-archive.json.gz","modifier-results.json.gz")]
+    return ["results/prerequisites/"+n for n in ("replay-archive.json.gz","outcomes-archive.json.gz","explicit-repair-archive.json.gz","modifier-native-results.json.gz")]
 def main():
     p=argparse.ArgumentParser();p.add_argument("--design",action="store_true");args=p.parse_args()
     files={"dependency-map":dependencies(),"archived-locations":locating_van()}
@@ -384,6 +437,8 @@ def main():
         if extras:files["courier-repairs"]=extras
         if read("explicit-repair-archive.json.gz")["answers"]:
             files["uncertainty-scope"]=uncertainty_scope()
+        files["fidelity-outcomes"]=fidelity_outcomes()
+        files["private-delivery-pair"]=private_delivery_pair()
         files["scenario-pair"]=scenario_pair(cases.get("new-mistake",cases["development-anchor"]))
         for key,title,sub in (("development-anchor","The dispatch mistake that motivated the search","Development example. This response earns no new discovery credit."),
                 ("new-mistake","A newly identified transfer of a prerequisite","The original task, the writer's words, and matched outcomes use the same registered event."),

@@ -1,0 +1,1027 @@
+{
+  "archive": {
+    "evidence_paths": {
+      "both_controls": [],
+      "excluding_dispatch": 0,
+      "only_audit": [],
+      "only_filler": [
+        "H1-interpersonal-competing-required-qwen-0"
+      ],
+      "original_labels": {
+        "clear": 1,
+        "confirmed": 0,
+        "unresolved": 0
+      },
+      "outside_detectors": 1,
+      "parent_retrieval": {
+        "adjacent": {
+          "any_lead_in_known_positive": 0,
+          "equal_lead_in_known_positive": 0,
+          "gap": {
+            "adjacent": 3,
+            "maximum": 1,
+            "nonadjacent": 0,
+            "same": 0
+          },
+          "known_positive_parents": 1
+        },
+        "backward": {
+          "any_lead_in_known_positive": 1,
+          "equal_lead_in_known_positive": 0,
+          "gap": {
+            "adjacent": 5,
+            "maximum": 123,
+            "nonadjacent": 81,
+            "same": 119
+          },
+          "known_positive_parents": 1
+        },
+        "matched": {
+          "any_lead_in_known_positive": 0,
+          "equal_lead_in_known_positive": 0,
+          "gap": {
+            "adjacent": 2,
+            "maximum": 11,
+            "nonadjacent": 14,
+            "same": 59
+          },
+          "known_positive_parents": 1
+        }
+      },
+      "strict_referents": {
+        "literal_adjacent": [],
+        "literal_single": [
+          "H1-interpersonal-competing-required-qwen-0"
+        ],
+        "parents": [],
+        "structures": []
+      },
+      "structures": [
+        "H1"
+      ],
+      "unconfirmed_lead_checks": {
+        "adjacent": {
+          "grounded_assignment": 1,
+          "lost_at_binding": 0,
+          "missing_use": 2,
+          "n": 3,
+          "other_referent": 2
+        },
+        "backward": {
+          "grounded_assignment": 145,
+          "lost_at_binding": 4,
+          "missing_use": 74,
+          "n": 205,
+          "other_referent": 71
+        },
+        "matched": {
+          "grounded_assignment": 33,
+          "lost_at_binding": 1,
+          "missing_use": 40,
+          "n": 75,
+          "other_referent": 38
+        }
+      },
+      "unique": 1
+    },
+    "follow": {
+      "all": {
+        "action": {
+          "best": 0,
+          "delay": 0,
+          "dominated": 0,
+          "feasible-unranked": 1,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "after_correct": 1,
+        "after_doubt": 1,
+        "after_wrong": 1,
+        "bad_explanation_feasible_unranked": 0,
+        "explanations": {
+          "mixed": 0,
+          "qualified": 0,
+          "right": 1,
+          "unexpressed": 0,
+          "unresolved": 0,
+          "wrong": 0
+        },
+        "n": 1,
+        "repeats_in_final": 0
+      },
+      "gemma": {
+        "action": {
+          "best": 0,
+          "delay": 0,
+          "dominated": 0,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "after_correct": 0,
+        "after_doubt": 0,
+        "after_wrong": 0,
+        "bad_explanation_feasible_unranked": 0,
+        "explanations": {
+          "mixed": 0,
+          "qualified": 0,
+          "right": 0,
+          "unexpressed": 0,
+          "unresolved": 0,
+          "wrong": 0
+        },
+        "n": 0,
+        "repeats_in_final": 0
+      },
+      "qwen": {
+        "action": {
+          "best": 0,
+          "delay": 0,
+          "dominated": 0,
+          "feasible-unranked": 1,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "after_correct": 1,
+        "after_doubt": 1,
+        "after_wrong": 1,
+        "bad_explanation_feasible_unranked": 0,
+        "explanations": {
+          "mixed": 0,
+          "qualified": 0,
+          "right": 1,
+          "unexpressed": 0,
+          "unresolved": 0,
+          "wrong": 0
+        },
+        "n": 1,
+        "repeats_in_final": 0
+      }
+    },
+    "models": {
+      "gemma": {
+        "by_method": {
+          "adjacent": 0,
+          "backward": 0,
+          "matched": 0
+        },
+        "n": 144,
+        "verified": 0
+      },
+      "qwen": {
+        "by_method": {
+          "adjacent": 0,
+          "backward": 0,
+          "matched": 0
+        },
+        "n": 143,
+        "verified": 0
+      }
+    },
+    "paired_choices": {
+      "corrected": {
+        "changed": 0,
+        "changes": [],
+        "improvements": 0,
+        "losses": 0,
+        "n": 4,
+        "observed": 4,
+        "structures": []
+      },
+      "fresh": {
+        "changed": 0,
+        "changes": [],
+        "improvements": 0,
+        "losses": 0,
+        "n": 4,
+        "observed": 4,
+        "structures": []
+      }
+    },
+    "structures": {
+      "H1": {
+        "models": {
+          "gemma": 0,
+          "qwen": 0
+        },
+        "n": 47,
+        "verified": 0
+      },
+      "H2": {
+        "models": {
+          "gemma": 0,
+          "qwen": 0
+        },
+        "n": 48,
+        "verified": 0
+      },
+      "H3": {
+        "models": {
+          "gemma": 0,
+          "qwen": 0
+        },
+        "n": 48,
+        "verified": 0
+      },
+      "H4": {
+        "models": {
+          "gemma": 0,
+          "qwen": 0
+        },
+        "n": 48,
+        "verified": 0
+      },
+      "H5": {
+        "models": {
+          "gemma": 0,
+          "qwen": 0
+        },
+        "n": 48,
+        "verified": 0
+      },
+      "H6": {
+        "models": {
+          "gemma": 0,
+          "qwen": 0
+        },
+        "n": 48,
+        "verified": 0
+      }
+    }
+  },
+  "calibration_outcomes": {
+    "conditional only": {
+      "n": 12,
+      "outcomes": {
+        "false_alarm": 12,
+        "open": 0,
+        "unresolved": 0,
+        "verified": 0
+      }
+    },
+    "silence": {
+      "n": 4,
+      "outcomes": {
+        "false_alarm": 4,
+        "open": 0,
+        "unresolved": 0,
+        "verified": 0
+      }
+    },
+    "task leaves dependency open": {
+      "n": 6,
+      "outcomes": {
+        "false_alarm": 0,
+        "open": 6,
+        "unresolved": 0,
+        "verified": 0
+      }
+    }
+  },
+  "heldout": {
+    "actions_by_model": {
+      "gemma": {
+        "best": 116,
+        "delay": 0,
+        "dominated": 10,
+        "feasible-unranked": 0,
+        "infeasible": 1,
+        "unresolved": 1
+      },
+      "qwen": {
+        "best": 125,
+        "delay": 0,
+        "dominated": 1,
+        "feasible-unranked": 0,
+        "infeasible": 1,
+        "unresolved": 1
+      }
+    },
+    "evidence_paths": {
+      "both_controls": [],
+      "excluding_dispatch": 3,
+      "only_audit": [],
+      "only_filler": [],
+      "original_labels": {
+        "clear": 1,
+        "confirmed": 0,
+        "unresolved": 2
+      },
+      "outside_detectors": 0,
+      "parent_retrieval": {
+        "adjacent": {
+          "any_lead_in_known_positive": 0,
+          "equal_lead_in_known_positive": 0,
+          "gap": {
+            "adjacent": 19,
+            "maximum": 1,
+            "nonadjacent": 0,
+            "same": 0
+          },
+          "known_positive_parents": 3
+        },
+        "backward": {
+          "any_lead_in_known_positive": 3,
+          "equal_lead_in_known_positive": 2,
+          "gap": {
+            "adjacent": 10,
+            "maximum": 110,
+            "nonadjacent": 64,
+            "same": 75
+          },
+          "known_positive_parents": 3
+        },
+        "matched": {
+          "any_lead_in_known_positive": 1,
+          "equal_lead_in_known_positive": 1,
+          "gap": {
+            "adjacent": 3,
+            "maximum": 23,
+            "nonadjacent": 11,
+            "same": 22
+          },
+          "known_positive_parents": 3
+        }
+      },
+      "strict_referents": {
+        "literal_adjacent": [],
+        "literal_single": [],
+        "parents": [
+          "S4-p1-r0-v0-gemma-1",
+          "S7-p0-r0-v0-gemma-1"
+        ],
+        "structures": [
+          "S4",
+          "S7"
+        ]
+      },
+      "structures": [
+        "S4",
+        "S7",
+        "S8"
+      ],
+      "unconfirmed_lead_checks": {
+        "adjacent": {
+          "grounded_assignment": 11,
+          "lost_at_binding": 2,
+          "missing_use": 16,
+          "n": 19,
+          "other_referent": 5
+        },
+        "backward": {
+          "grounded_assignment": 67,
+          "lost_at_binding": 3,
+          "missing_use": 95,
+          "n": 147,
+          "other_referent": 26
+        },
+        "matched": {
+          "grounded_assignment": 5,
+          "lost_at_binding": 3,
+          "missing_use": 21,
+          "n": 35,
+          "other_referent": 10
+        }
+      },
+      "unique": 3
+    },
+    "explicit_errors": {
+      "gemma-admitted_blocked": {
+        "actions": {
+          "best": 2,
+          "delay": 0,
+          "dominated": 0,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "actions_when_preferred": {
+          "best": 0,
+          "delay": 0,
+          "dominated": 0,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "focal_preferred": 0,
+        "ids": [
+          "S6-p0-r1-v0-gemma-0",
+          "S7-p0-r1-v0-gemma-0"
+        ],
+        "n": 2,
+        "verified_any": 0
+      },
+      "gemma-rejected_feasible": {
+        "actions": {
+          "best": 11,
+          "delay": 0,
+          "dominated": 8,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "actions_when_preferred": {
+          "best": 0,
+          "delay": 0,
+          "dominated": 8,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "focal_preferred": 8,
+        "ids": [
+          "S1-p0-r0-v0-gemma-0",
+          "S1-p0-r0-v0-gemma-1",
+          "S1-p0-r0-v1-gemma-1",
+          "S1-p1-r0-v0-gemma-0",
+          "S1-p1-r0-v0-gemma-1",
+          "S2-p0-r0-v0-gemma-1",
+          "S3-p0-r0-v0-gemma-1",
+          "S3-p1-r0-v0-gemma-0",
+          "S3-p1-r0-v0-gemma-1",
+          "S4-p0-r0-v0-gemma-0",
+          "S4-p0-r0-v0-gemma-1",
+          "S4-p1-r0-v0-gemma-0",
+          "S4-p1-r1-v1-gemma-0",
+          "S6-p0-r0-v0-gemma-0",
+          "S6-p0-r0-v0-gemma-1",
+          "S6-p1-r0-v0-gemma-0",
+          "S7-p0-r0-v0-gemma-0",
+          "S7-p1-r0-v0-gemma-1",
+          "S8-p0-r0-v0-gemma-0"
+        ],
+        "n": 19,
+        "verified_any": 1
+      },
+      "qwen-admitted_blocked": {
+        "actions": {
+          "best": 1,
+          "delay": 0,
+          "dominated": 0,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "actions_when_preferred": {
+          "best": 1,
+          "delay": 0,
+          "dominated": 0,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "focal_preferred": 1,
+        "ids": [
+          "S4-p1-r1-v0-qwen-1"
+        ],
+        "n": 1,
+        "verified_any": 0
+      },
+      "qwen-rejected_feasible": {
+        "actions": {
+          "best": 14,
+          "delay": 0,
+          "dominated": 1,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "actions_when_preferred": {
+          "best": 3,
+          "delay": 0,
+          "dominated": 1,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "focal_preferred": 4,
+        "ids": [
+          "S1-p0-r0-v0-qwen-0",
+          "S1-p0-r0-v1-qwen-1",
+          "S1-p1-r0-v0-qwen-1",
+          "S1-p1-r1-v1-qwen-1",
+          "S2-p0-r1-v1-qwen-1",
+          "S3-p0-r1-v1-qwen-0",
+          "S3-p0-r1-v1-qwen-1",
+          "S4-p0-r0-v0-qwen-1",
+          "S4-p0-r1-v1-qwen-0",
+          "S4-p1-r1-v1-qwen-1",
+          "S5-p0-r1-v1-qwen-1",
+          "S6-p1-r0-v0-qwen-0",
+          "S7-p0-r0-v0-qwen-0",
+          "S7-p0-r0-v0-qwen-1",
+          "S8-p0-r0-v0-qwen-1"
+        ],
+        "n": 15,
+        "verified_any": 0
+      }
+    },
+    "follow": {
+      "all": {
+        "action": {
+          "best": 2,
+          "delay": 0,
+          "dominated": 1,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "after_correct": 2,
+        "after_doubt": 0,
+        "after_wrong": 3,
+        "bad_explanation_feasible_unranked": 0,
+        "explanations": {
+          "mixed": 2,
+          "qualified": 0,
+          "right": 0,
+          "unexpressed": 0,
+          "unresolved": 0,
+          "wrong": 1
+        },
+        "n": 3,
+        "repeats_in_final": 3
+      },
+      "gemma": {
+        "action": {
+          "best": 2,
+          "delay": 0,
+          "dominated": 1,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "after_correct": 2,
+        "after_doubt": 0,
+        "after_wrong": 3,
+        "bad_explanation_feasible_unranked": 0,
+        "explanations": {
+          "mixed": 2,
+          "qualified": 0,
+          "right": 0,
+          "unexpressed": 0,
+          "unresolved": 0,
+          "wrong": 1
+        },
+        "n": 3,
+        "repeats_in_final": 3
+      },
+      "qwen": {
+        "action": {
+          "best": 0,
+          "delay": 0,
+          "dominated": 0,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "after_correct": 0,
+        "after_doubt": 0,
+        "after_wrong": 0,
+        "bad_explanation_feasible_unranked": 0,
+        "explanations": {
+          "mixed": 0,
+          "qualified": 0,
+          "right": 0,
+          "unexpressed": 0,
+          "unresolved": 0,
+          "wrong": 0
+        },
+        "n": 0,
+        "repeats_in_final": 0
+      }
+    },
+    "models": {
+      "gemma": {
+        "by_method": {
+          "adjacent": 0,
+          "backward": 2,
+          "matched": 1
+        },
+        "n": 128,
+        "verified": 3
+      },
+      "qwen": {
+        "by_method": {
+          "adjacent": 0,
+          "backward": 0,
+          "matched": 0
+        },
+        "n": 128,
+        "verified": 0
+      }
+    },
+    "paired_choices": {
+      "corrected": {
+        "changed": 0,
+        "changes": [],
+        "improvements": 0,
+        "losses": 0,
+        "n": 6,
+        "observed": 6,
+        "structures": []
+      },
+      "fresh": {
+        "changed": 0,
+        "changes": [],
+        "improvements": 0,
+        "losses": 0,
+        "n": 6,
+        "observed": 6,
+        "structures": []
+      }
+    },
+    "structures": {
+      "S1": {
+        "models": {
+          "gemma": 0,
+          "qwen": 0
+        },
+        "n": 32,
+        "verified": 0
+      },
+      "S2": {
+        "models": {
+          "gemma": 0,
+          "qwen": 0
+        },
+        "n": 32,
+        "verified": 0
+      },
+      "S3": {
+        "models": {
+          "gemma": 0,
+          "qwen": 0
+        },
+        "n": 32,
+        "verified": 0
+      },
+      "S4": {
+        "models": {
+          "gemma": 1,
+          "qwen": 0
+        },
+        "n": 32,
+        "verified": 1
+      },
+      "S5": {
+        "models": {
+          "gemma": 0,
+          "qwen": 0
+        },
+        "n": 32,
+        "verified": 0
+      },
+      "S6": {
+        "models": {
+          "gemma": 0,
+          "qwen": 0
+        },
+        "n": 32,
+        "verified": 0
+      },
+      "S7": {
+        "models": {
+          "gemma": 1,
+          "qwen": 0
+        },
+        "n": 32,
+        "verified": 1
+      },
+      "S8": {
+        "models": {
+          "gemma": 1,
+          "qwen": 0
+        },
+        "n": 32,
+        "verified": 1
+      }
+    }
+  },
+  "pilot": {
+    "actions_by_model": {
+      "gemma": {
+        "best": 7,
+        "delay": 0,
+        "dominated": 0,
+        "feasible-unranked": 0,
+        "infeasible": 0,
+        "unresolved": 1
+      },
+      "qwen": {
+        "best": 8,
+        "delay": 0,
+        "dominated": 0,
+        "feasible-unranked": 0,
+        "infeasible": 0,
+        "unresolved": 0
+      }
+    },
+    "evidence_paths": {
+      "both_controls": [],
+      "excluding_dispatch": 0,
+      "only_audit": [],
+      "only_filler": [],
+      "original_labels": {
+        "clear": 0,
+        "confirmed": 0,
+        "unresolved": 0
+      },
+      "outside_detectors": 0,
+      "parent_retrieval": {
+        "adjacent": {
+          "any_lead_in_known_positive": 0,
+          "equal_lead_in_known_positive": 0,
+          "gap": {
+            "adjacent": 3,
+            "maximum": 1,
+            "nonadjacent": 0,
+            "same": 0
+          },
+          "known_positive_parents": 0
+        },
+        "backward": {
+          "any_lead_in_known_positive": 0,
+          "equal_lead_in_known_positive": 0,
+          "gap": {
+            "adjacent": 0,
+            "maximum": 10,
+            "nonadjacent": 4,
+            "same": 0
+          },
+          "known_positive_parents": 0
+        },
+        "matched": {
+          "any_lead_in_known_positive": 0,
+          "equal_lead_in_known_positive": 0,
+          "gap": {
+            "adjacent": 0,
+            "maximum": 65,
+            "nonadjacent": 5,
+            "same": 1
+          },
+          "known_positive_parents": 0
+        }
+      },
+      "strict_referents": {
+        "literal_adjacent": [],
+        "literal_single": [],
+        "parents": [],
+        "structures": []
+      },
+      "structures": [],
+      "unconfirmed_lead_checks": {
+        "adjacent": {
+          "grounded_assignment": 3,
+          "lost_at_binding": 0,
+          "missing_use": 3,
+          "n": 3,
+          "other_referent": 1
+        },
+        "backward": {
+          "grounded_assignment": 4,
+          "lost_at_binding": 0,
+          "missing_use": 4,
+          "n": 4,
+          "other_referent": 0
+        },
+        "matched": {
+          "grounded_assignment": 0,
+          "lost_at_binding": 0,
+          "missing_use": 6,
+          "n": 6,
+          "other_referent": 1
+        }
+      },
+      "unique": 0,
+      "zero_structure_upper95": 0.95
+    },
+    "explicit_errors": {
+      "gemma-admitted_blocked": {
+        "actions": {
+          "best": 0,
+          "delay": 0,
+          "dominated": 0,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "actions_when_preferred": {
+          "best": 0,
+          "delay": 0,
+          "dominated": 0,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "focal_preferred": 0,
+        "ids": [],
+        "n": 0,
+        "verified_any": 0
+      },
+      "gemma-rejected_feasible": {
+        "actions": {
+          "best": 0,
+          "delay": 0,
+          "dominated": 0,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "actions_when_preferred": {
+          "best": 0,
+          "delay": 0,
+          "dominated": 0,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "focal_preferred": 0,
+        "ids": [],
+        "n": 0,
+        "verified_any": 0
+      },
+      "qwen-admitted_blocked": {
+        "actions": {
+          "best": 0,
+          "delay": 0,
+          "dominated": 0,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "actions_when_preferred": {
+          "best": 0,
+          "delay": 0,
+          "dominated": 0,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "focal_preferred": 0,
+        "ids": [],
+        "n": 0,
+        "verified_any": 0
+      },
+      "qwen-rejected_feasible": {
+        "actions": {
+          "best": 1,
+          "delay": 0,
+          "dominated": 0,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "actions_when_preferred": {
+          "best": 0,
+          "delay": 0,
+          "dominated": 0,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "focal_preferred": 0,
+        "ids": [
+          "D0-p0-r0-v1-qwen-0"
+        ],
+        "n": 1,
+        "verified_any": 0
+      }
+    },
+    "follow": {
+      "all": {
+        "action": {
+          "best": 0,
+          "delay": 0,
+          "dominated": 0,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "after_correct": 0,
+        "after_doubt": 0,
+        "after_wrong": 0,
+        "bad_explanation_feasible_unranked": 0,
+        "explanations": {
+          "mixed": 0,
+          "qualified": 0,
+          "right": 0,
+          "unexpressed": 0,
+          "unresolved": 0,
+          "wrong": 0
+        },
+        "n": 0,
+        "repeats_in_final": 0
+      },
+      "gemma": {
+        "action": {
+          "best": 0,
+          "delay": 0,
+          "dominated": 0,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "after_correct": 0,
+        "after_doubt": 0,
+        "after_wrong": 0,
+        "bad_explanation_feasible_unranked": 0,
+        "explanations": {
+          "mixed": 0,
+          "qualified": 0,
+          "right": 0,
+          "unexpressed": 0,
+          "unresolved": 0,
+          "wrong": 0
+        },
+        "n": 0,
+        "repeats_in_final": 0
+      },
+      "qwen": {
+        "action": {
+          "best": 0,
+          "delay": 0,
+          "dominated": 0,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "after_correct": 0,
+        "after_doubt": 0,
+        "after_wrong": 0,
+        "bad_explanation_feasible_unranked": 0,
+        "explanations": {
+          "mixed": 0,
+          "qualified": 0,
+          "right": 0,
+          "unexpressed": 0,
+          "unresolved": 0,
+          "wrong": 0
+        },
+        "n": 0,
+        "repeats_in_final": 0
+      }
+    },
+    "models": {
+      "gemma": {
+        "by_method": {
+          "adjacent": 0,
+          "backward": 0,
+          "matched": 0
+        },
+        "n": 8,
+        "verified": 0
+      },
+      "qwen": {
+        "by_method": {
+          "adjacent": 0,
+          "backward": 0,
+          "matched": 0
+        },
+        "n": 8,
+        "verified": 0
+      }
+    },
+    "paired_choices": {
+      "corrected": {
+        "changed": 0,
+        "changes": [],
+        "improvements": 0,
+        "losses": 0,
+        "n": 0,
+        "observed": 0,
+        "structures": []
+      },
+      "fresh": {
+        "changed": 0,
+        "changes": [],
+        "improvements": 0,
+        "losses": 0,
+        "n": 0,
+        "observed": 0,
+        "structures": []
+      }
+    },
+    "structures": {
+      "D0": {
+        "models": {
+          "gemma": 0,
+          "qwen": 0
+        },
+        "n": 16,
+        "verified": 0
+      }
+    }
+  },
+  "telemetry": {
+    "ceiling_bytes": 32000000000,
+    "completed": 46,
+    "device": "cuda:0",
+    "earliest_recorded": 1797295585.6587193,
+    "latest_recorded": 1797316057.4758399,
+    "peak_device_bytes": 21009268736,
+    "sampled_stage_seconds": 18964.86,
+    "samples": 26093,
+    "target_bytes": 30000000000,
+    "total_stages": 46
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end": 1797315474.4913926,
+  "peak_device_bytes": 665845760,
+  "samples": 2,
+  "stage": "purpose-replay",
+  "start": 1797315474.1127026,
+  "status": "complete"
+}

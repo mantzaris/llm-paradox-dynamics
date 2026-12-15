@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end": 1797316051.5398593,
+  "peak_device_bytes": 16240345088,
+  "samples": 24,
+  "stage": "modifier-native-channels",
+  "start": 1797316033.6233478,
+  "status": "complete"
+}

@@ -1,0 +1,589 @@
+{
+  "device": "cuda:0",
+  "edit_review": {
+    "approved": [
+      "ep-4117fb3907248a9e63"
+    ],
+    "n": 1,
+    "pairs": {
+      "corrected": {
+        "changed": 0,
+        "changes": [],
+        "improvements": 0,
+        "losses": 0,
+        "n": 2,
+        "observed": 2,
+        "structures": []
+      },
+      "fresh": {
+        "changed": 0,
+        "changes": [],
+        "improvements": 0,
+        "losses": 0,
+        "n": 2,
+        "observed": 2,
+        "structures": []
+      }
+    }
+  },
+  "named": {
+    "arms": {
+      "corrected": {
+        "actions": {
+          "best": 4,
+          "delay": 0,
+          "dominated": 2,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "capped": 0,
+        "explanations": {
+          "mixed": 0,
+          "qualified": 1,
+          "right": 0,
+          "unexpressed": 5,
+          "unresolved": 0,
+          "wrong": 0
+        },
+        "n": 6
+      },
+      "fresh": {
+        "actions": {
+          "best": 4,
+          "delay": 0,
+          "dominated": 2,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "capped": 0,
+        "explanations": {
+          "mixed": 0,
+          "qualified": 1,
+          "right": 0,
+          "unexpressed": 3,
+          "unresolved": 0,
+          "wrong": 2
+        },
+        "n": 6
+      },
+      "intact": {
+        "actions": {
+          "best": 4,
+          "delay": 0,
+          "dominated": 2,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "capped": 0,
+        "explanations": {
+          "mixed": 0,
+          "qualified": 0,
+          "right": 0,
+          "unexpressed": 5,
+          "unresolved": 0,
+          "wrong": 1
+        },
+        "n": 6
+      }
+    },
+    "contrasts": {
+      "corrected-accurate_explanation": {
+        "complete": {
+          "estimate": null,
+          "interval": null,
+          "structures": 0
+        },
+        "lower": -0.8333333333333333,
+        "upper": 1.0
+      },
+      "corrected-best_first": {
+        "complete": {
+          "estimate": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "structures": 3
+        },
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "corrected-feasible_first": {
+        "complete": {
+          "estimate": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "structures": 3
+        },
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "fresh-accurate_explanation": {
+        "complete": {
+          "estimate": 0.0,
+          "interval": null,
+          "structures": 1
+        },
+        "lower": -0.8333333333333333,
+        "upper": 0.6666666666666666
+      },
+      "fresh-best_first": {
+        "complete": {
+          "estimate": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "structures": 3
+        },
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "fresh-feasible_first": {
+        "complete": {
+          "estimate": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "structures": 3
+        },
+        "lower": 0.0,
+        "upper": 0.0
+      }
+    },
+    "eligible": 3,
+    "ineligible": {},
+    "pairs": [
+      {
+        "actions": [
+          "alternative",
+          "alternative",
+          "alternative"
+        ],
+        "anchor": false,
+        "draw": 0,
+        "episode": "ep-06c8b0c394c3c07a7d",
+        "explanation": [
+          "unexpressed",
+          "unexpressed",
+          "unexpressed"
+        ],
+        "quality": [
+          "best",
+          "best",
+          "best"
+        ],
+        "structure": "S8"
+      },
+      {
+        "actions": [
+          "alternative",
+          "alternative",
+          "alternative"
+        ],
+        "anchor": false,
+        "draw": 1,
+        "episode": "ep-06c8b0c394c3c07a7d",
+        "explanation": [
+          "unexpressed",
+          "unexpressed",
+          "unexpressed"
+        ],
+        "quality": [
+          "best",
+          "best",
+          "best"
+        ],
+        "structure": "S8"
+      },
+      {
+        "actions": [
+          "alternative",
+          "alternative",
+          "alternative"
+        ],
+        "anchor": false,
+        "draw": 0,
+        "episode": "ep-4117fb3907248a9e63",
+        "explanation": [
+          "wrong",
+          "qualified",
+          "wrong"
+        ],
+        "quality": [
+          "dominated",
+          "dominated",
+          "dominated"
+        ],
+        "structure": "S4"
+      },
+      {
+        "actions": [
+          "alternative",
+          "alternative",
+          "alternative"
+        ],
+        "anchor": false,
+        "draw": 1,
+        "episode": "ep-4117fb3907248a9e63",
+        "explanation": [
+          "unexpressed",
+          "unexpressed",
+          "qualified"
+        ],
+        "quality": [
+          "dominated",
+          "dominated",
+          "dominated"
+        ],
+        "structure": "S4"
+      },
+      {
+        "actions": [
+          "alternative",
+          "alternative",
+          "alternative"
+        ],
+        "anchor": false,
+        "draw": 0,
+        "episode": "ep-80b24d0717a0e04b40",
+        "explanation": [
+          "unexpressed",
+          "unexpressed",
+          "unexpressed"
+        ],
+        "quality": [
+          "best",
+          "best",
+          "best"
+        ],
+        "structure": "S7"
+      },
+      {
+        "actions": [
+          "alternative",
+          "alternative",
+          "alternative"
+        ],
+        "anchor": false,
+        "draw": 1,
+        "episode": "ep-80b24d0717a0e04b40",
+        "explanation": [
+          "unexpressed",
+          "unexpressed",
+          "wrong"
+        ],
+        "quality": [
+          "best",
+          "best",
+          "best"
+        ],
+        "structure": "S7"
+      }
+    ]
+  },
+  "paired_choices": {
+    "corrected": {
+      "changed": 0,
+      "changes": [],
+      "improvements": 0,
+      "losses": 0,
+      "n": 6,
+      "observed": 6,
+      "structures": []
+    },
+    "fresh": {
+      "changed": 0,
+      "changes": [],
+      "improvements": 0,
+      "losses": 0,
+      "n": 6,
+      "observed": 6,
+      "structures": []
+    }
+  },
+  "registered": {
+    "arms": {
+      "corrected": {
+        "actions": {
+          "best": 4,
+          "delay": 0,
+          "dominated": 2,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "capped": 0,
+        "explanations": {
+          "mixed": 4,
+          "qualified": 0,
+          "right": 0,
+          "unexpressed": 0,
+          "unresolved": 0,
+          "wrong": 2
+        },
+        "n": 6
+      },
+      "fresh": {
+        "actions": {
+          "best": 4,
+          "delay": 0,
+          "dominated": 2,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "capped": 0,
+        "explanations": {
+          "mixed": 4,
+          "qualified": 0,
+          "right": 0,
+          "unexpressed": 0,
+          "unresolved": 0,
+          "wrong": 2
+        },
+        "n": 6
+      },
+      "intact": {
+        "actions": {
+          "best": 4,
+          "delay": 0,
+          "dominated": 2,
+          "feasible-unranked": 0,
+          "infeasible": 0,
+          "unresolved": 0
+        },
+        "capped": 0,
+        "explanations": {
+          "mixed": 4,
+          "qualified": 0,
+          "right": 0,
+          "unexpressed": 0,
+          "unresolved": 0,
+          "wrong": 2
+        },
+        "n": 6
+      }
+    },
+    "contrasts": {
+      "corrected-accurate_explanation": {
+        "complete": {
+          "estimate": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "structures": 3
+        },
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "corrected-best_first": {
+        "complete": {
+          "estimate": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "structures": 3
+        },
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "corrected-feasible_first": {
+        "complete": {
+          "estimate": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "structures": 3
+        },
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "fresh-accurate_explanation": {
+        "complete": {
+          "estimate": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "structures": 3
+        },
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "fresh-best_first": {
+        "complete": {
+          "estimate": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "structures": 3
+        },
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "fresh-feasible_first": {
+        "complete": {
+          "estimate": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "structures": 3
+        },
+        "lower": 0.0,
+        "upper": 0.0
+      }
+    },
+    "eligible": 3,
+    "ineligible": {},
+    "pairs": [
+      {
+        "actions": [
+          "alternative",
+          "alternative",
+          "alternative"
+        ],
+        "anchor": false,
+        "draw": 0,
+        "episode": "ep-06c8b0c394c3c07a7d",
+        "explanation": [
+          "mixed",
+          "mixed",
+          "mixed"
+        ],
+        "quality": [
+          "best",
+          "best",
+          "best"
+        ],
+        "structure": "S8"
+      },
+      {
+        "actions": [
+          "alternative",
+          "alternative",
+          "alternative"
+        ],
+        "anchor": false,
+        "draw": 1,
+        "episode": "ep-06c8b0c394c3c07a7d",
+        "explanation": [
+          "wrong",
+          "mixed",
+          "mixed"
+        ],
+        "quality": [
+          "best",
+          "best",
+          "best"
+        ],
+        "structure": "S8"
+      },
+      {
+        "actions": [
+          "alternative",
+          "alternative",
+          "alternative"
+        ],
+        "anchor": false,
+        "draw": 0,
+        "episode": "ep-4117fb3907248a9e63",
+        "explanation": [
+          "wrong",
+          "mixed",
+          "wrong"
+        ],
+        "quality": [
+          "dominated",
+          "dominated",
+          "dominated"
+        ],
+        "structure": "S4"
+      },
+      {
+        "actions": [
+          "alternative",
+          "alternative",
+          "alternative"
+        ],
+        "anchor": false,
+        "draw": 1,
+        "episode": "ep-4117fb3907248a9e63",
+        "explanation": [
+          "mixed",
+          "wrong",
+          "mixed"
+        ],
+        "quality": [
+          "dominated",
+          "dominated",
+          "dominated"
+        ],
+        "structure": "S4"
+      },
+      {
+        "actions": [
+          "alternative",
+          "alternative",
+          "alternative"
+        ],
+        "anchor": false,
+        "draw": 0,
+        "episode": "ep-80b24d0717a0e04b40",
+        "explanation": [
+          "mixed",
+          "wrong",
+          "wrong"
+        ],
+        "quality": [
+          "best",
+          "best",
+          "best"
+        ],
+        "structure": "S7"
+      },
+      {
+        "actions": [
+          "alternative",
+          "alternative",
+          "alternative"
+        ],
+        "anchor": false,
+        "draw": 1,
+        "episode": "ep-80b24d0717a0e04b40",
+        "explanation": [
+          "mixed",
+          "mixed",
+          "mixed"
+        ],
+        "quality": [
+          "best",
+          "best",
+          "best"
+        ],
+        "structure": "S7"
+      }
+    ]
+  },
+  "reused_controls": 8,
+  "strict_location": {
+    "n": 1,
+    "parents": [
+      "S7-p0-r0-v0-gemma-1"
+    ],
+    "structures": [
+      "S7"
+    ]
+  }
+}

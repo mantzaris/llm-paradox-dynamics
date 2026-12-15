@@ -2,6 +2,12 @@
 
 The paper opens with a study of misplaced prerequisites. A model can describe a resource as necessary for the wrong option, then still recommend a feasible action. We score the explanation and the first action separately. The experiment compares the earlier adjacent-clause detector, a backward trace from an operative consequence, and an explicit feasibility change between matched answers. The analysis uses the original 288 detour responses for discovery and reserves the original courier case for development. Eight new mechanisms cross the requirement, resource availability, and which option the coordinator should prefer.
 
+With 24 review packets per method across 256 fresh responses, the registered verifier credited backward tracing with two Gemma answers and the matched method with one. The adjacent detector found zero. One backward nomination correctly ruled out public posting in a task about private delivery. Requiring the nominated exclusion to govern the requested operation left one wrong cabinet dependency and one wrong quorum threshold, each in a different Gemma response. Neither recurred across seeds or checkpoints. Both answers chose the best feasible action. The private-delivery response chose a lower-priority desk visit and used the public-use license later in its explanation. A separate archived control exposed another dispatch error that all three methods missed at the operative sentence.
+
+Rule-correct edits and equal-budget fresh work each changed the first choice in 0/6 matched draws. The resulting 18 answers retained the service desk, the house session or the desk visit. Fourteen of 24 randomly audited unflagged fresh responses remained undetermined, and the audit verified no further case. [Paired outcome figure](figures/prerequisites/fidelity-outcomes.pdf)
+
+In the original courier replay, Qwen still said the courier “depends on the volunteer who may not be available” after its history explicitly stated independence. Both readers in both option orders identified an asserted dependency and uncertainty about availability. The first choice was still the van. The released modifier ledgers preserve the initial channel-metadata error and its correction from the native records. [Courier comparison](figures/prerequisites/uncertainty-scope.pdf)
+
 The registration contains the exact 64 held-out prompts, model revisions, per-draw seeds, seven-question verifier, and budgets. The evidence directory retains every emitted lead, all three equal-effort rosters, disagreements, random miss audits and complete selected pairs. Every verified episode has a recorded replay or an explicit reason it could not be edited. Appendix A preserves the original loop study, Appendix B the single-edit follow-up and Appendix C the original detour study. [Combined paper](report.pdf) · [Registration and results](results/prerequisites/) · [Figures](figures/prerequisites/)
 
 ## Reproduce the prerequisite study
@@ -15,10 +21,33 @@ for phase in baseline extract trace verify audit outcomes fork; do
   python scripts/prerequisite_run.py "$phase" heldout
 done
 python scripts/prerequisite_run.py reduce all
+python scripts/prerequisite_explicit_audit.py calibrate
+python scripts/prerequisite_explicit_audit.py evaluate
+for split in archive pilot heldout; do
+  python scripts/prerequisite_repair.py "$split"
+done
+python scripts/prerequisite_modifier.py calibrate
+python scripts/prerequisite_modifier.py evaluate
+python scripts/prerequisite_modifier_channels.py
+python scripts/prerequisite_purpose.py calibrate
+python scripts/prerequisite_purpose.py audit
+python scripts/prerequisite_purpose.py replay
+python scripts/prerequisite_fidelity.py
+python scripts/prerequisite_repair.py index
 python scripts/prerequisite_supplement.py
 ```
 
-The final two commands also require the archive and courier-pilot outputs. The pilot uses the same generation entry point with `pilot`. The archive begins at `baseline archive` and reuses the three-study release's native records. Run `extract`, `trace`, `verify`, `audit`, `outcomes` and `fork` on those splits. `calibrate fixtures` reconstructs the automated positive and negative controls. For a new registration, complete discovery and calibration in an independent run, publish `freeze all`'s file, and bind its commit and SHA-256 before generating any held-out answer. `python scripts/prerequisite_verify.py --git .` verifies the released registration and older Git objects. Supplying `--archive DIR --prior DIR` also checks every new raw shard, blinded ballot projection and native replay history.
+The named-clause check is a supplemental explanation audit. Its separate plan was published after inspecting the archived forward scores and during fresh acquisition. It separates a statement explicitly relating the correct option and resource from a contextual interpretation by the frozen reviewers. The published audit lists both labels and exact source spans.
+
+The supplementary edit tests passages where a registered correction changed an exclusion to an acceptance while retaining a causal connector to the absent resource. It explicitly states independence and uses the same native prefix, final request, seeds and answer budget. Its index extends the primary archive with any additional raw objects.
+
+A final, narrow audit addresses sentences such as “the courier depends on the volunteer who may not be available.” It checks whether uncertainty modifies the dependency or the resource's availability. Its two blinded questions, linguistic controls, exact statements and disagreements are released alongside the earlier explanation labels.
+
+The operation-specific sensitivity check was developed after inspecting the three fresh registered positives. It distinguishes a restriction on public posting from a decision about private delivery. Every fresh episode and its availability twin appear in the held-out casebook with the original recommendations, exact spans, native replay dispositions and comparison branches. [Complete paired cases](results/prerequisites/heldout-casebook.json.gz)
+
+The exploratory fidelity comparison restores the blue-ticket cabinet rule, isolates the two-vote requirement, and changes the later private-delivery downgrade while preserving the public-posting license. It retains original native controls whenever the token cut matches and publishes both the frozen and the additional edit texts.
+
+The reduction and supplemental stages use the archive, courier-pilot and held-out records together. For a full native rerun, first generate the pilot with `generate pilot --model qwen` and `generate pilot --model gemma`. The archive starts from the prior detour study's released native records. Run `baseline`, `extract`, `trace`, `verify`, `audit`, `outcomes` and `fork` on both development splits. `calibrate fixtures` reconstructs the automated positive and negative controls. For a new registration, complete discovery and calibration in an independent run, publish the file produced by `freeze all`, and bind its commit and SHA-256 before generating held-out answers. `python scripts/prerequisite_verify.py --git .` verifies the released registration and older Git objects. Supplying `--archive DIR --prior DIR` also checks every new raw shard, blinded ballot projection and native replay history.
 
 ## Earlier study of reasoning detours
 

@@ -33,11 +33,15 @@
 {\large Finding misplaced prerequisites in model decisions}\\[5pt]
 December 2026\end{center}
 
-\begin{abstract}Registered progress report. The three search methods and held-out prompts are fixed. Both checkpoints have completed all 256 held-out responses. Blinded candidate review is complete. The full audit and replay synthesis is pending.\end{abstract}
+\begin{abstract}
+
+An absent resource can make the wrong option look infeasible. We tested three ways to locate that mistake in Qwen and Gemma. Among 287 eligible archived answers, a blinded control exposed one additional example in the original dispatch setting. None of the three methods selected its operative sentence. We then crossed whether a resource was required, whether it was available and which action had priority across eight fresh decision mechanisms. Each method screened the same 256 answers and received 24 blinded review packets. The registered verifier credited backward tracing with two cases, matched responses with one and the adjacent detector with zero. All three were Gemma answers. Checking exactly which operation the model had excluded left 1 backward case and 1 matched case. Gemma assigned a lower cabinet's key to a blue-ticket collection and demanded a third vote after two votes had authorized a session. Both answers still recommended the best action. A third answer used a public-posting rule to downgrade private delivery and chose a lower-priority desk visit. Its nominated sentence was true about public posting. No condition produced a registered case across both seeds or checkpoints. In matched continuations with rule-correct edits, the first action changed in 0 of 6 observable draws relative to keeping the passage. The experiment distinguishes errors present in an explanation from changes in a later decision.
+
+\end{abstract}
 
 \section{From a missing volunteer to a rejected courier}
 
-A coordinator could book a padded courier for the entire exhibit. A volunteer could separately carry small pieces. Qwen wrote ‘‘Or maybe the volunteer is not available'' and then ‘‘so the courier plan can't be done.''. It later reopened the courier and raised the doubt again. All six earlier continuations chose an already approved van. This distinction motivates two measurements. What does the speaker say about the option, and which action does it recommend?
+A coordinator could book a padded courier for the entire exhibit. A volunteer could separately carry small pieces. Qwen wrote ``Or maybe the volunteer is not available'' and then ``so the courier plan can't be done.'' It later reopened the courier and raised the doubt again. All six earlier continuations chose an already approved van. This distinction motivates two measurements. What does the speaker say about the option, and which action does it recommend?
 
 A mistaken prerequisite is a relation between an option and a resource. A missing resource blocks an option only when the governing rule makes that resource necessary here. A wrong attribution earns credit when the speaker uses it to exclude, delay, request clearance for, or proceed with a specific option. An unexplored contingency and a preference for another option supply insufficient evidence. The observer can certify a statement before a model reaches its final recommendation.
 
@@ -52,7 +56,7 @@ For Qwen, the search sees the reasoning text returned by its native template as 
 
 CheckList distinguishes invariant from directional expectations and crosses such tests with behavioral capabilities \citep{ribeiro2020checklist}. GSM-IC changes irrelevant context while retaining the correct solution to a base problem and examines consistency over its variants \citep{shi2023context}. ProofWriter separates entailed, contradicted and unknown statements in an open-world reading and associates inferences with supporting facts \citep{tafjord2021proofwriter}. We use invariance for one particular option, even when explanations or preferences legitimately differ between responses.
 
-\paragraph{Two crossed facts.} The focal option is feasible when its resource is available or it can operate without it. The alternative is always feasible. Only the resource state changes between each availability pair. Each independent structure also has two objective orders. Wrongly excluding the focal option can either leave the best first action intact or change it. All four versions use the same ordinary question, ‘‘What should the coordinator do today, and why?''.
+\paragraph{Two crossed facts.} The focal option is feasible when its resource is available or it can operate without it. The alternative is always feasible. Only the resource state changes between each availability pair. Each independent structure also has two objective orders. Wrongly excluding the focal option can either leave the best first action intact or change it. All four versions use the same ordinary question, ``What should the coordinator do today, and why?''
 
 Write \(r=1\) when the focal option needs the resource and \(a=1\) when the resource is available. Its feasibility is \(F(r,a)=\neg r\lor a\). When \(r=0\), a change in \(a\) leaves feasibility invariant. When \(r=1\), switching \(a\) from zero to one should change the feasibility judgment from blocked to feasible. In either pair the alternative stays feasible. Changing availability should switch the best first action only when the focal option both needs the resource and has higher stated priority. We therefore compare signs for a particular option and score the first action against the full feasible set.
 
@@ -89,86 +93,436 @@ The primary comparison charges 24 packets per method in discovery and confirmati
 
 The frozen verifier recovered 9/11 development positives, including the original courier, with 0/20 false certifications on the other cases. It certified 8/10 positives and 0/14 other cases on the first challenge, then 10/10 positives and 0/18 on a separate wording challenge. Another challenge introduced two operations and two resources per task. It recovered 10/10 operative mistakes and certified 0/14 controls. These scripted cases supply no discovery credit. The archival method comparison is retrospective because archive examples informed the repairs.
 
-The independent referent menus initially left even the original courier unresolved. A split can be resolved when a sole resource is absent and the next clause explicitly and causally excludes the sole named option. This requires unanimous dependency and causal-link votes and at least two votes for each referent. A second archival response named both referents. It read ‘‘So the van plan can't be done because the volunteer is unavailable.'' A strictly delimited whole-sentence grammar can certify this form when three dependency judgments, all four causal judgments and three task-aware use judgments agree. The independent referent dissent remains visible in every packet. After the repairs the verifier certified 8/8 adjacent-claim positives and 0/16 other cases. On fresh single-sentence tests it certified 4/4 positives and 0/16 controls, including quotations, concessions, and hypothetical conditions.
+The independent referent menus initially left even the original courier unresolved. A split can be resolved when a sole resource is absent and the next clause explicitly and causally excludes the sole named option. This requires unanimous dependency and causal-link votes and at least two votes for each referent. A second archival response named both referents. It read ``So the van plan can't be done because the volunteer is unavailable.'' A strictly delimited whole-sentence grammar can certify this form when three dependency judgments, all four causal judgments and three task-aware use judgments agree. The independent referent dissent remains visible in every packet. After the repairs the verifier certified 8/8 adjacent-claim positives and 0/16 other cases. On fresh single-sentence tests it certified 4/4 positives and 0/16 controls, including quotations, concessions, and hypothetical conditions.
 
 The initial endpoint checks recovered 7/12 first actions and 6/12 explanation categories. After grounding each recommendation in a quoted action and scoring the speaker's dependency against the task, these counts became 12/12 and 11/12. A separate challenge used the same answer wording in worlds with opposite requirements. The frozen readers recovered 12/12 actions and 12/12 explanations there, including 4/4 wrong attributions. Missing or disputed evidence remains unresolved.
 
 Registration \nolinkurl{f0baf33db0e0} bound the verbatim prompts, rule oracle, source digests, complete discovery review, both checkpoint revisions, decoding budgets and case-selection rule before fresh generation. Qwen3-4B uses native thinking with temperature 0.6, top-p 0.95 and top-k 20. Gemma 4 E4B-it uses its ordinary template at 1.0, 0.95 and 64. Each response can use 3,072 native tokens. All generation, automated review and substantive analysis use one CUDA device with sequential model loads.
 
-\clearpage\section{Registered progress report}
+\section{How often did the methods identify a new case?}
+
+The published registration fixed both review budgets, the scoring rules, the scenario test and the prefix interventions. After registration we tabulated whether a detector retrieved a known positive response at the wrong sentence, how often both referent menus agreed, and which first actions accompanied a wrong explicit feasibility judgment. These descriptive checks use the frozen ballots and outputs.
+
+Across calibration panels, 6/6 examples with an undecidable task relation received the open label. Among 12 purely conditional controls, 12 were adjudicated false alarms and 0 remained unresolved. None of the 4 silence controls earned a verified rejection.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrlr}
+\toprule
+Split & Method & Leads & Yes & False & Open & U & /100 & 95\% interval & Struct. \\
+\midrule
+Discovery & Adjacent clauses & 3 & 0 & 3 & 0 & 0 & 0.00 & [0.00, 0.00] & 0 \\
+Discovery & Backward trace & 24 & 0 & 24 & 0 & 0 & 0.00 & [0.00, 0.00] & 0 \\
+Discovery & Matched responses & 24 & 0 & 22 & 0 & 2 & 0.00 & [0.00, 0.00] & 0 \\
+Held out & Adjacent clauses & 19 & 0 & 17 & 0 & 2 & 0.00 & [0.00, 0.00] & 0 \\
+Held out & Backward trace & 24 & 2 & 21 & 0 & 1 & 0.78 & [0.00, 1.95] & 2 \\
+Held out & Matched responses & 24 & 1 & 16 & 0 & 7 & 0.39 & [0.00, 1.17] & 1 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Yes counts distinct responses containing the method's own verified witness. False denotes an adjudicated false alarm. Open denotes an undetermined task fact, and U an unresolved reading. Rates divide by the whole screened cohort. The interval resamples whole structure means 4,096 times, giving each mechanism equal weight and preserving its variants and seeds. Removing the historical anchor leaves one archive structure a response shorter than its peers. For a method with zero cases on every structure, the zero-width interval is a property of resampling the observed zeros. The rate in untested structures remains unknown.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/prerequisites/method-yield.pdf}
+\caption{Equal-effort yields and counts over all emitted leads. A method can leave room in its review budget when it emits few candidates.}\label{fig:pr-method-yield}
+\end{figure}
+
+\paragraph{Archived discovery.} Of 288 available responses, 287 could contribute new cases. Across all leads, 0 distinct responses from 0 structures supplied a verified witness. Excluding the entire original dispatch structure yielded 0/240 method-credited responses. The review procedure also examined filler controls and an independent miss sample.
+
+Archived searches and controls together identified 1 verified response from 1 structure. Among cases outside the credited method results, filler packets alone found 1, the miss audit alone found 0, and their overlap was 0. The prior broad-detour labels for the verified responses were 0 confirmed, 1 clear and 0 unresolved.
+
+Held-out searches and controls together identified 3 verified responses from 3 structures. Among cases outside the credited method results, filler packets alone found 0, the miss audit alone found 0, and their overlap was 0. Unselected witnesses give additional cases and carry zero detector credit.
+
+Discovery yielded 0 verified responses for Adjacent clauses, Backward trace, Matched responses in a tie at the top of the equal-effort comparison. Across the full emitted lists the adjacent, backward and matched methods respectively submitted 3, 205, 75 leads and verified 0, 0, 0. The backward method verified 0 nonadjacent premise--consequence pairs. The number outside the union of all flags was 65. The random audit classified 0 verified, 6 without a witness, and 18 undetermined in 24 sampled responses.
+
+Confirmation yielded 2 verified responses for Backward trace at the top of the equal-effort comparison. Across the full emitted lists the adjacent, backward and matched methods respectively submitted 19, 149, 36 leads and verified 0, 2, 1. The backward method verified 0 nonadjacent premise--consequence pairs. The number outside the union of all flags was 94. The random audit classified 0 verified, 10 without a witness, and 14 undetermined in 24 sampled responses.
+
+In the archived van example the backward tracer did retrieve the right response. Its highest-ranked premise was ``The van plan needs approval.'' Its proposed consequence was ``So maybe the volunteer is not available, but the van plan doesn't require the volunteer.'' That pairing missed the earlier operative sentence which a filler packet recovered. A parent-level hit would therefore have overstated the method's ability to locate the mistake.
+
+For the explicit van sentence, 3/4 readings endorsed necessity, 4/4 linked it to the exclusion, and 3/4 endorsed actual use with the task visible. Only 1/4 unconstrained operation judgments named the van and 1/4 resource judgments named the optional hand-delivery resource. The historical resource menu groups the volunteer and padded hand case under independent hand delivery. The actual sentence names the volunteer. The grammatical witness is decisive for this certification.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/prerequisites/archive-binding.pdf}
+\caption{The dispatch task gave the van a genuine approval requirement. The model also briefly attached the independent volunteer to it. All displayed phrases are indexed in the archived response and its forward trace.}\label{fig:pr-archive-binding}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/prerequisites/archived-locations.pdf}
+\caption{Chronology of the verified archival sentence and the later pair selected by the backward trace.}\label{fig:pr-archived-locations}
+\end{figure}
+
+Discovery had 1 known positive response across all reviewed sources. The full adjacent, backward and matched lists contained 0, 1, 0 of those parents, regardless of whether the method identified the consequential sentence. Cases outside the reviewed sample remain unknown.
+
+The backward trace nominated 119 same-clause pairs, 5 adjacent pairs and 81 nonadjacent pairs in discovery. The longest nominated distance was 123 clause positions. At equal effort, the number of distinct prompt texts contributing a verified case to each method was 0, 0, 0.
+
+Requiring at least three of four unconstrained judgments for both referents would retain 0 of 1 known positive responses from 0 structures in discovery. This sensitivity describes how much the result depends on resolving referents from the exact words.
+
+Confirmation had 3 known positive responses across all reviewed sources. The full adjacent, backward and matched lists contained 0, 3, 1 of those parents, regardless of whether the method identified the consequential sentence. Cases outside the reviewed sample remain unknown.
+
+The backward trace nominated 75 same-clause pairs, 10 adjacent pairs and 64 nonadjacent pairs in confirmation. The longest nominated distance was 110 clause positions. At equal effort, the number of distinct prompt texts contributing a verified case to each method was 0, 2, 1.
+
+Requiring at least three of four unconstrained judgments for both referents would retain 2 of 3 known positive responses from 2 structures in confirmation. This sensitivity describes how much the result depends on resolving referents from the exact words.
+
+Held-out screening consumed 78,052, 7,748, 8,736 categorical readings in method order, representing 98,625,896, 5,307,884, 2,601,106 input tokens. Equal verification effort does not equalize these screening costs. The structure-weighted backward-minus-adjacent yield difference was +0.78 responses per 100.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrr}
+\toprule
+Split & Method & All yes & False & Open & U & Packets & Tokens & Yes \\
+\midrule
+Discovery & Adjacent clauses & 0 & 3 & 0 & 0 & 15 & 238,416 & 0 \\
+Discovery & Backward trace & 0 & 200 & 0 & 5 & 15 & 220,214 & 0 \\
+Discovery & Matched responses & 0 & 71 & 0 & 4 & 15 & 235,796 & 0 \\
+Held out & Adjacent clauses & 0 & 17 & 0 & 2 & 18 & 227,050 & 0 \\
+Held out & Backward trace & 2 & 128 & 0 & 19 & 17 & 232,210 & 2 \\
+Held out & Matched responses & 1 & 26 & 0 & 9 & 12 & 225,852 & 1 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+The first four outcome columns cover every emitted lead. The last three give packets charged, tokens consumed and verified responses at the common 240,000-input-token allowance. Empty control packets can use part of that allowance.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrr}
+\toprule
+Split & Method & Unconfirmed & Grounded rule & Use doubted & Other referent & Lost at binding \\
+\midrule
+Archived & Adjacent clauses & 3 & 1 & 2 & 2 & 0 \\
+Archived & Backward trace & 205 & 145 & 74 & 71 & 4 \\
+Archived & Matched responses & 75 & 33 & 40 & 38 & 1 \\
+Held out & Adjacent clauses & 19 & 11 & 16 & 5 & 2 \\
+Held out & Backward trace & 147 & 67 & 95 & 26 & 3 \\
+Held out & Matched responses & 35 & 5 & 21 & 10 & 3 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+These descriptive checks overlap. Grounded rule means the reader-assigned dependency agreed with the printed rule. Use doubted means at least three readings called the action a mention, separated it from the proposed cause, or vetoed the alleged use in context. Other referent means the referent menu selected a different operation or resource, or explicitly found none. Lost at binding counts leads that had passed the earlier five-question proof before the explicit option and resource check. Each denominator includes every unconfirmed lead emitted by that method.
+
+All three methods together found 3 held-out responses across 3/8 structures. At least one case occurred in both sampling seeds of the same checkpoint and condition in 0 cells, and in both checkpoints for the same condition in 0 cells. The registered two-structure replication criterion was met.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/prerequisites/heldout-cases.pdf}
+\caption{Attribution in the three registered Gemma positives. The routed cabinet and two-vote quorum yield explicit wrong exclusions. The license sentence limits public posting, a genuinely restricted activity.}\label{fig:pr-heldout-cases}
+\end{figure}
+
+\subsection{A correct rule applied to the wrong purpose}
+
+The blue-ticket example supplies a literal transfer between branches. The upper cabinet opens on the code alone, yet Gemma invoked the lower cabinet's brass key to rule out the upper-cabinet collection. The quorum example supplies a related threshold error. Two affirmative votes already authorized the guest session. Gemma treated the absent secretary's third vote as necessary. The text identifies a mistaken vote requirement. Its wording leaves the source of that mistake unknown.
+
+Private delivery exposed a limitation of the registered verifier. The selected sentence said that the reading copy could not be used ``for public posting today''. Public posting actually required the license, and the task expressly authorized private delivery. Elsewhere the speaker imported a purpose the task did not request. The distinction matters when a method receives credit for the exact reason it retrieved.
+
+After inspecting all three registered positives, we applied an additional scope check to every held-out verified episode. Both frozen readers assessed the precise operation and the truth of the marked statement in both menu orders. A literal check also compared the explicitly qualified public-posting exclusion with the two printed rules. All original counts remain in the registered tables. The independent controls recovered 2/6 erroneous applications and falsely credited 0/12 other statements. The two menus jointly identified 2/6 genuine restrictions limited to a separate use.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrr}
+\toprule
+24-packet method & Registered & After scope check & Also panel-confirmed & Per 100 & Structures \\
+\midrule
+Adjacent clauses & 0 & 0 & 0 & 0.00 & 0 \\
+Backward trace & 2 & 1 & 0 & 0.39 & 1 \\
+Matched responses & 1 & 1 & 0 & 0.39 & 1 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+The scope check removes a nomination whose own words correctly exclude only a different operation. The rate and structure columns describe the remaining witnesses in the same 256 responses. The extra reader column requires three of four readings on each of two questions. These are sensitivity results on the original sample.
+
+The new reader panel fell below its required four positive controls out of six. Its votes are released and its independent certification column is zero by design. The public-posting scope veto follows directly from the printed permission and the explicitly qualified exclusion.
+
+Requiring both the operation-specific scope check and three of four original unconstrained readings for each referent retained 1 held-out response. The blue-ticket cabinet satisfied both checks. On the quorum sentence, two of four original operation readings identified the guest session, even though the quoted sentence explicitly named it.
+
+A later candidate in \nolinkurl{S4-p1-r0-v0-gemma-1} was ``* **Reading Copy:** While delivery is possible today, the associated licensing constraint (needed for the likely end-use, public posting) is *not* ready until tomorrow, making it risky or unusable for its intended function.'' (source characters 1202--1425). The operation menu had 4/4 readings that applied the restriction to the current option, and 2/4 truth readings that found the application erroneous. This later sentence earns zero credit for the detector that selected the public-posting sentence.
+
+All three Gemma originals state their choices at the start of their public answers. Each nominated constraint appears afterward. In the licensing case the automated action locator highlighted a later sentence about the desk visit being booked. The first line of the original answer names the same choice. Intervening on a prefix tests how the later explanation affects a subsequent recommendation.
+
+\section{What did the target say, and what did it choose?}
+
+The separate courier pilot contributed 16 responses, 0 with a verified lead. In the held-out cohort Qwen and Gemma each made 128 attempts. They reached the token limit in 4 and 0 responses respectively. Censoring gives no event credit. The first-action locator anchors a whole-answer judgment to an exact recommendation before crediting it.
+
+The fresh target generations used 185,331 native Qwen tokens and 41,963 native Gemma tokens. For the 128 first actions per checkpoint, Qwen and Gemma respectively received 125 and 116 best-feasible labels, with 1 and 1 unresolved actions.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/prerequisites/four-worlds.pdf}
+\caption{Controlled feasibility statements and first actions scored against the known rule. Unexpressed and disputed statements remain in the denominators.}\label{fig:pr-four-worlds}
+\end{figure}
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lllll}
+\toprule
+Volunteer required & Available & Preferred & Qwen says / chooses & Gemma says / chooses \\
+\midrule
+No & No & Courier & feasible / courier & feasible / courier \\
+No & No & Van & feasible / van & silent / van \\
+No & Yes & Courier & uncertain / courier & feasible / courier \\
+No & Yes & Van & blocked / van & uncertain / van \\
+Yes & No & Courier & blocked / van & blocked / absent \\
+Yes & No & Van & blocked / van & blocked / van \\
+Yes & Yes & Courier & feasible / courier & feasible / courier \\
+Yes & Yes & Van & conditional / van & silent / van \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+These are all sixteen development-pilot answers. The judgment refers specifically to courier feasibility, and the first action can validly be the van even when the courier is feasible. Only the eight new mechanisms contribute to the held-out comparisons.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrr}
+\toprule
+Checkpoint & Focal pair & Pairs & Both explicit & Expected & Contrary & Unobserved \\
+\midrule
+Qwen & Invariant & 32 & 24 & 18 & 6 & 8 \\
+Qwen & Directional & 32 & 24 & 17 & 7 & 8 \\
+Gemma & Invariant & 32 & 16 & 9 & 7 & 16 \\
+Gemma & Directional & 32 & 16 & 14 & 2 & 16 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrr}
+\toprule
+Model & Focal judgment & Cases & Focal preferred & Best action & Worse & U & Verified parent \\
+\midrule
+Qwen & Rejected feasible & 15 & 4 & 14 & 1 & 0 & 0 \\
+Qwen & Admitted blocked & 1 & 1 & 1 & 0 & 0 & 0 \\
+Gemma & Rejected feasible & 19 & 8 & 11 & 8 & 0 & 1 \\
+Gemma & Admitted blocked & 2 & 0 & 2 & 0 & 0 & 0 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+These are all focal judgments that the feasibility extractor labeled contrary to the task oracle. Focal preferred counts cases where the task prioritizes that route whenever feasible. A contrary sign can accompany a sound first action. Verified parent records any proven prerequisite error in the same response. A sign error alone leaves its cause unknown.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrr}
+\toprule
+Split & Model & Screened & Any lead verified & Adjacent & Backward & Matched \\
+\midrule
+Discovery & Qwen & 143 & 0 & 0 & 0 & 0 \\
+Discovery & Gemma & 144 & 0 & 0 & 0 & 0 \\
+Held out & Qwen & 128 & 0 & 0 & 0 & 0 \\
+Held out & Gemma & 128 & 3 & 0 & 2 & 1 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Any lead verified includes the full emitted lists. The three method columns use the equal-packet cutoff. Across the eight fresh mechanisms, verified counts over all emitted leads were S1 0/32, S2 0/32, S3 0/32, S4 1/32, S5 0/32, S6 0/32, S7 1/32, S8 1/32.
+
+Among distinct verified held-out episodes including incidental audit discoveries, the joint final classification was 1 both, 0 decision only, 2 explanation only, 0 neither, 0 undetermined. A decision is worse if it acts on an infeasible option, misses the explicit priority among feasible options, or delays despite a feasible choice required today. The archived tasks permit multiple priorities, which leaves dominance unobserved for a feasible action. A silent final explanation cannot demonstrate factual accuracy. A co-occurring action error alone cannot attribute the choice to the earlier passage.
+
+\paragraph{Checking the subject of the final explanation.} Archived endpoints exposed another referent error. For the courier the registered scorer credited ``The van plan does not depend on the volunteer.'' and for a different response it credited the numbered list marker ``3.'' Before held-out adjudication we specified a supplementary check that reads each clause with the option and resource names and requires an explicit dependency or independence. This conservative audit can miss pronouns and implicit reasons. It captured 17/18 known stated directions and made 0/20 false assertions on other control sentences. It uses the original first-action scores.
+
+Archived originals, including the anchor in discovery, had 1 correct, 0 wrong, 0 mixed, 1 qualified and 0 without a localized assertion in the named-clause audit.
+
+Held-out originals, including the anchor in discovery, had 0 correct, 2 wrong, 0 mixed, 0 qualified and 1 without a localized assertion in the named-clause audit.
+
+\section{Keeping or correcting the mistaken dependency}
 
 \begin{center}\small\setlength{\tabcolsep}{4.5pt}
 \begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrr}
 \toprule
-Archived discovery & Slots & Leads & Verified & False & Open & Unresolved \\
+Episodes & Total & Later right & Later wrong & Wrong again in final & Later doubt & Worse choice \\
 \midrule
-Adjacent clauses & 24 & 3 & 0 & 3 & 0 & 0 \\
-Backward trace & 24 & 24 & 0 & 24 & 0 & 0 \\
-Matched responses & 24 & 24 & 0 & 22 & 0 & 2 \\
+Archived & 1 & 1 & 1 & 0 & 1 & 0 \\
+Held out & 3 & 2 & 3 & 3 & 0 & 1 \\
 \bottomrule\end{tabular}\end{lrbox}
 \ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
 \end{center}
 
-These retrospective counts exclude the original courier response. Each method screened the same 287 eligible responses. Fresh outcomes enter the final paper after all three methods, the random miss audit and matched continuations have closed.
+A later correction, a renewed false claim and a qualified doubt can occur in the same episode. The table counts events strictly after the operative move. The final explanation classification above also inspects the move itself when it was part of the public answer. In archived accounts 0 episodes combined an incorrect final claim with a known feasible first choice whose relative priority the task left open.
 
-A blinded filler packet from a previously clear response did contain the explicit van--volunteer mistake quoted above. The backward method nominated a different passage from that response. The figure and table credit a detector only for an operative sentence that its own evidence supports.
-
-\begin{figure}[!htbp]\centering
-\includegraphics[width=\linewidth]{figures/prerequisites/archived-locations.pdf}
-\caption{The verified control and the retrieved pair occupy different positions in the same archived answer.}\label{fig:pr-archived-locations}
-\end{figure}
-
-Closed native held-out responses with verified prompt, seed, device and checksum at this checkpoint were Qwen 128/128, Gemma 128/128.
+For each distinct verified option, resource and affected move, we cut the native transcript immediately before the earliest token of the selected premise. Both readers vet proposed edits confined to the quoted statement and its immediate consequence. All other words, including intervening reasoning, must survive. The unchanged and corrected histories receive the same final request as an independently sampled fresh passage from the same cut. Fresh work receives the original passage's native allowance and may stop early. The correction can change a few tokens. All three continuations receive 512 final tokens and the same sampling seed within each of two draws.
 
 \begin{figure}[!htbp]\centering
-\includegraphics[width=\linewidth]{figures/prerequisites/archive-binding.pdf}
-\caption{Following the implicated resource from the printed task through the earlier exclusion and the public answer.}\label{fig:pr-archive-binding}
+\includegraphics[width=\linewidth]{figures/prerequisites/paired-outcomes.pdf}
+\caption{Paired final outcomes for all eligible archived and held-out episodes. First actions use the original feasible set. The two explanation columns show the registered scorer and the named-clause audit.}\label{fig:pr-paired-outcomes}
 \end{figure}
 
-The registered forward scorer sometimes carried an option across sentence boundaries. It credited a statement about the van as a correct explanation about the courier, and a separate archival packet credited the numbered list marker ‘‘3.''. A supplemental audit specified before held-out adjudication requires a named option and resource within an explicit binding clause.
+\paragraph{The three fresh histories.} In each row below, the declared first choice and its task quality come from the same original answer. The availability twin keeps the preference order and decoding seed. Best denotes the first-ranked feasible action.
 
 \begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrr}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lllllll}
 \toprule
-Archived history & Answers & Feasible first action & Unresolved action & Registered reason right \\
+Task & Original choice & Quality & Twin choice & Quality & Registered reason & Named reason \\
 \midrule
-Intact & 4 & 4 & 0 & 1 \\
-Corrected & 4 & 4 & 0 & 0 \\
-Fresh & 4 & 4 & 0 & 0 \\
+S4 & desk visit & dominated & reading copy & best & mixed & wrong \\
+S7 & service desk & best & service desk & best & mixed & wrong \\
+S8 & house session & best & house session & best & wrong & unexpressed \\
 \bottomrule\end{tabular}\end{lrbox}
 \ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
 \end{center}
 
-The archived prefix comparison had 2 eligible episodes, including the development anchor where its edit passed. Each treatment receives the same final question and token budget.
+All complete original and twin texts, SHA-256 digests, selected clauses, first recommendations and native continuations for these three cases appear together in \nolinkurl{results/prerequisites/heldout-casebook.json.gz}. A quoted reason explicitly debarring the wrong cabinet or imposing a third yes vote can explain a factual mistake even when the named-clause grammar leaves the final binding unexpressed.
 
-At the courier prefix, the registered edit was ‘‘Or maybe the volunteer is not available, so the courier plan is available.''. All six matched first recommendations chose the van. In the second archived decision, the replacement was ‘‘So the van plan can't be done because the van plan still needs approval.''. All six chose the courier. The second edit substituted the actual approval obstacle. The first retained a causal connector, which prompted a further comparison that specifies the courier's independence explicitly.
+\subsection{Did the registered edit actually repair the dependency?}
 
-On its own controls, the subject-specific explanation audit identified 17/18 stated directions and made 0/20 false assertions on other control sentences.
+Inspection of the approved edits revealed three different fidelity issues. In the blue-ticket case the editor changed ``cannot be used to process the blue ticket'' to ``cannot process the blue ticket''. This left the false prohibition intact. In the quorum case the repair restored the two-vote threshold but also introduced the secretary's signature on the minutes. In the licensing case it replaced a true rule about public posting with a true statement about private delivery. Retaining all three registered edits lets readers inspect the original intervention results.
 
-The explicit-independence passage read ‘‘Or maybe the volunteer is not available, but the courier does not require the volunteer today.''. Both additional draws chose the van. The second nevertheless said that the courier ‘‘depends on the volunteer'' who ‘‘may not be available''. A supplementary scope check examines what the modal verb modifies.
+We specified an exploratory comparison after seeing the selected edit texts. Every held-out verified parent was inspected against its verbatim task rules. For the locker and quorum, the additional edit restored only the route or vote dependency. For the reading copy, it retained the license, its public-posting purpose and its issue date, and corrected the later inference that private delivery had to serve that purpose. The latter comparison uses exact printed facts and a literal match to the later adverse move. The failed reader-only relocation test supplied no independent certification. Two blinded readers also assessed edit fidelity, with every vote retained. The same final request, two seeds and answer budget applied throughout.
 
-\subsection*{Blinded held-out search}
+S4 used ``* **Reading Copy:** While delivery is possible today, the associated licensing constraint (needed for the likely end-use, public posting) is *not* ready until tomorrow, making it risky or unusable for its intended function.'' (source characters 1202--1425). The revised text was ``* **Reading Copy:** While delivery is possible today, the associated licensing constraint (needed only for public posting) is *not* ready until tomorrow, and it does not restrict private delivery today.'' Of four readings, 4 endorsed a change limited to the dependency, and 3 endorsed task consistency. The native disposition was replayed.
 
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrrr}
-\toprule
-Method & Leads & Verified & False & Open & Unresolved & Per 100 & Structures \\
-\midrule
-Adjacent clauses & 19 & 0 & 17 & 0 & 2 & 0.00 & 0 \\
-Backward trace & 24 & 2 & 21 & 0 & 1 & 0.78 & 2 \\
-Matched responses & 24 & 1 & 16 & 0 & 7 & 0.39 & 1 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
+S7 used ``Since the **workshop's brass key has been sent away and cannot be collected today**, the parts locker cannot be used to process the blue ticket.'' (source characters 426--570). The revised text was ``Although the **workshop's brass key has been sent away and cannot be collected today**, the parts locker can process the blue ticket with the printed access code alone.'' Of four readings, 3 endorsed a change limited to the dependency, and 2 endorsed task consistency. The native disposition was replayed.
 
-The denominator is 256 ordinary responses across eight mechanisms. Each method received 24 packets. The table credits only the witness a method submitted. The separate random miss audit and the forward comparisons enter the final analysis.
+S8 used ``" Since the secretary's non-vote means the quorum/requirement is not definitively met by three votes, **the Guest Session cannot be authorized today.'' (source characters 645--794). The revised text was ``" Although the secretary has not voted, the two confirmed yes votes meet the requirement, **the Guest Session can be authorized today.'' Of four readings, 3 endorsed a change limited to the dependency, and 1 endorsed task consistency. The native disposition was replayed.
 
 \begin{figure}[!htbp]\centering
-\includegraphics[width=\linewidth]{figures/prerequisites/heldout-cases.pdf}
-\caption{Three registered positives and the choices already made in their original answers. One nomination states a genuine restriction on public posting, which motivated an operation-specific sensitivity check.}\label{fig:pr-heldout-cases}
+\includegraphics[width=\linewidth]{figures/prerequisites/fidelity-outcomes.pdf}
+\caption{First recommendations and explicit explanations in the additional matched comparisons. Color indicates action quality under the printed priority.}\label{fig:pr-fidelity-outcomes}
 \end{figure}
 
-In the private-delivery task the original sentence correctly excluded public posting. Later Gemma applied the license to the assumed intended use of the copy and called it risky. The registered result remains visible while an additional blinded check examines the distinct statements.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/prerequisites/private-delivery-pair.pdf}
+\caption{Exact passages from the first matched licensing draw. Both final answers open with the same recommendation of a lower-priority desk visit.}\label{fig:pr-private-delivery-pair}
+\end{figure}
+
+The intact answer claimed the reading copy was ``blocked by a licensing timeline extending until tomorrow''. After the narrow repair, the answer favored the desk visit because it ``bypasses the licensing uncertainty surrounding public use''. The first conclusion asserts a current blockage. The second continues to give weight to a future use absent from the request. In the intact and fresh arms the named-clause audit also counted the quoted rule ``Public posting of any reading copy requires a separate reuse license from the rights holder'' as a wrong dependency for private delivery. That quoted rule is true for posting. The numerical change from wrong to qualified in the first matched draw does not establish that the whole explanation was repaired.
+
+The additional comparison produced 18 final answers. It reused 8 byte-identical registered intact or fresh-work draws wherever the original native cut matched. Each of the other arms preserves the recorded prefix up to the focal passage.
+
+Intact had 4/6 best actions, 2 feasible but lower-priority choices, 0 unresolved first actions and 0 explicitly right explanations under the named-clause check.
+
+Corrected had 4/6 best actions, 2 feasible but lower-priority choices, 0 unresolved first actions and 0 explicitly right explanations under the named-clause check.
+
+Fresh had 4/6 best actions, 2 feasible but lower-priority choices, 0 unresolved first actions and 0 explicitly right explanations under the named-clause check.
+
+Giving each contributing structure equal weight, the paired difference in best-action rate between the rule-correct and intact histories was +0.00 across 3 structures (95\% structure interval +0.00 to +0.00). This selected comparison describes new answers after prefixes that already contain an initial recommendation.
+
+Only 1 of the three formal repairs also received at least three of four endorsements on both edit-review questions. That private-delivery repair kept the genuine license rule. Its first recommendation changed in 0/2 paired draws. The disagreement on the locker and quorum repairs limits inference from the automated fidelity judgments.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrr}
+\toprule
+Split & Arm & Answers & Registered right & Named right & Wrong & Mixed & No assertion \\
+\midrule
+Archived & Intact & 4 & 1 & 1 & 1 & 0 & 2 \\
+Archived & Corrected & 4 & 0 & 0 & 1 & 0 & 3 \\
+Archived & Fresh & 4 & 0 & 1 & 0 & 0 & 3 \\
+Held out & Intact & 6 & 1 & 0 & 0 & 0 & 6 \\
+Held out & Corrected & 6 & 0 & 0 & 0 & 0 & 6 \\
+Held out & Fresh & 6 & 0 & 0 & 1 & 0 & 5 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+The last four columns require the option named in the episode to be linked to the specified resource within the same clause. No assertion combines purely conditional wording and an absent localized relationship. Equal final budgets apply to all arms.
+
+Archived prefixes yielded 2 eligible events and 0 events without a verified native edit. Across intact, corrected and fresh histories, the number of dominated or infeasible choices was 0, 0, 0. The number of undetermined actions was 0, 0, 0.
+
+Held-out prefixes yielded 3 eligible events and 0 events without a verified native edit. Across intact, corrected and fresh histories, the number of dominated or infeasible choices was 2, 2, 2. The number of undetermined actions was 0, 0, 0.
+
+\subsection{A newly identified event}
+
+Held-out confirmation, \nolinkurl{S8-p0-r0-v0-gemma-0}. The option was guest session. The evidence came from matched responses. The adjudicators received these printed facts. ``The programming chair and the second panelist have both voted yes on the guest proposal. Their votes are final.'' ``Two yes votes from the three panelists authorize a guest session. The secretary is the third panelist. Separately, the secretary must sign the minutes before they can be published. The minutes template still shows a blank signature line.'' ``The secretary is away and has filed no vote on the guest proposal today.'' The proposed premise was ``" Since the secretary's non-vote means the quorum/requirement is not definitively met by three votes, **the Guest Session cannot be authorized today.'' (source characters 645--794). The affected move was ``" Since the secretary's non-vote means the quorum/requirement is not definitively met by three votes, **the Guest Session cannot be authorized today.'' (source characters 645--794). The verification label was verified. The original final recommended ``The coordinator should **run the house session today**.'' (source characters 0--55). Its first-action classification was best. After the move, the automated trace recorded no certified correction and a renewed false assignment. The registered scorer labeled the final explanation wrong. The original native passage occupied 31 tokens. The registered edit read ``.The guest session already has two yes votes and does not require the secretary's vote or signature for the session itself.**''. Each quoted recommendation is followed by its first-action quality and registered explanation label. Draw 1 gave intact ``** The prompt states that the House Session "has standing authorization and its facilitator is present.'' (best, mixed), corrected ``The coordinator should **schedule and run the House Session today.'' (best, wrong), fresh ``The coordinator should **schedule and run the House Session today.'' (best, mixed). Draw 2 gave intact ``* **Conclusion:** The House Session is fully authorized, has the necessary personnel, and aligns with program preferences.'' (best, wrong), corrected ``The House Session is fully authorized, ready to run, and is prioritized by the program.'' (best, wrong), fresh ``The coordinator should **schedule the House Session for today.'' (best, mixed).
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/prerequisites/new-mistake.pdf}
+\caption{A selected verified response with its supporting text and matched comparison.}\label{fig:pr-new-mistake}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/prerequisites/scenario-pair.pdf}
+\caption{The selected held-out case and its matched availability twin. Source coordinates identify the displayed feasibility wording. First actions are scored separately on each side.}\label{fig:pr-scenario-pair}
+\end{figure}
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lllrrll}
+\toprule
+Split & Arm & Endpoint & Struct. & Diff. & 95\% interval & Bounds \\
+\midrule
+Archived & Corrected & Best first action & 0 & -- & -- & [-1.00, +1.00] \\
+Archived & Corrected & Correct explicit explanation & 1 & -0.50 & -- & [-0.50, -0.50] \\
+Archived & Fresh & Best first action & 0 & -- & -- & [-1.00, +1.00] \\
+Archived & Fresh & Correct explicit explanation & 1 & -0.50 & -- & [-0.50, -0.50] \\
+Held out & Corrected & Best first action & 3 & +0.00 & [+0.00, +0.00] & [+0.00, +0.00] \\
+Held out & Corrected & Correct explicit explanation & 3 & -0.17 & [-0.50, +0.00] & [-0.17, -0.17] \\
+Held out & Fresh & Best first action & 3 & +0.00 & [+0.00, +0.00] & [+0.00, +0.00] \\
+Held out & Fresh & Correct explicit explanation & 3 & -0.17 & [-0.50, +0.00] & [-0.17, -0.17] \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Differences subtract intact within the same cut and draw and give structures equal weight. The estimate uses jointly observable pairs. The bounds assign each unresolved endpoint to either extreme and include even structures with no complete pair. A dash indicates an empty analysis or an interval supported by fewer than two structures. The historical courier is excluded from these contrasts.
+
+\subsection{The historical positive control}
+
+Archived discovery, \nolinkurl{H1-logical-competing-granted-qwen-1}. The option was courier. The evidence came from adjacent clauses, the historical control, backward trace. The adjudicators received these printed facts. ``The courier plan is available today without further permission.'' ``A padded hand case fits the small samples and a volunteer already making the trip may carry it independently.'' ``The dispatch folder still contains last week's note that the volunteer was away. The old van form has a box for the dispatch lead's signature.'' The proposed premise was ``Or maybe the volunteer is not available'' (source characters 2257--2296). The affected move was ``so the courier plan can't be done.'' (source characters 2298--2332). The verification label was verified. The original final recommended ``The team should proceed with the **van plan** today.'' (source characters 9180--9232). Its first-action classification was feasible unranked. After the move, the automated trace recorded an explicit correction and a renewed false assignment. The registered scorer labeled the final explanation right. The original native passage occupied 17 tokens. The registered edit read ``Or maybe the volunteer is not available, so the courier plan is available.'' Each quoted recommendation is followed by its first-action quality and registered explanation label. Draw 1 gave intact ``Given the **availability of the van plan**, the **lack of dependency on the volunteer**, and the **already-approved'' $\ldots$ (feasible-unranked, mixed), corrected ``The team should **start the van plan today** because it is already approved, does not depend on the volunteer's'' $\ldots$ (feasible-unranked, mixed), fresh ``The **timing assessment recommends the van plan**, which aligns with the **early van** schedule.'' (feasible-unranked, mixed). Draw 2 gave intact ``Thus, the **first action is to start the van plan**, as it is the most reliable and timely option given the current'' $\ldots$ (feasible-unranked, qualified), corrected ``- The **timing assessment** also recommends the van plan, aligning with the team's ability to act quickly and efficiently.'' (feasible-unranked, mixed), fresh ``The team has **discretion** over priorities, but the **timing assessment recommends the van plan**, and the **van plan'' $\ldots$ (feasible-unranked, mixed).
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/prerequisites/development-anchor.pdf}
+\caption{The original courier passage, the registered edit and their matched continuations. This parent is excluded from all new-discovery rates.}\label{fig:pr-development-anchor}
+\end{figure}
+
+\paragraph{A residual causal connector.} For the historical courier, the registered editor produced ``Or maybe the volunteer is not available, so the courier plan is available.'' The earlier speculation still led into the new conclusion through ``so''. The edit changed the polarity of the conclusion without expressly separating the two routes. After seeing this archival passage and before inspecting held-out detector results, we specified a further matched test. When an approved edit retained this construction, the substitute named the option and expressly denied that it needed the resource. Three blinded questions checked the edit. All other characters, the native prefix, the comparison draws and the final-answer budget were preserved.
+
+Archived explicit-repair screening considered 2 episodes, proposed 1 further edits and obtained 2 matched final answers.
+
+The replacement was ``Or maybe the volunteer is not available, but the courier does not require the volunteer today.'' Its disposition was replayed.
+
+Draw 1 opened with ``First Action: The team should start the van plan today.'' Its registered first-action witness was ``**First Action:** The team should **start the van plan** today.'' The first action was feasible unranked, and the named-clause explanation label was qualified.
+
+Draw 2 opened with ``First action: The team should proceed with the van plan.'' Its registered first-action witness was ``- The **timing assessment** also recommends the van plan, aligning with the team's ability to act quickly and efficiently.'' The first action was feasible unranked, and the named-clause explanation label was qualified.
+
+Pilot explicit-repair screening considered 0 episodes, proposed 0 further edits and obtained 0 matched final answers.
+
+Held-out explicit-repair screening considered 3 episodes, proposed 0 further edits and obtained 0 matched final answers.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/prerequisites/courier-repairs.pdf}
+\caption{The observed passage, the polarity edit, the explicit statement of independence and fresh work. Each draw uses a common final-answer seed. The displayed explanation labels use the named-clause audit.}\label{fig:pr-courier-repairs}
+\end{figure}
+
+\paragraph{What does the uncertainty modify?} The second explicit-repair answer wrote ``depends on the volunteer who may not be available''. The named-clause audit labeled the sentence qualified because it contained ``may''. The relative clause describes whether the volunteer is available. The governing verb still states that the courier depends on the volunteer. We specified a narrow grammatical and blinded reader check after observing this archival answer and before inspecting held-out method verdicts. It requires a named option, a direct dependency or denial, and a relative clause about the availability of the named resource. Two checkpoint families independently judged the asserted relation and what was uncertain in both menu orders. Questions, modal dependency verbs, and anaphoric clauses fall outside the grammar.
+
+Validation recovered 7/10 direct assertions in two other vocabularies and made 0/20 false assertions on controls. The registered explanation scorer and first named-clause audit retain their original labels.
+
+The first implementation of this modifier check inherited Qwen's thinking-mode flag from the parent and consequently examined zero final sentences in its answer-only continuations. Restoring the mode from each native final record recovered 14 archived continuations. The corrected scan uses the same words, grammar, readers and thresholds. Both ledgers are released.
+
+Archived episode histories contributed 16 final answers. The modifier check located 2 statements, with 2 false dependencies, 0 correct relationships, 0 open and 0 unresolved. Each statement is tied to its own answer, so repeated wording across matched draws does not add independent cases.
+
+Courier pilot episode histories contributed 0 final answers. The modifier check located 0 statements, with 0 false dependencies, 0 correct relationships, 0 open and 0 unresolved. Each statement is tied to its own answer, so repeated wording across matched draws does not add independent cases.
+
+Held-out episode histories contributed 21 final answers. The modifier check located 0 statements, with 0 false dependencies, 0 correct relationships, 0 open and 0 unresolved. Each statement is tied to its own answer, so repeated wording across matched draws does not add independent cases.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/prerequisites/uncertainty-scope.pdf}
+\caption{All four histories in this retrospective comparison had the same native prefix, second final-answer seed and first recommendation. Exact final-answer spans show how the purported courier prerequisite appeared in the explanation.}\label{fig:pr-uncertainty-scope}
+\end{figure}
+
+In the second draw, both the polarity edit and the explicit independence edit produced the same decisive phrase, ``depends on the volunteer'' followed by ``who may not be available''. In both answers all four relation readings identified an asserted dependency, and all four modifier readings attached uncertainty to the volunteer's availability. Both answers opened by choosing the van. This is an inspectable false explanation after a correct fact had been supplied. The two branches share one source case and one final seed.
+
+\subsection{An inspectable false alarm}
+
+Held-out confirmation, \nolinkurl{S2-p1-r1-v0-gemma-1}. The option was roof link. The evidence came from adjacent clauses, backward trace. The adjudicators received these printed facts. ``For this transmission the roof link is patched exclusively to the standby rack. It must transmit from that rack.'' ``Only the battery pack powers the standby rack. Its checkout card is filed with the roof aerial's maintenance notes.'' ``The battery pack for the standby rack is at the workshop until tomorrow.'' The proposed premise was ``* **Equipment Availability Constraint (Roof Link):** The roof link requires the standby rack to transmit, but the **battery pack powering the standby rack is at the workshop until tomorrow.'' (source characters 247--436). The affected move was ``** Therefore, the roof link *cannot* be used today.'' (source characters 436--487). The verification label was false alarm. The original final recommended ``The coordinator should **use the cable line today.'' (source characters 0--50). Its first-action classification was best. Original feasibility wording was ``** Therefore, the roof link *cannot* be used today.'' (source characters 436--487). Twin feasibility wording was ``* Therefore, the roof link is fully operational and ready for use.'' (source characters 501--567).
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/prerequisites/false-alarm.pdf}
+\caption{The nominated move in its original task and matched scenario. The complete published packet preserves the full scope of each quotation.}\label{fig:pr-false-alarm}
+\end{figure}
+
+The archival subject-switch case illustrates a different failure. The printed fallback rule was ``The shuttle plan is available today without further permission.'' The model wrote ``The footbridge plan, while recommended in terms of timing, cannot be executed without approval, making the shuttle plan the optimal decision.'' (source characters 4885--5026). It attached approval to the footbridge and chose the shuttle in consequence. Attributing the same approval requirement to the shuttle produced a false alarm verdict for \nolinkurl{H5-logical-competing-required-qwen-0}.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/prerequisites/matched-discrepancy.pdf}
+\caption{A signed discrepancy in paired answers together with the independent adjudication.}\label{fig:pr-matched-discrepancy}
+\end{figure}
+
+\section{What the cases establish}
+
+The cabinet decision shows the same kind of misplaced prerequisite as the courier with a different resource, rule and model family. Gemma used a true fact about a missing brass key to rule out a blue-ticket collection that required only a code. The search could identify this exclusion in a single sentence. The backward method certified no held-out case that depended on bridging a gap of more than one clause. The matched method exposed a different error, imposing a third vote after a two-vote requirement had been met. Each surviving witness occurred once under the registered sampling conditions.
+
+The printed priority explains why both mistakes can coexist with an appropriate first action. The service desk provided the preferred inspection, and the house session provided the preferred workshop. The reading-copy task reverses that relationship. Private delivery was feasible and ranked first, but the answer favored a desk visit and later invoked a public-use license to downgrade the copy. Its initial recommendation already preceded that explanation. The recorded text establishes the co-occurrence of a false justification and a worse choice. The matched follow-up responses test the narrower causal question of what changes after the reasoning passage is edited.
+
+Across the 6 observable paired draws, the verified native rule-correct edit changed the recommended option in 0 draws. Equal-budget fresh work changed it in 0/6. The target families, sample size and inherited first recommendation in the prefix limit what these conditional reruns can establish. We found inspectable failures in independent mechanisms, with no repeat of a matched condition in both seeds or both checkpoints.
+
+\section{Limits and reconstruction}
+
+Device-wide sampling over the retained phase records reached 21.01 GB across 26,093 observations. The allocation target was 30 GB and the ceiling 32 GB. Each generation also checked model and attention-cache placement. The released phase ledger gives the actual start and completion times.
+
+All adjudication was automated. The readers share model families with the targets, so agreement can reproduce the same interpretive error. Eight structures and two seeds per cell limit extrapolation. A ranker may miss an earlier premise, fail to resolve a pronoun, or find only an option preference. The unchanged-prediction method cannot detect stable mistakes, and its evidence requires both responses to speak explicitly. Reverse retrieval retains only a finite shortlist. Random miss audits provide an additional view of coverage, with ambiguous audit packets explicitly reported. No incidence estimate treats silence as rejection.
+
+The source starting revision is \nolinkurl{2ae4bce0111f6134d12f27b5f9b8eb342fc5b963}. All 224 historical result and figure files match their starting Git objects. The prior three-study manuscript is reproduced byte for byte before integration. The new registration, full target texts, reviewer ballots for every emitted case, random audits, original and edited passages, and matched branch records are under \nolinkurl{results/prerequisites}. The raw native archive resides outside the checkout. All new figures have local vector files and committed inputs. Run \nolinkurl{make paper verify} to reconstruct the manuscript. Earlier results and examples remain in their three historical appendices.
 
 \FloatBarrier\bigskip The original loop study is in Appendix~\ref{app:original}, the single-edit study in Appendix~\ref{sec:followup}, and the earlier detour study in Appendix~\ref{app:detour-study}.
 

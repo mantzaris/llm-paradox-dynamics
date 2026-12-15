@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end": 1797314645.5955007,
+  "peak_device_bytes": 697303040,
+  "samples": 2,
+  "stage": "checkpoint-heldout",
+  "start": 1797314644.9394653,
+  "status": "complete"
+}

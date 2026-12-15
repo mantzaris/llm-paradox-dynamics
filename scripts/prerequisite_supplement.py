@@ -157,6 +157,11 @@ def heldout_casebook():
         approved={ep for ep,p in fidelity["proposals"].items() if p["votes"][0].count("pure")>=3 and p["votes"][1].count("repaired")>=3}
         tables["edit_review"]=dict(approved=sorted(approved),n=indicator(approved,lambda _:True),
             pairs=choice_changes([row for row in tables["registered"]["pairs"] if row["episode"] in approved]))
+        retained={k for v in purpose["methods"].values() for k in v["retained"]}
+        strict=[k for k in retained if book[k]["witness"]["governed_votes"].count("o"+str(book[k]["witness"]["option"]))>=3
+                and book[k]["witness"]["prerequisite_votes"].count("c"+str(book[k]["witness"]["condition"]))>=3]
+        tables["strict_location"]=dict(n=indicator(strict,lambda _:True),parents=sorted(book[k]["original"]["id"] for k in strict),
+                                       structures=sorted({book[k]["original"]["task"]["structure"] for k in strict}))
         tables["device"]=str(DEVICE)
         write("fidelity-summary.json",tables)
     write("heldout-casebook.json.gz",book)

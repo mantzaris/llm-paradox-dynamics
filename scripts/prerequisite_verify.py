@@ -114,6 +114,55 @@ def archive_checks(directory,orig,m,splits):
     require(set(idx)==files,"External shard set differs")
     for n,h in idx.items():require(sha((directory/n).read_bytes())==h,"External checksum "+n)
     sources=set()
+    modifiers=field("modifier-results.json.gz")["splits"]
+    groups={"relative-scope-controls":field("modifier-calibration.json.gz")["cases"]}
+    groups.update({"relative-scope-"+split:t["statements"] for split,t in modifiers.items()})
+    corrected=field("modifier-native-results.json.gz")["splits"]
+    groups.update({"relative-native-"+split:t["statements"] for split,t in corrected.items()})
+    purpose=field("purpose-replay.json.gz")
+    groups.update({"purpose-controls":field("purpose-calibration.json.gz")["rows"],
+                   "purpose-heldout":field("purpose-audit.json.gz")["rows"],"purpose-final-bindings":purpose["evidence"]})
+    for group,rows in groups.items():
+        for key,row in rows.items():
+            projections=[read(directory/group/(key+"-"+model+".json.gz")) for model in ("qwen","gemma")]
+            require(all(p["device"]=="cuda:0" and len(p["ballots"])==2 for p in projections),"Modifier panel residency")
+            for j,votes in enumerate(row["votes"]):
+                require(votes==[ballot["choice"] for p in projections for ballot in p["ballots"][j]],"Modifier ballot projection")
+    for s,tab in corrected.items():
+        original_modes=modifiers[s]["answers"]
+        for uid,row in tab["answers"].items():
+            require(row["previous_sentences"]==original_modes[uid]["sentences"],"Lost original channel coverage")
+            if row["group"]=="original":continue
+            label,key=uid.split("-",1)
+            raw=read(directory/row["group"]/(key+".json.gz"))
+            require(raw["thinking"]==row["thinking"]==False and (not raw["final"].strip() or row["sentences"]>0),"Native final channel mismatch")
+    for ep,rec in purpose["cuts"].items():
+        key="purpose-"+ep;cut=read(directory/"purpose-cuts"/(key+".json.gz"));target=read(directory/"targets"/(rec["parent"]+".json.gz"))
+        require(cut["prefix_tokens"]==target["tokens"][:rec["a"]] and cut["passage_tokens"]==target["tokens"][rec["a"]:rec["b"]],"Relocated native cut")
+        for j in (0,1):
+            stem=key+"-"+str(j);fresh=read(directory/"purpose-fresh"/(stem+".json.gz"))
+            require(fresh["prefix"]==target["prefix"]+cut["prefix_tokens"] and fresh["cap"]==len(cut["passage_tokens"]),"Relocated fresh allowance")
+            new=fresh["tokens"][:-1] if fresh["stop"]=="eos" else fresh["tokens"]
+            for arm,work in (("intact",cut["passage_tokens"]),("corrected",cut["corrected_tokens"]),("fresh",new)):
+                aid=stem+"-"+arm;raw=read(directory/"purpose-answers"/(aid+".json.gz"));z=purpose["answers"][aid]
+                prefix=target["prefix"]+cut["prefix_tokens"]+work
+                require(raw["work_tokens"]==work and raw["prefix"][:len(prefix)]==prefix and raw["cap"]==512 and z["seed"]==raw["seed"] and z["raw"]==raw["raw"],"Relocated native answer")
+    fidelity=field("fidelity-replay.json.gz")
+    for ep,rec in fidelity["cuts"].items():
+        cut=read(directory/"fidelity-cuts"/(ep+".json.gz"));target=read(directory/"targets"/(rec["parent"]+".json.gz"))
+        require(cut["prefix_tokens"]==target["tokens"][:rec["a"]] and cut["passage_tokens"]==target["tokens"][rec["a"]:rec["b"]],"Fidelity native cut")
+        proof=[read(directory/"fidelity-edit-proof"/(ep+"-"+model+".json.gz")) for model in ("qwen","gemma")]
+        for i,votes in enumerate(fidelity["proposals"][ep]["votes"]):
+            require(votes==[b["choice"] for p in proof for b in p["ballots"][i]],"Fidelity edit voters")
+        for j in (0,1):
+            base=ep+"-"+str(j);a=fidelity["answers"][base+"-fresh"]
+            fresh=read(directory/a["fresh_group"]/(base+".json.gz"))
+            require(fresh["prefix"]==target["prefix"]+cut["prefix_tokens"] and fresh["cap"]==len(cut["passage_tokens"]),"Fidelity fresh-work allowance")
+            new=fresh["tokens"][:-1] if fresh["stop"]=="eos" else fresh["tokens"]
+            for arm,work in (("intact",cut["passage_tokens"]),("corrected",cut["corrected_tokens"]),("fresh",new)):
+                uid=base+"-"+arm;z=fidelity["answers"][uid];a=read(directory/z["source_group"]/(uid+".json.gz"))
+                expected=target["prefix"]+cut["prefix_tokens"]+work
+                require(a["work_tokens"]==work and a["prefix"][:len(expected)]==expected and a["cap"]==512 and z["seed"]==a["seed"] and z["raw"]==a["raw"],"Fidelity branch ancestry")
     for r in m["schedule"]:
         v=read(directory/"targets"/(r["id"]+".json.gz"))
         require(v["seed"]==r["seed"] and v["task"]["prompt_sha256"]==r["prompt_sha256"] and v["cap"]==3072,"Native held-out generation")
@@ -193,7 +242,87 @@ def verify(repo=None,archive=None,prior=None):
     require(sha((ROOT/"scripts/prerequisite_repair.py").read_bytes())==field("explicit-repair-plan.json")["code_sha256"],"Explicit correction protocol changed")
     repair_gate=field("explicit-repair-gate.json")
     require(sha((DATA/"explicit-repair-plan.json").read_bytes())==repair_gate["sha256"],"Explicit correction plan digest")
+    modifier_plan=field("modifier-plan.json");modifier_gate=field("modifier-gate.json")
+    require(sha((DATA/"modifier-plan.json").read_bytes())==modifier_gate["sha256"] and sha((ROOT/"scripts/prerequisite_modifier.py").read_bytes())==modifier_plan["code_sha256"],"Modifier protocol digest")
+    control=field("modifier-calibration.json.gz");modifiers=field("modifier-results.json.gz");native_mod=field("modifier-native-results.json.gz")
+    channel_note=field("modifier-channel-repair.json")
+    require(sha((ROOT/"scripts/prerequisite_modifier_channels.py").read_bytes())==channel_note["code_sha256"],"Native channel correction source changed")
+    require(modifiers["calibration_passed"]==control["passed"] and len(control["cases"])==30,"Modifier controls")
+    for s,(rr,rev,aud,rep) in splits.items():
+        ep=field("outcomes-"+s+".json.gz")["episodes"];direct=field("explicit-repair-"+s+".json.gz")
+        origins={"original-"+k:rr[e["parent"]]["raw"] for k,e in ep.items()}
+        for mode,answers in (("branch",rep["answers"]),("explicit",direct["answers"])):
+            origins.update({mode+"-"+k:a["raw"] for k,a in answers.items()})
+        inspected=modifiers["splits"][s]
+        require(set(origins)==set(inspected["answers"]),"Incomplete modifier sample")
+        corrected=native_mod["splits"][s]
+        require(set(origins)==set(corrected["answers"]) and all(z["sentences"]>0 for z in corrected["answers"].values()),"Incomplete native-channel modifier sample")
+        for z in list(inspected["statements"].values())+list(corrected["statements"].values()):
+            exact(origins[z["source"]],z["span"])
+            if z["verdict"] in ("wrong","right"):
+                require(z["validated"] and control["passed"] and z["reader_verdict"]==[z["direction"],"availability"],"Unconfirmed modifier assertion")
+    purpose_plan=field("purpose-plan.json");purpose_gate=field("purpose-gate.json")
+    require(sha((ROOT/"scripts/prerequisite_purpose.py").read_bytes())==purpose_plan["code_sha256"] and
+            sha((DATA/"purpose-plan.json").read_bytes())==purpose_gate["sha256"],"Purpose sensitivity protocol digest")
+    op=field("purpose-audit.json.gz");pc=field("purpose-calibration.json.gz");replay=field("purpose-replay.json.gz")
+    ep=field("outcomes-heldout.json.gz")["episodes"];book=field("heldout-casebook.json.gz");targets=splits["heldout"][0]
+    require(op["calibration_passed"]==pc["passed"] and len(pc["rows"])==18,"Purpose controls")
+    require(set(ep)==set(book) and set(ep).issubset(op["rows"]),"Coverage of operation checks and casebook")
+    for k,w in op["rows"].items():
+        raw=targets[w["parent"]]["raw"];exact(raw,w["span"]);require(raw[:w["span"]["start"]]==w["previous"],"Purpose judgment had later text")
+    for k,case in book.items():
+        src,twin=case["original"],case["availability_twin"];ident=src["id"]
+        require(src["raw"]==targets[ident]["raw"] and twin["raw"]==targets[twin["id"]]["raw"] and twin["task"]["available"]!=src["task"]["available"],"Complete held-out transcript pair")
+        require(case["witness"]==ep[k]["event"] and case["operation_check"]==op["rows"][k],"Casebook witnesses")
+    require(set(replay["status"])==set(op["relocated"]),"Missing relocated disposition")
+    fp=field("fidelity-plan.json");fg=field("fidelity-gate.json");fidelity=field("fidelity-replay.json.gz")
+    require(sha((ROOT/"scripts/prerequisite_fidelity.py").read_bytes())==fp["code_sha256"] and sha((DATA/"fidelity-plan.json").read_bytes())==fg["sha256"],"Fidelity intervention digest")
+    require(set(fidelity["status"])==set(ep),"Fidelity dispositions")
+    for k,c in fidelity["cuts"].items():
+        p=fidelity["proposals"][k];s=p["span"];raw=targets[c["parent"]]["raw"];exact(raw,s)
+        val=s["text"]
+        task=book[k]["original"]["task"]["prompt"].lower()
+        require(all(f.lower() in task for f in p["facts"]),"Fidelity change lacks a printed premise")
+        for change in reversed(p["changes"]):
+            require(val[change["start"]:change["end"]]==change["old"],"Fidelity edit source")
+            val=val[:change["start"]]+change["new"]+val[change["end"]:]
+        require(val==p["revised"] and raw[c["l"]:c["h"]]==c["observed"] and raw[c["l"]:s["start"]]+val+raw[s["end"]:c["h"]]==c["corrected"],"Changed other passage words")
+        require(book[k]["fidelity"]["cut"]==c,"Casebook fidelity cut")
+        for j in (0,1):
+            sub=[fidelity["answers"][k+"-"+str(j)+"-"+arm] for arm in ("intact","corrected","fresh")]
+            require(len({v["seed"] for v in sub})==1 and {v["allowance"] for v in sub}=={c["b"]-c["a"]},"Fidelity resources across arms")
+            for v in sub:
+                require(sha(v["raw"].encode())==v["raw_sha256"] and v["n_output"]<=512 and v["cache_tensors_checked"],"Fidelity answer provenance")
+                if v["action"]["witness"]:exact(v["raw"],v["action"]["witness"])
+                for x in v["named_evidence"]:exact(v["raw"],x["span"])
+    for k,cut in replay["cuts"].items():
+        p=replay["proposals"][k];obs=p["observed"];val=obs["text"]
+        for change in reversed(p["changes"]):
+            require(val[change["start"]:change["end"]]==change["old"],"Unfaithful localized change")
+            val=val[:change["start"]]+change["new"]+val[change["end"]:]
+        require(val==p["revised"] and op["rows"][p["source"]]["applied"],"Unverified relocated edit")
+        raw=targets[cut["parent"]]["raw"]
+        require(raw[cut["l"]:cut["h"]]==cut["observed"] and raw[cut["l"]:obs["start"]]+val+raw[obs["end"]:cut["h"]]==cut["corrected"],"Changed text outside localized dependency")
+        for j in (0,1):
+            rows=[replay["answers"]["purpose-"+k+"-"+str(j)+"-"+a] for a in ("intact","corrected","fresh")]
+            require(len({z["seed"] for z in rows})==1 and {z["allowance"] for z in rows}=={cut["b"]-cut["a"]},"Unequal purpose replay")
+            for z in rows:
+                require(sha(z["raw"].encode())==z["raw_sha256"] and z["n_output"]<=512,"Relocated raw text")
+                if z["action"]["witness"]:exact(z["raw"],z["action"]["witness"])
+                for e in z["scope_evidence"]:exact(z["raw"],replay["evidence"][e]["span"])
     if repo:
+        fh=fg["commit"]
+        require(subprocess.check_output(["git","show",fh+":results/prerequisites/fidelity-plan.json"],cwd=repo)==(DATA/"fidelity-plan.json").read_bytes(),"Published fidelity tests")
+        require(sha(subprocess.check_output(["git","show",fh+":scripts/prerequisite_fidelity.py"],cwd=repo))==fp["code_sha256"],"Published fidelity code")
+        subprocess.run(["git","merge-base","--is-ancestor",purpose_gate["commit"],fh],cwd=repo,check=True)
+        ph=purpose_gate["commit"]
+        require(subprocess.check_output(["git","show",ph+":results/prerequisites/purpose-plan.json"],cwd=repo)==(DATA/"purpose-plan.json").read_bytes(),"Published operation audit plan")
+        require(sha(subprocess.check_output(["git","show",ph+":scripts/prerequisite_purpose.py"],cwd=repo))==purpose_plan["code_sha256"],"Published operation audit code")
+        subprocess.run(["git","merge-base","--is-ancestor",modifier_gate["commit"],ph],cwd=repo,check=True)
+        mh=modifier_gate["commit"]
+        require(subprocess.check_output(["git","show",mh+":results/prerequisites/modifier-plan.json"],cwd=repo)==(DATA/"modifier-plan.json").read_bytes(),"Published modifier plan")
+        require(sha(subprocess.check_output(["git","show",mh+":scripts/prerequisite_modifier.py"],cwd=repo))==modifier_plan["code_sha256"],"Published modifier code")
+        subprocess.run(["git","merge-base","--is-ancestor",repair_gate["commit"],mh],cwd=repo,check=True)
         version=repair_gate["commit"]
         require(subprocess.check_output(["git","show",version+":results/prerequisites/explicit-repair-plan.json"],cwd=repo)==(DATA/"explicit-repair-plan.json").read_bytes(),"Published explicit correction plan")
         require(sha(subprocess.check_output(["git","show",version+":scripts/prerequisite_repair.py"],cwd=repo))==field("explicit-repair-plan.json")["code_sha256"],"Published correction script")

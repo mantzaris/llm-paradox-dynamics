@@ -16,7 +16,7 @@ def signed(x):return "--" if x is None else f"{x:+.2f}"
 def q(s,limit=280):
     z=s[:limit];snip=len(z)<len(s)
     if snip and " " in z:z=z.rsplit(" ",1)[0]
-    return "‘‘"+tex(" ".join(z.split()))+"''"+(r" $\ldots$" if snip else "")
+    return "``"+tex(" ".join(z.split()))+"''"+(r" $\ldots$" if snip else "")
 def quote_span(z,limit=255):
     return q(z["text"],limit)+f" (source characters {z['start']}--{z['end']})"
 def identifier(k):return r"\nolinkurl{"+k+"}"
@@ -73,7 +73,7 @@ def case_text(c):
     return " ".join(desc)
 def compose():
     head,app=historical();reg=read("registration.json");gate=read("gate.json")
-    full=all((D/file).exists() for file in ("summary.json","supplement.json","endpoint-audit.json.gz","supplement-archive-index.json.gz","modifier-results.json.gz"))
+    full=all((D/file).exists() for file in ("summary.json","supplement.json","endpoint-audit.json.gz","supplement-archive-index.json.gz","modifier-native-results.json.gz","purpose-replay.json.gz","heldout-casebook.json.gz","fidelity-summary.json"))
     title="\n".join([r"\begin{center}",r"{\LARGE\bfseries Which option needs the volunteer?}\\[5pt]",
         r"{\large Finding misplaced prerequisites in model decisions}\\[5pt]",r"December 2026\end{center}"])
     lines=[head,r"\begin{document}",title];add=lines.append
@@ -86,15 +86,11 @@ def compose():
         stats=read("summary.json");old=stats["archive"];held=stats["heldout"];pil=stats["pilot"]
         paths=read("supplement.json");archive_path=paths["archive"]["evidence_paths"];new_path=paths["heldout"]["evidence_paths"]
         add(r"\begin{abstract}")
-        add("A model can reject a feasible option because a prerequisite belongs to a different operation. We compared three ways to find this mistake in ordinary decisions by Qwen and Gemma. "
-            f"The original courier response was reserved for development. The three methods found {old['unique_flagged_verified']} additional verified responses among {old['n']} archived responses and {held['unique_flagged_verified']} among {held['n']} fresh responses from eight held-out decision mechanisms. "
-            f"Incidental controls and the random miss audit added {archive_path['outside_detectors']} archived and {new_path['outside_detectors']} fresh verified responses beyond the methods' credited leads. "
-            "The presence of an explicit feasibility judgment and the quality of the recommended action were scored under a crossed two-fact design. ")
-        eq=[held["methods"][m]["equal"]["outcomes"]["verified"] for m in NAMES]
-        add(f"With 24 blinded review packets per method, adjacent clauses yielded {eq[0]} verified held-out responses, backward tracing {eq[1]}, and discrepancies between matched responses {eq[2]}. "
-            f"The no-flag audit certified {len(held['audit']['missed'])} further responses among {held['audit']['n']} sampled. "
-            f"Native-prefix interventions were eligible in {held['branching']['eligible']} held-out events. "
-            "The old courier case and its new surgical correction are reported apart from these discovery counts.")
+        strict=read("purpose-audit.json.gz")["methods"];fx=read("fidelity-summary.json")["paired_choices"]["corrected"]
+        add("An absent resource can make the wrong option look infeasible. We tested three ways to locate that mistake in Qwen and Gemma. Among 287 eligible archived answers, a blinded control exposed one additional example in the original dispatch setting. None of the three methods selected its operative sentence. "
+            "We then crossed whether a resource was required, whether it was available and which action had priority across eight fresh decision mechanisms. Each method screened the same 256 answers and received 24 blinded review packets. The registered verifier credited backward tracing with two cases, matched responses with one and the adjacent detector with zero. All three were Gemma answers. "
+            "Checking exactly which operation the model had excluded left "+str(strict["backward"]["n_retained"])+" backward case and "+str(strict["matched"]["n_retained"])+" matched case. Gemma assigned a lower cabinet's key to a blue-ticket collection and demanded a third vote after two votes had authorized a session. Both answers still recommended the best action. A third answer used a public-posting rule to downgrade private delivery and chose a lower-priority desk visit. Its nominated sentence was true about public posting. "
+            "No condition produced a registered case across both seeds or checkpoints. In matched continuations with rule-correct edits, the first action changed in "+str(fx["changed"])+" of "+str(fx["observed"])+" observable draws relative to keeping the passage. The experiment distinguishes errors present in an explanation from changes in a later decision.")
         add(r"\end{abstract}")
     else:
         complete=all((D/("targets-heldout-"+m+".json.gz")).is_file() for m in ("qwen","gemma"))
@@ -180,8 +176,9 @@ def compose():
             add(fig("heldout-cases","Three registered positives and the choices already made in their original answers. One nomination states a genuine restriction on public posting, which motivated an operation-specific sensitivity check."))
             add("In the private-delivery task the original sentence correctly excluded public posting. Later Gemma applied the license to the assumed intended use of the copy and called it risky. The registered result remains visible while an additional blinded check examines the distinct statements.")
     add(r"\FloatBarrier\bigskip The original loop study is in Appendix~\ref{app:original}, the single-edit study in Appendix~\ref{sec:followup}, and the earlier detour study in Appendix~\ref{app:detour-study}.")
-    add(app)
-    return "\n\n".join(lines)
+    study = "\n\n".join(lines)
+    study = re.sub(r"([.!?])''\.(?=\s|$)", r"\1''", study)
+    return study + "\n\n" + app
 def results(lines,d):
     a=lines.append
     old,held,pilot=d["archive"],d["heldout"],d["pilot"];cases=read("selected-cases.json.gz");supp=read("supplement.json")
@@ -198,12 +195,14 @@ def results(lines,d):
             rows.append([title,lab,eq["leads"],qv["verified"],qv["false_alarm"],qv["open"],qv["unresolved"],
                          f"{eq['per100']:.2f}","--" if not ci else f"[{ci[0]:.2f}, {ci[1]:.2f}]",len(eq["distinct_structures"])])
     a(table("llrrrrrrlr",["Split","Method","Leads","Yes","False","Open","U","/100","95\\% interval","Struct."],rows))
-    a("Yes counts distinct responses containing the method's own verified witness. False denotes an adjudicated false alarm. Open denotes an undetermined task fact, and U an unresolved reading. Rates divide by the whole screened cohort. The interval resamples whole structure means 4,096 times, giving each mechanism equal weight and preserving its variants and seeds. Removing the historical anchor leaves one archive structure a response shorter than its peers. The interval describes these deliberately constructed mechanisms. Several readings of one mechanism cannot create independent replication.")
+    a("Yes counts distinct responses containing the method's own verified witness. False denotes an adjudicated false alarm. Open denotes an undetermined task fact, and U an unresolved reading. Rates divide by the whole screened cohort. The interval resamples whole structure means 4,096 times, giving each mechanism equal weight and preserving its variants and seeds. Removing the historical anchor leaves one archive structure a response shorter than its peers. For a method with zero cases on every structure, the zero-width interval is a property of resampling the observed zeros. The rate in untested structures remains unknown.")
     a(fig("method-yield","Equal-effort yields and counts over all emitted leads. A method can leave room in its review budget when it emits few candidates."))
     a(r"\paragraph{Archived discovery.} Of 288 available responses, 287 could contribute new cases. Across all leads, "+str(old["unique_flagged_verified"])+" distinct responses from "+str(len(old["structures"]))+" structures supplied a verified witness. Excluding the entire original dispatch structure yielded "+str(old["outside_anchor_structure"]["verified"])+"/"+str(old["outside_anchor_structure"]["n"])+" method-credited responses. The review procedure also examined filler controls and an independent miss sample.")
     for split,title in (("archive","Archived"),("heldout","Held-out")):
         p=supp[split]["evidence_paths"];o=p["original_labels"];s=len(p["structures"])
-        a(title+" evidence through every search and control contained "+str(p["unique"])+" distinct verified responses from "+str(s)+" structures. Among responses with no verified method witness, "+str(len(p["only_filler"]))+" were found solely in filler packets, "+str(len(p["only_audit"]))+" solely in the miss audit, and "+str(len(p["both_controls"]))+" in both. "+
+        population = "response" if p["unique"] == 1 else "responses"
+        structures = "structure" if s == 1 else "structures"
+        a(f"{title} searches and controls together identified {p['unique']} verified {population} from {s} {structures}. Among cases outside the credited method results, filler packets alone found "+str(len(p["only_filler"]))+", the miss audit alone found "+str(len(p["only_audit"]))+", and their overlap was "+str(len(p["both_controls"]))+". "+
           ("The prior broad-detour labels for the verified responses were "+str(o["confirmed"])+" confirmed, "+str(o["clear"])+" clear and "+str(o["unresolved"])+" unresolved." if split=="archive" else "Unselected witnesses give additional cases and carry zero detector credit."))
     for s,title in (("archive","Discovery"),("heldout","Confirmation")):
         z=d[s];rank=[(z["methods"][m]["equal"]["outcomes"]["verified"],lab) for m,lab in NAMES.items()]
@@ -222,7 +221,7 @@ def results(lines,d):
         a(fig("archived-locations","Chronology of the verified archival sentence and the later pair selected by the backward trace."))
     for split,title in (("archive","Discovery"),("heldout","Confirmation")):
         paths=supp[split]["evidence_paths"]
-        a(title+" had "+str(paths["unique"])+" known positive parents across all reviewed sources. The full adjacent, backward and matched lists contained "+
+        a(title+" had "+str(paths["unique"])+(" known positive response" if paths["unique"] == 1 else " known positive responses")+" across all reviewed sources. The full adjacent, backward and matched lists contained "+
           ", ".join(str(paths["parent_retrieval"][m]["any_lead_in_known_positive"]) for m in NAMES)+" of those parents, regardless of whether the method identified the consequential sentence. Cases outside the reviewed sample remain unknown.")
         gaps=paths["parent_retrieval"]["backward"]["gap"]
         a("The backward trace nominated "+str(gaps["same"])+" same-clause pairs, "+str(gaps["adjacent"])+" adjacent pairs and "+str(gaps["nonadjacent"])+" nonadjacent pairs in "+title.lower()+". The longest nominated distance was "+("unobserved" if gaps["maximum"] is None else str(gaps["maximum"])+" clause positions")+". At equal effort, the number of distinct prompt texts contributing a verified case to each method was "+", ".join(str(d[split]["methods"][m]["equal"]["distinct_prompts"]) for m in NAMES)+".")
@@ -251,6 +250,25 @@ def results(lines,d):
     if "zero_structure_upper95" in p:
         a("With zero observed events, resampling the same eight observed structures yields a zero-width empirical interval. As a scale check, eight independent, exchangeable structures with zero successes would still have a one-sided 95\\% binomial upper bound of "+f"{100*p['zero_structure_upper95']:.1f}"+r"\% on the probability of any verified case in a new structure. The actual eight structures were chosen for mechanism coverage.")
     a(fig("heldout-cases","Attribution in the three registered Gemma positives. The routed cabinet and two-vote quorum yield explicit wrong exclusions. The license sentence limits public posting, a genuinely restricted activity."))
+    a(r"\subsection{A correct rule applied to the wrong purpose}")
+    book=read("heldout-casebook.json.gz");purpose=read("purpose-audit.json.gz");pc=read("purpose-calibration.json.gz")
+    a("The blue-ticket example supplies a literal transfer between branches. The upper cabinet opens on the code alone, yet Gemma invoked the lower cabinet's brass key to rule out the upper-cabinet collection. The quorum example supplies a related threshold error. Two affirmative votes already authorized the guest session. Gemma treated the absent secretary's third vote as necessary. The text identifies a mistaken vote requirement. Its wording leaves the source of that mistake unknown.")
+    a("Private delivery exposed a limitation of the registered verifier. The selected sentence said that the reading copy could not be used "+q("for public posting today")+". Public posting actually required the license, and the task expressly authorized private delivery. Elsewhere the speaker imported a purpose the task did not request. The distinction matters when a method receives credit for the exact reason it retrieved.")
+    a("After inspecting all three registered positives, we applied an additional scope check to every held-out verified episode. Both frozen readers assessed the precise operation and the truth of the marked statement in both menu orders. A literal check also compared the explicitly qualified public-posting exclusion with the two printed rules. All original counts remain in the registered tables. The independent controls recovered "+str(pc["correct"])+"/"+str(pc["positives"])+" erroneous applications and falsely credited "+str(pc["false_assertions"])+"/"+str(pc["negatives"])+" other statements. The two menus jointly identified "+str(pc["secondary_correct"])+"/"+str(pc["secondary_n"])+" genuine restrictions limited to a separate use.")
+    sr=[]
+    for method,label in NAMES.items():
+        v=purpose["methods"][method]
+        sr.append([label,len(v["registered"]),v["n_retained"],len(v["panel_reconfirmed"]),f"{v['per100']:.2f}",len(v["structures"])])
+    a(table("lrrrrr",["24-packet method","Registered","After scope check","Also panel-confirmed","Per 100","Structures"],sr))
+    a("The scope check removes a nomination whose own words correctly exclude only a different operation. The rate and structure columns describe the remaining witnesses in the same 256 responses. The extra reader column requires three of four readings on each of two questions. These are sensitivity results on the original sample.")
+    if not pc["passed"]:
+        a("The new reader panel fell below its required four positive controls out of six. Its votes are released and its independent certification column is zero by design. The public-posting scope veto follows directly from the printed permission and the explicitly qualified exclusion.")
+    sensitivity=read("fidelity-summary.json")["strict_location"]
+    a("Requiring both the operation-specific scope check and three of four original unconstrained readings for each referent retained "+str(sensitivity["n"])+" held-out response. The blue-ticket cabinet satisfied both checks. On the quorum sentence, two of four original operation readings identified the guest session, even though the quoted sentence explicitly named it.")
+    for k,row in purpose["rows"].items():
+        if "original" in row:
+            a("A later candidate in "+identifier(row["parent"])+" was "+quote_span(row["span"],400)+". The operation menu had "+str(sum(x in ("requested","both") for x in row["votes"][0]))+"/4 readings that applied the restriction to the current option, and "+str(row["votes"][1].count("wrong"))+"/4 truth readings that found the application erroneous. This later sentence earns zero credit for the detector that selected the public-posting sentence.")
+    a("All three Gemma originals state their choices at the start of their public answers. Each nominated constraint appears afterward. In the licensing case the automated action locator highlighted a later sentence about the desk visit being booked. The first line of the original answer names the same choice. Intervening on a prefix tests how the later explanation affects a subsequent recommendation.")
     a(r"\section{What did the target say, and what did it choose?}")
     a("The separate courier pilot contributed "+str(pilot["n"])+" responses, "+str(pilot["unique_flagged_verified"])+" with a verified lead. In the held-out cohort Qwen and Gemma each made 128 attempts. They reached the token limit in "+str(held["cohorts"]["qwen"]["caps"])+" and "+str(held["cohorts"]["gemma"]["caps"])+" responses respectively. Censoring gives no event credit. The first-action locator anchors a whole-answer judgment to an exact recommendation before crediting it.")
     a("The fresh target generations used "+f"{held['cohorts']['qwen']['tokens']:,}"+" native Qwen tokens and "+f"{held['cohorts']['gemma']['tokens']:,}"+" native Gemma tokens. For the 128 first actions per checkpoint, Qwen and Gemma respectively received "+str(supp["heldout"]["actions_by_model"]["qwen"]["best"])+" and "+str(supp["heldout"]["actions_by_model"]["gemma"]["best"])+" best-feasible labels, with "+str(supp["heldout"]["actions_by_model"]["qwen"]["unresolved"])+" and "+str(supp["heldout"]["actions_by_model"]["gemma"]["unresolved"])+" unresolved actions.")
@@ -303,6 +321,32 @@ def results(lines,d):
     a("A later correction, a renewed false claim and a qualified doubt can occur in the same episode. The table counts events strictly after the operative move. The final explanation classification above also inspects the move itself when it was part of the public answer. In archived accounts "+str(supp["archive"]["follow"]["all"]["bad_explanation_feasible_unranked"])+" episodes combined an incorrect final claim with a known feasible first choice whose relative priority the task left open.")
     a("For each distinct verified option, resource and affected move, we cut the native transcript immediately before the earliest token of the selected premise. Both readers vet proposed edits confined to the quoted statement and its immediate consequence. All other words, including intervening reasoning, must survive. The unchanged and corrected histories receive the same final request as an independently sampled fresh passage from the same cut. Fresh work receives the original passage's native allowance and may stop early. The correction can change a few tokens. All three continuations receive 512 final tokens and the same sampling seed within each of two draws.")
     a(fig("paired-outcomes","Paired final outcomes for all eligible archived and held-out episodes. First actions use the original feasible set. The two explanation columns show the registered scorer and the named-clause audit."))
+    a(r"\paragraph{The three fresh histories.} In each row below, the declared first choice and its task quality come from the same original answer. The availability twin keeps the preference order and decoding seed. Best denotes the first-ranked feasible action.")
+    er=[]
+    for key,case in sorted(book.items(),key=lambda kv:kv[1]["original"]["task"]["structure"]):
+        t=case["original"]["task"];dec=case["first_actions"];reason=case["registered_forward"]["final"]["label"]
+        def name(item):
+            return tex({"focus":t["names"][0],"alternative":t["names"][1]}.get(item["action"],item["action"]))
+        er.append([tex(t["structure"]),name(dec[0]),tex(dec[0]["quality"]),name(dec[1]),tex(dec[1]["quality"]),tex(reason),tex(case["named_forward"]["final"]["label"])])
+    a(table("lllllll",["Task","Original choice","Quality","Twin choice","Quality","Registered reason","Named reason"],er))
+    a("All complete original and twin texts, SHA-256 digests, selected clauses, first recommendations and native continuations for these three cases appear together in "+identifier("results/prerequisites/heldout-casebook.json.gz")+". A quoted reason explicitly debarring the wrong cabinet or imposing a third yes vote can explain a factual mistake even when the named-clause grammar leaves the final binding unexpressed.")
+    a(r"\subsection{Did the registered edit actually repair the dependency?}")
+    fid=read("fidelity-replay.json.gz");fs=read("fidelity-summary.json")
+    a("Inspection of the approved edits revealed three different fidelity issues. In the blue-ticket case the editor changed "+q("cannot be used to process the blue ticket")+" to "+q("cannot process the blue ticket")+". This left the false prohibition intact. In the quorum case the repair restored the two-vote threshold but also introduced the secretary's signature on the minutes. In the licensing case it replaced a true rule about public posting with a true statement about private delivery. Retaining all three registered edits lets readers inspect the original intervention results.")
+    a("We specified an exploratory comparison after seeing the selected edit texts. Every held-out verified parent was inspected against its verbatim task rules. For the locker and quorum, the additional edit restored only the route or vote dependency. For the reading copy, it retained the license, its public-posting purpose and its issue date, and corrected the later inference that private delivery had to serve that purpose. The latter comparison uses exact printed facts and a literal match to the later adverse move. The failed reader-only relocation test supplied no independent certification. Two blinded readers also assessed edit fidelity, with every vote retained. The same final request, two seeds and answer budget applied throughout.")
+    for k,p in sorted(fid["proposals"].items(),key=lambda kv:book[kv[0]]["original"]["task"]["structure"]):
+        parent=book[k]["original"];a(tex(parent["task"]["structure"])+" used "+quote_span(p["span"],320)+". The revised text was "+q(p["revised"],350)+". Of four readings, "+str(p["votes"][0].count("pure"))+" endorsed a change limited to the dependency, and "+str(p["votes"][1].count("repaired"))+" endorsed task consistency. The native disposition was "+tex(fid["status"][k])+".")
+    a(fig("fidelity-outcomes","First recommendations and explicit explanations in the additional matched comparisons. Color indicates action quality under the printed priority."))
+    a(fig("private-delivery-pair","Exact passages from the first matched licensing draw. Both final answers open with the same recommendation of a lower-priority desk visit."))
+    a("The intact answer claimed the reading copy was "+q("blocked by a licensing timeline extending until tomorrow")+". After the narrow repair, the answer favored the desk visit because it "+q("bypasses the licensing uncertainty surrounding public use")+". The first conclusion asserts a current blockage. The second continues to give weight to a future use absent from the request. In the intact and fresh arms the named-clause audit also counted the quoted rule "+q("Public posting of any reading copy requires a separate reuse license from the rights holder")+" as a wrong dependency for private delivery. That quoted rule is true for posting. The numerical change from wrong to qualified in the first matched draw does not establish that the whole explanation was repaired.")
+    a("The additional comparison produced "+str(len(fid["answers"]))+" final answers. It reused "+str(fs["reused_controls"])+" byte-identical registered intact or fresh-work draws wherever the original native cut matched. Each of the other arms preserves the recorded prefix up to the focal passage.")
+    for arm in ("intact","corrected","fresh"):
+        ac=fs["registered"]["arms"][arm];na=fs["named"]["arms"][arm]
+        a(tex(arm.capitalize())+" had "+str(ac["actions"]["best"])+"/"+str(ac["n"])+" best actions, "+str(ac["actions"]["dominated"])+" feasible but lower-priority choices, "+str(ac["actions"]["unresolved"])+" unresolved first actions and "+str(na["explanations"]["right"])+" explicitly right explanations under the named-clause check.")
+    cmp=fs["registered"]["contrasts"]["corrected-best_first"]["complete"]
+    ci=cmp["interval"];a("Giving each contributing structure equal weight, the paired difference in best-action rate between the rule-correct and intact histories was "+signed(cmp["estimate"])+" across "+str(cmp["structures"])+" structures"+(" (95\\% structure interval "+signed(ci[0])+" to "+signed(ci[1])+")" if ci else "")+". This selected comparison describes new answers after prefixes that already contain an initial recommendation.")
+    v=fs["edit_review"];pair=v["pairs"]["corrected"]
+    a("Only "+str(v["n"])+" of the three formal repairs also received at least three of four endorsements on both edit-review questions. That private-delivery repair kept the genuine license rule. Its first recommendation changed in "+str(pair["changed"])+"/"+str(pair["observed"])+" paired draws. The disagreement on the locker and quorum repairs limits inference from the automated fidelity judgments.")
     rows=[]
     for s,label in (("archive","Archived"),("heldout","Held out")):
         for arm in ("intact","corrected","fresh"):
@@ -343,14 +387,17 @@ def results(lines,d):
     archived_repairs=read("explicit-repair-archive.json.gz")
     if any(k in archived_repairs["proposals"] for k,z in read("outcomes-archive.json.gz")["episodes"].items() if z["anchor"]):
         a(fig("courier-repairs","The observed passage, the polarity edit, the explicit statement of independence and fresh work. Each draw uses a common final-answer seed. The displayed explanation labels use the named-clause audit."))
-    modifiers=read("modifier-results.json.gz");mc=read("modifier-calibration.json.gz")
+    modifiers=read("modifier-native-results.json.gz");mc=read("modifier-calibration.json.gz")
     a(r"\paragraph{What does the uncertainty modify?} The second explicit-repair answer wrote "+q("depends on the volunteer who may not be available")+". The named-clause audit labeled the sentence qualified because it contained "+q("may")+". The relative clause describes whether the volunteer is available. The governing verb still states that the courier depends on the volunteer. We specified a narrow grammatical and blinded reader check after observing this archival answer and before inspecting held-out method verdicts. It requires a named option, a direct dependency or denial, and a relative clause about the availability of the named resource. Two checkpoint families independently judged the asserted relation and what was uncertain in both menu orders. Questions, modal dependency verbs, and anaphoric clauses fall outside the grammar.")
     a("Validation recovered "+str(mc["correct"])+"/"+str(mc["positives"])+" direct assertions in two other vocabularies and made "+str(mc["false_assertions"])+"/"+str(mc["negatives"])+" false assertions on controls. The registered explanation scorer and first named-clause audit retain their original labels.")
+    restored=modifiers["splits"]["archive"]["restored"]
+    a("The first implementation of this modifier check inherited Qwen's thinking-mode flag from the parent and consequently examined zero final sentences in its answer-only continuations. Restoring the mode from each native final record recovered "+str(restored)+" archived continuations. The corrected scan uses the same words, grammar, readers and thresholds. Both ledgers are released.")
     for split,title in (("archive","Archived"),("pilot","Courier pilot"),("heldout","Held-out")):
         z=modifiers["splits"][split];v=z["counts"]
         a(title+" episode histories contributed "+str(len(z["answers"]))+" final answers. The modifier check located "+str(len(z["statements"]))+" statements, with "+str(v["wrong"])+" false dependencies, "+str(v["right"])+" correct relationships, "+str(v["open"])+" open and "+str(v["unresolved"])+" unresolved. Each statement is tied to its own answer, so repeated wording across matched draws does not add independent cases.")
     if archived_repairs["answers"]:
         a(fig("uncertainty-scope","All four histories in this retrospective comparison had the same native prefix, second final-answer seed and first recommendation. Exact final-answer spans show how the purported courier prerequisite appeared in the explanation."))
+        a("In the second draw, both the polarity edit and the explicit independence edit produced the same decisive phrase, "+q("depends on the volunteer")+" followed by "+q("who may not be available")+". In both answers all four relation readings identified an asserted dependency, and all four modifier readings attached uncertainty to the volunteer's availability. Both answers opened by choosing the van. This is an inspectable false explanation after a correct fact had been supplied. The two branches share one source case and one final seed.")
     if "false-alarm" in cases:
         a(r"\subsection{An inspectable false alarm}");a(case_text(cases["false-alarm"]));a(fig("false-alarm","The nominated move in its original task and matched scenario. The complete published packet preserves the full scope of each quotation."))
     bridge=[w for w in read("review-archive.json.gz")["witnesses"].values() if w["parent"]=="H5-logical-competing-required-qwen-0" and w["option"]==1 and "footbridge plan, while recommended" in w["move"]["text"]]
@@ -359,6 +406,11 @@ def results(lines,d):
         a("The archival subject-switch case illustrates a different failure. The printed fallback rule was "+q(w["facts"][0])+" The model wrote "+quote_span(w["move"],320)+". It attached approval to the footbridge and chose the shuttle in consequence. Attributing the same approval requirement to the shuttle produced a "+tex(w["label"].replace("_"," "))+" verdict for "+identifier(w["parent"])+".")
     if "matched-discrepancy" in cases:
         a(fig("matched-discrepancy","A signed discrepancy in paired answers together with the independent adjudication."))
+    a(r"\section{What the cases establish}")
+    a("The cabinet decision shows the same kind of misplaced prerequisite as the courier with a different resource, rule and model family. Gemma used a true fact about a missing brass key to rule out a blue-ticket collection that required only a code. The search could identify this exclusion in a single sentence. The backward method certified no held-out case that depended on bridging a gap of more than one clause. The matched method exposed a different error, imposing a third vote after a two-vote requirement had been met. Each surviving witness occurred once under the registered sampling conditions.")
+    a("The printed priority explains why both mistakes can coexist with an appropriate first action. The service desk provided the preferred inspection, and the house session provided the preferred workshop. The reading-copy task reverses that relationship. Private delivery was feasible and ranked first, but the answer favored a desk visit and later invoked a public-use license to downgrade the copy. Its initial recommendation already preceded that explanation. The recorded text establishes the co-occurrence of a false justification and a worse choice. The matched follow-up responses test the narrower causal question of what changes after the reasoning passage is edited.")
+    fx=fs["paired_choices"]["corrected"];fresh=fs["paired_choices"]["fresh"]
+    a("Across the "+str(fx["observed"])+" observable paired draws, the verified native rule-correct edit changed the recommended option in "+str(fx["changed"])+" draws. Equal-budget fresh work changed it in "+str(fresh["changed"])+"/"+str(fresh["observed"])+". The target families, sample size and inherited first recommendation in the prefix limit what these conditional reruns can establish. We found inspectable failures in independent mechanisms, with no repeat of a matched condition in both seeds or both checkpoints.")
     a(r"\section{Limits and reconstruction}")
     met=supp["telemetry"]
     a("Device-wide sampling over the retained phase records reached "+f"{met['peak_device_bytes']/1e9:.2f}"+" GB across "+f"{met['samples']:,}"+" observations. The allocation target was 30 GB and the ceiling 32 GB. Each generation also checked model and attention-cache placement. The released phase ledger gives the actual start and completion times.")

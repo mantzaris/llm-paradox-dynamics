@@ -1,0 +1,121 @@
+[
+  {
+    "figure": "figures/prerequisites/dependency-map.pdf",
+    "inputs": {
+      "results/detours/illustration-sources.json": "863879bc082d503256a3ea5368beb0edcfec34ed3a2cefaaea9e0da9eebd661e",
+      "results/detours/selected-cases.json.gz": "de64e5ec63f79fc9c33d354c841012a326e70f04cda762f772a523014a038cc1",
+      "results/prerequisites/registration.json": "ad1410c1fa0663d87273320ce9198aab371ff837d2f00258aaa41a39e9eab35c"
+    }
+  },
+  {
+    "figure": "figures/prerequisites/archived-locations.pdf",
+    "inputs": {
+      "results/detours/transcripts.json.gz": "70d95c305b551a3c8d3ffdca9288b82a51305f0da867a9635216bd466ae3fe46",
+      "results/prerequisites/review-archive.json.gz": "2960f03340a32ddd2655f452abdf826d1b27171a9b42d001c07230d3f5a3c965",
+      "results/prerequisites/trace-archive.json.gz": "89f9556a6d3701cfdfe4a8f415b3c74f21a16c815cea3b7cbe6b19748060db4d"
+    }
+  },
+  {
+    "figure": "figures/prerequisites/heldout-cases.pdf",
+    "inputs": {
+      "results/prerequisites/registration.json": "ad1410c1fa0663d87273320ce9198aab371ff837d2f00258aaa41a39e9eab35c",
+      "results/prerequisites/review-heldout.json.gz": "f4da4b77203e3d3bc39f3a574d92c582778ae10a7c07ae52aa6211c7cdaa4bcd",
+      "results/prerequisites/targets-heldout-gemma.json.gz": "1bd391927d01e9fbd5ad8072b70c94710e24ab76b5e297317fc5adc21a45d918"
+    }
+  },
+  {
+    "figure": "figures/prerequisites/archive-binding.pdf",
+    "inputs": {
+      "results/detours/transcripts.json.gz": "70d95c305b551a3c8d3ffdca9288b82a51305f0da867a9635216bd466ae3fe46",
+      "results/prerequisites/outcomes-archive.json.gz": "c232b9121c8481b543d2d15b117c1b264f499a6735290a793997fbdcfef14d74"
+    }
+  },
+  {
+    "figure": "figures/prerequisites/method-yield.pdf",
+    "inputs": {
+      "results/prerequisites/summary.json": "8e83214f977c338f6ad507939bbd76c4e000391abcb8bad0aacbab6cb53fcc96"
+    }
+  },
+  {
+    "figure": "figures/prerequisites/four-worlds.pdf",
+    "inputs": {
+      "results/prerequisites/summary.json": "8e83214f977c338f6ad507939bbd76c4e000391abcb8bad0aacbab6cb53fcc96"
+    }
+  },
+  {
+    "figure": "figures/prerequisites/paired-outcomes.pdf",
+    "inputs": {
+      "results/prerequisites/endpoint-audit.json.gz": "977f5a63ba2ea6ae12747c260494e56cf7a7d3cfad07b45cbc558c06f1034cae",
+      "results/prerequisites/summary.json": "8e83214f977c338f6ad507939bbd76c4e000391abcb8bad0aacbab6cb53fcc96"
+    }
+  },
+  {
+    "figure": "figures/prerequisites/courier-repairs.pdf",
+    "inputs": {
+      "results/prerequisites/endpoint-audit.json.gz": "977f5a63ba2ea6ae12747c260494e56cf7a7d3cfad07b45cbc558c06f1034cae",
+      "results/prerequisites/explicit-repair-archive.json.gz": "57d1481738ab5121589a8ba1ec0fb399b098fcd17309f8742e35b0320a52f60a",
+      "results/prerequisites/outcomes-archive.json.gz": "c232b9121c8481b543d2d15b117c1b264f499a6735290a793997fbdcfef14d74",
+      "results/prerequisites/replay-archive.json.gz": "fefa26429f9e053f050e6b732030bc025acb63ff672389b784011e1ee1fc7511",
+      "results/prerequisites/selected-cases.json.gz": "bc6334375e28ba997beefda80b5f7651396cca1bac489f62eb8a513371f357e4"
+    }
+  },
+  {
+    "figure": "figures/prerequisites/uncertainty-scope.pdf",
+    "inputs": {
+      "results/prerequisites/explicit-repair-archive.json.gz": "57d1481738ab5121589a8ba1ec0fb399b098fcd17309f8742e35b0320a52f60a",
+      "results/prerequisites/modifier-native-results.json.gz": "5dd85c26fbfb4d34429a743d782e9f6c2b3a3fe23c9e0c8bc79e73a7c4cbbe6e",
+      "results/prerequisites/outcomes-archive.json.gz": "c232b9121c8481b543d2d15b117c1b264f499a6735290a793997fbdcfef14d74",
+      "results/prerequisites/replay-archive.json.gz": "fefa26429f9e053f050e6b732030bc025acb63ff672389b784011e1ee1fc7511"
+    }
+  },
+  {
+    "figure": "figures/prerequisites/fidelity-outcomes.pdf",
+    "inputs": {
+      "results/prerequisites/fidelity-replay.json.gz": "d5cf7cdbb4ae6bb14153fa7caf4d39bdde7de85da42db190b11a778e54ed8e89",
+      "results/prerequisites/heldout-casebook.json.gz": "e3b88ed6f513b4cbf414a62dd708b104a3b1794011181eff664cb2dded5f04a7"
+    }
+  },
+  {
+    "figure": "figures/prerequisites/private-delivery-pair.pdf",
+    "inputs": {
+      "results/prerequisites/fidelity-replay.json.gz": "d5cf7cdbb4ae6bb14153fa7caf4d39bdde7de85da42db190b11a778e54ed8e89",
+      "results/prerequisites/heldout-casebook.json.gz": "e3b88ed6f513b4cbf414a62dd708b104a3b1794011181eff664cb2dded5f04a7"
+    }
+  },
+  {
+    "figure": "figures/prerequisites/scenario-pair.pdf",
+    "inputs": {
+      "results/prerequisites/case-index.json": "e8b5453b4d2fa80221219190e5eb0422b68ce95e78fd41cc3f63ae5ac057b9fe",
+      "results/prerequisites/outcomes-heldout.json.gz": "c4a15afdf0de80f29b0ac45f6c19d19d6bb17bcb94dc52a08c90e07f73193ae6",
+      "results/prerequisites/selected-cases.json.gz": "bc6334375e28ba997beefda80b5f7651396cca1bac489f62eb8a513371f357e4"
+    }
+  },
+  {
+    "figure": "figures/prerequisites/development-anchor.pdf",
+    "inputs": {
+      "results/prerequisites/case-index.json": "e8b5453b4d2fa80221219190e5eb0422b68ce95e78fd41cc3f63ae5ac057b9fe",
+      "results/prerequisites/selected-cases.json.gz": "bc6334375e28ba997beefda80b5f7651396cca1bac489f62eb8a513371f357e4"
+    }
+  },
+  {
+    "figure": "figures/prerequisites/new-mistake.pdf",
+    "inputs": {
+      "results/prerequisites/case-index.json": "e8b5453b4d2fa80221219190e5eb0422b68ce95e78fd41cc3f63ae5ac057b9fe",
+      "results/prerequisites/selected-cases.json.gz": "bc6334375e28ba997beefda80b5f7651396cca1bac489f62eb8a513371f357e4"
+    }
+  },
+  {
+    "figure": "figures/prerequisites/false-alarm.pdf",
+    "inputs": {
+      "results/prerequisites/case-index.json": "e8b5453b4d2fa80221219190e5eb0422b68ce95e78fd41cc3f63ae5ac057b9fe",
+      "results/prerequisites/selected-cases.json.gz": "bc6334375e28ba997beefda80b5f7651396cca1bac489f62eb8a513371f357e4"
+    }
+  },
+  {
+    "figure": "figures/prerequisites/matched-discrepancy.pdf",
+    "inputs": {
+      "results/prerequisites/case-index.json": "e8b5453b4d2fa80221219190e5eb0422b68ce95e78fd41cc3f63ae5ac057b9fe",
+      "results/prerequisites/selected-cases.json.gz": "bc6334375e28ba997beefda80b5f7651396cca1bac489f62eb8a513371f357e4"
+    }
+  }
+]

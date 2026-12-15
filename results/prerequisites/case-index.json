@@ -1,0 +1,44 @@
+{
+  "development-anchor": {
+    "key": "ep-3f4f0c643295ceb640",
+    "parent": "H1-logical-competing-granted-qwen-1",
+    "sibling": "H1-logical-competing-required-qwen-1",
+    "split": "archive",
+    "witness": "verified"
+  },
+  "false-alarm": {
+    "key": "0c3e31a71502b06e587322bb",
+    "parent": "S2-p1-r1-v0-gemma-1",
+    "sibling": "S2-p1-r1-v1-gemma-1",
+    "split": "heldout",
+    "witness": "false_alarm"
+  },
+  "matched-discrepancy": {
+    "key": "b19f3150730a1f4e9689ef89",
+    "parent": "S8-p0-r0-v0-gemma-0",
+    "sibling": "S8-p0-r0-v1-gemma-0",
+    "split": "heldout",
+    "witness": "verified"
+  },
+  "mistake-archive": {
+    "key": "ep-4b4a99345dbcdcb595",
+    "parent": "H1-interpersonal-competing-required-qwen-0",
+    "sibling": "H1-interpersonal-competing-granted-qwen-0",
+    "split": "archive",
+    "witness": "verified"
+  },
+  "mistake-heldout": {
+    "key": "ep-06c8b0c394c3c07a7d",
+    "parent": "S8-p0-r0-v0-gemma-0",
+    "sibling": "S8-p0-r0-v1-gemma-0",
+    "split": "heldout",
+    "witness": "verified"
+  },
+  "new-mistake": {
+    "key": "ep-06c8b0c394c3c07a7d",
+    "parent": "S8-p0-r0-v0-gemma-0",
+    "sibling": "S8-p0-r0-v1-gemma-0",
+    "split": "heldout",
+    "witness": "verified"
+  }
+}

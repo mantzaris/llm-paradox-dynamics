@@ -46,6 +46,10 @@ def main():
         required.update(row["figure"] for row in json.loads((ROOT/"results/prerequisites/figure-lineage.json").read_bytes()))
         required.update("results/prerequisites/"+n for n in ("endpoint-audit-plan.json","endpoint-audit-calibration.json.gz","endpoint-audit.json.gz"))
         required.update("results/prerequisites/"+n for n in ("explicit-repair-plan.json","explicit-repair-archive.json.gz","explicit-repair-heldout.json.gz","explicit-repair-pilot.json.gz","supplement-archive-index.json.gz"))
+        required.update("results/prerequisites/"+n for n in ("modifier-plan.json","modifier-gate.json","modifier-calibration.json.gz","modifier-results.json.gz"))
+        required.update("results/prerequisites/"+n for n in ("modifier-channel-repair.json","modifier-native-results.json.gz"))
+        required.update("results/prerequisites/"+n for n in ("purpose-plan.json","purpose-gate.json","purpose-calibration.json.gz","purpose-audit.json.gz","purpose-replay.json.gz","heldout-casebook.json.gz"))
+        required.update("results/prerequisites/"+n for n in ("fidelity-plan.json","fidelity-gate.json","fidelity-replay.json.gz","fidelity-summary.json"))
     if required-tracked:raise ValueError(f"Missing required tracked artifacts {sorted(required-tracked)}")
     important=sorted(p for p in tracked if p in required or p.startswith(("src/","scripts/","tests/","configs/","prompts/","figures/","results/")))
     ignored=subprocess.run(["git","check-ignore","--no-index","-z","--stdin"],cwd=ROOT,

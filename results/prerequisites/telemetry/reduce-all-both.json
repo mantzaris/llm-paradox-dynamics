@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end": 1797315474.1121726,
+  "peak_device_bytes": 665845760,
+  "samples": 9,
+  "stage": "reduce-all-both",
+  "start": 1797315468.5775313,
+  "status": "complete"
+}
