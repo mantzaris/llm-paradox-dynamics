@@ -254,3 +254,20 @@ Publish and verify the new run's registration before opening its confirmation sp
 After `confirm`, run `python scripts/revisit_diagnostics.py` on the same device to count the first unmet witness requirement for every response. This reads the frozen verdicts and leaves a per-attempt ledger. After the exports arrive, `python scripts/revisit_ledger.py` rebuilds the follow-up milestone ledger.
 
 After `reduce`, run `python scripts/revisit_case_audit.py`, then `python scripts/revisit_case_audit.py --explicit-check`. This supplementary check compares the selected anecdotes with the two factual award rules, the chronological transcript and the aligned twin. The evidence bundle retains the earlier mistaken progress judgment, all candidate votes and the complete selected charter pair. A separate proof locates the first explicit candidate-by-candidate exclusions in that pair. The follow-up's 4,045 indexed shards and its supplementary case files are validated separately.
+
+## Exploratory: can a soft prompt induce a loop?
+
+The original loop study confirmed no spontaneous stall, so its recovery fits had two preference pairs to learn from. This side experiment tries to manufacture the missing material. It trains twenty input-embedding vectors, with Qwen3-4B frozen, so that the model repeats its own last two reasoning moves. The vectors are inserted where the model's own work is cut. Held-out structures then compare four continuations of the same history under the same decoding seed: the trained vectors, random vectors with the same norms, the same moves pasted three times as text, and no intervention. The frozen recurrence detector scores every continuation. The primary outcome is a response that is still alarming in its last four moves when the token budget ends. [Design and limits](configs/loop_prompt/protocol.md) · [Settings](configs/loop_prompt/design.json)
+
+The experiment is unregistered and no result in the paper depends on it. It reuses the original study's structures, sampler, detector and calibration, takes the same GPU lock as the other runners, and writes to its own archive groups. Use the one-device CUDA environment and a fresh `STUDY_DATA_ROOT`. `HF_HOME` must hold the pinned Qwen snapshot and the MiniLM encoder that the original `download` stage fetches.
+
+```bash
+export CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src STUDY_SOURCE_COMMIT="$(git rev-parse HEAD)"
+export HF_HOME=/path/to/pinned/checkpoints
+export STUDY_DATA_ROOT=/path/to/new/archive STUDY_SCRATCH_ROOT=/path/to/scratch
+python scripts/loop_prompt_run.py
+```
+
+Add `--quick` for a sanity pass on 12 training and 8 held-out prompts, which generates at most about 11,000 tokens. The full run generates at most about 390,000 tokens and makes 2,400 training passes. Every generation is a verified shard, so an interrupted run resumes where it stopped. `--placement prefix` puts the vectors in front of the conversation and adds a term that keeps the model's pre-loop behavior unchanged. The run prints a table of the four arms and writes `summary.json`, per-response `scores.json`, the training record and the trained vectors under `results/loop_prompt/`. Every continuation, including each looping one, stays in the external archive group `loopprompt-gen` as candidate material for recovery training.
+
+`python -m unittest tests.test_loop_prompt` checks the index arithmetic, cut selection, scoring and resumption on a tiny random model. It runs on CPU and loads no checkpoint. Gemma is unsupported here because its forward pass also takes per-layer token inputs.
