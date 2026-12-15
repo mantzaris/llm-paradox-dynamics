@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end": 1797313394.0470655,
+  "peak_device_bytes": 18895339520,
+  "samples": 154,
+  "stage": "explicit-repair-archive",
+  "start": 1797313277.5311358,
+  "status": "complete"
+}
