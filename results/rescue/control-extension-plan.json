@@ -1,0 +1,7 @@
+{
+  "implementation": "2ffcef8ee32515a86035791a885fb342f579a29650d3cf3b01b7ecb9ae5c1bea",
+  "label": "Exploratory follow-through on all three invariant reveals using the already completed reviews",
+  "motivation": "The prospective trial left many short accuracy checks capped. Reading the recorded actions on fallback-priority controls detected external regressions. Test the same completed D and G histories on all registered controls before interpreting their safety.",
+  "scope": "All 82 sealed sources, 2 reviews, 3 invariant reveals. Exactly 492 paired endpoint assignments. No additional original note, review, family, seed or change of reveal, cap or grading rule. Reuse every identical native history. Retain unresolved. Report sensitive, per-world, invariant and combined D versus G and external versus D by family. Actions and review scoring use the two measurement rules already published. First lexicographic own-note control rescue and regression illustrated wherever present.",
+  "sensitive_results": "dd2dcbf79c0f7d57b2761862fc6f3db17d4c703be6ed4beac720c006b926245d"
+}
