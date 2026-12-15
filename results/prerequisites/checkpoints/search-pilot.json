@@ -1,0 +1,297 @@
+{
+  "device": "cuda:0",
+  "differences": {
+    "backward-adjacent": {
+      "estimate": 0.0,
+      "interval": null,
+      "structures": 1
+    },
+    "backward-matched": {
+      "estimate": 0.0,
+      "interval": null,
+      "structures": 1
+    },
+    "matched-adjacent": {
+      "estimate": 0.0,
+      "interval": null,
+      "structures": 1
+    }
+  },
+  "methods": {
+    "adjacent": {
+      "all": {
+        "by_model": {
+          "gemma": {
+            "n": 8,
+            "verified": 0
+          },
+          "qwen": {
+            "n": 8,
+            "verified": 0
+          }
+        },
+        "by_structure": {
+          "D0": {
+            "n": 16,
+            "verified": 0
+          }
+        },
+        "cluster_per100": {
+          "estimate": 0.0,
+          "interval": null,
+          "structures": 1
+        },
+        "distinct_prompts": 0,
+        "distinct_structures": [],
+        "gap_over_one": 0,
+        "leads": 3,
+        "outcomes": {
+          "false_alarm": 3,
+          "open": 0,
+          "unresolved": 0,
+          "verified": 0
+        },
+        "per100": 0.0,
+        "population": 16,
+        "verified": []
+      },
+      "charged_slots": 16,
+      "equal": {
+        "by_model": {
+          "gemma": {
+            "n": 8,
+            "verified": 0
+          },
+          "qwen": {
+            "n": 8,
+            "verified": 0
+          }
+        },
+        "by_structure": {
+          "D0": {
+            "n": 16,
+            "verified": 0
+          }
+        },
+        "cluster_per100": {
+          "estimate": 0.0,
+          "interval": null,
+          "structures": 1
+        },
+        "distinct_prompts": 0,
+        "distinct_structures": [],
+        "gap_over_one": 0,
+        "leads": 3,
+        "outcomes": {
+          "false_alarm": 3,
+          "open": 0,
+          "unresolved": 0,
+          "verified": 0
+        },
+        "per100": 0.0,
+        "population": 16,
+        "verified": []
+      },
+      "fillers": 13,
+      "token_budget": {
+        "allowance": 240000,
+        "distinct_structures": [],
+        "leads": 3,
+        "outcomes": {
+          "false_alarm": 3,
+          "open": 0,
+          "unresolved": 0,
+          "verified": 0
+        },
+        "packets": 14,
+        "per100": 0.0,
+        "used": 226236
+      },
+      "verification_input_tokens": 260132
+    },
+    "backward": {
+      "all": {
+        "by_model": {
+          "gemma": {
+            "n": 8,
+            "verified": 0
+          },
+          "qwen": {
+            "n": 8,
+            "verified": 0
+          }
+        },
+        "by_structure": {
+          "D0": {
+            "n": 16,
+            "verified": 0
+          }
+        },
+        "cluster_per100": {
+          "estimate": 0.0,
+          "interval": null,
+          "structures": 1
+        },
+        "distinct_prompts": 0,
+        "distinct_structures": [],
+        "gap_over_one": 0,
+        "leads": 4,
+        "outcomes": {
+          "false_alarm": 4,
+          "open": 0,
+          "unresolved": 0,
+          "verified": 0
+        },
+        "per100": 0.0,
+        "population": 16,
+        "verified": []
+      },
+      "charged_slots": 16,
+      "equal": {
+        "by_model": {
+          "gemma": {
+            "n": 8,
+            "verified": 0
+          },
+          "qwen": {
+            "n": 8,
+            "verified": 0
+          }
+        },
+        "by_structure": {
+          "D0": {
+            "n": 16,
+            "verified": 0
+          }
+        },
+        "cluster_per100": {
+          "estimate": 0.0,
+          "interval": null,
+          "structures": 1
+        },
+        "distinct_prompts": 0,
+        "distinct_structures": [],
+        "gap_over_one": 0,
+        "leads": 4,
+        "outcomes": {
+          "false_alarm": 4,
+          "open": 0,
+          "unresolved": 0,
+          "verified": 0
+        },
+        "per100": 0.0,
+        "population": 16,
+        "verified": []
+      },
+      "fillers": 12,
+      "token_budget": {
+        "allowance": 240000,
+        "distinct_structures": [],
+        "leads": 4,
+        "outcomes": {
+          "false_alarm": 4,
+          "open": 0,
+          "unresolved": 0,
+          "verified": 0
+        },
+        "packets": 13,
+        "per100": 0.0,
+        "used": 228764
+      },
+      "verification_input_tokens": 276920
+    },
+    "matched": {
+      "all": {
+        "by_model": {
+          "gemma": {
+            "n": 8,
+            "verified": 0
+          },
+          "qwen": {
+            "n": 8,
+            "verified": 0
+          }
+        },
+        "by_structure": {
+          "D0": {
+            "n": 16,
+            "verified": 0
+          }
+        },
+        "cluster_per100": {
+          "estimate": 0.0,
+          "interval": null,
+          "structures": 1
+        },
+        "distinct_prompts": 0,
+        "distinct_structures": [],
+        "gap_over_one": 0,
+        "leads": 6,
+        "outcomes": {
+          "false_alarm": 6,
+          "open": 0,
+          "unresolved": 0,
+          "verified": 0
+        },
+        "per100": 0.0,
+        "population": 16,
+        "verified": []
+      },
+      "charged_slots": 16,
+      "equal": {
+        "by_model": {
+          "gemma": {
+            "n": 8,
+            "verified": 0
+          },
+          "qwen": {
+            "n": 8,
+            "verified": 0
+          }
+        },
+        "by_structure": {
+          "D0": {
+            "n": 16,
+            "verified": 0
+          }
+        },
+        "cluster_per100": {
+          "estimate": 0.0,
+          "interval": null,
+          "structures": 1
+        },
+        "distinct_prompts": 0,
+        "distinct_structures": [],
+        "gap_over_one": 0,
+        "leads": 6,
+        "outcomes": {
+          "false_alarm": 6,
+          "open": 0,
+          "unresolved": 0,
+          "verified": 0
+        },
+        "per100": 0.0,
+        "population": 16,
+        "verified": []
+      },
+      "fillers": 10,
+      "token_budget": {
+        "allowance": 240000,
+        "distinct_structures": [],
+        "leads": 6,
+        "outcomes": {
+          "false_alarm": 6,
+          "open": 0,
+          "unresolved": 0,
+          "verified": 0
+        },
+        "packets": 15,
+        "per100": 0.0,
+        "used": 232494
+      },
+      "verification_input_tokens": 252572
+    }
+  },
+  "population": 16,
+  "union": {}
+}

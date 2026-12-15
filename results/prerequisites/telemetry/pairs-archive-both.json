@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end": 1797297245.5217457,
+  "peak_device_bytes": 665845760,
+  "samples": 2,
+  "stage": "pairs-archive-both",
+  "start": 1797297245.0912893,
+  "status": "complete"
+}

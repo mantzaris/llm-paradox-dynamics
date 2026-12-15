@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end": 1797298351.0267684,
+  "peak_device_bytes": 17095983104,
+  "samples": 65,
+  "stage": "calibrate-fixtures-both",
+  "start": 1797298302.2135975,
+  "status": "complete"
+}

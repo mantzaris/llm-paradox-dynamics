@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end": 1797298853.7474551,
+  "peak_device_bytes": 19690160128,
+  "samples": 196,
+  "stage": "audit-pilot-both",
+  "start": 1797298708.279419,
+  "status": "complete"
+}

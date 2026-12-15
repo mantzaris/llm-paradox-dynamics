@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end": 1797297154.7191548,
+  "peak_device_bytes": 17343447040,
+  "samples": 41,
+  "stage": "extract-pilot-both",
+  "start": 1797297125.3801274,
+  "status": "complete"
+}

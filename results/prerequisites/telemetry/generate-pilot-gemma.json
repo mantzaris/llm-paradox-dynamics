@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end": 1797296003.8944223,
+  "peak_device_bytes": 16317939712,
+  "samples": 131,
+  "stage": "generate-pilot-gemma",
+  "start": 1797295908.491685,
+  "status": "complete"
+}

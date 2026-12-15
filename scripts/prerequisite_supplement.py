@@ -2,6 +2,7 @@
 import fcntl
 import os
 from pathlib import Path
+import torch
 from prerequisites.analysis import counts, indicator, tally
 from prerequisites.common import CONFIG, DEVICE, OUT, SPEC, gpu, load, read, write
 
@@ -41,7 +42,19 @@ def summarize(split,study):
     by_structure={s:dict(n=len(ids),verified=indicator(ids,lambda p:p in parents),
                        models={m:indicator(ids,lambda p:p in parents and lookup[p]["model"]==m) for m in SPEC["models"]})
                   for s,ids in sorted(mechanisms.items())}
-    out=dict(follow=f,models=models,structures=by_structure)
+    evidence={}
+    for r in follow:evidence.setdefault(r["parent"],set()).update(r["sources"])
+    protected={p for p,tags in evidence.items() if not tags.intersection(("adjacent","backward","matched"))}
+    status={r["parent"]:r["old_label"] for r in follow}
+    paths=dict(unique=len(evidence),structures=sorted({lookup[p]["task"]["structure"] for p in evidence}),
+        outside_detectors=len(protected),only_filler=sorted(p for p in protected if evidence[p]=={"filler"}),
+        only_audit=sorted(p for p in protected if evidence[p]=={"audit"}),both_controls=sorted(p for p in protected if evidence[p]=={"filler","audit"}),
+        excluding_dispatch=indicator(evidence,lambda p:lookup[p]["task"]["structure"]!="H1"),
+        original_labels=counts(evidence,lambda p:status[p],("confirmed","clear","unresolved")))
+    if not paths["structures"] and mechanisms:
+        alpha=torch.tensor(.05,dtype=torch.float64,device=DEVICE)
+        paths["zero_structure_upper95"]=float(1-alpha.pow(1/len(mechanisms)))
+    out=dict(follow=f,models=models,structures=by_structure,evidence_paths=paths)
     if held:
         acts=read("outcomes-"+split+".json.gz")["actions"]
         out["actions_by_model"]={m:counts([p for p in cohort if lookup[p]["model"]==m],lambda p:acts[p]["quality"],cls) for m in SPEC["models"]}
