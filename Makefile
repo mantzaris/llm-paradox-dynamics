@@ -17,8 +17,10 @@ figures:
 	$(if $(wildcard results/prerequisites/summary.json),$(PYTHON) scripts/prerequisite_figures.py,$(if $(wildcard results/prerequisites/gate.json),$(PYTHON) scripts/prerequisite_figures.py --design))
 	$(if $(wildcard results/first_decision/gate.json),$(PYTHON) scripts/first_decision_figures.py)
 
+	$(if $(wildcard results/rescue/gate.json),$(PYTHON) scripts/rescue_figures.py)
+
 paper: figures
-	$(if $(wildcard results/first_decision/gate.json),$(PYTHON) scripts/first_decision_report.py,$(if $(wildcard results/prerequisites/gate.json),$(PYTHON) scripts/prerequisite_report.py,$(if $(wildcard results/detours/registration.json),$(PYTHON) scripts/detours_report.py,$(PYTHON) scripts/manuscript.py)))
+	$(if $(wildcard results/rescue/gate.json),$(PYTHON) scripts/rescue_report.py,$(if $(wildcard results/first_decision/gate.json),$(PYTHON) scripts/first_decision_report.py,$(if $(wildcard results/prerequisites/gate.json),$(PYTHON) scripts/prerequisite_report.py,$(if $(wildcard results/detours/registration.json),$(PYTHON) scripts/detours_report.py,$(PYTHON) scripts/manuscript.py))))
 	latexmk -pdf -interaction=nonstopmode -halt-on-error report.tex
 
 verify:
@@ -27,3 +29,4 @@ verify:
 	$(if $(wildcard results/detours/registration.json),$(PYTHON) scripts/detours_verify.py)
 	$(if $(wildcard results/prerequisites/gate.json),$(PYTHON) scripts/prerequisite_verify.py)
 	$(if $(wildcard results/first_decision/gate.json),$(PYTHON) scripts/first_decision_verify.py)
+	$(if $(wildcard results/rescue/gate.json),$(PYTHON) scripts/rescue_verify.py)

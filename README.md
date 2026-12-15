@@ -1,3 +1,23 @@
+# Can a correction rescue the first choice?
+
+The newest study keeps each original model-written requirement error visible. The held-out request and resource state arrive only after an externally supplied correction, a neutral reminder, an explicit self-check, a generic review, or the untouched original note. Gemma is primary. Qwen, deliberately planted errors, and initially accurate source notes each have their own results. The previous five studies appear in the appendices. [Combined paper](report.pdf) · [Registered source budget and messages](results/rescue/registration.json)
+
+The release uses one CUDA GPU. Set `CUDA_VISIBLE_DEVICES=0`, `PYTHONPATH=src`, `HF_HOME` to the cached frozen models, `STUDY_DATA_ROOT` to a fresh external archive, `STUDY_SCRATCH_ROOT` to external scratch, and `STUDY_SOURCE_COMMIT` to the matching published gate revision. Source collection uses the registration gate. Matched continuations use the subsequent eligibility gate. The exact standing prompts, resource assignments, feasible sets, seeds, and target revisions are in the registry.
+
+```bash
+python scripts/rescue_run.py notes heldout --model gemma
+python scripts/rescue_run.py notes heldout --model qwen
+python scripts/rescue_run.py screen heldout
+python scripts/rescue_verify.py --seal-eligibility
+python scripts/rescue_run.py histories heldout --model gemma
+python scripts/rescue_run.py histories heldout --model qwen
+python scripts/rescue_run.py evaluate heldout
+python scripts/rescue_run.py analyze heldout
+make paper verify
+```
+
+The replay entry point checks the registered eligibility digest. Each selected case retains all original turns, exact qualifying words, both control messages, complete model-written reviews, first decisions and independent ownership answers. [Experiment protocol](configs/decision_rescue/protocol.md) · [Evidence](results/rescue/) · [Figures](figures/rescue/)
+
 # Can a misplaced requirement change the first decision?
 
 The new experiment separates standing rules from today's request. Two target models receive their own acknowledgement and one of four histories before learning the requested operation, current resources and priority. A decision and an ownership question continue independently from each assigned history. A second arm obtains notes written by the targets and replays every qualified, choice-free error. The registration contains every held-out prompt, feasible set, unique best action, presentation order and seed. [Study registration](results/first_decision/registration.json) · [Combined paper](report.pdf)

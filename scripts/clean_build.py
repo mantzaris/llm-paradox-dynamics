@@ -30,6 +30,10 @@ def main():
               "results/metrics/incidence.json","results/metrics/fork-summary.json","results/metrics/training.json",
               "results/metrics/representation.json","results/metrics/cost-and-coverage.json"}
     required.update("figures/"+n+".pdf" for n in ("incidence-atlas","trace-anatomy","exit-routes","passage-value","fact-swap","idea-origins","training-transfer","review-calibration","pilot-monitor"))
+    rescue="results/rescue/analysis-heldout.json.gz" in tracked
+    if rescue:
+        required.update("results/rescue/"+n for n in ("registration.json","gate.json","preservation.json","eligibility-gate.json","eligibility-roster.json","eligibility-heldout.json.gz","assigned-heldout.json.gz","analysis-heldout.json.gz","casebook-heldout.json.gz","native-heldout-gemma.json.gz","native-heldout-qwen.json.gz","archive-index.json.gz","figure-lineage.json"))
+        required.update(r["path"] for r in json.loads((ROOT/"results/rescue/figure-lineage.json").read_bytes()))
     first_decisions="results/first_decision/analysis-heldout.json" in tracked
     if first_decisions:
         required.update("results/first_decision/"+n for n in ("registration.json","gate.json","preservation.json","validation.json","qualification-validation.json","assigned-heldout.json.gz","native-dictionary-heldout.json.gz","scores-heldout.json.gz","casebook-heldout.json.gz","figure-lineage.json"))
@@ -107,6 +111,7 @@ def main():
         paths=["report.tex","report.pdf","results/manifests/figure-lineage.json"]+sorted(str(p.relative_to(project)) for p in (project/"figures").rglob("*.pdf"))
         if detours:paths.extend(["results/revisit/figure-lineage.json","results/detours/figure-lineage.json","results/detours/phase-ledger.json","results/detours/illustration-sources.json"])
         if prerequisites:paths.append("results/prerequisites/figure-lineage.json")
+        if rescue:paths.append("results/rescue/figure-lineage.json")
         if first_decisions:paths.append("results/first_decision/figure-lineage.json")
         if "results/first_decision/phase-summary.json" in tracked:paths.append("results/first_decision/phase-summary.json")
         shipped={k:(project/k).read_bytes() for k in paths}

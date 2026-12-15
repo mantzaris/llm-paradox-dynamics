@@ -1,0 +1,11 @@
+[
+  {
+    "inputs": {
+      "results/rescue/analysis-pilot.json.gz": "5e003b836d968ff19e2ca15a2f777497dfcd9d30bcb0d4e491f66ec2239ba6e9",
+      "results/rescue/registration.json": "410e363841fa3b3acca83d5c213c7b304fc1065e177c93c1708a16b56943d84f",
+      "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e",
+      "scripts/rescue_figures.py": "88f0be04b2da8f47cb308c99c7d82fd5b8aad7f0a59cfe75158180e401a4d26b"
+    },
+    "path": "figures/rescue/design.pdf"
+  }
+]

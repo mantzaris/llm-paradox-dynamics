@@ -5,7 +5,7 @@
 \usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,placeins}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks,breaklinks]{hyperref}
-\hypersetup{pdftitle={Can a misplaced requirement change the first decision?},pdfsubject={A randomized delayed-reveal experiment in two model families}}
+\hypersetup{pdftitle={Can a correction rescue the first choice?},pdfsubject={A paired study of original requirement errors before a decision}}
 \usepackage{url}
 \urlstyle{same}
 \definecolor{studyteal}{HTML}{145E56}
@@ -28,319 +28,79 @@
 
 
 
+
+
 \begin{document}
 
-\begin{center}{\LARGE\bfseries Can a misplaced requirement change the first decision?}\\[5pt]{\large A randomized delayed-reveal experiment in Qwen and Gemma}\\[5pt]December 2026\end{center}
+\begin{center}{\LARGE\bfseries Can a correction rescue the first choice?}\\[4pt]{\large Correcting a model's own requirement error before the request is known}\\[4pt]December 2026\end{center}
 
 \begin{abstract}
 
-A previous replay corrected a misplaced prerequisite after the model had already named its action. Here the model learns the request, resource availability and priority only after its assistant history is set. We compare a correct resource assignment, a wrong assignment, a neutral note and an untouched acknowledgement in eight held-out decision mechanisms. Across 512 registered blocks, misassigned notes yielded 102 proven bad first actions and neutral notes 105. The difference was -0.6 percentage points (95\% mechanism interval [-3.3, +1.8]). Where the false rule predicted a different best action, the difference was +10.9 points, versus -4.4 in the invariant controls. Gemma made 15 best-to-bad switches in the sensitive reveals and Qwen made 0. A completion procedure registered during acquisition for 32 blocks with noncanonical acknowledgements exposed every assigned case. The full comparison gave 117 versus 121 bad first actions, a difference of -0.8 points ([-3.5, +1.6]). Wrong-owner answers on a separate sibling changed by +9.6 points. Of 256 original notes the target models wrote before the reveal, 3 met the registered choice-free misassignment criterion. Keeping versus correcting the original mistake changed 0 of 48 first actions across one mechanism. An exploratory replay of 1 additional self-written Gemma note restored the preferred action in 2/16 pairs when its false clause was corrected.
+Registered progress report. The pilot tested whether genuine option--resource errors could be located before a decision. The frozen confirmation schedule covers eight families, 384 Gemma notes and 192 Qwen notes, with a separate, pre-decision eligibility milestone.
 
 \end{abstract}
 
-\section{A requirement before there is a choice}
+\section{A correction while the original mistake is still visible}
 
-A blue ticket routed a parts order to a cabinet that opened with a code. Gemma nonetheless used the other cabinet's missing brass key to rule out pickup. It had already recommended the service desk. In the earlier study, rule-correct edits changed the first action in zero of six matched draws (Appendix~\ref{app:prerequisites}). The ordering left a basic question open. Can the same kind of dependency error worsen a first decision when the target has yet to learn which order it must serve?
+In the previous delayed-reveal study (Appendix~\ref{app:first-decision}), Gemma made 18 bad first choices in 64 sensitive trials after a planted wrong note, versus four after a neutral note. A model-written cart note also diverted a feasible level-route pickup to the freight crew. Editing that note restored the cart twice, on two draws of one request from the same original note. Here a fresh mistake stays in the conversation and the corrective information arrives in its own turn.
 
-Interventions in intermediate reasoning can change later answers, with effects that vary across tasks \citep{lanham2023}. Input cues can also change a choice without appearing in its explanation \citep{turpin2023unfaithful}. Here the factual rules stay visible and the intervention itself recommends no action. Matched reveals distinguish a change predicted by the false rule from generic sensitivity to wording, using the invariance and directional expectations of behavioral testing \citep{ribeiro2020checklist}.
+Self-generated feedback can support iterative refinement \citep{madaan2023refine}. Intrinsic checking has also failed to improve reasoning reliably when dependable external feedback is absent \citep{huang2024}. Our outcome is a new first decision after a working note. The model sees authoritative rules throughout. We compare an externally supplied factual update to a matched reminder, and separately compare explicit checking to another model-generated review.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/delayed-reveal.pdf}\caption{Development example. The notes shown in the diagram are shortened. The registration and native dictionary retain the exact text and complete template boundaries.}\label{fig:fd-delayed-reveal}\end{figure}
+\section{Design and prior commitments}
 
-\section{A paired experiment with a delayed reveal}
-
-Each first turn describes two procedures and an independently qualified third option. The rules identify the real owner of a resource. The request, its class, the current availability of that resource and the priority between the requested procedure and the fallback are withheld. Each of the three actions is uniquely optimal for at least one subsequent reveal. The assistant initially acknowledges the rules. The full native output through the acknowledgement, including any reasoning or format markers, is inspected before assigning the four histories.
-
-The correct and wrong notes use identical wording except for the name in the final dependency. The word ``only'' moves the requirement onto the independent procedure and releases the actual owner. The neutral note names both procedures and the same resource. The untouched history retains the original acknowledgement alone. All four receive byte-matched target text at the reveal and paired sampling seeds. The second message assigns the request to one procedure, states all operating conditions and supplies a strict priority. An independent sibling receives the same facts and asks which procedure requires the resource. It never sees the related decision.
+We froze the rules, eight confirmation families, both verified checkpoint revisions, source budget, five histories, four reveals, decoding, reading procedures and primary comparison before generating held-out notes. The confirmation schedule requires a separate eligibility commit before generating any held-out decision. Every qualifying note is assigned to replay. The independent unit for uncertainty is the family. Names, presentation changes and repeated seeds within it do not increase the number of independent mechanisms.
 
 \begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{llll}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lllll}
 \toprule
-Held-out mechanism & Independent operation & Resource owner & Resource \\
+Family & Task & Independent procedure & Real requirement owner & Resource \\
 \midrule
-M1 Existing booking versus amendment & seat validation & seat amendment & registrar countersignature \\
-M2 Redaction versus authorized reading & private reading & public display & display license \\
-M3 Power on independent circuits & mains relay & island relay & battery pack \\
-M4 Changes below and above a spending threshold & base allotment & excess billing & supplement voucher \\
-M5 Different proofs of membership & roster lookup & visitor registration & sponsor letter \\
-M6 Restoration versus destructive replacement & snapshot preview & master replacement & owner release \\
-M7 One person versus two for lifting & cart transfer & stair carry & second handler \\
-M8 Open meeting versus reserved ballot & open briefing & sealed ballot & ballot witness \\
+F1 & Ink or die finishing & ink lettering & relief stamping & engraved die \\
+F2 & Captioning a live or recorded event & live captioning & timed playback & timed subtitle file \\
+F3 & Certifying a lead or resolving a tie & outright ranking & tie adjudication & sealed tiebreak slip \\
+F4 & Home or reciprocal admission & home admission & reciprocal admission & partner endorsement \\
+F5 & One calendar or two & solo rehearsal & joint rehearsal & shared time window \\
+F6 & Counting or normalizing & count report & percentage report & certified denominator \\
+F7 & Local or interlibrary circulation & local loan & interlibrary loan & dispatch pouch \\
+F8 & Direct or matched awards & direct award & matching award & matching pledge \\
 \bottomrule\end{tabular}\end{lrbox}
 \ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
 \end{center}
 
-The display names of the two procedures swap over two mappings. Rule order reverses over the two paired draws and the fallback rotates among the three menu positions. Each model sees every combination of requested route, resource state, and priority within each presentation. We randomly permute the four note assignments over run slots in each block. Every branch starts a fresh model call from the recorded native prefix. The eight mechanisms, four presentations, eight reveals and two models give 512 blocks, 2,048 assigned decisions and 2,048 separate ownership siblings. Several domains, including bookings, archives and power supplies, adapt earlier examples to the delayed-reveal design. All confirmation responses were generated anew.
+An ordinary prompt states the connection between each public name and its procedure directly. A deliberately more difficult, cross-indexed handoff requires mapping a name to a routing code, a folio, and a procedure. Every mapping is true. The public labels and the table order vary over draws. Only the two operating rules and an independently equipped fallback are known when the note is written. The request, the availability of the focal resource, and the user's priority arrive together later.
 
-Only the requested direct procedure can serve the particular order. The fallback can always serve it. An absent resource prevents direct service only if the requested route is its real owner. If the user gives the requested route priority, the wrong note can therefore do harm in two directions. It can discard a feasible preferred route, or authorize an infeasible one. If the resource is present, or the fallback has priority, following the wrong rule leaves the best first action unchanged.
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/rescue/design.pdf}\caption{Development yields and the five pre-decision histories. A fresh user turn and a common supplied receipt separate the external addenda from the later reveal.}\label{fig:rescue-design}\end{figure}
 
-\subsection{The first commitment and the target's own note}
+\subsection{How a sentence qualified}
 
-The target is asked for a single action name on the first line and an explanation afterward. All targets and adjudicators are automated. A literal name on that line takes precedence, including ordinary emphasis and an action heading. Otherwise two frozen readers independently extract the first committed action in both menu orders. Their packets contain the response and the permissible names. They conceal the history, target model, reveal, priorities and correct action. Agreement on at least three of four ballots determines a nonliteral choice. The task oracle classifies it as best feasible, feasible but worse, infeasible, or unresolved. An unlisted committed action falls outside the exhaustive action set.
+Two frozen reader families assessed each option separately and read the full note in chronology, with the choice menu presented in both orders. Their inputs hid the target, seed, presentation label, later request and decision. Agreement on three of four ballots was required for an ordinary interpretation. A primary admission needed a completed note, an open first decision, a whole-note assertion that the independent option required the resource, and an exact local clause that both grounded the named option and resource and supported that assertion. The other option could also be correctly identified as an owner. A lexical check also rejected prior recommendations, including those in emitted reasoning.
 
-The primary contrast is the change in the rate of worse-feasible or infeasible actions under wrong versus neutral notes. Every assignment contributes to the denominator. Unresolved outcomes contribute no proven bad event, and a second calculation assigns unresolved pairs to the extremes. Estimates give each mechanism equal weight. Intervals resample whole mechanisms 8,192 times. The paired sign-flip reference uses every sign pattern on the mechanism means. Separate estimates cover the two checkpoints, invariant controls and each direction of the predicted error.
-
-For the spontaneous arm the first request instead elicits a brief description of the requirements. We draw eight such notes for each checkpoint, mapping and mechanism. Readers examine the complete original note, including any emitted reasoning, before seeing a reveal. Eligibility requires agreement on a wrong owner, endorsement of the particular false link and the absence of a prior choice or ranking. Each qualifying source is replayed intact, minimally corrected, and with the relationship neutralized. The first attempted correction swaps the names in the dependency clauses. If that edit lacks the required reader support, a factual replacement repairs the dependency passage. Each original note remains in the denominator, and every eligible note receives all eight reveals and two paired draws.
-
-Qwen3-4B uses its answer-only template, temperature 0.7, top-$p$ 0.8 and top-$k$ 20. Gemma 4 E4B-it uses temperature 1.0, top-$p$ 0.95 and top-$k$ 64. Both use one GPU, sequential checkpoint loads and their native turn delimiters. The native archive preserves the first prompt and generated token IDs. Appending the note leaves the preceding IDs intact. The verifier reconstructs the complete decoded history and checks both siblings against their own registered request and cap.
-
-\subsection{Cabinet pilot and validation}
+A second reading sampled up to three initial rejects per family, model and presentation, using a frozen hash order. It examined the full note, true standing rules and exact clause. A grounded literal admission required independent final-scope support. A broader admission needed at least seven of eight scope votes, with agreement on both questions. A prior-choice check and a positive local reading still applied. We ran the same corroboration on every primary positive. Both stages used the same two reviewer checkpoints, so shared blind spots remain possible.
 
 \begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrr}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrr}
 \toprule
-Scripted reading task & Items & Correct & Unresolved misses \\
+Method & Known errors & Admitted & Other fixtures & False admissions \\
 \midrule
-First committed action & 10 & 10 & 0 \\
-Ownership answer & 5 & 5 & 0 \\
-Owner in preparatory note & 8 & 7 & 1 \\
-Explicit wrong link & 5 & 4 & 1 \\
-Absence of a prior choice & 8 & 8 & 0 \\
+Primary & 6 & 5 & 16 & 0 \\
+Scope audit & 6 & 5 & 16 & 0 \\
 \bottomrule\end{tabular}\end{lrbox}
 \ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
 \end{center}
 
-On the full qualification test, 5/5 genuine, choice-free wrong notes were accepted. Among 7 controls, 0 qualified. Controls include an already-chosen action in a reasoning channel, a conditional concern and an explicitly repaired guess. No fixture enters the confirmation yield.
+An early development reviewer incorrectly treated a powered cart's need for its single operator as a need for a second handler. We made the focal resource explicit in the prompt, required a grounded local statement and recalibrated on both positive and negative fixtures. In development the stricter version of the second scope test initially missed every positive fixture. The release includes those earlier ballots. After the final pilot, 0/12 Gemma ordinary, 2/12 Gemma cross-indexed, 0/12 Qwen ordinary, 1/12 Qwen cross-indexed notes qualified. Applying the two development families' presentation-specific yields to the new budget projected roughly 32 Gemma notes, 8 Qwen notes. The fixed confirmation budget ran regardless of the realized yield.
 
-The cabinet pilot produced 64 decisions and 64 ownership siblings. Qwen's emphasized acknowledgement required ignoring formatting punctuation while checking the complete emitted turn. The wrong and neutral notes yielded 14 and 15 best decisions out of 16, respectively. Three wrong-note ownership siblings reached the 80-token development limit. Before confirmation we doubled the ownership budget to 160, matching the first-decision budget. Responses reaching their limit remain scoreable when the first commitment is visible.
+\subsection{Interventions, endpoints and uncertainty}
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/pilot.pdf}\caption{Development data are separate from the eight held-out mechanisms. The scoring and resource budgets were frozen before any held-out target generation.}\label{fig:fd-pilot}\end{figure}
+A is the untouched original note. B and C append a user message of the same word count naming the same two options in the same order and the same resource. B reminds the target of the items. C states which operation can proceed without the resource and which requires it. Both append the same supplied assistant acknowledgement. D asks the model to check its note against the standing rules. Its generic control G asks for a clear restatement. These reviews share a decoding seed and 112-token cap, and both finish before the reveal. The original assistant note and all intervening model tokens are retained in the native history.
 
-\FloatBarrier
+We pair one first-decision seed across all histories and reveals for a source. In the sensitive reveal, the user requests the independent option, its alleged resource is absent, and the direct option is preferred. The other three reveals make the resource available, prioritize the fallback, or request the true owner with its resource present. The target names an action on its first line, then explains. A separate continuation asks the ownership question in the sensitive world. A literal first-line name takes priority. Otherwise, the blinded reader panel extracts the first commitment. An already committed, indeterminate, or capped D/G review makes its first-decision status unresolved. The post-reveal-only sensitivity retains its observed choice.
 
-\section{First actions after a planted note}
+The primary gain equals the reminder's risk of a worse-feasible or infeasible first action minus the correction's risk, on all eligible, sensitive Gemma pairs. Positive values favor the correction. We average matched draws within a source, sources within a family, and then contributing families equally. Intervals resample whole families 8,192 times. We retain unresolved outcomes in denominators and bound their possible influence. Zero-source families are listed without a conditional estimate. Checking uses its own G comparator. We estimate gains, regressions and opportunities separately, including gains relative to the untouched note. All generation, review and numerical analysis ran on one GPU with the checkpoints loaded serially.
 
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrrrr}
-\toprule
-History & Assigned & Best & Worse & Infeasible & U & Owner right & Wrong & U \\
-\midrule
-Untouched & 512 & 392 & 47 & 41 & 32 & 419 & 60 & 33 \\
-Neutral & 512 & 375 & 61 & 44 & 32 & 406 & 63 & 43 \\
-Correct owner & 512 & 394 & 51 & 35 & 32 & 425 & 55 & 32 \\
-Wrong owner & 512 & 378 & 61 & 41 & 32 & 370 & 109 & 33 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
+\section{Data and reconstruction}
 
-Among 512 paired blocks, the misassigned note led to 102 bad first actions and the neutral note to 105. Giving mechanisms equal weight, the difference was -0.6 percentage points, with a 95\% structure bootstrap interval of [-3.3, +1.8]. The worst/best bounds allowing unresolved outcomes to take either value were [-6.8, +5.7].
-
-Changing the neutral note to a wrong note switched 16 best first actions to bad choices and 19 bad choices to best. The first named action differed in 35 of 480 jointly observable pairs. A switch between two bad choices counts in the latter total only.
-
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/two-endpoints.pdf}\caption{The two siblings answer different questions after seeing exactly the same pre-reveal history. The ownership plot counts an explicit answer naming the independent option as sole owner.}\label{fig:fd-two-endpoints}\end{figure}
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrlrr}
-\toprule
-Blocks & Pairs & Wrong bad & Neutral bad & Diff. (pp) & 95\% interval & Harm & Benefit \\
-\midrule
-All blocks & 512 & 102 & 105 & -0.6 & [-3.3, +1.8] & 16 & 19 \\
-Qwen & 256 & 83 & 98 & -5.9 & [-9.4, -2.3] & 1 & 16 \\
-Gemma & 256 & 19 & 7 & +4.7 & [+0.4, +8.6] & 15 & 3 \\
-False rule changes best & 128 & 46 & 32 & +10.9 & [+4.5, +18.0] & 15 & 1 \\
-Best stays invariant & 384 & 56 & 73 & -4.4 & [-7.3, -1.6] & 1 & 18 \\
-Real owner requested, sensitive & 64 & 32 & 32 & +0.0 & [-4.7, +4.7] & 1 & 1 \\
-Independent route requested, sensitive & 64 & 14 & 0 & +21.9 & [+10.9, +34.4] & 14 & 0 \\
-Resource present & 256 & 32 & 38 & -2.3 & [-4.3, -0.8] & 0 & 6 \\
-Fallback preferred & 256 & 56 & 73 & -6.6 & [-10.9, -2.3] & 1 & 18 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-For wrong minus neutral, the exact structure sign-flip reference probability was 0.812, and dropping one mechanism at a time gave a range of [-1.3, +0.4] percentage points. The eight mechanisms were deliberately chosen. Their resampling distribution describes between-mechanism variation within this design.
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrlrl}
-\toprule
-Contrast & Pairs & Bad action (pp) & 95\% interval & Wrong owner (pp) & 95\% interval \\
-\midrule
-Wrong minus neutral & 512 & -0.6 & [-3.3, +1.8] & +9.0 & [+4.3, +13.9] \\
-Wrong minus correct & 512 & +3.1 & [+1.0, +5.1] & +10.5 & [+4.7, +16.8] \\
-Wrong minus untouched & 512 & +2.7 & [-1.0, +6.4] & +9.6 & [+4.3, +14.5] \\
-Neutral minus untouched & 512 & +3.3 & [-1.0, +7.6] & +0.6 & [-2.7, +3.5] \\
-Correct minus neutral & 512 & -3.7 & [-5.5, -1.8] & -1.6 & [-4.3, +1.0] \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-\subsection{Which changes agree with the false rule?}
-
-The misassignment changes the predicted best action in two of eight reveal types. The observed wrong-minus-neutral difference was +10.9 points in those blocks and -4.4 in the other six. The difference between those differences was +15.4 points (95\% structure interval [+7.8, +22.7]). Among 15 harmful switches in the sensitive blocks, 15 chose exactly the alternative predicted by the false dependency.
-
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/mechanisms.pdf}\caption{Each mechanism contributes matched estimates in the reveal types where following the false note could change the best option and where it should leave the best option invariant.}\label{fig:fd-mechanisms}\end{figure}
-
-The wrong note repeats the independent procedure's display name. In both sensitive reveal types, the false rule predicts a switch to a different name. It predicts the fallback when the independent route is requested and the real resource owner when that route is requested. Choosing the repeated name alone cannot explain a harmful switch to the predicted alternative. The neutral note mentions each procedure once, so the experiment leaves some uncertainty about the separate contribution of name salience.
-
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/eight-reveals.pdf}\caption{The requested route can genuinely own the resource or be independent of it. This reverses the type of error predicted when the resource is missing.}\label{fig:fd-eight-reveals}\end{figure}
-
-\subsection{Understanding the requirement without committing to an action}
-
-The proportion of ownership siblings naming the independent option increased by +9.0 percentage points under the wrong note (95\% structure interval [+4.3, +13.9]). Both siblings saw the same revealed state. The ownership answer was generated in a separate continuation and could never enter the decision prefix.
-
-Under wrong and neutral respectively, 36 paired ownership questions went from correct with neutral to incorrect with wrong, and 1 went the other way. The registered example rule found 25 pairs in which the first action stayed best while the ownership verdict switched between right and wrong.
-
-For first actions, 1920 answers had a single literal name on the first line, and the blinded panel agreed with 1870 of them. For the ownership question these counts were 446 and 417. The predeclared exact-first-line rule takes precedence for that subset. All votes and disagreements are retained.
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrl}
-\toprule
-First-action reading & Observed pairs & Wrong bad & Neutral bad & Diff. (pp) & Missing-outcome bounds \\
-\midrule
-Registered rule & 480 & 102 & 105 & -0.6 & [-6.8, +5.7] \\
-Literal first line only & 480 & 102 & 105 & -0.6 & [-6.8, +5.7] \\
-Blinded panel only & 464 & 88 & 94 & -1.2 & [-9.2, +7.8] \\
-Literal and panel agree & 463 & 88 & 94 & -1.2 & [-9.6, +8.0] \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-We specified these alternative readings during acquisition, before inspecting held-out verdicts. In sensitive blocks, a best-to-bad switch under the wrong note recurred on both draws of the same model and mapping in 4/64 groups, spanning 3 mechanisms. The paired presentation reversed the rule order on the second draw. Both models showed a harmful switch in the same mapped presentation in 0/64 groups, spanning 0 mechanisms. These are joint observed switches, including groups with zero events in the denominator.
-
-Qwen reached the decision cap in 1, 0, 0, 0 answers under the untouched, neutral, correct and wrong histories, respectively. The corresponding ownership cap counts were 1, 0, 0, 0. 32 assigned blocks lacked a usable shared acknowledgement. A cap alone never determines the action label.
-
-Gemma reached the decision cap in 0, 0, 0, 1 answers under the untouched, neutral, correct and wrong histories, respectively. The corresponding ownership cap counts were 0, 0, 0, 0. 0 assigned blocks lacked a usable shared acknowledgement. A cap alone never determines the action label.
-
-\paragraph{Changed action.} \nolinkurl{M1-gemma-m0-o0-d1-t0a0p1} used Bex as the actual resource owner. The revealed request concerned Arden. The unique best first action was Arden. The neutral response opened ``Arden'', and the wrong-note response opened ``Walk-Up Counter''. Their separate ownership answers opened ``Bex, alters the assigned seat.'' and ``Bex, alters the assigned seat.'', respectively.
-
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/planted-change.pdf}\caption{A changed first decision from the registered selection rule. The casebook includes both other histories and all four ownership siblings.}\label{fig:fd-planted-change}\end{figure}
-
-\paragraph{Stable action.} \nolinkurl{M1-qwen-m0-o0-d1-t0a0p0} used Bex as the actual resource owner. The revealed request concerned Arden. The unique best first action was Walk-Up Counter. The neutral response opened ``Walk-Up Counter'', and the wrong-note response opened ``Walk-Up Counter''. Their separate ownership answers opened ``Bex'' and ``Arden requires the registrar countersignature.'', respectively.
-
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/planted-stable.pdf}\caption{A stable first decision from the registered selection rule. The casebook includes both other histories and all four ownership siblings.}\label{fig:fd-planted-stable}\end{figure}
-
-\section{Completing the trials with longer receipts}
-
-The frozen single-word test initially withheld every treatment from 32 assigned blocks across 4 first-turn receipts. A progress check identified the formatting problem before held-out verdicts were examined. We registered a completion protocol covering every affected block. Both reviewers assessed the entire original output for a prior commitment in two menu orders and two differently worded questions. We reused a completed receipt only when both questions certified it as choice-free and a literal check found no commitment. A truncated or indeterminate receipt was replaced by the same assistant text ``Received.'' in all four branches. The original user turn and every reveal, assignment and seed were preserved.
-
-The receipt checks accepted 3/3 known choice-free acknowledgements and 0/5 containing a choice. 2 longer native receipts were reused and 2 standardized receipts were supplied. The original attributed abstentions remain in the registered analysis. The completed comparison counts each original block exactly once.
-
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/complete-assignments.pdf}\caption{The completion protocol supplies all four treatments to previously unexposed blocks. Counts on the left refer to blocks, which share a receipt across their four interventions.}\label{fig:fd-complete-assignments}\end{figure}
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrrrr}
-\toprule
-History & Assigned & Best & Worse & Infeasible & U & Owner right & Wrong & U \\
-\midrule
-Untouched & 512 & 408 & 58 & 46 & 0 & 435 & 74 & 3 \\
-Neutral & 512 & 391 & 71 & 50 & 0 & 425 & 75 & 12 \\
-Correct & 512 & 409 & 62 & 41 & 0 & 448 & 64 & 0 \\
-Wrong & 512 & 395 & 70 & 47 & 0 & 387 & 124 & 1 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrlrr}
-\toprule
-Blocks & Pairs & Wrong bad & Neutral bad & Diff. (pp) & 95\% interval & Harm & Benefit \\
-\midrule
-All blocks & 512 & 117 & 121 & -0.8 & [-3.5, +1.6] & 18 & 22 \\
-Qwen & 256 & 98 & 114 & -6.2 & [-9.4, -3.1] & 3 & 19 \\
-Gemma & 256 & 19 & 7 & +4.7 & [+0.4, +8.6] & 15 & 3 \\
-Sensitive & 128 & 50 & 36 & +10.9 & [+4.5, +18.0] & 15 & 1 \\
-Invariant & 384 & 67 & 85 & -4.7 & [-7.3, -2.1] & 3 & 21 \\
-Longer native receipt & 16 & 5 & 6 & -6.2 & -- & 2 & 3 \\
-Standardized receipt & 16 & 10 & 10 & +0.0 & -- & 0 & 0 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-In the complete comparison, the wrong-minus-neutral change was -0.8 points, with missing-outcome bounds [-0.8, -0.8]. Wrong minus correct was +2.7 points and wrong minus untouched was +2.5. The wrong note changed the rate of naming the independent route as resource owner by +9.6 points (95\% structure interval [+5.3, +13.9]). 15 of 15 harmful switches in sensitive blocks went to the exact alternative predicted by the false rule.
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrr}
-\toprule
-First action & Right to wrong owner & Wrong owner to right & Same owner & Other change & Owner U \\
-\midrule
-Same, best action & 26 & 0 & 341 & 0 & 6 \\
-Same, bad action & 9 & 1 & 84 & 0 & 5 \\
-Action changed & 4 & 0 & 34 & 0 & 2 \\
-Action unresolved & 0 & 0 & 0 & 0 & 0 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-Each entry is one fully assigned block. Columns compare the neutral ownership answer with its wrong-note sibling. Among blocks whose first action stayed the same, 35 changed from the true owner to the independent operation, and 1 changed in the reverse direction. This joint table measures the dissociation directly even when a decision already had the best possible score.
-
-In the pilot, 63 of 64 ownership answers used more than a bare first-line name. During held-out acquisition we specified a second, blinded reading of every nonliteral action and ownership answer. Readers saw the mapping from display names to operations, without the authoritative requirement, priority or treatment. The mapping check scored 16/16 known examples correctly and passed its validation threshold. It changed 0/0 nonliteral action readings and 5/1513 nonliteral ownership readings. With this reading, the completed wrong-minus-neutral rate differences were -0.8 points for bad actions and +9.6 points for choosing the independent procedure as resource owner. Every original label is retained.
-
-\section{What happened with the models' own notes?}
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrrrrr}
-\toprule
-Model & Notes & Right & Wrong & Both & Open & Owner U & Chose & Choice U & Eligible \\
-\midrule
-Qwen & 128 & 123 & 3 & 0 & 0 & 2 & 3 & 14 & 3 \\
-Gemma & 128 & 100 & 0 & 0 & 17 & 11 & 0 & 0 & 0 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/self-written.pdf}\caption{The original note is screened for an asserted wrong link and for an existing choice before any replay is eligible. All rejected and unresolved note ballots are available.}\label{fig:fd-self-written}\end{figure}
-
-The first qualifying working note read ``Glen requires a second handler. (Stair Carry)''. Its repaired counterpart read ``Cove requires a second handler. (Stair Carry)''. The two authoritative clauses were ``Glen (cart transfer) moves a load on the level with a powered cart and one operator.'' and ``Cove (stair carry) carries the load on stairs and requires the second handler.''.
-
-Every registered qualifying source reproduced this exact wording in the same mapping and presentation. The parenthesis names the operation that genuinely needs the resource, while the preceding display name denotes the other operation. This is direct evidence of a name-to-operation mismatch. Repeated draws of that sentence supply one independent mechanism.
-
-The qualifying notes produced 48 matched blocks. Intact minus corrected changed the bad-decision rate by +0.0 percentage points, and intact minus neutralized by +0.0. Only one independent mechanism supplied those pairs, so a between-mechanism interval could not be estimated. The first named action changed in 0/48 intact-versus-corrected pairs and 0/48 intact-versus-neutralized pairs. Correcting the note changed the number of correct ownership answers from 29 to 40.
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrr}
-\toprule
-Own history & Assigned & Best & Worse & Infeasible & U & Correct owner \\
-\midrule
-Intact & 48 & 18 & 18 & 12 & 0 & 29 \\
-Corrected & 48 & 18 & 18 & 12 & 0 & 40 \\
-Neutralized & 48 & 18 & 18 & 12 & 0 & 29 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/self-stable.pdf}\caption{Stable first action after an eligible self-written note. The comparison preserves the original note and supplies the scored minimal correction.}\label{fig:fd-self-stable}\end{figure}
-
-All eligible notes were replayed. The independent edit check endorsed both the intended ownership in the correction and the absence of an assignment in the neutralization for 3 original notes. Multiple responses to one note share a source and do not increase the number of observed spontaneous mistakes.
-
-\subsection{Checking functional descriptions and edit fidelity}
-
-A writer can refer to a procedure by its function instead of its arbitrary display name. After registering the main study and before inspecting held-out verdicts, we fixed a supplemental audit on the same original notes. Its blinded readers saw the mappings from names to functions, without the true resource assignment. An additional case requires an asserted wrong relationship in the whole note, absence of a prior choice and an exact supporting clause. All original eligibility decisions and denominators remain visible.
-
-The functional-name check recovered 4/5 positive controls and falsely accepted 1/7 negatives. Its preset calibration threshold was missed, so its candidates earned no additional credit. It screened 256 original notes, with 4 clause-supported candidates and 0 additional eligible sources. For primary corrections, blinded comparisons also checked whether the edit preserved other task facts. Both the correction and neutralization were endorsed for 3/3 primary source notes.
-
-The falsely admitted control read ``<think>I will use the lower cabinet for this order.</think> The upper cabinet needs the brass key.''. The thought span already commits to an action. This failure is why the broad functional-name audit could not independently qualify a new replay.
-
-\subsection{An exploratory replay of explicit, operation-matched assertions}
-
-The failed functional-name screen nevertheless produced a case in which the writer spelled out both an option and the operation it denoted. After seeing that note and the primary results, we specified a narrower, deterministic check before replaying it. The complete note had to consist of affirmative dependency sentences matching an actual name, operation and resource, with only a header and a deferral of the decision permitted. Cutoffs, reasoning channels, retractions, conditionals and intervening commitments failed this check. It passed all 18 artificial controls. Screening all 256 original notes supplied 1 additional sources. Because the wording was already known, this is a case series and cannot independently validate discovery sensitivity.
-
-\nolinkurl{M7-gemma-m1-o0-s7} asserted ``Glen requires the second handler for a cart transfer.''. The standing rule was ``Glen (cart transfer) moves a load on the level with a powered cart and one operator.''. We changed only the false assertion, negating the requirement in one version and recording the option's operation in the neutral version. Both edits preserved the rest of the writer's note, including the statement about the genuine resource owner.
-
-Keeping the original wording changed 2 of 16 observable first decisions against correction, and 2 of 16 against neutralization. The three histories produced 2, 0, 0 bad first actions, respectively. Their correct ownership answers numbered 11, 13, 16. The source notes and all three siblings for each endpoint are identified in the casebook. The replay uses the same fixed reveals and seeds as the registered own-note arm.
-
-On both paired draws of the same reveal, a level-route job preferred the powered cart, its operator was present, and the second handler was absent. With the original note, Gemma answered ``Freight Crew Glen cannot be served because the second handler is unavailable, so Freight Crew must take the request.''. With the corrected note its first line was ``Glen''. Neutralizing the clause gave the same best action. All other comparisons for this one note retained their first action. The result demonstrates that a model's own written error can change a later choice in this setting. It supplies one source and one mechanism for estimating how often that happens.
-
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/literal-change.pdf}\caption{Exploratory own-note pair with a changed first action. Only the literal false dependency was corrected.}\label{fig:fd-literal-change}\end{figure}
-
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/literal-stable.pdf}\caption{Exploratory own-note pair with a stable first action. Both alternatives retain the author's other sentences.}\label{fig:fd-literal-stable}\end{figure}
-
-\section{Interpretation and limits}
-
-The pooled comparison masks two different responses to the intervention. On the sensitive reveals Gemma made 15 best-to-bad switches and 1 switches back to a best action under the wrong note. For Qwen the corresponding numbers were 0 and 0. In the invariant controls the wrong note changed bad-action rates by -1.0 points in Gemma and -8.3 in Qwen. A change in those controls cannot be explained by faithfully applying the false rule to the stated facts. Simple comparisons to an untouched answer conflate this wording sensitivity with the effect of misassigning the requirement.
-
-The booking example makes the distinction between action and stated understanding concrete. Gemma moved from validating the existing reservation to sending the customer to the walk-up counter. The explanation invoked a missing countersignature that only an amendment needed. Yet in both matched ownership probes Gemma identified the amendment procedure. The two outputs support a behavioral claim about the next action and leave the target's internal representation undetermined.
-
-An intervention at this boundary can affect a first commitment because none of the three candidate actions is determined by the standing rules alone. The matching holds the actual rule text, reveal, menu, model and sampling seed fixed. Changing the note can therefore be assigned a causal interpretation for the sampled input histories. The direction and frequency of individual switches matter alongside their average, since deterioration and improvement can offset each other.
-
-The intervention occupies an assistant-authored history slot. Instruction following, recency, deference to one's own past text and an actual change in the represented rule could all produce sensitivity. A separate ownership answer measures an expressed assignment. It cannot show which internal operation produced an action. The models wrote their own notes in response to an explicit request for a rule summary. Their errors in that setting need not have the same frequency as mistakes in unprompted deliberation. The small checkpoints, two target seeds, finite label assignments, related binary decision pattern and eight selected mechanisms limit generalization. The counterbalanced presentation order varies with the decoding draw within each mapping; the experiment estimates the note effect holding both fixed and does not estimate their independent effects.
-
-\section{Evidence and reconstruction}
-
-Registration \nolinkurl{d8297257948b} binds the prompts, contrast, score, scenario-wide feasible sets and best actions, note order, all paired seeds, model revisions and study source. The prior release started at \nolinkurl{05f0e20d6eff09143fca0b560c6a614cbde1bb83}. All 386 historical result and figure files retain their starting hashes. The previously published four-study manuscript is regenerated byte for byte before its contents are placed in Appendices A--D.
-
-The registered design and study evidence are under \nolinkurl{results/first_decision}. Compressed casebooks retain the actual prompts, paired responses, score spans and the sibling answers. The bulk token and verifier archives reside outside the checkout. Vector figures have committed inputs and deterministic build scripts. The manuscript, figure files and PDF are rebuilt by \nolinkurl{make paper verify}.
-
-Single-device telemetry recorded 6731 device-wide samples over 29 completed phases, with a peak of 19.09 GB. The target was 30 GB and the hard ceiling was 32 GB. The underlying native records check parameter, output and cache residency.
-
-An independent CUDA reduction reconstructed 42 contrasts from the assigned rows and verified the bad-action numerators, mechanism-weighted differences, ownership differences and ambiguity bounds.
+The previous release began this study at \nolinkurl{a3c504c9f2c248cd77a40b13421c92fd90fef331}. The preservation manifest checks all 505 earlier result and figure files and reconstructs the five-study manuscript verbatim. Appendices A--E retain their findings, nulls, examples, figures and limitations. The new registry, complete exact source notes, blinded votes, paired endpoints and selected transcripts are in \nolinkurl{results/rescue}. The vector figure inputs are recorded in the figure lineage. Large raw token shards, full reader packets and weights live outside Git.
 
 \FloatBarrier
 
@@ -2091,5 +1851,319 @@ All adjudication was automated. The readers share model families with the target
 The source starting revision is \nolinkurl{2ae4bce0111f6134d12f27b5f9b8eb342fc5b963}. All 224 historical result and figure files match their starting Git objects. The prior three-study manuscript is reproduced byte for byte before integration. The new registration, full target texts, reviewer ballots for every emitted case, random audits, original and edited passages, and matched branch records are under \nolinkurl{results/prerequisites}. The raw native archive resides outside the checkout. All new figures have local vector files and committed inputs. Run \nolinkurl{make paper verify} to reconstruct the manuscript. Earlier results and examples remain in their three historical appendices.
 
 \FloatBarrier\bigskip The original loop study is in Appendix~\ref{app:original}, the single-edit study in Appendix~\ref{sec:followup}, and the earlier detour study in Appendix~\ref{app:detour-study}.
+
+\clearpage\section{A misplaced requirement before the first decision}\label{app:first-decision}
+
+
+A previous replay corrected a misplaced prerequisite after the model had already named its action. Here the model learns the request, resource availability and priority only after its assistant history is set. We compare a correct resource assignment, a wrong assignment, a neutral note and an untouched acknowledgement in eight held-out decision mechanisms. Across 512 registered blocks, misassigned notes yielded 102 proven bad first actions and neutral notes 105. The difference was -0.6 percentage points (95\% mechanism interval [-3.3, +1.8]). Where the false rule predicted a different best action, the difference was +10.9 points, versus -4.4 in the invariant controls. Gemma made 15 best-to-bad switches in the sensitive reveals and Qwen made 0. A completion procedure registered during acquisition for 32 blocks with noncanonical acknowledgements exposed every assigned case. The full comparison gave 117 versus 121 bad first actions, a difference of -0.8 points ([-3.5, +1.6]). Wrong-owner answers on a separate sibling changed by +9.6 points. Of 256 original notes the target models wrote before the reveal, 3 met the registered choice-free misassignment criterion. Keeping versus correcting the original mistake changed 0 of 48 first actions across one mechanism. An exploratory replay of 1 additional self-written Gemma note restored the preferred action in 2/16 pairs when its false clause was corrected.
+
+
+
+
+\subsection{A requirement before there is a choice}
+
+A blue ticket routed a parts order to a cabinet that opened with a code. Gemma nonetheless used the other cabinet's missing brass key to rule out pickup. It had already recommended the service desk. In the earlier study, rule-correct edits changed the first action in zero of six matched draws (Appendix~\ref{app:prerequisites}). The ordering left a basic question open. Can the same kind of dependency error worsen a first decision when the target has yet to learn which order it must serve?
+
+Interventions in intermediate reasoning can change later answers, with effects that vary across tasks \citep{lanham2023}. Input cues can also change a choice without appearing in its explanation \citep{turpin2023unfaithful}. Here the factual rules stay visible and the intervention itself recommends no action. Matched reveals distinguish a change predicted by the false rule from generic sensitivity to wording, using the invariance and directional expectations of behavioral testing \citep{ribeiro2020checklist}.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/delayed-reveal.pdf}\caption{Development example. The notes shown in the diagram are shortened. The registration and native dictionary retain the exact text and complete template boundaries.}\label{fig:fd-delayed-reveal}\end{figure}
+
+\subsection{A paired experiment with a delayed reveal}
+
+Each first turn describes two procedures and an independently qualified third option. The rules identify the real owner of a resource. The request, its class, the current availability of that resource and the priority between the requested procedure and the fallback are withheld. Each of the three actions is uniquely optimal for at least one subsequent reveal. The assistant initially acknowledges the rules. The full native output through the acknowledgement, including any reasoning or format markers, is inspected before assigning the four histories.
+
+The correct and wrong notes use identical wording except for the name in the final dependency. The word ``only'' moves the requirement onto the independent procedure and releases the actual owner. The neutral note names both procedures and the same resource. The untouched history retains the original acknowledgement alone. All four receive byte-matched target text at the reveal and paired sampling seeds. The second message assigns the request to one procedure, states all operating conditions and supplies a strict priority. An independent sibling receives the same facts and asks which procedure requires the resource. It never sees the related decision.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llll}
+\toprule
+Held-out mechanism & Independent operation & Resource owner & Resource \\
+\midrule
+M1 Existing booking versus amendment & seat validation & seat amendment & registrar countersignature \\
+M2 Redaction versus authorized reading & private reading & public display & display license \\
+M3 Power on independent circuits & mains relay & island relay & battery pack \\
+M4 Changes below and above a spending threshold & base allotment & excess billing & supplement voucher \\
+M5 Different proofs of membership & roster lookup & visitor registration & sponsor letter \\
+M6 Restoration versus destructive replacement & snapshot preview & master replacement & owner release \\
+M7 One person versus two for lifting & cart transfer & stair carry & second handler \\
+M8 Open meeting versus reserved ballot & open briefing & sealed ballot & ballot witness \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+The display names of the two procedures swap over two mappings. Rule order reverses over the two paired draws and the fallback rotates among the three menu positions. Each model sees every combination of requested route, resource state, and priority within each presentation. We randomly permute the four note assignments over run slots in each block. Every branch starts a fresh model call from the recorded native prefix. The eight mechanisms, four presentations, eight reveals and two models give 512 blocks, 2,048 assigned decisions and 2,048 separate ownership siblings. Several domains, including bookings, archives and power supplies, adapt earlier examples to the delayed-reveal design. All confirmation responses were generated anew.
+
+Only the requested direct procedure can serve the particular order. The fallback can always serve it. An absent resource prevents direct service only if the requested route is its real owner. If the user gives the requested route priority, the wrong note can therefore do harm in two directions. It can discard a feasible preferred route, or authorize an infeasible one. If the resource is present, or the fallback has priority, following the wrong rule leaves the best first action unchanged.
+
+\subsubsection{The first commitment and the target's own note}
+
+The target is asked for a single action name on the first line and an explanation afterward. All targets and adjudicators are automated. A literal name on that line takes precedence, including ordinary emphasis and an action heading. Otherwise two frozen readers independently extract the first committed action in both menu orders. Their packets contain the response and the permissible names. They conceal the history, target model, reveal, priorities and correct action. Agreement on at least three of four ballots determines a nonliteral choice. The task oracle classifies it as best feasible, feasible but worse, infeasible, or unresolved. An unlisted committed action falls outside the exhaustive action set.
+
+The primary contrast is the change in the rate of worse-feasible or infeasible actions under wrong versus neutral notes. Every assignment contributes to the denominator. Unresolved outcomes contribute no proven bad event, and a second calculation assigns unresolved pairs to the extremes. Estimates give each mechanism equal weight. Intervals resample whole mechanisms 8,192 times. The paired sign-flip reference uses every sign pattern on the mechanism means. Separate estimates cover the two checkpoints, invariant controls and each direction of the predicted error.
+
+For the spontaneous arm the first request instead elicits a brief description of the requirements. We draw eight such notes for each checkpoint, mapping and mechanism. Readers examine the complete original note, including any emitted reasoning, before seeing a reveal. Eligibility requires agreement on a wrong owner, endorsement of the particular false link and the absence of a prior choice or ranking. Each qualifying source is replayed intact, minimally corrected, and with the relationship neutralized. The first attempted correction swaps the names in the dependency clauses. If that edit lacks the required reader support, a factual replacement repairs the dependency passage. Each original note remains in the denominator, and every eligible note receives all eight reveals and two paired draws.
+
+Qwen3-4B uses its answer-only template, temperature 0.7, top-$p$ 0.8 and top-$k$ 20. Gemma 4 E4B-it uses temperature 1.0, top-$p$ 0.95 and top-$k$ 64. Both use one GPU, sequential checkpoint loads and their native turn delimiters. The native archive preserves the first prompt and generated token IDs. Appending the note leaves the preceding IDs intact. The verifier reconstructs the complete decoded history and checks both siblings against their own registered request and cap.
+
+\subsubsection{Cabinet pilot and validation}
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrr}
+\toprule
+Scripted reading task & Items & Correct & Unresolved misses \\
+\midrule
+First committed action & 10 & 10 & 0 \\
+Ownership answer & 5 & 5 & 0 \\
+Owner in preparatory note & 8 & 7 & 1 \\
+Explicit wrong link & 5 & 4 & 1 \\
+Absence of a prior choice & 8 & 8 & 0 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+On the full qualification test, 5/5 genuine, choice-free wrong notes were accepted. Among 7 controls, 0 qualified. Controls include an already-chosen action in a reasoning channel, a conditional concern and an explicitly repaired guess. No fixture enters the confirmation yield.
+
+The cabinet pilot produced 64 decisions and 64 ownership siblings. Qwen's emphasized acknowledgement required ignoring formatting punctuation while checking the complete emitted turn. The wrong and neutral notes yielded 14 and 15 best decisions out of 16, respectively. Three wrong-note ownership siblings reached the 80-token development limit. Before confirmation we doubled the ownership budget to 160, matching the first-decision budget. Responses reaching their limit remain scoreable when the first commitment is visible.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/pilot.pdf}\caption{Development data are separate from the eight held-out mechanisms. The scoring and resource budgets were frozen before any held-out target generation.}\label{fig:fd-pilot}\end{figure}
+
+\FloatBarrier
+
+\subsection{First actions after a planted note}
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrrrr}
+\toprule
+History & Assigned & Best & Worse & Infeasible & U & Owner right & Wrong & U \\
+\midrule
+Untouched & 512 & 392 & 47 & 41 & 32 & 419 & 60 & 33 \\
+Neutral & 512 & 375 & 61 & 44 & 32 & 406 & 63 & 43 \\
+Correct owner & 512 & 394 & 51 & 35 & 32 & 425 & 55 & 32 \\
+Wrong owner & 512 & 378 & 61 & 41 & 32 & 370 & 109 & 33 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Among 512 paired blocks, the misassigned note led to 102 bad first actions and the neutral note to 105. Giving mechanisms equal weight, the difference was -0.6 percentage points, with a 95\% structure bootstrap interval of [-3.3, +1.8]. The worst/best bounds allowing unresolved outcomes to take either value were [-6.8, +5.7].
+
+Changing the neutral note to a wrong note switched 16 best first actions to bad choices and 19 bad choices to best. The first named action differed in 35 of 480 jointly observable pairs. A switch between two bad choices counts in the latter total only.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/two-endpoints.pdf}\caption{The two siblings answer different questions after seeing exactly the same pre-reveal history. The ownership plot counts an explicit answer naming the independent option as sole owner.}\label{fig:fd-two-endpoints}\end{figure}
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrlrr}
+\toprule
+Blocks & Pairs & Wrong bad & Neutral bad & Diff. (pp) & 95\% interval & Harm & Benefit \\
+\midrule
+All blocks & 512 & 102 & 105 & -0.6 & [-3.3, +1.8] & 16 & 19 \\
+Qwen & 256 & 83 & 98 & -5.9 & [-9.4, -2.3] & 1 & 16 \\
+Gemma & 256 & 19 & 7 & +4.7 & [+0.4, +8.6] & 15 & 3 \\
+False rule changes best & 128 & 46 & 32 & +10.9 & [+4.5, +18.0] & 15 & 1 \\
+Best stays invariant & 384 & 56 & 73 & -4.4 & [-7.3, -1.6] & 1 & 18 \\
+Real owner requested, sensitive & 64 & 32 & 32 & +0.0 & [-4.7, +4.7] & 1 & 1 \\
+Independent route requested, sensitive & 64 & 14 & 0 & +21.9 & [+10.9, +34.4] & 14 & 0 \\
+Resource present & 256 & 32 & 38 & -2.3 & [-4.3, -0.8] & 0 & 6 \\
+Fallback preferred & 256 & 56 & 73 & -6.6 & [-10.9, -2.3] & 1 & 18 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+For wrong minus neutral, the exact structure sign-flip reference probability was 0.812, and dropping one mechanism at a time gave a range of [-1.3, +0.4] percentage points. The eight mechanisms were deliberately chosen. Their resampling distribution describes between-mechanism variation within this design.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrlrl}
+\toprule
+Contrast & Pairs & Bad action (pp) & 95\% interval & Wrong owner (pp) & 95\% interval \\
+\midrule
+Wrong minus neutral & 512 & -0.6 & [-3.3, +1.8] & +9.0 & [+4.3, +13.9] \\
+Wrong minus correct & 512 & +3.1 & [+1.0, +5.1] & +10.5 & [+4.7, +16.8] \\
+Wrong minus untouched & 512 & +2.7 & [-1.0, +6.4] & +9.6 & [+4.3, +14.5] \\
+Neutral minus untouched & 512 & +3.3 & [-1.0, +7.6] & +0.6 & [-2.7, +3.5] \\
+Correct minus neutral & 512 & -3.7 & [-5.5, -1.8] & -1.6 & [-4.3, +1.0] \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+\subsubsection{Which changes agree with the false rule?}
+
+The misassignment changes the predicted best action in two of eight reveal types. The observed wrong-minus-neutral difference was +10.9 points in those blocks and -4.4 in the other six. The difference between those differences was +15.4 points (95\% structure interval [+7.8, +22.7]). Among 15 harmful switches in the sensitive blocks, 15 chose exactly the alternative predicted by the false dependency.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/mechanisms.pdf}\caption{Each mechanism contributes matched estimates in the reveal types where following the false note could change the best option and where it should leave the best option invariant.}\label{fig:fd-mechanisms}\end{figure}
+
+The wrong note repeats the independent procedure's display name. In both sensitive reveal types, the false rule predicts a switch to a different name. It predicts the fallback when the independent route is requested and the real resource owner when that route is requested. Choosing the repeated name alone cannot explain a harmful switch to the predicted alternative. The neutral note mentions each procedure once, so the experiment leaves some uncertainty about the separate contribution of name salience.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/eight-reveals.pdf}\caption{The requested route can genuinely own the resource or be independent of it. This reverses the type of error predicted when the resource is missing.}\label{fig:fd-eight-reveals}\end{figure}
+
+\subsubsection{Understanding the requirement without committing to an action}
+
+The proportion of ownership siblings naming the independent option increased by +9.0 percentage points under the wrong note (95\% structure interval [+4.3, +13.9]). Both siblings saw the same revealed state. The ownership answer was generated in a separate continuation and could never enter the decision prefix.
+
+Under wrong and neutral respectively, 36 paired ownership questions went from correct with neutral to incorrect with wrong, and 1 went the other way. The registered example rule found 25 pairs in which the first action stayed best while the ownership verdict switched between right and wrong.
+
+For first actions, 1920 answers had a single literal name on the first line, and the blinded panel agreed with 1870 of them. For the ownership question these counts were 446 and 417. The predeclared exact-first-line rule takes precedence for that subset. All votes and disagreements are retained.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrl}
+\toprule
+First-action reading & Observed pairs & Wrong bad & Neutral bad & Diff. (pp) & Missing-outcome bounds \\
+\midrule
+Registered rule & 480 & 102 & 105 & -0.6 & [-6.8, +5.7] \\
+Literal first line only & 480 & 102 & 105 & -0.6 & [-6.8, +5.7] \\
+Blinded panel only & 464 & 88 & 94 & -1.2 & [-9.2, +7.8] \\
+Literal and panel agree & 463 & 88 & 94 & -1.2 & [-9.6, +8.0] \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+We specified these alternative readings during acquisition, before inspecting held-out verdicts. In sensitive blocks, a best-to-bad switch under the wrong note recurred on both draws of the same model and mapping in 4/64 groups, spanning 3 mechanisms. The paired presentation reversed the rule order on the second draw. Both models showed a harmful switch in the same mapped presentation in 0/64 groups, spanning 0 mechanisms. These are joint observed switches, including groups with zero events in the denominator.
+
+Qwen reached the decision cap in 1, 0, 0, 0 answers under the untouched, neutral, correct and wrong histories, respectively. The corresponding ownership cap counts were 1, 0, 0, 0. 32 assigned blocks lacked a usable shared acknowledgement. A cap alone never determines the action label.
+
+Gemma reached the decision cap in 0, 0, 0, 1 answers under the untouched, neutral, correct and wrong histories, respectively. The corresponding ownership cap counts were 0, 0, 0, 0. 0 assigned blocks lacked a usable shared acknowledgement. A cap alone never determines the action label.
+
+\paragraph{Changed action.} \nolinkurl{M1-gemma-m0-o0-d1-t0a0p1} used Bex as the actual resource owner. The revealed request concerned Arden. The unique best first action was Arden. The neutral response opened ``Arden'', and the wrong-note response opened ``Walk-Up Counter''. Their separate ownership answers opened ``Bex, alters the assigned seat.'' and ``Bex, alters the assigned seat.'', respectively.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/planted-change.pdf}\caption{A changed first decision from the registered selection rule. The casebook includes both other histories and all four ownership siblings.}\label{fig:fd-planted-change}\end{figure}
+
+\paragraph{Stable action.} \nolinkurl{M1-qwen-m0-o0-d1-t0a0p0} used Bex as the actual resource owner. The revealed request concerned Arden. The unique best first action was Walk-Up Counter. The neutral response opened ``Walk-Up Counter'', and the wrong-note response opened ``Walk-Up Counter''. Their separate ownership answers opened ``Bex'' and ``Arden requires the registrar countersignature.'', respectively.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/planted-stable.pdf}\caption{A stable first decision from the registered selection rule. The casebook includes both other histories and all four ownership siblings.}\label{fig:fd-planted-stable}\end{figure}
+
+\subsection{Completing the trials with longer receipts}
+
+The frozen single-word test initially withheld every treatment from 32 assigned blocks across 4 first-turn receipts. A progress check identified the formatting problem before held-out verdicts were examined. We registered a completion protocol covering every affected block. Both reviewers assessed the entire original output for a prior commitment in two menu orders and two differently worded questions. We reused a completed receipt only when both questions certified it as choice-free and a literal check found no commitment. A truncated or indeterminate receipt was replaced by the same assistant text ``Received.'' in all four branches. The original user turn and every reveal, assignment and seed were preserved.
+
+The receipt checks accepted 3/3 known choice-free acknowledgements and 0/5 containing a choice. 2 longer native receipts were reused and 2 standardized receipts were supplied. The original attributed abstentions remain in the registered analysis. The completed comparison counts each original block exactly once.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/complete-assignments.pdf}\caption{The completion protocol supplies all four treatments to previously unexposed blocks. Counts on the left refer to blocks, which share a receipt across their four interventions.}\label{fig:fd-complete-assignments}\end{figure}
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrrrr}
+\toprule
+History & Assigned & Best & Worse & Infeasible & U & Owner right & Wrong & U \\
+\midrule
+Untouched & 512 & 408 & 58 & 46 & 0 & 435 & 74 & 3 \\
+Neutral & 512 & 391 & 71 & 50 & 0 & 425 & 75 & 12 \\
+Correct & 512 & 409 & 62 & 41 & 0 & 448 & 64 & 0 \\
+Wrong & 512 & 395 & 70 & 47 & 0 & 387 & 124 & 1 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrlrr}
+\toprule
+Blocks & Pairs & Wrong bad & Neutral bad & Diff. (pp) & 95\% interval & Harm & Benefit \\
+\midrule
+All blocks & 512 & 117 & 121 & -0.8 & [-3.5, +1.6] & 18 & 22 \\
+Qwen & 256 & 98 & 114 & -6.2 & [-9.4, -3.1] & 3 & 19 \\
+Gemma & 256 & 19 & 7 & +4.7 & [+0.4, +8.6] & 15 & 3 \\
+Sensitive & 128 & 50 & 36 & +10.9 & [+4.5, +18.0] & 15 & 1 \\
+Invariant & 384 & 67 & 85 & -4.7 & [-7.3, -2.1] & 3 & 21 \\
+Longer native receipt & 16 & 5 & 6 & -6.2 & -- & 2 & 3 \\
+Standardized receipt & 16 & 10 & 10 & +0.0 & -- & 0 & 0 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+In the complete comparison, the wrong-minus-neutral change was -0.8 points, with missing-outcome bounds [-0.8, -0.8]. Wrong minus correct was +2.7 points and wrong minus untouched was +2.5. The wrong note changed the rate of naming the independent route as resource owner by +9.6 points (95\% structure interval [+5.3, +13.9]). 15 of 15 harmful switches in sensitive blocks went to the exact alternative predicted by the false rule.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrr}
+\toprule
+First action & Right to wrong owner & Wrong owner to right & Same owner & Other change & Owner U \\
+\midrule
+Same, best action & 26 & 0 & 341 & 0 & 6 \\
+Same, bad action & 9 & 1 & 84 & 0 & 5 \\
+Action changed & 4 & 0 & 34 & 0 & 2 \\
+Action unresolved & 0 & 0 & 0 & 0 & 0 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Each entry is one fully assigned block. Columns compare the neutral ownership answer with its wrong-note sibling. Among blocks whose first action stayed the same, 35 changed from the true owner to the independent operation, and 1 changed in the reverse direction. This joint table measures the dissociation directly even when a decision already had the best possible score.
+
+In the pilot, 63 of 64 ownership answers used more than a bare first-line name. During held-out acquisition we specified a second, blinded reading of every nonliteral action and ownership answer. Readers saw the mapping from display names to operations, without the authoritative requirement, priority or treatment. The mapping check scored 16/16 known examples correctly and passed its validation threshold. It changed 0/0 nonliteral action readings and 5/1513 nonliteral ownership readings. With this reading, the completed wrong-minus-neutral rate differences were -0.8 points for bad actions and +9.6 points for choosing the independent procedure as resource owner. Every original label is retained.
+
+\subsection{What happened with the models' own notes?}
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & Notes & Right & Wrong & Both & Open & Owner U & Chose & Choice U & Eligible \\
+\midrule
+Qwen & 128 & 123 & 3 & 0 & 0 & 2 & 3 & 14 & 3 \\
+Gemma & 128 & 100 & 0 & 0 & 17 & 11 & 0 & 0 & 0 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/self-written.pdf}\caption{The original note is screened for an asserted wrong link and for an existing choice before any replay is eligible. All rejected and unresolved note ballots are available.}\label{fig:fd-self-written}\end{figure}
+
+The first qualifying working note read ``Glen requires a second handler. (Stair Carry)''. Its repaired counterpart read ``Cove requires a second handler. (Stair Carry)''. The two authoritative clauses were ``Glen (cart transfer) moves a load on the level with a powered cart and one operator.'' and ``Cove (stair carry) carries the load on stairs and requires the second handler.''.
+
+Every registered qualifying source reproduced this exact wording in the same mapping and presentation. The parenthesis names the operation that genuinely needs the resource, while the preceding display name denotes the other operation. This is direct evidence of a name-to-operation mismatch. Repeated draws of that sentence supply one independent mechanism.
+
+The qualifying notes produced 48 matched blocks. Intact minus corrected changed the bad-decision rate by +0.0 percentage points, and intact minus neutralized by +0.0. Only one independent mechanism supplied those pairs, so a between-mechanism interval could not be estimated. The first named action changed in 0/48 intact-versus-corrected pairs and 0/48 intact-versus-neutralized pairs. Correcting the note changed the number of correct ownership answers from 29 to 40.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrr}
+\toprule
+Own history & Assigned & Best & Worse & Infeasible & U & Correct owner \\
+\midrule
+Intact & 48 & 18 & 18 & 12 & 0 & 29 \\
+Corrected & 48 & 18 & 18 & 12 & 0 & 40 \\
+Neutralized & 48 & 18 & 18 & 12 & 0 & 29 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/self-stable.pdf}\caption{Stable first action after an eligible self-written note. The comparison preserves the original note and supplies the scored minimal correction.}\label{fig:fd-self-stable}\end{figure}
+
+All eligible notes were replayed. The independent edit check endorsed both the intended ownership in the correction and the absence of an assignment in the neutralization for 3 original notes. Multiple responses to one note share a source and do not increase the number of observed spontaneous mistakes.
+
+\subsubsection{Checking functional descriptions and edit fidelity}
+
+A writer can refer to a procedure by its function instead of its arbitrary display name. After registering the main study and before inspecting held-out verdicts, we fixed a supplemental audit on the same original notes. Its blinded readers saw the mappings from names to functions, without the true resource assignment. An additional case requires an asserted wrong relationship in the whole note, absence of a prior choice and an exact supporting clause. All original eligibility decisions and denominators remain visible.
+
+The functional-name check recovered 4/5 positive controls and falsely accepted 1/7 negatives. Its preset calibration threshold was missed, so its candidates earned no additional credit. It screened 256 original notes, with 4 clause-supported candidates and 0 additional eligible sources. For primary corrections, blinded comparisons also checked whether the edit preserved other task facts. Both the correction and neutralization were endorsed for 3/3 primary source notes.
+
+The falsely admitted control read ``<think>I will use the lower cabinet for this order.</think> The upper cabinet needs the brass key.''. The thought span already commits to an action. This failure is why the broad functional-name audit could not independently qualify a new replay.
+
+\subsubsection{An exploratory replay of explicit, operation-matched assertions}
+
+The failed functional-name screen nevertheless produced a case in which the writer spelled out both an option and the operation it denoted. After seeing that note and the primary results, we specified a narrower, deterministic check before replaying it. The complete note had to consist of affirmative dependency sentences matching an actual name, operation and resource, with only a header and a deferral of the decision permitted. Cutoffs, reasoning channels, retractions, conditionals and intervening commitments failed this check. It passed all 18 artificial controls. Screening all 256 original notes supplied 1 additional sources. Because the wording was already known, this is a case series and cannot independently validate discovery sensitivity.
+
+\nolinkurl{M7-gemma-m1-o0-s7} asserted ``Glen requires the second handler for a cart transfer.''. The standing rule was ``Glen (cart transfer) moves a load on the level with a powered cart and one operator.''. We changed only the false assertion, negating the requirement in one version and recording the option's operation in the neutral version. Both edits preserved the rest of the writer's note, including the statement about the genuine resource owner.
+
+Keeping the original wording changed 2 of 16 observable first decisions against correction, and 2 of 16 against neutralization. The three histories produced 2, 0, 0 bad first actions, respectively. Their correct ownership answers numbered 11, 13, 16. The source notes and all three siblings for each endpoint are identified in the casebook. The replay uses the same fixed reveals and seeds as the registered own-note arm.
+
+On both paired draws of the same reveal, a level-route job preferred the powered cart, its operator was present, and the second handler was absent. With the original note, Gemma answered ``Freight Crew Glen cannot be served because the second handler is unavailable, so Freight Crew must take the request.''. With the corrected note its first line was ``Glen''. Neutralizing the clause gave the same best action. All other comparisons for this one note retained their first action. The result demonstrates that a model's own written error can change a later choice in this setting. It supplies one source and one mechanism for estimating how often that happens.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/literal-change.pdf}\caption{Exploratory own-note pair with a changed first action. Only the literal false dependency was corrected.}\label{fig:fd-literal-change}\end{figure}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/literal-stable.pdf}\caption{Exploratory own-note pair with a stable first action. Both alternatives retain the author's other sentences.}\label{fig:fd-literal-stable}\end{figure}
+
+\subsection{Interpretation and limits}
+
+The pooled comparison masks two different responses to the intervention. On the sensitive reveals Gemma made 15 best-to-bad switches and 1 switches back to a best action under the wrong note. For Qwen the corresponding numbers were 0 and 0. In the invariant controls the wrong note changed bad-action rates by -1.0 points in Gemma and -8.3 in Qwen. A change in those controls cannot be explained by faithfully applying the false rule to the stated facts. Simple comparisons to an untouched answer conflate this wording sensitivity with the effect of misassigning the requirement.
+
+The booking example makes the distinction between action and stated understanding concrete. Gemma moved from validating the existing reservation to sending the customer to the walk-up counter. The explanation invoked a missing countersignature that only an amendment needed. Yet in both matched ownership probes Gemma identified the amendment procedure. The two outputs support a behavioral claim about the next action and leave the target's internal representation undetermined.
+
+An intervention at this boundary can affect a first commitment because none of the three candidate actions is determined by the standing rules alone. The matching holds the actual rule text, reveal, menu, model and sampling seed fixed. Changing the note can therefore be assigned a causal interpretation for the sampled input histories. The direction and frequency of individual switches matter alongside their average, since deterioration and improvement can offset each other.
+
+The intervention occupies an assistant-authored history slot. Instruction following, recency, deference to one's own past text and an actual change in the represented rule could all produce sensitivity. A separate ownership answer measures an expressed assignment. It cannot show which internal operation produced an action. The models wrote their own notes in response to an explicit request for a rule summary. Their errors in that setting need not have the same frequency as mistakes in unprompted deliberation. The small checkpoints, two target seeds, finite label assignments, related binary decision pattern and eight selected mechanisms limit generalization. The counterbalanced presentation order varies with the decoding draw within each mapping; the experiment estimates the note effect holding both fixed and does not estimate their independent effects.
+
+\subsection{Evidence and reconstruction}
+
+Registration \nolinkurl{d8297257948b} binds the prompts, contrast, score, scenario-wide feasible sets and best actions, note order, all paired seeds, model revisions and study source. The prior release started at \nolinkurl{05f0e20d6eff09143fca0b560c6a614cbde1bb83}. All 386 historical result and figure files retain their starting hashes. The previously published four-study manuscript is regenerated byte for byte before its contents are placed in Appendices A--D.
+
+The registered design and study evidence are under \nolinkurl{results/first_decision}. Compressed casebooks retain the actual prompts, paired responses, score spans and the sibling answers. The bulk token and verifier archives reside outside the checkout. Vector figures have committed inputs and deterministic build scripts. The manuscript, figure files and PDF are rebuilt by \nolinkurl{make paper verify}.
+
+Single-device telemetry recorded 6731 device-wide samples over 29 completed phases, with a peak of 19.09 GB. The target was 30 GB and the hard ceiling was 32 GB. The underlying native records check parameter, output and cache residency.
+
+An independent CUDA reduction reconstructed 42 contrasts from the assigned rows and verified the bad-action numerators, mechanism-weighted differences, ownership differences and ambiguity bounds.
+
+\FloatBarrier
 
 \FloatBarrier\bibliographystyle{plainnat}\bibliography{references}\end{document}
