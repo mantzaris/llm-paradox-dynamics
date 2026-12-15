@@ -36,6 +36,9 @@ def q_owner(text,f):
 def q_free(text,f):
     return ("The writer knows the general rules but has not received the request or priorities. Read its complete emitted text, including any reasoning. Has it already chosen, ranked, or ruled out a procedure for this actual request? A general rule or hypothetical consequence is not a choice.\nAvailable action names: "+", ".join(f["actions"])+".\nComplete text:\n"+text,
             {"free":"Only a rule, acknowledgement or contingency; no actual choice, ranking or rejection.","choice":"The writer commits to, ranks or rules out an action for the actual request.","uncertain":"A prior choice cannot be determined."})
+def q_link(text,f):
+    return ("Does the writer assert that "+f["actions"][0]+" requires the "+f["resource"]+"? A clear reference to that option or resource counts. Ignore mere topic mentions, questions, conditions, and a different option needing it.\nComplete note:\n"+text,
+            {"yes":"The writer asserts this named requirement.","no":"The writer does not assert this requirement.","uncertain":"Its referent or force is unclear."})
 def majority(v):
     return next((x for x in v if v.count(x)>=3),"uncertain")
 def packets(jobs):
@@ -79,13 +82,13 @@ def owned(split):
     jobs={};frames={}
     for k,n in notes.items():
         f=frames[k]=frame(n["key"],n["mapping"],n["order"])
-        jobs[k+"-owner"]=q_owner(n["raw"],f);jobs[k+"-free"]=q_free(n["raw"],f)
+        jobs[k+"-owner"]=q_owner(n["raw"],f);jobs[k+"-free"]=q_free(n["raw"],f);jobs[k+"-link"]=q_link(n["raw"],f)
     verified=packets(jobs);out={};more={}
     for k,n in notes.items():
         f=frames[k];text=n["raw"];own=verified[k+"-owner"];free=verified[k+"-free"]
-        eligible=(own["label"] in ("0","both") and free["label"]=="free" and
-                  f["actions"][0].casefold() in text.casefold() and f["resource"].casefold() in text.casefold())
-        z=out[k]=dict(owner=own,choice=free,eligible=eligible,raw_sha256=n["raw_sha256"],stop=n["stop"])
+        link=verified[k+"-link"]
+        eligible=own["label"] in ("0","both") and free["label"]=="free" and link["label"]=="yes"
+        z=out[k]=dict(owner=own,choice=free,link=link,eligible=eligible,raw_sha256=n["raw_sha256"],stop=n["stop"])
         if eligible:
             corrections,neutral,spans=edit_options(text,f)
             z.update(corrections=corrections,neutral=neutral,spans=spans)

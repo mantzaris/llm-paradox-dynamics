@@ -2,10 +2,12 @@
 import json
 from .design import ROOT,OUT,SPEC,ARMS,assignments,own_assignments,frame,world,sha
 def source_hashes():
-    paths=list((ROOT/"src/first_decision").glob("*.py"))+list((ROOT/"configs/first_decision").glob("*.json"))+list((ROOT/"prompts/first_decision").glob("*"))
+    paths=list((ROOT/"src/first_decision").glob("*.py"))+list((ROOT/"configs/first_decision").glob("*"))+list((ROOT/"prompts/first_decision").glob("*"))
     paths += [ROOT/p for p in ("scripts/first_decision_run.py","src/paradox_study/core.py","src/revisit/readers.py")]
     return {str(p.relative_to(ROOT)):sha(p.read_bytes()) for p in sorted(paths)}
 def manifest():
+    from .checks import verify_design
+    if verify_design()!=512:raise ValueError("Unexpected held-out decision budget")
     blocks=list(assignments("heldout"));notes=list(own_assignments("heldout"))
     frames={};worlds={}
     for b in blocks:
