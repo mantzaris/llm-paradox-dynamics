@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end": 1797315447.3461046,
+  "peak_device_bytes": 18545115136,
+  "samples": 536,
+  "stage": "fork-heldout-both",
+  "start": 1797315053.283758,
+  "status": "complete"
+}
