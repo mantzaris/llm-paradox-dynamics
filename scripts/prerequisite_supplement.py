@@ -6,6 +6,17 @@ import torch
 from prerequisites.analysis import counts, indicator, tally
 from prerequisites.common import CONFIG, DEVICE, OUT, SPEC, gpu, load, read, write
 
+def choice_changes(pairs):
+    result={}
+    for j,arm in ((1,"corrected"),(2,"fresh")):
+        observed=[r for r in pairs if "unresolved" not in (r["quality"][0],r["quality"][j])]
+        changed=[r for r in observed if r["actions"][0]!=r["actions"][j]]
+        result[arm]=dict(n=len(pairs),observed=indicator(observed,lambda _:True),changed=indicator(changed,lambda _:True),
+            structures=sorted({r["structure"] for r in changed}),
+            improvements=indicator(observed,lambda r:r["quality"][0]!="best" and r["quality"][j]=="best"),
+            losses=indicator(observed,lambda r:r["quality"][0]=="best" and r["quality"][j]!="best"),
+            changes=[dict(episode=r["episode"],draw=r["draw"],from_action=r["actions"][0],to_action=r["actions"][j]) for r in changed])
+    return result
 def summarize(split,study):
     parents=study["parents"]
     follow=[r for r in study["forward"] if not r["anchor"]]
@@ -92,7 +103,7 @@ def summarize(split,study):
         if w.get("canonical_dependency"):by_grammar["literal_single"].add(parent)
     paths["strict_referents"]=dict(parents=sorted(strict),structures=sorted({lookup[p]["task"]["structure"] for p in strict}),
         literal_adjacent=sorted(by_grammar["literal_adjacent"]),literal_single=sorted(by_grammar["literal_single"]))
-    out=dict(follow=f,models=models,structures=by_structure,evidence_paths=paths)
+    out=dict(follow=f,models=models,structures=by_structure,evidence_paths=paths,paired_choices=choice_changes(study["branching"]["pairs"]))
     if held:
         acts=read("outcomes-"+split+".json.gz")["actions"]
         out["actions_by_model"]={m:counts([p for p in cohort if lookup[p]["model"]==m],lambda p:acts[p]["quality"],cls) for m in SPEC["models"]}
@@ -110,6 +121,7 @@ def heldout_casebook():
     from prerequisites.common import records
     lookup={r["id"]:r for r in records("heldout")};out=read("outcomes-heldout.json.gz")
     primary=read("replay-heldout.json.gz");purpose=read("purpose-audit.json.gz");extra=read("purpose-replay.json.gz")
+    fidelity=read("fidelity-replay.json.gz") if (OUT/"fidelity-replay.json.gz").is_file() else None
     named=read("endpoint-audit.json.gz")["splits"]["heldout"];sides=read("explicit-heldout.json.gz")
     book={}
     def original(r):
@@ -127,9 +139,26 @@ def heldout_casebook():
             chronology=dict(first_action=out["actions"][r["id"]]["witness"],move=ev["event"]["move"]),
             registered_forward=out["relations"][ep],named_forward=named["original"][ep],primary_cut=primary["cuts"].get(ep),
             primary_ineligible=primary["ineligible"].get(ep),primary_answers=arms,operation_check=purpose["rows"][ep],
-            later=purpose["rows"].get(relocation),later_edit=extra["proposals"].get(ep),later_cut=extra["cuts"].get(ep),
+            later=purpose["rows"].get(relocation),later_candidates=[w for w in purpose["rows"].values() if w.get("original")==ep],
+            later_edit=extra["proposals"].get(ep),later_cut=extra["cuts"].get(ep),
             later_status=extra["status"].get(ep),later_answers=more,
             later_explanation_evidence={k:v for k,v in extra["evidence"].items() if v["answer"] in more})
+        if fidelity:
+            book[ep]["fidelity"]=dict(status=fidelity["status"][ep],proposal=fidelity["proposals"].get(ep),cut=fidelity["cuts"].get(ep),
+                answers={k:a for k,a in fidelity["answers"].items() if a["episode"]==ep})
+    if fidelity:
+        from prerequisites.analysis import branch_metrics
+        answers=fidelity["answers"];base=dict(answers=answers,cuts=fidelity["cuts"],actions={k:a["action"] for k,a in answers.items()},
+            ineligible={k:v for k,v in fidelity["status"].items() if k not in fidelity["cuts"]})
+        tables={name:branch_metrics(dict(base,relations={k:dict(final=a[field]) for k,a in answers.items()}),out["episodes"],lookup)
+                for name,field in (("registered","registered_reason"),("named","named_reason"))}
+        tables["reused_controls"]=indicator(answers,lambda k:answers[k]["source_group"]=="answers")
+        tables["paired_choices"]=choice_changes(tables["registered"]["pairs"])
+        approved={ep for ep,p in fidelity["proposals"].items() if p["votes"][0].count("pure")>=3 and p["votes"][1].count("repaired")>=3}
+        tables["edit_review"]=dict(approved=sorted(approved),n=indicator(approved,lambda _:True),
+            pairs=choice_changes([row for row in tables["registered"]["pairs"] if row["episode"] in approved]))
+        tables["device"]=str(DEVICE)
+        write("fidelity-summary.json",tables)
     write("heldout-casebook.json.gz",book)
 def main():
     lock=Path(os.environ["STUDY_SCRATCH_ROOT"])/"research-gpu.lock"

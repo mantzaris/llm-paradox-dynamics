@@ -1,0 +1,6 @@
+{
+  "code_sha256": "d1e4b3c23a4e4b5c04d26e129f7dd64dd0b0f50597f832d87c913b5a2305dca5",
+  "original": "93369788bc25d8f898cc4f966cce394a48220e8d",
+  "defect": "The first modifier scan copied the thinking flag from each parent. Earlier Qwen originals used thinking mode, whereas their final replay answers were explicitly generated with thinking disabled. The segmenter classified every word of those Qwen continuations as reasoning, leaving zero scanned final sentences despite nonempty answers.",
+  "correction": "Retain the first scan, its calibration and all ballots. Restore the native model and thinking flag from every actual replay record and check that the text and generation mode match. Reapply the published grammar, questions, cutoffs, task oracle and applicability rules unchanged. Assert that every nonempty final now contributes units and original intervals are unchanged. Publish old and corrected sentence counts and all new ballots."
+}
