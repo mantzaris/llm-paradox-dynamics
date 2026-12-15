@@ -154,6 +154,13 @@ def verify(repo=None,archive=None,prior=None):
     splits={s:split_checks(s,m) for s in ("archive","pilot","heldout")}
     plan=field("endpoint-audit-plan.json")
     require(sha((ROOT/"scripts/prerequisite_explicit_audit.py").read_bytes())==plan["code_sha256"],"Supplementary explanation rubric changed")
+    supplement_gate=field("endpoint-audit-gate.json")
+    require(sha((DATA/"endpoint-audit-plan.json").read_bytes())==supplement_gate["sha256"],"Supplementary plan digest")
+    if repo:
+        version=supplement_gate["commit"]
+        require(subprocess.check_output(["git","show",version+":results/prerequisites/endpoint-audit-plan.json"],cwd=repo)==(DATA/"endpoint-audit-plan.json").read_bytes(),"Published supplementary plan")
+        require(sha(subprocess.check_output(["git","show",version+":scripts/prerequisite_explicit_audit.py"],cwd=repo))==plan["code_sha256"],"Published supplemental scorer")
+        subprocess.run(["git","merge-base","--is-ancestor",field("gate.json")["commit"],version],cwd=repo,check=True)
     require(field("endpoint-audit-calibration.json.gz")["passed"],"Supplemental clause calibration")
     audit=field("endpoint-audit.json.gz")["splits"]
     for s,(rr,rev,aud,rep) in splits.items():
