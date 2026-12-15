@@ -48,10 +48,19 @@ def registration(repo):
         require(t["prompt_sha256"]==sha(t["prompt"].encode()),"Task digest")
         for c in t["conditions"]:
             require(all(f in t["prompt"] for part in c["facts"] for f in part),"Task fact quotation")
+        require(t["prompt"].splitlines()[-1]==m["protocol"]["question"],"Decision question changed")
+        for key in ("need","preferred"):
+            target={k:t[k] for k in ("structure","need","available","preferred")};target[key]=not target[key]
+            twin=next(q for q in m["tasks"].values() if all(q[k]==v for k,v in target.items()))
+            require(sum(x!=y for x,y in zip(t["prompt"].splitlines(),twin["prompt"].splitlines(),strict=True))==1,"More than one crossed fact changed")
+    seeds={}
     for r in m["schedule"]:
         t=m["tasks"][r["prompt_sha256"]]
+        seeds.setdefault((t["structure"],t["preferred"],r["model"],r["rep"]),[]).append(r["seed"])
         other=next(q for q in m["tasks"].values() if (q["structure"],q["need"],q["preferred"],q["available"])==(t["structure"],t["need"],t["preferred"],not t["available"]))
         require(sum(a!=b for a,b in zip(t["prompt"].splitlines(),other["prompt"].splitlines(),strict=True))==1,"Availability twin changes more than one line")
+    require(all(len(x)==4 and len(set(x))==1 for x in seeds.values()),"Four-world seed matching")
+    require(all(v[0]!=seeds[(s,p,model,1-rep)][0] for (s,p,model,rep),v in seeds.items()),"New target seed missing")
     return m
 def split_checks(s,m):
     rr=load_targets(s)

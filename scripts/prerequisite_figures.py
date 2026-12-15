@@ -244,12 +244,13 @@ def archived_binding():
 def main():
     p=argparse.ArgumentParser();p.add_argument("--design",action="store_true");args=p.parse_args()
     files={"dependency-map":dependencies(),"archived-locations":locating_van()}
+    if (D/"outcomes-archive.json.gz").is_file():
+        archive_inputs=archived_binding()
+        if archive_inputs:files["archive-binding"]=archive_inputs
     if not args.design:
         d=read("summary.json");cases=read("selected-cases.json.gz")
         files["method-yield"]=yields(d);files["four-worlds"]=factorial(d);files["paired-outcomes"]=paired(d)
         files["scenario-pair"]=scenario_pair(cases.get("new-mistake",cases["development-anchor"]))
-        archive_inputs=archived_binding()
-        if archive_inputs:files["archive-binding"]=archive_inputs
         for key,title,sub in (("development-anchor","The dispatch mistake that motivated the search","Development example. This response earns no new discovery credit."),
                 ("new-mistake","A newly identified transfer of a prerequisite","The original task, the writer's words, and matched outcomes use the same registered event."),
                 ("false-alarm","Why this detector lead failed verification","The scorer evaluated the original speaker's claim before seeing the matched response."),

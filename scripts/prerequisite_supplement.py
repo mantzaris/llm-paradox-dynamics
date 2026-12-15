@@ -81,6 +81,14 @@ def summarize(split,study):
     if held:
         acts=read("outcomes-"+split+".json.gz")["actions"]
         out["actions_by_model"]={m:counts([p for p in cohort if lookup[p]["model"]==m],lambda p:acts[p]["quality"],cls) for m in SPEC["models"]}
+        ex=read("explicit-"+split+".json.gz");errors={}
+        for model in SPEC["models"]:
+            for kind,sign,feasible in (("rejected_feasible","blocked",True),("admitted_blocked","feasible",False)):
+                ids=[p for p in cohort if lookup[p]["model"]==model and lookup[p]["task"]["feasible"][0]==feasible and ex[p]["judgments"][0]["label"]==sign]
+                ranked=[p for p in ids if lookup[p]["task"]["preferred"]]
+                errors[model+"-"+kind]=dict(n=len(ids),focal_preferred=len(ranked),actions=counts(ids,lambda p:acts[p]["quality"],cls),
+                        actions_when_preferred=counts(ranked,lambda p:acts[p]["quality"],cls),verified_any=indicator(ids,lambda p:p in evidence),ids=ids)
+        out["explicit_errors"]=errors
     return out
 def main():
     lock=Path(os.environ["STUDY_SCRATCH_ROOT"])/"research-gpu.lock"

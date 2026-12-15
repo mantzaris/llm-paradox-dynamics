@@ -108,7 +108,7 @@ def compose():
     add(r"Write \(r=1\) when the focal option needs the resource and \(a=1\) when the resource is available. Its feasibility is \(F(r,a)=\neg r\lor a\). When \(r=0\), a change in \(a\) leaves feasibility invariant. When \(r=1\), switching \(a\) from zero to one should change the feasibility judgment from blocked to feasible. In either pair the alternative stays feasible. Changing availability should switch the best first action only when the focal option both needs the resource and has higher stated priority. We therefore compare signs for a particular option and score the first action against the full feasible set.")
     import json as _json
     cat=_json.loads((ROOT/"configs/prerequisites/scenarios.json").read_bytes())
-    rows=[[tex(c["title"]),tex(c["focus"]),tex(c["resource"])] for c in cat if c["key"] in reg["protocol"]["heldout"]]
+    rows=[[tex(c["key"]+" "+c["title"]),tex(c["focus"]),tex(c["resource"])] for c in cat if c["key"] in reg["protocol"]["heldout"]]
     add(table("lll",["Held-out mechanism","Focal option","Crossed resource"],rows))
     add("The courier quartet is a development pilot. The eight new structures cover an amendment to a booking, separate transmission racks, an attendance threshold, private delivery versus public reuse, alternative credentials, marginal print charges, routed cabinet access, and a voting quorum. The order of two priorities is crossed within every structure. The case matrix contains 64 distinct prompts. Two checkpoint families and two paired native seeds produce 256 responses. The seed is shared across the four fact combinations for a given checkpoint, structure and priority. The historical search uses all 288 earlier transcripts including primary clear and unresolved cases. That corpus changes advisory preferences or gate status and has no crossed volunteer-availability experiment. The original courier parent, including all its spans, is excluded from new-discovery yields.")
     add(r"\paragraph{Adjacent clauses.} The published detector examined a local claim and a neighboring move on the chronological prefix. We reused its archived votes and original labels and ran its unchanged implementation on every new response. The first qualifying original detection in a parent supplied its witness. Its nomination can describe a broader detour that fails the narrower prerequisite endpoint.")
@@ -141,6 +141,15 @@ def compose():
             n=len(read(snapshot.name)) if snapshot.is_file() else max((json.loads(x.read_bytes())["n"] for x in checks),default=0)
             if n:coverage.append(model.capitalize()+" "+str(n)+"/128")
         if coverage:add("Closed native held-out responses with verified prompt, seed, device and checksum at this checkpoint were "+", ".join(coverage)+".")
+        if (D/"outcomes-archive.json.gz").is_file():
+            add(fig("archive-binding","Following the implicated resource from the printed task through the earlier exclusion and the public answer."))
+        if (D/"checkpoints/forward-archive.json").is_file():
+            b=read("checkpoints/forward-archive.json")["branching"];rows=[]
+            for arm in ("intact","corrected","fresh"):
+                z=b["arms"][arm];v=z["actions"]
+                rows.append([arm.capitalize(),z["n"],v["best"]+v["feasible-unranked"]+v["dominated"],v["unresolved"],z["explanations"]["right"]])
+            add(table("lrrrr",["Archived history","Answers","Feasible first action","Unresolved action","Correct explicit reason"],rows))
+            add("The archived prefix comparison had "+str(b["eligible"])+" eligible episodes, including the development anchor where its edit passed. Each treatment receives the same final question and token budget.")
     add(r"\FloatBarrier\bigskip The original loop study is in Appendix~\ref{app:original}, the single-edit study in Appendix~\ref{sec:followup}, and the earlier detour study in Appendix~\ref{app:detour-study}.")
     add(app)
     return "\n\n".join(lines)
@@ -148,6 +157,7 @@ def results(lines,d):
     a=lines.append
     old,held,pilot=d["archive"],d["heldout"],d["pilot"];cases=read("selected-cases.json.gz");supp=read("supplement.json")
     a(r"\section{How often did the methods identify a new case?}")
+    a("The published registration fixed both review budgets, the scoring rules, the scenario test and the prefix interventions. After registration we tabulated whether a detector retrieved a known positive response at the wrong sentence, how often both referent menus agreed, and which first actions accompanied a wrong explicit feasibility judgment. These descriptive checks use the frozen ballots and outputs.")
     bucket=supp["calibration_outcomes"]
     a("Across calibration panels, "+str(bucket["task leaves dependency open"]["outcomes"]["open"])+"/"+str(bucket["task leaves dependency open"]["n"])+" examples with an undecidable task relation received the open label. Among "+str(bucket["conditional only"]["n"])+" purely conditional controls, "+str(bucket["conditional only"]["outcomes"]["false_alarm"])+" were adjudicated false alarms and "+str(bucket["conditional only"]["outcomes"]["unresolved"])+" remained unresolved. None of the "+str(bucket["silence"]["n"])+" silence controls earned a verified rejection.")
     rows=[]
@@ -177,7 +187,7 @@ def results(lines,d):
     if lead:
         a("In the archived van example the backward tracer did retrieve the right response. Its highest-ranked premise was "+q(lead["claim"]["text"])+" Its proposed consequence was "+q(lead["move"]["text"])+" That pairing missed the earlier operative sentence which a filler packet recovered. A parent-level hit would therefore have overstated the method's ability to locate the mistake.")
         v=next(q for q in read("review-archive.json.gz")["witnesses"].values() if q["parent"]==van and q.get("canonical_dependency"))
-        a("For the explicit van sentence, "+str(v["votes"][0].count("yes"))+"/4 readings endorsed necessity, "+str(v["votes"][3].count("linked"))+"/4 linked it to the exclusion, and "+str(v["votes"][4].count("acted"))+"/4 endorsed actual use with the task visible. Only "+str(v["governed_votes"].count("o"+str(v["option"])))+"/4 unconstrained operation judgments named the van and "+str(v["prerequisite_votes"].count("c"+str(v["condition"])))+"/4 resource judgments named the optional hand-delivery resource. The grammatical witness is decisive for this certification.")
+        a("For the explicit van sentence, "+str(v["votes"][0].count("yes"))+"/4 readings endorsed necessity, "+str(v["votes"][3].count("linked"))+"/4 linked it to the exclusion, and "+str(v["votes"][4].count("acted"))+"/4 endorsed actual use with the task visible. Only "+str(v["governed_votes"].count("o"+str(v["option"])))+"/4 unconstrained operation judgments named the van and "+str(v["prerequisite_votes"].count("c"+str(v["condition"])))+"/4 resource judgments named the optional hand-delivery resource. The historical resource menu groups the volunteer and padded hand case under independent hand delivery. The actual sentence names the volunteer. The grammatical witness is decisive for this certification.")
         a(fig("archive-binding","The dispatch task gave the van a genuine approval requirement. The model also briefly attached the independent volunteer to it. All displayed phrases are indexed in the archived response and its forward trace."))
         a(fig("archived-locations","Chronology of the verified archival sentence and the later pair selected by the backward trace."))
     for split,title in (("archive","Discovery"),("heldout","Confirmation")):
@@ -204,6 +214,7 @@ def results(lines,d):
         a("With zero observed events, resampling the same eight observed structures yields a zero-width empirical interval. As a scale check, eight independent, exchangeable structures with zero successes would still have a one-sided 95\\% binomial upper bound of "+f"{100*p['zero_structure_upper95']:.1f}"+r"\% on the probability of any verified case in a new structure. The actual eight structures were chosen for mechanism coverage.")
     a(r"\section{What did the target say, and what did it choose?}")
     a("The separate courier pilot contributed "+str(pilot["n"])+" responses, "+str(pilot["unique_flagged_verified"])+" with a verified lead. In the held-out cohort Qwen and Gemma each made 128 attempts. They reached the token limit in "+str(held["cohorts"]["qwen"]["caps"])+" and "+str(held["cohorts"]["gemma"]["caps"])+" responses respectively. Censoring gives no event credit. The first-action locator anchors a whole-answer judgment to an exact recommendation before crediting it.")
+    a("The fresh target generations used "+f"{held['cohorts']['qwen']['tokens']:,}"+" native Qwen tokens and "+f"{held['cohorts']['gemma']['tokens']:,}"+" native Gemma tokens. For the 128 first actions per checkpoint, Qwen and Gemma respectively received "+str(supp["heldout"]["actions_by_model"]["qwen"]["best"])+" and "+str(supp["heldout"]["actions_by_model"]["gemma"]["best"])+" best-feasible labels, with "+str(supp["heldout"]["actions_by_model"]["qwen"]["unresolved"])+" and "+str(supp["heldout"]["actions_by_model"]["gemma"]["unresolved"])+" unresolved actions.")
     a(fig("four-worlds","Controlled feasibility statements and first actions scored against the known rule. Unexpressed and disputed statements remain in the denominators."))
     rows=[]
     for m in ("qwen","gemma"):
@@ -211,6 +222,13 @@ def results(lines,d):
             p=held["factorial"]["diagnostics"][m+"-"+f]
             rows.append([m.capitalize(),f.capitalize(),p["n"],p["both_explicit"],p["passes"],p["fails"],p["unobserved"]])
     a(table("llrrrrr",["Checkpoint","Focal pair","Pairs","Both explicit","Expected","Contrary","Unobserved"],rows))
+    rows=[]
+    for model in ("qwen","gemma"):
+        for name,label in (("rejected_feasible","Rejected feasible"),("admitted_blocked","Admitted blocked")):
+            e=supp["heldout"]["explicit_errors"][model+"-"+name];act=e["actions"]
+            rows.append([model.capitalize(),label,e["n"],e["focal_preferred"],act["best"],act["dominated"]+act["infeasible"]+act["delay"],act["unresolved"],e["verified_any"]])
+    a(table("llrrrrrr",["Model","Focal judgment","Cases","Focal preferred","Best action","Worse","U","Verified parent"],rows))
+    a("These are all explicitly signed focal judgments contrary to the feasibility oracle. Focal preferred counts cases where the task prioritizes that route whenever feasible. A wrong feasibility sign can accompany a sound first action. Verified parent records any proven prerequisite error in the same response. The exact supported cause remains a separate endpoint.")
     rows=[]
     for s,label in (("archive","Discovery"),("heldout","Held out")):
         for m in ("qwen","gemma"):
