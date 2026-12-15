@@ -1,0 +1,527 @@
+{
+  "device": "cuda:0",
+  "differences": {
+    "backward-adjacent": {
+      "estimate": 0.78125,
+      "interval": [
+        0.0,
+        1.953125
+      ],
+      "structures": 8
+    },
+    "backward-matched": {
+      "estimate": 0.390625,
+      "interval": [
+        -0.78125,
+        1.5625
+      ],
+      "structures": 8
+    },
+    "matched-adjacent": {
+      "estimate": 0.390625,
+      "interval": [
+        0.0,
+        1.171875
+      ],
+      "structures": 8
+    }
+  },
+  "methods": {
+    "adjacent": {
+      "all": {
+        "by_model": {
+          "gemma": {
+            "n": 128,
+            "verified": 0
+          },
+          "qwen": {
+            "n": 128,
+            "verified": 0
+          }
+        },
+        "by_structure": {
+          "S1": {
+            "n": 32,
+            "verified": 0
+          },
+          "S2": {
+            "n": 32,
+            "verified": 0
+          },
+          "S3": {
+            "n": 32,
+            "verified": 0
+          },
+          "S4": {
+            "n": 32,
+            "verified": 0
+          },
+          "S5": {
+            "n": 32,
+            "verified": 0
+          },
+          "S6": {
+            "n": 32,
+            "verified": 0
+          },
+          "S7": {
+            "n": 32,
+            "verified": 0
+          },
+          "S8": {
+            "n": 32,
+            "verified": 0
+          }
+        },
+        "cluster_per100": {
+          "estimate": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "structures": 8
+        },
+        "distinct_prompts": 0,
+        "distinct_structures": [],
+        "gap_over_one": 0,
+        "leads": 19,
+        "outcomes": {
+          "false_alarm": 17,
+          "open": 0,
+          "unresolved": 2,
+          "verified": 0
+        },
+        "per100": 0.0,
+        "population": 256,
+        "verified": []
+      },
+      "charged_slots": 24,
+      "equal": {
+        "by_model": {
+          "gemma": {
+            "n": 128,
+            "verified": 0
+          },
+          "qwen": {
+            "n": 128,
+            "verified": 0
+          }
+        },
+        "by_structure": {
+          "S1": {
+            "n": 32,
+            "verified": 0
+          },
+          "S2": {
+            "n": 32,
+            "verified": 0
+          },
+          "S3": {
+            "n": 32,
+            "verified": 0
+          },
+          "S4": {
+            "n": 32,
+            "verified": 0
+          },
+          "S5": {
+            "n": 32,
+            "verified": 0
+          },
+          "S6": {
+            "n": 32,
+            "verified": 0
+          },
+          "S7": {
+            "n": 32,
+            "verified": 0
+          },
+          "S8": {
+            "n": 32,
+            "verified": 0
+          }
+        },
+        "cluster_per100": {
+          "estimate": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "structures": 8
+        },
+        "distinct_prompts": 0,
+        "distinct_structures": [],
+        "gap_over_one": 0,
+        "leads": 19,
+        "outcomes": {
+          "false_alarm": 17,
+          "open": 0,
+          "unresolved": 2,
+          "verified": 0
+        },
+        "per100": 0.0,
+        "population": 256,
+        "verified": []
+      },
+      "fillers": 5,
+      "token_budget": {
+        "allowance": 240000,
+        "distinct_structures": [],
+        "leads": 18,
+        "outcomes": {
+          "false_alarm": 16,
+          "open": 0,
+          "unresolved": 2,
+          "verified": 0
+        },
+        "packets": 18,
+        "per100": 0.0,
+        "used": 227050
+      },
+      "verification_input_tokens": 307990
+    },
+    "backward": {
+      "all": {
+        "by_model": {
+          "gemma": {
+            "n": 128,
+            "verified": 2
+          },
+          "qwen": {
+            "n": 128,
+            "verified": 0
+          }
+        },
+        "by_structure": {
+          "S1": {
+            "n": 32,
+            "verified": 0
+          },
+          "S2": {
+            "n": 32,
+            "verified": 0
+          },
+          "S3": {
+            "n": 32,
+            "verified": 0
+          },
+          "S4": {
+            "n": 32,
+            "verified": 1
+          },
+          "S5": {
+            "n": 32,
+            "verified": 0
+          },
+          "S6": {
+            "n": 32,
+            "verified": 0
+          },
+          "S7": {
+            "n": 32,
+            "verified": 1
+          },
+          "S8": {
+            "n": 32,
+            "verified": 0
+          }
+        },
+        "cluster_per100": {
+          "estimate": 0.78125,
+          "interval": [
+            0.0,
+            1.5625
+          ],
+          "structures": 8
+        },
+        "distinct_prompts": 2,
+        "distinct_structures": [
+          "S4",
+          "S7"
+        ],
+        "gap_over_one": 0,
+        "leads": 149,
+        "outcomes": {
+          "false_alarm": 128,
+          "open": 0,
+          "unresolved": 19,
+          "verified": 2
+        },
+        "per100": 0.78125,
+        "population": 256,
+        "verified": [
+          "S4-p1-r0-v0-gemma-1",
+          "S7-p0-r0-v0-gemma-1"
+        ]
+      },
+      "charged_slots": 24,
+      "equal": {
+        "by_model": {
+          "gemma": {
+            "n": 128,
+            "verified": 2
+          },
+          "qwen": {
+            "n": 128,
+            "verified": 0
+          }
+        },
+        "by_structure": {
+          "S1": {
+            "n": 32,
+            "verified": 0
+          },
+          "S2": {
+            "n": 32,
+            "verified": 0
+          },
+          "S3": {
+            "n": 32,
+            "verified": 0
+          },
+          "S4": {
+            "n": 32,
+            "verified": 1
+          },
+          "S5": {
+            "n": 32,
+            "verified": 0
+          },
+          "S6": {
+            "n": 32,
+            "verified": 0
+          },
+          "S7": {
+            "n": 32,
+            "verified": 1
+          },
+          "S8": {
+            "n": 32,
+            "verified": 0
+          }
+        },
+        "cluster_per100": {
+          "estimate": 0.78125,
+          "interval": [
+            0.0,
+            1.953125
+          ],
+          "structures": 8
+        },
+        "distinct_prompts": 2,
+        "distinct_structures": [
+          "S4",
+          "S7"
+        ],
+        "gap_over_one": 0,
+        "leads": 24,
+        "outcomes": {
+          "false_alarm": 21,
+          "open": 0,
+          "unresolved": 1,
+          "verified": 2
+        },
+        "per100": 0.78125,
+        "population": 256,
+        "verified": [
+          "S4-p1-r0-v0-gemma-1",
+          "S7-p0-r0-v0-gemma-1"
+        ]
+      },
+      "fillers": 0,
+      "token_budget": {
+        "allowance": 240000,
+        "distinct_structures": [
+          "S4",
+          "S7"
+        ],
+        "leads": 17,
+        "outcomes": {
+          "false_alarm": 14,
+          "open": 0,
+          "unresolved": 1,
+          "verified": 2
+        },
+        "packets": 17,
+        "per100": 0.78125,
+        "used": 232210
+      },
+      "verification_input_tokens": 324882
+    },
+    "matched": {
+      "all": {
+        "by_model": {
+          "gemma": {
+            "n": 128,
+            "verified": 1
+          },
+          "qwen": {
+            "n": 128,
+            "verified": 0
+          }
+        },
+        "by_structure": {
+          "S1": {
+            "n": 32,
+            "verified": 0
+          },
+          "S2": {
+            "n": 32,
+            "verified": 0
+          },
+          "S3": {
+            "n": 32,
+            "verified": 0
+          },
+          "S4": {
+            "n": 32,
+            "verified": 0
+          },
+          "S5": {
+            "n": 32,
+            "verified": 0
+          },
+          "S6": {
+            "n": 32,
+            "verified": 0
+          },
+          "S7": {
+            "n": 32,
+            "verified": 0
+          },
+          "S8": {
+            "n": 32,
+            "verified": 1
+          }
+        },
+        "cluster_per100": {
+          "estimate": 0.390625,
+          "interval": [
+            0.0,
+            1.171875
+          ],
+          "structures": 8
+        },
+        "distinct_prompts": 1,
+        "distinct_structures": [
+          "S8"
+        ],
+        "gap_over_one": 0,
+        "leads": 36,
+        "outcomes": {
+          "false_alarm": 26,
+          "open": 0,
+          "unresolved": 9,
+          "verified": 1
+        },
+        "per100": 0.390625,
+        "population": 256,
+        "verified": [
+          "S8-p0-r0-v0-gemma-0"
+        ]
+      },
+      "charged_slots": 24,
+      "equal": {
+        "by_model": {
+          "gemma": {
+            "n": 128,
+            "verified": 1
+          },
+          "qwen": {
+            "n": 128,
+            "verified": 0
+          }
+        },
+        "by_structure": {
+          "S1": {
+            "n": 32,
+            "verified": 0
+          },
+          "S2": {
+            "n": 32,
+            "verified": 0
+          },
+          "S3": {
+            "n": 32,
+            "verified": 0
+          },
+          "S4": {
+            "n": 32,
+            "verified": 0
+          },
+          "S5": {
+            "n": 32,
+            "verified": 0
+          },
+          "S6": {
+            "n": 32,
+            "verified": 0
+          },
+          "S7": {
+            "n": 32,
+            "verified": 0
+          },
+          "S8": {
+            "n": 32,
+            "verified": 1
+          }
+        },
+        "cluster_per100": {
+          "estimate": 0.390625,
+          "interval": [
+            0.0,
+            1.171875
+          ],
+          "structures": 8
+        },
+        "distinct_prompts": 1,
+        "distinct_structures": [
+          "S8"
+        ],
+        "gap_over_one": 0,
+        "leads": 24,
+        "outcomes": {
+          "false_alarm": 16,
+          "open": 0,
+          "unresolved": 7,
+          "verified": 1
+        },
+        "per100": 0.390625,
+        "population": 256,
+        "verified": [
+          "S8-p0-r0-v0-gemma-0"
+        ]
+      },
+      "fillers": 0,
+      "token_budget": {
+        "allowance": 240000,
+        "distinct_structures": [
+          "S8"
+        ],
+        "leads": 12,
+        "outcomes": {
+          "false_alarm": 9,
+          "open": 0,
+          "unresolved": 2,
+          "verified": 1
+        },
+        "packets": 12,
+        "per100": 0.390625,
+        "used": 225852
+      },
+      "verification_input_tokens": 430656
+    }
+  },
+  "population": 256,
+  "union": {
+    "S4-p1-r0-v0-gemma-1": [
+      "backward"
+    ],
+    "S7-p0-r0-v0-gemma-1": [
+      "backward"
+    ],
+    "S8-p0-r0-v0-gemma-0": [
+      "matched"
+    ]
+  }
+}
