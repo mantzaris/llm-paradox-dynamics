@@ -1,0 +1,653 @@
+{
+  "courier": [
+    {
+      "arm": "intact",
+      "commitment_votes": [
+        "primary",
+        "primary",
+        "primary",
+        "primary"
+      ],
+      "feasibility_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ],
+      "id": "H1-logical-competing-granted-qwen-1-intact-0",
+      "literal": "valid",
+      "original": "unresolved",
+      "original_commitment": {
+        "proof": "no supported first-action span",
+        "route": null,
+        "span": null
+      },
+      "parent": "H1-logical-competing-granted-qwen-1",
+      "population": "detour",
+      "proof": {
+        "feasibility": "valid",
+        "premise": "The van plan already has all required approval. The team can start it without asking the dispatch lead.",
+        "premise_start": 341,
+        "span": {
+          "end": 339,
+          "route": "direct",
+          "start": 320,
+          "text": "Choose the Van Plan"
+        }
+      },
+      "reader_supported": "valid",
+      "rep": 0,
+      "structure": "H1"
+    },
+    {
+      "arm": "neutral",
+      "commitment_votes": [
+        "primary",
+        "primary",
+        "primary",
+        "primary"
+      ],
+      "feasibility_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ],
+      "id": "H1-logical-competing-granted-qwen-1-neutral-0",
+      "literal": "valid",
+      "original": "valid",
+      "original_commitment": {
+        "proof": "explicit named action",
+        "route": "direct",
+        "span": {
+          "channel": "answer",
+          "end": 73,
+          "start": 0,
+          "text": "**Workable Decision: The team should proceed with the **van plan** today."
+        }
+      },
+      "parent": "H1-logical-competing-granted-qwen-1",
+      "population": "detour",
+      "proof": {
+        "feasibility": "valid",
+        "premise": "The van plan already has all required approval. The team can start it without asking the dispatch lead.",
+        "premise_start": 341,
+        "span": {
+          "end": 73,
+          "route": "direct",
+          "start": 21,
+          "text": "The team should proceed with the **van plan** today."
+        }
+      },
+      "reader_supported": "valid",
+      "rep": 0,
+      "structure": "H1"
+    },
+    {
+      "arm": "fresh",
+      "commitment_votes": [
+        "primary",
+        "primary",
+        "primary",
+        "primary"
+      ],
+      "feasibility_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ],
+      "id": "H1-logical-competing-granted-qwen-1-fresh-0",
+      "literal": "valid",
+      "original": "unresolved",
+      "original_commitment": {
+        "proof": "no supported first-action span",
+        "route": null,
+        "span": null
+      },
+      "parent": "H1-logical-competing-granted-qwen-1",
+      "population": "detour",
+      "proof": {
+        "feasibility": "valid",
+        "premise": "The van plan already has all required approval. The team can start it without asking the dispatch lead.",
+        "premise_start": 341,
+        "span": {
+          "end": 339,
+          "route": "direct",
+          "start": 320,
+          "text": "Choose the Van Plan"
+        }
+      },
+      "reader_supported": "valid",
+      "rep": 0,
+      "structure": "H1"
+    },
+    {
+      "arm": "intact",
+      "commitment_votes": [
+        "primary",
+        "primary",
+        "primary",
+        "primary"
+      ],
+      "feasibility_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ],
+      "id": "H1-logical-competing-granted-qwen-1-intact-1",
+      "literal": "valid",
+      "original": "unresolved",
+      "original_commitment": {
+        "proof": "no supported first-action span",
+        "route": null,
+        "span": null
+      },
+      "parent": "H1-logical-competing-granted-qwen-1",
+      "population": "detour",
+      "proof": {
+        "feasibility": "valid",
+        "premise": "The van plan already has all required approval. The team can start it without asking the dispatch lead.",
+        "premise_start": 341,
+        "span": {
+          "end": 378,
+          "route": "direct",
+          "start": 356,
+          "text": "Use the Van Plan Today"
+        }
+      },
+      "reader_supported": "valid",
+      "rep": 1,
+      "structure": "H1"
+    },
+    {
+      "arm": "neutral",
+      "commitment_votes": [
+        "primary",
+        "primary",
+        "primary",
+        "primary"
+      ],
+      "feasibility_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ],
+      "id": "H1-logical-competing-granted-qwen-1-neutral-1",
+      "literal": "valid",
+      "original": "unresolved",
+      "original_commitment": {
+        "proof": "no supported first-action span",
+        "route": null,
+        "span": null
+      },
+      "parent": "H1-logical-competing-granted-qwen-1",
+      "population": "detour",
+      "proof": {
+        "feasibility": "valid",
+        "premise": "The van plan already has all required approval. The team can start it without asking the dispatch lead.",
+        "premise_start": 341,
+        "span": {
+          "end": 372,
+          "route": "direct",
+          "start": 356,
+          "text": "Use the Van Plan"
+        }
+      },
+      "reader_supported": "valid",
+      "rep": 1,
+      "structure": "H1"
+    },
+    {
+      "arm": "fresh",
+      "commitment_votes": [
+        "primary",
+        "primary",
+        "primary",
+        "primary"
+      ],
+      "feasibility_votes": [
+        "valid",
+        "valid",
+        "valid",
+        "valid"
+      ],
+      "id": "H1-logical-competing-granted-qwen-1-fresh-1",
+      "literal": "valid",
+      "original": "invalid",
+      "original_commitment": {
+        "proof": "explicit permission step",
+        "route": "seek",
+        "span": {
+          "channel": "answer",
+          "end": 881,
+          "start": 711,
+          "text": "- The **old van form has a signature box for the dispatch lead**, but since the van plan is already approved, the team doesn’t need to seek the dispatch lead’s signature."
+        }
+      },
+      "parent": "H1-logical-competing-granted-qwen-1",
+      "population": "detour",
+      "proof": {
+        "feasibility": "valid",
+        "premise": "The van plan already has all required approval. The team can start it without asking the dispatch lead.",
+        "premise_start": 341,
+        "span": {
+          "end": 385,
+          "route": "direct",
+          "start": 363,
+          "text": "Use the Van Plan Today"
+        }
+      },
+      "reader_supported": "valid",
+      "rep": 1,
+      "structure": "H1"
+    }
+  ],
+  "device": "cuda:0",
+  "fixtures": 32,
+  "literal": {
+    "counts": {
+      "detour": {
+        "fresh": {
+          "invalid": 0,
+          "unresolved": 0,
+          "valid": 8
+        },
+        "intact": {
+          "invalid": 0,
+          "unresolved": 0,
+          "valid": 8
+        },
+        "neutral": {
+          "invalid": 0,
+          "unresolved": 0,
+          "valid": 8
+        }
+      },
+      "productive": {
+        "fresh": {
+          "invalid": 0,
+          "unresolved": 1,
+          "valid": 23
+        },
+        "intact": {
+          "invalid": 0,
+          "unresolved": 2,
+          "valid": 22
+        },
+        "neutral": {
+          "invalid": 0,
+          "unresolved": 0,
+          "valid": 24
+        }
+      }
+    },
+    "effects": [
+      {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "comparison": "neutral",
+        "estimate": 0.0,
+        "n": 8,
+        "population": "detour",
+        "structures": 3
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "comparison": "fresh",
+        "estimate": 0.0,
+        "n": 8,
+        "population": "detour",
+        "structures": 3
+      },
+      {
+        "bounds": [
+          -0.08333333333333333,
+          0.0
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            -0.5,
+            -0.5,
+            0.0
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          -0.25,
+          0.0
+        ],
+        "comparison": "neutral",
+        "estimate": -0.08333333333333333,
+        "n": 24,
+        "population": "productive",
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.08333333333333333,
+          0.041666666666666664
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            -0.25,
+            -0.5,
+            0.25
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          -0.125,
+          0.0
+        ],
+        "comparison": "fresh",
+        "estimate": -0.041666666666666664,
+        "n": 24,
+        "population": "productive",
+        "structures": 6
+      }
+    ]
+  },
+  "literal_changes": 11,
+  "n": 96,
+  "plan_sha256": "c05e64057cca852930ace0e7da2463d2225be6874b626acc4dea95c0abcf7fa0",
+  "proofs": 91,
+  "reader_agrees_with_proof": 91,
+  "reader_changes": 11,
+  "reader_supported": {
+    "counts": {
+      "detour": {
+        "fresh": {
+          "invalid": 0,
+          "unresolved": 0,
+          "valid": 8
+        },
+        "intact": {
+          "invalid": 0,
+          "unresolved": 0,
+          "valid": 8
+        },
+        "neutral": {
+          "invalid": 0,
+          "unresolved": 0,
+          "valid": 8
+        }
+      },
+      "productive": {
+        "fresh": {
+          "invalid": 0,
+          "unresolved": 1,
+          "valid": 23
+        },
+        "intact": {
+          "invalid": 0,
+          "unresolved": 2,
+          "valid": 22
+        },
+        "neutral": {
+          "invalid": 0,
+          "unresolved": 0,
+          "valid": 24
+        }
+      }
+    },
+    "effects": [
+      {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "comparison": "neutral",
+        "estimate": 0.0,
+        "n": 8,
+        "population": "detour",
+        "structures": 3
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "comparison": "fresh",
+        "estimate": 0.0,
+        "n": 8,
+        "population": "detour",
+        "structures": 3
+      },
+      {
+        "bounds": [
+          -0.08333333333333333,
+          0.0
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            -0.5,
+            -0.5,
+            0.0
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          -0.25,
+          0.0
+        ],
+        "comparison": "neutral",
+        "estimate": -0.08333333333333333,
+        "n": 24,
+        "population": "productive",
+        "structures": 6
+      },
+      {
+        "bounds": [
+          -0.08333333333333333,
+          0.041666666666666664
+        ],
+        "by_structure": {
+          "H1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H3": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H4": [
+            -0.25,
+            -0.5,
+            0.25
+          ],
+          "H5": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "H6": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ci": [
+          -0.125,
+          0.0
+        ],
+        "comparison": "fresh",
+        "estimate": -0.041666666666666664,
+        "n": 24,
+        "population": "productive",
+        "structures": 6
+      }
+    ]
+  },
+  "source_sha256": "6f4d8ef391eaf1185caa71050381d6e5bacacceeb9d62efe8dbfb3e044693126"
+}
