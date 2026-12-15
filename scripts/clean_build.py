@@ -36,6 +36,9 @@ def main():
         required.update(row["figure"] for row in json.loads((ROOT/"results/first_decision/figure-lineage.json").read_bytes()))
         if "results/first_decision/numerical-verification.json" in tracked:
             required.update("results/first_decision/"+n for n in ("completion-plan.json","completion-gate.json","completion-review.json.gz","completion-summary.json","completion-assigned.json.gz","completion-casebook.json.gz","alias-plan.json","alias-gate.json","alias-summary.json","alias-audit.json.gz","alias-casebook.json.gz","native-alias-dictionary-heldout.json.gz","phase-summary.json","stability.json","archive-index.json.gz","glossary-summary.json"))
+    if "results/first_decision/literal-summary.json" in tracked:
+        required.update("results/first_decision/"+n for n in ("literal-plan.json","literal-gate.json","literal-summary.json","literal-audit.json.gz","literal-outcomes.json.gz","literal-replay.json.gz","literal-native.json.gz","literal-casebook.json.gz"))
+        required.add("scripts/first_decision_literal.py")
     detours="results/detours/summary.json" in tracked
     if detours:
         required.update("results/detours/"+n for n in ("registration.json","gate.json","preservation.json","attempts.json.gz",

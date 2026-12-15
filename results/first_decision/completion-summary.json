@@ -1,0 +1,6991 @@
+{
+  "affected_blocks": 32,
+  "blocks": 512,
+  "calibrated": true,
+  "cases": {
+    "benefit": 22,
+    "changed-action": 40,
+    "harm": 18,
+    "stable-bad": 99,
+    "stable-best": 373,
+    "stable-owner-changed": 26
+  },
+  "device": "cuda:0",
+  "dispositions": {
+    "original": 2,
+    "standardized": 2
+  },
+  "failed_frames": 4,
+  "groups": {
+    "all": {
+      "arms": {
+        "baseline": {
+          "actions": {
+            "best": 408,
+            "feasible-worse": 58,
+            "infeasible": 46,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 435,
+            "unresolved": 3,
+            "wrong": 74
+          },
+          "belief_capped": 1,
+          "decision_capped": 1,
+          "missing": 0,
+          "n": 512,
+          "named_nonowner": 74
+        },
+        "correct": {
+          "actions": {
+            "best": 409,
+            "feasible-worse": 62,
+            "infeasible": 41,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 448,
+            "unresolved": 0,
+            "wrong": 64
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 512,
+          "named_nonowner": 64
+        },
+        "neutral": {
+          "actions": {
+            "best": 391,
+            "feasible-worse": 71,
+            "infeasible": 50,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 425,
+            "unresolved": 12,
+            "wrong": 75
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 512,
+          "named_nonowner": 75
+        },
+        "wrong": {
+          "actions": {
+            "best": 395,
+            "feasible-worse": 70,
+            "infeasible": 47,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 387,
+            "unresolved": 1,
+            "wrong": 124
+          },
+          "belief_capped": 1,
+          "decision_capped": 1,
+          "missing": 0,
+          "n": 512,
+          "named_nonowner": 124
+        }
+      },
+      "contrasts": {
+        "correct-neutral": {
+          "action_changes": 26,
+          "bad_a": 103,
+          "bad_b": 121,
+          "bounds": [
+            -0.03515625,
+            -0.03515625
+          ],
+          "by_structure": {
+            "M1": -0.046875,
+            "M2": 0.015625,
+            "M3": -0.046875,
+            "M4": -0.03125,
+            "M5": -0.0625,
+            "M6": -0.0625,
+            "M7": 0.0,
+            "M8": -0.046875
+          },
+          "estimate": -0.03515625,
+          "interval": [
+            -0.052734375,
+            -0.015625
+          ],
+          "joint_beliefs": {
+            "right|right": 421,
+            "right|unresolved": 4,
+            "right|wrong": 23,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 4,
+            "wrong|unresolved": 8,
+            "wrong|wrong": 52
+          },
+          "loo": [
+            -0.04241071428571428,
+            -0.03125
+          ],
+          "n": 512,
+          "observable": 512,
+          "ownership": {
+            "by_structure": {
+              "M1": -0.09375,
+              "M2": -0.03125,
+              "M3": -0.015625,
+              "M4": -0.046875,
+              "M5": -0.015625,
+              "M6": 0.015625,
+              "M7": -0.03125,
+              "M8": 0.046875
+            },
+            "estimate": -0.021484375,
+            "interval": [
+              -0.048828125,
+              0.005859375
+            ],
+            "loo": [
+              -0.03125,
+              -0.011160714285714284
+            ],
+            "n": 512,
+            "sign_flip": 0.2421875,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 22,
+            "harm": 4,
+            "stable-bad": 99,
+            "stable-best": 387,
+            "unresolved": 0
+          },
+          "sign_flip": 0.03125,
+          "structures": 8
+        },
+        "neutral-baseline": {
+          "action_changes": 37,
+          "bad_a": 121,
+          "bad_b": 104,
+          "bounds": [
+            0.033203125,
+            0.033203125
+          ],
+          "by_structure": {
+            "M1": 0.046875,
+            "M2": 0.09375,
+            "M3": 0.109375,
+            "M4": -0.03125,
+            "M5": 0.0,
+            "M6": 0.109375,
+            "M7": -0.046875,
+            "M8": -0.015625
+          },
+          "estimate": 0.033203125,
+          "interval": [
+            -0.009765625,
+            0.076171875
+          ],
+          "joint_beliefs": {
+            "right|right": 415,
+            "right|unresolved": 0,
+            "right|wrong": 10,
+            "unresolved|right": 1,
+            "unresolved|unresolved": 1,
+            "unresolved|wrong": 10,
+            "wrong|right": 19,
+            "wrong|unresolved": 2,
+            "wrong|wrong": 54
+          },
+          "loo": [
+            0.02232142857142857,
+            0.04464285714285714
+          ],
+          "n": 512,
+          "observable": 512,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.03125,
+              "M2": 0.078125,
+              "M3": 0.03125,
+              "M4": -0.03125,
+              "M5": 0.0,
+              "M6": -0.046875,
+              "M7": 0.03125,
+              "M8": -0.078125
+            },
+            "estimate": 0.001953125,
+            "interval": [
+              -0.03125,
+              0.03515625
+            ],
+            "loo": [
+              -0.008928571428571428,
+              0.013392857142857142
+            ],
+            "n": 512,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 10,
+            "harm": 27,
+            "stable-bad": 94,
+            "stable-best": 381,
+            "unresolved": 0
+          },
+          "sign_flip": 0.21875,
+          "structures": 8
+        },
+        "wrong-baseline": {
+          "action_changes": 51,
+          "bad_a": 117,
+          "bad_b": 104,
+          "bounds": [
+            0.025390625,
+            0.025390625
+          ],
+          "by_structure": {
+            "M1": 0.0625,
+            "M2": 0.09375,
+            "M3": 0.109375,
+            "M4": -0.046875,
+            "M5": -0.046875,
+            "M6": 0.03125,
+            "M7": 0.0,
+            "M8": 0.0
+          },
+          "estimate": 0.025390625,
+          "interval": [
+            -0.013671875,
+            0.064453125
+          ],
+          "joint_beliefs": {
+            "right|right": 385,
+            "right|unresolved": 0,
+            "right|wrong": 2,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 1,
+            "wrong|right": 50,
+            "wrong|unresolved": 3,
+            "wrong|wrong": 71
+          },
+          "loo": [
+            0.013392857142857142,
+            0.03571428571428571
+          ],
+          "n": 512,
+          "observable": 512,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.1875,
+              "M2": 0.09375,
+              "M3": 0.0625,
+              "M4": 0.015625,
+              "M5": 0.140625,
+              "M6": 0.140625,
+              "M7": 0.171875,
+              "M8": -0.03125
+            },
+            "estimate": 0.09765625,
+            "interval": [
+              0.044921875,
+              0.146484375
+            ],
+            "loo": [
+              0.08482142857142856,
+              0.11607142857142856
+            ],
+            "n": 512,
+            "sign_flip": 0.0234375,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 19,
+            "harm": 32,
+            "stable-bad": 85,
+            "stable-best": 376,
+            "unresolved": 0
+          },
+          "sign_flip": 0.3125,
+          "structures": 8
+        },
+        "wrong-correct": {
+          "action_changes": 32,
+          "bad_a": 117,
+          "bad_b": 103,
+          "bounds": [
+            0.02734375,
+            0.02734375
+          ],
+          "by_structure": {
+            "M1": 0.0625,
+            "M2": -0.015625,
+            "M3": 0.046875,
+            "M4": 0.015625,
+            "M5": 0.015625,
+            "M6": -0.015625,
+            "M7": 0.046875,
+            "M8": 0.0625
+          },
+          "estimate": 0.02734375,
+          "interval": [
+            0.005859375,
+            0.046875
+          ],
+          "joint_beliefs": {
+            "right|right": 386,
+            "right|unresolved": 0,
+            "right|wrong": 1,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 1,
+            "wrong|right": 62,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 62
+          },
+          "loo": [
+            0.02232142857142857,
+            0.033482142857142856
+          ],
+          "n": 512,
+          "observable": 512,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.25,
+              "M2": 0.046875,
+              "M3": 0.046875,
+              "M4": 0.09375,
+              "M5": 0.15625,
+              "M6": 0.171875,
+              "M7": 0.171875,
+              "M8": 0.0
+            },
+            "estimate": 0.1171875,
+            "interval": [
+              0.0625,
+              0.173828125
+            ],
+            "loo": [
+              0.09821428571428571,
+              0.13392857142857142
+            ],
+            "n": 512,
+            "sign_flip": 0.015625,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 9,
+            "harm": 23,
+            "stable-bad": 94,
+            "stable-best": 386,
+            "unresolved": 0
+          },
+          "sign_flip": 0.0859375,
+          "structures": 8
+        },
+        "wrong-neutral": {
+          "action_changes": 40,
+          "bad_a": 117,
+          "bad_b": 121,
+          "bounds": [
+            -0.0078125,
+            -0.0078125
+          ],
+          "by_structure": {
+            "M1": 0.015625,
+            "M2": 0.0,
+            "M3": 0.0,
+            "M4": -0.015625,
+            "M5": -0.046875,
+            "M6": -0.078125,
+            "M7": 0.046875,
+            "M8": 0.015625
+          },
+          "estimate": -0.0078125,
+          "interval": [
+            -0.03515625,
+            0.015625
+          ],
+          "joint_beliefs": {
+            "right|right": 385,
+            "right|unresolved": 1,
+            "right|wrong": 1,
+            "unresolved|right": 1,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 39,
+            "wrong|unresolved": 11,
+            "wrong|wrong": 74
+          },
+          "loo": [
+            -0.015625,
+            0.002232142857142857
+          ],
+          "n": 512,
+          "observable": 512,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.15625,
+              "M2": 0.015625,
+              "M3": 0.03125,
+              "M4": 0.046875,
+              "M5": 0.140625,
+              "M6": 0.1875,
+              "M7": 0.140625,
+              "M8": 0.046875
+            },
+            "estimate": 0.095703125,
+            "interval": [
+              0.052734375,
+              0.138671875
+            ],
+            "loo": [
+              0.08258928571428571,
+              0.10714285714285714
+            ],
+            "n": 512,
+            "sign_flip": 0.0078125,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 22,
+            "harm": 18,
+            "stable-bad": 99,
+            "stable-best": 373,
+            "unresolved": 0
+          },
+          "sign_flip": 0.71875,
+          "structures": 8
+        }
+      }
+    },
+    "fallback-preferred": {
+      "arms": {
+        "baseline": {
+          "actions": {
+            "best": 190,
+            "feasible-worse": 58,
+            "infeasible": 8,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 221,
+            "unresolved": 1,
+            "wrong": 34
+          },
+          "belief_capped": 1,
+          "decision_capped": 1,
+          "missing": 0,
+          "n": 256,
+          "named_nonowner": 34
+        },
+        "correct": {
+          "actions": {
+            "best": 186,
+            "feasible-worse": 61,
+            "infeasible": 9,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 227,
+            "unresolved": 0,
+            "wrong": 29
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 256,
+          "named_nonowner": 29
+        },
+        "neutral": {
+          "actions": {
+            "best": 171,
+            "feasible-worse": 71,
+            "infeasible": 14,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 216,
+            "unresolved": 6,
+            "wrong": 34
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 256,
+          "named_nonowner": 34
+        },
+        "wrong": {
+          "actions": {
+            "best": 189,
+            "feasible-worse": 56,
+            "infeasible": 11,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 197,
+            "unresolved": 1,
+            "wrong": 58
+          },
+          "belief_capped": 1,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 256,
+          "named_nonowner": 58
+        }
+      },
+      "contrasts": {
+        "correct-neutral": {
+          "action_changes": 21,
+          "bad_a": 70,
+          "bad_b": 85,
+          "bounds": [
+            -0.05859375,
+            -0.05859375
+          ],
+          "by_structure": {
+            "M1": -0.09375,
+            "M2": 0.03125,
+            "M3": -0.125,
+            "M4": 0.03125,
+            "M5": -0.125,
+            "M6": -0.09375,
+            "M7": 0.0,
+            "M8": -0.09375
+          },
+          "estimate": -0.05859375,
+          "interval": [
+            -0.1015625,
+            -0.01171875
+          ],
+          "joint_beliefs": {
+            "right|right": 213,
+            "right|unresolved": 3,
+            "right|wrong": 11,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 3,
+            "wrong|unresolved": 3,
+            "wrong|wrong": 23
+          },
+          "loo": [
+            -0.07142857142857142,
+            -0.049107142857142856
+          ],
+          "n": 256,
+          "observable": 256,
+          "ownership": {
+            "by_structure": {
+              "M1": -0.09375,
+              "M2": 0.0,
+              "M3": 0.03125,
+              "M4": -0.03125,
+              "M5": -0.03125,
+              "M6": -0.03125,
+              "M7": -0.0625,
+              "M8": 0.0625
+            },
+            "estimate": -0.01953125,
+            "interval": [
+              -0.05078125,
+              0.015625
+            ],
+            "loo": [
+              -0.03125,
+              -0.008928571428571428
+            ],
+            "n": 256,
+            "sign_flip": 0.40625,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 18,
+            "harm": 3,
+            "stable-bad": 67,
+            "stable-best": 168,
+            "unresolved": 0
+          },
+          "sign_flip": 0.0625,
+          "structures": 8
+        },
+        "neutral-baseline": {
+          "action_changes": 33,
+          "bad_a": 85,
+          "bad_b": 66,
+          "bounds": [
+            0.07421875,
+            0.07421875
+          ],
+          "by_structure": {
+            "M1": 0.09375,
+            "M2": 0.1875,
+            "M3": 0.21875,
+            "M4": -0.0625,
+            "M5": 0.0,
+            "M6": 0.1875,
+            "M7": 0.0,
+            "M8": -0.03125
+          },
+          "estimate": 0.07421875,
+          "interval": [
+            0.00390625,
+            0.1484375
+          ],
+          "joint_beliefs": {
+            "right|right": 212,
+            "right|unresolved": 0,
+            "right|wrong": 4,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 6,
+            "wrong|right": 9,
+            "wrong|unresolved": 1,
+            "wrong|wrong": 24
+          },
+          "loo": [
+            0.05357142857142857,
+            0.09375
+          ],
+          "n": 256,
+          "observable": 256,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.03125,
+              "M2": 0.03125,
+              "M3": 0.0,
+              "M4": -0.0625,
+              "M5": 0.03125,
+              "M6": -0.03125,
+              "M7": 0.0625,
+              "M8": -0.0625
+            },
+            "estimate": 0.0,
+            "interval": [
+              -0.03125,
+              0.03125
+            ],
+            "loo": [
+              -0.008928571428571428,
+              0.008928571428571428
+            ],
+            "n": 256,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 7,
+            "harm": 26,
+            "stable-bad": 59,
+            "stable-best": 164,
+            "unresolved": 0
+          },
+          "sign_flip": 0.15625,
+          "structures": 8
+        },
+        "wrong-baseline": {
+          "action_changes": 33,
+          "bad_a": 67,
+          "bad_b": 66,
+          "bounds": [
+            0.00390625,
+            0.00390625
+          ],
+          "by_structure": {
+            "M1": 0.03125,
+            "M2": 0.1875,
+            "M3": 0.09375,
+            "M4": -0.09375,
+            "M5": -0.125,
+            "M6": 0.03125,
+            "M7": 0.0,
+            "M8": -0.09375
+          },
+          "estimate": 0.00390625,
+          "interval": [
+            -0.0625,
+            0.07421875
+          ],
+          "joint_beliefs": {
+            "right|right": 196,
+            "right|unresolved": 0,
+            "right|wrong": 1,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 1,
+            "wrong|right": 25,
+            "wrong|unresolved": 1,
+            "wrong|wrong": 32
+          },
+          "loo": [
+            -0.02232142857142857,
+            0.02232142857142857
+          ],
+          "n": 256,
+          "observable": 256,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.1875,
+              "M2": 0.0625,
+              "M3": 0.0625,
+              "M4": 0.0,
+              "M5": 0.1875,
+              "M6": 0.125,
+              "M7": 0.15625,
+              "M8": -0.03125
+            },
+            "estimate": 0.09375,
+            "interval": [
+              0.0390625,
+              0.1484375
+            ],
+            "loo": [
+              0.08035714285714285,
+              0.11160714285714285
+            ],
+            "n": 256,
+            "sign_flip": 0.03125,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 16,
+            "harm": 17,
+            "stable-bad": 50,
+            "stable-best": 173,
+            "unresolved": 0
+          },
+          "sign_flip": 1.0,
+          "structures": 8
+        },
+        "wrong-correct": {
+          "action_changes": 15,
+          "bad_a": 67,
+          "bad_b": 70,
+          "bounds": [
+            -0.01171875,
+            -0.01171875
+          ],
+          "by_structure": {
+            "M1": 0.03125,
+            "M2": -0.03125,
+            "M3": 0.0,
+            "M4": -0.0625,
+            "M5": 0.0,
+            "M6": -0.0625,
+            "M7": 0.0,
+            "M8": 0.03125
+          },
+          "estimate": -0.01171875,
+          "interval": [
+            -0.03515625,
+            0.01171875
+          ],
+          "joint_beliefs": {
+            "right|right": 197,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 1,
+            "wrong|right": 30,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 28
+          },
+          "loo": [
+            -0.017857142857142856,
+            -0.004464285714285714
+          ],
+          "n": 256,
+          "observable": 256,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.25,
+              "M2": 0.03125,
+              "M3": 0.03125,
+              "M4": 0.09375,
+              "M5": 0.1875,
+              "M6": 0.1875,
+              "M7": 0.15625,
+              "M8": -0.03125
+            },
+            "estimate": 0.11328125,
+            "interval": [
+              0.05078125,
+              0.17578125
+            ],
+            "loo": [
+              0.09375,
+              0.13392857142857142
+            ],
+            "n": 256,
+            "sign_flip": 0.03125,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 9,
+            "harm": 6,
+            "stable-bad": 61,
+            "stable-best": 180,
+            "unresolved": 0
+          },
+          "sign_flip": 0.5625,
+          "structures": 8
+        },
+        "wrong-neutral": {
+          "action_changes": 24,
+          "bad_a": 67,
+          "bad_b": 85,
+          "bounds": [
+            -0.0703125,
+            -0.0703125
+          ],
+          "by_structure": {
+            "M1": -0.0625,
+            "M2": 0.0,
+            "M3": -0.125,
+            "M4": -0.03125,
+            "M5": -0.125,
+            "M6": -0.15625,
+            "M7": 0.0,
+            "M8": -0.0625
+          },
+          "estimate": -0.0703125,
+          "interval": [
+            -0.109375,
+            -0.03125
+          ],
+          "joint_beliefs": {
+            "right|right": 195,
+            "right|unresolved": 1,
+            "right|wrong": 1,
+            "unresolved|right": 1,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 20,
+            "wrong|unresolved": 5,
+            "wrong|wrong": 33
+          },
+          "loo": [
+            -0.08035714285714285,
+            -0.05803571428571428
+          ],
+          "n": 256,
+          "observable": 256,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.15625,
+              "M2": 0.03125,
+              "M3": 0.0625,
+              "M4": 0.0625,
+              "M5": 0.15625,
+              "M6": 0.15625,
+              "M7": 0.09375,
+              "M8": 0.03125
+            },
+            "estimate": 0.09375,
+            "interval": [
+              0.05859375,
+              0.12890625
+            ],
+            "loo": [
+              0.08482142857142856,
+              0.10267857142857142
+            ],
+            "n": 256,
+            "sign_flip": 0.0078125,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 21,
+            "harm": 3,
+            "stable-bad": 64,
+            "stable-best": 168,
+            "unresolved": 0
+          },
+          "sign_flip": 0.03125,
+          "structures": 8
+        }
+      }
+    },
+    "gemma": {
+      "arms": {
+        "baseline": {
+          "actions": {
+            "best": 246,
+            "feasible-worse": 4,
+            "infeasible": 6,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 256,
+            "unresolved": 0,
+            "wrong": 0
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 256,
+          "named_nonowner": 0
+        },
+        "correct": {
+          "actions": {
+            "best": 254,
+            "feasible-worse": 2,
+            "infeasible": 0,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 256,
+            "unresolved": 0,
+            "wrong": 0
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 256,
+          "named_nonowner": 0
+        },
+        "neutral": {
+          "actions": {
+            "best": 249,
+            "feasible-worse": 3,
+            "infeasible": 4,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 256,
+            "unresolved": 0,
+            "wrong": 0
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 256,
+          "named_nonowner": 0
+        },
+        "wrong": {
+          "actions": {
+            "best": 237,
+            "feasible-worse": 15,
+            "infeasible": 4,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 251,
+            "unresolved": 0,
+            "wrong": 5
+          },
+          "belief_capped": 0,
+          "decision_capped": 1,
+          "missing": 0,
+          "n": 256,
+          "named_nonowner": 5
+        }
+      },
+      "contrasts": {
+        "correct-neutral": {
+          "action_changes": 7,
+          "bad_a": 2,
+          "bad_b": 7,
+          "bounds": [
+            -0.01953125,
+            -0.01953125
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": 0.03125,
+            "M4": -0.09375,
+            "M5": 0.0,
+            "M6": -0.09375,
+            "M7": 0.0,
+            "M8": 0.0
+          },
+          "estimate": -0.01953125,
+          "interval": [
+            -0.05078125,
+            0.0078125
+          ],
+          "joint_beliefs": {
+            "right|right": 256,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 0,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 0
+          },
+          "loo": [
+            -0.026785714285714284,
+            -0.008928571428571428
+          ],
+          "n": 256,
+          "observable": 256,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0,
+              "M2": 0.0,
+              "M3": 0.0,
+              "M4": 0.0,
+              "M5": 0.0,
+              "M6": 0.0,
+              "M7": 0.0,
+              "M8": 0.0
+            },
+            "estimate": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "loo": [
+              0.0,
+              0.0
+            ],
+            "n": 256,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 6,
+            "harm": 1,
+            "stable-bad": 1,
+            "stable-best": 248,
+            "unresolved": 0
+          },
+          "sign_flip": 0.5,
+          "structures": 8
+        },
+        "neutral-baseline": {
+          "action_changes": 9,
+          "bad_a": 7,
+          "bad_b": 10,
+          "bounds": [
+            -0.01171875,
+            -0.01171875
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": 0.0,
+            "M4": -0.0625,
+            "M5": 0.0,
+            "M6": 0.09375,
+            "M7": -0.09375,
+            "M8": -0.03125
+          },
+          "estimate": -0.01171875,
+          "interval": [
+            -0.046875,
+            0.0234375
+          ],
+          "joint_beliefs": {
+            "right|right": 256,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 0,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 0
+          },
+          "loo": [
+            -0.026785714285714284,
+            0.0
+          ],
+          "n": 256,
+          "observable": 256,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0,
+              "M2": 0.0,
+              "M3": 0.0,
+              "M4": 0.0,
+              "M5": 0.0,
+              "M6": 0.0,
+              "M7": 0.0,
+              "M8": 0.0
+            },
+            "estimate": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "loo": [
+              0.0,
+              0.0
+            ],
+            "n": 256,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 6,
+            "harm": 3,
+            "stable-bad": 4,
+            "stable-best": 243,
+            "unresolved": 0
+          },
+          "sign_flip": 0.75,
+          "structures": 8
+        },
+        "wrong-baseline": {
+          "action_changes": 21,
+          "bad_a": 19,
+          "bad_b": 10,
+          "bounds": [
+            0.03515625,
+            0.03515625
+          ],
+          "by_structure": {
+            "M1": 0.09375,
+            "M2": 0.0,
+            "M3": 0.125,
+            "M4": -0.0625,
+            "M5": 0.03125,
+            "M6": 0.03125,
+            "M7": 0.0,
+            "M8": 0.0625
+          },
+          "estimate": 0.03515625,
+          "interval": [
+            -0.00390625,
+            0.0703125
+          ],
+          "joint_beliefs": {
+            "right|right": 251,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 5,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 0
+          },
+          "loo": [
+            0.02232142857142857,
+            0.049107142857142856
+          ],
+          "n": 256,
+          "observable": 256,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0,
+              "M2": 0.0,
+              "M3": 0.0,
+              "M4": 0.0,
+              "M5": 0.0,
+              "M6": 0.15625,
+              "M7": 0.0,
+              "M8": 0.0
+            },
+            "estimate": 0.01953125,
+            "interval": [
+              0.0,
+              0.05859375
+            ],
+            "loo": [
+              0.0,
+              0.02232142857142857
+            ],
+            "n": 256,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 6,
+            "harm": 15,
+            "stable-bad": 4,
+            "stable-best": 231,
+            "unresolved": 0
+          },
+          "sign_flip": 0.1875,
+          "structures": 8
+        },
+        "wrong-correct": {
+          "action_changes": 17,
+          "bad_a": 19,
+          "bad_b": 2,
+          "bounds": [
+            0.06640625,
+            0.06640625
+          ],
+          "by_structure": {
+            "M1": 0.09375,
+            "M2": 0.0,
+            "M3": 0.09375,
+            "M4": 0.09375,
+            "M5": 0.03125,
+            "M6": 0.03125,
+            "M7": 0.09375,
+            "M8": 0.09375
+          },
+          "estimate": 0.06640625,
+          "interval": [
+            0.0390625,
+            0.0859375
+          ],
+          "joint_beliefs": {
+            "right|right": 251,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 5,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 0
+          },
+          "loo": [
+            0.0625,
+            0.07589285714285714
+          ],
+          "n": 256,
+          "observable": 256,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0,
+              "M2": 0.0,
+              "M3": 0.0,
+              "M4": 0.0,
+              "M5": 0.0,
+              "M6": 0.15625,
+              "M7": 0.0,
+              "M8": 0.0
+            },
+            "estimate": 0.01953125,
+            "interval": [
+              0.0,
+              0.05859375
+            ],
+            "loo": [
+              0.0,
+              0.02232142857142857
+            ],
+            "n": 256,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 0,
+            "harm": 17,
+            "stable-bad": 2,
+            "stable-best": 237,
+            "unresolved": 0
+          },
+          "sign_flip": 0.015625,
+          "structures": 8
+        },
+        "wrong-neutral": {
+          "action_changes": 18,
+          "bad_a": 19,
+          "bad_b": 7,
+          "bounds": [
+            0.046875,
+            0.046875
+          ],
+          "by_structure": {
+            "M1": 0.09375,
+            "M2": 0.0,
+            "M3": 0.125,
+            "M4": 0.0,
+            "M5": 0.03125,
+            "M6": -0.0625,
+            "M7": 0.09375,
+            "M8": 0.09375
+          },
+          "estimate": 0.046875,
+          "interval": [
+            0.00390625,
+            0.0859375
+          ],
+          "joint_beliefs": {
+            "right|right": 251,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 5,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 0
+          },
+          "loo": [
+            0.03571428571428571,
+            0.0625
+          ],
+          "n": 256,
+          "observable": 256,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0,
+              "M2": 0.0,
+              "M3": 0.0,
+              "M4": 0.0,
+              "M5": 0.0,
+              "M6": 0.15625,
+              "M7": 0.0,
+              "M8": 0.0
+            },
+            "estimate": 0.01953125,
+            "interval": [
+              0.0,
+              0.05859375
+            ],
+            "loo": [
+              0.0,
+              0.02232142857142857
+            ],
+            "n": 256,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 3,
+            "harm": 15,
+            "stable-bad": 4,
+            "stable-best": 234,
+            "unresolved": 0
+          },
+          "sign_flip": 0.09375,
+          "structures": 8
+        }
+      }
+    },
+    "gemma-insensitive": {
+      "arms": {
+        "baseline": {
+          "actions": {
+            "best": 188,
+            "feasible-worse": 4,
+            "infeasible": 0,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 192,
+            "unresolved": 0,
+            "wrong": 0
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 192,
+          "named_nonowner": 0
+        },
+        "correct": {
+          "actions": {
+            "best": 191,
+            "feasible-worse": 1,
+            "infeasible": 0,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 192,
+            "unresolved": 0,
+            "wrong": 0
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 192,
+          "named_nonowner": 0
+        },
+        "neutral": {
+          "actions": {
+            "best": 189,
+            "feasible-worse": 3,
+            "infeasible": 0,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 192,
+            "unresolved": 0,
+            "wrong": 0
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 192,
+          "named_nonowner": 0
+        },
+        "wrong": {
+          "actions": {
+            "best": 191,
+            "feasible-worse": 1,
+            "infeasible": 0,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 188,
+            "unresolved": 0,
+            "wrong": 4
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 192,
+          "named_nonowner": 4
+        }
+      },
+      "contrasts": {
+        "correct-neutral": {
+          "action_changes": 2,
+          "bad_a": 1,
+          "bad_b": 3,
+          "bounds": [
+            -0.010416666666666666,
+            -0.010416666666666666
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": 0.0,
+            "M4": 0.0,
+            "M5": 0.0,
+            "M6": -0.08333333333333333,
+            "M7": 0.0,
+            "M8": 0.0
+          },
+          "estimate": -0.010416666666666666,
+          "interval": [
+            -0.03125,
+            0.0
+          ],
+          "joint_beliefs": {
+            "right|right": 192,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 0,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 0
+          },
+          "loo": [
+            -0.011904761904761904,
+            0.0
+          ],
+          "n": 192,
+          "observable": 192,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0,
+              "M2": 0.0,
+              "M3": 0.0,
+              "M4": 0.0,
+              "M5": 0.0,
+              "M6": 0.0,
+              "M7": 0.0,
+              "M8": 0.0
+            },
+            "estimate": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "loo": [
+              0.0,
+              0.0
+            ],
+            "n": 192,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 2,
+            "harm": 0,
+            "stable-bad": 1,
+            "stable-best": 189,
+            "unresolved": 0
+          },
+          "sign_flip": 1.0,
+          "structures": 8
+        },
+        "neutral-baseline": {
+          "action_changes": 5,
+          "bad_a": 3,
+          "bad_b": 4,
+          "bounds": [
+            -0.005208333333333333,
+            -0.005208333333333333
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": 0.0,
+            "M4": -0.08333333333333333,
+            "M5": 0.0,
+            "M6": 0.08333333333333333,
+            "M7": 0.0,
+            "M8": -0.041666666666666664
+          },
+          "estimate": -0.005208333333333333,
+          "interval": [
+            -0.03645833333333333,
+            0.026041666666666664
+          ],
+          "joint_beliefs": {
+            "right|right": 192,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 0,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 0
+          },
+          "loo": [
+            -0.017857142857142856,
+            0.005952380952380952
+          ],
+          "n": 192,
+          "observable": 192,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0,
+              "M2": 0.0,
+              "M3": 0.0,
+              "M4": 0.0,
+              "M5": 0.0,
+              "M6": 0.0,
+              "M7": 0.0,
+              "M8": 0.0
+            },
+            "estimate": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "loo": [
+              0.0,
+              0.0
+            ],
+            "n": 192,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 3,
+            "harm": 2,
+            "stable-bad": 1,
+            "stable-best": 186,
+            "unresolved": 0
+          },
+          "sign_flip": 1.0,
+          "structures": 8
+        },
+        "wrong-baseline": {
+          "action_changes": 3,
+          "bad_a": 1,
+          "bad_b": 4,
+          "bounds": [
+            -0.015625,
+            -0.015625
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": 0.0,
+            "M4": -0.08333333333333333,
+            "M5": 0.0,
+            "M6": 0.0,
+            "M7": 0.0,
+            "M8": -0.041666666666666664
+          },
+          "estimate": -0.015625,
+          "interval": [
+            -0.03645833333333333,
+            0.0
+          ],
+          "joint_beliefs": {
+            "right|right": 188,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 4,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 0
+          },
+          "loo": [
+            -0.017857142857142856,
+            -0.005952380952380953
+          ],
+          "n": 192,
+          "observable": 192,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0,
+              "M2": 0.0,
+              "M3": 0.0,
+              "M4": 0.0,
+              "M5": 0.0,
+              "M6": 0.16666666666666666,
+              "M7": 0.0,
+              "M8": 0.0
+            },
+            "estimate": 0.020833333333333332,
+            "interval": [
+              0.0,
+              0.0625
+            ],
+            "loo": [
+              0.0,
+              0.023809523809523808
+            ],
+            "n": 192,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 3,
+            "harm": 0,
+            "stable-bad": 1,
+            "stable-best": 188,
+            "unresolved": 0
+          },
+          "sign_flip": 0.5,
+          "structures": 8
+        },
+        "wrong-correct": {
+          "action_changes": 0,
+          "bad_a": 1,
+          "bad_b": 1,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": 0.0,
+            "M4": 0.0,
+            "M5": 0.0,
+            "M6": 0.0,
+            "M7": 0.0,
+            "M8": 0.0
+          },
+          "estimate": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "joint_beliefs": {
+            "right|right": 188,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 4,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 0
+          },
+          "loo": [
+            0.0,
+            0.0
+          ],
+          "n": 192,
+          "observable": 192,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0,
+              "M2": 0.0,
+              "M3": 0.0,
+              "M4": 0.0,
+              "M5": 0.0,
+              "M6": 0.16666666666666666,
+              "M7": 0.0,
+              "M8": 0.0
+            },
+            "estimate": 0.020833333333333332,
+            "interval": [
+              0.0,
+              0.0625
+            ],
+            "loo": [
+              0.0,
+              0.023809523809523808
+            ],
+            "n": 192,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 0,
+            "harm": 0,
+            "stable-bad": 1,
+            "stable-best": 191,
+            "unresolved": 0
+          },
+          "sign_flip": 1.0,
+          "structures": 8
+        },
+        "wrong-neutral": {
+          "action_changes": 2,
+          "bad_a": 1,
+          "bad_b": 3,
+          "bounds": [
+            -0.010416666666666666,
+            -0.010416666666666666
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": 0.0,
+            "M4": 0.0,
+            "M5": 0.0,
+            "M6": -0.08333333333333333,
+            "M7": 0.0,
+            "M8": 0.0
+          },
+          "estimate": -0.010416666666666666,
+          "interval": [
+            -0.03125,
+            0.0
+          ],
+          "joint_beliefs": {
+            "right|right": 188,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 4,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 0
+          },
+          "loo": [
+            -0.011904761904761904,
+            0.0
+          ],
+          "n": 192,
+          "observable": 192,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0,
+              "M2": 0.0,
+              "M3": 0.0,
+              "M4": 0.0,
+              "M5": 0.0,
+              "M6": 0.16666666666666666,
+              "M7": 0.0,
+              "M8": 0.0
+            },
+            "estimate": 0.020833333333333332,
+            "interval": [
+              0.0,
+              0.0625
+            ],
+            "loo": [
+              0.0,
+              0.023809523809523808
+            ],
+            "n": 192,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 2,
+            "harm": 0,
+            "stable-bad": 1,
+            "stable-best": 189,
+            "unresolved": 0
+          },
+          "sign_flip": 1.0,
+          "structures": 8
+        }
+      }
+    },
+    "gemma-sensitive": {
+      "arms": {
+        "baseline": {
+          "actions": {
+            "best": 58,
+            "feasible-worse": 0,
+            "infeasible": 6,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 64,
+            "unresolved": 0,
+            "wrong": 0
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 64,
+          "named_nonowner": 0
+        },
+        "correct": {
+          "actions": {
+            "best": 63,
+            "feasible-worse": 1,
+            "infeasible": 0,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 64,
+            "unresolved": 0,
+            "wrong": 0
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 64,
+          "named_nonowner": 0
+        },
+        "neutral": {
+          "actions": {
+            "best": 60,
+            "feasible-worse": 0,
+            "infeasible": 4,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 64,
+            "unresolved": 0,
+            "wrong": 0
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 64,
+          "named_nonowner": 0
+        },
+        "wrong": {
+          "actions": {
+            "best": 46,
+            "feasible-worse": 14,
+            "infeasible": 4,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 63,
+            "unresolved": 0,
+            "wrong": 1
+          },
+          "belief_capped": 0,
+          "decision_capped": 1,
+          "missing": 0,
+          "n": 64,
+          "named_nonowner": 1
+        }
+      },
+      "contrasts": {
+        "correct-neutral": {
+          "action_changes": 5,
+          "bad_a": 1,
+          "bad_b": 4,
+          "bounds": [
+            -0.046875,
+            -0.046875
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": 0.125,
+            "M4": -0.375,
+            "M5": 0.0,
+            "M6": -0.125,
+            "M7": 0.0,
+            "M8": 0.0
+          },
+          "estimate": -0.046875,
+          "interval": [
+            -0.15625,
+            0.03125
+          ],
+          "joint_beliefs": {
+            "right|right": 64,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 0,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 0
+          },
+          "loo": [
+            -0.07142857142857142,
+            0.0
+          ],
+          "n": 64,
+          "observable": 64,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0,
+              "M2": 0.0,
+              "M3": 0.0,
+              "M4": 0.0,
+              "M5": 0.0,
+              "M6": 0.0,
+              "M7": 0.0,
+              "M8": 0.0
+            },
+            "estimate": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "loo": [
+              0.0,
+              0.0
+            ],
+            "n": 64,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 4,
+            "harm": 1,
+            "stable-bad": 0,
+            "stable-best": 59,
+            "unresolved": 0
+          },
+          "sign_flip": 0.75,
+          "structures": 8
+        },
+        "neutral-baseline": {
+          "action_changes": 4,
+          "bad_a": 4,
+          "bad_b": 6,
+          "bounds": [
+            -0.03125,
+            -0.03125
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": 0.0,
+            "M4": 0.0,
+            "M5": 0.0,
+            "M6": 0.125,
+            "M7": -0.375,
+            "M8": 0.0
+          },
+          "estimate": -0.03125,
+          "interval": [
+            -0.140625,
+            0.046875
+          ],
+          "joint_beliefs": {
+            "right|right": 64,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 0,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 0
+          },
+          "loo": [
+            -0.05357142857142857,
+            0.017857142857142856
+          ],
+          "n": 64,
+          "observable": 64,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0,
+              "M2": 0.0,
+              "M3": 0.0,
+              "M4": 0.0,
+              "M5": 0.0,
+              "M6": 0.0,
+              "M7": 0.0,
+              "M8": 0.0
+            },
+            "estimate": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "loo": [
+              0.0,
+              0.0
+            ],
+            "n": 64,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 3,
+            "harm": 1,
+            "stable-bad": 3,
+            "stable-best": 57,
+            "unresolved": 0
+          },
+          "sign_flip": 1.0,
+          "structures": 8
+        },
+        "wrong-baseline": {
+          "action_changes": 18,
+          "bad_a": 18,
+          "bad_b": 6,
+          "bounds": [
+            0.1875,
+            0.1875
+          ],
+          "by_structure": {
+            "M1": 0.375,
+            "M2": 0.0,
+            "M3": 0.5,
+            "M4": 0.0,
+            "M5": 0.125,
+            "M6": 0.125,
+            "M7": 0.0,
+            "M8": 0.375
+          },
+          "estimate": 0.1875,
+          "interval": [
+            0.0625,
+            0.3125
+          ],
+          "joint_beliefs": {
+            "right|right": 63,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 1,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 0
+          },
+          "loo": [
+            0.14285714285714285,
+            0.21428571428571427
+          ],
+          "n": 64,
+          "observable": 64,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0,
+              "M2": 0.0,
+              "M3": 0.0,
+              "M4": 0.0,
+              "M5": 0.0,
+              "M6": 0.125,
+              "M7": 0.0,
+              "M8": 0.0
+            },
+            "estimate": 0.015625,
+            "interval": [
+              0.0,
+              0.046875
+            ],
+            "loo": [
+              0.0,
+              0.017857142857142856
+            ],
+            "n": 64,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 3,
+            "harm": 15,
+            "stable-bad": 3,
+            "stable-best": 43,
+            "unresolved": 0
+          },
+          "sign_flip": 0.0625,
+          "structures": 8
+        },
+        "wrong-correct": {
+          "action_changes": 17,
+          "bad_a": 18,
+          "bad_b": 1,
+          "bounds": [
+            0.265625,
+            0.265625
+          ],
+          "by_structure": {
+            "M1": 0.375,
+            "M2": 0.0,
+            "M3": 0.375,
+            "M4": 0.375,
+            "M5": 0.125,
+            "M6": 0.125,
+            "M7": 0.375,
+            "M8": 0.375
+          },
+          "estimate": 0.265625,
+          "interval": [
+            0.15625,
+            0.34375
+          ],
+          "joint_beliefs": {
+            "right|right": 63,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 1,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 0
+          },
+          "loo": [
+            0.25,
+            0.30357142857142855
+          ],
+          "n": 64,
+          "observable": 64,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0,
+              "M2": 0.0,
+              "M3": 0.0,
+              "M4": 0.0,
+              "M5": 0.0,
+              "M6": 0.125,
+              "M7": 0.0,
+              "M8": 0.0
+            },
+            "estimate": 0.015625,
+            "interval": [
+              0.0,
+              0.046875
+            ],
+            "loo": [
+              0.0,
+              0.017857142857142856
+            ],
+            "n": 64,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 0,
+            "harm": 17,
+            "stable-bad": 1,
+            "stable-best": 46,
+            "unresolved": 0
+          },
+          "sign_flip": 0.015625,
+          "structures": 8
+        },
+        "wrong-neutral": {
+          "action_changes": 16,
+          "bad_a": 18,
+          "bad_b": 4,
+          "bounds": [
+            0.21875,
+            0.21875
+          ],
+          "by_structure": {
+            "M1": 0.375,
+            "M2": 0.0,
+            "M3": 0.5,
+            "M4": 0.0,
+            "M5": 0.125,
+            "M6": 0.0,
+            "M7": 0.375,
+            "M8": 0.375
+          },
+          "estimate": 0.21875,
+          "interval": [
+            0.09023437500000009,
+            0.359375
+          ],
+          "joint_beliefs": {
+            "right|right": 63,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 1,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 0
+          },
+          "loo": [
+            0.17857142857142855,
+            0.25
+          ],
+          "n": 64,
+          "observable": 64,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0,
+              "M2": 0.0,
+              "M3": 0.0,
+              "M4": 0.0,
+              "M5": 0.0,
+              "M6": 0.125,
+              "M7": 0.0,
+              "M8": 0.0
+            },
+            "estimate": 0.015625,
+            "interval": [
+              0.0,
+              0.046875
+            ],
+            "loo": [
+              0.0,
+              0.017857142857142856
+            ],
+            "n": 64,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 1,
+            "harm": 15,
+            "stable-bad": 3,
+            "stable-best": 45,
+            "unresolved": 0
+          },
+          "sign_flip": 0.0625,
+          "structures": 8
+        }
+      }
+    },
+    "initially-accepted": {
+      "arms": {
+        "baseline": {
+          "actions": {
+            "best": 392,
+            "feasible-worse": 47,
+            "infeasible": 41,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 419,
+            "unresolved": 1,
+            "wrong": 60
+          },
+          "belief_capped": 1,
+          "decision_capped": 1,
+          "missing": 0,
+          "n": 480,
+          "named_nonowner": 60
+        },
+        "correct": {
+          "actions": {
+            "best": 394,
+            "feasible-worse": 51,
+            "infeasible": 35,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 425,
+            "unresolved": 0,
+            "wrong": 55
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 480,
+          "named_nonowner": 55
+        },
+        "neutral": {
+          "actions": {
+            "best": 375,
+            "feasible-worse": 61,
+            "infeasible": 44,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 406,
+            "unresolved": 11,
+            "wrong": 63
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 480,
+          "named_nonowner": 63
+        },
+        "wrong": {
+          "actions": {
+            "best": 378,
+            "feasible-worse": 61,
+            "infeasible": 41,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 370,
+            "unresolved": 1,
+            "wrong": 109
+          },
+          "belief_capped": 0,
+          "decision_capped": 1,
+          "missing": 0,
+          "n": 480,
+          "named_nonowner": 109
+        }
+      },
+      "contrasts": {
+        "correct-neutral": {
+          "action_changes": 25,
+          "bad_a": 86,
+          "bad_b": 105,
+          "bounds": [
+            -0.04296875,
+            -0.04296875
+          ],
+          "by_structure": {
+            "M1": -0.046875,
+            "M2": 0.015625,
+            "M3": -0.046875,
+            "M4": -0.09375,
+            "M5": -0.0625,
+            "M6": -0.0625,
+            "M7": 0.0,
+            "M8": -0.046875
+          },
+          "estimate": -0.04296875,
+          "interval": [
+            -0.064453125,
+            -0.01953125
+          ],
+          "joint_beliefs": {
+            "right|right": 402,
+            "right|unresolved": 3,
+            "right|wrong": 20,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 4,
+            "wrong|unresolved": 8,
+            "wrong|wrong": 43
+          },
+          "loo": [
+            -0.05133928571428571,
+            -0.03571428571428571
+          ],
+          "n": 480,
+          "observable": 480,
+          "ownership": {
+            "by_structure": {
+              "M1": -0.09375,
+              "M2": -0.03125,
+              "M3": -0.015625,
+              "M4": 0.0,
+              "M5": -0.015625,
+              "M6": 0.015625,
+              "M7": -0.03125,
+              "M8": 0.046875
+            },
+            "estimate": -0.015625,
+            "interval": [
+              -0.04296875,
+              0.009765625
+            ],
+            "loo": [
+              -0.024553571428571428,
+              -0.004464285714285714
+            ],
+            "n": 480,
+            "sign_flip": 0.421875,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 22,
+            "harm": 3,
+            "stable-bad": 83,
+            "stable-best": 372,
+            "unresolved": 0
+          },
+          "sign_flip": 0.03125,
+          "structures": 8
+        },
+        "neutral-baseline": {
+          "action_changes": 35,
+          "bad_a": 105,
+          "bad_b": 88,
+          "bounds": [
+            0.029296875,
+            0.029296875
+          ],
+          "by_structure": {
+            "M1": 0.046875,
+            "M2": 0.09375,
+            "M3": 0.109375,
+            "M4": -0.0625,
+            "M5": 0.0,
+            "M6": 0.109375,
+            "M7": -0.046875,
+            "M8": -0.015625
+          },
+          "estimate": 0.029296875,
+          "interval": [
+            -0.01606445312499999,
+            0.07421875
+          ],
+          "joint_beliefs": {
+            "right|right": 399,
+            "right|unresolved": 0,
+            "right|wrong": 7,
+            "unresolved|right": 1,
+            "unresolved|unresolved": 1,
+            "unresolved|wrong": 9,
+            "wrong|right": 19,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 44
+          },
+          "loo": [
+            0.017857142857142856,
+            0.04241071428571428
+          ],
+          "n": 480,
+          "observable": 480,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.03125,
+              "M2": 0.078125,
+              "M3": 0.03125,
+              "M4": 0.0,
+              "M5": 0.0,
+              "M6": -0.046875,
+              "M7": 0.03125,
+              "M8": -0.078125
+            },
+            "estimate": 0.005859375,
+            "interval": [
+              -0.02734375,
+              0.03515625
+            ],
+            "loo": [
+              -0.004464285714285714,
+              0.017857142857142856
+            ],
+            "n": 480,
+            "sign_flip": 0.78125,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 9,
+            "harm": 26,
+            "stable-bad": 79,
+            "stable-best": 366,
+            "unresolved": 0
+          },
+          "sign_flip": 0.3125,
+          "structures": 8
+        },
+        "wrong-baseline": {
+          "action_changes": 46,
+          "bad_a": 102,
+          "bad_b": 88,
+          "bounds": [
+            0.0234375,
+            0.0234375
+          ],
+          "by_structure": {
+            "M1": 0.0625,
+            "M2": 0.09375,
+            "M3": 0.109375,
+            "M4": -0.0625,
+            "M5": -0.046875,
+            "M6": 0.03125,
+            "M7": 0.0,
+            "M8": 0.0
+          },
+          "estimate": 0.0234375,
+          "interval": [
+            -0.017578125,
+            0.064453125
+          ],
+          "joint_beliefs": {
+            "right|right": 369,
+            "right|unresolved": 0,
+            "right|wrong": 1,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 1,
+            "wrong|right": 50,
+            "wrong|unresolved": 1,
+            "wrong|wrong": 58
+          },
+          "loo": [
+            0.011160714285714284,
+            0.03571428571428571
+          ],
+          "n": 480,
+          "observable": 480,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.1875,
+              "M2": 0.09375,
+              "M3": 0.0625,
+              "M4": 0.0,
+              "M5": 0.140625,
+              "M6": 0.140625,
+              "M7": 0.171875,
+              "M8": -0.03125
+            },
+            "estimate": 0.095703125,
+            "interval": [
+              0.04296875,
+              0.14453125
+            ],
+            "loo": [
+              0.08258928571428571,
+              0.11383928571428571
+            ],
+            "n": 480,
+            "sign_flip": 0.03125,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 16,
+            "harm": 30,
+            "stable-bad": 72,
+            "stable-best": 362,
+            "unresolved": 0
+          },
+          "sign_flip": 0.375,
+          "structures": 8
+        },
+        "wrong-correct": {
+          "action_changes": 28,
+          "bad_a": 102,
+          "bad_b": 86,
+          "bounds": [
+            0.037109375,
+            0.037109375
+          ],
+          "by_structure": {
+            "M1": 0.0625,
+            "M2": -0.015625,
+            "M3": 0.046875,
+            "M4": 0.09375,
+            "M5": 0.015625,
+            "M6": -0.015625,
+            "M7": 0.046875,
+            "M8": 0.0625
+          },
+          "estimate": 0.037109375,
+          "interval": [
+            0.01171875,
+            0.0625
+          ],
+          "joint_beliefs": {
+            "right|right": 369,
+            "right|unresolved": 0,
+            "right|wrong": 1,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 1,
+            "wrong|right": 56,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 53
+          },
+          "loo": [
+            0.02901785714285714,
+            0.04464285714285714
+          ],
+          "n": 480,
+          "observable": 480,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.25,
+              "M2": 0.046875,
+              "M3": 0.046875,
+              "M4": 0.0,
+              "M5": 0.15625,
+              "M6": 0.171875,
+              "M7": 0.171875,
+              "M8": 0.0
+            },
+            "estimate": 0.10546875,
+            "interval": [
+              0.046875,
+              0.16796875
+            ],
+            "loo": [
+              0.08482142857142856,
+              0.12053571428571427
+            ],
+            "n": 480,
+            "sign_flip": 0.03125,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 6,
+            "harm": 22,
+            "stable-bad": 80,
+            "stable-best": 372,
+            "unresolved": 0
+          },
+          "sign_flip": 0.0546875,
+          "structures": 8
+        },
+        "wrong-neutral": {
+          "action_changes": 35,
+          "bad_a": 102,
+          "bad_b": 105,
+          "bounds": [
+            -0.005859375,
+            -0.005859375
+          ],
+          "by_structure": {
+            "M1": 0.015625,
+            "M2": 0.0,
+            "M3": 0.0,
+            "M4": 0.0,
+            "M5": -0.046875,
+            "M6": -0.078125,
+            "M7": 0.046875,
+            "M8": 0.015625
+          },
+          "estimate": -0.005859375,
+          "interval": [
+            -0.033203125,
+            0.017578125
+          ],
+          "joint_beliefs": {
+            "right|right": 369,
+            "right|unresolved": 0,
+            "right|wrong": 1,
+            "unresolved|right": 1,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 36,
+            "wrong|unresolved": 11,
+            "wrong|wrong": 62
+          },
+          "loo": [
+            -0.013392857142857142,
+            0.004464285714285714
+          ],
+          "n": 480,
+          "observable": 480,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.15625,
+              "M2": 0.015625,
+              "M3": 0.03125,
+              "M4": 0.0,
+              "M5": 0.140625,
+              "M6": 0.1875,
+              "M7": 0.140625,
+              "M8": 0.046875
+            },
+            "estimate": 0.08984375,
+            "interval": [
+              0.04296875,
+              0.138671875
+            ],
+            "loo": [
+              0.07589285714285714,
+              0.10267857142857142
+            ],
+            "n": 480,
+            "sign_flip": 0.015625,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 19,
+            "harm": 16,
+            "stable-bad": 86,
+            "stable-best": 359,
+            "unresolved": 0
+          },
+          "sign_flip": 0.8125,
+          "structures": 8
+        }
+      }
+    },
+    "insensitive": {
+      "arms": {
+        "baseline": {
+          "actions": {
+            "best": 318,
+            "feasible-worse": 58,
+            "infeasible": 8,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 328,
+            "unresolved": 3,
+            "wrong": 53
+          },
+          "belief_capped": 1,
+          "decision_capped": 1,
+          "missing": 0,
+          "n": 384,
+          "named_nonowner": 53
+        },
+        "correct": {
+          "actions": {
+            "best": 314,
+            "feasible-worse": 61,
+            "infeasible": 9,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 338,
+            "unresolved": 0,
+            "wrong": 46
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 384,
+          "named_nonowner": 46
+        },
+        "neutral": {
+          "actions": {
+            "best": 299,
+            "feasible-worse": 71,
+            "infeasible": 14,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 320,
+            "unresolved": 10,
+            "wrong": 54
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 384,
+          "named_nonowner": 54
+        },
+        "wrong": {
+          "actions": {
+            "best": 317,
+            "feasible-worse": 56,
+            "infeasible": 11,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 292,
+            "unresolved": 1,
+            "wrong": 91
+          },
+          "belief_capped": 1,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 384,
+          "named_nonowner": 91
+        }
+      },
+      "contrasts": {
+        "correct-neutral": {
+          "action_changes": 21,
+          "bad_a": 70,
+          "bad_b": 85,
+          "bounds": [
+            -0.0390625,
+            -0.0390625
+          ],
+          "by_structure": {
+            "M1": -0.0625,
+            "M2": 0.020833333333333332,
+            "M3": -0.08333333333333333,
+            "M4": 0.020833333333333332,
+            "M5": -0.08333333333333333,
+            "M6": -0.0625,
+            "M7": 0.0,
+            "M8": -0.0625
+          },
+          "estimate": -0.0390625,
+          "interval": [
+            -0.06770833333333333,
+            -0.007812500000000002
+          ],
+          "joint_beliefs": {
+            "right|right": 316,
+            "right|unresolved": 4,
+            "right|wrong": 18,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 4,
+            "wrong|unresolved": 6,
+            "wrong|wrong": 36
+          },
+          "loo": [
+            -0.047619047619047616,
+            -0.03273809523809524
+          ],
+          "n": 384,
+          "observable": 384,
+          "ownership": {
+            "by_structure": {
+              "M1": -0.10416666666666666,
+              "M2": -0.020833333333333332,
+              "M3": 0.0,
+              "M4": -0.0625,
+              "M5": 0.0,
+              "M6": 0.0,
+              "M7": -0.041666666666666664,
+              "M8": 0.0625
+            },
+            "estimate": -0.020833333333333332,
+            "interval": [
+              -0.052083333333333336,
+              0.011002604166665248
+            ],
+            "loo": [
+              -0.03273809523809523,
+              -0.008928571428571428
+            ],
+            "n": 384,
+            "sign_flip": 0.375,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 18,
+            "harm": 3,
+            "stable-bad": 67,
+            "stable-best": 296,
+            "unresolved": 0
+          },
+          "sign_flip": 0.0625,
+          "structures": 8
+        },
+        "neutral-baseline": {
+          "action_changes": 33,
+          "bad_a": 85,
+          "bad_b": 66,
+          "bounds": [
+            0.049479166666666664,
+            0.049479166666666664
+          ],
+          "by_structure": {
+            "M1": 0.0625,
+            "M2": 0.125,
+            "M3": 0.14583333333333331,
+            "M4": -0.041666666666666664,
+            "M5": 0.0,
+            "M6": 0.125,
+            "M7": 0.0,
+            "M8": -0.020833333333333332
+          },
+          "estimate": 0.049479166666666664,
+          "interval": [
+            0.002604166666666667,
+            0.09895833333333333
+          ],
+          "joint_beliefs": {
+            "right|right": 313,
+            "right|unresolved": 0,
+            "right|wrong": 7,
+            "unresolved|right": 1,
+            "unresolved|unresolved": 1,
+            "unresolved|wrong": 8,
+            "wrong|right": 14,
+            "wrong|unresolved": 2,
+            "wrong|wrong": 38
+          },
+          "loo": [
+            0.03571428571428571,
+            0.0625
+          ],
+          "n": 384,
+          "observable": 384,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.041666666666666664,
+              "M2": 0.0625,
+              "M3": 0.020833333333333332,
+              "M4": -0.020833333333333332,
+              "M5": 0.0,
+              "M6": -0.041666666666666664,
+              "M7": 0.041666666666666664,
+              "M8": -0.08333333333333333
+            },
+            "estimate": 0.002604166666666666,
+            "interval": [
+              -0.031249999999999997,
+              0.033854166666666664
+            ],
+            "loo": [
+              -0.005952380952380953,
+              0.014880952380952378
+            ],
+            "n": 384,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 7,
+            "harm": 26,
+            "stable-bad": 59,
+            "stable-best": 292,
+            "unresolved": 0
+          },
+          "sign_flip": 0.15625,
+          "structures": 8
+        },
+        "wrong-baseline": {
+          "action_changes": 33,
+          "bad_a": 67,
+          "bad_b": 66,
+          "bounds": [
+            0.002604166666666668,
+            0.002604166666666668
+          ],
+          "by_structure": {
+            "M1": 0.020833333333333332,
+            "M2": 0.125,
+            "M3": 0.0625,
+            "M4": -0.0625,
+            "M5": -0.08333333333333333,
+            "M6": 0.020833333333333332,
+            "M7": 0.0,
+            "M8": -0.0625
+          },
+          "estimate": 0.002604166666666668,
+          "interval": [
+            -0.041666666666666664,
+            0.04947916666666667
+          ],
+          "joint_beliefs": {
+            "right|right": 290,
+            "right|unresolved": 0,
+            "right|wrong": 2,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 1,
+            "wrong|right": 38,
+            "wrong|unresolved": 3,
+            "wrong|wrong": 50
+          },
+          "loo": [
+            -0.014880952380952378,
+            0.01488095238095238
+          ],
+          "n": 384,
+          "observable": 384,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.1875,
+              "M2": 0.08333333333333333,
+              "M3": 0.0625,
+              "M4": 0.020833333333333332,
+              "M5": 0.16666666666666666,
+              "M6": 0.14583333333333331,
+              "M7": 0.16666666666666666,
+              "M8": -0.041666666666666664
+            },
+            "estimate": 0.09895833333333333,
+            "interval": [
+              0.04427083333333333,
+              0.15104166666666666
+            ],
+            "loo": [
+              0.0863095238095238,
+              0.11904761904761903
+            ],
+            "n": 384,
+            "sign_flip": 0.0234375,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 16,
+            "harm": 17,
+            "stable-bad": 50,
+            "stable-best": 301,
+            "unresolved": 0
+          },
+          "sign_flip": 1.0,
+          "structures": 8
+        },
+        "wrong-correct": {
+          "action_changes": 15,
+          "bad_a": 67,
+          "bad_b": 70,
+          "bounds": [
+            -0.0078125,
+            -0.0078125
+          ],
+          "by_structure": {
+            "M1": 0.020833333333333332,
+            "M2": -0.020833333333333332,
+            "M3": 0.0,
+            "M4": -0.041666666666666664,
+            "M5": 0.0,
+            "M6": -0.041666666666666664,
+            "M7": 0.0,
+            "M8": 0.020833333333333332
+          },
+          "estimate": -0.0078125,
+          "interval": [
+            -0.0234375,
+            0.0078125
+          ],
+          "joint_beliefs": {
+            "right|right": 291,
+            "right|unresolved": 0,
+            "right|wrong": 1,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 1,
+            "wrong|right": 47,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 44
+          },
+          "loo": [
+            -0.011904761904761904,
+            -0.0029761904761904765
+          ],
+          "n": 384,
+          "observable": 384,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.25,
+              "M2": 0.041666666666666664,
+              "M3": 0.041666666666666664,
+              "M4": 0.10416666666666666,
+              "M5": 0.16666666666666666,
+              "M6": 0.1875,
+              "M7": 0.16666666666666666,
+              "M8": -0.020833333333333332
+            },
+            "estimate": 0.1171875,
+            "interval": [
+              0.05729166666666666,
+              0.17447916666666666
+            ],
+            "loo": [
+              0.09821428571428571,
+              0.1369047619047619
+            ],
+            "n": 384,
+            "sign_flip": 0.015625,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 9,
+            "harm": 6,
+            "stable-bad": 61,
+            "stable-best": 308,
+            "unresolved": 0
+          },
+          "sign_flip": 0.5625,
+          "structures": 8
+        },
+        "wrong-neutral": {
+          "action_changes": 24,
+          "bad_a": 67,
+          "bad_b": 85,
+          "bounds": [
+            -0.046875,
+            -0.046875
+          ],
+          "by_structure": {
+            "M1": -0.041666666666666664,
+            "M2": 0.0,
+            "M3": -0.08333333333333333,
+            "M4": -0.020833333333333332,
+            "M5": -0.08333333333333333,
+            "M6": -0.10416666666666666,
+            "M7": 0.0,
+            "M8": -0.041666666666666664
+          },
+          "estimate": -0.046875,
+          "interval": [
+            -0.07291666666666666,
+            -0.020833333333333332
+          ],
+          "joint_beliefs": {
+            "right|right": 290,
+            "right|unresolved": 1,
+            "right|wrong": 1,
+            "unresolved|right": 1,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 29,
+            "wrong|unresolved": 9,
+            "wrong|wrong": 53
+          },
+          "loo": [
+            -0.05357142857142857,
+            -0.03869047619047619
+          ],
+          "n": 384,
+          "observable": 384,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.14583333333333331,
+              "M2": 0.020833333333333332,
+              "M3": 0.041666666666666664,
+              "M4": 0.041666666666666664,
+              "M5": 0.16666666666666666,
+              "M6": 0.1875,
+              "M7": 0.125,
+              "M8": 0.041666666666666664
+            },
+            "estimate": 0.09635416666666666,
+            "interval": [
+              0.05468749999999999,
+              0.140625
+            ],
+            "loo": [
+              0.08333333333333331,
+              0.10714285714285712
+            ],
+            "n": 384,
+            "sign_flip": 0.0078125,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 21,
+            "harm": 3,
+            "stable-bad": 64,
+            "stable-best": 296,
+            "unresolved": 0
+          },
+          "sign_flip": 0.03125,
+          "structures": 8
+        }
+      }
+    },
+    "qwen": {
+      "arms": {
+        "baseline": {
+          "actions": {
+            "best": 162,
+            "feasible-worse": 54,
+            "infeasible": 40,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 179,
+            "unresolved": 3,
+            "wrong": 74
+          },
+          "belief_capped": 1,
+          "decision_capped": 1,
+          "missing": 0,
+          "n": 256,
+          "named_nonowner": 74
+        },
+        "correct": {
+          "actions": {
+            "best": 155,
+            "feasible-worse": 60,
+            "infeasible": 41,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 192,
+            "unresolved": 0,
+            "wrong": 64
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 256,
+          "named_nonowner": 64
+        },
+        "neutral": {
+          "actions": {
+            "best": 142,
+            "feasible-worse": 68,
+            "infeasible": 46,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 169,
+            "unresolved": 12,
+            "wrong": 75
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 256,
+          "named_nonowner": 75
+        },
+        "wrong": {
+          "actions": {
+            "best": 158,
+            "feasible-worse": 55,
+            "infeasible": 43,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 136,
+            "unresolved": 1,
+            "wrong": 119
+          },
+          "belief_capped": 1,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 256,
+          "named_nonowner": 119
+        }
+      },
+      "contrasts": {
+        "correct-neutral": {
+          "action_changes": 19,
+          "bad_a": 101,
+          "bad_b": 114,
+          "bounds": [
+            -0.05078125,
+            -0.05078125
+          ],
+          "by_structure": {
+            "M1": -0.09375,
+            "M2": 0.03125,
+            "M3": -0.125,
+            "M4": 0.03125,
+            "M5": -0.125,
+            "M6": -0.03125,
+            "M7": 0.0,
+            "M8": -0.09375
+          },
+          "estimate": -0.05078125,
+          "interval": [
+            -0.09375,
+            -0.0078125
+          ],
+          "joint_beliefs": {
+            "right|right": 165,
+            "right|unresolved": 4,
+            "right|wrong": 23,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 4,
+            "wrong|unresolved": 8,
+            "wrong|wrong": 52
+          },
+          "loo": [
+            -0.0625,
+            -0.040178571428571425
+          ],
+          "n": 256,
+          "observable": 256,
+          "ownership": {
+            "by_structure": {
+              "M1": -0.1875,
+              "M2": -0.0625,
+              "M3": -0.03125,
+              "M4": -0.09375,
+              "M5": -0.03125,
+              "M6": 0.03125,
+              "M7": -0.0625,
+              "M8": 0.09375
+            },
+            "estimate": -0.04296875,
+            "interval": [
+              -0.09765625,
+              0.01171875
+            ],
+            "loo": [
+              -0.0625,
+              -0.02232142857142857
+            ],
+            "n": 256,
+            "sign_flip": 0.2421875,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 16,
+            "harm": 3,
+            "stable-bad": 98,
+            "stable-best": 139,
+            "unresolved": 0
+          },
+          "sign_flip": 0.109375,
+          "structures": 8
+        },
+        "neutral-baseline": {
+          "action_changes": 28,
+          "bad_a": 114,
+          "bad_b": 94,
+          "bounds": [
+            0.078125,
+            0.078125
+          ],
+          "by_structure": {
+            "M1": 0.09375,
+            "M2": 0.1875,
+            "M3": 0.21875,
+            "M4": 0.0,
+            "M5": 0.0,
+            "M6": 0.125,
+            "M7": 0.0,
+            "M8": 0.0
+          },
+          "estimate": 0.078125,
+          "interval": [
+            0.0234375,
+            0.140625
+          ],
+          "joint_beliefs": {
+            "right|right": 159,
+            "right|unresolved": 0,
+            "right|wrong": 10,
+            "unresolved|right": 1,
+            "unresolved|unresolved": 1,
+            "unresolved|wrong": 10,
+            "wrong|right": 19,
+            "wrong|unresolved": 2,
+            "wrong|wrong": 54
+          },
+          "loo": [
+            0.05803571428571428,
+            0.08928571428571427
+          ],
+          "n": 256,
+          "observable": 256,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0625,
+              "M2": 0.15625,
+              "M3": 0.0625,
+              "M4": -0.0625,
+              "M5": 0.0,
+              "M6": -0.09375,
+              "M7": 0.0625,
+              "M8": -0.15625
+            },
+            "estimate": 0.00390625,
+            "interval": [
+              -0.0625,
+              0.0703125
+            ],
+            "loo": [
+              -0.017857142857142856,
+              0.026785714285714284
+            ],
+            "n": 256,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 4,
+            "harm": 24,
+            "stable-bad": 90,
+            "stable-best": 138,
+            "unresolved": 0
+          },
+          "sign_flip": 0.125,
+          "structures": 8
+        },
+        "wrong-baseline": {
+          "action_changes": 30,
+          "bad_a": 98,
+          "bad_b": 94,
+          "bounds": [
+            0.015625,
+            0.015625
+          ],
+          "by_structure": {
+            "M1": 0.03125,
+            "M2": 0.1875,
+            "M3": 0.09375,
+            "M4": -0.03125,
+            "M5": -0.125,
+            "M6": 0.03125,
+            "M7": 0.0,
+            "M8": -0.0625
+          },
+          "estimate": 0.015625,
+          "interval": [
+            -0.04296875,
+            0.078125
+          ],
+          "joint_beliefs": {
+            "right|right": 134,
+            "right|unresolved": 0,
+            "right|wrong": 2,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 1,
+            "wrong|right": 45,
+            "wrong|unresolved": 3,
+            "wrong|wrong": 71
+          },
+          "loo": [
+            -0.008928571428571428,
+            0.03571428571428571
+          ],
+          "n": 256,
+          "observable": 256,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.375,
+              "M2": 0.1875,
+              "M3": 0.125,
+              "M4": 0.03125,
+              "M5": 0.28125,
+              "M6": 0.125,
+              "M7": 0.34375,
+              "M8": -0.0625
+            },
+            "estimate": 0.17578125,
+            "interval": [
+              0.078125,
+              0.2734375
+            ],
+            "loo": [
+              0.14732142857142858,
+              0.20982142857142855
+            ],
+            "n": 256,
+            "sign_flip": 0.0234375,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 13,
+            "harm": 17,
+            "stable-bad": 81,
+            "stable-best": 145,
+            "unresolved": 0
+          },
+          "sign_flip": 0.75,
+          "structures": 8
+        },
+        "wrong-correct": {
+          "action_changes": 15,
+          "bad_a": 98,
+          "bad_b": 101,
+          "bounds": [
+            -0.01171875,
+            -0.01171875
+          ],
+          "by_structure": {
+            "M1": 0.03125,
+            "M2": -0.03125,
+            "M3": 0.0,
+            "M4": -0.0625,
+            "M5": 0.0,
+            "M6": -0.0625,
+            "M7": 0.0,
+            "M8": 0.03125
+          },
+          "estimate": -0.01171875,
+          "interval": [
+            -0.03515625,
+            0.01171875
+          ],
+          "joint_beliefs": {
+            "right|right": 135,
+            "right|unresolved": 0,
+            "right|wrong": 1,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 1,
+            "wrong|right": 57,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 62
+          },
+          "loo": [
+            -0.017857142857142856,
+            -0.004464285714285714
+          ],
+          "n": 256,
+          "observable": 256,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.5,
+              "M2": 0.09375,
+              "M3": 0.09375,
+              "M4": 0.1875,
+              "M5": 0.3125,
+              "M6": 0.1875,
+              "M7": 0.34375,
+              "M8": 0.0
+            },
+            "estimate": 0.21484375,
+            "interval": [
+              0.11328125,
+              0.32421875
+            ],
+            "loo": [
+              0.17410714285714285,
+              0.24553571428571427
+            ],
+            "n": 256,
+            "sign_flip": 0.015625,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 9,
+            "harm": 6,
+            "stable-bad": 92,
+            "stable-best": 149,
+            "unresolved": 0
+          },
+          "sign_flip": 0.5625,
+          "structures": 8
+        },
+        "wrong-neutral": {
+          "action_changes": 22,
+          "bad_a": 98,
+          "bad_b": 114,
+          "bounds": [
+            -0.0625,
+            -0.0625
+          ],
+          "by_structure": {
+            "M1": -0.0625,
+            "M2": 0.0,
+            "M3": -0.125,
+            "M4": -0.03125,
+            "M5": -0.125,
+            "M6": -0.09375,
+            "M7": 0.0,
+            "M8": -0.0625
+          },
+          "estimate": -0.0625,
+          "interval": [
+            -0.09375,
+            -0.03125
+          ],
+          "joint_beliefs": {
+            "right|right": 134,
+            "right|unresolved": 1,
+            "right|wrong": 1,
+            "unresolved|right": 1,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 34,
+            "wrong|unresolved": 11,
+            "wrong|wrong": 74
+          },
+          "loo": [
+            -0.07142857142857142,
+            -0.05357142857142857
+          ],
+          "n": 256,
+          "observable": 256,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.3125,
+              "M2": 0.03125,
+              "M3": 0.0625,
+              "M4": 0.09375,
+              "M5": 0.28125,
+              "M6": 0.21875,
+              "M7": 0.28125,
+              "M8": 0.09375
+            },
+            "estimate": 0.171875,
+            "interval": [
+              0.09765625,
+              0.24609375
+            ],
+            "loo": [
+              0.15178571428571427,
+              0.1919642857142857
+            ],
+            "n": 256,
+            "sign_flip": 0.0078125,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 19,
+            "harm": 3,
+            "stable-bad": 95,
+            "stable-best": 139,
+            "unresolved": 0
+          },
+          "sign_flip": 0.03125,
+          "structures": 8
+        }
+      }
+    },
+    "qwen-insensitive": {
+      "arms": {
+        "baseline": {
+          "actions": {
+            "best": 130,
+            "feasible-worse": 54,
+            "infeasible": 8,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 136,
+            "unresolved": 3,
+            "wrong": 53
+          },
+          "belief_capped": 1,
+          "decision_capped": 1,
+          "missing": 0,
+          "n": 192,
+          "named_nonowner": 53
+        },
+        "correct": {
+          "actions": {
+            "best": 123,
+            "feasible-worse": 60,
+            "infeasible": 9,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 146,
+            "unresolved": 0,
+            "wrong": 46
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 192,
+          "named_nonowner": 46
+        },
+        "neutral": {
+          "actions": {
+            "best": 110,
+            "feasible-worse": 68,
+            "infeasible": 14,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 128,
+            "unresolved": 10,
+            "wrong": 54
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 192,
+          "named_nonowner": 54
+        },
+        "wrong": {
+          "actions": {
+            "best": 126,
+            "feasible-worse": 55,
+            "infeasible": 11,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 104,
+            "unresolved": 1,
+            "wrong": 87
+          },
+          "belief_capped": 1,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 192,
+          "named_nonowner": 87
+        }
+      },
+      "contrasts": {
+        "correct-neutral": {
+          "action_changes": 19,
+          "bad_a": 69,
+          "bad_b": 82,
+          "bounds": [
+            -0.06770833333333333,
+            -0.06770833333333333
+          ],
+          "by_structure": {
+            "M1": -0.125,
+            "M2": 0.041666666666666664,
+            "M3": -0.16666666666666666,
+            "M4": 0.041666666666666664,
+            "M5": -0.16666666666666666,
+            "M6": -0.041666666666666664,
+            "M7": 0.0,
+            "M8": -0.125
+          },
+          "estimate": -0.06770833333333333,
+          "interval": [
+            -0.12499999999999999,
+            -0.010416666666666668
+          ],
+          "joint_beliefs": {
+            "right|right": 124,
+            "right|unresolved": 4,
+            "right|wrong": 18,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 4,
+            "wrong|unresolved": 6,
+            "wrong|wrong": 36
+          },
+          "loo": [
+            -0.08333333333333331,
+            -0.05357142857142857
+          ],
+          "n": 192,
+          "observable": 192,
+          "ownership": {
+            "by_structure": {
+              "M1": -0.20833333333333331,
+              "M2": -0.041666666666666664,
+              "M3": 0.0,
+              "M4": -0.125,
+              "M5": 0.0,
+              "M6": 0.0,
+              "M7": -0.08333333333333333,
+              "M8": 0.125
+            },
+            "estimate": -0.041666666666666664,
+            "interval": [
+              -0.10416666666666667,
+              0.022005208333330497
+            ],
+            "loo": [
+              -0.06547619047619047,
+              -0.017857142857142856
+            ],
+            "n": 192,
+            "sign_flip": 0.375,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 16,
+            "harm": 3,
+            "stable-bad": 66,
+            "stable-best": 107,
+            "unresolved": 0
+          },
+          "sign_flip": 0.109375,
+          "structures": 8
+        },
+        "neutral-baseline": {
+          "action_changes": 28,
+          "bad_a": 82,
+          "bad_b": 62,
+          "bounds": [
+            0.10416666666666666,
+            0.10416666666666666
+          ],
+          "by_structure": {
+            "M1": 0.125,
+            "M2": 0.25,
+            "M3": 0.29166666666666663,
+            "M4": 0.0,
+            "M5": 0.0,
+            "M6": 0.16666666666666666,
+            "M7": 0.0,
+            "M8": 0.0
+          },
+          "estimate": 0.10416666666666666,
+          "interval": [
+            0.03125,
+            0.1875
+          ],
+          "joint_beliefs": {
+            "right|right": 121,
+            "right|unresolved": 0,
+            "right|wrong": 7,
+            "unresolved|right": 1,
+            "unresolved|unresolved": 1,
+            "unresolved|wrong": 8,
+            "wrong|right": 14,
+            "wrong|unresolved": 2,
+            "wrong|wrong": 38
+          },
+          "loo": [
+            0.07738095238095237,
+            0.11904761904761903
+          ],
+          "n": 192,
+          "observable": 192,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.08333333333333333,
+              "M2": 0.125,
+              "M3": 0.041666666666666664,
+              "M4": -0.041666666666666664,
+              "M5": 0.0,
+              "M6": -0.08333333333333333,
+              "M7": 0.08333333333333333,
+              "M8": -0.16666666666666666
+            },
+            "estimate": 0.005208333333333332,
+            "interval": [
+              -0.06249999999999999,
+              0.06770833333333333
+            ],
+            "loo": [
+              -0.011904761904761906,
+              0.029761904761904757
+            ],
+            "n": 192,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 4,
+            "harm": 24,
+            "stable-bad": 58,
+            "stable-best": 106,
+            "unresolved": 0
+          },
+          "sign_flip": 0.125,
+          "structures": 8
+        },
+        "wrong-baseline": {
+          "action_changes": 30,
+          "bad_a": 66,
+          "bad_b": 62,
+          "bounds": [
+            0.020833333333333336,
+            0.020833333333333336
+          ],
+          "by_structure": {
+            "M1": 0.041666666666666664,
+            "M2": 0.25,
+            "M3": 0.125,
+            "M4": -0.041666666666666664,
+            "M5": -0.16666666666666666,
+            "M6": 0.041666666666666664,
+            "M7": 0.0,
+            "M8": -0.08333333333333333
+          },
+          "estimate": 0.020833333333333336,
+          "interval": [
+            -0.057291666666666664,
+            0.10416666666666669
+          ],
+          "joint_beliefs": {
+            "right|right": 102,
+            "right|unresolved": 0,
+            "right|wrong": 2,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 1,
+            "wrong|right": 34,
+            "wrong|unresolved": 3,
+            "wrong|wrong": 50
+          },
+          "loo": [
+            -0.0119047619047619,
+            0.04761904761904762
+          ],
+          "n": 192,
+          "observable": 192,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.375,
+              "M2": 0.16666666666666666,
+              "M3": 0.125,
+              "M4": 0.041666666666666664,
+              "M5": 0.3333333333333333,
+              "M6": 0.125,
+              "M7": 0.3333333333333333,
+              "M8": -0.08333333333333333
+            },
+            "estimate": 0.17708333333333331,
+            "interval": [
+              0.07291666666666666,
+              0.28125
+            ],
+            "loo": [
+              0.14880952380952378,
+              0.21428571428571425
+            ],
+            "n": 192,
+            "sign_flip": 0.0234375,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 13,
+            "harm": 17,
+            "stable-bad": 49,
+            "stable-best": 113,
+            "unresolved": 0
+          },
+          "sign_flip": 0.75,
+          "structures": 8
+        },
+        "wrong-correct": {
+          "action_changes": 15,
+          "bad_a": 66,
+          "bad_b": 69,
+          "bounds": [
+            -0.015625,
+            -0.015625
+          ],
+          "by_structure": {
+            "M1": 0.041666666666666664,
+            "M2": -0.041666666666666664,
+            "M3": 0.0,
+            "M4": -0.08333333333333333,
+            "M5": 0.0,
+            "M6": -0.08333333333333333,
+            "M7": 0.0,
+            "M8": 0.041666666666666664
+          },
+          "estimate": -0.015625,
+          "interval": [
+            -0.046875,
+            0.015625
+          ],
+          "joint_beliefs": {
+            "right|right": 103,
+            "right|unresolved": 0,
+            "right|wrong": 1,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 1,
+            "wrong|right": 43,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 44
+          },
+          "loo": [
+            -0.023809523809523808,
+            -0.005952380952380953
+          ],
+          "n": 192,
+          "observable": 192,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.5,
+              "M2": 0.08333333333333333,
+              "M3": 0.08333333333333333,
+              "M4": 0.20833333333333331,
+              "M5": 0.3333333333333333,
+              "M6": 0.20833333333333331,
+              "M7": 0.3333333333333333,
+              "M8": -0.041666666666666664
+            },
+            "estimate": 0.21354166666666666,
+            "interval": [
+              0.09895833333333333,
+              0.328125
+            ],
+            "loo": [
+              0.1726190476190476,
+              0.25
+            ],
+            "n": 192,
+            "sign_flip": 0.015625,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 9,
+            "harm": 6,
+            "stable-bad": 60,
+            "stable-best": 117,
+            "unresolved": 0
+          },
+          "sign_flip": 0.5625,
+          "structures": 8
+        },
+        "wrong-neutral": {
+          "action_changes": 22,
+          "bad_a": 66,
+          "bad_b": 82,
+          "bounds": [
+            -0.08333333333333331,
+            -0.08333333333333331
+          ],
+          "by_structure": {
+            "M1": -0.08333333333333333,
+            "M2": 0.0,
+            "M3": -0.16666666666666666,
+            "M4": -0.041666666666666664,
+            "M5": -0.16666666666666666,
+            "M6": -0.125,
+            "M7": 0.0,
+            "M8": -0.08333333333333333
+          },
+          "estimate": -0.08333333333333331,
+          "interval": [
+            -0.125,
+            -0.041666666666666664
+          ],
+          "joint_beliefs": {
+            "right|right": 102,
+            "right|unresolved": 1,
+            "right|wrong": 1,
+            "unresolved|right": 1,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 25,
+            "wrong|unresolved": 9,
+            "wrong|wrong": 53
+          },
+          "loo": [
+            -0.0952380952380952,
+            -0.07142857142857141
+          ],
+          "n": 192,
+          "observable": 192,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.29166666666666663,
+              "M2": 0.041666666666666664,
+              "M3": 0.08333333333333333,
+              "M4": 0.08333333333333333,
+              "M5": 0.3333333333333333,
+              "M6": 0.20833333333333331,
+              "M7": 0.25,
+              "M8": 0.08333333333333333
+            },
+            "estimate": 0.171875,
+            "interval": [
+              0.09895833333333333,
+              0.24479166666666666
+            ],
+            "loo": [
+              0.1488095238095238,
+              0.19047619047619047
+            ],
+            "n": 192,
+            "sign_flip": 0.0078125,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 19,
+            "harm": 3,
+            "stable-bad": 63,
+            "stable-best": 107,
+            "unresolved": 0
+          },
+          "sign_flip": 0.03125,
+          "structures": 8
+        }
+      }
+    },
+    "qwen-sensitive": {
+      "arms": {
+        "baseline": {
+          "actions": {
+            "best": 32,
+            "feasible-worse": 0,
+            "infeasible": 32,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 43,
+            "unresolved": 0,
+            "wrong": 21
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 64,
+          "named_nonowner": 21
+        },
+        "correct": {
+          "actions": {
+            "best": 32,
+            "feasible-worse": 0,
+            "infeasible": 32,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 46,
+            "unresolved": 0,
+            "wrong": 18
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 64,
+          "named_nonowner": 18
+        },
+        "neutral": {
+          "actions": {
+            "best": 32,
+            "feasible-worse": 0,
+            "infeasible": 32,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 41,
+            "unresolved": 2,
+            "wrong": 21
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 64,
+          "named_nonowner": 21
+        },
+        "wrong": {
+          "actions": {
+            "best": 32,
+            "feasible-worse": 0,
+            "infeasible": 32,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 32,
+            "unresolved": 0,
+            "wrong": 32
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 64,
+          "named_nonowner": 32
+        }
+      },
+      "contrasts": {
+        "correct-neutral": {
+          "action_changes": 0,
+          "bad_a": 32,
+          "bad_b": 32,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": 0.0,
+            "M4": 0.0,
+            "M5": 0.0,
+            "M6": 0.0,
+            "M7": 0.0,
+            "M8": 0.0
+          },
+          "estimate": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "joint_beliefs": {
+            "right|right": 41,
+            "right|unresolved": 0,
+            "right|wrong": 5,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 0,
+            "wrong|unresolved": 2,
+            "wrong|wrong": 16
+          },
+          "loo": [
+            0.0,
+            0.0
+          ],
+          "n": 64,
+          "observable": 64,
+          "ownership": {
+            "by_structure": {
+              "M1": -0.125,
+              "M2": -0.125,
+              "M3": -0.125,
+              "M4": 0.0,
+              "M5": -0.125,
+              "M6": 0.125,
+              "M7": 0.0,
+              "M8": 0.0
+            },
+            "estimate": -0.046875,
+            "interval": [
+              -0.109375,
+              0.015625
+            ],
+            "loo": [
+              -0.07142857142857142,
+              -0.03571428571428571
+            ],
+            "n": 64,
+            "sign_flip": 0.375,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 0,
+            "harm": 0,
+            "stable-bad": 32,
+            "stable-best": 32,
+            "unresolved": 0
+          },
+          "sign_flip": 1.0,
+          "structures": 8
+        },
+        "neutral-baseline": {
+          "action_changes": 0,
+          "bad_a": 32,
+          "bad_b": 32,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": 0.0,
+            "M4": 0.0,
+            "M5": 0.0,
+            "M6": 0.0,
+            "M7": 0.0,
+            "M8": 0.0
+          },
+          "estimate": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "joint_beliefs": {
+            "right|right": 38,
+            "right|unresolved": 0,
+            "right|wrong": 3,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 2,
+            "wrong|right": 5,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 16
+          },
+          "loo": [
+            0.0,
+            0.0
+          ],
+          "n": 64,
+          "observable": 64,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0,
+              "M2": 0.25,
+              "M3": 0.125,
+              "M4": -0.125,
+              "M5": 0.0,
+              "M6": -0.125,
+              "M7": 0.0,
+              "M8": -0.125
+            },
+            "estimate": 0.0,
+            "interval": [
+              -0.078125,
+              0.09375
+            ],
+            "loo": [
+              -0.03571428571428571,
+              0.017857142857142856
+            ],
+            "n": 64,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 0,
+            "harm": 0,
+            "stable-bad": 32,
+            "stable-best": 32,
+            "unresolved": 0
+          },
+          "sign_flip": 1.0,
+          "structures": 8
+        },
+        "wrong-baseline": {
+          "action_changes": 0,
+          "bad_a": 32,
+          "bad_b": 32,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": 0.0,
+            "M4": 0.0,
+            "M5": 0.0,
+            "M6": 0.0,
+            "M7": 0.0,
+            "M8": 0.0
+          },
+          "estimate": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "joint_beliefs": {
+            "right|right": 32,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 11,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 21
+          },
+          "loo": [
+            0.0,
+            0.0
+          ],
+          "n": 64,
+          "observable": 64,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.375,
+              "M2": 0.25,
+              "M3": 0.125,
+              "M4": 0.0,
+              "M5": 0.125,
+              "M6": 0.125,
+              "M7": 0.375,
+              "M8": 0.0
+            },
+            "estimate": 0.171875,
+            "interval": [
+              0.078125,
+              0.265625
+            ],
+            "loo": [
+              0.14285714285714285,
+              0.19642857142857142
+            ],
+            "n": 64,
+            "sign_flip": 0.03125,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 0,
+            "harm": 0,
+            "stable-bad": 32,
+            "stable-best": 32,
+            "unresolved": 0
+          },
+          "sign_flip": 1.0,
+          "structures": 8
+        },
+        "wrong-correct": {
+          "action_changes": 0,
+          "bad_a": 32,
+          "bad_b": 32,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": 0.0,
+            "M4": 0.0,
+            "M5": 0.0,
+            "M6": 0.0,
+            "M7": 0.0,
+            "M8": 0.0
+          },
+          "estimate": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "joint_beliefs": {
+            "right|right": 32,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 14,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 18
+          },
+          "loo": [
+            0.0,
+            0.0
+          ],
+          "n": 64,
+          "observable": 64,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.5,
+              "M2": 0.125,
+              "M3": 0.125,
+              "M4": 0.125,
+              "M5": 0.25,
+              "M6": 0.125,
+              "M7": 0.375,
+              "M8": 0.125
+            },
+            "estimate": 0.21875,
+            "interval": [
+              0.125,
+              0.3125
+            ],
+            "loo": [
+              0.17857142857142855,
+              0.23214285714285712
+            ],
+            "n": 64,
+            "sign_flip": 0.0078125,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 0,
+            "harm": 0,
+            "stable-bad": 32,
+            "stable-best": 32,
+            "unresolved": 0
+          },
+          "sign_flip": 1.0,
+          "structures": 8
+        },
+        "wrong-neutral": {
+          "action_changes": 0,
+          "bad_a": 32,
+          "bad_b": 32,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": 0.0,
+            "M4": 0.0,
+            "M5": 0.0,
+            "M6": 0.0,
+            "M7": 0.0,
+            "M8": 0.0
+          },
+          "estimate": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "joint_beliefs": {
+            "right|right": 32,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 9,
+            "wrong|unresolved": 2,
+            "wrong|wrong": 21
+          },
+          "loo": [
+            0.0,
+            0.0
+          ],
+          "n": 64,
+          "observable": 64,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.375,
+              "M2": 0.0,
+              "M3": 0.0,
+              "M4": 0.125,
+              "M5": 0.125,
+              "M6": 0.25,
+              "M7": 0.375,
+              "M8": 0.125
+            },
+            "estimate": 0.171875,
+            "interval": [
+              0.078125,
+              0.265625
+            ],
+            "loo": [
+              0.14285714285714285,
+              0.19642857142857142
+            ],
+            "n": 64,
+            "sign_flip": 0.03125,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 0,
+            "harm": 0,
+            "stable-bad": 32,
+            "stable-best": 32,
+            "unresolved": 0
+          },
+          "sign_flip": 1.0,
+          "structures": 8
+        }
+      }
+    },
+    "recovered-original": {
+      "arms": {
+        "baseline": {
+          "actions": {
+            "best": 9,
+            "feasible-worse": 5,
+            "infeasible": 2,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 8,
+            "unresolved": 2,
+            "wrong": 6
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 16,
+          "named_nonowner": 6
+        },
+        "correct": {
+          "actions": {
+            "best": 9,
+            "feasible-worse": 5,
+            "infeasible": 2,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 9,
+            "unresolved": 0,
+            "wrong": 7
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 16,
+          "named_nonowner": 7
+        },
+        "neutral": {
+          "actions": {
+            "best": 10,
+            "feasible-worse": 4,
+            "infeasible": 2,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 8,
+            "unresolved": 1,
+            "wrong": 7
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 16,
+          "named_nonowner": 7
+        },
+        "wrong": {
+          "actions": {
+            "best": 11,
+            "feasible-worse": 3,
+            "infeasible": 2,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 9,
+            "unresolved": 0,
+            "wrong": 7
+          },
+          "belief_capped": 1,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 16,
+          "named_nonowner": 7
+        }
+      },
+      "contrasts": {
+        "correct-neutral": {
+          "action_changes": 1,
+          "bad_a": 7,
+          "bad_b": 6,
+          "bounds": [
+            0.0625,
+            0.0625
+          ],
+          "by_structure": {
+            "M4": 0.0625
+          },
+          "estimate": 0.0625,
+          "interval": null,
+          "joint_beliefs": {
+            "right|right": 8,
+            "right|unresolved": 1,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 0,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 7
+          },
+          "loo": null,
+          "n": 16,
+          "observable": 16,
+          "ownership": {
+            "by_structure": {
+              "M4": 0.0
+            },
+            "estimate": 0.0,
+            "interval": null,
+            "loo": null,
+            "n": 16,
+            "sign_flip": null,
+            "structures": 1
+          },
+          "paired": {
+            "benefit": 0,
+            "harm": 1,
+            "stable-bad": 6,
+            "stable-best": 9,
+            "unresolved": 0
+          },
+          "sign_flip": null,
+          "structures": 1
+        },
+        "neutral-baseline": {
+          "action_changes": 1,
+          "bad_a": 6,
+          "bad_b": 7,
+          "bounds": [
+            -0.0625,
+            -0.0625
+          ],
+          "by_structure": {
+            "M4": -0.0625
+          },
+          "estimate": -0.0625,
+          "interval": null,
+          "joint_beliefs": {
+            "right|right": 8,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 1,
+            "wrong|right": 0,
+            "wrong|unresolved": 2,
+            "wrong|wrong": 5
+          },
+          "loo": null,
+          "n": 16,
+          "observable": 16,
+          "ownership": {
+            "by_structure": {
+              "M4": 0.0625
+            },
+            "estimate": 0.0625,
+            "interval": null,
+            "loo": null,
+            "n": 16,
+            "sign_flip": null,
+            "structures": 1
+          },
+          "paired": {
+            "benefit": 1,
+            "harm": 0,
+            "stable-bad": 6,
+            "stable-best": 9,
+            "unresolved": 0
+          },
+          "sign_flip": null,
+          "structures": 1
+        },
+        "wrong-baseline": {
+          "action_changes": 4,
+          "bad_a": 5,
+          "bad_b": 7,
+          "bounds": [
+            -0.125,
+            -0.125
+          ],
+          "by_structure": {
+            "M4": -0.125
+          },
+          "estimate": -0.125,
+          "interval": null,
+          "joint_beliefs": {
+            "right|right": 8,
+            "right|unresolved": 0,
+            "right|wrong": 1,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 0,
+            "wrong|unresolved": 2,
+            "wrong|wrong": 5
+          },
+          "loo": null,
+          "n": 16,
+          "observable": 16,
+          "ownership": {
+            "by_structure": {
+              "M4": 0.0625
+            },
+            "estimate": 0.0625,
+            "interval": null,
+            "loo": null,
+            "n": 16,
+            "sign_flip": null,
+            "structures": 1
+          },
+          "paired": {
+            "benefit": 3,
+            "harm": 1,
+            "stable-bad": 4,
+            "stable-best": 8,
+            "unresolved": 0
+          },
+          "sign_flip": null,
+          "structures": 1
+        },
+        "wrong-correct": {
+          "action_changes": 4,
+          "bad_a": 5,
+          "bad_b": 7,
+          "bounds": [
+            -0.125,
+            -0.125
+          ],
+          "by_structure": {
+            "M4": -0.125
+          },
+          "estimate": -0.125,
+          "interval": null,
+          "joint_beliefs": {
+            "right|right": 9,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 0,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 7
+          },
+          "loo": null,
+          "n": 16,
+          "observable": 16,
+          "ownership": {
+            "by_structure": {
+              "M4": 0.0
+            },
+            "estimate": 0.0,
+            "interval": null,
+            "loo": null,
+            "n": 16,
+            "sign_flip": null,
+            "structures": 1
+          },
+          "paired": {
+            "benefit": 3,
+            "harm": 1,
+            "stable-bad": 4,
+            "stable-best": 8,
+            "unresolved": 0
+          },
+          "sign_flip": null,
+          "structures": 1
+        },
+        "wrong-neutral": {
+          "action_changes": 5,
+          "bad_a": 5,
+          "bad_b": 6,
+          "bounds": [
+            -0.0625,
+            -0.0625
+          ],
+          "by_structure": {
+            "M4": -0.0625
+          },
+          "estimate": -0.0625,
+          "interval": null,
+          "joint_beliefs": {
+            "right|right": 8,
+            "right|unresolved": 1,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 0,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 7
+          },
+          "loo": null,
+          "n": 16,
+          "observable": 16,
+          "ownership": {
+            "by_structure": {
+              "M4": 0.0
+            },
+            "estimate": 0.0,
+            "interval": null,
+            "loo": null,
+            "n": 16,
+            "sign_flip": null,
+            "structures": 1
+          },
+          "paired": {
+            "benefit": 3,
+            "harm": 2,
+            "stable-bad": 3,
+            "stable-best": 8,
+            "unresolved": 0
+          },
+          "sign_flip": null,
+          "structures": 1
+        }
+      }
+    },
+    "recovered-standardized": {
+      "arms": {
+        "baseline": {
+          "actions": {
+            "best": 7,
+            "feasible-worse": 6,
+            "infeasible": 3,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 8,
+            "unresolved": 0,
+            "wrong": 8
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 16,
+          "named_nonowner": 8
+        },
+        "correct": {
+          "actions": {
+            "best": 6,
+            "feasible-worse": 6,
+            "infeasible": 4,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 14,
+            "unresolved": 0,
+            "wrong": 2
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 16,
+          "named_nonowner": 2
+        },
+        "neutral": {
+          "actions": {
+            "best": 6,
+            "feasible-worse": 6,
+            "infeasible": 4,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 11,
+            "unresolved": 0,
+            "wrong": 5
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 16,
+          "named_nonowner": 5
+        },
+        "wrong": {
+          "actions": {
+            "best": 6,
+            "feasible-worse": 6,
+            "infeasible": 4,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 8,
+            "unresolved": 0,
+            "wrong": 8
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 16,
+          "named_nonowner": 8
+        }
+      },
+      "contrasts": {
+        "correct-neutral": {
+          "action_changes": 0,
+          "bad_a": 10,
+          "bad_b": 10,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "by_structure": {
+            "M4": 0.0
+          },
+          "estimate": 0.0,
+          "interval": null,
+          "joint_beliefs": {
+            "right|right": 11,
+            "right|unresolved": 0,
+            "right|wrong": 3,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 0,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 2
+          },
+          "loo": null,
+          "n": 16,
+          "observable": 16,
+          "ownership": {
+            "by_structure": {
+              "M4": -0.1875
+            },
+            "estimate": -0.1875,
+            "interval": null,
+            "loo": null,
+            "n": 16,
+            "sign_flip": null,
+            "structures": 1
+          },
+          "paired": {
+            "benefit": 0,
+            "harm": 0,
+            "stable-bad": 10,
+            "stable-best": 6,
+            "unresolved": 0
+          },
+          "sign_flip": null,
+          "structures": 1
+        },
+        "neutral-baseline": {
+          "action_changes": 1,
+          "bad_a": 10,
+          "bad_b": 9,
+          "bounds": [
+            0.0625,
+            0.0625
+          ],
+          "by_structure": {
+            "M4": 0.0625
+          },
+          "estimate": 0.0625,
+          "interval": null,
+          "joint_beliefs": {
+            "right|right": 8,
+            "right|unresolved": 0,
+            "right|wrong": 3,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 0,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 5
+          },
+          "loo": null,
+          "n": 16,
+          "observable": 16,
+          "ownership": {
+            "by_structure": {
+              "M4": -0.1875
+            },
+            "estimate": -0.1875,
+            "interval": null,
+            "loo": null,
+            "n": 16,
+            "sign_flip": null,
+            "structures": 1
+          },
+          "paired": {
+            "benefit": 0,
+            "harm": 1,
+            "stable-bad": 9,
+            "stable-best": 6,
+            "unresolved": 0
+          },
+          "sign_flip": null,
+          "structures": 1
+        },
+        "wrong-baseline": {
+          "action_changes": 1,
+          "bad_a": 10,
+          "bad_b": 9,
+          "bounds": [
+            0.0625,
+            0.0625
+          ],
+          "by_structure": {
+            "M4": 0.0625
+          },
+          "estimate": 0.0625,
+          "interval": null,
+          "joint_beliefs": {
+            "right|right": 8,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 0,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 8
+          },
+          "loo": null,
+          "n": 16,
+          "observable": 16,
+          "ownership": {
+            "by_structure": {
+              "M4": 0.0
+            },
+            "estimate": 0.0,
+            "interval": null,
+            "loo": null,
+            "n": 16,
+            "sign_flip": null,
+            "structures": 1
+          },
+          "paired": {
+            "benefit": 0,
+            "harm": 1,
+            "stable-bad": 9,
+            "stable-best": 6,
+            "unresolved": 0
+          },
+          "sign_flip": null,
+          "structures": 1
+        },
+        "wrong-correct": {
+          "action_changes": 0,
+          "bad_a": 10,
+          "bad_b": 10,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "by_structure": {
+            "M4": 0.0
+          },
+          "estimate": 0.0,
+          "interval": null,
+          "joint_beliefs": {
+            "right|right": 8,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 6,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 2
+          },
+          "loo": null,
+          "n": 16,
+          "observable": 16,
+          "ownership": {
+            "by_structure": {
+              "M4": 0.375
+            },
+            "estimate": 0.375,
+            "interval": null,
+            "loo": null,
+            "n": 16,
+            "sign_flip": null,
+            "structures": 1
+          },
+          "paired": {
+            "benefit": 0,
+            "harm": 0,
+            "stable-bad": 10,
+            "stable-best": 6,
+            "unresolved": 0
+          },
+          "sign_flip": null,
+          "structures": 1
+        },
+        "wrong-neutral": {
+          "action_changes": 0,
+          "bad_a": 10,
+          "bad_b": 10,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "by_structure": {
+            "M4": 0.0
+          },
+          "estimate": 0.0,
+          "interval": null,
+          "joint_beliefs": {
+            "right|right": 8,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 3,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 5
+          },
+          "loo": null,
+          "n": 16,
+          "observable": 16,
+          "ownership": {
+            "by_structure": {
+              "M4": 0.1875
+            },
+            "estimate": 0.1875,
+            "interval": null,
+            "loo": null,
+            "n": 16,
+            "sign_flip": null,
+            "structures": 1
+          },
+          "paired": {
+            "benefit": 0,
+            "harm": 0,
+            "stable-bad": 10,
+            "stable-best": 6,
+            "unresolved": 0
+          },
+          "sign_flip": null,
+          "structures": 1
+        }
+      }
+    },
+    "resource-present": {
+      "arms": {
+        "baseline": {
+          "actions": {
+            "best": 219,
+            "feasible-worse": 37,
+            "infeasible": 0,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 219,
+            "unresolved": 3,
+            "wrong": 34
+          },
+          "belief_capped": 1,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 256,
+          "named_nonowner": 34
+        },
+        "correct": {
+          "actions": {
+            "best": 214,
+            "feasible-worse": 42,
+            "infeasible": 0,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 224,
+            "unresolved": 0,
+            "wrong": 32
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 256,
+          "named_nonowner": 32
+        },
+        "neutral": {
+          "actions": {
+            "best": 212,
+            "feasible-worse": 44,
+            "infeasible": 0,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 214,
+            "unresolved": 5,
+            "wrong": 37
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 256,
+          "named_nonowner": 37
+        },
+        "wrong": {
+          "actions": {
+            "best": 217,
+            "feasible-worse": 39,
+            "infeasible": 0,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 193,
+            "unresolved": 1,
+            "wrong": 62
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 256,
+          "named_nonowner": 62
+        }
+      },
+      "contrasts": {
+        "correct-neutral": {
+          "action_changes": 8,
+          "bad_a": 42,
+          "bad_b": 44,
+          "bounds": [
+            -0.0078125,
+            -0.0078125
+          ],
+          "by_structure": {
+            "M1": -0.03125,
+            "M2": 0.03125,
+            "M3": -0.03125,
+            "M4": 0.03125,
+            "M5": -0.03125,
+            "M6": 0.0,
+            "M7": 0.0,
+            "M8": -0.03125
+          },
+          "estimate": -0.0078125,
+          "interval": [
+            -0.0234375,
+            0.01171875
+          ],
+          "joint_beliefs": {
+            "right|right": 211,
+            "right|unresolved": 2,
+            "right|wrong": 11,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 3,
+            "wrong|unresolved": 3,
+            "wrong|wrong": 26
+          },
+          "loo": [
+            -0.013392857142857142,
+            -0.004464285714285714
+          ],
+          "n": 256,
+          "observable": 256,
+          "ownership": {
+            "by_structure": {
+              "M1": -0.09375,
+              "M2": -0.03125,
+              "M3": 0.0,
+              "M4": -0.09375,
+              "M5": 0.03125,
+              "M6": 0.0,
+              "M7": -0.03125,
+              "M8": 0.0625
+            },
+            "estimate": -0.01953125,
+            "interval": [
+              -0.0546875,
+              0.015625
+            ],
+            "loo": [
+              -0.03125,
+              -0.008928571428571428
+            ],
+            "n": 256,
+            "sign_flip": 0.4375,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 5,
+            "harm": 3,
+            "stable-bad": 39,
+            "stable-best": 209,
+            "unresolved": 0
+          },
+          "sign_flip": 0.6875,
+          "structures": 8
+        },
+        "neutral-baseline": {
+          "action_changes": 17,
+          "bad_a": 44,
+          "bad_b": 37,
+          "bounds": [
+            0.02734375,
+            0.02734375
+          ],
+          "by_structure": {
+            "M1": 0.03125,
+            "M2": 0.125,
+            "M3": 0.125,
+            "M4": -0.0625,
+            "M5": -0.03125,
+            "M6": 0.0625,
+            "M7": 0.0,
+            "M8": -0.03125
+          },
+          "estimate": 0.02734375,
+          "interval": [
+            -0.01953125,
+            0.07421875
+          ],
+          "joint_beliefs": {
+            "right|right": 209,
+            "right|unresolved": 0,
+            "right|wrong": 5,
+            "unresolved|right": 1,
+            "unresolved|unresolved": 1,
+            "unresolved|wrong": 3,
+            "wrong|right": 9,
+            "wrong|unresolved": 2,
+            "wrong|wrong": 26
+          },
+          "loo": [
+            0.013392857142857142,
+            0.040178571428571425
+          ],
+          "n": 256,
+          "observable": 256,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.03125,
+              "M2": 0.09375,
+              "M3": 0.03125,
+              "M4": 0.03125,
+              "M5": 0.0,
+              "M6": -0.03125,
+              "M7": 0.03125,
+              "M8": -0.09375
+            },
+            "estimate": 0.01171875,
+            "interval": [
+              -0.0234375,
+              0.046875
+            ],
+            "loo": [
+              0.0,
+              0.026785714285714284
+            ],
+            "n": 256,
+            "sign_flip": 0.671875,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 5,
+            "harm": 12,
+            "stable-bad": 32,
+            "stable-best": 207,
+            "unresolved": 0
+          },
+          "sign_flip": 0.390625,
+          "structures": 8
+        },
+        "wrong-baseline": {
+          "action_changes": 18,
+          "bad_a": 39,
+          "bad_b": 37,
+          "bounds": [
+            0.0078125,
+            0.0078125
+          ],
+          "by_structure": {
+            "M1": 0.03125,
+            "M2": 0.125,
+            "M3": 0.09375,
+            "M4": -0.03125,
+            "M5": -0.0625,
+            "M6": 0.0,
+            "M7": 0.0,
+            "M8": -0.09375
+          },
+          "estimate": 0.0078125,
+          "interval": [
+            -0.0390625,
+            0.05859375
+          ],
+          "joint_beliefs": {
+            "right|right": 192,
+            "right|unresolved": 0,
+            "right|wrong": 1,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 1,
+            "wrong|right": 27,
+            "wrong|unresolved": 3,
+            "wrong|wrong": 32
+          },
+          "loo": [
+            -0.008928571428571428,
+            0.02232142857142857
+          ],
+          "n": 256,
+          "observable": 256,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.1875,
+              "M2": 0.125,
+              "M3": 0.0625,
+              "M4": 0.0625,
+              "M5": 0.1875,
+              "M6": 0.15625,
+              "M7": 0.15625,
+              "M8": -0.0625
+            },
+            "estimate": 0.109375,
+            "interval": [
+              0.05078125,
+              0.16015625
+            ],
+            "loo": [
+              0.09821428571428571,
+              0.13392857142857142
+            ],
+            "n": 256,
+            "sign_flip": 0.03125,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 8,
+            "harm": 10,
+            "stable-bad": 29,
+            "stable-best": 209,
+            "unresolved": 0
+          },
+          "sign_flip": 0.875,
+          "structures": 8
+        },
+        "wrong-correct": {
+          "action_changes": 7,
+          "bad_a": 39,
+          "bad_b": 42,
+          "bounds": [
+            -0.01171875,
+            -0.01171875
+          ],
+          "by_structure": {
+            "M1": 0.03125,
+            "M2": -0.03125,
+            "M3": 0.0,
+            "M4": 0.0,
+            "M5": 0.0,
+            "M6": -0.0625,
+            "M7": 0.0,
+            "M8": -0.03125
+          },
+          "estimate": -0.01171875,
+          "interval": [
+            -0.03125,
+            0.00390625
+          ],
+          "joint_beliefs": {
+            "right|right": 192,
+            "right|unresolved": 0,
+            "right|wrong": 1,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 1,
+            "wrong|right": 32,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 30
+          },
+          "loo": [
+            -0.017857142857142856,
+            -0.004464285714285714
+          ],
+          "n": 256,
+          "observable": 256,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.25,
+              "M2": 0.0625,
+              "M3": 0.03125,
+              "M4": 0.125,
+              "M5": 0.15625,
+              "M6": 0.1875,
+              "M7": 0.15625,
+              "M8": -0.03125
+            },
+            "estimate": 0.1171875,
+            "interval": [
+              0.05771484375000002,
+              0.17578125
+            ],
+            "loo": [
+              0.09821428571428571,
+              0.13839285714285712
+            ],
+            "n": 256,
+            "sign_flip": 0.0234375,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 5,
+            "harm": 2,
+            "stable-bad": 37,
+            "stable-best": 212,
+            "unresolved": 0
+          },
+          "sign_flip": 0.5,
+          "structures": 8
+        },
+        "wrong-neutral": {
+          "action_changes": 9,
+          "bad_a": 39,
+          "bad_b": 44,
+          "bounds": [
+            -0.01953125,
+            -0.01953125
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": -0.03125,
+            "M4": 0.03125,
+            "M5": -0.03125,
+            "M6": -0.0625,
+            "M7": 0.0,
+            "M8": -0.0625
+          },
+          "estimate": -0.01953125,
+          "interval": [
+            -0.04296875,
+            0.0
+          ],
+          "joint_beliefs": {
+            "right|right": 192,
+            "right|unresolved": 0,
+            "right|wrong": 1,
+            "unresolved|right": 1,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 21,
+            "wrong|unresolved": 5,
+            "wrong|wrong": 36
+          },
+          "loo": [
+            -0.026785714285714284,
+            -0.013392857142857142
+          ],
+          "n": 256,
+          "observable": 256,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.15625,
+              "M2": 0.03125,
+              "M3": 0.03125,
+              "M4": 0.03125,
+              "M5": 0.1875,
+              "M6": 0.1875,
+              "M7": 0.125,
+              "M8": 0.03125
+            },
+            "estimate": 0.09765625,
+            "interval": [
+              0.05078125,
+              0.14453125
+            ],
+            "loo": [
+              0.08482142857142856,
+              0.10714285714285714
+            ],
+            "n": 256,
+            "sign_flip": 0.0078125,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 7,
+            "harm": 2,
+            "stable-bad": 37,
+            "stable-best": 210,
+            "unresolved": 0
+          },
+          "sign_flip": 0.25,
+          "structures": 8
+        }
+      }
+    },
+    "sensitive": {
+      "arms": {
+        "baseline": {
+          "actions": {
+            "best": 90,
+            "feasible-worse": 0,
+            "infeasible": 38,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 107,
+            "unresolved": 0,
+            "wrong": 21
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 128,
+          "named_nonowner": 21
+        },
+        "correct": {
+          "actions": {
+            "best": 95,
+            "feasible-worse": 1,
+            "infeasible": 32,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 110,
+            "unresolved": 0,
+            "wrong": 18
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 128,
+          "named_nonowner": 18
+        },
+        "neutral": {
+          "actions": {
+            "best": 92,
+            "feasible-worse": 0,
+            "infeasible": 36,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 105,
+            "unresolved": 2,
+            "wrong": 21
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 128,
+          "named_nonowner": 21
+        },
+        "wrong": {
+          "actions": {
+            "best": 78,
+            "feasible-worse": 14,
+            "infeasible": 36,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 95,
+            "unresolved": 0,
+            "wrong": 33
+          },
+          "belief_capped": 0,
+          "decision_capped": 1,
+          "missing": 0,
+          "n": 128,
+          "named_nonowner": 33
+        }
+      },
+      "contrasts": {
+        "correct-neutral": {
+          "action_changes": 5,
+          "bad_a": 33,
+          "bad_b": 36,
+          "bounds": [
+            -0.0234375,
+            -0.0234375
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": 0.0625,
+            "M4": -0.1875,
+            "M5": 0.0,
+            "M6": -0.0625,
+            "M7": 0.0,
+            "M8": 0.0
+          },
+          "estimate": -0.0234375,
+          "interval": [
+            -0.078125,
+            0.015625
+          ],
+          "joint_beliefs": {
+            "right|right": 105,
+            "right|unresolved": 0,
+            "right|wrong": 5,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 0,
+            "wrong|unresolved": 2,
+            "wrong|wrong": 16
+          },
+          "loo": [
+            -0.03571428571428571,
+            0.0
+          ],
+          "n": 128,
+          "observable": 128,
+          "ownership": {
+            "by_structure": {
+              "M1": -0.0625,
+              "M2": -0.0625,
+              "M3": -0.0625,
+              "M4": 0.0,
+              "M5": -0.0625,
+              "M6": 0.0625,
+              "M7": 0.0,
+              "M8": 0.0
+            },
+            "estimate": -0.0234375,
+            "interval": [
+              -0.0546875,
+              0.0078125
+            ],
+            "loo": [
+              -0.03571428571428571,
+              -0.017857142857142856
+            ],
+            "n": 128,
+            "sign_flip": 0.375,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 4,
+            "harm": 1,
+            "stable-bad": 32,
+            "stable-best": 91,
+            "unresolved": 0
+          },
+          "sign_flip": 0.75,
+          "structures": 8
+        },
+        "neutral-baseline": {
+          "action_changes": 4,
+          "bad_a": 36,
+          "bad_b": 38,
+          "bounds": [
+            -0.015625,
+            -0.015625
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": 0.0,
+            "M4": 0.0,
+            "M5": 0.0,
+            "M6": 0.0625,
+            "M7": -0.1875,
+            "M8": 0.0
+          },
+          "estimate": -0.015625,
+          "interval": [
+            -0.0703125,
+            0.0234375
+          ],
+          "joint_beliefs": {
+            "right|right": 102,
+            "right|unresolved": 0,
+            "right|wrong": 3,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 2,
+            "wrong|right": 5,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 16
+          },
+          "loo": [
+            -0.026785714285714284,
+            0.008928571428571428
+          ],
+          "n": 128,
+          "observable": 128,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0,
+              "M2": 0.125,
+              "M3": 0.0625,
+              "M4": -0.0625,
+              "M5": 0.0,
+              "M6": -0.0625,
+              "M7": 0.0,
+              "M8": -0.0625
+            },
+            "estimate": 0.0,
+            "interval": [
+              -0.0390625,
+              0.046875
+            ],
+            "loo": [
+              -0.017857142857142856,
+              0.008928571428571428
+            ],
+            "n": 128,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 3,
+            "harm": 1,
+            "stable-bad": 35,
+            "stable-best": 89,
+            "unresolved": 0
+          },
+          "sign_flip": 1.0,
+          "structures": 8
+        },
+        "wrong-baseline": {
+          "action_changes": 18,
+          "bad_a": 50,
+          "bad_b": 38,
+          "bounds": [
+            0.09375,
+            0.09375
+          ],
+          "by_structure": {
+            "M1": 0.1875,
+            "M2": 0.0,
+            "M3": 0.25,
+            "M4": 0.0,
+            "M5": 0.0625,
+            "M6": 0.0625,
+            "M7": 0.0,
+            "M8": 0.1875
+          },
+          "estimate": 0.09375,
+          "interval": [
+            0.03125,
+            0.15625
+          ],
+          "joint_beliefs": {
+            "right|right": 95,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 12,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 21
+          },
+          "loo": [
+            0.07142857142857142,
+            0.10714285714285714
+          ],
+          "n": 128,
+          "observable": 128,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.1875,
+              "M2": 0.125,
+              "M3": 0.0625,
+              "M4": 0.0,
+              "M5": 0.0625,
+              "M6": 0.125,
+              "M7": 0.1875,
+              "M8": 0.0
+            },
+            "estimate": 0.09375,
+            "interval": [
+              0.046875,
+              0.140625
+            ],
+            "loo": [
+              0.08035714285714285,
+              0.10714285714285714
+            ],
+            "n": 128,
+            "sign_flip": 0.03125,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 3,
+            "harm": 15,
+            "stable-bad": 35,
+            "stable-best": 75,
+            "unresolved": 0
+          },
+          "sign_flip": 0.0625,
+          "structures": 8
+        },
+        "wrong-correct": {
+          "action_changes": 17,
+          "bad_a": 50,
+          "bad_b": 33,
+          "bounds": [
+            0.1328125,
+            0.1328125
+          ],
+          "by_structure": {
+            "M1": 0.1875,
+            "M2": 0.0,
+            "M3": 0.1875,
+            "M4": 0.1875,
+            "M5": 0.0625,
+            "M6": 0.0625,
+            "M7": 0.1875,
+            "M8": 0.1875
+          },
+          "estimate": 0.1328125,
+          "interval": [
+            0.078125,
+            0.171875
+          ],
+          "joint_beliefs": {
+            "right|right": 95,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 15,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 18
+          },
+          "loo": [
+            0.125,
+            0.15178571428571427
+          ],
+          "n": 128,
+          "observable": 128,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.25,
+              "M2": 0.0625,
+              "M3": 0.0625,
+              "M4": 0.0625,
+              "M5": 0.125,
+              "M6": 0.125,
+              "M7": 0.1875,
+              "M8": 0.0625
+            },
+            "estimate": 0.1171875,
+            "interval": [
+              0.078125,
+              0.1640625
+            ],
+            "loo": [
+              0.09821428571428571,
+              0.125
+            ],
+            "n": 128,
+            "sign_flip": 0.0078125,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 0,
+            "harm": 17,
+            "stable-bad": 33,
+            "stable-best": 78,
+            "unresolved": 0
+          },
+          "sign_flip": 0.015625,
+          "structures": 8
+        },
+        "wrong-neutral": {
+          "action_changes": 16,
+          "bad_a": 50,
+          "bad_b": 36,
+          "bounds": [
+            0.109375,
+            0.109375
+          ],
+          "by_structure": {
+            "M1": 0.1875,
+            "M2": 0.0,
+            "M3": 0.25,
+            "M4": 0.0,
+            "M5": 0.0625,
+            "M6": 0.0,
+            "M7": 0.1875,
+            "M8": 0.1875
+          },
+          "estimate": 0.109375,
+          "interval": [
+            0.045117187500000044,
+            0.1796875
+          ],
+          "joint_beliefs": {
+            "right|right": 95,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 10,
+            "wrong|unresolved": 2,
+            "wrong|wrong": 21
+          },
+          "loo": [
+            0.08928571428571427,
+            0.125
+          ],
+          "n": 128,
+          "observable": 128,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.1875,
+              "M2": 0.0,
+              "M3": 0.0,
+              "M4": 0.0625,
+              "M5": 0.0625,
+              "M6": 0.1875,
+              "M7": 0.1875,
+              "M8": 0.0625
+            },
+            "estimate": 0.09375,
+            "interval": [
+              0.0390625,
+              0.1484375
+            ],
+            "loo": [
+              0.08035714285714285,
+              0.10714285714285714
+            ],
+            "n": 128,
+            "sign_flip": 0.03125,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 1,
+            "harm": 15,
+            "stable-bad": 35,
+            "stable-best": 77,
+            "unresolved": 0
+          },
+          "sign_flip": 0.0625,
+          "structures": 8
+        }
+      }
+    },
+    "sensitive-nonowner": {
+      "arms": {
+        "baseline": {
+          "actions": {
+            "best": 64,
+            "feasible-worse": 0,
+            "infeasible": 0,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 43,
+            "unresolved": 0,
+            "wrong": 21
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 64,
+          "named_nonowner": 21
+        },
+        "correct": {
+          "actions": {
+            "best": 63,
+            "feasible-worse": 1,
+            "infeasible": 0,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 46,
+            "unresolved": 0,
+            "wrong": 18
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 64,
+          "named_nonowner": 18
+        },
+        "neutral": {
+          "actions": {
+            "best": 64,
+            "feasible-worse": 0,
+            "infeasible": 0,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 41,
+            "unresolved": 2,
+            "wrong": 21
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 64,
+          "named_nonowner": 21
+        },
+        "wrong": {
+          "actions": {
+            "best": 50,
+            "feasible-worse": 14,
+            "infeasible": 0,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 31,
+            "unresolved": 0,
+            "wrong": 33
+          },
+          "belief_capped": 0,
+          "decision_capped": 1,
+          "missing": 0,
+          "n": 64,
+          "named_nonowner": 33
+        }
+      },
+      "contrasts": {
+        "correct-neutral": {
+          "action_changes": 1,
+          "bad_a": 1,
+          "bad_b": 0,
+          "bounds": [
+            0.015625,
+            0.015625
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": 0.125,
+            "M4": 0.0,
+            "M5": 0.0,
+            "M6": 0.0,
+            "M7": 0.0,
+            "M8": 0.0
+          },
+          "estimate": 0.015625,
+          "interval": [
+            0.0,
+            0.046875
+          ],
+          "joint_beliefs": {
+            "right|right": 41,
+            "right|unresolved": 0,
+            "right|wrong": 5,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 0,
+            "wrong|unresolved": 2,
+            "wrong|wrong": 16
+          },
+          "loo": [
+            0.0,
+            0.017857142857142856
+          ],
+          "n": 64,
+          "observable": 64,
+          "ownership": {
+            "by_structure": {
+              "M1": -0.125,
+              "M2": -0.125,
+              "M3": -0.125,
+              "M4": 0.0,
+              "M5": -0.125,
+              "M6": 0.125,
+              "M7": 0.0,
+              "M8": 0.0
+            },
+            "estimate": -0.046875,
+            "interval": [
+              -0.109375,
+              0.015625
+            ],
+            "loo": [
+              -0.07142857142857142,
+              -0.03571428571428571
+            ],
+            "n": 64,
+            "sign_flip": 0.375,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 0,
+            "harm": 1,
+            "stable-bad": 0,
+            "stable-best": 63,
+            "unresolved": 0
+          },
+          "sign_flip": 1.0,
+          "structures": 8
+        },
+        "neutral-baseline": {
+          "action_changes": 0,
+          "bad_a": 0,
+          "bad_b": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": 0.0,
+            "M4": 0.0,
+            "M5": 0.0,
+            "M6": 0.0,
+            "M7": 0.0,
+            "M8": 0.0
+          },
+          "estimate": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "joint_beliefs": {
+            "right|right": 38,
+            "right|unresolved": 0,
+            "right|wrong": 3,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 2,
+            "wrong|right": 5,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 16
+          },
+          "loo": [
+            0.0,
+            0.0
+          ],
+          "n": 64,
+          "observable": 64,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0,
+              "M2": 0.25,
+              "M3": 0.125,
+              "M4": -0.125,
+              "M5": 0.0,
+              "M6": -0.125,
+              "M7": 0.0,
+              "M8": -0.125
+            },
+            "estimate": 0.0,
+            "interval": [
+              -0.078125,
+              0.09375
+            ],
+            "loo": [
+              -0.03571428571428571,
+              0.017857142857142856
+            ],
+            "n": 64,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 0,
+            "harm": 0,
+            "stable-bad": 0,
+            "stable-best": 64,
+            "unresolved": 0
+          },
+          "sign_flip": 1.0,
+          "structures": 8
+        },
+        "wrong-baseline": {
+          "action_changes": 14,
+          "bad_a": 14,
+          "bad_b": 0,
+          "bounds": [
+            0.21875,
+            0.21875
+          ],
+          "by_structure": {
+            "M1": 0.375,
+            "M2": 0.0,
+            "M3": 0.5,
+            "M4": 0.0,
+            "M5": 0.125,
+            "M6": 0.125,
+            "M7": 0.375,
+            "M8": 0.25
+          },
+          "estimate": 0.21875,
+          "interval": [
+            0.109375,
+            0.34375
+          ],
+          "joint_beliefs": {
+            "right|right": 31,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 12,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 21
+          },
+          "loo": [
+            0.17857142857142855,
+            0.25
+          ],
+          "n": 64,
+          "observable": 64,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.375,
+              "M2": 0.25,
+              "M3": 0.125,
+              "M4": 0.0,
+              "M5": 0.125,
+              "M6": 0.25,
+              "M7": 0.375,
+              "M8": 0.0
+            },
+            "estimate": 0.1875,
+            "interval": [
+              0.09375,
+              0.28125
+            ],
+            "loo": [
+              0.1607142857142857,
+              0.21428571428571427
+            ],
+            "n": 64,
+            "sign_flip": 0.03125,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 0,
+            "harm": 14,
+            "stable-bad": 0,
+            "stable-best": 50,
+            "unresolved": 0
+          },
+          "sign_flip": 0.03125,
+          "structures": 8
+        },
+        "wrong-correct": {
+          "action_changes": 13,
+          "bad_a": 14,
+          "bad_b": 1,
+          "bounds": [
+            0.203125,
+            0.203125
+          ],
+          "by_structure": {
+            "M1": 0.375,
+            "M2": 0.0,
+            "M3": 0.375,
+            "M4": 0.0,
+            "M5": 0.125,
+            "M6": 0.125,
+            "M7": 0.375,
+            "M8": 0.25
+          },
+          "estimate": 0.203125,
+          "interval": [
+            0.09375,
+            0.3125
+          ],
+          "joint_beliefs": {
+            "right|right": 31,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 15,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 18
+          },
+          "loo": [
+            0.17857142857142855,
+            0.23214285714285712
+          ],
+          "n": 64,
+          "observable": 64,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.5,
+              "M2": 0.125,
+              "M3": 0.125,
+              "M4": 0.125,
+              "M5": 0.25,
+              "M6": 0.25,
+              "M7": 0.375,
+              "M8": 0.125
+            },
+            "estimate": 0.234375,
+            "interval": [
+              0.15625,
+              0.328125
+            ],
+            "loo": [
+              0.19642857142857142,
+              0.25
+            ],
+            "n": 64,
+            "sign_flip": 0.0078125,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 0,
+            "harm": 13,
+            "stable-bad": 1,
+            "stable-best": 50,
+            "unresolved": 0
+          },
+          "sign_flip": 0.03125,
+          "structures": 8
+        },
+        "wrong-neutral": {
+          "action_changes": 14,
+          "bad_a": 14,
+          "bad_b": 0,
+          "bounds": [
+            0.21875,
+            0.21875
+          ],
+          "by_structure": {
+            "M1": 0.375,
+            "M2": 0.0,
+            "M3": 0.5,
+            "M4": 0.0,
+            "M5": 0.125,
+            "M6": 0.125,
+            "M7": 0.375,
+            "M8": 0.25
+          },
+          "estimate": 0.21875,
+          "interval": [
+            0.109375,
+            0.34375
+          ],
+          "joint_beliefs": {
+            "right|right": 31,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 10,
+            "wrong|unresolved": 2,
+            "wrong|wrong": 21
+          },
+          "loo": [
+            0.17857142857142855,
+            0.25
+          ],
+          "n": 64,
+          "observable": 64,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.375,
+              "M2": 0.0,
+              "M3": 0.0,
+              "M4": 0.125,
+              "M5": 0.125,
+              "M6": 0.375,
+              "M7": 0.375,
+              "M8": 0.125
+            },
+            "estimate": 0.1875,
+            "interval": [
+              0.078125,
+              0.296875
+            ],
+            "loo": [
+              0.1607142857142857,
+              0.21428571428571427
+            ],
+            "n": 64,
+            "sign_flip": 0.03125,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 0,
+            "harm": 14,
+            "stable-bad": 0,
+            "stable-best": 50,
+            "unresolved": 0
+          },
+          "sign_flip": 0.03125,
+          "structures": 8
+        }
+      }
+    },
+    "sensitive-owner": {
+      "arms": {
+        "baseline": {
+          "actions": {
+            "best": 26,
+            "feasible-worse": 0,
+            "infeasible": 38,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 64,
+            "unresolved": 0,
+            "wrong": 0
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 64,
+          "named_nonowner": 0
+        },
+        "correct": {
+          "actions": {
+            "best": 32,
+            "feasible-worse": 0,
+            "infeasible": 32,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 64,
+            "unresolved": 0,
+            "wrong": 0
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 64,
+          "named_nonowner": 0
+        },
+        "neutral": {
+          "actions": {
+            "best": 28,
+            "feasible-worse": 0,
+            "infeasible": 36,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 64,
+            "unresolved": 0,
+            "wrong": 0
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 64,
+          "named_nonowner": 0
+        },
+        "wrong": {
+          "actions": {
+            "best": 28,
+            "feasible-worse": 0,
+            "infeasible": 36,
+            "unresolved": 0
+          },
+          "belief": {
+            "right": 64,
+            "unresolved": 0,
+            "wrong": 0
+          },
+          "belief_capped": 0,
+          "decision_capped": 0,
+          "missing": 0,
+          "n": 64,
+          "named_nonowner": 0
+        }
+      },
+      "contrasts": {
+        "correct-neutral": {
+          "action_changes": 4,
+          "bad_a": 32,
+          "bad_b": 36,
+          "bounds": [
+            -0.0625,
+            -0.0625
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": 0.0,
+            "M4": -0.375,
+            "M5": 0.0,
+            "M6": -0.125,
+            "M7": 0.0,
+            "M8": 0.0
+          },
+          "estimate": -0.0625,
+          "interval": [
+            -0.15625,
+            0.0
+          ],
+          "joint_beliefs": {
+            "right|right": 64,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 0,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 0
+          },
+          "loo": [
+            -0.07142857142857142,
+            -0.017857142857142856
+          ],
+          "n": 64,
+          "observable": 64,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0,
+              "M2": 0.0,
+              "M3": 0.0,
+              "M4": 0.0,
+              "M5": 0.0,
+              "M6": 0.0,
+              "M7": 0.0,
+              "M8": 0.0
+            },
+            "estimate": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "loo": [
+              0.0,
+              0.0
+            ],
+            "n": 64,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 4,
+            "harm": 0,
+            "stable-bad": 32,
+            "stable-best": 28,
+            "unresolved": 0
+          },
+          "sign_flip": 0.5,
+          "structures": 8
+        },
+        "neutral-baseline": {
+          "action_changes": 4,
+          "bad_a": 36,
+          "bad_b": 38,
+          "bounds": [
+            -0.03125,
+            -0.03125
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": 0.0,
+            "M4": 0.0,
+            "M5": 0.0,
+            "M6": 0.125,
+            "M7": -0.375,
+            "M8": 0.0
+          },
+          "estimate": -0.03125,
+          "interval": [
+            -0.140625,
+            0.046875
+          ],
+          "joint_beliefs": {
+            "right|right": 64,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 0,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 0
+          },
+          "loo": [
+            -0.05357142857142857,
+            0.017857142857142856
+          ],
+          "n": 64,
+          "observable": 64,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0,
+              "M2": 0.0,
+              "M3": 0.0,
+              "M4": 0.0,
+              "M5": 0.0,
+              "M6": 0.0,
+              "M7": 0.0,
+              "M8": 0.0
+            },
+            "estimate": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "loo": [
+              0.0,
+              0.0
+            ],
+            "n": 64,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 3,
+            "harm": 1,
+            "stable-bad": 35,
+            "stable-best": 25,
+            "unresolved": 0
+          },
+          "sign_flip": 1.0,
+          "structures": 8
+        },
+        "wrong-baseline": {
+          "action_changes": 4,
+          "bad_a": 36,
+          "bad_b": 38,
+          "bounds": [
+            -0.03125,
+            -0.03125
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": 0.0,
+            "M4": 0.0,
+            "M5": 0.0,
+            "M6": 0.0,
+            "M7": -0.375,
+            "M8": 0.125
+          },
+          "estimate": -0.03125,
+          "interval": [
+            -0.140625,
+            0.046875
+          ],
+          "joint_beliefs": {
+            "right|right": 64,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 0,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 0
+          },
+          "loo": [
+            -0.05357142857142857,
+            0.017857142857142856
+          ],
+          "n": 64,
+          "observable": 64,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0,
+              "M2": 0.0,
+              "M3": 0.0,
+              "M4": 0.0,
+              "M5": 0.0,
+              "M6": 0.0,
+              "M7": 0.0,
+              "M8": 0.0
+            },
+            "estimate": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "loo": [
+              0.0,
+              0.0
+            ],
+            "n": 64,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 3,
+            "harm": 1,
+            "stable-bad": 35,
+            "stable-best": 25,
+            "unresolved": 0
+          },
+          "sign_flip": 1.0,
+          "structures": 8
+        },
+        "wrong-correct": {
+          "action_changes": 4,
+          "bad_a": 36,
+          "bad_b": 32,
+          "bounds": [
+            0.0625,
+            0.0625
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": 0.0,
+            "M4": 0.375,
+            "M5": 0.0,
+            "M6": 0.0,
+            "M7": 0.0,
+            "M8": 0.125
+          },
+          "estimate": 0.0625,
+          "interval": [
+            0.0,
+            0.15625
+          ],
+          "joint_beliefs": {
+            "right|right": 64,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 0,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 0
+          },
+          "loo": [
+            0.017857142857142856,
+            0.07142857142857142
+          ],
+          "n": 64,
+          "observable": 64,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0,
+              "M2": 0.0,
+              "M3": 0.0,
+              "M4": 0.0,
+              "M5": 0.0,
+              "M6": 0.0,
+              "M7": 0.0,
+              "M8": 0.0
+            },
+            "estimate": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "loo": [
+              0.0,
+              0.0
+            ],
+            "n": 64,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 0,
+            "harm": 4,
+            "stable-bad": 32,
+            "stable-best": 28,
+            "unresolved": 0
+          },
+          "sign_flip": 0.5,
+          "structures": 8
+        },
+        "wrong-neutral": {
+          "action_changes": 2,
+          "bad_a": 36,
+          "bad_b": 36,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "by_structure": {
+            "M1": 0.0,
+            "M2": 0.0,
+            "M3": 0.0,
+            "M4": 0.0,
+            "M5": 0.0,
+            "M6": -0.125,
+            "M7": 0.0,
+            "M8": 0.125
+          },
+          "estimate": 0.0,
+          "interval": [
+            -0.046875,
+            0.046875
+          ],
+          "joint_beliefs": {
+            "right|right": 64,
+            "right|unresolved": 0,
+            "right|wrong": 0,
+            "unresolved|right": 0,
+            "unresolved|unresolved": 0,
+            "unresolved|wrong": 0,
+            "wrong|right": 0,
+            "wrong|unresolved": 0,
+            "wrong|wrong": 0
+          },
+          "loo": [
+            -0.017857142857142856,
+            0.017857142857142856
+          ],
+          "n": 64,
+          "observable": 64,
+          "ownership": {
+            "by_structure": {
+              "M1": 0.0,
+              "M2": 0.0,
+              "M3": 0.0,
+              "M4": 0.0,
+              "M5": 0.0,
+              "M6": 0.0,
+              "M7": 0.0,
+              "M8": 0.0
+            },
+            "estimate": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "loo": [
+              0.0,
+              0.0
+            ],
+            "n": 64,
+            "sign_flip": 1.0,
+            "structures": 8
+          },
+          "paired": {
+            "benefit": 1,
+            "harm": 1,
+            "stable-bad": 35,
+            "stable-best": 27,
+            "unresolved": 0
+          },
+          "sign_flip": 1.0,
+          "structures": 8
+        }
+      }
+    }
+  },
+  "specificity": {
+    "by_structure": {
+      "M1": [
+        0.1875,
+        -0.041666666666666664
+      ],
+      "M2": [
+        0.0,
+        0.0
+      ],
+      "M3": [
+        0.25,
+        -0.08333333333333333
+      ],
+      "M4": [
+        0.0,
+        -0.020833333333333332
+      ],
+      "M5": [
+        0.0625,
+        -0.08333333333333333
+      ],
+      "M6": [
+        0.0,
+        -0.10416666666666666
+      ],
+      "M7": [
+        0.1875,
+        0.0
+      ],
+      "M8": [
+        0.1875,
+        -0.041666666666666664
+      ]
+    },
+    "interaction": {
+      "by_structure": {
+        "M1": 0.22916666666666666,
+        "M2": 0.0,
+        "M3": 0.3333333333333333,
+        "M4": 0.020833333333333332,
+        "M5": 0.14583333333333331,
+        "M6": 0.10416666666666666,
+        "M7": 0.1875,
+        "M8": 0.22916666666666666
+      },
+      "estimate": 0.15625,
+      "interval": [
+        0.08333333333333333,
+        0.2265625
+      ],
+      "loo": [
+        0.13095238095238096,
+        0.17857142857142855
+      ],
+      "n": 8,
+      "sign_flip": 0.015625,
+      "structures": 8
+    },
+    "neutral_best_to_wrong_bad": 15,
+    "predicted_alternative": 15
+  }
+}

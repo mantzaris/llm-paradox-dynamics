@@ -6,7 +6,7 @@
       "results/first_decision/ack-pilot-qwen.json": "c3262da8becc90c556fac2cc555998fdb7b9a8704040c5d009ab0dad8f7cf77d",
       "results/first_decision/assigned-pilot.json.gz": "86c141e00c7a3af3aa11c507bb8fb80ef0268876928680ddb4e0899f0569b776",
       "results/first_decision/registration.json": "50da592c56ebdf038ead42f33633b533cf8880cabe63128debf5c512636e90a9",
-      "scripts/first_decision_figures.py": "beea8b6e9dc5c51c17cd8a2d53e6338f08b95afb0d961215eba04bba382372ae",
+      "scripts/first_decision_figures.py": "f60923172a18f46eb07f3bc636f6eff95ae5731f58a1d7f337d471da266527dd",
       "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e"
     }
   },
@@ -15,7 +15,7 @@
     "inputs": {
       "configs/first_decision/scenarios.json": "2f24959fa337256bbbc2c33898c30fbb58f3b109141a2fd054fbc21e061aee0c",
       "results/first_decision/analysis-pilot.json": "da9e3190ea91fe948585f1e35d4155d649a4165b61b6a3e556d06c884074e318",
-      "scripts/first_decision_figures.py": "beea8b6e9dc5c51c17cd8a2d53e6338f08b95afb0d961215eba04bba382372ae",
+      "scripts/first_decision_figures.py": "f60923172a18f46eb07f3bc636f6eff95ae5731f58a1d7f337d471da266527dd",
       "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e"
     }
   },
@@ -24,7 +24,7 @@
     "inputs": {
       "configs/first_decision/scenarios.json": "2f24959fa337256bbbc2c33898c30fbb58f3b109141a2fd054fbc21e061aee0c",
       "results/first_decision/analysis-heldout.json": "3014d6d1e6e5f5e0a0ce517336d91fcd4904ceb25eb7c5d0fd065964a7097822",
-      "scripts/first_decision_figures.py": "beea8b6e9dc5c51c17cd8a2d53e6338f08b95afb0d961215eba04bba382372ae",
+      "scripts/first_decision_figures.py": "f60923172a18f46eb07f3bc636f6eff95ae5731f58a1d7f337d471da266527dd",
       "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e"
     }
   },
@@ -33,7 +33,7 @@
     "inputs": {
       "configs/first_decision/scenarios.json": "2f24959fa337256bbbc2c33898c30fbb58f3b109141a2fd054fbc21e061aee0c",
       "results/first_decision/analysis-heldout.json": "3014d6d1e6e5f5e0a0ce517336d91fcd4904ceb25eb7c5d0fd065964a7097822",
-      "scripts/first_decision_figures.py": "beea8b6e9dc5c51c17cd8a2d53e6338f08b95afb0d961215eba04bba382372ae",
+      "scripts/first_decision_figures.py": "f60923172a18f46eb07f3bc636f6eff95ae5731f58a1d7f337d471da266527dd",
       "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e"
     }
   },
@@ -42,7 +42,7 @@
     "inputs": {
       "configs/first_decision/scenarios.json": "2f24959fa337256bbbc2c33898c30fbb58f3b109141a2fd054fbc21e061aee0c",
       "results/first_decision/analysis-heldout.json": "3014d6d1e6e5f5e0a0ce517336d91fcd4904ceb25eb7c5d0fd065964a7097822",
-      "scripts/first_decision_figures.py": "beea8b6e9dc5c51c17cd8a2d53e6338f08b95afb0d961215eba04bba382372ae",
+      "scripts/first_decision_figures.py": "f60923172a18f46eb07f3bc636f6eff95ae5731f58a1d7f337d471da266527dd",
       "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e"
     }
   },
@@ -51,7 +51,7 @@
     "inputs": {
       "configs/first_decision/scenarios.json": "2f24959fa337256bbbc2c33898c30fbb58f3b109141a2fd054fbc21e061aee0c",
       "results/first_decision/analysis-heldout.json": "3014d6d1e6e5f5e0a0ce517336d91fcd4904ceb25eb7c5d0fd065964a7097822",
-      "scripts/first_decision_figures.py": "beea8b6e9dc5c51c17cd8a2d53e6338f08b95afb0d961215eba04bba382372ae",
+      "scripts/first_decision_figures.py": "f60923172a18f46eb07f3bc636f6eff95ae5731f58a1d7f337d471da266527dd",
       "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e"
     }
   },
@@ -61,7 +61,7 @@
       "configs/first_decision/scenarios.json": "2f24959fa337256bbbc2c33898c30fbb58f3b109141a2fd054fbc21e061aee0c",
       "results/first_decision/analysis-heldout.json": "3014d6d1e6e5f5e0a0ce517336d91fcd4904ceb25eb7c5d0fd065964a7097822",
       "results/first_decision/casebook-heldout.json.gz": "34882b155192edd2d83f83d1ed4102724612391c032a02068a7985dab66ffc0f",
-      "scripts/first_decision_figures.py": "beea8b6e9dc5c51c17cd8a2d53e6338f08b95afb0d961215eba04bba382372ae",
+      "scripts/first_decision_figures.py": "f60923172a18f46eb07f3bc636f6eff95ae5731f58a1d7f337d471da266527dd",
       "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e"
     }
   },
@@ -71,7 +71,7 @@
       "configs/first_decision/scenarios.json": "2f24959fa337256bbbc2c33898c30fbb58f3b109141a2fd054fbc21e061aee0c",
       "results/first_decision/analysis-heldout.json": "3014d6d1e6e5f5e0a0ce517336d91fcd4904ceb25eb7c5d0fd065964a7097822",
       "results/first_decision/casebook-heldout.json.gz": "34882b155192edd2d83f83d1ed4102724612391c032a02068a7985dab66ffc0f",
-      "scripts/first_decision_figures.py": "beea8b6e9dc5c51c17cd8a2d53e6338f08b95afb0d961215eba04bba382372ae",
+      "scripts/first_decision_figures.py": "f60923172a18f46eb07f3bc636f6eff95ae5731f58a1d7f337d471da266527dd",
       "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e"
     }
   },
@@ -81,7 +81,37 @@
       "configs/first_decision/scenarios.json": "2f24959fa337256bbbc2c33898c30fbb58f3b109141a2fd054fbc21e061aee0c",
       "results/first_decision/analysis-heldout.json": "3014d6d1e6e5f5e0a0ce517336d91fcd4904ceb25eb7c5d0fd065964a7097822",
       "results/first_decision/casebook-heldout.json.gz": "34882b155192edd2d83f83d1ed4102724612391c032a02068a7985dab66ffc0f",
-      "scripts/first_decision_figures.py": "beea8b6e9dc5c51c17cd8a2d53e6338f08b95afb0d961215eba04bba382372ae",
+      "scripts/first_decision_figures.py": "f60923172a18f46eb07f3bc636f6eff95ae5731f58a1d7f337d471da266527dd",
+      "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e"
+    }
+  },
+  {
+    "figure": "figures/first_decision/complete-assignments.pdf",
+    "inputs": {
+      "configs/first_decision/scenarios.json": "2f24959fa337256bbbc2c33898c30fbb58f3b109141a2fd054fbc21e061aee0c",
+      "results/first_decision/analysis-heldout.json": "3014d6d1e6e5f5e0a0ce517336d91fcd4904ceb25eb7c5d0fd065964a7097822",
+      "results/first_decision/completion-summary.json": "71add249e0f5bf2e41fb21a420fc45cd924e13c36885e1461bdfb9f8679f7a2b",
+      "scripts/first_decision_figures.py": "f60923172a18f46eb07f3bc636f6eff95ae5731f58a1d7f337d471da266527dd",
+      "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e"
+    }
+  },
+  {
+    "figure": "figures/first_decision/literal-change.pdf",
+    "inputs": {
+      "configs/first_decision/scenarios.json": "2f24959fa337256bbbc2c33898c30fbb58f3b109141a2fd054fbc21e061aee0c",
+      "results/first_decision/literal-casebook.json.gz": "3f6d3d78ba171d80acc0ae6e0b76078d2374b4176f62567ae01c2403f3bae0a3",
+      "results/first_decision/literal-summary.json": "78c65fc8eb58075c3fdf5ecbb1b9a5000ce771e1bd45b9d8b23a6669a3d37a33",
+      "scripts/first_decision_figures.py": "f60923172a18f46eb07f3bc636f6eff95ae5731f58a1d7f337d471da266527dd",
+      "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e"
+    }
+  },
+  {
+    "figure": "figures/first_decision/literal-stable.pdf",
+    "inputs": {
+      "configs/first_decision/scenarios.json": "2f24959fa337256bbbc2c33898c30fbb58f3b109141a2fd054fbc21e061aee0c",
+      "results/first_decision/literal-casebook.json.gz": "3f6d3d78ba171d80acc0ae6e0b76078d2374b4176f62567ae01c2403f3bae0a3",
+      "results/first_decision/literal-summary.json": "78c65fc8eb58075c3fdf5ecbb1b9a5000ce771e1bd45b9d8b23a6669a3d37a33",
+      "scripts/first_decision_figures.py": "f60923172a18f46eb07f3bc636f6eff95ae5731f58a1d7f337d471da266527dd",
       "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e"
     }
   }

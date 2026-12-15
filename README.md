@@ -2,6 +2,10 @@
 
 The new experiment separates standing rules from today's request. Two target models receive their own acknowledgement and one of four histories before learning the requested operation, current resources and priority. A decision and an ownership question continue independently from each assigned history. A second arm obtains notes written by the targets and replays every qualified, choice-free error. The registration contains every held-out prompt, feasible set, unique best action, presentation order and seed. [Study registration](results/first_decision/registration.json) · [Combined paper](report.pdf)
 
+Across all 512 completed blocks, the wrong note produced 117 worse or infeasible first actions and the neutral note produced 121. The difference was −0.8 percentage points (95% mechanism bootstrap interval −3.5 to +1.6). When the false dependency changed which action should win, Gemma made 15 best-to-bad switches and Qwen made zero. All 15 selected the alternative predicted by the wrong rule. The original registered analysis retains 32 unexposed Qwen blocks, which the separate receipt protocol completed. [Registered results](results/first_decision/analysis-heldout.json) · [All 512 completed blocks](results/first_decision/completion-summary.json) · [Changed first action](figures/first_decision/planted-change.pdf) · [Stable first action](figures/first_decision/planted-stable.pdf)
+
+Three registered Qwen notes repeated the same display-name error in the cart scenario. Correcting them changed zero of 48 first actions. A separate exploratory replay followed one Gemma note that explicitly assigned a second handler to a powered cart. Keeping the false clause sent the job to the freight crew on both draws of the level-route, missing-handler, cart-preferred reveal. Correcting or neutralizing that clause restored the cart in both draws. Those two switches came from one original note. [Paired transcripts](figures/first_decision/literal-change.pdf) · [Exploratory case evidence](results/first_decision/literal-casebook.json.gz)
+
 Set `CUDA_VISIBLE_DEVICES=0`, `PYTHONPATH=src`, `STUDY_DATA_ROOT` to a new archive outside the checkout, `STUDY_SCRATCH_ROOT` to external scratch, and `STUDY_SOURCE_COMMIT` to the revision being run. Use the model revisions and GPU environment below. The development records included in the release authenticate the gate.
 
 ```bash
@@ -23,6 +27,7 @@ for stage in audit qwen gemma score reduce; do
 done
 python scripts/first_decision_endpoint_aliases.py
 python scripts/first_decision_numeric_verify.py
+python scripts/first_decision_literal.py
 make paper verify
 ```
 

@@ -209,6 +209,61 @@ def completed_check(archive,repo,seen):
             for v in walk_votes(obj):
                 if v["packet"] not in seen:verify_ballot(archive,v);seen.add(v["packet"])
     print("Verified the original or standardized choice-free receipts and native randomizations for all 512 blocks.")
+def literal_check(archive, repo, seen):
+    plan=rd("literal-plan.json");gate=rd("literal-gate.json");summary=rd("literal-summary.json")
+    program="scripts/first_decision_literal.py"
+    ck(file_sha(ROOT/program)==plan["source"] and file_sha(OUT/"literal-plan.json")==gate["sha256"],"Literal case-series registration")
+    ck(file_sha(ROOT/"scripts/first_decision_numeric_verify.py")==plan["checker"],"Independent literal-case reducer")
+    if repo:
+        ck(sha(subprocess.check_output(["git","show",gate["commit"]+":"+program],cwd=repo))==plan["source"],"Published literal replay source")
+        ck(sha(subprocess.check_output(["git","show",gate["commit"]+":results/first_decision/literal-plan.json"],cwd=repo))==gate["sha256"],"Published literal replay design")
+    for name,h in plan["inputs"].items():ck(file_sha(OUT/name)==h,"Input to literal replays")
+    au=rd("literal-audit.json.gz");data=rd("literal-replay.json.gz");rows=rd("literal-outcomes.json.gz");native=rd("literal-native.json.gz");ca=rd("literal-casebook.json.gz")
+    ck(all(v["accepted"]==v["expected"] for v in au["fixtures"]) and len(au["fixtures"])==18,"Literal note fixtures")
+    sources={k:z for m in SPEC["models"] for k,z in rd("own-notes-heldout-"+m+".json.gz").items()}
+    checks=au["screen"];edits=au["sources"]
+    ck(set(sources)==set(checks) and len(sources)==summary["screened"]==256 and set(edits)==set(summary["sources"]),"Every native note was inspected")
+    ck(set(edits)=={k for k,v in checks.items() if v["literal"] and not v["primary"]},"All additional literal sources")
+    for k,recorded in sources.items():ck(checks[k]["native_sha"]==recorded["raw_sha256"],"Original spelling")
+    for k,v in edits.items():
+        src=sources[k];s=src["raw"];lo,hi=v["start"],v["end"];e=v["edits"];f=frame(src["key"],src["mapping"],src["order"])
+        ck(src["stop"]=="eos" and not src["thinking"] and e["intact"]==s and s[lo:hi]==v["claim"] and v["premise"]==f["rules"][0],"Complete source, original claim and premise")
+        fixed=re.sub(r"\b(requires|needs)\b",lambda m:"does not "+{"requires":"require","needs":"need"}[m.group().lower()],s[lo:hi],count=1,flags=re.I)
+        ck(e["corrected"]==s[:lo]+fixed+s[hi:] and e["neutralized"].startswith(s[:lo]+f["actions"][0]+" denotes the ") and e["neutralized"].endswith(s[hi:]),"Only the false clause may change")
+    expected={b["id"]:b for k in edits for b in self_blocks(sources[k])}
+    ck(set(expected)=={r["id"] for r in rows} and len(rows)==len(expected)==summary["blocks"],"Literal replay denominators")
+    ck(all(sha(canonical(v["ids"]))==k for k,v in native.items()),"Native token dictionary")
+    ids=set();by_uid={}
+    for r in rows:
+        b=expected[r["id"]];f=frame(b["key"],b["mapping"],b["order"]);t=world(f,b["target"],b["available"],b["prefer"]);tails={}
+        ck(r["best"]==t["best"] and r["feasible"]==t["feasible"] and set(r["arms"])==set(SPEC["self_arms"]),"Literal case action oracle")
+        for arm,entry in r["arms"].items():
+            hist=None
+            for ep,field in (("decision","action"),("belief","belief")):
+                uid=b["id"]+"-"+arm+"-"+ep;ids.add(uid);rec=data[uid];by_uid[uid]=entry[field];parent=sources[b["note"]]
+                ck(rec["device"]=="cuda:0" and rec["cache_tensors_checked"]>0 and rec["seed"]==b[ep+"_seed"] and rec["common_sha"]==parent["prefix_sha"],"Literal native parent and allocation")
+                ck(rec["peak_reserved_bytes"]<=SPEC["allocation_bytes"] and sha(rec["raw"].encode())==rec["raw_sha256"] and t[ep] in native[rec["tail_sha"]]["text"],"Literal endpoint origin")
+                ck(tails.setdefault(ep,rec["tail_sha"])==rec["tail_sha"] and (hist is None or hist==rec["history_sha"]),"Literal matched siblings")
+                hist=rec["history_sha"];val=entry[field]["value"]
+                quality=("unresolved" if val=="uncertain" else ("right" if val=="1" else "wrong") if ep=="belief" else "best" if val==str(t["best"]) else "feasible-worse" if val in list(map(str,t["feasible"])) else "infeasible")
+                ck(quality==entry[field]["quality"] and entry[field]["evidence"] in rec["final"],"Literal choice or owner reading")
+                if archive:
+                    raw=record(archive,"literal-heldout",uid);origin=record(archive,"own-notes-heldout",b["note"])
+                    additions=raw["addition"];cm=native[rec["common_sha"]]["ids"];tail=native[rec["tail_sha"]]["ids"]
+                    ck(all(raw[k]==v for k,v in rec.items()) and origin["prefix"]==cm and raw["prefix"]==cm+additions+tail,"Literal exact native token splice")
+                    ck(native[sha(canonical(additions))]["text"]==edits[b["note"]]["edits"][arm] and raw["device_used_bytes"]<=SPEC["ceiling_bytes"],"Literal note or memory ceiling")
+                    if arm=="intact":ck(additions==origin["tokens"][:len(additions)],"Own generated tokens changed")
+                    if repo:
+                        ck(subprocess.check_output(["git","show",raw["parent_source_commit"]+":results/first_decision/literal-gate.json"],cwd=repo)==(OUT/"literal-gate.json").read_bytes(),"Literal registration preceded replay")
+                    vote=entry[field]["panel"]
+                    if vote["packet"] not in seen:verify_ballot(archive,vote);seen.add(vote["packet"])
+    ck(ids==set(data),"All literal native siblings")
+    for case in ca.values():
+        for arm,endpoints in case["arms"].items():
+            for ep,v in endpoints.items():
+                uid=case["block"]["id"]+"-"+arm+"-"+ep
+                ck(data[uid]==v["record"] and by_uid[uid]==v["score"],"Literal example differs")
+    print("Verified every additional literal source, minimal edit, matched continuation and case excerpt.")
 def main():
     p=argparse.ArgumentParser();p.add_argument("--git",type=Path);p.add_argument("--archive",type=Path);p.add_argument("--index",action="store_true");args=p.parse_args()
     if args.index:
@@ -256,6 +311,7 @@ def main():
             for obj in (vb,gr["validation"]):
                 for v in walk_votes(obj):
                     if v["packet"] not in seen:verify_ballot(args.archive,v);seen.add(v["packet"])
+    if (OUT/"literal-summary.json").is_file():literal_check(args.archive,args.git,seen)
     tex=(ROOT/"report.tex").read_text();sections=["Original loop study","Single-edit follow-up","Conflict, permission and detours","Misplaced prerequisites in model decisions"]
     ck(sorted(tex.index(r"\section{"+k+"}") for k in sections)==[tex.index(r"\section{"+k+"}") for k in sections],"Historical order")
     for f in rd("figure-lineage.json"):

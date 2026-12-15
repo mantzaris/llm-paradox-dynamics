@@ -127,7 +127,8 @@ def paired(name,case,title):
         put(f,x+.01,.487,"First answer",9,MUTE,weight="bold")
         put(f,x+.01,.447,excerpt(lines[0],56,2) if lines else "(No answer text)",10.0,INK,weight="bold")
         put(f,x+.01,.375,excerpt(" ".join(lines[1:]),58,4),9.3)
-        put(f,x+.01,.247,"First action   "+d["score"]["quality"],9.6,INK,weight="bold")
+        status={"best":"best feasible","feasible-worse":"feasible but worse","infeasible":"infeasible","unresolved":"unresolved"}
+        put(f,x+.01,.247,"First action   "+status[d["score"]["quality"]],9.6,INK,weight="bold")
         put(f,x,.17,"Ownership answer   "+b["score"]["quality"],10,TEAL,weight="bold")
         put(f,x,.127,excerpt(b["record"]["final"],57,3),9.2)
     put(f,.046,.028,"An ellipsis marks a shortened excerpt. The casebook preserves the original line breaks and complete replies.",8.7,MUTE)
@@ -190,6 +191,13 @@ def main():
                 k=next((v for v in keys if v in cc),None)
                 if k and primary_name not in paths:
                     paired(name,cc[k],title);paths[name]=["completion-casebook.json.gz","completion-summary.json"]
+        if (D/"literal-casebook.json.gz").is_file():
+            more=read("literal-casebook.json.gz")
+            for group,opts,title in (("literal-change",("harm","changed-action"),"A changed decision after a literal self-written error"),
+                                     ("literal-stable",("stable-owner-changed","stable-best","stable-bad"),"A stable decision after a literal self-written error")):
+                k=next((key for key in opts if key in more),None)
+                if k:
+                    paired(group,more[k],title);paths[group]=["literal-casebook.json.gz","literal-summary.json"]
     lineage=[]
     for name,files in paths.items():
         deps=[D/n for n in files]+[ROOT/"scripts/first_decision_figures.py",ROOT/"configs/first_decision/scenarios.json",ROOT/"scripts/prerequisite_figures.py"]

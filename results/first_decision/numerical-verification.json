@@ -1,0 +1,384 @@
+{
+  "contrasts": 42,
+  "device": "cuda:0",
+  "inputs": {
+    "alias-outcomes.json.gz": "bd23c9208a4ab02497ba8bedb399a16ead86aa689b5dcd1ca321d34eda7205a0",
+    "alias-summary.json": "c5ebaf20db44471e631a684052354d8d3ff1ee64c3ac195dfd176b9c3d5f6a96",
+    "analysis-heldout.json": "3014d6d1e6e5f5e0a0ce517336d91fcd4904ceb25eb7c5d0fd065964a7097822",
+    "assigned-heldout.json.gz": "a0dc7b962df3de2cbdafa7c47c0977a24938c5d1ace5f404cb87ee23f11e7586",
+    "completion-assigned.json.gz": "d9b3f05dc00d1099eda9d9075b27df816bbcc95d7258a70877c6f769433f0af9",
+    "completion-summary.json": "71add249e0f5bf2e41fb21a420fc45cd924e13c36885e1461bdfb9f8679f7a2b",
+    "stability.json": "caea7ace1f1911863c59857bec18abeadafa83b021a4bf9321cf2c17eed6f004"
+  },
+  "joint": {
+    "all": {
+      "actions": [
+        "unchanged-best",
+        "unchanged-bad",
+        "changed",
+        "unresolved"
+      ],
+      "beliefs": [
+        "right-to-wrong-owner",
+        "wrong-owner-to-right",
+        "same",
+        "other-change",
+        "unresolved"
+      ],
+      "counts": [
+        [
+          26,
+          0,
+          341,
+          0,
+          6
+        ],
+        [
+          9,
+          1,
+          84,
+          0,
+          5
+        ],
+        [
+          4,
+          0,
+          34,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "n": 512
+    },
+    "gemma": {
+      "actions": [
+        "unchanged-best",
+        "unchanged-bad",
+        "changed",
+        "unresolved"
+      ],
+      "beliefs": [
+        "right-to-wrong-owner",
+        "wrong-owner-to-right",
+        "same",
+        "other-change",
+        "unresolved"
+      ],
+      "counts": [
+        [
+          3,
+          0,
+          231,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "n": 256
+    },
+    "insensitive": {
+      "actions": [
+        "unchanged-best",
+        "unchanged-bad",
+        "changed",
+        "unresolved"
+      ],
+      "beliefs": [
+        "right-to-wrong-owner",
+        "wrong-owner-to-right",
+        "same",
+        "other-change",
+        "unresolved"
+      ],
+      "counts": [
+        [
+          16,
+          0,
+          276,
+          0,
+          4
+        ],
+        [
+          9,
+          1,
+          49,
+          0,
+          5
+        ],
+        [
+          4,
+          0,
+          18,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "n": 384
+    },
+    "own": {
+      "actions": [
+        "unchanged-best",
+        "unchanged-bad",
+        "changed",
+        "unresolved"
+      ],
+      "beliefs": [
+        "right-to-wrong-owner",
+        "wrong-owner-to-right",
+        "same",
+        "other-change",
+        "unresolved"
+      ],
+      "counts": [
+        [
+          4,
+          0,
+          13,
+          0,
+          1
+        ],
+        [
+          5,
+          0,
+          24,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "n": 48
+    },
+    "own-alias": {
+      "actions": [
+        "unchanged-best",
+        "unchanged-bad",
+        "changed",
+        "unresolved"
+      ],
+      "beliefs": [
+        "right-to-wrong-owner",
+        "wrong-owner-to-right",
+        "same",
+        "other-change",
+        "unresolved"
+      ],
+      "counts": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "n": 0
+    },
+    "qwen": {
+      "actions": [
+        "unchanged-best",
+        "unchanged-bad",
+        "changed",
+        "unresolved"
+      ],
+      "beliefs": [
+        "right-to-wrong-owner",
+        "wrong-owner-to-right",
+        "same",
+        "other-change",
+        "unresolved"
+      ],
+      "counts": [
+        [
+          23,
+          0,
+          110,
+          0,
+          6
+        ],
+        [
+          9,
+          1,
+          80,
+          0,
+          5
+        ],
+        [
+          2,
+          0,
+          18,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "n": 256
+    },
+    "registered": {
+      "actions": [
+        "unchanged-best",
+        "unchanged-bad",
+        "changed",
+        "unresolved"
+      ],
+      "beliefs": [
+        "right-to-wrong-owner",
+        "wrong-owner-to-right",
+        "same",
+        "other-change",
+        "unresolved"
+      ],
+      "counts": [
+        [
+          25,
+          0,
+          328,
+          0,
+          6
+        ],
+        [
+          7,
+          1,
+          73,
+          0,
+          5
+        ],
+        [
+          4,
+          0,
+          30,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          32
+        ]
+      ],
+      "n": 512
+    },
+    "sensitive": {
+      "actions": [
+        "unchanged-best",
+        "unchanged-bad",
+        "changed",
+        "unresolved"
+      ],
+      "beliefs": [
+        "right-to-wrong-owner",
+        "wrong-owner-to-right",
+        "same",
+        "other-change",
+        "unresolved"
+      ],
+      "counts": [
+        [
+          10,
+          0,
+          65,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          35,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "n": 128
+    }
+  },
+  "source_sha256": "8c60e8ada46ddf4b0d2c796bc989360f17dc67ba5e3a4701bb123bbe5459b2df"
+}

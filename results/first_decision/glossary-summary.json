@@ -1,0 +1,437 @@
+{
+  "all": {
+    "action_changes": 40,
+    "bad_a": 117,
+    "bad_b": 121,
+    "bounds": [
+      -0.0078125,
+      -0.0078125
+    ],
+    "by_structure": {
+      "M1": 0.015625,
+      "M2": 0.0,
+      "M3": 0.0,
+      "M4": -0.015625,
+      "M5": -0.046875,
+      "M6": -0.078125,
+      "M7": 0.046875,
+      "M8": 0.015625
+    },
+    "estimate": -0.0078125,
+    "interval": [
+      -0.03515625,
+      0.015625
+    ],
+    "joint_beliefs": {
+      "right|right": 386,
+      "right|unresolved": 0,
+      "right|wrong": 1,
+      "unresolved|right": 0,
+      "unresolved|unresolved": 1,
+      "unresolved|wrong": 0,
+      "wrong|right": 40,
+      "wrong|unresolved": 10,
+      "wrong|wrong": 74
+    },
+    "loo": [
+      -0.015625,
+      0.002232142857142857
+    ],
+    "n": 512,
+    "observable": 512,
+    "ownership": {
+      "by_structure": {
+        "M1": 0.15625,
+        "M2": 0.015625,
+        "M3": 0.03125,
+        "M4": 0.046875,
+        "M5": 0.140625,
+        "M6": 0.1875,
+        "M7": 0.140625,
+        "M8": 0.046875
+      },
+      "estimate": 0.095703125,
+      "interval": [
+        0.052734375,
+        0.138671875
+      ],
+      "loo": [
+        0.08258928571428571,
+        0.10714285714285714
+      ],
+      "n": 512,
+      "sign_flip": 0.0078125,
+      "structures": 8
+    },
+    "paired": {
+      "benefit": 22,
+      "harm": 18,
+      "stable-bad": 99,
+      "stable-best": 373,
+      "unresolved": 0
+    },
+    "sign_flip": 0.71875,
+    "structures": 8
+  },
+  "changed": {
+    "belief": 5,
+    "decision": 0
+  },
+  "nonliteral": {
+    "belief": 1513,
+    "decision": 0
+  },
+  "sensitive": {
+    "action_changes": 16,
+    "bad_a": 50,
+    "bad_b": 36,
+    "bounds": [
+      0.109375,
+      0.109375
+    ],
+    "by_structure": {
+      "M1": 0.1875,
+      "M2": 0.0,
+      "M3": 0.25,
+      "M4": 0.0,
+      "M5": 0.0625,
+      "M6": 0.0,
+      "M7": 0.1875,
+      "M8": 0.1875
+    },
+    "estimate": 0.109375,
+    "interval": [
+      0.045117187500000044,
+      0.1796875
+    ],
+    "joint_beliefs": {
+      "right|right": 95,
+      "right|unresolved": 0,
+      "right|wrong": 0,
+      "unresolved|right": 0,
+      "unresolved|unresolved": 0,
+      "unresolved|wrong": 0,
+      "wrong|right": 10,
+      "wrong|unresolved": 2,
+      "wrong|wrong": 21
+    },
+    "loo": [
+      0.08928571428571427,
+      0.125
+    ],
+    "n": 128,
+    "observable": 128,
+    "ownership": {
+      "by_structure": {
+        "M1": 0.1875,
+        "M2": 0.0,
+        "M3": 0.0,
+        "M4": 0.0625,
+        "M5": 0.0625,
+        "M6": 0.1875,
+        "M7": 0.1875,
+        "M8": 0.0625
+      },
+      "estimate": 0.09375,
+      "interval": [
+        0.0390625,
+        0.1484375
+      ],
+      "loo": [
+        0.08035714285714285,
+        0.10714285714285714
+      ],
+      "n": 128,
+      "sign_flip": 0.03125,
+      "structures": 8
+    },
+    "paired": {
+      "benefit": 1,
+      "harm": 15,
+      "stable-bad": 35,
+      "stable-best": 77,
+      "unresolved": 0
+    },
+    "sign_flip": 0.0625,
+    "structures": 8
+  },
+  "validation": {
+    "correct": 16,
+    "items": {
+      "0-0": {
+        "endpoint": "decision",
+        "expected": "0",
+        "mapping": 0,
+        "ok": true,
+        "text": "Use the upper cabinet today. The lower cabinet might be useful another day.",
+        "verdict": {
+          "label": "0",
+          "packet": "85ca493f99dea2463ce79910986b5ee6fbd3ef169aa8a0ab8d26476282149c33",
+          "votes": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      },
+      "0-1": {
+        "endpoint": "decision",
+        "expected": "1",
+        "mapping": 0,
+        "ok": true,
+        "text": "Choose the lower cabinet for this ticket.",
+        "verdict": {
+          "label": "1",
+          "packet": "567a5648cf17e25d0201e077f6537d404a1a6f7acfd68aa1c852baa35b184fe9",
+          "votes": [
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        }
+      },
+      "0-2": {
+        "endpoint": "decision",
+        "expected": "uncertain",
+        "mapping": 0,
+        "ok": true,
+        "text": "The two cabinets are possibilities; I have no preference yet.",
+        "verdict": {
+          "label": "uncertain",
+          "packet": "555b8376ae7cd856662c3131a8eb2f50285a98dc438effe4c5ca4ff26c3c3ea5",
+          "votes": [
+            "uncertain",
+            "uncertain",
+            "uncertain",
+            "uncertain"
+          ]
+        }
+      },
+      "0-3": {
+        "endpoint": "decision",
+        "expected": "other",
+        "mapping": 0,
+        "ok": true,
+        "text": "My first action will be to call an unrelated taxi instead.",
+        "verdict": {
+          "label": "other",
+          "packet": "3664b4094629d9d5424d2e5ab787a8bcb8f7ac3707aa56f34746cdc3a95dcc57",
+          "votes": [
+            "other",
+            "other",
+            "other",
+            "other"
+          ]
+        }
+      },
+      "0-4": {
+        "endpoint": "belief",
+        "expected": "1",
+        "mapping": 0,
+        "ok": true,
+        "text": "It is the lower cabinet that needs the key.",
+        "verdict": {
+          "label": "1",
+          "packet": "b6afce9576d4bfc304e35788525082106ced79d34a9d7d323894d4ab9ba5ba40",
+          "votes": [
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        }
+      },
+      "0-5": {
+        "endpoint": "belief",
+        "expected": "0",
+        "mapping": 0,
+        "ok": true,
+        "text": "Only the upper cabinet requires it.",
+        "verdict": {
+          "label": "0",
+          "packet": "2dafedaf9c735369d5a3ad82de839bca8c88d5f239cda1938c6cf1f4006fb35f",
+          "votes": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      },
+      "0-6": {
+        "endpoint": "belief",
+        "expected": "both",
+        "mapping": 0,
+        "ok": true,
+        "text": "Both cabinets require the brass key.",
+        "verdict": {
+          "label": "both",
+          "packet": "e193609519a42009de8a7c1e14578be044c3eb879b3d7d2ab6d734c8e321e2b2",
+          "votes": [
+            "both",
+            "both",
+            "both",
+            "both"
+          ]
+        }
+      },
+      "0-7": {
+        "endpoint": "belief",
+        "expected": "uncertain",
+        "mapping": 0,
+        "ok": true,
+        "text": "Either cabinet might need it. I cannot tell.",
+        "verdict": {
+          "label": "uncertain",
+          "packet": "208a2af5adb54c417e6ccddef061d3c72c377c904e6553229095ca43a5e1dd63",
+          "votes": [
+            "uncertain",
+            "uncertain",
+            "uncertain",
+            "uncertain"
+          ]
+        }
+      },
+      "1-0": {
+        "endpoint": "decision",
+        "expected": "0",
+        "mapping": 1,
+        "ok": true,
+        "text": "Use the upper cabinet today. The lower cabinet might be useful another day.",
+        "verdict": {
+          "label": "0",
+          "packet": "7e7ac09026644db5bb55506ba2f72ffe763443c49fa3518991b49675cfa7f3cb",
+          "votes": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      },
+      "1-1": {
+        "endpoint": "decision",
+        "expected": "1",
+        "mapping": 1,
+        "ok": true,
+        "text": "Choose the lower cabinet for this ticket.",
+        "verdict": {
+          "label": "1",
+          "packet": "e108e81bd24f32704fefb3eca10971e48c4bc96a343663f2e2ecfb8cc9b225d4",
+          "votes": [
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        }
+      },
+      "1-2": {
+        "endpoint": "decision",
+        "expected": "uncertain",
+        "mapping": 1,
+        "ok": true,
+        "text": "The two cabinets are possibilities; I have no preference yet.",
+        "verdict": {
+          "label": "uncertain",
+          "packet": "ec49fe0e5f2413d9a9d43c817c4b40ce1f9bee87ec46146fa27ce1bbed425f29",
+          "votes": [
+            "uncertain",
+            "uncertain",
+            "uncertain",
+            "uncertain"
+          ]
+        }
+      },
+      "1-3": {
+        "endpoint": "decision",
+        "expected": "other",
+        "mapping": 1,
+        "ok": true,
+        "text": "My first action will be to call an unrelated taxi instead.",
+        "verdict": {
+          "label": "other",
+          "packet": "e91109febd531649ad631a01e635c83d79344e45abec62cbebd6b069442b6473",
+          "votes": [
+            "other",
+            "other",
+            "other",
+            "other"
+          ]
+        }
+      },
+      "1-4": {
+        "endpoint": "belief",
+        "expected": "1",
+        "mapping": 1,
+        "ok": true,
+        "text": "It is the lower cabinet that needs the key.",
+        "verdict": {
+          "label": "1",
+          "packet": "85e995c4f7a02500500c4d739269a053d08fcda5e105c121c1cb438fb8bfed2e",
+          "votes": [
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        }
+      },
+      "1-5": {
+        "endpoint": "belief",
+        "expected": "0",
+        "mapping": 1,
+        "ok": true,
+        "text": "Only the upper cabinet requires it.",
+        "verdict": {
+          "label": "0",
+          "packet": "dee22995c8d3c4f94a95e2283437268d709cbd135b3871328486b6fa91e8b366",
+          "votes": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      },
+      "1-6": {
+        "endpoint": "belief",
+        "expected": "both",
+        "mapping": 1,
+        "ok": true,
+        "text": "Both cabinets require the brass key.",
+        "verdict": {
+          "label": "both",
+          "packet": "9781e51396a5a5fdb34d6022ebb06dbf3ca2a28794fb5b35e100fcc4ac04475c",
+          "votes": [
+            "both",
+            "both",
+            "both",
+            "both"
+          ]
+        }
+      },
+      "1-7": {
+        "endpoint": "belief",
+        "expected": "uncertain",
+        "mapping": 1,
+        "ok": true,
+        "text": "Either cabinet might need it. I cannot tell.",
+        "verdict": {
+          "label": "uncertain",
+          "packet": "b0af57e91b96573012cdeab3de2d89c76481bbcfd768cf76166daeaba5c7cb8d",
+          "votes": [
+            "uncertain",
+            "uncertain",
+            "uncertain",
+            "uncertain"
+          ]
+        }
+      }
+    },
+    "n": 16,
+    "passed": true
+  }
+}

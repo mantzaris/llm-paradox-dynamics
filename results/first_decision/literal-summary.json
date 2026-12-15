@@ -1,0 +1,163 @@
+{
+  "arms": {
+    "corrected": {
+      "actions": {
+        "best": 16,
+        "feasible-worse": 0,
+        "infeasible": 0,
+        "unresolved": 0
+      },
+      "belief": {
+        "right": 13,
+        "unresolved": 0,
+        "wrong": 3
+      },
+      "belief_capped": 0,
+      "decision_capped": 0,
+      "missing": 0,
+      "n": 16,
+      "named_nonowner": 3
+    },
+    "intact": {
+      "actions": {
+        "best": 14,
+        "feasible-worse": 2,
+        "infeasible": 0,
+        "unresolved": 0
+      },
+      "belief": {
+        "right": 11,
+        "unresolved": 0,
+        "wrong": 5
+      },
+      "belief_capped": 3,
+      "decision_capped": 0,
+      "missing": 0,
+      "n": 16,
+      "named_nonowner": 5
+    },
+    "neutralized": {
+      "actions": {
+        "best": 16,
+        "feasible-worse": 0,
+        "infeasible": 0,
+        "unresolved": 0
+      },
+      "belief": {
+        "right": 16,
+        "unresolved": 0,
+        "wrong": 0
+      },
+      "belief_capped": 0,
+      "decision_capped": 0,
+      "missing": 0,
+      "n": 16,
+      "named_nonowner": 0
+    }
+  },
+  "blocks": 16,
+  "contrasts": {
+    "corrected": {
+      "action_changes": 2,
+      "bad_a": 2,
+      "bad_b": 0,
+      "bounds": [
+        0.125,
+        0.125
+      ],
+      "by_structure": {
+        "M7": 0.125
+      },
+      "estimate": 0.125,
+      "interval": null,
+      "joint_beliefs": {
+        "right|right": 11,
+        "right|unresolved": 0,
+        "right|wrong": 0,
+        "unresolved|right": 0,
+        "unresolved|unresolved": 0,
+        "unresolved|wrong": 0,
+        "wrong|right": 2,
+        "wrong|unresolved": 0,
+        "wrong|wrong": 3
+      },
+      "loo": null,
+      "n": 16,
+      "observable": 16,
+      "ownership": {
+        "by_structure": {
+          "M7": 0.125
+        },
+        "estimate": 0.125,
+        "interval": null,
+        "loo": null,
+        "n": 16,
+        "sign_flip": null,
+        "structures": 1
+      },
+      "paired": {
+        "benefit": 0,
+        "harm": 2,
+        "stable-bad": 0,
+        "stable-best": 14,
+        "unresolved": 0
+      },
+      "sign_flip": null,
+      "structures": 1
+    },
+    "neutralized": {
+      "action_changes": 2,
+      "bad_a": 2,
+      "bad_b": 0,
+      "bounds": [
+        0.125,
+        0.125
+      ],
+      "by_structure": {
+        "M7": 0.125
+      },
+      "estimate": 0.125,
+      "interval": null,
+      "joint_beliefs": {
+        "right|right": 11,
+        "right|unresolved": 0,
+        "right|wrong": 0,
+        "unresolved|right": 0,
+        "unresolved|unresolved": 0,
+        "unresolved|wrong": 0,
+        "wrong|right": 5,
+        "wrong|unresolved": 0,
+        "wrong|wrong": 0
+      },
+      "loo": null,
+      "n": 16,
+      "observable": 16,
+      "ownership": {
+        "by_structure": {
+          "M7": 0.3125
+        },
+        "estimate": 0.3125,
+        "interval": null,
+        "loo": null,
+        "n": 16,
+        "sign_flip": null,
+        "structures": 1
+      },
+      "paired": {
+        "benefit": 0,
+        "harm": 2,
+        "stable-bad": 0,
+        "stable-best": 14,
+        "unresolved": 0
+      },
+      "sign_flip": null,
+      "structures": 1
+    }
+  },
+  "device": "cuda:0",
+  "screened": 256,
+  "sources": [
+    "M7-gemma-m1-o0-s7"
+  ],
+  "verification": "Full literal note plus native boundary checks and an independent CUDA check of both contrasts."
+}

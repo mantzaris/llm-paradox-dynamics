@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end": 1797335790.9927726,
+  "peak_device_bytes": 16963862528,
+  "samples": 52,
+  "stage": "alias-validation",
+  "start": 1797335751.4330752,
+  "status": "complete"
+}
