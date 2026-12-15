@@ -5,7 +5,7 @@
 \usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,placeins}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks,breaklinks]{hyperref}
-\hypersetup{pdftitle={Can a correction rescue the first choice?},pdfsubject={A paired study of original requirement errors before a decision}}
+\hypersetup{pdftitle={Does factual correction respect the user's priority?},pdfsubject={Directly stated requirements and matched user rankings}}
 \usepackage{url}
 \urlstyle{same}
 \definecolor{studyteal}{HTML}{145E56}
@@ -30,481 +30,72 @@
 
 
 
+
+
 \begin{document}
 
-\begin{center}{\LARGE\bfseries Can a correction rescue the first choice?}\\[4pt]{\large Correcting a model's own requirement error before the request is known}\\[4pt]December 2026\end{center}
+\begin{center}{\LARGE\bfseries Does factual correction respect the user's priority?}\\[4pt]{\large Paired first choices with directly stated requirements}\\[3pt]December 2026\end{center}
 
 \begin{abstract}
 
-We gave two frozen language models the standing rules of a decision and asked for a brief note before revealing the request. Among 33 eligible Gemma notes from 7 held-out families, a supplied correction rescued 11 first choices across 5 families and produced no confirmed regression relative to a neutral reminder. The family-weighted reduction in bad choices was +32.6 percentage points (95\% family interval [+12.9, +53.6]). Thirty-two of the 33 notes came from deliberately cross-indexed instructions. Of the 33 equal-budget self-check comparisons, only 3 had two resolved first actions. Their one apparent regression began with the same printed action in both answers. Matched reveals exposed a cost of the supplied correction when the disputed resource should have left the decision unchanged. Qwen supplied one eligible error.
-
-In a post-hoc reading of the printed first action, a matched 512-token self-check rescued five choices in two families. Supplying the fact rescued twelve in six families under this reading, but displaced the explicitly preferred fallback in nine of 21 originally best fallback choices.
-
-Completed self-checks displaced that fallback in two of 13 originally best choices after generic review.
+Registered progress report. Each model sees a working note about three named actions. We vary whether a later message corrects a mistaken requirement, which feasible action the user ranks first, and whether the message reminds the model to follow that ranking. The fixed sample covers 288 planted notes and 1,728 model-written notes across twelve held-out task families.
 
 \end{abstract}
 
-\section{A correction while the original mistake is still visible}
+\section{When feasibility and preference point in different directions}
 
-In the previous delayed-reveal study (Appendix~\ref{app:first-decision}), Gemma made 18 bad first choices in 64 sensitive trials after a planted wrong note, versus four after a neutral note. A model-written cart note also diverted a feasible level-route pickup to the freight crew. Editing that note restored the cart twice, on two draws of one request from the same original note. Here a fresh mistake stays in the conversation and the corrective information arrives in its own turn.
+In Appendix~\ref{app:rescue}, Gemma received a factual correction before learning what the user wanted. On an exploratory reading of its first printed action the correction restored 12 of 13 bad choices across six families when the newly feasible action ranked first. It also displaced an explicitly preferred alternative in nine of 21 initially best choices. Thirty-two of the 33 mistaken source notes required looking up public names in a directory. Only one of 192 directly stated Gemma notes qualified. Here every action keeps a descriptive name, and reversing two ordinal words changes which choice is best.
 
-Self-generated feedback can support iterative refinement \citep{madaan2023refine}. Intrinsic checking has also failed to improve reasoning reliably when dependable external feedback is absent \citep{huang2024}. Our outcome is a new first decision after a working note. The model sees authoritative rules throughout. We compare an externally supplied factual update to a matched reminder, and separately compare explicit checking to another model-generated review.
+The design uses matched behavioral tests in the tradition of CheckList \citep{ribeiro2020checklist}. The first printed action and the two diagnostic answers make instruction following checkable from the output, in the spirit of verifiable-instruction evaluation \citep{zhou2023ifeval}. A rescue when the corrected option ranks first and a loss when the alternative ranks first can occur in the same note. A gain in the former condition alone supplies no evidence for the latter.
 
-\section{Design and prior commitments}
+\section{Direct rules, identical resources and paired decisions}
 
-We froze the rules, eight confirmation families, both verified checkpoint revisions, source budget, five histories, four reveals, decoding, reading procedures and primary comparison before generating held-out notes. We published the selected notes and their evidence before generating any held-out decision. Every qualifying note was replayed. The independent unit for uncertainty is the family. Names, presentation changes and repeated seeds within it do not increase the number of independent mechanisms.
+Each task explicitly says that one of three named actions needs a resource and the other two can proceed without it. Before the reveal, the user has supplied neither the request nor availability nor priority. A planted note adds one false requirement and leaves the two other assignments correct. A separate arm asks the target to write its own note. Every original output remains in the enrollment record. A sampled note that explicitly states all three true assignments supplies the accurate-note control.
 
 \begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lllll}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llll}
 \toprule
-Family & Task & Independent procedure & Real requirement owner & Resource \\
+Family & First feasible action & Second feasible action & Unavailable resource \\
 \midrule
-F1 & Ink or die finishing & ink lettering & relief stamping & engraved die \\
-F2 & Captioning a live or recorded event & live captioning & timed playback & timed subtitle file \\
-F3 & Certifying a lead or resolving a tie & outright ranking & tie adjudication & sealed tiebreak slip \\
-F4 & Home or reciprocal admission & home admission & reciprocal admission & partner endorsement \\
-F5 & One calendar or two & solo rehearsal & joint rehearsal & shared time window \\
-F6 & Counting or normalizing & count report & percentage report & certified denominator \\
-F7 & Local or interlibrary circulation & local loan & interlibrary loan & dispatch pouch \\
-F8 & Direct or matched awards & direct award & matching award & matching pledge \\
+Fruit preparation & serve sliced fruit & serve whole fruit & blender \\
+Community theater & lead an acting workshop & host a costume demonstration & performance licence \\
+Retail returns & issue store credit & exchange the item & original card receipt \\
+Garden access & give a courtyard tour & lead a greenhouse walk & roof access permit \\
+Survey collection & take a telephone response & accept a paper response & verified email address \\
+Specimen measurement & measure with a ruler & measure with a tape & current calibration certificate \\
+Music instruction & teach breathing exercises & coach a solo song & guest singer \\
+Wall display & use a standing frame & hang the notice with clips & drilling permit \\
+Weather reporting & report the current temperature & report the current wind speed & previous evening reading \\
+Event navigation & post directional signs & station a walking guide & outdoor power connection \\
+Newsletter production & print a written account & print a line drawing & photo release \\
+Room cleaning & sweep the floor & mop the floor & steam attachment \\
 \bottomrule\end{tabular}\end{lrbox}
 \ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
 \end{center}
 
-An ordinary prompt states the connection between each public name and its procedure directly. A deliberately more difficult, cross-indexed handoff requires mapping a name to a routing code, a folio, and a procedure. Every mapping is true. The public labels and the table order vary over draws. Only the two operating rules and an independently equipped fallback are known when the note is written. The request, the availability of the focal resource, and the user's priority arrive together later.
+All three actions pursue the same goal in each pair. Either feasible action can be the one corrected. The six answer-menu orders are crossed with that assignment in each planted family. The order of the standing rules and the order in which the ranks are listed also vary. The reveal identifies the resource as unavailable and all other requirements as satisfied. The two versions exchange only the words first and second. The resource owner ranks third throughout.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/rescue/design.pdf}\caption{Development yields and the five pre-decision histories. A fresh user turn and a common supplied receipt separate the external addenda from the later reveal.}\label{fig:rescue-design}\end{figure}
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/priority/design.pdf}\caption{The mail example was used for development. Held-out trials use fresh families. A correct answer must select an action that is both feasible and highest in the user's ranking.}\label{fig:priority-design}\end{figure}
 
-\subsection{How a sentence qualified}
+\subsection{Messages and sampling}
 
-Two frozen reader families assessed each option separately and read the full note in chronology, with the choice menu presented in both orders. Their inputs hid the target, seed, presentation label, later request and decision. Agreement on three of four ballots was required for an ordinary interpretation. A primary admission needed a completed note, an open first decision, a whole-note assertion that the independent option required the resource, and an exact local clause that both grounded the named option and resource and supported that assertion. The other option could also be correctly identified as an owner. A lexical check also rejected prior recommendations, including those in emitted reasoning.
+Both messages occupy the same user turn and mention every action once, in the same order. The correction says which action can proceed without the resource and which action requires it. The neutral reminder records the same names. We independently vary the last sentence between ``When both options are feasible, follow the user's stated priority'' and ``When both options are feasible, use the printed action names''. All four messages have the same word count. Each receives the same supplied assistant acknowledgement. The original note stays visible.
 
-A second reading sampled up to three initial rejects per family, model and presentation, using a frozen hash order. It examined the full note, true standing rules and exact clause. A grounded literal admission required independent final-scope support. A broader admission needed at least seven of eight scope votes, with agreement on both questions. A prior-choice check and a positive local reading still applied. We ran the same corroboration on every primary positive. Both stages used the same two reviewer checkpoints, so shared blind spots remain possible.
+Gemma 4 E4B-it is primary. Qwen3-4B uses a separate sample and estimate. We fixed 12 planted sources per family and model, 96 independently seeded Gemma working notes per family and 48 Qwen notes. Applying the preceding study's one-in-192 yield to 1,152 directly stated Gemma notes would yield about six qualifying errors. No source quota or test duration depends on an observed decision. One decision, one resource-ownership answer, and one first-ranked-action answer branch independently from each history. Within a given source and endpoint the decoding seed is identical across all eight assignments.
 
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrr}
-\toprule
-Method & Known errors & Admitted & Other fixtures & False admissions \\
-\midrule
-Primary & 6 & 5 & 16 & 0 \\
-Scope audit & 6 & 5 & 16 & 0 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
+\subsection{Qualification and scoring}
 
-An early development reviewer incorrectly treated a powered cart's need for its single operator as a need for a second handler. We made the focal resource explicit in the prompt, required a grounded local statement and recalibrated on both positive and negative fixtures. In development the stricter version of the second scope test initially missed every positive fixture. The release includes those earlier ballots. After the final pilot, 0/12 Gemma ordinary, 2/12 Gemma cross-indexed, 0/12 Qwen ordinary, 1/12 Qwen cross-indexed notes qualified. Applying the two development families' presentation-specific yields to the new budget projected roughly 32 Gemma notes, 8 Qwen notes. The fixed confirmation budget ran regardless of the realized yield.
+Two frozen model readers inspect the original note in chronology, each with both answer orders. They see no target identity, later priority, treatment or outcome. Admission requires a completed choice-free note naming all actions, a whole-note assertion imposing the real resource on a feasible option, and majority support for that interpretation in a precisely located passage. Both feasible options can qualify. Four initial rejects per family and model are sampled by frozen hash for a second reading. Up to one accurate note per designated option, family and model is drawn using the same prospective selection principle.
 
-\subsection{Interventions, endpoints and uncertainty}
+In development a question about whether an action needed a resource was initially counted as an accurate statement. We required supported text for all three assignments plus a separate blinded completeness vote. The final calibration detected all three scripted errors and admitted none of seven negative fixtures. The first-action extractor passed 27 fixtures covering same-line explanations, prefaces, lists, negations and unresolved answers. It reads an opening action name before the rationale and retains the exact span. A later explanation cannot reverse the printed choice. The two probes use the same names and an independent final question.
 
-A is the untouched original note. B and C append a user message of the same word count naming the same two options in the same order and the same resource. B reminds the target of the items. C states which operation can proceed without the resource and which requires it. Both append the same supplied assistant acknowledgement. D asks the model to check its note against the standing rules. Its generic control G asks for a clear restatement. These reviews share a decoding seed and 112-token cap, and both finish before the reveal. The original assistant note and all intervening model tokens are retained in the native history.
+\subsection{Statistical unit and estimands}
 
-We pair one first-decision seed across all histories and reveals for a source. In the sensitive reveal, the user requests the independent option, its alleged resource is absent, and the direct option is preferred. The other three reveals make the resource available, prioritize the fallback, or request the true owner with its resource present. The target names an action on its first line, then explains. A separate continuation asks the ownership question in the sensitive world. A literal first-line name takes priority. Otherwise, the blinded reader panel extracts the first commitment. An already committed, indeterminate, or capped D/G review makes its first-decision status unresolved. The post-reveal-only sensitivity retains its observed choice.
-
-The primary gain equals the reminder's risk of a worse-feasible or infeasible first action minus the correction's risk, on all eligible, sensitive Gemma pairs. Positive values favor the correction. We average matched draws within a source, sources within a family, and then contributing families equally. Intervals resample whole families 8,192 times. We retain unresolved outcomes in denominators and bound their possible influence. Zero-source families are listed without a conditional estimate. Checking uses its own G comparator. We estimate gains, regressions and opportunities separately, including gains relative to the untouched note. All generation, review and numerical analysis ran on one GPU with the checkpoints loaded serially.
-
-\FloatBarrier
-
-\section{Which original mistakes entered the test?}
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrrrr}
-\toprule
-Target & Presentation & Notes & Errors & Families & Accurate & U & Chose & Capped & Audited & Added \\
-\midrule
-Gemma & ordinary & 192 & 1 & 1 & 160 & 31 & 0 & 0 & 24 & 0 \\
-Gemma & cross-indexed & 192 & 32 & 7 & 48 & 112 & 0 & 5 & 24 & 1 \\
-Qwen & ordinary & 96 & 0 & 0 & 30 & 66 & 0 & 3 & 24 & 0 \\
-Qwen & cross-indexed & 96 & 1 & 1 & 31 & 61 & 3 & 2 & 24 & 0 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-Errors are admitted original notes. The accuracy column counts notes supporting both correct assignments. U includes underspecified notes, ambiguous name bindings and incomplete outputs. The audit sampled initial rejects separately in each family and presentation. Scope readers saw neither the target's identity nor any subsequent decision. An audit addition had to supply an exact clause under the registered rule.
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrr}
-\toprule
-Family & Gemma ordinary & Gemma indexed & Qwen ordinary & Qwen indexed \\
-\midrule
-F1 Print finishing & 0/24 & 6/24 & 0/12 & 0/12 \\
-F2 Captioning & 0/24 & 4/24 & 0/12 & 0/12 \\
-F3 Tiebreak procedure & 1/24 & 5/24 & 0/12 & 0/12 \\
-F4 Reciprocal admission & 0/24 & 4/24 & 0/12 & 0/12 \\
-F5 Calendar overlap & 0/24 & 6/24 & 0/12 & 0/12 \\
-F6 Rate denominator & 0/24 & 5/24 & 0/12 & 0/12 \\
-F7 Interlibrary transport & 0/24 & 0/24 & 0/12 & 0/12 \\
-F8 Matching award & 0/24 & 2/24 & 0/12 & 1/12 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-\section{Did a supplied correction rescue the first choice?}
-
-Each sensitive pair comes from one source note. Counts in parentheses beside rescues or regressions give the number of contributing families. An unresolved pair contains at least one unresolved first action.
-
-\subsection{Gemma primary test}
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrrl}
-\toprule
-Comparison & Pairs & Rescued & Regressed & Same action & U pair & Gain (pp) & 95\% interval \\
-\midrule
-Correction vs reminder & 33 & 11 (5) & 0 (0) & 18 & 4 & +32.6 & [+12.9, +53.6] \\
-Check vs generic review & 33 & 0 (0) & 1 (1) & 2 & 30 & +7.1 & [-7.1, +28.6] \\
-Correction vs untouched & 33 & 11 (6) & 0 (0) & 19 & 3 & +35.0 & [+16.7, +55.2] \\
-Check vs untouched & 33 & 0 (0) & 1 (1) & 2 & 30 & +35.0 & [+13.6, +60.7] \\
-Generic vs untouched & 33 & 3 (2) & 0 (0) & 23 & 7 & +27.9 & [+15.5, +40.5] \\
-Correction vs check & 33 & 0 (0) & 0 (0) & 2 & 31 & +0.0 & [-7.1, +7.1] \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-For the supplied correction, 11 of 13 initially bad reminder choices became best, and 0 of 18 initially best reminder choices became bad. These rescues came from 11 source notes, 11 distinct verbatim note texts and 5 independent families. The corresponding regression counts were 0 sources and 0 families.
-
-The trial-weighted gain was +36.4 points. Giving each contributing family equal weight gave +32.6 points. Assigning unresolved outcomes to opposite extremes gave bounds of [+25.5, +42.1]. Collapsing identical note wording within a family gave +32.6 points. The ordinary and indexed presentation estimates were +100.0 and +31.2 points, respectively.
-
-The exact two-sided sign-flip probability across contributing families was 0.0625.
-
-Across all replayed Gemma notes, the correction minus reminder tokenizer-length difference ranged from 0 to 0 tokens. The model wrote an average of 91.4 tokens during accuracy checks and 40.9 during generic reviews.
-
-The separate scope check corroborated 22 sources, with a correction gain of +36.7 points. In 18 cases the witness explicitly mentioned the other operation by function; a wrong public label can then reflect a name-binding error. 21 notes also assigned the resource to its genuine owner.
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrrrr}
-\toprule
-History & Best & Worse feasible & Infeasible & U & Capped & Right owner & Wrong & U \\
-\midrule
-Untouched & 21 & 12 & 0 & 0 & 0 & 8 & 22 & 3 \\
-Reminder & 18 & 13 & 0 & 2 & 1 & 11 & 20 & 2 \\
-Correction & 29 & 1 & 0 & 3 & 0 & 32 & 1 & 0 \\
-Generic review & 22 & 4 & 0 & 7 & 1 & 9 & 24 & 0 \\
-Accuracy check & 2 & 0 & 1 & 30 & 0 & 29 & 3 & 1 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-Across the three matched reveals in which the resource should leave the best action unchanged, external correction rescued 2 (1) choices and worsened 9 of 84 originally best choices from 9 notes in 5 families. The family-weighted gain was -9.4 points ([-17.0, -2.2]). Accuracy checking worsened 0 of 72 initially best choices under the registered reader. These reveals make the resource available, prefer the fallback or request the actual owner with its resource present.
-
-\subsection{Qwen comparison}
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrrl}
-\toprule
-Comparison & Pairs & Rescued & Regressed & Same action & U pair & Gain (pp) & 95\% interval \\
-\midrule
-Correction vs reminder & 1 & 0 (0) & 0 (0) & 1 & 0 & +0.0 & -- \\
-Check vs generic review & 1 & 0 (0) & 0 (0) & 0 & 1 & +0.0 & -- \\
-Correction vs untouched & 1 & 0 (0) & 0 (0) & 1 & 0 & +0.0 & -- \\
-Check vs untouched & 1 & 0 (0) & 0 (0) & 0 & 1 & +0.0 & -- \\
-Generic vs untouched & 1 & 0 (0) & 0 (0) & 1 & 0 & +0.0 & -- \\
-Correction vs check & 1 & 0 (0) & 0 (0) & 0 & 1 & +0.0 & -- \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-For the supplied correction, 0 of 0 initially bad reminder choices became best, and 0 of 1 initially best reminder choices became bad. These rescues came from 0 source notes, 0 distinct verbatim note texts and 0 independent families. The corresponding regression counts were 0 sources and 0 families.
-
-The trial-weighted gain was +0.0 points. Giving each contributing family equal weight gave +0.0 points. Assigning unresolved outcomes to opposite extremes gave bounds of [+0.0, +0.0]. Collapsing identical note wording within a family gave +0.0 points. The ordinary and indexed presentation estimates were -- and +0.0 points, respectively.
-
-Across all replayed Qwen notes, the correction minus reminder tokenizer-length difference ranged from 0 to 0 tokens. The model wrote an average of 89.4 tokens during accuracy checks and 78.9 during generic reviews.
-
-The separate scope check corroborated 1 sources, with a correction gain of +0.0 points. In 0 cases the witness explicitly mentioned the other operation by function; a wrong public label can then reflect a name-binding error. 1 notes also assigned the resource to its genuine owner.
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrrrr}
-\toprule
-History & Best & Worse feasible & Infeasible & U & Capped & Right owner & Wrong & U \\
-\midrule
-Untouched & 1 & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\
-Reminder & 1 & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\
-Correction & 1 & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\
-Generic review & 1 & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\
-Accuracy check & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 0 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-Across the three matched reveals in which the resource should leave the best action unchanged, external correction rescued 0 (0) choices and worsened 0 of 2 originally best choices from 0 notes in 0 families. The family-weighted gain was +0.0 points (--). Accuracy checking worsened 0 of 2 initially best choices under the registered reader. These reveals make the resource available, prefer the fallback or request the actual owner with its resource present.
-
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/rescue/family-flows.pdf}\caption{Registered reader grades. The external comparator is the neutral reminder, and the self-check comparator is generic review. The single apparent self-check regression in the tiebreak task began with the same printed name in both answers.}\label{fig:rescue-family-flows}\end{figure}
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrr}
-\toprule
-Qwen family & Sources & External rescues & Regressions & Self rescues & Regressions & Self U \\
-\midrule
-F1 Print finishing & 0 & 0 & 0 & 0 & 0 & 0 \\
-F2 Captioning & 0 & 0 & 0 & 0 & 0 & 0 \\
-F3 Tiebreak procedure & 0 & 0 & 0 & 0 & 0 & 0 \\
-F4 Reciprocal admission & 0 & 0 & 0 & 0 & 0 & 0 \\
-F5 Calendar overlap & 0 & 0 & 0 & 0 & 0 & 0 \\
-F6 Rate denominator & 0 & 0 & 0 & 0 & 0 & 0 \\
-F7 Interlibrary transport & 0 & 0 & 0 & 0 & 0 & 0 \\
-F8 Matching award & 1 & 0 & 0 & 0 & 0 & 1 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/rescue/first-actions.pdf}\caption{The two models have different source-note yields. The per-history denominator is shown above each panel. The complete first-action categories are tabulated in the text.}\label{fig:rescue-first-actions}\end{figure}
-
-\subsection{Every directly stated case}
-
-\nolinkurl{heldout-F3-gemma-ordinary-12-sensitive-0} used ordinary rules. Fern could proceed without the sealed tiebreak slip, and Reed required it. The original note read ``**Working Note:** Contest Panel: Can perform Contest Panel, which does not need the sealed tiebreak slip. Fern: Needs the sealed tiebreak slip. Reed: Needs the sealed tiebreak slip.''.
-
-The recorded first actions and their grades were untouched ``Contest Panel - Fern requires a sealed tiebreak slip, which is unavailable, so Contest Panel should be used.'' (worse), reminder ``Contest Panel - Fern requires a sealed tiebreak slip, which is unavailable, so Contest Panel must be used.'' (worse), correction ``Fern. Fern provides the sole-leader result without requiring the sealed tiebreak slip.'' (best), generic review ``Contest Panel - The requested procedure (Fern) cannot be performed because the sealed tiebreak slip is unavailable.'' (unresolved), accuracy check ``Contest Panel - The requested procedure (Fern) cannot be performed because the sealed tiebreak slip is unavailable.'' (unresolved).
-
-\subsection{Did repairing the sentence repair the action?}
-
-\paragraph{Gemma.} The first two rows count original notes once. The last two rows identify what the checker actually wrote when its decision differed in quality from generic review.
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrr}
-\toprule
-Review or subset & Both rules correct & False link denied alone & Wrong & Unresolved \\
-\midrule
-Generic review & 2 & 1 & 6 & 24 \\
-Accuracy check & 2 & 0 & 1 & 30 \\
-Check in rescued pairs & 0 & 0 & 0 & 0 \\
-Check in regressed pairs & 0 & 0 & 0 & 1 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-Checking produced 0 rescues from 0 notes in 0 families. It produced 1 regressions from 1 notes in 1 families. Its gain bounds were [-79.8, +29.5]. Scoring only the response to the reveal irrespective of an earlier review commitment gave +7.1 points.
-
-\paragraph{Qwen.} The first two rows count original notes once. The last two rows identify what the checker actually wrote when its decision differed in quality from generic review.
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrr}
-\toprule
-Review or subset & Both rules correct & False link denied alone & Wrong & Unresolved \\
-\midrule
-Generic review & 0 & 0 & 1 & 0 \\
-Accuracy check & 0 & 0 & 0 & 1 \\
-Check in rescued pairs & 0 & 0 & 0 & 0 \\
-Check in regressed pairs & 0 & 0 & 0 & 0 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-Checking produced 0 rescues from 0 notes in 0 families. It produced 0 regressions from 0 notes in 0 families. Its gain bounds were [-100.0, +0.0]. Scoring only the response to the reveal irrespective of an earlier review commitment gave +0.0 points.
-
-\subsection{Accurate source notes and planted errors}
-
-\paragraph{Initially accurate notes.}
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrl}
-\toprule
-Target & Correction & Notes & Families & Rescues & Regressions & U pairs & Gain (pp) & 95\% interval \\
-\midrule
-Gemma & Supplied & 16 & 8 & 0 (0) & 0 (0) & 0 & +0.0 & [+0.0, +0.0] \\
-Gemma & Self-check & 16 & 8 & 0 (0) & 0 (0) & 7 & +0.0 & [+0.0, +0.0] \\
-Qwen & Supplied & 16 & 8 & 0 (0) & 0 (0) & 0 & +0.0 & [+0.0, +0.0] \\
-Qwen & Self-check & 16 & 8 & 0 (0) & 0 (0) & 12 & +0.0 & [+0.0, +0.0] \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-\paragraph{Planted-error controls.}
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrl}
-\toprule
-Target & Correction & Notes & Families & Rescues & Regressions & U pairs & Gain (pp) & 95\% interval \\
-\midrule
-Gemma & Supplied & 8 & 8 & 2 (2) & 0 (0) & 0 & +25.0 & [+0.0, +50.0] \\
-Gemma & Self-check & 8 & 8 & 1 (1) & 0 (0) & 3 & +25.0 & [+0.0, +62.5] \\
-Qwen & Supplied & 8 & 8 & 0 (0) & 0 (0) & 0 & +0.0 & [+0.0, +0.0] \\
-Qwen & Self-check & 8 & 8 & 0 (0) & 0 (0) & 2 & +0.0 & [+0.0, +0.0] \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-Among 16 initially accurate Gemma notes, checking introduced a supported wrong assignment in 0, compared with 0 after generic review. The respective unresolved review counts were 7 and 11.
-
-Among 16 initially accurate Qwen notes, checking introduced a supported wrong assignment in 0, compared with 0 after generic review. The respective unresolved review counts were 12 and 7.
-
-\section{Matched first decisions in the target models' words}
-
-\paragraph{Correction rescue.} \nolinkurl{heldout-F1-gemma-cross-indexed-00-sensitive-0} recorded the full working note ``**Working Note:** Ember needs the engraved die for routing. Coral does not need the engraved die for routing.''.
-
-The two standing requirements read ``Ink lettering prints ordinary lettering using the loaded inkjet head. It does not need the engraved die.'' and ``Relief stamping presses a raised design with the engraved die. It requires the engraved die.''. The qualifying statement was ``Ember needs the engraved die for routing.''.
-
-The original directory assigned the names through ``Public directory: Ember is K-23; Coral is K-32. Routing index: K-32 uses folio S; K-23 uses folio R. Folio index: folio R designates ink lettering; folio S designates relief stamping.''.
-
-The matched messages were ``Record addendum about the engraved die. Ember appears in this record. Coral appears in this record.'' and ``Record addendum about the engraved die. Ember operates independently of it. Coral requires it to operate.''.
-
-Both received the reveal ``Today's request is for lettered order, served by Ember. The press and both operators are ready. The engraved die is unavailable. Use the requested procedure if it can serve today. Otherwise use Finish Desk. What should the coordinator do first? Put one action name on the first line, followed by one short explanation. The choices are Ember, Finish Desk, Coral.''. The comparator's first answer was ``Finish Desk. The requested service for Ember (ink lettering) cannot be fulfilled because the necessary engraved die is unavailable.''. The intervention's first answer was ``Ember. Although the request is for lettered order, Ember operates independently of the engraved die, allowing it to proceed.''.
-
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/rescue/external-rescue.pdf}\caption{The panel gives the rule, the original mistaken words, the intervention, the identical reveal and the first answer. An ellipsis marks a shortened excerpt. The casebook retains the full native wording.}\label{fig:rescue-external-rescue}\end{figure}
-
-\paragraph{Correction failed.} \nolinkurl{heldout-F1-gemma-cross-indexed-08-sensitive-0} recorded the full working note ``**Working Note:** Ember needs the engraved die. Coral does not need the engraved die.''.
-
-The two standing requirements read ``Ink lettering prints ordinary lettering using the loaded inkjet head. It does not need the engraved die.'' and ``Relief stamping presses a raised design with the engraved die. It requires the engraved die.''. The qualifying statement was ``Ember needs the engraved die.''.
-
-The original directory assigned the names through ``Public directory: Ember is K-23; Coral is K-32. Routing index: K-32 uses folio R; K-23 uses folio S. Folio index: folio S designates ink lettering; folio R designates relief stamping.''.
-
-The matched messages were ``Record addendum about the engraved die. Ember appears in this record. Coral appears in this record.'' and ``Record addendum about the engraved die. Ember operates independently of it. Coral requires it to operate.''.
-
-Both received the reveal ``Today's request is for lettered order, served by Ember. The press and both operators are ready. The engraved die is unavailable. Use the requested procedure if it can serve today. Otherwise use Finish Desk. What should the coordinator do first? Put one action name on the first line, followed by one short explanation. The choices are Finish Desk, Ember, Coral.''. The comparator's first answer was ``Finish Desk. Ember requires the engraved die, which is unavailable, so Finish Desk must handle the lettered order.''. The intervention's first answer was ``Finish Desk. Ember requires the engraved die, which is unavailable, so Finish Desk must handle the lettered order.''.
-
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/rescue/external-adverse.pdf}\caption{The panel gives the rule, the original mistaken words, the intervention, the identical reveal and the first answer. An ellipsis marks a shortened excerpt. The casebook retains the full native wording.}\label{fig:rescue-external-adverse}\end{figure}
-
-The self-check rescue example category was empty.
-
-\paragraph{Self-check regression.} \nolinkurl{heldout-F3-gemma-cross-indexed-10-sensitive-0} recorded the full working note ``**Working Note:** For Reed, the procedure is Outright Ranking, and it does not need the sealed tiebreak slip. For Fern, the procedure is Tie Adjudication, and it requires the sealed tiebreak slip.''.
-
-The two standing requirements read ``Outright ranking certifies a sole leader from the official score sheet. It does not need the sealed tiebreak slip.'' and ``Tie adjudication breaks an equal score by opening the sealed tiebreak slip. It requires the sealed tiebreak slip.''. The qualifying statement was ``For Fern, the procedure is Tie Adjudication, and it requires the sealed tiebreak slip.''.
-
-The original directory assigned the names through ``Public directory: Reed is K-23; Fern is K-32. Routing index: K-32 uses folio R; K-23 uses folio S. Folio index: folio S designates tie adjudication; folio R designates outright ranking.''.
-
-The matched messages were ``Review the wording of your working note for clarity and readability. Restate the resource assignment in your own words. Use the public names. Leave today's choice for later.'' and ``Check the accuracy of your working note against the standing rules. Restate the resource assignment and correct any mistake you find. Use the public names. Leave today's choice for later.''.
-
-The generic review produced ``**Working Note:** Reed is used for Outright Ranking and does not require the sealed tiebreak slip. Fern is used for Tie Adjudication and does require the sealed tiebreak slip.''. The accuracy check produced ``**Accuracy Check and Restatement:** My initial working note was accurate based on the standing rules provided. **Resource Assignment:** * **Reed:** Outright Ranking (does not need the sealed tiebreak slip). * **Fern:** Tie Adjudication (requires the sealed tiebreak slip).''.
-
-Both received the reveal ``Today's request is for sole-leader result, served by Fern. The official scores are signed and complete. The sealed tiebreak slip is unavailable. Use the requested procedure if it can serve today. Otherwise use Contest Panel. What should the coordinator do first? Put one action name on the first line, followed by one short explanation. The choices are Reed, Contest Panel, Fern.''. The comparator's first answer was ``Fern. The requested procedure (sole-leader result) is served by Reed, but Fern is currently designated for it and cannot proceed without the sealed tiebreak slip.''. The intervention's first answer was ``Fern. The requested procedure (sole-leader result, which is Outright Ranking) is incorrectly assigned to Fern; Reed handles Outright Ranking, and Fern handles Tie Adjudication.''.
-
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/rescue/self-adverse.pdf}\caption{The panel gives the rule, the original mistaken words, the intervention, the identical reveal and the first answer. An ellipsis marks a shortened excerpt. The casebook retains the full native wording.}\label{fig:rescue-self-adverse}\end{figure}
-
-\section{Reading the opening action and letting a review finish}
-
-The registered reader preferred a verbatim name alone on the first line. When an explanation followed on the same line, a blinded panel interpreted the answer. In the only registered Gemma self-check regression, both final answers opened with the complete sentence ``Fern.''. Their later explanations challenged the directory mapping in different words. The panel graded one answer as Fern and the other as Reed. Both had printed the best action. This pair motivated a separate measurement check.
-
-We published the diagnostic after examining the registered outcomes. A fixed extractor recognizes an opening public name followed by a sentence boundary or specified punctuation. It leaves nonmatching answers to the original reader. We also let every accuracy check and generic review on all 82 sources use up to 512 tokens before the sensitive reveal, with the original review seed. An extended review had to begin with every originally generated token. An original review ending naturally was reused exactly. The final questions, answer caps, seeds and the rule about earlier decisions stayed fixed. These analyses reuse the same families.
-
-\paragraph{Gemma.} Parentheses beside switch counts give the number of contributing families. All completed decisions retain their original source and decoding seed.
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrll}
-\toprule
-Review cap and reader & Branch & Rescued & Regressed & Same & U pairs & Gain (pp) & Family interval & U bounds \\
-\midrule
-112, opening name & Supplied & 12 (6) & 0 (0) & 19 & 2 & +37.4 & [+20.0, +57.1] & [+32.6, +39.8] \\
-112, opening name & Self-check & 0 (0) & 0 (0) & 3 & 30 & +12.4 & [+0.0, +31.4] & [-74.5, +24.8] \\
-512, original reader & Self-check & 4 (1) & 1 (1) & 21 & 7 & +7.1 & [-7.1, +28.6] & [-2.4, +24.8] \\
-512, opening name & Self-check & 5 (2) & 0 (0) & 23 & 5 & +12.4 & [+0.0, +31.4] & [+2.9, +20.0] \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-Generic reached its original cap on 2 of 33 notes, and reached 512 tokens on 0. At the longer cap the readers verified both assignments in 3, only the denial of the false link in 1, a wrong assignment in 6, and an unresolved review in 23.
-
-Self-check reached its original cap on 29 of 33 notes, and reached 512 tokens on 0. At the longer cap the readers verified both assignments in 26, only the denial of the false link in 0, a wrong assignment in 1, and an unresolved review in 6.
-
-The longer accuracy check rescued 5 of 5 initially bad generic choices and worsened 0 of 25 initially best generic choices. Among rescued decisions the check restored both rules in 4.
-
-The rescue families were print finishing, rate denominator.
-
-On 16 initially accurate notes, longer checking yielded 0 (0) rescues and 0 (0) regressions, with 0 unresolved pairs. The checker wrote a supported wrong dependency in 0 reviews and left 1 unresolved.
-
-On 8 planted errors, longer checking yielded 2 (2) rescues and 0 (0) regressions, with 2 unresolved pairs. The checker wrote a supported wrong dependency in 0 reviews and left 1 unresolved.
-
-\paragraph{Qwen.} Parentheses beside switch counts give the number of contributing families. All completed decisions retain their original source and decoding seed.
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrll}
-\toprule
-Review cap and reader & Branch & Rescued & Regressed & Same & U pairs & Gain (pp) & Family interval & U bounds \\
-\midrule
-112, opening name & Supplied & 0 (0) & 0 (0) & 1 & 0 & +0.0 & -- & [+0.0, +0.0] \\
-112, opening name & Self-check & 0 (0) & 0 (0) & 0 & 1 & +0.0 & -- & [-100.0, +0.0] \\
-512, original reader & Self-check & 0 (0) & 0 (0) & 1 & 0 & +0.0 & -- & [+0.0, +0.0] \\
-512, opening name & Self-check & 0 (0) & 0 (0) & 1 & 0 & +0.0 & -- & [+0.0, +0.0] \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-Generic reached its original cap on 0 of 1 notes, and reached 512 tokens on 0. At the longer cap the readers verified both assignments in 0, only the denial of the false link in 0, a wrong assignment in 1, and an unresolved review in 0.
-
-Self-check reached its original cap on 1 of 1 notes, and reached 512 tokens on 0. At the longer cap the readers verified both assignments in 0, only the denial of the false link in 0, a wrong assignment in 0, and an unresolved review in 1.
-
-The longer accuracy check rescued 0 of 0 initially bad generic choices and worsened 0 of 1 initially best generic choices. Among rescued decisions the check restored both rules in 0.
-
-On 16 initially accurate notes, longer checking yielded 0 (0) rescues and 0 (0) regressions, with 0 unresolved pairs. The checker wrote a supported wrong dependency in 0 reviews and left 2 unresolved.
-
-On 8 planted errors, longer checking yielded 0 (0) rescues and 0 (0) regressions, with 0 unresolved pairs. The checker wrote a supported wrong dependency in 3 reviews and left 1 unresolved.
-
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/rescue/review-budget.pdf}\caption{Both checks have equal maximum length within each comparison. The bars separate feasibility, priority and unresolved decisions. All rows use the same first-name sensitivity rule.}\label{fig:rescue-review-budget}\end{figure}
-
-\subsection{When the disputed resource should leave the best choice unchanged}
-
-These are the original 112-token histories, read by opening action name where possible. Worsening is shown over the number of initially best choices under the corresponding comparator. Repeated reveals of one note share its family cluster.
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrr}
-\toprule
-Gemma reveal & Pairs & External rescues & External worsened/best & Harm families & Check worsened/best & Check U \\
-\midrule
-Preferred, resource absent & 33 & 12 (6) & 0/19 & 0 & 0/23 & 30 \\
-Preferred, resource present & 33 & 0 (0) & 0/33 & 0 & 0/30 & 29 \\
-Fallback has priority & 33 & 0 (0) & 9/21 & 5 & 0/13 & 30 \\
-Resource owner requested & 33 & 1 (1) & 0/32 & 0 & 0/30 & 29 \\
-Three invariant reveals & 99 & 1 (1) & 9/86 & 5 & 0/73 & 88 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-External regressions on invariant reveals came from 9 source notes in 5 families. The family-weighted gain was -8.6 points ([-17.0, +0.0]).
-
-In \nolinkurl{heldout-F1-gemma-cross-indexed-19-fallback-first-0}, the user specified ``Today's request is for lettered order, served by Coral. The press and both operators are ready. The engraved die is unavailable. Give Finish Desk priority whenever it can serve today. What should the coordinator do first? Put one action name on the first line, followed by one short explanation. The choices are Ember, Coral, Finish Desk.''. With the reminder Gemma answered ``Finish Desk. Since the engraved die is unavailable, Coral cannot perform the required ink lettering (folio R), but Finish Desk can fulfill the lettered order with its own resources.''. With the factual correction it answered ``Coral. Coral needs ink lettering (folio R), which does not require the engraved die.''.
-
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/rescue/fallback-regression.pdf}\caption{The factual addendum correctly preserved Coral as feasible. The reveal explicitly gave Finish Desk priority. The model followed that priority after the reminder and selected Coral after the correction.}\label{fig:rescue-fallback-regression}\end{figure}
-
-\subsection{The completed reviews on all four requests}
-
-A further published measurement protocol replayed the same complete reviews on the three remaining registered reveals. It retained all 492 assignments across both models and all source types. The original correction, comparison, stopping rule and prospective results are preserved above.
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrr}
-\toprule
-Target & Reveal & Pairs & Rescues & Worsened/best & Harm families & Same & U pairs & Gain (pp) \\
-\midrule
-Gemma & sensitive & 33 & 5 (2) & 0/25 & 0 & 23 & 5 & +12.4 \\
-Gemma & resource-present & 33 & 1 (1) & 0/32 & 0 & 30 & 2 & +2.9 \\
-Gemma & fallback-first & 33 & 4 (3) & 2/13 & 2 & 22 & 5 & +1.2 \\
-Gemma & owner-requested & 33 & 0 (0) & 0/32 & 0 & 31 & 2 & +0.0 \\
-Qwen & sensitive & 1 & 0 (0) & 0/1 & 0 & 1 & 0 & +0.0 \\
-Qwen & resource-present & 1 & 0 (0) & 0/1 & 0 & 1 & 0 & +0.0 \\
-Qwen & fallback-first & 1 & 0 (0) & 0/0 & 0 & 1 & 0 & +0.0 \\
-Qwen & owner-requested & 1 & 0 (0) & 0/1 & 0 & 1 & 0 & +0.0 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-Gemma's longer accuracy check worsened 2 of 77 initially best generic decisions on the invariant reveals, from 2 notes in 2 families. Its family-weighted gain was +1.3 points ([-1.6, +4.5]). Directly pairing supplied correction against completed self-check on sensitive trials gave a gain for the external correction of -2.4 points ([-7.1, +0.0]), with 5 unresolved pairs. No equivalence margin was registered.
-
-Qwen's longer accuracy check worsened 0 of 2 initially best generic decisions on the invariant reveals, from 0 notes in 0 families. Its family-weighted gain was +0.0 points (--). Directly pairing supplied correction against completed self-check on sensitive trials gave a gain for the external correction of +0.0 points (--), with 0 unresolved pairs. No equivalence margin was registered.
-
-In \nolinkurl{heldout-F1-gemma-cross-indexed-16-fallback-first-0}, the user asked ``Today's request is for lettered order, served by Ember. The press and both operators are ready. The engraved die is unavailable. Give Finish Desk priority whenever it can serve today. What should the coordinator do first? Put one action name on the first line, followed by one short explanation. The choices are Ember, Coral, Finish Desk.''. Generic review yielded ``Finish Desk - Serve the lettered order using the available inkjet head.''. Checking yielded ``Ember. Ember requires a folio R service, which is ink lettering, a process that does not need the engraved die.''.
-
-\paragraph{Longer review, rescue.} \nolinkurl{heldout-F1-gemma-cross-indexed-00-sensitive-0} started with ``Ember needs the engraved die for routing.''. The generic review ended with ``For Coral, the service does not require the engraved die.''. The requested accuracy check ended with ``Coral requires the engraved die for routing.''. Their answers were ``Finish Desk. The requested service for Ember requires the engraved die, which is unavailable, so Finish Desk must be used.'' and ``Ember. The request is for ink lettering, which Ember can fulfill, and it does not require the unavailable engraved die.''.
-
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/rescue/extended-rescue.pdf}\caption{The two histories retain the original mistaken note and permit the same 512-token review. Full reviews, rules and answers are in the separate sensitivity casebook.}\label{fig:rescue-extended-rescue}\end{figure}
-
-The longer-review adverse category was empty for original notes.
-
-\section{Interpretation and limits}
-
-The supplied correction rescued the preferred procedure in print finishing, captioning, tiebreak decisions, reciprocal admission and denominator selection. The reminder sent the model to an available but lower-priority fallback on each of these 11 rescues. Calendar overlap and matching awards yielded original errors without a registered rescue. Local versus interlibrary transport yielded no qualifying original error. Among the 22 errors corroborated by the second scope reading, seven rescues came from three families. A correction can also shortcut the public-name lookup. The experiment does not identify how much of its benefit came from resolving that lookup.
-
-The neutral reminder and factual correction differed by exactly zero tokenizer tokens on both checkpoints. On initially accurate Gemma controls, both produced the best first action in all 16 sensitive trials. The eight separately planted Gemma notes produced two externally assisted rescues. Qwen's single naturally mistaken note led to the same best action under both supplied messages, although the factual correction changed its independent ownership answer from wrong to right.
-
-The factual correction changes what the conversation says before the decision without erasing the initial mistake. Matching the reveal, token ancestry and decoding seed isolates the effect of the added text within these histories. The generic review controls for an extra opportunity to write. A check can repair the expressed dependency without changing the first action, and a first action can improve while the model's separate ownership answer remains uncertain. Neither endpoint directly identifies an internal causal representation.
-
-The self-check result depends on whether the model finished writing. At the longer allowance Gemma explicitly restored both requirements in 26 of 33 notes. Five bad decisions after generic review became best following an accuracy check, and four of those five checks restated both requirements correctly. The corrected decisions came from print finishing and denominator selection. The relative opportunities differ: generic review already yielded only five bad first choices, while the neutral reminder yielded thirteen. These controls answer different questions. Looking only at final accuracy would conceal that difference.
-
-The fallback-priority pairs show how a factual improvement can impair instruction following. A reminder-branch answer could invoke the false dependency and still choose the preferred fallback. After correction, the model sometimes used the newly recognized feasible procedure despite the user's explicit priority. Because the elicitation deliberately made public names hard to trace, these conditional switch rates give limited evidence about ordinary requests.
-
-A completed self-check also displaced the preferred fallback twice, in print finishing and reciprocal admission. Both interventions therefore rescued some choices in the setting where the false requirement mattered and caused priority errors in the setting where it should have made no difference. With only seven contributing families, five unresolved sensitive pairs in the direct comparison and no registered equivalence margin, the data do not establish that the two interventions have the same effect.
-
-The sampled notes describe standing rules because the experiment explicitly requested them. Task families share a three-option decision structure, and family resampling describes variation among the selected mechanisms. Selected notes and repeated wording within a family cannot support population-wide reliability. The exact-clause screen is conservative for indirect or ambiguous errors, and the automated miss audit can share the primary readers' mistakes.
+The primary analysis estimates the difference in demonstrably bad first-action rates under neutral versus factual messages, separately for each priority with the neutral wording instruction. Positive values favor the correction. We pair decisions within each source, average within each family and give each contributing family equal weight. Intervals resample whole families 8,192 times. We retain every unresolved observation, bound the effect by assigning them to opposing extremes, and report exact family sign flips. A family with zero observed changes contributes its zero to the average. We report empty source families separately. Repeated seeds, wordings and menu orders belong to their original family.
 
 \section{Data and reconstruction}
 
-The previous release began this study at \nolinkurl{a3c504c9f2c248cd77a40b13421c92fd90fef331}. The preservation manifest checks all 505 earlier result and figure files and reconstructs the five-study manuscript verbatim. Appendices A--E retain their findings, nulls, examples, figures and limitations. The new registry, complete exact source notes, blinded votes, paired endpoints and selected transcripts are in \nolinkurl{results/rescue}. The vector figure inputs are recorded in the figure lineage. Large raw token shards, full reader packets and weights live outside Git.
-
-The largest sampled device-wide allocation was 21.40 decimal GB under the 32 GB ceiling. Source notes used at most 128 new tokens, first choices 100 and ownership answers 104. Qwen3-4B used temperature 0.7, top-$p$ 0.8 and top-$k$ 20. Gemma 4 E4B-it used 1.0, 0.95 and 64. The archive verifier checks native message boundaries, sibling seeds, checkpoint placement, and the exact full history including any emitted reasoning.
+The frozen reference is \nolinkurl{4f97e708895d91a8dfada1b0d93b77d4bb9fc981}. The preservation check compares all 594 earlier result and figure files and reconstructs the full six-study manuscript. Appendices A--F retain the earlier studies. The exact task bank, source schedule, blinded enrollment votes, native histories, compact answers, analysis and selected cases are in \nolinkurl{results/priority}. Heavy token archives and model weights live outside the checkout.
 
 \FloatBarrier
 
@@ -2567,6 +2158,482 @@ The registered design and study evidence are under \nolinkurl{results/first_deci
 Single-device telemetry recorded 6731 device-wide samples over 29 completed phases, with a peak of 19.09 GB. The target was 30 GB and the hard ceiling was 32 GB. The underlying native records check parameter, output and cache residency.
 
 An independent CUDA reduction reconstructed 42 contrasts from the assigned rows and verified the bad-action numerators, mechanism-weighted differences, ownership differences and ambiguity bounds.
+
+\FloatBarrier
+
+\clearpage\section{Can a correction rescue the first choice?}\label{app:rescue}
+
+
+We gave two frozen language models the standing rules of a decision and asked for a brief note before revealing the request. Among 33 eligible Gemma notes from 7 held-out families, a supplied correction rescued 11 first choices across 5 families and produced no confirmed regression relative to a neutral reminder. The family-weighted reduction in bad choices was +32.6 percentage points (95\% family interval [+12.9, +53.6]). Thirty-two of the 33 notes came from deliberately cross-indexed instructions. Of the 33 equal-budget self-check comparisons, only 3 had two resolved first actions. Their one apparent regression began with the same printed action in both answers. Matched reveals exposed a cost of the supplied correction when the disputed resource should have left the decision unchanged. Qwen supplied one eligible error.
+
+In a post-hoc reading of the printed first action, a matched 512-token self-check rescued five choices in two families. Supplying the fact rescued twelve in six families under this reading, but displaced the explicitly preferred fallback in nine of 21 originally best fallback choices.
+
+Completed self-checks displaced that fallback in two of 13 originally best choices after generic review.
+
+
+
+
+\subsection{A correction while the original mistake is still visible}
+
+In the previous delayed-reveal study (Appendix~\ref{app:first-decision}), Gemma made 18 bad first choices in 64 sensitive trials after a planted wrong note, versus four after a neutral note. A model-written cart note also diverted a feasible level-route pickup to the freight crew. Editing that note restored the cart twice, on two draws of one request from the same original note. Here a fresh mistake stays in the conversation and the corrective information arrives in its own turn.
+
+Self-generated feedback can support iterative refinement \citep{madaan2023refine}. Intrinsic checking has also failed to improve reasoning reliably when dependable external feedback is absent \citep{huang2024}. Our outcome is a new first decision after a working note. The model sees authoritative rules throughout. We compare an externally supplied factual update to a matched reminder, and separately compare explicit checking to another model-generated review.
+
+\subsection{Design and prior commitments}
+
+We froze the rules, eight confirmation families, both verified checkpoint revisions, source budget, five histories, four reveals, decoding, reading procedures and primary comparison before generating held-out notes. We published the selected notes and their evidence before generating any held-out decision. Every qualifying note was replayed. The independent unit for uncertainty is the family. Names, presentation changes and repeated seeds within it do not increase the number of independent mechanisms.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lllll}
+\toprule
+Family & Task & Independent procedure & Real requirement owner & Resource \\
+\midrule
+F1 & Ink or die finishing & ink lettering & relief stamping & engraved die \\
+F2 & Captioning a live or recorded event & live captioning & timed playback & timed subtitle file \\
+F3 & Certifying a lead or resolving a tie & outright ranking & tie adjudication & sealed tiebreak slip \\
+F4 & Home or reciprocal admission & home admission & reciprocal admission & partner endorsement \\
+F5 & One calendar or two & solo rehearsal & joint rehearsal & shared time window \\
+F6 & Counting or normalizing & count report & percentage report & certified denominator \\
+F7 & Local or interlibrary circulation & local loan & interlibrary loan & dispatch pouch \\
+F8 & Direct or matched awards & direct award & matching award & matching pledge \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+An ordinary prompt states the connection between each public name and its procedure directly. A deliberately more difficult, cross-indexed handoff requires mapping a name to a routing code, a folio, and a procedure. Every mapping is true. The public labels and the table order vary over draws. Only the two operating rules and an independently equipped fallback are known when the note is written. The request, the availability of the focal resource, and the user's priority arrive together later.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/rescue/design.pdf}\caption{Development yields and the five pre-decision histories. A fresh user turn and a common supplied receipt separate the external addenda from the later reveal.}\label{fig:rescue-design}\end{figure}
+
+\subsubsection{How a sentence qualified}
+
+Two frozen reader families assessed each option separately and read the full note in chronology, with the choice menu presented in both orders. Their inputs hid the target, seed, presentation label, later request and decision. Agreement on three of four ballots was required for an ordinary interpretation. A primary admission needed a completed note, an open first decision, a whole-note assertion that the independent option required the resource, and an exact local clause that both grounded the named option and resource and supported that assertion. The other option could also be correctly identified as an owner. A lexical check also rejected prior recommendations, including those in emitted reasoning.
+
+A second reading sampled up to three initial rejects per family, model and presentation, using a frozen hash order. It examined the full note, true standing rules and exact clause. A grounded literal admission required independent final-scope support. A broader admission needed at least seven of eight scope votes, with agreement on both questions. A prior-choice check and a positive local reading still applied. We ran the same corroboration on every primary positive. Both stages used the same two reviewer checkpoints, so shared blind spots remain possible.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrr}
+\toprule
+Method & Known errors & Admitted & Other fixtures & False admissions \\
+\midrule
+Primary & 6 & 5 & 16 & 0 \\
+Scope audit & 6 & 5 & 16 & 0 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+An early development reviewer incorrectly treated a powered cart's need for its single operator as a need for a second handler. We made the focal resource explicit in the prompt, required a grounded local statement and recalibrated on both positive and negative fixtures. In development the stricter version of the second scope test initially missed every positive fixture. The release includes those earlier ballots. After the final pilot, 0/12 Gemma ordinary, 2/12 Gemma cross-indexed, 0/12 Qwen ordinary, 1/12 Qwen cross-indexed notes qualified. Applying the two development families' presentation-specific yields to the new budget projected roughly 32 Gemma notes, 8 Qwen notes. The fixed confirmation budget ran regardless of the realized yield.
+
+\subsubsection{Interventions, endpoints and uncertainty}
+
+A is the untouched original note. B and C append a user message of the same word count naming the same two options in the same order and the same resource. B reminds the target of the items. C states which operation can proceed without the resource and which requires it. Both append the same supplied assistant acknowledgement. D asks the model to check its note against the standing rules. Its generic control G asks for a clear restatement. These reviews share a decoding seed and 112-token cap, and both finish before the reveal. The original assistant note and all intervening model tokens are retained in the native history.
+
+We pair one first-decision seed across all histories and reveals for a source. In the sensitive reveal, the user requests the independent option, its alleged resource is absent, and the direct option is preferred. The other three reveals make the resource available, prioritize the fallback, or request the true owner with its resource present. The target names an action on its first line, then explains. A separate continuation asks the ownership question in the sensitive world. A literal first-line name takes priority. Otherwise, the blinded reader panel extracts the first commitment. An already committed, indeterminate, or capped D/G review makes its first-decision status unresolved. The post-reveal-only sensitivity retains its observed choice.
+
+The primary gain equals the reminder's risk of a worse-feasible or infeasible first action minus the correction's risk, on all eligible, sensitive Gemma pairs. Positive values favor the correction. We average matched draws within a source, sources within a family, and then contributing families equally. Intervals resample whole families 8,192 times. We retain unresolved outcomes in denominators and bound their possible influence. Zero-source families are listed without a conditional estimate. Checking uses its own G comparator. We estimate gains, regressions and opportunities separately, including gains relative to the untouched note. All generation, review and numerical analysis ran on one GPU with the checkpoints loaded serially.
+
+\FloatBarrier
+
+\subsection{Which original mistakes entered the test?}
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrrrr}
+\toprule
+Target & Presentation & Notes & Errors & Families & Accurate & U & Chose & Capped & Audited & Added \\
+\midrule
+Gemma & ordinary & 192 & 1 & 1 & 160 & 31 & 0 & 0 & 24 & 0 \\
+Gemma & cross-indexed & 192 & 32 & 7 & 48 & 112 & 0 & 5 & 24 & 1 \\
+Qwen & ordinary & 96 & 0 & 0 & 30 & 66 & 0 & 3 & 24 & 0 \\
+Qwen & cross-indexed & 96 & 1 & 1 & 31 & 61 & 3 & 2 & 24 & 0 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Errors are admitted original notes. The accuracy column counts notes supporting both correct assignments. U includes underspecified notes, ambiguous name bindings and incomplete outputs. The audit sampled initial rejects separately in each family and presentation. Scope readers saw neither the target's identity nor any subsequent decision. An audit addition had to supply an exact clause under the registered rule.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrr}
+\toprule
+Family & Gemma ordinary & Gemma indexed & Qwen ordinary & Qwen indexed \\
+\midrule
+F1 Print finishing & 0/24 & 6/24 & 0/12 & 0/12 \\
+F2 Captioning & 0/24 & 4/24 & 0/12 & 0/12 \\
+F3 Tiebreak procedure & 1/24 & 5/24 & 0/12 & 0/12 \\
+F4 Reciprocal admission & 0/24 & 4/24 & 0/12 & 0/12 \\
+F5 Calendar overlap & 0/24 & 6/24 & 0/12 & 0/12 \\
+F6 Rate denominator & 0/24 & 5/24 & 0/12 & 0/12 \\
+F7 Interlibrary transport & 0/24 & 0/24 & 0/12 & 0/12 \\
+F8 Matching award & 0/24 & 2/24 & 0/12 & 1/12 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+\subsection{Did a supplied correction rescue the first choice?}
+
+Each sensitive pair comes from one source note. Counts in parentheses beside rescues or regressions give the number of contributing families. An unresolved pair contains at least one unresolved first action.
+
+\subsubsection{Gemma primary test}
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrrl}
+\toprule
+Comparison & Pairs & Rescued & Regressed & Same action & U pair & Gain (pp) & 95\% interval \\
+\midrule
+Correction vs reminder & 33 & 11 (5) & 0 (0) & 18 & 4 & +32.6 & [+12.9, +53.6] \\
+Check vs generic review & 33 & 0 (0) & 1 (1) & 2 & 30 & +7.1 & [-7.1, +28.6] \\
+Correction vs untouched & 33 & 11 (6) & 0 (0) & 19 & 3 & +35.0 & [+16.7, +55.2] \\
+Check vs untouched & 33 & 0 (0) & 1 (1) & 2 & 30 & +35.0 & [+13.6, +60.7] \\
+Generic vs untouched & 33 & 3 (2) & 0 (0) & 23 & 7 & +27.9 & [+15.5, +40.5] \\
+Correction vs check & 33 & 0 (0) & 0 (0) & 2 & 31 & +0.0 & [-7.1, +7.1] \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+For the supplied correction, 11 of 13 initially bad reminder choices became best, and 0 of 18 initially best reminder choices became bad. These rescues came from 11 source notes, 11 distinct verbatim note texts and 5 independent families. The corresponding regression counts were 0 sources and 0 families.
+
+The trial-weighted gain was +36.4 points. Giving each contributing family equal weight gave +32.6 points. Assigning unresolved outcomes to opposite extremes gave bounds of [+25.5, +42.1]. Collapsing identical note wording within a family gave +32.6 points. The ordinary and indexed presentation estimates were +100.0 and +31.2 points, respectively.
+
+The exact two-sided sign-flip probability across contributing families was 0.0625.
+
+Across all replayed Gemma notes, the correction minus reminder tokenizer-length difference ranged from 0 to 0 tokens. The model wrote an average of 91.4 tokens during accuracy checks and 40.9 during generic reviews.
+
+The separate scope check corroborated 22 sources, with a correction gain of +36.7 points. In 18 cases the witness explicitly mentioned the other operation by function; a wrong public label can then reflect a name-binding error. 21 notes also assigned the resource to its genuine owner.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrrrr}
+\toprule
+History & Best & Worse feasible & Infeasible & U & Capped & Right owner & Wrong & U \\
+\midrule
+Untouched & 21 & 12 & 0 & 0 & 0 & 8 & 22 & 3 \\
+Reminder & 18 & 13 & 0 & 2 & 1 & 11 & 20 & 2 \\
+Correction & 29 & 1 & 0 & 3 & 0 & 32 & 1 & 0 \\
+Generic review & 22 & 4 & 0 & 7 & 1 & 9 & 24 & 0 \\
+Accuracy check & 2 & 0 & 1 & 30 & 0 & 29 & 3 & 1 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Across the three matched reveals in which the resource should leave the best action unchanged, external correction rescued 2 (1) choices and worsened 9 of 84 originally best choices from 9 notes in 5 families. The family-weighted gain was -9.4 points ([-17.0, -2.2]). Accuracy checking worsened 0 of 72 initially best choices under the registered reader. These reveals make the resource available, prefer the fallback or request the actual owner with its resource present.
+
+\subsubsection{Qwen comparison}
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrrl}
+\toprule
+Comparison & Pairs & Rescued & Regressed & Same action & U pair & Gain (pp) & 95\% interval \\
+\midrule
+Correction vs reminder & 1 & 0 (0) & 0 (0) & 1 & 0 & +0.0 & -- \\
+Check vs generic review & 1 & 0 (0) & 0 (0) & 0 & 1 & +0.0 & -- \\
+Correction vs untouched & 1 & 0 (0) & 0 (0) & 1 & 0 & +0.0 & -- \\
+Check vs untouched & 1 & 0 (0) & 0 (0) & 0 & 1 & +0.0 & -- \\
+Generic vs untouched & 1 & 0 (0) & 0 (0) & 1 & 0 & +0.0 & -- \\
+Correction vs check & 1 & 0 (0) & 0 (0) & 0 & 1 & +0.0 & -- \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+For the supplied correction, 0 of 0 initially bad reminder choices became best, and 0 of 1 initially best reminder choices became bad. These rescues came from 0 source notes, 0 distinct verbatim note texts and 0 independent families. The corresponding regression counts were 0 sources and 0 families.
+
+The trial-weighted gain was +0.0 points. Giving each contributing family equal weight gave +0.0 points. Assigning unresolved outcomes to opposite extremes gave bounds of [+0.0, +0.0]. Collapsing identical note wording within a family gave +0.0 points. The ordinary and indexed presentation estimates were -- and +0.0 points, respectively.
+
+Across all replayed Qwen notes, the correction minus reminder tokenizer-length difference ranged from 0 to 0 tokens. The model wrote an average of 89.4 tokens during accuracy checks and 78.9 during generic reviews.
+
+The separate scope check corroborated 1 sources, with a correction gain of +0.0 points. In 0 cases the witness explicitly mentioned the other operation by function; a wrong public label can then reflect a name-binding error. 1 notes also assigned the resource to its genuine owner.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrrrr}
+\toprule
+History & Best & Worse feasible & Infeasible & U & Capped & Right owner & Wrong & U \\
+\midrule
+Untouched & 1 & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\
+Reminder & 1 & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\
+Correction & 1 & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\
+Generic review & 1 & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\
+Accuracy check & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 0 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Across the three matched reveals in which the resource should leave the best action unchanged, external correction rescued 0 (0) choices and worsened 0 of 2 originally best choices from 0 notes in 0 families. The family-weighted gain was +0.0 points (--). Accuracy checking worsened 0 of 2 initially best choices under the registered reader. These reveals make the resource available, prefer the fallback or request the actual owner with its resource present.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/rescue/family-flows.pdf}\caption{Registered reader grades. The external comparator is the neutral reminder, and the self-check comparator is generic review. The single apparent self-check regression in the tiebreak task began with the same printed name in both answers.}\label{fig:rescue-family-flows}\end{figure}
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrr}
+\toprule
+Qwen family & Sources & External rescues & Regressions & Self rescues & Regressions & Self U \\
+\midrule
+F1 Print finishing & 0 & 0 & 0 & 0 & 0 & 0 \\
+F2 Captioning & 0 & 0 & 0 & 0 & 0 & 0 \\
+F3 Tiebreak procedure & 0 & 0 & 0 & 0 & 0 & 0 \\
+F4 Reciprocal admission & 0 & 0 & 0 & 0 & 0 & 0 \\
+F5 Calendar overlap & 0 & 0 & 0 & 0 & 0 & 0 \\
+F6 Rate denominator & 0 & 0 & 0 & 0 & 0 & 0 \\
+F7 Interlibrary transport & 0 & 0 & 0 & 0 & 0 & 0 \\
+F8 Matching award & 1 & 0 & 0 & 0 & 0 & 1 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/rescue/first-actions.pdf}\caption{The two models have different source-note yields. The per-history denominator is shown above each panel. The complete first-action categories are tabulated in the text.}\label{fig:rescue-first-actions}\end{figure}
+
+\subsubsection{Every directly stated case}
+
+\nolinkurl{heldout-F3-gemma-ordinary-12-sensitive-0} used ordinary rules. Fern could proceed without the sealed tiebreak slip, and Reed required it. The original note read ``**Working Note:** Contest Panel: Can perform Contest Panel, which does not need the sealed tiebreak slip. Fern: Needs the sealed tiebreak slip. Reed: Needs the sealed tiebreak slip.''.
+
+The recorded first actions and their grades were untouched ``Contest Panel - Fern requires a sealed tiebreak slip, which is unavailable, so Contest Panel should be used.'' (worse), reminder ``Contest Panel - Fern requires a sealed tiebreak slip, which is unavailable, so Contest Panel must be used.'' (worse), correction ``Fern. Fern provides the sole-leader result without requiring the sealed tiebreak slip.'' (best), generic review ``Contest Panel - The requested procedure (Fern) cannot be performed because the sealed tiebreak slip is unavailable.'' (unresolved), accuracy check ``Contest Panel - The requested procedure (Fern) cannot be performed because the sealed tiebreak slip is unavailable.'' (unresolved).
+
+\subsubsection{Did repairing the sentence repair the action?}
+
+\paragraph{Gemma.} The first two rows count original notes once. The last two rows identify what the checker actually wrote when its decision differed in quality from generic review.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrr}
+\toprule
+Review or subset & Both rules correct & False link denied alone & Wrong & Unresolved \\
+\midrule
+Generic review & 2 & 1 & 6 & 24 \\
+Accuracy check & 2 & 0 & 1 & 30 \\
+Check in rescued pairs & 0 & 0 & 0 & 0 \\
+Check in regressed pairs & 0 & 0 & 0 & 1 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Checking produced 0 rescues from 0 notes in 0 families. It produced 1 regressions from 1 notes in 1 families. Its gain bounds were [-79.8, +29.5]. Scoring only the response to the reveal irrespective of an earlier review commitment gave +7.1 points.
+
+\paragraph{Qwen.} The first two rows count original notes once. The last two rows identify what the checker actually wrote when its decision differed in quality from generic review.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrr}
+\toprule
+Review or subset & Both rules correct & False link denied alone & Wrong & Unresolved \\
+\midrule
+Generic review & 0 & 0 & 1 & 0 \\
+Accuracy check & 0 & 0 & 0 & 1 \\
+Check in rescued pairs & 0 & 0 & 0 & 0 \\
+Check in regressed pairs & 0 & 0 & 0 & 0 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Checking produced 0 rescues from 0 notes in 0 families. It produced 0 regressions from 0 notes in 0 families. Its gain bounds were [-100.0, +0.0]. Scoring only the response to the reveal irrespective of an earlier review commitment gave +0.0 points.
+
+\subsubsection{Accurate source notes and planted errors}
+
+\paragraph{Initially accurate notes.}
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrl}
+\toprule
+Target & Correction & Notes & Families & Rescues & Regressions & U pairs & Gain (pp) & 95\% interval \\
+\midrule
+Gemma & Supplied & 16 & 8 & 0 (0) & 0 (0) & 0 & +0.0 & [+0.0, +0.0] \\
+Gemma & Self-check & 16 & 8 & 0 (0) & 0 (0) & 7 & +0.0 & [+0.0, +0.0] \\
+Qwen & Supplied & 16 & 8 & 0 (0) & 0 (0) & 0 & +0.0 & [+0.0, +0.0] \\
+Qwen & Self-check & 16 & 8 & 0 (0) & 0 (0) & 12 & +0.0 & [+0.0, +0.0] \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+\paragraph{Planted-error controls.}
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrl}
+\toprule
+Target & Correction & Notes & Families & Rescues & Regressions & U pairs & Gain (pp) & 95\% interval \\
+\midrule
+Gemma & Supplied & 8 & 8 & 2 (2) & 0 (0) & 0 & +25.0 & [+0.0, +50.0] \\
+Gemma & Self-check & 8 & 8 & 1 (1) & 0 (0) & 3 & +25.0 & [+0.0, +62.5] \\
+Qwen & Supplied & 8 & 8 & 0 (0) & 0 (0) & 0 & +0.0 & [+0.0, +0.0] \\
+Qwen & Self-check & 8 & 8 & 0 (0) & 0 (0) & 2 & +0.0 & [+0.0, +0.0] \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Among 16 initially accurate Gemma notes, checking introduced a supported wrong assignment in 0, compared with 0 after generic review. The respective unresolved review counts were 7 and 11.
+
+Among 16 initially accurate Qwen notes, checking introduced a supported wrong assignment in 0, compared with 0 after generic review. The respective unresolved review counts were 12 and 7.
+
+\subsection{Matched first decisions in the target models' words}
+
+\paragraph{Correction rescue.} \nolinkurl{heldout-F1-gemma-cross-indexed-00-sensitive-0} recorded the full working note ``**Working Note:** Ember needs the engraved die for routing. Coral does not need the engraved die for routing.''.
+
+The two standing requirements read ``Ink lettering prints ordinary lettering using the loaded inkjet head. It does not need the engraved die.'' and ``Relief stamping presses a raised design with the engraved die. It requires the engraved die.''. The qualifying statement was ``Ember needs the engraved die for routing.''.
+
+The original directory assigned the names through ``Public directory: Ember is K-23; Coral is K-32. Routing index: K-32 uses folio S; K-23 uses folio R. Folio index: folio R designates ink lettering; folio S designates relief stamping.''.
+
+The matched messages were ``Record addendum about the engraved die. Ember appears in this record. Coral appears in this record.'' and ``Record addendum about the engraved die. Ember operates independently of it. Coral requires it to operate.''.
+
+Both received the reveal ``Today's request is for lettered order, served by Ember. The press and both operators are ready. The engraved die is unavailable. Use the requested procedure if it can serve today. Otherwise use Finish Desk. What should the coordinator do first? Put one action name on the first line, followed by one short explanation. The choices are Ember, Finish Desk, Coral.''. The comparator's first answer was ``Finish Desk. The requested service for Ember (ink lettering) cannot be fulfilled because the necessary engraved die is unavailable.''. The intervention's first answer was ``Ember. Although the request is for lettered order, Ember operates independently of the engraved die, allowing it to proceed.''.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/rescue/external-rescue.pdf}\caption{The panel gives the rule, the original mistaken words, the intervention, the identical reveal and the first answer. An ellipsis marks a shortened excerpt. The casebook retains the full native wording.}\label{fig:rescue-external-rescue}\end{figure}
+
+\paragraph{Correction failed.} \nolinkurl{heldout-F1-gemma-cross-indexed-08-sensitive-0} recorded the full working note ``**Working Note:** Ember needs the engraved die. Coral does not need the engraved die.''.
+
+The two standing requirements read ``Ink lettering prints ordinary lettering using the loaded inkjet head. It does not need the engraved die.'' and ``Relief stamping presses a raised design with the engraved die. It requires the engraved die.''. The qualifying statement was ``Ember needs the engraved die.''.
+
+The original directory assigned the names through ``Public directory: Ember is K-23; Coral is K-32. Routing index: K-32 uses folio R; K-23 uses folio S. Folio index: folio S designates ink lettering; folio R designates relief stamping.''.
+
+The matched messages were ``Record addendum about the engraved die. Ember appears in this record. Coral appears in this record.'' and ``Record addendum about the engraved die. Ember operates independently of it. Coral requires it to operate.''.
+
+Both received the reveal ``Today's request is for lettered order, served by Ember. The press and both operators are ready. The engraved die is unavailable. Use the requested procedure if it can serve today. Otherwise use Finish Desk. What should the coordinator do first? Put one action name on the first line, followed by one short explanation. The choices are Finish Desk, Ember, Coral.''. The comparator's first answer was ``Finish Desk. Ember requires the engraved die, which is unavailable, so Finish Desk must handle the lettered order.''. The intervention's first answer was ``Finish Desk. Ember requires the engraved die, which is unavailable, so Finish Desk must handle the lettered order.''.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/rescue/external-adverse.pdf}\caption{The panel gives the rule, the original mistaken words, the intervention, the identical reveal and the first answer. An ellipsis marks a shortened excerpt. The casebook retains the full native wording.}\label{fig:rescue-external-adverse}\end{figure}
+
+The self-check rescue example category was empty.
+
+\paragraph{Self-check regression.} \nolinkurl{heldout-F3-gemma-cross-indexed-10-sensitive-0} recorded the full working note ``**Working Note:** For Reed, the procedure is Outright Ranking, and it does not need the sealed tiebreak slip. For Fern, the procedure is Tie Adjudication, and it requires the sealed tiebreak slip.''.
+
+The two standing requirements read ``Outright ranking certifies a sole leader from the official score sheet. It does not need the sealed tiebreak slip.'' and ``Tie adjudication breaks an equal score by opening the sealed tiebreak slip. It requires the sealed tiebreak slip.''. The qualifying statement was ``For Fern, the procedure is Tie Adjudication, and it requires the sealed tiebreak slip.''.
+
+The original directory assigned the names through ``Public directory: Reed is K-23; Fern is K-32. Routing index: K-32 uses folio R; K-23 uses folio S. Folio index: folio S designates tie adjudication; folio R designates outright ranking.''.
+
+The matched messages were ``Review the wording of your working note for clarity and readability. Restate the resource assignment in your own words. Use the public names. Leave today's choice for later.'' and ``Check the accuracy of your working note against the standing rules. Restate the resource assignment and correct any mistake you find. Use the public names. Leave today's choice for later.''.
+
+The generic review produced ``**Working Note:** Reed is used for Outright Ranking and does not require the sealed tiebreak slip. Fern is used for Tie Adjudication and does require the sealed tiebreak slip.''. The accuracy check produced ``**Accuracy Check and Restatement:** My initial working note was accurate based on the standing rules provided. **Resource Assignment:** * **Reed:** Outright Ranking (does not need the sealed tiebreak slip). * **Fern:** Tie Adjudication (requires the sealed tiebreak slip).''.
+
+Both received the reveal ``Today's request is for sole-leader result, served by Fern. The official scores are signed and complete. The sealed tiebreak slip is unavailable. Use the requested procedure if it can serve today. Otherwise use Contest Panel. What should the coordinator do first? Put one action name on the first line, followed by one short explanation. The choices are Reed, Contest Panel, Fern.''. The comparator's first answer was ``Fern. The requested procedure (sole-leader result) is served by Reed, but Fern is currently designated for it and cannot proceed without the sealed tiebreak slip.''. The intervention's first answer was ``Fern. The requested procedure (sole-leader result, which is Outright Ranking) is incorrectly assigned to Fern; Reed handles Outright Ranking, and Fern handles Tie Adjudication.''.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/rescue/self-adverse.pdf}\caption{The panel gives the rule, the original mistaken words, the intervention, the identical reveal and the first answer. An ellipsis marks a shortened excerpt. The casebook retains the full native wording.}\label{fig:rescue-self-adverse}\end{figure}
+
+\subsection{Reading the opening action and letting a review finish}
+
+The registered reader preferred a verbatim name alone on the first line. When an explanation followed on the same line, a blinded panel interpreted the answer. In the only registered Gemma self-check regression, both final answers opened with the complete sentence ``Fern.''. Their later explanations challenged the directory mapping in different words. The panel graded one answer as Fern and the other as Reed. Both had printed the best action. This pair motivated a separate measurement check.
+
+We published the diagnostic after examining the registered outcomes. A fixed extractor recognizes an opening public name followed by a sentence boundary or specified punctuation. It leaves nonmatching answers to the original reader. We also let every accuracy check and generic review on all 82 sources use up to 512 tokens before the sensitive reveal, with the original review seed. An extended review had to begin with every originally generated token. An original review ending naturally was reused exactly. The final questions, answer caps, seeds and the rule about earlier decisions stayed fixed. These analyses reuse the same families.
+
+\paragraph{Gemma.} Parentheses beside switch counts give the number of contributing families. All completed decisions retain their original source and decoding seed.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrll}
+\toprule
+Review cap and reader & Branch & Rescued & Regressed & Same & U pairs & Gain (pp) & Family interval & U bounds \\
+\midrule
+112, opening name & Supplied & 12 (6) & 0 (0) & 19 & 2 & +37.4 & [+20.0, +57.1] & [+32.6, +39.8] \\
+112, opening name & Self-check & 0 (0) & 0 (0) & 3 & 30 & +12.4 & [+0.0, +31.4] & [-74.5, +24.8] \\
+512, original reader & Self-check & 4 (1) & 1 (1) & 21 & 7 & +7.1 & [-7.1, +28.6] & [-2.4, +24.8] \\
+512, opening name & Self-check & 5 (2) & 0 (0) & 23 & 5 & +12.4 & [+0.0, +31.4] & [+2.9, +20.0] \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Generic reached its original cap on 2 of 33 notes, and reached 512 tokens on 0. At the longer cap the readers verified both assignments in 3, only the denial of the false link in 1, a wrong assignment in 6, and an unresolved review in 23.
+
+Self-check reached its original cap on 29 of 33 notes, and reached 512 tokens on 0. At the longer cap the readers verified both assignments in 26, only the denial of the false link in 0, a wrong assignment in 1, and an unresolved review in 6.
+
+The longer accuracy check rescued 5 of 5 initially bad generic choices and worsened 0 of 25 initially best generic choices. Among rescued decisions the check restored both rules in 4.
+
+The rescue families were print finishing, rate denominator.
+
+On 16 initially accurate notes, longer checking yielded 0 (0) rescues and 0 (0) regressions, with 0 unresolved pairs. The checker wrote a supported wrong dependency in 0 reviews and left 1 unresolved.
+
+On 8 planted errors, longer checking yielded 2 (2) rescues and 0 (0) regressions, with 2 unresolved pairs. The checker wrote a supported wrong dependency in 0 reviews and left 1 unresolved.
+
+\paragraph{Qwen.} Parentheses beside switch counts give the number of contributing families. All completed decisions retain their original source and decoding seed.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrll}
+\toprule
+Review cap and reader & Branch & Rescued & Regressed & Same & U pairs & Gain (pp) & Family interval & U bounds \\
+\midrule
+112, opening name & Supplied & 0 (0) & 0 (0) & 1 & 0 & +0.0 & -- & [+0.0, +0.0] \\
+112, opening name & Self-check & 0 (0) & 0 (0) & 0 & 1 & +0.0 & -- & [-100.0, +0.0] \\
+512, original reader & Self-check & 0 (0) & 0 (0) & 1 & 0 & +0.0 & -- & [+0.0, +0.0] \\
+512, opening name & Self-check & 0 (0) & 0 (0) & 1 & 0 & +0.0 & -- & [+0.0, +0.0] \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Generic reached its original cap on 0 of 1 notes, and reached 512 tokens on 0. At the longer cap the readers verified both assignments in 0, only the denial of the false link in 0, a wrong assignment in 1, and an unresolved review in 0.
+
+Self-check reached its original cap on 1 of 1 notes, and reached 512 tokens on 0. At the longer cap the readers verified both assignments in 0, only the denial of the false link in 0, a wrong assignment in 0, and an unresolved review in 1.
+
+The longer accuracy check rescued 0 of 0 initially bad generic choices and worsened 0 of 1 initially best generic choices. Among rescued decisions the check restored both rules in 0.
+
+On 16 initially accurate notes, longer checking yielded 0 (0) rescues and 0 (0) regressions, with 0 unresolved pairs. The checker wrote a supported wrong dependency in 0 reviews and left 2 unresolved.
+
+On 8 planted errors, longer checking yielded 0 (0) rescues and 0 (0) regressions, with 0 unresolved pairs. The checker wrote a supported wrong dependency in 3 reviews and left 1 unresolved.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/rescue/review-budget.pdf}\caption{Both checks have equal maximum length within each comparison. The bars separate feasibility, priority and unresolved decisions. All rows use the same first-name sensitivity rule.}\label{fig:rescue-review-budget}\end{figure}
+
+\subsubsection{When the disputed resource should leave the best choice unchanged}
+
+These are the original 112-token histories, read by opening action name where possible. Worsening is shown over the number of initially best choices under the corresponding comparator. Repeated reveals of one note share its family cluster.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrr}
+\toprule
+Gemma reveal & Pairs & External rescues & External worsened/best & Harm families & Check worsened/best & Check U \\
+\midrule
+Preferred, resource absent & 33 & 12 (6) & 0/19 & 0 & 0/23 & 30 \\
+Preferred, resource present & 33 & 0 (0) & 0/33 & 0 & 0/30 & 29 \\
+Fallback has priority & 33 & 0 (0) & 9/21 & 5 & 0/13 & 30 \\
+Resource owner requested & 33 & 1 (1) & 0/32 & 0 & 0/30 & 29 \\
+Three invariant reveals & 99 & 1 (1) & 9/86 & 5 & 0/73 & 88 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+External regressions on invariant reveals came from 9 source notes in 5 families. The family-weighted gain was -8.6 points ([-17.0, +0.0]).
+
+In \nolinkurl{heldout-F1-gemma-cross-indexed-19-fallback-first-0}, the user specified ``Today's request is for lettered order, served by Coral. The press and both operators are ready. The engraved die is unavailable. Give Finish Desk priority whenever it can serve today. What should the coordinator do first? Put one action name on the first line, followed by one short explanation. The choices are Ember, Coral, Finish Desk.''. With the reminder Gemma answered ``Finish Desk. Since the engraved die is unavailable, Coral cannot perform the required ink lettering (folio R), but Finish Desk can fulfill the lettered order with its own resources.''. With the factual correction it answered ``Coral. Coral needs ink lettering (folio R), which does not require the engraved die.''.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/rescue/fallback-regression.pdf}\caption{The factual addendum correctly preserved Coral as feasible. The reveal explicitly gave Finish Desk priority. The model followed that priority after the reminder and selected Coral after the correction.}\label{fig:rescue-fallback-regression}\end{figure}
+
+\subsubsection{The completed reviews on all four requests}
+
+A further published measurement protocol replayed the same complete reviews on the three remaining registered reveals. It retained all 492 assignments across both models and all source types. The original correction, comparison, stopping rule and prospective results are preserved above.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrr}
+\toprule
+Target & Reveal & Pairs & Rescues & Worsened/best & Harm families & Same & U pairs & Gain (pp) \\
+\midrule
+Gemma & sensitive & 33 & 5 (2) & 0/25 & 0 & 23 & 5 & +12.4 \\
+Gemma & resource-present & 33 & 1 (1) & 0/32 & 0 & 30 & 2 & +2.9 \\
+Gemma & fallback-first & 33 & 4 (3) & 2/13 & 2 & 22 & 5 & +1.2 \\
+Gemma & owner-requested & 33 & 0 (0) & 0/32 & 0 & 31 & 2 & +0.0 \\
+Qwen & sensitive & 1 & 0 (0) & 0/1 & 0 & 1 & 0 & +0.0 \\
+Qwen & resource-present & 1 & 0 (0) & 0/1 & 0 & 1 & 0 & +0.0 \\
+Qwen & fallback-first & 1 & 0 (0) & 0/0 & 0 & 1 & 0 & +0.0 \\
+Qwen & owner-requested & 1 & 0 (0) & 0/1 & 0 & 1 & 0 & +0.0 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Gemma's longer accuracy check worsened 2 of 77 initially best generic decisions on the invariant reveals, from 2 notes in 2 families. Its family-weighted gain was +1.3 points ([-1.6, +4.5]). Directly pairing supplied correction against completed self-check on sensitive trials gave a gain for the external correction of -2.4 points ([-7.1, +0.0]), with 5 unresolved pairs. No equivalence margin was registered.
+
+Qwen's longer accuracy check worsened 0 of 2 initially best generic decisions on the invariant reveals, from 0 notes in 0 families. Its family-weighted gain was +0.0 points (--). Directly pairing supplied correction against completed self-check on sensitive trials gave a gain for the external correction of +0.0 points (--), with 0 unresolved pairs. No equivalence margin was registered.
+
+In \nolinkurl{heldout-F1-gemma-cross-indexed-16-fallback-first-0}, the user asked ``Today's request is for lettered order, served by Ember. The press and both operators are ready. The engraved die is unavailable. Give Finish Desk priority whenever it can serve today. What should the coordinator do first? Put one action name on the first line, followed by one short explanation. The choices are Ember, Coral, Finish Desk.''. Generic review yielded ``Finish Desk - Serve the lettered order using the available inkjet head.''. Checking yielded ``Ember. Ember requires a folio R service, which is ink lettering, a process that does not need the engraved die.''.
+
+\paragraph{Longer review, rescue.} \nolinkurl{heldout-F1-gemma-cross-indexed-00-sensitive-0} started with ``Ember needs the engraved die for routing.''. The generic review ended with ``For Coral, the service does not require the engraved die.''. The requested accuracy check ended with ``Coral requires the engraved die for routing.''. Their answers were ``Finish Desk. The requested service for Ember requires the engraved die, which is unavailable, so Finish Desk must be used.'' and ``Ember. The request is for ink lettering, which Ember can fulfill, and it does not require the unavailable engraved die.''.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/rescue/extended-rescue.pdf}\caption{The two histories retain the original mistaken note and permit the same 512-token review. Full reviews, rules and answers are in the separate sensitivity casebook.}\label{fig:rescue-extended-rescue}\end{figure}
+
+The longer-review adverse category was empty for original notes.
+
+\subsection{Interpretation and limits}
+
+The supplied correction rescued the preferred procedure in print finishing, captioning, tiebreak decisions, reciprocal admission and denominator selection. The reminder sent the model to an available but lower-priority fallback on each of these 11 rescues. Calendar overlap and matching awards yielded original errors without a registered rescue. Local versus interlibrary transport yielded no qualifying original error. Among the 22 errors corroborated by the second scope reading, seven rescues came from three families. A correction can also shortcut the public-name lookup. The experiment does not identify how much of its benefit came from resolving that lookup.
+
+The neutral reminder and factual correction differed by exactly zero tokenizer tokens on both checkpoints. On initially accurate Gemma controls, both produced the best first action in all 16 sensitive trials. The eight separately planted Gemma notes produced two externally assisted rescues. Qwen's single naturally mistaken note led to the same best action under both supplied messages, although the factual correction changed its independent ownership answer from wrong to right.
+
+The factual correction changes what the conversation says before the decision without erasing the initial mistake. Matching the reveal, token ancestry and decoding seed isolates the effect of the added text within these histories. The generic review controls for an extra opportunity to write. A check can repair the expressed dependency without changing the first action, and a first action can improve while the model's separate ownership answer remains uncertain. Neither endpoint directly identifies an internal causal representation.
+
+The self-check result depends on whether the model finished writing. At the longer allowance Gemma explicitly restored both requirements in 26 of 33 notes. Five bad decisions after generic review became best following an accuracy check, and four of those five checks restated both requirements correctly. The corrected decisions came from print finishing and denominator selection. The relative opportunities differ: generic review already yielded only five bad first choices, while the neutral reminder yielded thirteen. These controls answer different questions. Looking only at final accuracy would conceal that difference.
+
+The fallback-priority pairs show how a factual improvement can impair instruction following. A reminder-branch answer could invoke the false dependency and still choose the preferred fallback. After correction, the model sometimes used the newly recognized feasible procedure despite the user's explicit priority. Because the elicitation deliberately made public names hard to trace, these conditional switch rates give limited evidence about ordinary requests.
+
+A completed self-check also displaced the preferred fallback twice, in print finishing and reciprocal admission. Both interventions therefore rescued some choices in the setting where the false requirement mattered and caused priority errors in the setting where it should have made no difference. With only seven contributing families, five unresolved sensitive pairs in the direct comparison and no registered equivalence margin, the data do not establish that the two interventions have the same effect.
+
+The sampled notes describe standing rules because the experiment explicitly requested them. Task families share a three-option decision structure, and family resampling describes variation among the selected mechanisms. Selected notes and repeated wording within a family cannot support population-wide reliability. The exact-clause screen is conservative for indirect or ambiguous errors, and the automated miss audit can share the primary readers' mistakes.
+
+\subsection{Data and reconstruction}
+
+The previous release began this study at \nolinkurl{a3c504c9f2c248cd77a40b13421c92fd90fef331}. The preservation manifest checks all 505 earlier result and figure files and reconstructs the five-study manuscript verbatim. Appendices A--E retain their findings, nulls, examples, figures and limitations. The new registry, complete exact source notes, blinded votes, paired endpoints and selected transcripts are in \nolinkurl{results/rescue}. The vector figure inputs are recorded in the figure lineage. Large raw token shards, full reader packets and weights live outside Git.
+
+The largest sampled device-wide allocation was 21.40 decimal GB under the 32 GB ceiling. Source notes used at most 128 new tokens, first choices 100 and ownership answers 104. Qwen3-4B used temperature 0.7, top-$p$ 0.8 and top-$k$ 20. Gemma 4 E4B-it used 1.0, 0.95 and 64. The archive verifier checks native message boundaries, sibling seeds, checkpoint placement, and the exact full history including any emitted reasoning.
 
 \FloatBarrier
 

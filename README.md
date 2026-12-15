@@ -1,4 +1,23 @@
-# Can a correction rescue the first choice?
+# Does factual correction respect the user's priority?
+
+This study gives Gemma and Qwen the same correction before disclosing two different user preferences. Both preferred actions are feasible. The option names, physical facts and paired decision seed stay fixed. Each history also receives either a reminder to follow the user's ranking or an equally long instruction about the printed names. The first printed action, the resource-owner answer and the priority answer come from independent continuations. [Combined paper](report.pdf) · [Registered protocol](configs/priority/protocol.md) · [Task bank](results/priority/task-bank.json.gz)
+
+The registration fixes twelve held-out task families, 144 planted mistaken notes per model, 1,152 model-written Gemma notes and 576 model-written Qwen notes. Two blinded model readers qualify genuine errors before any decisions. A separate sample of accurate notes measures the effect of restating a true fact. The six previous studies, including their original data and figures, appear in Appendices A–F. [Source schedule](results/priority/source-roster.json.gz) · [Historical checksums](results/priority/preservation.json)
+
+For the GPU stages, set `CUDA_VISIBLE_DEVICES=0`, `PYTHONPATH=src`, `HF_HOME` to the frozen checkpoints, and `STUDY_DATA_ROOT` and `STUDY_SCRATCH_ROOT` to external directories. Set `STUDY_SOURCE_COMMIT` to the published registration-gate revision for source collection and review, then to the published eligibility-gate revision for decisions. The eligibility gate binds the verified roster before the first decision. The paper builds offline from the compact committed evidence.
+
+```bash
+python scripts/priority_run.py notes heldout --model gemma
+python scripts/priority_run.py notes heldout --model qwen
+python scripts/priority_run.py screen heldout
+python scripts/priority_verify.py --seal
+python scripts/priority_run.py replay heldout --model gemma
+python scripts/priority_run.py replay heldout --model qwen
+python scripts/priority_run.py analyze heldout
+make paper verify
+```
+
+## Can a correction rescue the first choice?
 
 Gemma supplied 33 qualifying notes across seven of eight held-out task families. With the request still hidden when the correction arrived, the registered reader found 11 bad first choices that became best across five families. The family-weighted reduction in bad decisions was 32.6 percentage points (95% family bootstrap interval 12.9 to 53.6). Only one qualifying Gemma note came from a directly stated prompt. Qwen supplied one qualifying note and kept the same best action under reminder and correction. [Registered outcomes](results/rescue/analysis-heldout.json.gz) · [Matched transcripts](results/rescue/casebook-heldout.json.gz)
 
