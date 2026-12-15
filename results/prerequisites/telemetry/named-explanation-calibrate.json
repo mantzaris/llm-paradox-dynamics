@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end": 1797306319.1815612,
+  "peak_device_bytes": 699400192,
+  "samples": 2,
+  "stage": "named-explanation-calibrate",
+  "start": 1797306318.920919,
+  "status": "complete"
+}
