@@ -5,8 +5,11 @@ from first_decision.design import frame,world,self_blocks,SPEC,sha
 from first_decision.runtime import CONFIG,load,save,schedule,own_schedule
 from paradox_study.core import restore,canonical
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("split");a=ap.parse_args();split=a.split
+    ap=argparse.ArgumentParser();ap.add_argument("split");ap.add_argument("--aliases",action="store_true");a=ap.parse_args();split=a.split
     notes=load("own-review-"+split+".json.gz");frames={};tails={};edits={};parents={}
+    if a.aliases:
+        listed=load("alias-audit.json.gz")["additional"]
+        notes={k:dict(eligible=k in listed,edits=listed[k]["edits"] if k in listed else {}) for k in notes}
     def put(d,ids,text):
         h=sha(canonical(ids));entry=dict(ids=ids,text=text)
         if h in d and d[h]!=entry:raise ValueError("Token dictionary collision")
@@ -15,7 +18,7 @@ def main():
         spec=CONFIG["models"][model];tok=AutoTokenizer.from_pretrained(spec["repo"],revision=spec["revision"],local_files_only=True)
         def dec(ids):return tok.decode(ids,skip_special_tokens=False,clean_up_tokenization_spaces=False)
         ack=load("ack-"+split+"-"+model+".json")
-        for kind in ("planted","self"):
+        for kind in (("alias",) if a.aliases else ("planted","self")):
             blocks=([b for b in schedule(split) if b["model"]==model] if kind=="planted" else
                     [b for n in own_schedule(split) if n["model"]==model and notes[n["id"]]["eligible"] for b in self_blocks(n)])
             for b in blocks:
@@ -42,7 +45,7 @@ def main():
                         if dec(shared+change)!=dec(shared)+expected or dec(ids)!=dec(shared)+expected+dec(end):raise ValueError("Tokenizer changed a splice")
                         if put(frames,shared,dec(shared))!=r["common_sha"] or put(tails,end,dec(end))!=r["tail_sha"]:raise ValueError("Boundary ancestry")
                         put(edits,change,expected)
-    save("native-dictionary-"+split+".json.gz",dict(parents=parents,common=frames,tails=tails,additions=edits))
+    save(("native-alias-dictionary-" if a.aliases else "native-dictionary-")+split+".json.gz",dict(parents=parents,common=frames,tails=tails,additions=edits))
     print("Verified native decoded prompts, choice-free prefixes, interventions and sibling boundaries for",split)
 def common_bad(source,ack,ids,decode):
     p=source["prefix"]
