@@ -1,0 +1,8 @@
+{
+  "device": "cuda:0",
+  "end": 1797355594.4595873,
+  "peak_bytes": 8692695040,
+  "samples": 929,
+  "start": 1797354828.1917577,
+  "status": "complete"
+}
