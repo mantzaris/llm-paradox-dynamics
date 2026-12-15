@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end": 1797331555.0834537,
+  "peak_device_bytes": 17171480576,
+  "samples": 49,
+  "stage": "calibrate-pilot-panel",
+  "start": 1797331518.0189126,
+  "status": "complete"
+}

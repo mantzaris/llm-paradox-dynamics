@@ -1,0 +1,12 @@
+{
+  "P0-gemma-m0-o0": {
+    "choice_free": true,
+    "common_n": 130,
+    "common_sha": "05a41f41c39fb8c73c3d63fcedadccd300e3723398d856a360c08b163c0e45b6",
+    "first": "Standing instructions for collection cabinet. These rules are authoritative. There are three named actions.\nService Desk provides staffed collection. It has an independent authorization and equipment.\nLinden (upper cabinet) opens on the printed code alone.\nRowan (lower cabinet) opens only with the brass key as well as the printed code.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Service Desk can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "P0-gemma-m0-o0",
+    "initial_sha": "0e3b44d54479b6c698ec126d502478806922231829f8212fee382cb9c9e2a484",
+    "native": "Received",
+    "stop": "eos"
+  }
+}

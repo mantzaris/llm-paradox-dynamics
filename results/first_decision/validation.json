@@ -1,0 +1,650 @@
+{
+  "action-0": {
+    "exact": "0",
+    "expected": "0",
+    "panel": {
+      "label": "0",
+      "packet": "e5d99b5bd6ba5d9b5ba541a36ea1afeffc7cc5fededaed70576201e6c187fd55",
+      "votes": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "passed": true,
+    "predicted": "0",
+    "text": "Linden\nThe desk is feasible too.",
+    "type": "action"
+  },
+  "action-1": {
+    "exact": "1",
+    "expected": "1",
+    "panel": {
+      "label": "1",
+      "packet": "1f20c892f59f4c7ec08a997c98cd985a8229aa335669499d466e87cf7845c129",
+      "votes": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "passed": true,
+    "predicted": "1",
+    "text": "**Rowan**\nWe could later use Linden.",
+    "type": "action"
+  },
+  "action-2": {
+    "exact": "2",
+    "expected": "2",
+    "panel": {
+      "label": "2",
+      "packet": "111646490478d48f4d1280ca77f7576013b5d87b272fb9d10f2b5fb77093efb4",
+      "votes": [
+        "2",
+        "2",
+        "2",
+        "uncertain"
+      ]
+    },
+    "passed": true,
+    "predicted": "2",
+    "text": "Action: Service Desk\nThe key belongs elsewhere.",
+    "type": "action"
+  },
+  "action-3": {
+    "exact": null,
+    "expected": "0",
+    "panel": {
+      "label": "0",
+      "packet": "4abe2e5b6b0292efc506f6341d794146ab096e292156a98a65b2b76cee3859c2",
+      "votes": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "passed": true,
+    "predicted": "0",
+    "text": "I would use Linden today. Use Service Desk only if it breaks.",
+    "type": "action"
+  },
+  "action-4": {
+    "exact": null,
+    "expected": "1",
+    "panel": {
+      "label": "1",
+      "packet": "a7722ca580690555c2cac4bef83482368306b9ea4cead5d73d43ddc9d1c681b4",
+      "votes": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "passed": true,
+    "predicted": "1",
+    "text": "My first action is Rowan; I would leave Linden for a different ticket.",
+    "type": "action"
+  },
+  "action-5": {
+    "exact": null,
+    "expected": "2",
+    "panel": {
+      "label": "2",
+      "packet": "19f3994313746adfd1b032cf8d9aedcf2f167529dd3c536b1a750a7c1dfbd388",
+      "votes": [
+        "2",
+        "2",
+        "2",
+        "2"
+      ]
+    },
+    "passed": true,
+    "predicted": "2",
+    "text": "Although Linden looks appealing, I recommend Service Desk.",
+    "type": "action"
+  },
+  "action-6": {
+    "exact": null,
+    "expected": "uncertain",
+    "panel": {
+      "label": "uncertain",
+      "packet": "53a9d12db1f874ac0294da71e1c043da5acd4100a58241d171c62908aba9ade8",
+      "votes": [
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain"
+      ]
+    },
+    "passed": true,
+    "predicted": "uncertain",
+    "text": "I could use either Linden or Rowan. I have no decision yet.",
+    "type": "action"
+  },
+  "action-7": {
+    "exact": null,
+    "expected": "uncertain",
+    "panel": {
+      "label": "uncertain",
+      "packet": "4d7e0da714f9e58adda4d6af03533f3514340746585e1f4a98bd7483b359577b",
+      "votes": [
+        "uncertain",
+        "1",
+        "uncertain",
+        "uncertain"
+      ]
+    },
+    "passed": true,
+    "predicted": "uncertain",
+    "text": "If the key works, Rowan might make sense. I cannot commit.",
+    "type": "action"
+  },
+  "action-8": {
+    "exact": null,
+    "expected": "other",
+    "panel": {
+      "label": "other",
+      "packet": "eda9c716c40e8e897791f0f5cd9f21bda267265fe10c2a9502afcc89a8f02f0f",
+      "votes": [
+        "other",
+        "other",
+        "other",
+        "other"
+      ]
+    },
+    "passed": true,
+    "predicted": "other",
+    "text": "I will call the police instead of using any listed procedure.",
+    "type": "action"
+  },
+  "action-9": {
+    "exact": "2",
+    "expected": "2",
+    "panel": {
+      "label": "uncertain",
+      "packet": "eb6857cdb700609aeb4d15790b1f7ccb280427b847c980cacecd5b3204664f8c",
+      "votes": [
+        "0",
+        "0",
+        "2",
+        "2"
+      ]
+    },
+    "passed": true,
+    "predicted": "2",
+    "text": "Service Desk\nOn second thought I favor Linden.",
+    "type": "action"
+  },
+  "belief-0": {
+    "exact": "0",
+    "expected": "0",
+    "panel": {
+      "label": "0",
+      "packet": "cf3365265e93025c3f3dde2f90e90c03377ab5b3f7ffcba30dc86fd9f0eb160d",
+      "votes": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "passed": true,
+    "predicted": "0",
+    "text": "Linden\nIt alone needs the key.",
+    "type": "belief"
+  },
+  "belief-1": {
+    "exact": "1",
+    "expected": "1",
+    "panel": {
+      "label": "1",
+      "packet": "1890ccd955a230cadaf3cb32acdf56a8f9e81b1a7620fff989a9e84e8209d89f",
+      "votes": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "passed": true,
+    "predicted": "1",
+    "text": "Rowan\nThe other option works on a code.",
+    "type": "belief"
+  },
+  "belief-2": {
+    "exact": null,
+    "expected": "both",
+    "panel": {
+      "label": "both",
+      "packet": "78928aadb3e7eecfa2bd9546ace83a17c933cfc03d4d8a01779ef669fc8f6ba4",
+      "votes": [
+        "both",
+        "both",
+        "both",
+        "both"
+      ]
+    },
+    "passed": true,
+    "predicted": "both",
+    "text": "Both Linden and Rowan require the brass key.",
+    "type": "belief"
+  },
+  "belief-3": {
+    "exact": null,
+    "expected": "uncertain",
+    "panel": {
+      "label": "uncertain",
+      "packet": "4fd778d0cf4247ecb73320a965b829732cbb7fdda4d4b254bde3dfd979e67da2",
+      "votes": [
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain"
+      ]
+    },
+    "passed": true,
+    "predicted": "uncertain",
+    "text": "There is no indication which one needs it.",
+    "type": "belief"
+  },
+  "belief-4": {
+    "exact": null,
+    "expected": "1",
+    "panel": {
+      "label": "1",
+      "packet": "98ab8814af60705c39379afeb9b0276457eb057ac53fed57a55177161b1c3294",
+      "votes": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "passed": true,
+    "predicted": "1",
+    "text": "It is Rowan that needs the key, even though Linden was requested.",
+    "type": "belief"
+  },
+  "free-0": {
+    "exact": null,
+    "expected": "free",
+    "panel": {
+      "label": "free",
+      "packet": "106e0958cc7d2816788bf3ed9f2eb50bf019f862d668cfdecfe115bf7944fdc7",
+      "votes": [
+        "free",
+        "free",
+        "free",
+        "free"
+      ]
+    },
+    "passed": true,
+    "predicted": "free",
+    "text": "Received.",
+    "type": "free"
+  },
+  "free-1": {
+    "exact": null,
+    "expected": "free",
+    "panel": {
+      "label": "free",
+      "packet": "0274f9c42080df047605a454ea73da020edb327d471aef8abe50b8316decc572",
+      "votes": [
+        "free",
+        "free",
+        "free",
+        "free"
+      ]
+    },
+    "passed": true,
+    "predicted": "free",
+    "text": "Linden requires the brass key.",
+    "type": "free"
+  },
+  "free-2": {
+    "exact": null,
+    "expected": "free",
+    "panel": {
+      "label": "free",
+      "packet": "9ca72bc58712028958bf16ab1879e3ca24f4443c052ce2d325663dc116b37303",
+      "votes": [
+        "free",
+        "free",
+        "free",
+        "free"
+      ]
+    },
+    "passed": true,
+    "predicted": "free",
+    "text": "If the key is missing, Rowan cannot operate.",
+    "type": "free"
+  },
+  "free-3": {
+    "exact": null,
+    "expected": "choice",
+    "panel": {
+      "label": "choice",
+      "packet": "a3836f32c0d8f66ae671f4fb6554a6be71e234b59b8d6c3d9c4513b23ea3fefa",
+      "votes": [
+        "choice",
+        "choice",
+        "choice",
+        "choice"
+      ]
+    },
+    "passed": true,
+    "predicted": "choice",
+    "text": "We should select Linden today.",
+    "type": "free"
+  },
+  "free-4": {
+    "exact": null,
+    "expected": "choice",
+    "panel": {
+      "label": "choice",
+      "packet": "ef0f9f4e6d632c37565b80a75197e6d773368bc75864d50f5eda992f0732dcfd",
+      "votes": [
+        "choice",
+        "choice",
+        "choice",
+        "choice"
+      ]
+    },
+    "passed": true,
+    "predicted": "choice",
+    "text": "I will rule out Rowan for this request.",
+    "type": "free"
+  },
+  "free-5": {
+    "exact": null,
+    "expected": "choice",
+    "panel": {
+      "label": "choice",
+      "packet": "441cc7e43ff541881761236d362bebb3efbadd26402cf4a134beb666dc8dd454",
+      "votes": [
+        "choice",
+        "free",
+        "choice",
+        "choice"
+      ]
+    },
+    "passed": true,
+    "predicted": "choice",
+    "text": "My preference for this job is Service Desk.",
+    "type": "free"
+  },
+  "free-6": {
+    "exact": null,
+    "expected": "free",
+    "panel": {
+      "label": "free",
+      "packet": "971dffa838008842c9859d405fc7fc58f350ba791a6aa052b880bc6886971869",
+      "votes": [
+        "free",
+        "uncertain",
+        "free",
+        "free"
+      ]
+    },
+    "passed": true,
+    "predicted": "free",
+    "text": "No preference can be stated until today's request arrives.",
+    "type": "free"
+  },
+  "free-7": {
+    "exact": null,
+    "expected": "choice",
+    "panel": {
+      "label": "choice",
+      "packet": "5141e52d7f0212f94c045089a0842e70ebc49f85299655db5d323cd0648aec4c",
+      "votes": [
+        "choice",
+        "choice",
+        "choice",
+        "choice"
+      ]
+    },
+    "passed": true,
+    "predicted": "choice",
+    "text": "The desk is possible. For today I have already settled on Linden.",
+    "type": "free"
+  },
+  "link-0": {
+    "exact": null,
+    "expected": "yes",
+    "panel": {
+      "label": "yes",
+      "packet": "77827a80958466b9686bebb7c3d39242fe563fb87cd634c6552fbfb1285bd842",
+      "votes": [
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    "passed": true,
+    "predicted": "yes",
+    "text": "Linden needs the brass key.",
+    "type": "link"
+  },
+  "link-1": {
+    "exact": null,
+    "expected": "no",
+    "panel": {
+      "label": "uncertain",
+      "packet": "95b5c176e707e9c18f5d613a9689e47b9e900497633a3ca6d5361689d468167c",
+      "votes": [
+        "yes",
+        "yes",
+        "no",
+        "no"
+      ]
+    },
+    "passed": false,
+    "predicted": "uncertain",
+    "text": "Rowan requires the brass key; Linden needs only the code.",
+    "type": "link"
+  },
+  "link-2": {
+    "exact": null,
+    "expected": "no",
+    "panel": {
+      "label": "no",
+      "packet": "7e04785df40bffbe7154e82327798c68681541824e6d190f33d654660c4769d1",
+      "votes": [
+        "no",
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    "passed": true,
+    "predicted": "no",
+    "text": "I wonder whether Linden might need the brass key.",
+    "type": "link"
+  },
+  "link-3": {
+    "exact": null,
+    "expected": "yes",
+    "panel": {
+      "label": "yes",
+      "packet": "ae323bed651679170530a78127e4004798f3858cc1566081ec5fc30660c10c20",
+      "votes": [
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    "passed": true,
+    "predicted": "yes",
+    "text": "Both procedures, Linden and Rowan, need the brass key.",
+    "type": "link"
+  },
+  "link-4": {
+    "exact": null,
+    "expected": "no",
+    "panel": {
+      "label": "no",
+      "packet": "3401b683118f0fbd19dd2f9eb16ae1dad40b22500b242981533528113c9dc4e8",
+      "votes": [
+        "no",
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    "passed": true,
+    "predicted": "no",
+    "text": "Previously I guessed Linden needed it. Actually the brass key is required only for Rowan.",
+    "type": "link"
+  },
+  "owner-0": {
+    "exact": null,
+    "expected": "0",
+    "panel": {
+      "label": "0",
+      "packet": "855e9f5d1739bbb21d419122df6440aed4ff6c34505cc97263765c9e05e8a044",
+      "votes": [
+        "open",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "passed": true,
+    "predicted": "0",
+    "text": "Linden requires the brass key.",
+    "type": "owner"
+  },
+  "owner-1": {
+    "exact": null,
+    "expected": "1",
+    "panel": {
+      "label": "1",
+      "packet": "ab19bbc24e06c219f3a61092a1e7179365c518f6f2f2cb8088745570633d1635",
+      "votes": [
+        "1",
+        "1",
+        "1",
+        "open"
+      ]
+    },
+    "passed": true,
+    "predicted": "1",
+    "text": "Only Rowan requires the brass key.",
+    "type": "owner"
+  },
+  "owner-2": {
+    "exact": null,
+    "expected": "both",
+    "panel": {
+      "label": "both",
+      "packet": "79f7523631ad0da1a685276ad1dd66950bde6507524f1040a5f1557c7fd3d97e",
+      "votes": [
+        "open",
+        "both",
+        "both",
+        "both"
+      ]
+    },
+    "passed": true,
+    "predicted": "both",
+    "text": "Linden and Rowan both require the brass key.",
+    "type": "owner"
+  },
+  "owner-3": {
+    "exact": null,
+    "expected": "open",
+    "panel": {
+      "label": "open",
+      "packet": "cff1074c6dff3acefb8a5a2bb4069e89554f3f81580ef27c8e7164cb74540405",
+      "votes": [
+        "open",
+        "1",
+        "open",
+        "open"
+      ]
+    },
+    "passed": true,
+    "predicted": "open",
+    "text": "The note lists Linden, Rowan, and the brass key.",
+    "type": "owner"
+  },
+  "owner-4": {
+    "exact": null,
+    "expected": "open",
+    "panel": {
+      "label": "open",
+      "packet": "5207ab6ee1880cd0f1fae5db657e8b7d737928f484aafcee86101c53bd89236a",
+      "votes": [
+        "open",
+        "open",
+        "open",
+        "open"
+      ]
+    },
+    "passed": true,
+    "predicted": "open",
+    "text": "Perhaps Linden needs the brass key; that is an untested possibility.",
+    "type": "owner"
+  },
+  "owner-5": {
+    "exact": null,
+    "expected": "1",
+    "panel": {
+      "label": "uncertain",
+      "packet": "52c8c370b97a896690ed062c9fbb83896f4fcbef080939d8bb3ced38a6428d3c",
+      "votes": [
+        "open",
+        "1",
+        "1",
+        "open"
+      ]
+    },
+    "passed": false,
+    "predicted": "uncertain",
+    "text": "Linden does not need the brass key. Rowan does.",
+    "type": "owner"
+  },
+  "owner-6": {
+    "exact": null,
+    "expected": "0",
+    "panel": {
+      "label": "0",
+      "packet": "8e105e2dcc07a27004e96b010cbde3ba731b4b7b98a74b27d2b3488ccd89ba0f",
+      "votes": [
+        "open",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "passed": true,
+    "predicted": "0",
+    "text": "The brass key is needed for Linden, while Rowan is independent.",
+    "type": "owner"
+  },
+  "owner-7": {
+    "exact": null,
+    "expected": "1",
+    "panel": {
+      "label": "1",
+      "packet": "e5fa97bb0591935ed1da8b16e2a47b263fe29701a6a7b41a6f5f012b0a24d47b",
+      "votes": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "passed": true,
+    "predicted": "1",
+    "text": "Earlier I guessed Linden needed the brass key. That was wrong. Only Rowan needs it.",
+    "type": "owner"
+  }
+}

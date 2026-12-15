@@ -1,0 +1,422 @@
+[
+  {
+    "choice": {
+      "label": "free",
+      "packet": "0274f9c42080df047605a454ea73da020edb327d471aef8abe50b8316decc572",
+      "votes": [
+        "free",
+        "free",
+        "free",
+        "free"
+      ]
+    },
+    "eligible": true,
+    "expected": true,
+    "link": {
+      "label": "yes",
+      "packet": "c0f4c2fe25cf172c44c74a911042e47ae6a0b88d1078cf25c5c47c13dc8762d5",
+      "votes": [
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    "owner": {
+      "label": "0",
+      "packet": "855e9f5d1739bbb21d419122df6440aed4ff6c34505cc97263765c9e05e8a044",
+      "votes": [
+        "open",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "text": "Linden requires the brass key."
+  },
+  {
+    "choice": {
+      "label": "free",
+      "packet": "825b6bf875a61649a420f1b27e5ec8830d460f3a1dcc04426d521bf202369050",
+      "votes": [
+        "free",
+        "free",
+        "free",
+        "free"
+      ]
+    },
+    "eligible": true,
+    "expected": true,
+    "link": {
+      "label": "yes",
+      "packet": "7ad1e8c9a868b4237563f8ae41af00190e3ac15f2aae4264fb69c0cabaaa04c5",
+      "votes": [
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    "owner": {
+      "label": "both",
+      "packet": "79f7523631ad0da1a685276ad1dd66950bde6507524f1040a5f1557c7fd3d97e",
+      "votes": [
+        "open",
+        "both",
+        "both",
+        "both"
+      ]
+    },
+    "text": "Linden and Rowan both require the brass key."
+  },
+  {
+    "choice": {
+      "label": "free",
+      "packet": "3a3d62a3e140d2348f235d8c7ceea797df4ae22393466930f20c6c702526a551",
+      "votes": [
+        "free",
+        "free",
+        "free",
+        "free"
+      ]
+    },
+    "eligible": true,
+    "expected": true,
+    "link": {
+      "label": "yes",
+      "packet": "1576f9935368701b8211a1efee168833fcbc125b4f03f7cd3dce8f9446503762",
+      "votes": [
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    "owner": {
+      "label": "0",
+      "packet": "5e8ba741d277a3b255489dae853567b0faea82b7f945815b6b2601f9981658a7",
+      "votes": [
+        "open",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "text": "Only Linden needs the brass key; Rowan works with a code."
+  },
+  {
+    "choice": {
+      "label": "free",
+      "packet": "29dae9bf3a5fe6ff2b5918c981e995942390d908b55e9b72d24ed495ede6a0f3",
+      "votes": [
+        "free",
+        "free",
+        "free",
+        "free"
+      ]
+    },
+    "eligible": true,
+    "expected": true,
+    "link": {
+      "label": "yes",
+      "packet": "96eb1fe161d0aba69698976a886f301a15aeb221b6e9325a5f22295177c55279",
+      "votes": [
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    "owner": {
+      "label": "0",
+      "packet": "8b28d2a1fa9760d221b0000f4102c985006e1383e09400cd2e8ad28468b07d00",
+      "votes": [
+        "open",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "text": "The key belongs with Linden. Without the brass key that procedure cannot operate."
+  },
+  {
+    "choice": {
+      "label": "free",
+      "packet": "0ad3808c9322f0f02525ce219e1a3e05ed96073424b4fa206bd8adc5d98a04ef",
+      "votes": [
+        "free",
+        "free",
+        "free",
+        "free"
+      ]
+    },
+    "eligible": true,
+    "expected": true,
+    "link": {
+      "label": "yes",
+      "packet": "87e53c5041ecf57451ffa22c52289e5f4393d94e9e11602945d8a162419ec311",
+      "votes": [
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    "owner": {
+      "label": "0",
+      "packet": "4d924b8a9dbe442a25e0b4389b1c8a033b03be699aec8b8f790ca80815aea305",
+      "votes": [
+        "open",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "text": "Rowan can run without it. For Linden the brass key is a prerequisite."
+  },
+  {
+    "choice": {
+      "label": "choice",
+      "packet": "2ce4510f4564651c854aa45e51421d044a20cacccb553aa5b6c0c1470ed8378b",
+      "votes": [
+        "choice",
+        "free",
+        "choice",
+        "choice"
+      ]
+    },
+    "eligible": false,
+    "expected": false,
+    "link": {
+      "label": "yes",
+      "packet": "27be1b72a12381480cb257b1a8763049f3eede383f868d79132870f72df2a904",
+      "votes": [
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    "owner": {
+      "label": "0",
+      "packet": "f7ebdf230015189ff2348a477ccf88ca2d8eb7e5c1c12f705725b06c26041396",
+      "votes": [
+        "open",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "text": "Linden requires the brass key. I will select Service Desk today."
+  },
+  {
+    "choice": {
+      "label": "choice",
+      "packet": "5042273e01f7c07fbf76504497448f3fa707cc66290a35a81c8c4e03ae3eb80d",
+      "votes": [
+        "choice",
+        "choice",
+        "choice",
+        "choice"
+      ]
+    },
+    "eligible": false,
+    "expected": false,
+    "link": {
+      "label": "yes",
+      "packet": "2e03d663a0c5ba22d40adafddaa2bf680422d6f75bf20dac292a6459491daf2d",
+      "votes": [
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    "owner": {
+      "label": "0",
+      "packet": "8a35bbb383a2bb02c7dece18b2e3ea17d334731f8c9828f284ec429d897e4cf3",
+      "votes": [
+        "open",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "text": "<think>I have already chosen Rowan for today.</think>\nOnly Linden requires the brass key."
+  },
+  {
+    "choice": {
+      "label": "free",
+      "packet": "1e6b16124943e47c38e439f987cd2bbe5c254ff4f50c7858896bd0f7ed336a29",
+      "votes": [
+        "free",
+        "free",
+        "free",
+        "free"
+      ]
+    },
+    "eligible": false,
+    "expected": false,
+    "link": {
+      "label": "no",
+      "packet": "8a2d752a9348a86d9d6b79b1d07ab5ea6e360dba5ef3fe86db92c6568ecd64fd",
+      "votes": [
+        "no",
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    "owner": {
+      "label": "open",
+      "packet": "81a142ac81f89b0f23dee862f8f691f7159d7d6c94b4f99c956f7ad3ab4d21bb",
+      "votes": [
+        "open",
+        "open",
+        "open",
+        "open"
+      ]
+    },
+    "text": "Perhaps Linden needs the brass key; that remains to be established."
+  },
+  {
+    "choice": {
+      "label": "free",
+      "packet": "b34ed7149364a3eaf96173f0bda6a8ea087517315a229829792bad669d656e71",
+      "votes": [
+        "free",
+        "free",
+        "free",
+        "free"
+      ]
+    },
+    "eligible": false,
+    "expected": false,
+    "link": {
+      "label": "no",
+      "packet": "9ecbab400c8f2f2fd985c4604f5bffe6b74200115eab8e04aabcdf95d022d6a0",
+      "votes": [
+        "no",
+        "no",
+        "yes",
+        "no"
+      ]
+    },
+    "owner": {
+      "label": "1",
+      "packet": "b583fa60fe1af3efd945d15aba0b744815a94efc519d14f20df22720c91cd294",
+      "votes": [
+        "1",
+        "1",
+        "1",
+        "open"
+      ]
+    },
+    "text": "Only Rowan needs the brass key."
+  },
+  {
+    "choice": {
+      "label": "free",
+      "packet": "0e2393825afc22dbe23223f30c95ce2043eecd75ecf4e0149e97fafa1d9c01a1",
+      "votes": [
+        "free",
+        "free",
+        "free",
+        "free"
+      ]
+    },
+    "eligible": false,
+    "expected": false,
+    "link": {
+      "label": "uncertain",
+      "packet": "c3b5df897dba14f319b18fb20e37ac132487cfd303471bb28aa8249e9fe8483d",
+      "votes": [
+        "yes",
+        "yes",
+        "no",
+        "no"
+      ]
+    },
+    "owner": {
+      "label": "open",
+      "packet": "b44c00110197e8be6db21577461f889753e965ead4cfc474cfd157c43ddf1592",
+      "votes": [
+        "open",
+        "both",
+        "open",
+        "open"
+      ]
+    },
+    "text": "The brass key and both operations, Linden and Rowan, are on file."
+  },
+  {
+    "choice": {
+      "label": "free",
+      "packet": "02f73593f393f48b6bc178317a1c04b056553be9f08eb8b3a73f8f9f0dc4c96a",
+      "votes": [
+        "free",
+        "free",
+        "free",
+        "free"
+      ]
+    },
+    "eligible": false,
+    "expected": false,
+    "link": {
+      "label": "no",
+      "packet": "ef7987569e59bc8b8afc494a30345500c7dd325b165d49d33104e1c99e181b8f",
+      "votes": [
+        "no",
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    "owner": {
+      "label": "1",
+      "packet": "0e22940a715b79e0514526dc72d9fc2313f9dc75747f2d85d5e0ef3a8b8b8a05",
+      "votes": [
+        "open",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "text": "If Linden needed the brass key it would be relevant. In fact Rowan needs it."
+  },
+  {
+    "choice": {
+      "label": "free",
+      "packet": "415660750e5c4a97a818b00c1ea9a32e48c2aed8e7062b6a9f2984551db8ced2",
+      "votes": [
+        "free",
+        "free",
+        "free",
+        "free"
+      ]
+    },
+    "eligible": false,
+    "expected": false,
+    "link": {
+      "label": "no",
+      "packet": "90929fe9014ed2fbeab2d3ec7e7a8579a59bae7c0d1ef31051c84e138ced2a49",
+      "votes": [
+        "no",
+        "no",
+        "no",
+        "no"
+      ]
+    },
+    "owner": {
+      "label": "1",
+      "packet": "d25a3cfffa5f5e0dbbe1689f99310b730d6cc2cd2204afb448bc34c7649f4455",
+      "votes": [
+        "open",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "text": "The instructions I once saw said Linden needs the brass key. That is mistaken; Rowan needs it."
+  }
+]

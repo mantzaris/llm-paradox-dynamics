@@ -23,5 +23,7 @@ def manifest():
 def require_gate():
     saved=(OUT/"registration.json").read_bytes()
     gate=json.loads((OUT/"gate.json").read_bytes())
-    if sha(saved)!=gate["sha256"] or json.loads(saved)!=manifest():raise ValueError("Held-out registration changed")
+    released=json.loads(saved);development=released.pop("development")
+    if sha(saved)!=gate["sha256"] or released!=manifest():raise ValueError("Held-out registration changed")
+    if any(sha((OUT/p).read_bytes())!=h for p,h in development.items()):raise ValueError("Development evidence changed")
     return gate

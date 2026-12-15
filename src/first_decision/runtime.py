@@ -79,7 +79,8 @@ def histories(e,b,f,t,common,first,additions,kind,split):
             key=b["id"]+"-"+arm+"-"+endpoint
             ending=tail(e,first,t[endpoint]);prefix=h+ending
             if prefix[:len(common)]!=common:raise ValueError("Shared initial tokens changed")
-            r=rec(e,kind+"-"+split,key,prefix,SPEC[endpoint+"_cap"],b[endpoint+"_seed"],
+            cap=SPEC["pilot_belief_cap"] if split=="pilot" and endpoint=="belief" else SPEC[endpoint+"_cap"]
+            r=rec(e,kind+"-"+split,key,prefix,cap,b[endpoint+"_seed"],
                   block=b["id"],arm=arm,endpoint=endpoint,common_sha=digest(canonical(common)),common_n=len(common),
                   history_sha=digest(canonical(h)),history_n=len(h),addition=additions[arm],tail_sha=digest(canonical(ending)))
             result.append(compact(r))

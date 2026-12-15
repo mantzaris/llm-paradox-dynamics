@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end": 1797331586.419013,
+  "peak_device_bytes": 335544320,
+  "samples": 2,
+  "stage": "score-pilot-panel",
+  "start": 1797331585.9558663,
+  "status": "complete"
+}
