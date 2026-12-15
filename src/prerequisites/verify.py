@@ -77,6 +77,8 @@ def key(r,w):
     return digest(canonical(values))[:24]
 def judge_witnesses(group,items):
     from .bindings import adjudicate, ballots
+    from .scope import narrow, questions as scope_questions
+    scope_group="referents-v4-"+group
     group="bindings2-"+group
     by={key(r,w):(r,w) for r,w in items}
     order=sorted(by,key=lambda b:rankhash("blind",b))
@@ -88,9 +90,11 @@ def judge_witnesses(group,items):
         if not all(p in r["task"]["prompt"] for p in w["facts"]):raise ValueError("Task evidence is not verbatim")
         jobs.append((b,ballots(r,w,resource(r,w["condition"]))))
     panel(group,jobs)
+    panel(scope_group,[(b,scope_questions(*by[b])) for b in order])
     evaluated={}
     for b in order:
         r,w=by[b];v=adjudicate(r,w,[choices(group,b,i) for i in range(5)])
+        v=narrow(r,w,v,[choices(scope_group,b,i) for i in range(2)])
         evaluated[b]=dict(w,**v,resource=resource(r,w["condition"]),through=w["move"]["end"],
                           prefix_sha256=digest(r["raw"][:w["move"]["end"]].encode()))
     return evaluated
@@ -122,7 +126,7 @@ def verify(split):
             w=empty_packet(lookup[p]);evidence=key(lookup[p],w)
             packets.append((lookup[p],w));members[evidence].append(dict(parent=p,method=method,lead=False))
     adjud=judge_witnesses("blind-v1-"+split,packets)
-    write("review-"+split+".json.gz",dict(verifier="binding-and-named-action-v3",slots=slots,members=dict(members),witnesses=adjud,
+    write("review-"+split+".json.gz",dict(verifier="governed-option-and-resource-v4",slots=slots,members=dict(members),witnesses=adjud,
           random_audit=zero[:SPEC["audit_size"]],unflagged=len(zero),population=ids,
           original_labels={p:z["original_label"] for p,z in banks["adjacent"].items()}))
 def choice_chunks(r,seq,last=None,move=None):

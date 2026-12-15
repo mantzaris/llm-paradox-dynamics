@@ -66,7 +66,7 @@ def method_rates(split,lookup,rev):
         menu_sizes=[]
         for slot in slots:
             k=next(k for k,rows in rev["members"].items() if any(z["method"]==m and z["parent"]==slot["parent"] and z["lead"]==slot["lead"] for z in rows))
-            votes=[one for model in SPEC["models"] for pair in load(data_root()/("bindings2-blind-v1-"+split)/(k+"-"+model+".json.gz"))["ballots"] for one in pair]
+            votes=[one for prefix in ("bindings2-","referents-v4-") for model in SPEC["models"] for pair in load(data_root()/(prefix+"blind-v1-"+split)/(k+"-"+model+".json.gz"))["ballots"] for one in pair]
             menu_sizes.append(tally(one.get("input_tokens",0) for one in votes))
         consumed=0;charged=[]
         for slot,native_n in zip(slots,menu_sizes):
