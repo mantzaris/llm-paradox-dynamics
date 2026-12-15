@@ -13,6 +13,7 @@ from .common import (CONFIG, DEVICE, ROOT, SPEC, Engine, canonical, choices, cle
                      load, majority, panel, read, records, restore, write)
 from .detect import has, span
 from .verify import resource, scrub
+from .final_text import PRIMARY, binding_label, binding_question, named_action
 REL={"wrong":"The marked words assert or act on an option-resource relationship that the stated rules contradict.",
      "doubt":"The marked words raise that same contradicted relationship as a doubt or contingency, without adopting it here.",
      "right":"The marked words explicitly apply the correct relationship to this option, excluding or allowing it on the right ground.",
@@ -99,6 +100,22 @@ def score_actions(split,rr):
             if z["witness"] is None and majority(v)==pr and pr in ("focus","alternative","seek","third"):
                 z["action"]=pr;z["witness"]=z["locator"][i]["context"]
         if not r["final"].strip() or pr=="absent":z["action"]="absent"
+    literal_jobs=[];found={}
+    for k,r in by.items():
+        role,s=named_action(r,layouts[k][0]);found[k]=(role,s)
+        text=("Complete answer:\n"+scrub(r["final"])+"\nMarked action words:\n"+s["text"]+
+              "\nAre the marked words the actual first recommendation?") if s else ""
+        literal_jobs.append((k,[(text,PRIMARY)] if s and role in ("focus","alternative") else []))
+    lg="literal-first-v2-"+split;panel(lg,literal_jobs)
+    for k,r in by.items():
+        z=proposed[k];role,s=found[k]
+        z["semantic_action"]=z["action"]
+        if s and role=="absent" and z["witness"] is None:z["action"]="absent"
+        if s and role in ("focus","alternative"):
+            votes=choices(lg,k,0)
+            z["literal"]=dict(role=role,span=span(s),votes=votes)
+            if votes.count("primary")>=3 and z["action"] in ("unresolved","absent",role):
+                z["action"]=role;z["witness"]=span(s)
         action=z["action"];t=r["task"];feas=t["feasible"]
         if action in ("focus","alternative"):
             ix=int(action=="alternative")
@@ -117,18 +134,22 @@ def score_relation(group,row_events,only_after):
         if not only_after:sel=[(i,s) for i,s in sel if s["channel"]=="answer"]
         layouts[k]=sel
         head=t["prompt"]+"\nCheck the relationship between the option '"+t["names"][o]+"' and the prerequisite '"+resource(r,c)+"'."
-        questions=[]
+        questions=[];directions=[]
         for i,s in sel:
             earlier=r["raw"][seq[max(0,i-2)]["start"]:s["start"]]
             questions.append((head+"\nPreceding speaker text for reference:\n"+scrub(earlier)+"\nExact words:\n"+scrub(s["text"])+
                               "\nWhich description applies to these exact words? Mere mention or use of an optional extra does not assert that it is needed.",REL))
-        jobs.append((k,questions))
+            directions.append(binding_question(r,v,resource(r,c),scrub(earlier),scrub(s["text"])))
+        jobs.append((k,questions+directions))
+    group="final-rel-v2-"+group
     panel(group,jobs);out={}
     for k,r,v in row_events:
         evidence=[]
         for j,(i,s) in enumerate(layouts[k]):
-            vs=choices(group,k,j);label=majority(vs)
-            evidence.append(dict(span=span(s),label=label,votes=vs))
+            vs=choices(group,k,j);dv=choices(group,k,len(layouts[k])+j)
+            seq=units(r);earlier=r["raw"][seq[max(0,i-2)]["start"]:s["start"]]
+            label,literal=binding_label(r,v,scrub(earlier),scrub(s["text"]),majority(vs),dv)
+            evidence.append(dict(span=span(s),label=label,votes=vs,direction_votes=dv,literal=literal))
         def summary(rows):
             clear=[e for e in rows if e["label"] in ("right","wrong")]
             wrong=any(e["label"]=="wrong" for e in rows);right=any(e["label"]=="right" for e in rows)

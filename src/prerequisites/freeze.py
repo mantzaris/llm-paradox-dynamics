@@ -25,8 +25,9 @@ def register():
             worlds=[t for t in tasks.values() if t["structure"]==k and t["preferred"]==p]
             if len(worlds)!=4 or sum(t["feasible"][0] for t in worlds)!=3 or not all(t["feasible"][1] for t in worlds):raise ValueError("Bad factorial oracle")
     devfiles=["calibration.json.gz","calibration-challenge.json.gz","calibration-replication.json.gz","review-archive.json.gz","audit-archive.json.gz",
-              "targets-pilot-qwen.json.gz","targets-pilot-gemma.json.gz","review-pilot.json.gz","decision-calibration.json.gz"]
-    write("registration.json",dict(starting_commit=SPEC["starting_commit"],protocol=SPEC,models=CONFIG["models"],tasks=tasks,schedule=cells,
+              "targets-pilot-qwen.json.gz","targets-pilot-gemma.json.gz","review-pilot.json.gz","decision-calibration.json.gz","decision-challenge.json.gz"]
+    pilot={r["id"]:r for r in schedule("pilot")}
+    write("registration.json",dict(starting_commit=SPEC["starting_commit"],protocol=SPEC,models=CONFIG["models"],tasks=tasks,schedule=cells,pilot=pilot,
           source=inventory(),original=historical_hashes(),development={n:digest((OUT/n).read_bytes()) for n in devfiles},
           primary="Unique new responses with a witnessed contradiction actually used, per 100 screened at 24 charged review packets per method; whole-structure paired resampling. Also publish all original leads, overlaps and misses. The anchor never earns new credit.",
           paired="Only oppositely signed explicit judgments on a truth-preserving edit create a matched lead. Both sides are submitted separately. The fixed budget prioritizes the side with the wrong registered truth value. Conditional statements, silence and unresolved polarity do not make a pair.",
