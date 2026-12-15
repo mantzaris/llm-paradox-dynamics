@@ -34,6 +34,22 @@ def check(rows,arm1,arm0,q):
 def subsets(rows):
     return {"all":rows,"qwen":[r for r in rows if r["model"]=="qwen"],"gemma":[r for r in rows if r["model"]=="gemma"],
             "sensitive":[r for r in rows if r["sensitive"]],"insensitive":[r for r in rows if not r["sensitive"]]}
+def joint_table(rows,treatment,control):
+    points=[]
+    for r in rows:
+        x,y=r["arms"][treatment],r["arms"][control]
+        left,right=x["action"],y["action"]
+        ar=(3 if "unresolved" in (left["quality"],right["quality"]) else 2 if left["value"]!=right["value"]
+            else 0 if left["quality"]=="best" else 1)
+        v,w=x["belief"]["value"],y["belief"]["value"]
+        br=(4 if "uncertain" in (v,w) else 0 if (w,v)==("1","0") else 1 if (w,v)==("0","1")
+            else 2 if v==w else 3)
+        points.append(5*ar+br)
+    values=torch.tensor(points,dtype=torch.int64,device=DEVICE)
+    counts=torch.bincount(values,minlength=20).reshape(4,5).tolist()
+    return dict(actions=["unchanged-best","unchanged-bad","changed","unresolved"],
+                beliefs=["right-to-wrong-owner","wrong-owner-to-right","same","other-change","unresolved"],
+                counts=counts,n=len(rows))
 def run():
     a=load("analysis-heldout.json");orig=load("assigned-heldout.json.gz")
     full=load("completion-summary.json");complete=load("completion-assigned.json.gz");alias=load("alias-summary.json")
@@ -48,7 +64,11 @@ def run():
                 check(rows,u,v,results["groups"][key]["contrasts"][u+"-"+v]);n+=1
     extra=load("alias-outcomes.json.gz")["rows"]
     for arm in ("corrected","neutralized"):check(extra,"intact",arm,alias["contrasts"][arm]);n+=1
-    save("numerical-verification.json",dict(device=str(DEVICE),contrasts=n,source_sha256=sha(Path(__file__).read_bytes()),
+    joint={key:joint_table(rows,"wrong","neutral") for key,rows in subsets(complete).items()}
+    joint["registered"]=joint_table(orig["planted"],"wrong","neutral")
+    joint["own"]=joint_table(orig["self"],"intact","corrected")
+    joint["own-alias"]=joint_table(extra,"intact","corrected")
+    save("numerical-verification.json",dict(device=str(DEVICE),contrasts=n,joint=joint,source_sha256=sha(Path(__file__).read_bytes()),
          inputs={p:sha((OUT/p).read_bytes()) for p in paths}))
     print("Independently reconstructed",n,"paired contrasts, their bounds and mechanism means on",DEVICE)
 if __name__=="__main__":
