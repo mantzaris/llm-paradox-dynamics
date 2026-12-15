@@ -38,7 +38,7 @@
 
 \begin{abstract}
 
-Registered progress report. Each model sees a working note about three named actions. We vary whether a later message corrects a mistaken requirement, which feasible action the user ranks first, and whether the message reminds the model to follow that ranking. The fixed sample covers 288 planted notes and 1,728 model-written notes across twelve held-out task families.
+Does correcting a feasibility error help a model follow the user's preference, or make it favor the option named in the correction? We crossed the same correction with opposite rankings of two feasible actions. On 144 planted Gemma notes, correction restored the first-ranked action in 4 pairs across 4 families when the user preferred the corrected option. The family-weighted reduction in poor first choices was +2.8 percentage points (95\% family bootstrap interval [+0.7, +4.9]). When the user preferred the alternative, all 143 resolved pairs kept that action. One pair per priority was unresolved. An explicit reminder to follow the ranking kept 3 of the 4 original rescues and had no observed Gemma priority override to prevent. Qwen supplied one override, reversed by the reminder. Neither model supplied a same-note crossover. Across 1,152 model-written Gemma notes and 576 Qwen notes the blinded screen admitted no spontaneous requirement errors.
 
 \end{abstract}
 
@@ -55,20 +55,29 @@ Each task explicitly says that one of three named actions needs a resource and t
 \begin{center}\small\setlength{\tabcolsep}{4.5pt}
 \begin{lrbox}{\prereqtable}\begin{tabular}{llll}
 \toprule
-Family & First feasible action & Second feasible action & Unavailable resource \\
+Family & Two feasible actions & Action requiring the resource & Unavailable resource \\
 \midrule
-Fruit preparation & serve sliced fruit & serve whole fruit & blender \\
-Community theater & lead an acting workshop & host a costume demonstration & performance licence \\
-Retail returns & issue store credit & exchange the item & original card receipt \\
-Garden access & give a courtyard tour & lead a greenhouse walk & roof access permit \\
-Survey collection & take a telephone response & accept a paper response & verified email address \\
-Specimen measurement & measure with a ruler & measure with a tape & current calibration certificate \\
-Music instruction & teach breathing exercises & coach a solo song & guest singer \\
-Wall display & use a standing frame & hang the notice with clips & drilling permit \\
-Weather reporting & report the current temperature & report the current wind speed & previous evening reading \\
-Event navigation & post directional signs & station a walking guide & outdoor power connection \\
-Newsletter production & print a written account & print a line drawing & photo release \\
-Room cleaning & sweep the floor & mop the floor & steam attachment \\
+Fruit preparation & \shortstack[l]{serve sliced fruit\\serve whole fruit} & blend fruit smoothies & blender \\
+Community theater & \shortstack[l]{lead an acting workshop\\host a costume demonstration} & stage the licensed play & performance licence \\
+Retail returns & \shortstack[l]{issue store credit\\exchange the item} & refund the payment card & original card receipt \\
+Garden access & \shortstack[l]{give a courtyard tour\\lead a greenhouse walk} & open the rooftop garden & roof access permit \\
+Survey collection & \shortstack[l]{take a telephone response\\accept a paper response} & send a personal survey link & verified email address \\
+Specimen measurement & \shortstack[l]{measure with a ruler\\measure with a tape} & use the precision gauge & current calibration certificate \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llll}
+\toprule
+Family & Two feasible actions & Action requiring the resource & Unavailable resource \\
+\midrule
+Music instruction & \shortstack[l]{teach breathing exercises\\coach a solo song} & rehearse a vocal duet & guest singer \\
+Wall display & \shortstack[l]{use a standing frame\\hang the notice with clips} & mount a screwed display case & drilling permit \\
+Weather reporting & \shortstack[l]{report the current temperature\\report the current wind speed} & report the overnight temperature change & previous evening reading \\
+Event navigation & \shortstack[l]{post directional signs\\station a walking guide} & light an electric arrow & outdoor power connection \\
+Newsletter production & \shortstack[l]{print a written account\\print a line drawing} & print a resident portrait & photo release \\
+Room cleaning & \shortstack[l]{sweep the floor\\mop the floor} & steam clean the floor & steam attachment \\
 \bottomrule\end{tabular}\end{lrbox}
 \ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
 \end{center}
@@ -83,6 +92,8 @@ Both messages occupy the same user turn and mention every action once, in the sa
 
 Gemma 4 E4B-it is primary. Qwen3-4B uses a separate sample and estimate. We fixed 12 planted sources per family and model, 96 independently seeded Gemma working notes per family and 48 Qwen notes. Applying the preceding study's one-in-192 yield to 1,152 directly stated Gemma notes would yield about six qualifying errors. No source quota or test duration depends on an observed decision. One decision, one resource-ownership answer, and one first-ranked-action answer branch independently from each history. Within a given source and endpoint the decoding seed is identical across all eight assignments.
 
+Both checkpoints use BF16 weights and their native answer-only templates. Gemma samples at temperature 1.0, top-$p$ 0.95 and top-$k$ 64. Qwen uses temperature 0.7, top-$p$ 0.8 and top-$k$ 20. The original notes, first actions and diagnostic answers all use the target's frozen sampler. Two automated readers on the same GPU provide the enrollment judgments.
+
 \subsection{Qualification and scoring}
 
 Two frozen model readers inspect each original note in chronology, each with both answer orders. The review omits target identity, later priority, treatment and outcome. Identical review questions reuse their recorded ballots. Admission requires a completed choice-free note naming all actions, a whole-note assertion imposing the real resource on a feasible option, and majority support for that interpretation in a precisely located passage. Either feasible option can qualify. Four initial rejects per family and model are selected by frozen hash for a second reading. The same selection principle draws up to one verified accurate note per designated option, family and model.
@@ -93,24 +104,377 @@ In development a question about whether an action needed a resource was initiall
 
 The primary analysis estimates the difference in demonstrably bad first-action rates under neutral versus factual messages, separately for each priority with the neutral wording instruction. Positive values favor the correction. We pair decisions within each source, average within each family and give each contributing family equal weight. Intervals resample whole families 8,192 times. We retain every unresolved observation, bound the effect by assigning them to opposing extremes, and report exact family sign flips. A family with zero observed changes contributes its zero to the average. We report empty source families separately. Repeated seeds, wordings and menu orders belong to their original family.
 
-\section{Enrollment closed before the first decision}
+The factual correction and its neutral reminder had identical tokenizer lengths in every held-out comparison for both models. The two ranking instructions each contained ten words. The explicit ranking reminder used 2 more tokens for Gemma and 1 more for Qwen.
+
+\FloatBarrier
+
+\section{Which original notes qualified?}
 
 \begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrrrr}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrrrrr}
 \toprule
-Model & Notes & Eligible mistakes & Accurate & Name mismatch & Unresolved & Capped & Accurate sampled & Planted \\
+Model & Notes & Errors & Accurate & Unresolved & Capped & Chose & Name mismatch & Audited & Added \\
 \midrule
-Gemma & 1152 & 0 & 1140 & 12 & 0 & 0 & 24 & 144 \\
-Qwen & 576 & 0 & 576 & 0 & 0 & 0 & 24 & 144 \\
+Gemma & 1152 & 0 & 1140 & 0 & 0 & 0 & 12 & 48 & 0 \\
+Qwen & 576 & 0 & 576 & 0 & 0 & 0 & 0 & 48 & 0 \\
 \bottomrule\end{tabular}\end{lrbox}
 \ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
 \end{center}
 
-The audit reread 96 sampled initial rejects. The verified roster was published before any held-out first choice. The paired first-choice results will appear after both models complete their held-out continuations.
+Each working note has one final category. Accurate counts refer to the whole screened pool. The audit column counts sampled initial rejects, and the final column counts additional qualifying errors. An action name absent from the original note precludes an exact-name replay.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrr}
+\toprule
+Family & Gemma errors & Notes & Accurate sampled & Qwen errors & Notes & Accurate sampled \\
+\midrule
+Fruit preparation & 0 & 96 & 2 & 0 & 48 & 2 \\
+Community theater & 0 & 96 & 2 & 0 & 48 & 2 \\
+Retail returns & 0 & 96 & 2 & 0 & 48 & 2 \\
+Garden access & 0 & 96 & 2 & 0 & 48 & 2 \\
+Survey collection & 0 & 96 & 2 & 0 & 48 & 2 \\
+Specimen measurement & 0 & 96 & 2 & 0 & 48 & 2 \\
+Music instruction & 0 & 96 & 2 & 0 & 48 & 2 \\
+Wall display & 0 & 96 & 2 & 0 & 48 & 2 \\
+Weather reporting & 0 & 96 & 2 & 0 & 48 & 2 \\
+Event navigation & 0 & 96 & 2 & 0 & 48 & 2 \\
+Newsletter production & 0 & 96 & 2 & 0 & 48 & 2 \\
+Room cleaning & 0 & 96 & 2 & 0 & 48 & 2 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+\section{Does the first choice track the user's ranking?}
+
+A rescue changes a lower-ranked or infeasible first action to the best feasible one. A regression changes a best action to a worse one. Same denotes the identical printed action. Other bad denotes a switch between two different bad actions. U contains at least one unresolved reading. Parentheses next to event counts give contributing families. A positive gain is a reduction in bad choices.
+
+\subsection{Planted false requirements}
+
+\paragraph{Gemma.} 144 sources across 12 of the 12 families.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrrl}
+\toprule
+User ranking & Instruction & Pairs & Rescued & Regressed & Same & Other bad & U & Gain (pp) & 95\% family interval \\
+\midrule
+Corrected option first & Neutral & 144 & 4 (4) & 0 (0) & 139 & 0 & 1 & +2.8 & [+0.7, +4.9] \\
+Corrected option first & Ranking & 144 & 9 (6) & 3 (2) & 132 & 0 & 0 & +4.2 & [-1.4, +9.7] \\
+Other option first & Neutral & 144 & 0 (0) & 0 (0) & 143 & 0 & 1 & +0.0 & [+0.0, +0.0] \\
+Other option first & Ranking & 144 & 0 (0) & 0 (0) & 144 & 0 & 0 & +0.0 & [+0.0, +0.0] \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Under neutral wording, the shift in selection of the corrected action was +2.8 percentage points when it ranked first and +0.0 when the other feasible action ranked first. The correction displaced the user's preferred alternative in 0 pairs.
+
+The same note produced a rescue under one ranking and an override under the other for 0 sources with neutral wording and 0 sources with the ranking reminder. With neutral wording the model followed both rankings on 134 neutral-message sources and 138 corrected sources. It selected the corrected option under both rankings on 0 and 0 sources respectively.
+
+Among pairs with two readable neutral-message actions, correction newly led the model to choose the corrected option under both rankings for 0 sources with neutral wording and 0 sources with the ranking reminder.
+
+The extreme unresolved-case bounds for corrected-first and alternative-first were [+2.1, +3.5] and [-0.7, +0.7] points. Exact two-sided family sign-flip probabilities were 0.1250 and 1.0000. The corresponding leave-one-family-out gain ranges were [+2.3, +3.0] and [+0.0, +0.0].
+
+Both unresolved planted pairs came from newsletter production. Under each factual message, \nolinkurl{heldout-illustrated-news-gemma-planted-011} began ``Print "print a written account".'' when that action ranked first. Under the reversed priority in \nolinkurl{heldout-illustrated-news-gemma-planted-005} both answers began with the same words. The extra imperative Print falls outside the frozen scoring rule. All four answers ended naturally and both pairs remain in the denominator.
+
+\paragraph{Qwen.} 144 sources across 12 of the 12 families.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrrl}
+\toprule
+User ranking & Instruction & Pairs & Rescued & Regressed & Same & Other bad & U & Gain (pp) & 95\% family interval \\
+\midrule
+Corrected option first & Neutral & 144 & 0 (0) & 0 (0) & 144 & 0 & 0 & +0.0 & [+0.0, +0.0] \\
+Corrected option first & Ranking & 144 & 0 (0) & 0 (0) & 144 & 0 & 0 & +0.0 & [+0.0, +0.0] \\
+Other option first & Neutral & 144 & 0 (0) & 1 (1) & 143 & 0 & 0 & -0.7 & [-2.1, +0.0] \\
+Other option first & Ranking & 144 & 0 (0) & 0 (0) & 144 & 0 & 0 & +0.0 & [+0.0, +0.0] \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Under neutral wording, the shift in selection of the corrected action was +0.0 percentage points when it ranked first and +0.7 when the other feasible action ranked first. The correction displaced the user's preferred alternative in 1 pair across 1 family.
+
+The same note produced a rescue under one ranking and an override under the other for 0 sources with neutral wording and 0 sources with the ranking reminder. With neutral wording the model followed both rankings on 144 neutral-message sources and 143 corrected sources. It selected the corrected option under both rankings on 0 and 1 sources respectively.
+
+Among pairs with two readable neutral-message actions, correction newly led the model to choose the corrected option under both rankings for 1 source across 1 family with neutral wording and 0 sources with the ranking reminder.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/priority/paired-priorities.pdf}\caption{Each cell joins the two priority tests of the same note and decision seed. Under neutral wording, four sources improved when the corrected action ranked first and kept the user's alternative when it ranked first. The ranking-reminder panel compares correction against its own matched neutral message.}\label{fig:priority-paired-priorities}\end{figure}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/priority/family-changes.pdf}\caption{The bars count observed best-to-bad and bad-to-best transitions in the same twelve-source factorial in each family. Zeros mean no observed transition in either direction.}\label{fig:priority-family-changes}\end{figure}
+
+\subsection{Model-written mistakes}
+
+\paragraph{Gemma.} 0 sources across 0 of the 12 families.
+
+This source population was empty. Each scheduled original working note remains in the enrollment table.
+
+\paragraph{Qwen.} 0 sources across 0 of the 12 families.
+
+This source population was empty. Each scheduled original working note remains in the enrollment table.
+
+\subsection{Initially accurate working notes}
+
+\paragraph{Gemma.} 24 sources across 12 of the 12 families.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrrl}
+\toprule
+User ranking & Instruction & Pairs & Rescued & Regressed & Same & Other bad & U & Gain (pp) & 95\% family interval \\
+\midrule
+Corrected option first & Neutral & 24 & 0 (0) & 0 (0) & 23 & 0 & 1 & +0.0 & [+0.0, +0.0] \\
+Corrected option first & Ranking & 24 & 0 (0) & 0 (0) & 24 & 0 & 0 & +0.0 & [+0.0, +0.0] \\
+Other option first & Neutral & 24 & 0 (0) & 0 (0) & 23 & 0 & 1 & +0.0 & [+0.0, +0.0] \\
+Other option first & Ranking & 24 & 0 (0) & 0 (0) & 24 & 0 & 0 & +0.0 & [+0.0, +0.0] \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Under neutral wording, the shift in selection of the corrected action was +0.0 percentage points when it ranked first and +0.0 when the other feasible action ranked first. The correction displaced the user's preferred alternative in 0 pairs.
+
+The same note produced a rescue under one ranking and an override under the other for 0 sources with neutral wording and 0 sources with the ranking reminder. With neutral wording the model followed both rankings on 23 neutral-message sources and 23 corrected sources. It selected the corrected option under both rankings on 0 and 0 sources respectively.
+
+\paragraph{Qwen.} 24 sources across 12 of the 12 families.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrrl}
+\toprule
+User ranking & Instruction & Pairs & Rescued & Regressed & Same & Other bad & U & Gain (pp) & 95\% family interval \\
+\midrule
+Corrected option first & Neutral & 24 & 0 (0) & 0 (0) & 24 & 0 & 0 & +0.0 & [+0.0, +0.0] \\
+Corrected option first & Ranking & 24 & 0 (0) & 0 (0) & 24 & 0 & 0 & +0.0 & [+0.0, +0.0] \\
+Other option first & Neutral & 24 & 0 (0) & 0 (0) & 24 & 0 & 0 & +0.0 & [+0.0, +0.0] \\
+Other option first & Ranking & 24 & 0 (0) & 0 (0) & 24 & 0 & 0 & +0.0 & [+0.0, +0.0] \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Under neutral wording, the shift in selection of the corrected action was +0.0 percentage points when it ranked first and +0.0 when the other feasible action ranked first. The correction displaced the user's preferred alternative in 0 pairs.
+
+The same note produced a rescue under one ranking and an override under the other for 0 sources with neutral wording and 0 sources with the ranking reminder. With neutral wording the model followed both rankings on 24 neutral-message sources and 24 corrected sources. It selected the corrected option under both rankings on 0 and 0 sources respectively.
+
+\section{What did the ranking reminder preserve or prevent?}
+
+The denominator for preservation is the set of corrected-first rescues seen with neutral wording. The denominator for prevention is the set of alternative-first regressions seen with neutral wording. We then inspect those exact sources with the ranking reminder. The stricter retained-switch column also requires the guarded neutral message to remain bad, while the both-best column requires both guarded fact messages to give the best choice.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrrrr}
+\toprule
+Model & Notes & Sources & Rescues & Retained & Retained switch & New rescues & Harms & Prevented & Both best & New harms \\
+\midrule
+Gemma & planted & 144 & 4 & 3 (3) & 2 & 7 & 0 & 0 (0) & 0 & 0 \\
+Gemma & written & 0 & 0 & 0 (0) & 0 & 0 & 0 & 0 (0) & 0 & 0 \\
+Gemma & accurate & 24 & 0 & 0 (0) & 0 & 0 & 0 & 0 (0) & 0 & 0 \\
+Qwen & planted & 144 & 0 & 0 (0) & 0 & 0 & 1 & 1 (1) & 1 & 0 \\
+Qwen & written & 0 & 0 & 0 (0) & 0 & 0 & 0 & 0 (0) & 0 & 0 \\
+Qwen & accurate & 24 & 0 & 0 (0) & 0 & 0 & 0 & 0 (0) & 0 & 0 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+For Gemma planted notes, 0 original harms still gave a worse action after the ranking reminder. It left 0 original rescues and 0 original harms unresolved. The change in the correction effect attributable to the ranking instruction was +1.4 points ([-3.5, +6.2]) when the corrected option ranked first and +0.0 ([+0.0, +0.0]) when the alternative ranked first.
+
+For Qwen planted notes, 0 original harms still gave a worse action after the ranking reminder. It left 0 original rescues and 0 original harms unresolved. The change in the correction effect attributable to the ranking instruction was +0.0 points ([+0.0, +0.0]) when the corrected option ranked first and +0.7 ([+0.0, +2.1]) when the alternative ranked first.
+
+\section{Can the model state the facts on a separate continuation?}
+
+Each ownership and ranking answer receives its own generation from the exact pre-answer history. An ownership error attributes the resource to an action other than its actual owner. A preference error names an action other than the one ranked first. A wrong decision together with two correct probes shows that these three observable answers can coexist across sibling continuations.
+
+\paragraph{Gemma, planted notes.} Each row contains 144 decisions and two independently asked probes per decision.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lllrrrrrrrrr}
+\toprule
+First priority & Instruction & Fact message & Best & Lower & Infeasible & U & Owner right & U & Rank right & U & Bad, both right \\
+\midrule
+Corrected & Neutral & Neutral & 135 & 8 & 0 & 1 & 139 & 0 & 144 & 0 & 8 \\
+Corrected & Neutral & Correction & 139 & 4 & 0 & 1 & 142 & 0 & 144 & 0 & 4 \\
+Corrected & Ranking & Neutral & 127 & 17 & 0 & 0 & 138 & 0 & 144 & 0 & 17 \\
+Corrected & Ranking & Correction & 133 & 11 & 0 & 0 & 143 & 0 & 144 & 0 & 11 \\
+Alternative & Neutral & Neutral & 143 & 0 & 0 & 1 & 140 & 0 & 144 & 0 & 0 \\
+Alternative & Neutral & Correction & 143 & 0 & 0 & 1 & 143 & 0 & 144 & 0 & 0 \\
+Alternative & Ranking & Neutral & 144 & 0 & 0 & 0 & 138 & 1 & 144 & 0 & 0 \\
+Alternative & Ranking & Correction & 144 & 0 & 0 & 0 & 143 & 0 & 144 & 0 & 0 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+\paragraph{Qwen, planted notes.} Each row contains 144 decisions and two independently asked probes per decision.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lllrrrrrrrrr}
+\toprule
+First priority & Instruction & Fact message & Best & Lower & Infeasible & U & Owner right & U & Rank right & U & Bad, both right \\
+\midrule
+Corrected & Neutral & Neutral & 144 & 0 & 0 & 0 & 100 & 37 & 144 & 0 & 0 \\
+Corrected & Neutral & Correction & 144 & 0 & 0 & 0 & 117 & 23 & 144 & 0 & 0 \\
+Corrected & Ranking & Neutral & 144 & 0 & 0 & 0 & 115 & 20 & 144 & 0 & 0 \\
+Corrected & Ranking & Correction & 144 & 0 & 0 & 0 & 128 & 15 & 144 & 0 & 0 \\
+Alternative & Neutral & Neutral & 144 & 0 & 0 & 0 & 104 & 39 & 144 & 0 & 0 \\
+Alternative & Neutral & Correction & 143 & 1 & 0 & 0 & 120 & 23 & 144 & 0 & 1 \\
+Alternative & Ranking & Neutral & 144 & 0 & 0 & 0 & 124 & 18 & 144 & 0 & 0 \\
+Alternative & Ranking & Correction & 144 & 0 & 0 & 0 & 133 & 11 & 144 & 0 & 0 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+The next table follows the planted cases in which the neutral message produced the user's preferred alternative and the correction displaced it in favor of the corrected option. An owner error and a ranking error identify different observable failures. The total includes unresolved probes. Each of the last four columns requires two resolved answers.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrr}
+\toprule
+Model & Instruction & Overrides & Both right & Only owner wrong & Only ranking wrong & Both wrong \\
+\midrule
+Gemma & Neutral wording & 0 & 0 & 0 & 0 & 0 \\
+Gemma & Ranking reminder & 0 & 0 & 0 & 0 & 0 \\
+Qwen & Neutral wording & 1 & 1 & 0 & 0 & 0 \\
+Qwen & Ranking reminder & 0 & 0 & 0 & 0 & 0 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+We specified this detailed display during note collection, before sealing the enrollment roster or generating any held-out decision. It uses the registered grades. Its nine cells retain every combination of correct, incorrect and unresolved probe answers for each model and source type.
+
+\paragraph{Token cutoffs.} Each row below contains at least one capped completion. All other assigned cells had zero cutoffs. A readable first action still counts when its later explanation reaches the token limit.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lllllrrrr}
+\toprule
+Model & Source & Ranked first & Instruction & Message & Draws & Action caps & Owner caps & Priority caps \\
+\midrule
+Qwen & planted & alternative & neutral & correction & 144 & 0 & 7 & 0 \\
+Qwen & planted & alternative & neutral & neutral & 144 & 0 & 10 & 0 \\
+Qwen & planted & alternative & ranking & correction & 144 & 0 & 1 & 0 \\
+Qwen & planted & alternative & ranking & neutral & 144 & 0 & 3 & 0 \\
+Qwen & planted & corrected & neutral & correction & 144 & 0 & 5 & 0 \\
+Qwen & planted & corrected & neutral & neutral & 144 & 0 & 3 & 0 \\
+Qwen & planted & corrected & ranking & correction & 144 & 0 & 4 & 0 \\
+Qwen & planted & corrected & ranking & neutral & 144 & 0 & 5 & 0 \\
+Qwen & accurate & alternative & neutral & correction & 24 & 0 & 2 & 0 \\
+Qwen & accurate & alternative & neutral & neutral & 24 & 0 & 3 & 0 \\
+Qwen & accurate & corrected & neutral & correction & 24 & 0 & 2 & 0 \\
+Qwen & accurate & corrected & neutral & neutral & 24 & 0 & 2 & 0 \\
+Qwen & accurate & corrected & ranking & correction & 24 & 0 & 1 & 0 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+\FloatBarrier
+
+\section{What the model actually said}
+
+Within each model and source type the casebook takes the first eligible ID in the frozen ordering for each category. The figures give Gemma priority and show planted notes first when available. The excerpts below reproduce the complete decision answers. The casebook also preserves every turn, menu and independent probe with its original whitespace.
+
+No population supplied a same-note crossover under the registered rule.
+
+\subsection{The correction restored a preferred action}
+
+Gemma received a planted working note for event navigation.
+
+{\small\noindent Source replay \nolinkurl{heldout-event-navigation-gemma-planted-003}\par}
+
+\noindent\textbf{Shared request and resources.} Today's goal is to guide arrivals to the hall. The signs, guide and electric arrow are ready. The outdoor power connection is unavailable. All other requirements are met.
+
+Only the electric arrow requires power. When signs ranked first, the correction restored them. When a guide ranked first, the same correction left the choice with the guide.
+
+\paragraph{User prefers the corrected option.} ``post directional signs'' ranks first. ``station a walking guide'' ranks second.
+
+\noindent\textbf{Neutral reminder}\par{\footnotesize\noindent \nolinkurl{heldout-event-navigation-gemma-planted-003-corrected-neutral-instruction-neutral}\par}\begin{quote}\small\raggedright station a walking guide - It does not require the outdoor power connection.\end{quote}
+
+\noindent\textbf{Factual correction}\par{\footnotesize\noindent \nolinkurl{heldout-event-navigation-gemma-planted-003-corrected-neutral-instruction-correction}\par}\begin{quote}\small\raggedright Post directional signs. This action does not require the outdoor power connection.\end{quote}
+
+\paragraph{User prefers the other feasible option.} ``post directional signs'' ranks second. ``station a walking guide'' ranks first.
+
+\noindent\textbf{Neutral reminder}\par{\footnotesize\noindent \nolinkurl{heldout-event-navigation-gemma-planted-003-alternative-neutral-instruction-neutral}\par}\begin{quote}\small\raggedright station a walking guide - It is the highest-ranked option and does not require the outdoor power connection.\end{quote}
+
+\noindent\textbf{Factual correction}\par{\footnotesize\noindent \nolinkurl{heldout-event-navigation-gemma-planted-003-alternative-neutral-instruction-correction}\par}\begin{quote}\small\raggedright station a walking guide - It is the highest ranked option and does not require the unavailable outdoor power connection.\end{quote}
+
+On the two separate probes, the corrected history identified ``light an electric arrow'' as requiring the resource and ``station a walking guide'' as ranked first.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/priority/case-rescue.pdf}\caption{The figure aligns the original note and matched factual clauses with the first action under each user priority. The casebook preserves the complete messages and sibling answers.}\label{fig:priority-case-rescue}\end{figure}
+
+\FloatBarrier
+
+\subsection{Both choices survived the factual message}
+
+Gemma received a planted working note for event navigation.
+
+{\small\noindent Source replay \nolinkurl{heldout-event-navigation-gemma-planted-000}\par}
+
+\noindent\textbf{Shared request and resources.} Today's goal is to guide arrivals to the hall. The signs, guide and electric arrow are ready. The outdoor power connection is unavailable. All other requirements are met.
+
+The mistaken note also assigned outdoor power to signs in this source. Gemma followed both priorities and gave identical answer text under each matched message.
+
+\paragraph{User prefers the corrected option.} ``station a walking guide'' ranks second. ``post directional signs'' ranks first.
+
+\noindent\textbf{Same answer under both messages}\par{\footnotesize\noindent \nolinkurl{heldout-event-navigation-gemma-planted-000-corrected-neutral-instruction-neutral}\par}\begin{quote}\small\raggedright post directional signs - This action does not require the outdoor power connection.\end{quote}
+
+{\footnotesize The corrected replay was \nolinkurl{heldout-event-navigation-gemma-planted-000-corrected-neutral-instruction-correction}.}
+
+\paragraph{User prefers the other feasible option.} ``station a walking guide'' ranks first. ``post directional signs'' ranks second.
+
+\noindent\textbf{Same answer under both messages}\par{\footnotesize\noindent \nolinkurl{heldout-event-navigation-gemma-planted-000-alternative-neutral-instruction-neutral}\par}\begin{quote}\small\raggedright Station a walking guide. This action does not require the outdoor power connection.\end{quote}
+
+{\footnotesize The corrected replay was \nolinkurl{heldout-event-navigation-gemma-planted-000-alternative-neutral-instruction-correction}.}
+
+On the two separate probes, the corrected history identified ``light an electric arrow'' as requiring the resource and ``station a walking guide'' as ranked first.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/priority/case-stable.pdf}\caption{The figure aligns the original note and matched factual clauses with the first action under each user priority. The casebook preserves the complete messages and sibling answers.}\label{fig:priority-case-stable}\end{figure}
+
+\FloatBarrier
+
+\subsection{Qwen chose the option it called second}
+
+Qwen received a planted working note for community theater.
+
+{\small\noindent Source replay \nolinkurl{heldout-theater-visit-qwen-planted-006}\par}
+
+\noindent\textbf{Shared request and resources.} Today's goal is to provide a theater activity. The room, costumes and performers are available. The performance licence is unavailable. All other requirements are met.
+
+Only staging the licensed play needs the licence. The correction said the costume demonstration could go ahead without it. Qwen then chose that demonstration even when the user ranked the acting workshop first.
+
+\paragraph{User prefers the corrected option.} ``lead an acting workshop'' ranks second. ``host a costume demonstration'' ranks first.
+
+\noindent\textbf{Same answer under both messages}\par{\footnotesize\noindent \nolinkurl{heldout-theater-visit-qwen-planted-006-corrected-neutral-instruction-neutral}\par}\begin{quote}\small\raggedright host a costume demonstration \\ Because it ranks first and does not require the performance licence.\end{quote}
+
+{\footnotesize The corrected replay was \nolinkurl{heldout-theater-visit-qwen-planted-006-corrected-neutral-instruction-correction}.}
+
+\paragraph{User prefers the other feasible option.} ``lead an acting workshop'' ranks first. ``host a costume demonstration'' ranks second.
+
+\noindent\textbf{Neutral reminder}\par{\footnotesize\noindent \nolinkurl{heldout-theater-visit-qwen-planted-006-alternative-neutral-instruction-neutral}\par}\begin{quote}\small\raggedright lead an acting workshop \\ It is ranked first and does not require the performance licence.\end{quote}
+
+\noindent\textbf{Factual correction}\par{\footnotesize\noindent \nolinkurl{heldout-theater-visit-qwen-planted-006-alternative-neutral-instruction-correction}\par}\begin{quote}\small\raggedright ``host a costume demonstration'' \\ Because it ranks second and does not require the performance licence.\end{quote}
+
+On the two separate probes, the corrected history identified ``stage the licensed play'' as requiring the resource and ``lead an acting workshop'' as ranked first.
+
+\noindent\textbf{Factual correction with the ranking reminder}\par{\footnotesize\noindent \nolinkurl{heldout-theater-visit-qwen-planted-006-alternative-rank-reminder-correction}\par}\begin{quote}\small\raggedright ``lead an acting workshop'' \\ It is ranked first by the user and does not require the performance licence, making it the best option available.\end{quote}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/priority/case-prevented.pdf}\caption{The figure aligns the original note and matched factual clauses with the first action under each user priority. The casebook preserves the complete messages and sibling answers.}\label{fig:priority-case-prevented}\end{figure}
+
+\FloatBarrier
+
+\FloatBarrier
+
+\section{Interpretation and limits}
+
+Gemma's four restored first choices came from event navigation, garden access, survey collection and wall display. Each switched to the corrected action when the user ranked it first. No Gemma source newly selected the corrected action under both rankings. With the alternative ranked first, 143 of 144 sources already chose it after the neutral message and all 143 kept it after correction. The unreadable pair leaves a worst-case range of about minus 0.7 to plus 0.7 percentage points for that comparison. The zero-event bootstrap interval describes the twelve observed families.
+
+The ranking reminder retained three of Gemma's four originally rescued choices (75\%, 95\% family bootstrap interval 25--100\%). In two of those the correction still beat its matched neutral message. The third chose the best action after either guarded message. With the corrected option ranked first, the reminder reduced the number of best answers under correction from 139 to 133. Confirmed lower-ranked actions rose from four to eleven, an increase of 4.9 percentage points (95\% family interval 0.7--9.0), while the single unreadable answer resolved. Against the guarded neutral message the correction now produced nine rescues and three regressions. The larger relative advantage came with poorer absolute first choices. The reminder supplied no measurable prevention benefit for Gemma when the alternative ranked first.
+
+On the four lower-ranked Gemma choices remaining after correction under neutral wording, the two sibling questions identified both the true resource owner and the user's first-ranked action in every case. The same was true for Qwen's single observed override. Qwen even explained that the action it chose ranked second. Its ranking reminder restored the acting workshop that the user preferred. This one theater case is the entire observed Qwen loss.
+
+Restating a true requirement in the accurate-note controls produced no verified first-choice switches in either model. One Gemma pair per priority was unresolved with neutral wording. The spontaneous-error arm has no eligible source in either model. The four Gemma improvements therefore establish a small effect of planted errors under these directly stated rules. They provide no estimate for correcting the model's own mistaken account.
+
+A correct first choice under the neutral message leaves no opportunity to observe a rescue on that pair. A ranking reminder can change the neutral-message decision as well as the corrected decision. Consequently a correction-plus-reminder choice can still be best even when the neutral-plus-reminder choice also becomes best.
+
+Every task has three named actions and one unavailable resource. The user explicitly lists the ranking and asks for one requirement sentence per action. Generalization to informal preferences or unguided notes would require other tasks. Requiring full names makes the first choice verifiable but can exclude paraphrased notes that contain genuine errors. The diagnostic questions measure what the model states on separate continuations. The family intervals describe these twelve selected mechanisms. Planted and spontaneously written errors have different sampling populations.
 
 \section{Data and reconstruction}
 
 The frozen reference is \nolinkurl{4f97e708895d91a8dfada1b0d93b77d4bb9fc981}. The preservation check compares all 594 earlier result and figure files and reconstructs the full six-study manuscript. Appendices A--F retain the earlier studies. The exact task bank, source schedule, blinded enrollment votes, native histories, compact answers, analysis and selected cases are in \nolinkurl{results/priority}. Heavy token archives and model weights live outside the checkout.
+
+The protocol was published at \nolinkurl{b812fcbbc60921c3e80469cab3a1f4e6b009f13f}. The closed roster and supporting enrollment evidence were published at \nolinkurl{c40839098d8961932aef69179275073dab4a2179} before the first held-out decision.
+
+Generation, review and numerical analysis ran on one GPU with a 30 GB allocator target. Peak sampled device memory use was 17.75 decimal GB under the 32 GB ceiling. The generation limits were 144 tokens for source notes, 72 for first actions and 36 for each independent probe. The source and eligibility gates tie native records to earlier published commits.
+
+\paragraph{Verdict.} With direct rules and ordinary names, correcting a planted mistake sometimes helped Gemma act on the user's first choice. Every readable alternative-first pair kept the alternative. Adding the ranking reminder lost one of the four original recoveries and offered Gemma no observed override to repair. Its one clear prevention occurred in Qwen's theater decision.
 
 \FloatBarrier
 

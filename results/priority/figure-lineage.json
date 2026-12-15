@@ -4,9 +4,54 @@
       "configs/priority/families.json": "c4ecc876c053982ee8816827d4c322b9a2b3dc0623803eab445cf53d258a62fc",
       "configs/priority/protocol.md": "6f55c85e12232cd3513436e3fe86d8bb66dc5e0feae93134d2b1398685af3799",
       "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e",
-      "scripts/priority_figures.py": "dd51fa073e29221ff922855b3dc1d6ad11ff56fd3dd838bbb61e9217fcdd2b36",
+      "scripts/priority_figures.py": "461a1f6250f52b3252036de787a87b302953bfafa82a84016abda056b9df4274",
       "src/priority_study/design.py": "a17e303acf9f99e7a28108722d212711f69da9439d258f870b494fe09976d803"
     },
     "path": "figures/priority/design.pdf"
+  },
+  {
+    "inputs": {
+      "results/priority/analysis-heldout.json.gz": "87bbd5f3165e2a8a66cf85426700fd8f85f0d6e434ada7fde5f0504cc07326c2",
+      "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e",
+      "scripts/priority_figures.py": "461a1f6250f52b3252036de787a87b302953bfafa82a84016abda056b9df4274",
+      "src/priority_study/design.py": "a17e303acf9f99e7a28108722d212711f69da9439d258f870b494fe09976d803"
+    },
+    "path": "figures/priority/paired-priorities.pdf"
+  },
+  {
+    "inputs": {
+      "results/priority/analysis-heldout.json.gz": "87bbd5f3165e2a8a66cf85426700fd8f85f0d6e434ada7fde5f0504cc07326c2",
+      "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e",
+      "scripts/priority_figures.py": "461a1f6250f52b3252036de787a87b302953bfafa82a84016abda056b9df4274",
+      "src/priority_study/design.py": "a17e303acf9f99e7a28108722d212711f69da9439d258f870b494fe09976d803"
+    },
+    "path": "figures/priority/family-changes.pdf"
+  },
+  {
+    "inputs": {
+      "results/priority/cases-heldout.json.gz": "2de7999a729b6304cb0acd83b1fef0614dc6d0435a934e9dcc5fd0e21cbd07ab",
+      "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e",
+      "scripts/priority_figures.py": "461a1f6250f52b3252036de787a87b302953bfafa82a84016abda056b9df4274",
+      "src/priority_study/design.py": "a17e303acf9f99e7a28108722d212711f69da9439d258f870b494fe09976d803"
+    },
+    "path": "figures/priority/case-rescue.pdf"
+  },
+  {
+    "inputs": {
+      "results/priority/cases-heldout.json.gz": "2de7999a729b6304cb0acd83b1fef0614dc6d0435a934e9dcc5fd0e21cbd07ab",
+      "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e",
+      "scripts/priority_figures.py": "461a1f6250f52b3252036de787a87b302953bfafa82a84016abda056b9df4274",
+      "src/priority_study/design.py": "a17e303acf9f99e7a28108722d212711f69da9439d258f870b494fe09976d803"
+    },
+    "path": "figures/priority/case-stable.pdf"
+  },
+  {
+    "inputs": {
+      "results/priority/cases-heldout.json.gz": "2de7999a729b6304cb0acd83b1fef0614dc6d0435a934e9dcc5fd0e21cbd07ab",
+      "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e",
+      "scripts/priority_figures.py": "461a1f6250f52b3252036de787a87b302953bfafa82a84016abda056b9df4274",
+      "src/priority_study/design.py": "a17e303acf9f99e7a28108722d212711f69da9439d258f870b494fe09976d803"
+    },
+    "path": "figures/priority/case-prevented.pdf"
   }
 ]

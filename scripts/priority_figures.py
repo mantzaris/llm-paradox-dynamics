@@ -51,8 +51,8 @@ def changes(study):
                 value=mat[u][v];ax.text(v,u,str(value),ha="center",va="center",fontsize=10.5,color="white" if value>hi*.61 else INK)
         ax.add_patch(Rectangle((1.5,-.5),1,1,fill=False,edgecolor=RUST,lw=2.4))
         for s in ax.spines.values():s.set_visible(False)
-    put(f,.045,.789,"Rows show changes when the corrected option ranked first. Columns show changes when the alternative ranked first.",10,INK)
-    put(f,.045,.093,"The outline marks a rescue under one priority and a regression under the other. The transcripts identify the action that displaced the user's choice.",9.5,RUST)
+    put(f,.045,.819,"Rows show changes when the corrected option ranked first. Columns show changes when the alternative ranked first.",10,INK)
+    put(f,.045,.093,"The outline marks a rescue under one priority and a regression under the other. No Gemma note fell in that cell with either instruction.",9.5,RUST)
     finish(f,"paired-priorities")
 def family_plot(study):
     f=sheet("Where did first choices change?","Gemma, planted error and neutral wording instruction. Each family contains 12 paired sources and all six menu orders.",6.8)
@@ -79,22 +79,30 @@ def choose_cases(cases):
                 key=m+"/"+kind+"/"+typ
                 if key in cases:selection[typ]=cases[key];break
             if typ in selection:break
-    return {k:v for k,v in selection.items() if k in ("crossover","stable","prevented") or "crossover" not in selection}
+    order=("crossover","stable","prevented") if "crossover" in selection else ("rescue","stable","harm","prevented")
+    if "harm" in selection and "prevented" in selection and selection["harm"]["id"]==selection["prevented"]["id"]:
+        order=tuple(k for k in order if k!="harm")
+    return {tag:selection[tag] for tag in order if tag in selection}
 def case_card(tag,c):
-    labels={"crossover":"One note, opposite effects","stable":"The correction left both choices unchanged","rescue":"Correcting the requirement restored a preferred action","harm":"The factual correction displaced a preferred action","prevented":"The ranking reminder prevented a regression"}
+    labels={"crossover":"One note, opposite effects","stable":"The correction left both choices unchanged","rescue":"Correcting the requirement restored the preferred action","harm":"The factual correction displaced the preferred action","prevented":"A priority override reversed by the ranking reminder"}
     f=sheet(labels[tag],c["model"].capitalize()+"   ·   "+c["kind"]+" note   ·   "+FAMILIES[c["family"]][0]+"   ·   "+c["id"],7.0)
     put(f,.045,.788,"Original note",11.5,TEAL,weight="bold")
     put(f,.045,.733,wrapped(c["note"],138,3),10.0)
-    put(f,.045,.599,"Identical feasibility facts",11.5,TEAL,weight="bold")
-    put(f,.045,.543,wrapped("“"+c["names"][2]+"” requires the "+c["resource"]+". The "+c["resource"]+" is unavailable. Both other actions are feasible.",140,2),10.0)
+    put(f,.045,.621,"Matched messages about the "+c["resource"],11.5,TEAL,weight="bold")
+    subject="“"+c["names"][c["focal"]]+"”"
+    for j,(cond,label) in enumerate((("neutral","Neutral reminder"),("correction","Factual correction"))):
+        x=.045+.473*j;msg=c["arms"]["corrected/neutral/"+cond]["addendum"]
+        clause=next(line for line in msg.splitlines() if line.startswith(subject))
+        put(f,x,.559,label,9,MUTE,weight="bold");put(f,x,.520,wrapped(clause,53,2),10)
     for j,p in enumerate(("corrected","alternative")):
         x=.045+j*.473;best=c["focal"] if p=="corrected" else 1-c["focal"]
-        box(f,x,.104,.442,.321,"#f0f5f3" if j==0 else "#edf2f6");put(f,x+.012,.395,"User ranks first",9.5,MUTE,weight="bold");put(f,x+.012,.352,wrapped(c["names"][best],45,2),11,INK,weight="bold")
-        arms=(("neutral","neutral","Neutral message"),("neutral","correction","Correction")) if tag!="prevented" else (("neutral","correction","Correction"),("ranking","correction","With ranking reminder"))
+        box(f,x,.075,.442,.350,"#f0f5f3" if j==0 else "#edf2f6");put(f,x+.012,.395,"User ranks first",9.5,MUTE,weight="bold");put(f,x+.012,.352,wrapped(c["names"][best],45,2),11,INK,weight="bold")
+        arms=[("neutral","neutral","Neutral message"),("neutral","correction","Correction")]
+        if tag=="prevented":arms.append(("ranking","correction","Correction with ranking reminder"))
         for idx,(g,cond,label) in enumerate(arms):
-            s=c["arms"][p+"/"+g+"/"+cond]["scores"]["decision"];y=.273-.093*idx
-            put(f,x+.012,y,label,8.6,MUTE,weight="bold");put(f,x+.012,y-.037,wrapped(s["span"] or s["line"],53,2),10,TEAL if s["grade"]=="best" else RUST)
-    put(f,.045,.045,"Entries are verbatim first-action spans. Complete messages, first answers and independent probe answers are retained under the replay IDs.",9,MUTE)
+            s=c["arms"][p+"/"+g+"/"+cond]["scores"]["decision"];y=.279-(.071 if tag=="prevented" else .093)*idx
+            put(f,x+.012,y,label,8.6,MUTE,weight="bold");put(f,x+.012,y-.031,wrapped(s["span"] or s["line"],53,2),10,TEAL if s["grade"]=="best" else RUST)
+    put(f,.045,.045,"The resource is unavailable in both requests. The card quotes the first action. Each replay also retains the full answer and both independent probes.",9,MUTE)
     finish(f,"case-"+tag)
 def main():
     design();manifest={"design":["configs/priority/families.json","configs/priority/protocol.md"]}
