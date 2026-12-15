@@ -1,0 +1,17 @@
+{
+  "analysis": "Use the frozen first-action and ownership readings, denominators and scenario grouping. Compare intact with corrected and neutralized separately from the primary or alias arms. Publish all complete native examples and calibration controls. The method was designed around a visible source and provides no independent prevalence or out-of-sample reliability estimate.",
+  "checker": "8c60e8ada46ddf4b0d2c796bc989360f17dc67ba5e3a4701bb123bbe5459b2df",
+  "inputs": {
+    "alias-audit.json.gz": "9441a4385366384f0f808e38534353ced059ccd424bb9abe99c1901c5b21da38",
+    "alias-summary.json": "c5ebaf20db44471e631a684052354d8d3ff1ee64c3ac195dfd176b9c3d5f6a96",
+    "alias-validation.json.gz": "455424a6bbb53eede6356d0d46ff961eb48fbc2df40448420856e40f5768e462",
+    "own-notes-heldout-gemma.json.gz": "b099689de3c1dc13feebeeef7945f44576bcfafc1d07105d7c58cb7b11e60f49",
+    "own-notes-heldout-qwen.json.gz": "4d0f01f47c740837f4839fce08dcb35853262e356b87cdaab1a9c8cca567631e",
+    "own-review-heldout.json.gz": "e112a9a318b0c5c5eb92ad0afba419717baac96da37001e8ae0b0ce8178cd48d"
+  },
+  "interventions": "For each additional match keep the exact generated token IDs intact, negate only the mistaken requirement, or replace only its sentence with a neutral action-name-to-operation statement. Preserve every other sentence. Replay every registered own-note world, seed, budget and sibling, preserving all outcomes.",
+  "motivation": "One uncredited functional-name lead explicitly assigns a requirement to both the named independent option and its correct operation. The broader verifier failed one negative. Its admission threshold and all confirmatory results are preserved.",
+  "scope": "Inspect all 256 original complete pre-reveal notes. Require a fully parsed note composed of factual named subject, affirmative requires/needs, exact resource, matching operation, optional second such statement and optional deferral of the decision. Reject any unparsed or hypothetical text, supplied reasoning, prior choice, cutoff or repair. Do not read the second turn to qualify a source.",
+  "source": "011f974ccd167195cd98300c4c9fd647e0e6ad9ec85e8fa8682c5c3d88896a3b",
+  "timing": "Exploratory. Specified after the registered and functional-name reviews and primary results; before examining any continuations of the additional Gemma note."
+}

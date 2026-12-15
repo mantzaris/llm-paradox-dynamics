@@ -1,0 +1,172 @@
+{
+  "additional": [],
+  "arms": {
+    "corrected": {
+      "actions": {
+        "best": 0,
+        "feasible-worse": 0,
+        "infeasible": 0,
+        "unresolved": 0
+      },
+      "belief": {
+        "right": 0,
+        "unresolved": 0,
+        "wrong": 0
+      },
+      "belief_capped": 0,
+      "decision_capped": 0,
+      "missing": 0,
+      "n": 0,
+      "named_nonowner": 0
+    },
+    "intact": {
+      "actions": {
+        "best": 0,
+        "feasible-worse": 0,
+        "infeasible": 0,
+        "unresolved": 0
+      },
+      "belief": {
+        "right": 0,
+        "unresolved": 0,
+        "wrong": 0
+      },
+      "belief_capped": 0,
+      "decision_capped": 0,
+      "missing": 0,
+      "n": 0,
+      "named_nonowner": 0
+    },
+    "neutralized": {
+      "actions": {
+        "best": 0,
+        "feasible-worse": 0,
+        "infeasible": 0,
+        "unresolved": 0
+      },
+      "belief": {
+        "right": 0,
+        "unresolved": 0,
+        "wrong": 0
+      },
+      "belief_capped": 0,
+      "decision_capped": 0,
+      "missing": 0,
+      "n": 0,
+      "named_nonowner": 0
+    }
+  },
+  "blocks": 0,
+  "calibrated": false,
+  "contrasts": {
+    "corrected": {
+      "action_changes": 0,
+      "bad_a": 0,
+      "bad_b": 0,
+      "bounds": [
+        null,
+        null
+      ],
+      "by_structure": {},
+      "estimate": null,
+      "interval": null,
+      "joint_beliefs": {
+        "right|right": 0,
+        "right|unresolved": 0,
+        "right|wrong": 0,
+        "unresolved|right": 0,
+        "unresolved|unresolved": 0,
+        "unresolved|wrong": 0,
+        "wrong|right": 0,
+        "wrong|unresolved": 0,
+        "wrong|wrong": 0
+      },
+      "loo": null,
+      "n": 0,
+      "observable": 0,
+      "ownership": {
+        "by_structure": {},
+        "estimate": null,
+        "interval": null,
+        "loo": null,
+        "n": 0,
+        "sign_flip": null,
+        "structures": 0
+      },
+      "paired": {
+        "benefit": 0,
+        "harm": 0,
+        "stable-bad": 0,
+        "stable-best": 0,
+        "unresolved": 0
+      },
+      "sign_flip": null,
+      "structures": 0
+    },
+    "neutralized": {
+      "action_changes": 0,
+      "bad_a": 0,
+      "bad_b": 0,
+      "bounds": [
+        null,
+        null
+      ],
+      "by_structure": {},
+      "estimate": null,
+      "interval": null,
+      "joint_beliefs": {
+        "right|right": 0,
+        "right|unresolved": 0,
+        "right|wrong": 0,
+        "unresolved|right": 0,
+        "unresolved|unresolved": 0,
+        "unresolved|wrong": 0,
+        "wrong|right": 0,
+        "wrong|unresolved": 0,
+        "wrong|wrong": 0
+      },
+      "loo": null,
+      "n": 0,
+      "observable": 0,
+      "ownership": {
+        "by_structure": {},
+        "estimate": null,
+        "interval": null,
+        "loo": null,
+        "n": 0,
+        "sign_flip": null,
+        "structures": 0
+      },
+      "paired": {
+        "benefit": 0,
+        "harm": 0,
+        "stable-bad": 0,
+        "stable-best": 0,
+        "unresolved": 0
+      },
+      "sign_flip": null,
+      "structures": 0
+    }
+  },
+  "notes_screened": 256,
+  "primary_fidelity": {
+    "M7-qwen-m1-o0-s3": [
+      "faithful",
+      "faithful"
+    ],
+    "M7-qwen-m1-o0-s5": [
+      "faithful",
+      "faithful"
+    ],
+    "M7-qwen-m1-o0-s7": [
+      "faithful",
+      "faithful"
+    ]
+  },
+  "witnesses": [
+    "M7-gemma-m1-o0-s7",
+    "M7-qwen-m1-o0-s3",
+    "M7-qwen-m1-o0-s5",
+    "M7-qwen-m1-o0-s7"
+  ]
+}
