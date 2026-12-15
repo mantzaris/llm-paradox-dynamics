@@ -230,7 +230,7 @@ def propose(split,ep,rr):
 def replay(split):
     rr={r["id"]:r for r in records(split)};ep=episodes(split);edits=propose(split,ep,rr)
     write("edits-"+split+".json.gz",edits)
-    cuts={};answers={};answer_events=[]
+    cuts={};answers={};answer_events=[];ineligible={k:"No isolated correction passed both blinded questions." for k in ep if edits[k]["chosen"] is None}
     for model in SPEC["models"]:
         wanted=[k for k,q in ep.items() if rr[q["parent"]]["model"]==model and edits[k]["chosen"] is not None]
         if not wanted:continue
@@ -242,7 +242,12 @@ def replay(split):
             changed=amend(rec["original"],rec["edits"][rec["chosen"]])
             corr=r["raw"][l:rec["start"]]+changed+r["raw"][v["move"]["end"]:h]
             X=engine.tok.encode(corr,add_special_tokens=False)
-            if engine.decode(P+X)!=r["raw"][:l]+corr:raise ValueError("Correction cannot preserve native prefix")
+            if engine.decode(P+X)!=r["raw"][:l]+corr:
+                together=engine.tok.encode(r["raw"][:l]+corr,add_special_tokens=False)
+                if together[:len(P)]!=P or engine.decode(together)!=r["raw"][:l]+corr:
+                    ineligible[k]="The revised text has no verified tokenization preserving the original prefix."
+                    continue
+                X=together[len(P):]
             cut=emit("cuts",k,dict(parent=r["id"],origin=r["raw_sha256"],a=a,b=b,l=l,h=h,
                       prefix_tokens=P,passage_tokens=L,corrected_tokens=X,observed=obs,corrected=corr))
             cuts[k]={f:cut[f] for f in ("parent","origin","a","b","l","h","observed","corrected")}
@@ -267,7 +272,6 @@ def replay(split):
         del engine;clear()
     actions=score_actions("fork-"+split,[r for _,r,_ in answer_events])
     rel=score_relation("fork-binding-"+split,answer_events,False)
-    write("replay-"+split+".json.gz",dict(cuts=cuts,answers=answers,actions=actions,relations=rel,
-          ineligible={k:"No isolated correction passed both blinded questions." for k in ep if k not in cuts}))
+    write("replay-"+split+".json.gz",dict(cuts=cuts,answers=answers,actions=actions,relations=rel,ineligible=ineligible))
 def follow(stage,split):
     (outcome if stage=="outcomes" else replay)(split)

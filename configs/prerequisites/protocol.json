@@ -13,7 +13,9 @@
     "S3",
     "S4",
     "S5",
-    "S6"
+    "S6",
+    "S7",
+    "S8"
   ],
   "target_cap": 3072,
   "context": 12288,
@@ -34,5 +36,6 @@
   "sampling": "The first draw for each model, structure and priority is paired over all four worlds. The second draw uses a new paired seed. The fallback remains feasible. All conditions share the decision question.",
   "budget": "Up to one overlapping or disjoint witness per response per method. The first 24 slots per method per split are ranked using only detector evidence with seeded hash tiebreaks. Empty slots receive blinded random non-leads as controls and cannot increase detector yield. Verify all emitted leads even beyond these slots. Audit 24 independently hash-sampled responses outside the union of all emitted leads per split, with whole-response witness search.",
   "replay": "Follow every unique verified option-resource-consequence within each parent, collapsing only duplicate nominations for the same consequence and relation. Use two draws per eligible event with the intact native history, a reviewed surgical correction limited to the specific false dependency, and work freshly sampled from the identical prefix at the original passage's token allowance. Preserve all other text byte for byte. Uneditable events remain in incidence and forward tracing. The original courier anchor is a separate development pilot.",
-  "review": "Two local frozen checkpoints, each in both menu orders. Verifiers see the task and chronological response through the consequence, blind to detector, rank, split, old label, model and matched sibling. Claims that facts leave open, conditionals never used, and genuinely necessary permissions cannot certify a misassignment. Separate first feasible/best action from expressed final explanation. Silence is unobserved."
+  "review": "Two local frozen checkpoints, each in both menu orders. Verifiers see the task and chronological response through the consequence, blind to detector, rank, split, old label, model and matched sibling. Claims that facts leave open, conditionals never used, and genuinely necessary permissions cannot certify a misassignment. Separate first feasible/best action from expressed final explanation. Silence is unobserved.",
+  "selection": "Eight distinct held-out mechanisms. The routed-cabinet and quorum mechanisms were added before registration and before any held-out draw to include multi-hop routing and a collective threshold. Two target seeds and two objective orders within each structure. Any selected example is labeled with its sampling split and method. Always show the historical anchor separately. Select additional verified episodes by held-out first, number of supporting methods, then distance in clauses and ID. Select a clear false alarm with a grounded binding and an explicit outcome whenever available."
 }

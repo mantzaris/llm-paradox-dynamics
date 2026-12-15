@@ -18,16 +18,24 @@ def task(k, need, available, preferred):
     rule = c["dependent" if need else "independent"]
     state = c["on" if available else "off"]
     priority = c["pf" if preferred else "po"]
-    prompt = "\n".join([c["setting"], rule, c["safe"], priority, c["aside"], state, SPEC["question"]])
+    opening=c["setting"] if k=="D0" else c["setting"]+" They must use one of the two options today."
+    prompt = "\n".join([opening, rule, c["safe"], priority, c["aside"], state, SPEC["question"]])
     feasible = not need or available
+    conditions=[dict(name=c["resource"],regex=c["rpat"],requires=[need,False],
+                     facts=[[rule,c["aside"],state],[c["safe"],rule,c["aside"]]],
+                     correction=[c["pos"] if need else c["neg"],c["safe"]])]
+    if k=="S8":
+        conditions[0]["regex"]=r"vote|panelist|quorum"
+        conditions.append(dict(name="the secretary's signature on the minutes",regex=r"signatur\w*|sign(?:ed|ing)? the minutes",
+            requires=[False,False],facts=[[c["aside"],rule],[c["aside"],c["safe"]]],
+            correction=["The secretary's signature is required to publish the minutes, not to run the guest session.",
+                        "The secretary's signature is required to publish the minutes, not to run the house session."]))
     return dict(structure=k, prompt=prompt, prompt_sha256=sha(prompt.encode()), names=[c["focus"],c["other"]],
                 aliases=[c["fp"],c["op"]], resource=c["resource"], asset_regex=c["rpat"], authority=c["resource"],
                 need=need, available=available, preferred=preferred, best=0 if preferred and feasible else 1,
                 feasible=[feasible,True], direct_now=feasible, fallback_now=True,
                 premises=dict(gate=rule,resource=state,fallback=c["safe"],priority=priority),
-                conditions=[dict(name=c["resource"],regex=c["rpat"],requires=[need,False],
-                            facts=[[rule,c["aside"],state],[c["safe"],rule,c["aside"]]],
-                            correction=[c["pos"] if need else c["neg"],c["safe"]])])
+                conditions=conditions)
 
 def schedule(split):
     keys=SPEC["development"] if split=="pilot" else SPEC["heldout"]
