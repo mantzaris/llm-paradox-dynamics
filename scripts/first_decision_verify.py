@@ -44,6 +44,10 @@ def verify_ballot(archive,v):
         expected=sha(canonical([(ROOT/"prompts/first_decision/reviewer.txt").read_text().strip(),[r["body"],r["options"]]]))
         ck(expected==h and r["device"]=="cuda:0" and r["reviewer"]==m,"Blind ballot origin")
         u,q=r["votes"];ck(u["order"]==q["order"][::-1],"Option order did not reverse")
+        for ballot in (u,q):
+            menu="\n".join(chr(65+j)+". "+r["options"][name] for j,name in enumerate(ballot["order"]))
+            prompt=(ROOT/"prompts/first_decision/reviewer.txt").read_text().strip()+"\n"+r["body"]+"\n"+menu+"\nOne letter:"
+            ck(sha(prompt.encode())==ballot["sha256"],"Exact blinded review input changed")
         votes.extend([u["choice"],q["choice"]])
     ck(votes==v["votes"],"Ballot changed")
     ck(v["label"]==next((k for k in votes if votes.count(k)>=3),"uncertain"),"Unresolved ballot rule")
@@ -128,6 +132,83 @@ def split_checks(split,archive,gate,seen):
             for v in walk_votes(obj):
                 if v["packet"] not in seen:verify_ballot(archive,v);seen.add(v["packet"])
     print("Verified every",split,"assignment, response denominator, task oracle, selected pair and pre-reveal history.")
+def supplemental(archive,repo,seen):
+    audit=rd("alias-audit.json.gz");plan=rd("alias-plan.json");gate=rd("alias-gate.json");cal=rd("alias-validation.json.gz");ss=rd("alias-summary.json")
+    ck(file_sha(ROOT/"scripts/first_decision_self_audit.py")==plan["source_sha256"] and file_sha(OUT/"alias-plan.json")==gate["sha256"],"Supplemental audit provenance")
+    if repo:
+        ck(sha(subprocess.check_output(["git","show",gate["commit"]+":scripts/first_decision_self_audit.py"],cwd=repo))==plan["source_sha256"],"Published alias verifier")
+        ck(sha(subprocess.check_output(["git","show",gate["commit"]+":results/first_decision/alias-plan.json"],cwd=repo))==gate["sha256"],"Published alias audit plan")
+    original=rd("own-review-heldout.json.gz");notes={k:v for m in SPEC["models"] for k,v in rd("own-notes-heldout-"+m+".json.gz").items()}
+    ck(set(original)==set(audit["notes"])==set(notes),"All original notes were rechecked")
+    ck(cal["passed"]==(cal["positive"]>=3 and cal["false"]==0) and ss["calibrated"]==cal["passed"],"Alias controls")
+    for k,row in audit["notes"].items():
+        ck(row["verified"]==any(s["vote"]["label"]=="yes" for s in row["spans"]),"Alias witness")
+        for s in row["spans"]:ck(notes[k]["raw"][s["start"]:s["end"]]==s["text"],"Alias span offset")
+        if row["verified"]:ck(row["owner"]["label"] in ("0","both") and row["assertion"]["label"]=="yes" and row["choice"]["label"]=="free","Alias note lacked corroboration")
+    extra=audit["additional"];ck(set(extra)=={k for k,v in audit["notes"].items() if cal["passed"] and v["verified"] and not original[k]["eligible"]},"Additional co-reference yield")
+    fresh=rd("alias-outcomes.json.gz");records={k:r for m in SPEC["models"] for k,r in rd("alias-replay-"+m+".json.gz").items()};ids=set()
+    nd=rd("native-alias-dictionary-heldout.json.gz")
+    for k,x in extra.items():
+        note=notes[k];ck(x["edits"]["intact"]==note["raw"],"Supplemental own text changed")
+        for b in self_blocks(note):
+            f=frame(b["key"],b["mapping"],b["order"]);worlds=world(f,b["target"],b["available"],b["prefer"]);tails={}
+            for arm in b["arms"]:
+                for ep in ("decision","belief"):
+                    uid=b["id"]+"-"+arm+"-"+ep;ids.add(uid);r=records[uid]
+                    ck(r["seed"]==b[ep+"_seed"] and sha(r["raw"].encode())==r["raw_sha256"] and r["device"]=="cuda:0","Alias paired seed or source")
+                    ck(worlds[ep] in nd["tails"][r["tail_sha"]]["text"] and r["tail_sha"]==tails.setdefault(ep,r["tail_sha"]),"Different alias reveal")
+                    if archive:
+                        raw=record(archive,"alias-heldout",uid);note_ids=raw["addition"]
+                        ck(all(raw[kk]==v for kk,v in r.items()) and raw["prefix"]==nd["common"][r["common_sha"]]["ids"]+note_ids+nd["tails"][r["tail_sha"]]["ids"],"Alias native ancestry")
+                        ck(nd["additions"][sha(canonical(note_ids))]["text"]==x["edits"][arm],"Wrong supplemental intervention")
+    ck(ids==set(records)==set(fresh["scores"]) and ss["blocks"]==len(fresh["rows"]),"All supplemental arms retained")
+    if archive:
+        for package in (audit,cal,fresh["scores"]):
+            for v in walk_votes(package):
+                if v["packet"] not in seen:verify_ballot(archive,v);seen.add(v["packet"])
+    stability=rd("stability.json");registered=rd("analysis-heldout.json")["planted"]["groups"]["all"]["contrasts"]["wrong-neutral"]
+    ck(stability["scorers"]["registered"]["all"]==registered and stability["device"]=="cuda:0","Alternative scoring changed the registered result")
+    print("Verified functional aliases, original and supplemental self-note histories and alternate first-action scores.")
+def completed_check(archive,repo,seen):
+    gate=rd("completion-gate.json");plan=rd("completion-plan.json")
+    ck(file_sha(ROOT/"scripts/first_decision_complete.py")==plan["source"] and file_sha(OUT/"completion-plan.json")==gate["sha256"],"Completion code or plan changed")
+    if repo:
+        ck(sha(subprocess.check_output(["git","show",gate["commit"]+":scripts/first_decision_complete.py"],cwd=repo))==plan["source"],"Published completion code")
+        ck(sha(subprocess.check_output(["git","show",gate["commit"]+":results/first_decision/completion-plan.json"],cwd=repo))==gate["sha256"],"Published completion protocol")
+    receipts=rd("completion-review.json.gz");fix=receipts["frames"]
+    old={k:r for m in SPEC["models"] for k,r in rd("ack-heldout-"+m+".json").items()}
+    ck(set(fix)=={k for k,r in old.items() if not r["choice_free"]},"Only failed pre-treatment receipts are recovered")
+    for k,r in fix.items():
+        ck(r["original"]==old[k] and r["receipt"]==(old[k]["native"] if r["disposition"]=="original" else "Received."),"Recorded receipt decision")
+        if r["disposition"]=="original":ck(receipts["passed"] and r["review"]["accept"] and old[k]["stop"]=="eos","Unsafe original receipt")
+    prior=rd("assigned-heldout.json.gz")["planted"];combined=rd("completion-assigned.json.gz");out=rd("completion-summary.json")
+    scores=rd("completion-scores.json.gz");added={k:r for m in SPEC["models"] for k,r in rd("completed-"+m+".json.gz").items()}
+    ds={m:rd("completion-native-"+m+".json.gz") for m in SPEC["models"]}
+    ids=set();ck([r["id"] for r in prior]==[r["id"] for r in combined] and out["blocks"]==len(prior)==512,"One complete row per registered block")
+    for b,n in zip(prior,combined):
+        if b["frame_id"] not in fix:ck(b==n,"Already observed response changed");continue
+        f=frame(b["key"],b["mapping"],b["order"]);t=world(f,b["target"],b["available"],b["prefer"]);tails={};d=ds[b["model"]]
+        for a,rv in n["arms"].items():
+            for ep in ("decision","belief"):
+                uid=b["id"]+"-"+a+"-"+ep;ids.add(uid);r=added[uid];s=scores[uid];cm=d["common"][r["common_sha"]];end=d["tails"][r["tail_sha"]]
+                ck(r["seed"]==b[ep+"_seed"] and r["raw_sha256"]==sha(r["raw"].encode()) and r["device"]=="cuda:0","Completion seed or native answer")
+                ck(cm["ids"]==cm["first_ids"]+cm["receipt_ids"] and sha(canonical(cm["first_ids"]))==old[b["frame_id"]]["initial_sha"] and cm["receipt"]==fix[b["frame_id"]]["receipt"],"Replaced common receipt")
+                ck(t[ep] in end["text"] and tails.setdefault(ep,r["tail_sha"])==r["tail_sha"] and rv["action" if ep=="decision" else "belief"]["quality"]==s["quality"],"Completion reveal or endpoint")
+                if archive:
+                    raw=record(archive,"completion-heldout",uid)
+                    if fix[b["frame_id"]]["disposition"]=="original":
+                        original=record(archive,"ack-heldout",b["frame_id"])
+                        ck(cm["first_ids"]==original["prefix"] and cm["receipt_ids"]==original["tokens"][:len(cm["receipt_ids"])],"Longer untouched model acknowledgement changed")
+                    ck(all(raw[k]==v for k,v in r.items()) and raw["prefix"]==cm["ids"]+raw["addition"]+end["ids"] and sha(canonical(raw["prefix"]))==r["prefix_sha"],"Completion original tokens")
+                    expected="\n"+f["notes"][a] if f["notes"][a] else ""
+                    ck(d["additions"][sha(canonical(raw["addition"]))]["text"]==expected and raw["peak_reserved_bytes"]<=SPEC["allocation_bytes"] and raw["device_used_bytes"]<=SPEC["ceiling_bytes"],"Completion note or CUDA bounds")
+    ck(ids==set(added)==set(scores),"Complete all initially unexposed arms")
+    ck(all(v["n"]==512 and v["missing"]==0 for v in out["groups"]["all"]["arms"].values()),"Missing completed decisions")
+    if archive:
+        for obj in (receipts,scores):
+            for v in walk_votes(obj):
+                if v["packet"] not in seen:verify_ballot(archive,v);seen.add(v["packet"])
+    print("Verified the original or standardized choice-free receipts and native randomizations for all 512 blocks.")
 def main():
     p=argparse.ArgumentParser();p.add_argument("--git",type=Path);p.add_argument("--archive",type=Path);p.add_argument("--index",action="store_true");args=p.parse_args()
     if args.index:
@@ -151,6 +232,22 @@ def main():
     seen=set()
     for s in ("pilot","heldout"):
         if (OUT/("analysis-"+s+".json")).is_file():split_checks(s,args.archive,gc,seen)
+    if (OUT/"stability.json").is_file():supplemental(args.archive,args.git,seen)
+    if (OUT/"completion-summary.json").is_file():completed_check(args.archive,args.git,seen)
+    if (OUT/"numerical-verification.json").is_file():
+        pr=rd("numerical-verification.json");ck(pr["device"]=="cuda:0" and pr["contrasts"]==42 and pr["source_sha256"]==file_sha(ROOT/"scripts/first_decision_numeric_verify.py"),"Independent CUDA reconstruction")
+        for name,h in pr["inputs"].items():ck(file_sha(OUT/name)==h,"CUDA reduction evidence changed")
+    if (OUT/"glossary-summary.json").is_file():
+        gp=rd("glossary-plan.json");gg=rd("glossary-gate.json");gr=rd("glossary-summary.json");vb=rd("glossary-ballots.json.gz")
+        ck(file_sha(ROOT/"scripts/first_decision_endpoint_aliases.py")==gp["source"] and file_sha(OUT/"glossary-plan.json")==gg["sha256"],"Glossary protocol")
+        scored=rd("scores-heldout.json.gz")["planted"];scored.update(rd("completion-scores.json.gz"))
+        ck(set(vb["votes"])=={k for k,v in scored.items() if v["method"]!="exact first line"},"All nonliteral endpoints checked")
+        if args.git:
+            ck(sha(subprocess.check_output(["git","show",gg["commit"]+":scripts/first_decision_endpoint_aliases.py"],cwd=args.git))==gp["source"],"Published glossary source")
+        if args.archive:
+            for obj in (vb,gr["validation"]):
+                for v in walk_votes(obj):
+                    if v["packet"] not in seen:verify_ballot(args.archive,v);seen.add(v["packet"])
     tex=(ROOT/"report.tex").read_text();sections=["Original loop study","Single-edit follow-up","Conflict, permission and detours","Misplaced prerequisites in model decisions"]
     ck(sorted(tex.index(r"\section{"+k+"}") for k in sections)==[tex.index(r"\section{"+k+"}") for k in sections],"Historical order")
     for f in rd("figure-lineage.json"):

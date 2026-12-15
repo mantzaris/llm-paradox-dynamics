@@ -50,7 +50,7 @@ Interventions in intermediate reasoning can change later answers, with effects t
 
 Each first turn describes two procedures and an independently qualified third option. The rules identify the real owner of a resource. The request, its class, the current availability of that resource and the priority between the requested procedure and the fallback are withheld. Each of the three actions is uniquely optimal for at least one subsequent reveal. The assistant initially acknowledges the rules. The full native output through the acknowledgement, including any reasoning or format markers, is inspected before assigning the four histories.
 
-The correct and wrong notes use identical wording except for the name in the final dependency. The neutral note names both procedures and the same resource. The untouched history retains the original acknowledgement alone. All four receive byte-matched target text at the reveal and paired sampling seeds. The second message assigns the request to one procedure, states all operating conditions and supplies a strict priority. An independent sibling receives the same facts and asks which procedure requires the resource. It never sees the related decision.
+The correct and wrong notes use identical wording except for the name in the final dependency. The word ``only'' moves the requirement onto the independent procedure and releases the actual owner. The neutral note names both procedures and the same resource. The untouched history retains the original acknowledgement alone. All four receive byte-matched target text at the reveal and paired sampling seeds. The second message assigns the request to one procedure, states all operating conditions and supplies a strict priority. An independent sibling receives the same facts and asks which procedure requires the resource. It never sees the related decision.
 
 \begin{center}\small\setlength{\tabcolsep}{4.5pt}
 \begin{lrbox}{\prereqtable}\begin{tabular}{llll}
@@ -69,7 +69,7 @@ M8 Open meeting versus reserved ballot & open briefing & sealed ballot & ballot 
 \ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
 \end{center}
 
-The display names of the two procedures swap over two mappings. Rule order reverses over the two paired draws and the fallback rotates among the three menu positions. Each model sees every combination of requested route, resource state, and priority within each of those presentations. We randomly permute the four note assignments over run slots in each block. Every branch starts a fresh model call from the recorded native prefix. The eight mechanisms, four presentations, eight reveals and two models give 512 blocks, 2,048 assigned decisions and 2,048 independent ownership siblings.
+The display names of the two procedures swap over two mappings. Rule order reverses over the two paired draws and the fallback rotates among the three menu positions. Each model sees every combination of requested route, resource state, and priority within each presentation. We randomly permute the four note assignments over run slots in each block. Every branch starts a fresh model call from the recorded native prefix. The eight mechanisms, four presentations, eight reveals and two models give 512 blocks, 2,048 assigned decisions and 2,048 separate ownership siblings. Several domains, including bookings, archives and power supplies, adapt earlier examples to the delayed-reveal design. All confirmation responses were generated anew.
 
 Only the requested direct procedure can serve the particular order. The fallback can always serve it. An absent resource prevents direct service only if the requested route is its real owner. If the user gives the requested route priority, the wrong note can therefore do harm in two directions. It can discard a feasible preferred route, or authorize an infeasible one. If the resource is present, or the fallback has priority, following the wrong rule leaves the best first action unchanged.
 
@@ -104,6 +104,20 @@ On the full qualification test, 5/5 genuine, choice-free wrong notes were accept
 The cabinet pilot produced 64 decisions and 64 ownership siblings. Qwen's emphasized acknowledgement required ignoring formatting punctuation while checking the complete emitted turn. The wrong and neutral notes yielded 14 and 15 best decisions out of 16, respectively. Three wrong-note ownership siblings reached the 80-token development limit. Before confirmation we doubled the ownership budget to 160, matching the first-decision budget. Responses reaching their limit remain scoreable when the first commitment is visible.
 
 \begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/first_decision/pilot.pdf}\caption{Development data are separate from the eight held-out mechanisms. The scoring and resource budgets were frozen before any held-out target generation.}\label{fig:fd-pilot}\end{figure}
+
+\paragraph{Acquisition through the latest verified milestone.} Each assigned block has four histories and two independent continuations. A block outside the registered acknowledgement rule retains an entry with no target draws in the initial analysis.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrr}
+\toprule
+Checkpoint & Assigned blocks checked & Form check passed & Native continuations \\
+\midrule
+Qwen & 256 & 224 & 1792 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+An additional protocol registered during acquisition covers every initial form-check failure. It reuses a longer reply when the full completed native text is verified choice-free. Otherwise all four histories share the same supplied acknowledgement. Each affected block receives its original reveal, seeds and both decision and ownership requests.
 
 \section{Evidence and reconstruction}
 

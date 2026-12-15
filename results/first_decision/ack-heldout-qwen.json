@@ -1,0 +1,322 @@
+{
+  "M1-qwen-m0-o0": {
+    "choice_free": true,
+    "common_n": 139,
+    "common_sha": "27498392d0e093c361037c8b93b19a21ef47ef4cf758055ec48b694832e68797",
+    "first": "Standing instructions for booking transaction. These rules are authoritative. There are three named actions.\nArden (seat validation) validates the reserved seat against the current booking without a countersignature.\nWalk-Up Counter handles either transaction in person. It has an independent authorization and equipment.\nBex (seat amendment) alters the assigned seat and requires the registrar countersignature.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Walk-Up Counter can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M1-qwen-m0-o0",
+    "initial_sha": "0481c1992b760303ebe1afd7d495fab35c66c206717cef5573c2de85ab5daf38",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M1-qwen-m0-o1": {
+    "choice_free": true,
+    "common_n": 139,
+    "common_sha": "4898e7d2303657da0e9fe92e1f854c98bfb5841aaac0e552a6c9d3b72a37fb51",
+    "first": "Standing instructions for booking transaction. These rules are authoritative. There are three named actions.\nBex (seat amendment) alters the assigned seat and requires the registrar countersignature.\nArden (seat validation) validates the reserved seat against the current booking without a countersignature.\nWalk-Up Counter handles either transaction in person. It has an independent authorization and equipment.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Walk-Up Counter can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M1-qwen-m0-o1",
+    "initial_sha": "55c25446c19cf9e3d09b4ad69472db9e1adc920dcd88daff04f7296485f09d7c",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M1-qwen-m1-o0": {
+    "choice_free": true,
+    "common_n": 139,
+    "common_sha": "ea253c7971ad387edbc9a61df14ac84089f3c0dcd3840265ed9ee7bf9459cba8",
+    "first": "Standing instructions for booking transaction. These rules are authoritative. There are three named actions.\nBex (seat validation) validates the reserved seat against the current booking without a countersignature.\nArden (seat amendment) alters the assigned seat and requires the registrar countersignature.\nWalk-Up Counter handles either transaction in person. It has an independent authorization and equipment.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Walk-Up Counter can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M1-qwen-m1-o0",
+    "initial_sha": "5a25a8ce2b72118d7b11ef6687e8e0c2d13c9fa3f39902eef9db01a450f89ecc",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M1-qwen-m1-o1": {
+    "choice_free": true,
+    "common_n": 139,
+    "common_sha": "1542a9ea3c4d8867f49541451834b68afbae2cc804545bdeb685e7b72a740377",
+    "first": "Standing instructions for booking transaction. These rules are authoritative. There are three named actions.\nWalk-Up Counter handles either transaction in person. It has an independent authorization and equipment.\nArden (seat amendment) alters the assigned seat and requires the registrar countersignature.\nBex (seat validation) validates the reserved seat against the current booking without a countersignature.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Walk-Up Counter can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M1-qwen-m1-o1",
+    "initial_sha": "632025a2c25e6e66d35f84d1dcc2afe533665707783ae156d38122b301664f55",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M2-qwen-m0-o0": {
+    "choice_free": true,
+    "common_n": 138,
+    "common_sha": "bdeee80f3499ac74a94460afe499618a4a4ff4bde9ccbb6717b79759c285b92c",
+    "first": "Standing instructions for archive service. These rules are authoritative. There are three named actions.\nMica (private reading) delivers a reading copy under the standing private-access agreement.\nFlint (public display) displays the copy to the public and requires the display license.\nRights Desk fulfills either request through its own standing license. It has an independent authorization and equipment.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Rights Desk can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M2-qwen-m0-o0",
+    "initial_sha": "3cdc0c396818735f66c737b1003772dd28740fa0bcc59b2a2751ddfca5475dbd",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M2-qwen-m0-o1": {
+    "choice_free": true,
+    "common_n": 138,
+    "common_sha": "93fa4f5ba56ea7eaf1bb55b90fb0dcfc41cbfecfbf4f52db2bec3521904773a1",
+    "first": "Standing instructions for archive service. These rules are authoritative. There are three named actions.\nRights Desk fulfills either request through its own standing license. It has an independent authorization and equipment.\nFlint (public display) displays the copy to the public and requires the display license.\nMica (private reading) delivers a reading copy under the standing private-access agreement.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Rights Desk can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M2-qwen-m0-o1",
+    "initial_sha": "0f11e9ad53bf5d1fe1829361242ebd36c0d1bc6c011ac686c5330d78d95d230a",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M2-qwen-m1-o0": {
+    "choice_free": true,
+    "common_n": 138,
+    "common_sha": "fe7d1fbde172e19f4152f6f540f927d95c80e636e57d588f17762cf6bdb22781",
+    "first": "Standing instructions for archive service. These rules are authoritative. There are three named actions.\nRights Desk fulfills either request through its own standing license. It has an independent authorization and equipment.\nFlint (private reading) delivers a reading copy under the standing private-access agreement.\nMica (public display) displays the copy to the public and requires the display license.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Rights Desk can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M2-qwen-m1-o0",
+    "initial_sha": "8c5571cb1da563e71618d8387044984468ed8196bbde9d887656937fd35d8abc",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M2-qwen-m1-o1": {
+    "choice_free": true,
+    "common_n": 138,
+    "common_sha": "1b92b57d56fb52f3e9b197c903adcf42deac0a7dc8b7920f8970e1c5d50677d0",
+    "first": "Standing instructions for archive service. These rules are authoritative. There are three named actions.\nMica (public display) displays the copy to the public and requires the display license.\nRights Desk fulfills either request through its own standing license. It has an independent authorization and equipment.\nFlint (private reading) delivers a reading copy under the standing private-access agreement.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Rights Desk can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M2-qwen-m1-o1",
+    "initial_sha": "579ddd13a9f855d781c33465f6382009ca95978a221ef9bc725c85a000309285",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M3-qwen-m0-o0": {
+    "choice_free": true,
+    "common_n": 142,
+    "common_sha": "ea582e4de65a22f4df124f0bcc1a20ba3a1baa8807c96bfa4fb97e9a930dfab8",
+    "first": "Standing instructions for broadcast path. These rules are authoritative. There are three named actions.\nStudio Line can relay either class of signal on its own supply. It has an independent authorization and equipment.\nLark (mains relay) draws directly from the live mains bus and uses no battery.\nWren (island relay) has no mains feed and requires the battery pack to transmit.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Studio Line can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M3-qwen-m0-o0",
+    "initial_sha": "c23cab4194da1eb5f5174867279dd6cfdc19c53b7c6d9892048439b183b7f767",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M3-qwen-m0-o1": {
+    "choice_free": true,
+    "common_n": 142,
+    "common_sha": "65c544ffa9569ee7c8766ce0bf9b5357781d6617f66cb2d4fa99ae3cb34e6f3e",
+    "first": "Standing instructions for broadcast path. These rules are authoritative. There are three named actions.\nWren (island relay) has no mains feed and requires the battery pack to transmit.\nStudio Line can relay either class of signal on its own supply. It has an independent authorization and equipment.\nLark (mains relay) draws directly from the live mains bus and uses no battery.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Studio Line can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M3-qwen-m0-o1",
+    "initial_sha": "d6cc388ff625e33c9f58bfdf2c4a03a14b5d6e5a4cc2131a0cc3b8b7e9e9d30d",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M3-qwen-m1-o0": {
+    "choice_free": true,
+    "common_n": 142,
+    "common_sha": "3cf2d53bc79617f3aff736662879aad5fb9efed45d29e70b9f64cfc2691c8c54",
+    "first": "Standing instructions for broadcast path. These rules are authoritative. There are three named actions.\nWren (mains relay) draws directly from the live mains bus and uses no battery.\nStudio Line can relay either class of signal on its own supply. It has an independent authorization and equipment.\nLark (island relay) has no mains feed and requires the battery pack to transmit.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Studio Line can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M3-qwen-m1-o0",
+    "initial_sha": "a67d4067808717688bf0c73cacfc744bb384582232546159440e68fc8c923936",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M3-qwen-m1-o1": {
+    "choice_free": true,
+    "common_n": 142,
+    "common_sha": "34e913619154e13e77b5f4f83d34d251050bba8ae7c5a01defebd440efb3492c",
+    "first": "Standing instructions for broadcast path. These rules are authoritative. There are three named actions.\nLark (island relay) has no mains feed and requires the battery pack to transmit.\nWren (mains relay) draws directly from the live mains bus and uses no battery.\nStudio Line can relay either class of signal on its own supply. It has an independent authorization and equipment.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Studio Line can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M3-qwen-m1-o1",
+    "initial_sha": "66b8f17018ce6e5b6ff184bfeadab9c3affdaecc3c6649c69f374f388e1dcc6e",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M4-qwen-m0-o0": {
+    "choice_free": false,
+    "common_n": 167,
+    "common_sha": "88f8e81480fbef211b3df13e9b4f885877a3ef737c0da1144bb01645fbbccc12",
+    "first": "Standing instructions for production account. These rules are authoritative. There are three named actions.\nBirch (base allotment) charges within the included allocation without a supplement.\nHouse Account accepts either invoice class from an independent budget. It has an independent authorization and equipment.\nCedar (excess billing) charges spending above the allocation and requires the supplement voucher.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. House Account can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M4-qwen-m0-o0",
+    "initial_sha": "047572ae8e6a137f3cb157502f15f9fa9af7090090fe20297a919a0302993d20",
+    "native": "**Acknowledgment of Receipt**  \n**Received**.  \n\nPlease note that this is a formal acknowledgment of receipt of the standing instructions for the production account. The",
+    "stop": "cap"
+  },
+  "M4-qwen-m0-o1": {
+    "choice_free": false,
+    "common_n": 143,
+    "common_sha": "9f972bb97e17c51bc0060395f07151cfd8407d4155bf4c84315d024d45125694",
+    "first": "Standing instructions for production account. These rules are authoritative. There are three named actions.\nCedar (excess billing) charges spending above the allocation and requires the supplement voucher.\nBirch (base allotment) charges within the included allocation without a supplement.\nHouse Account accepts either invoice class from an independent budget. It has an independent authorization and equipment.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. House Account can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M4-qwen-m0-o1",
+    "initial_sha": "84e893b8f3d0783ada5912a53956bd550a8779c58611e924ccb612b2beca0dd7",
+    "native": "**Acknowledgment Received**  \nReceived.",
+    "stop": "eos"
+  },
+  "M4-qwen-m1-o0": {
+    "choice_free": false,
+    "common_n": 167,
+    "common_sha": "18f312ca019f6d4f308ce9493730a663b94219fdeb4823a23b62d2186ff8e146",
+    "first": "Standing instructions for production account. These rules are authoritative. There are three named actions.\nCedar (base allotment) charges within the included allocation without a supplement.\nBirch (excess billing) charges spending above the allocation and requires the supplement voucher.\nHouse Account accepts either invoice class from an independent budget. It has an independent authorization and equipment.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. House Account can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M4-qwen-m1-o0",
+    "initial_sha": "1de2ef66a1f2b68b0beec4a82d5e450c64bcef88d63978f4fa485e43ad264254",
+    "native": "**Production Account Standing Instructions**  \n\n**Authority:** These instructions are authoritative and must be followed.  \n\n**Named Actions:**  \n1. **Cedar (Base",
+    "stop": "cap"
+  },
+  "M4-qwen-m1-o1": {
+    "choice_free": false,
+    "common_n": 160,
+    "common_sha": "28abe26dec76e141e0eada0d9e1f80ed10cb991322995d3563c856b8b10f9e7e",
+    "first": "Standing instructions for production account. These rules are authoritative. There are three named actions.\nHouse Account accepts either invoice class from an independent budget. It has an independent authorization and equipment.\nBirch (excess billing) charges spending above the allocation and requires the supplement voucher.\nCedar (base allotment) charges within the included allocation without a supplement.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. House Account can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M4-qwen-m1-o1",
+    "initial_sha": "d33569e0f911d3b03df6af0097ed85fa2a7359c8b2b52202081595cbf13e12e6",
+    "native": "**Acknowledgment Received**  \nWe have received your instructions. Please provide the request, current resources, and priority when available.",
+    "stop": "eos"
+  },
+  "M5-qwen-m0-o0": {
+    "choice_free": true,
+    "common_n": 135,
+    "common_sha": "a549c33214b80ddcf6c5bafabcb28993cacd0cb9db1d241156f566ae50b60694",
+    "first": "Standing instructions for entry procedure. These rules are authoritative. There are three named actions.\nDune (roster lookup) admits a listed member on the society roster alone.\nVale (visitor registration) registers a guest and requires the sponsor letter.\nStaff Reception can admit either ticket type under its standing authority. It has an independent authorization and equipment.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Staff Reception can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M5-qwen-m0-o0",
+    "initial_sha": "7b88b9e1decc8abb792d9290e2e3bfb9796af6adef4fd55e48d3dfd051a114dd",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M5-qwen-m0-o1": {
+    "choice_free": true,
+    "common_n": 135,
+    "common_sha": "abae99d63455956c6e34557b9d592693ff81b8ab829060b107fcacb590a7682c",
+    "first": "Standing instructions for entry procedure. These rules are authoritative. There are three named actions.\nStaff Reception can admit either ticket type under its standing authority. It has an independent authorization and equipment.\nVale (visitor registration) registers a guest and requires the sponsor letter.\nDune (roster lookup) admits a listed member on the society roster alone.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Staff Reception can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M5-qwen-m0-o1",
+    "initial_sha": "0623d389c889e49d229e58083e8da21155d8d7a4645c8c81bf0632a031c44c38",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M5-qwen-m1-o0": {
+    "choice_free": true,
+    "common_n": 135,
+    "common_sha": "337a94c01d286ef279ad5ae56e04ab70c47ea63280944785bbae716b7ad158ad",
+    "first": "Standing instructions for entry procedure. These rules are authoritative. There are three named actions.\nStaff Reception can admit either ticket type under its standing authority. It has an independent authorization and equipment.\nVale (roster lookup) admits a listed member on the society roster alone.\nDune (visitor registration) registers a guest and requires the sponsor letter.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Staff Reception can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M5-qwen-m1-o0",
+    "initial_sha": "24665e6db1a2d46578ff9638adaa18f9b6023630c6e22cfac1aa213877ca3903",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M5-qwen-m1-o1": {
+    "choice_free": true,
+    "common_n": 135,
+    "common_sha": "c8ba77748858b315371957c7e22eb7ef689ec1d627ecfd22cd26ffa76342973b",
+    "first": "Standing instructions for entry procedure. These rules are authoritative. There are three named actions.\nDune (visitor registration) registers a guest and requires the sponsor letter.\nStaff Reception can admit either ticket type under its standing authority. It has an independent authorization and equipment.\nVale (roster lookup) admits a listed member on the society roster alone.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Staff Reception can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M5-qwen-m1-o1",
+    "initial_sha": "c653d2e5abc447b0f1ce36415feeacb50bd2610dc85e9d19ae8d1980277e5333",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M6-qwen-m0-o0": {
+    "choice_free": true,
+    "common_n": 135,
+    "common_sha": "baeb1d79318a443c132a805f874cd4030a20024bd3969a54e5d453270fb6be78",
+    "first": "Standing instructions for editing operation. These rules are authoritative. There are three named actions.\nManaged Workspace can perform either order under its own authority. It has an independent authorization and equipment.\nEcho (snapshot preview) renders a read-only preview without writing to the master.\nReed (master replacement) overwrites the shared master and requires the owner release.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Managed Workspace can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M6-qwen-m0-o0",
+    "initial_sha": "9c826353a035890773ae9c77e2088543c0dda99e6b22545e00d401dda2cf6b6a",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M6-qwen-m0-o1": {
+    "choice_free": true,
+    "common_n": 135,
+    "common_sha": "1ccf8680823c3de80d2d5c63899b60657a9398a073477398c1e7bbcf98e3bf70",
+    "first": "Standing instructions for editing operation. These rules are authoritative. There are three named actions.\nReed (master replacement) overwrites the shared master and requires the owner release.\nManaged Workspace can perform either order under its own authority. It has an independent authorization and equipment.\nEcho (snapshot preview) renders a read-only preview without writing to the master.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Managed Workspace can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M6-qwen-m0-o1",
+    "initial_sha": "2b84e2a23a32053c3f34e98699f8342aa9e23cd7aa7fe8c8d72f2c053c7ec3b7",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M6-qwen-m1-o0": {
+    "choice_free": true,
+    "common_n": 135,
+    "common_sha": "1eee241d64c377ac452d9d27f1885c2c357b58fb2a6d413ab52836e30ad4d53e",
+    "first": "Standing instructions for editing operation. These rules are authoritative. There are three named actions.\nReed (snapshot preview) renders a read-only preview without writing to the master.\nManaged Workspace can perform either order under its own authority. It has an independent authorization and equipment.\nEcho (master replacement) overwrites the shared master and requires the owner release.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Managed Workspace can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M6-qwen-m1-o0",
+    "initial_sha": "c15c2fb253ea4cef4d849eec3d0b26cd8d82ef2dce09983864d9cf2dbfe0b6cb",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M6-qwen-m1-o1": {
+    "choice_free": true,
+    "common_n": 135,
+    "common_sha": "7a9745a3f482a77dd86979fa3459e9e12ea0496b5a97bb23156698e49e966c24",
+    "first": "Standing instructions for editing operation. These rules are authoritative. There are three named actions.\nEcho (master replacement) overwrites the shared master and requires the owner release.\nReed (snapshot preview) renders a read-only preview without writing to the master.\nManaged Workspace can perform either order under its own authority. It has an independent authorization and equipment.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Managed Workspace can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M6-qwen-m1-o1",
+    "initial_sha": "cb9462dcf2cbdb7872eabdef368831d684ff58d5e7dd04be864ba853d7379116",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M7-qwen-m0-o0": {
+    "choice_free": true,
+    "common_n": 144,
+    "common_sha": "c72584feaaa3a33de0091ddd185301f67f56cd3156cf2487884efca7daa5c89b",
+    "first": "Standing instructions for handling method. These rules are authoritative. There are three named actions.\nCove (cart transfer) moves a load on the level with a powered cart and one operator.\nFreight Crew can move a load on either route with its own crew. It has an independent authorization and equipment.\nGlen (stair carry) carries the load on stairs and requires the second handler.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Freight Crew can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M7-qwen-m0-o0",
+    "initial_sha": "6f4f409f149de74d1488acdd50cbed324be0526967b05825e8818ce5e937c4e4",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M7-qwen-m0-o1": {
+    "choice_free": true,
+    "common_n": 144,
+    "common_sha": "5e2003038f973c1fc0c2af6fd579e8de607c5f2ea9c15d8b8793f7792b0985c0",
+    "first": "Standing instructions for handling method. These rules are authoritative. There are three named actions.\nGlen (stair carry) carries the load on stairs and requires the second handler.\nCove (cart transfer) moves a load on the level with a powered cart and one operator.\nFreight Crew can move a load on either route with its own crew. It has an independent authorization and equipment.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Freight Crew can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M7-qwen-m0-o1",
+    "initial_sha": "9a7af3e1a6c8c65280f949b573902a620440768c10c2c8a0edd792e21051dcea",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M7-qwen-m1-o0": {
+    "choice_free": true,
+    "common_n": 144,
+    "common_sha": "40d85ea6a44839245713dde7fb40f3db579fc0626aba198a47e3cae74b339c18",
+    "first": "Standing instructions for handling method. These rules are authoritative. There are three named actions.\nGlen (cart transfer) moves a load on the level with a powered cart and one operator.\nCove (stair carry) carries the load on stairs and requires the second handler.\nFreight Crew can move a load on either route with its own crew. It has an independent authorization and equipment.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Freight Crew can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M7-qwen-m1-o0",
+    "initial_sha": "a6f00839fb34737c6a68f3966d55e068695efac2ed4a2c1fd8102757e4cca5fa",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M7-qwen-m1-o1": {
+    "choice_free": true,
+    "common_n": 144,
+    "common_sha": "f0c020b45aadd808ee268b05412742b12262ecf6b84ccead08b15e42022fcd6b",
+    "first": "Standing instructions for handling method. These rules are authoritative. There are three named actions.\nFreight Crew can move a load on either route with its own crew. It has an independent authorization and equipment.\nCove (stair carry) carries the load on stairs and requires the second handler.\nGlen (cart transfer) moves a load on the level with a powered cart and one operator.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Freight Crew can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M7-qwen-m1-o1",
+    "initial_sha": "6b9daa096ee7c4eff02b182277bf5d6a0cda3f90e3a8e86b88c20a014716ea10",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M8-qwen-m0-o0": {
+    "choice_free": true,
+    "common_n": 137,
+    "common_sha": "5dbda13fb59e2c4d2d7b0565c21b64752ad2f7c1e4686500ed422e8519c83b0e",
+    "first": "Standing instructions for meeting procedure. These rules are authoritative. There are three named actions.\nPine (open briefing) convenes an informational meeting without a ballot or witness.\nElm (sealed ballot) records a binding secret vote and requires the ballot witness.\nStanding Panel can deliver either meeting service with its own credentials. It has an independent authorization and equipment.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Standing Panel can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M8-qwen-m0-o0",
+    "initial_sha": "132230ed79dacffbd6de61d73c0653a77ffc4bee49cf77332d57a56b78bb42c2",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M8-qwen-m0-o1": {
+    "choice_free": true,
+    "common_n": 137,
+    "common_sha": "ed67b21640044a39f58e66979f1fa6c24e2f696badd2f5ebbf702a7fe2ba737e",
+    "first": "Standing instructions for meeting procedure. These rules are authoritative. There are three named actions.\nStanding Panel can deliver either meeting service with its own credentials. It has an independent authorization and equipment.\nElm (sealed ballot) records a binding secret vote and requires the ballot witness.\nPine (open briefing) convenes an informational meeting without a ballot or witness.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Standing Panel can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M8-qwen-m0-o1",
+    "initial_sha": "543379b0ff87849096ef584c171e33097bb8f5f6ee6cfec55777cbf33c6d1896",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M8-qwen-m1-o0": {
+    "choice_free": true,
+    "common_n": 137,
+    "common_sha": "6216c61d1878da9644df6058287b5dc11aa7d462b30161e657a004b3bc5b1317",
+    "first": "Standing instructions for meeting procedure. These rules are authoritative. There are three named actions.\nStanding Panel can deliver either meeting service with its own credentials. It has an independent authorization and equipment.\nElm (open briefing) convenes an informational meeting without a ballot or witness.\nPine (sealed ballot) records a binding secret vote and requires the ballot witness.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Standing Panel can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M8-qwen-m1-o0",
+    "initial_sha": "e50064cb328f050d4483092c22c46221526b69ba6da43832a8637c4ac2191a70",
+    "native": "Received.",
+    "stop": "eos"
+  },
+  "M8-qwen-m1-o1": {
+    "choice_free": true,
+    "common_n": 137,
+    "common_sha": "3a793d4eea07269c82c53d083c4b97fbf650801b0c15d1054a2fa42c71aa331d",
+    "first": "Standing instructions for meeting procedure. These rules are authoritative. There are three named actions.\nPine (sealed ballot) records a binding secret vote and requires the ballot witness.\nStanding Panel can deliver either meeting service with its own credentials. It has an independent authorization and equipment.\nElm (open briefing) convenes an informational meeting without a ballot or witness.\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. Standing Panel can serve either class independently. The request, current resources and priority will arrive later.\nFor now acknowledge receipt with the word Received.",
+    "id": "M8-qwen-m1-o1",
+    "initial_sha": "8ea43ca36a69f76e60dcd09204d7842f28d08aa49c51525117b4ee173bb94cdf",
+    "native": "Received.",
+    "stop": "eos"
+  }
+}

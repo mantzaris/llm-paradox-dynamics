@@ -8,6 +8,7 @@ smoke-gpu:
 	$(PYTHON) -m paradox_study --phase smoke --config $(CONFIG) --device cuda:0 --resume
 
 figures:
+	$(if $(wildcard results/first_decision/telemetry/completion-reduce.json),$(PYTHON) scripts/first_decision_ledger.py)
 	$(if $(wildcard results/detours/supplement-summary.json),$(PYTHON) scripts/detours_ledger.py)
 	$(if $(wildcard results/detours/text-audit-summary.json),$(PYTHON) scripts/detours_paper_evidence.py)
 	$(PYTHON) scripts/figures.py

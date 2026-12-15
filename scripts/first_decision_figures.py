@@ -121,7 +121,7 @@ def paired(name,case,title):
         put(f,x+.01,.392,excerpt(raw,56,5),9.8)
         put(f,x+.01,.199,"Action quality   "+d["score"]["quality"],9.6,INK,weight="bold")
         put(f,x,.112,"Ownership sibling   "+b["score"]["quality"],10,TEAL,weight="bold")
-    put(f,.046,.042,"Exact text from the original records; an ellipsis marks a shortened excerpt. Complete replies are in the casebook.",8.7,MUTE)
+    put(f,.046,.042,"An ellipsis marks a shortened excerpt. Complete replies are in the casebook.",8.7,MUTE)
     finish(f,name);return ["casebook-heldout.json.gz","analysis-heldout.json"]
 CAT_TITLES={c["id"]:c["title"] for c in json.loads((ROOT/"configs/first_decision/scenarios.json").read_bytes())}
 def selfnotes(z):
@@ -136,6 +136,28 @@ def selfnotes(z):
     put(f,.05,.21,"¹ Ownership alone is insufficient. Eligibility also requires endorsement of the wrong link and a choice-free history.",9.2,MUTE)
     put(f,.05,.10,"Intact, corrected and neutralized continuations are counted separately in the manuscript.",9.2,MUTE)
     finish(f,"self-written");return ["analysis-heldout.json"]
+def completion():
+    primary=read("analysis-heldout.json")["planted"];full=read("completion-summary.json")
+    fig=sheet("Completing every assigned decision","Receipt handling is shared by all four histories within a block. The standing rules, reveal and decoding seed remain fixed.",5.65)
+    put(fig,.046,.776,"Pre-reveal histories",11.5,TEAL,weight="bold")
+    for i,(label,n) in enumerate((("Originally accepted",full["groups"]["initially-accepted"]["arms"]["wrong"]["n"]),
+            ("Longer native receipt reused",full["groups"]["recovered-original"]["arms"]["wrong"]["n"]),
+            ("Standard receipt supplied",full["groups"]["recovered-standardized"]["arms"]["wrong"]["n"]))):
+        y=.683-.11*i;put(fig,.05,y,label,10.2);put(fig,.365,y,str(n),11,INK,weight="bold")
+    put(fig,.508,.776,"Wrong minus neutral",11.5,TEAL,weight="bold")
+    for i,(label,r) in enumerate((("Registered, all assigned",primary["groups"]["all"]["contrasts"]["wrong-neutral"]),
+                                   ("Completed, all assigned",full["groups"]["all"]["contrasts"]["wrong-neutral"]),
+                                   ("Completed, sensitive reveals",full["groups"]["sensitive"]["contrasts"]["wrong-neutral"]))):
+        y=.683-.11*i;put(fig,.508,y,label,10.0);put(fig,.813,y,f"{100*r['estimate']:+.1f} pp",11,RUST,weight="bold")
+    rule(fig,.044,.346,.913)
+    put(fig,.047,.293,"Completed first actions",9.5,MUTE,weight="bold")
+    for j,a in enumerate(ORDER):
+        v=full["groups"]["all"]["arms"][a];x=.049+j*.234
+        put(fig,x,.231,LABEL[a],10,C[a],weight="bold")
+        bad=v["actions"]["feasible-worse"]+v["actions"]["infeasible"]
+        put(fig,x,.167,f"{bad}/{v['n']} bad",12,INK,weight="bold")
+    put(fig,.048,.063,"A positive difference means a higher rate of worse-feasible or infeasible first actions.",9,MUTE)
+    finish(fig,"complete-assignments");return ["analysis-heldout.json","completion-summary.json"]
 def main():
     paths={"delayed-reveal":timeline(),"pilot":pilot()}
     if (D/"analysis-heldout.json").exists():
@@ -144,6 +166,21 @@ def main():
         for group,options,title in (("planted-change",["planted-harm","planted-changed-action"],"A first action that changed"),("planted-stable",["planted-stable-owner-changed","planted-stable-best","planted-stable-bad"],"A first action that stayed stable"),("self-change",["self-harm","self-changed-action"],"A changed decision after a self-written note"),("self-stable",["self-stable-owner-changed","self-stable-best","self-stable-bad"],"A stable decision after a self-written note")):
             k=next((t for t in options if t in cases),None)
             if k:paths[group]=paired(group,cases[k],title)
+        if (D/"alias-casebook.json.gz").exists():
+            extras=read("alias-casebook.json.gz")
+            for group,order,title in (("alias-change",("harm","changed-action"),"A changed first action after an alias-based error"),
+                                      ("alias-stable",("stable-owner-changed","stable-best","stable-bad"),"A stable first action after an alias-based error")):
+                k=next((key for key in order if key in extras),None)
+                if k:
+                    paired(group,extras[k],title);paths[group]=["alias-casebook.json.gz","alias-summary.json"]
+        if (D/"completion-summary.json").exists():
+            paths["complete-assignments"]=completion()
+            cc=read("completion-casebook.json.gz")
+            for name,keys,title in (("completed-change",("harm","changed-action"),"A changed first action in the complete comparison"),("completed-stable",("stable-owner-changed","stable-best","stable-bad"),"A stable first action in the complete comparison")):
+                primary_name="planted-"+("change" if name.endswith("change") else "stable")
+                k=next((v for v in keys if v in cc),None)
+                if k and primary_name not in paths:
+                    paired(name,cc[k],title);paths[name]=["completion-casebook.json.gz","completion-summary.json"]
     lineage=[]
     for name,files in paths.items():
         deps=[D/n for n in files]+[ROOT/"scripts/first_decision_figures.py",ROOT/"configs/first_decision/scenarios.json",ROOT/"scripts/prerequisite_figures.py"]
