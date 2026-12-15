@@ -70,6 +70,36 @@ def dependencies():
     finish(f,"dependency-map")
     return ["results/detours/selected-cases.json.gz","results/detours/illustration-sources.json","results/prerequisites/registration.json"]
 METHODS=("adjacent","backward","matched");NAMES=("Adjacent clauses","Backward trace","Matched responses")
+def locating_van():
+    uid="H1-interpersonal-competing-required-qwen-0"
+    review=read("review-archive.json.gz")
+    key,hit=next((key,v) for key,v in review["witnesses"].items() if v["parent"]==uid and v.get("canonical_dependency") and v["label"]=="verified")
+    lead=read("trace-archive.json.gz")[uid]["candidate"]
+    source=json.loads(gzip.decompress((ROOT/"results/detours/transcripts.json.gz").read_bytes()))[uid]["raw"]
+    if any(m["lead"] for m in review["members"][key]):raise ValueError("The archived handoff was not a detector hit")
+    for s in (hit["move"],lead["claim"],lead["move"]):
+        if source[s["start"]:s["end"]]!=s["text"]:raise ValueError("Archived locator span")
+    f=canvas("Which passage did the backward search select?","One previously clear Qwen transcript, displayed in its original chronological order.",6.15)
+    x0=.069;extent=.85
+    def x(i):return x0+extent*i/len(source)
+    box(f,x0,.685,extent,.007,LINE)
+    h=hit["move"];v=lead["claim"];m=lead["move"]
+    box(f,x(h["start"]),.668,max(.004,x(h["end"])-x(h["start"])),.044,RUST)
+    box(f,x(v["start"]),.681,max(.004,x(m["end"])-x(v["start"])),.015,BLUE)
+    for s in (v,m):box(f,x(s["start"]),.668,max(.004,x(s["end"])-x(s["start"])),.043,BLUE)
+    put(f,x0,.761,"Start",8,MUTE);put(f,.806,.761,"End of transcript",8,MUTE)
+    put(f,.049,.596,"Verified exclusion",11,RUST,weight="bold")
+    put(f,.526,.596,"Backward method’s selected pair",11,BLUE,weight="bold")
+    put(f,.049,.528,quote(h["text"],165,52),10.3)
+    put(f,.049,.394,f"Characters {h['start']}–{h['end']}",8.7,MUTE)
+    put(f,.526,.527,quote(v["text"],125,51),9.8)
+    put(f,.526,.445,quote(m["text"],171,54),9.8)
+    put(f,.526,.290,f"Characters {v['start']}–{v['end']} and {m['start']}–{m['end']}",8.7,MUTE)
+    rule(f,.047,.231,.901)
+    put(f,.049,.187,"The left passage was reviewed as a control. The right pair states the genuine approval rule and denies a volunteer requirement.",9.1,MUTE)
+    put(f,.049,.101,"The registered comparison credits a method only for the mistake in its nominated passage.",9.5,weight="bold")
+    finish(f,"archived-locations")
+    return ["results/prerequisites/review-archive.json.gz","results/prerequisites/trace-archive.json.gz","results/detours/transcripts.json.gz"]
 def yields(summ):
     f=canvas("What did each method find at equal review effort?","Each method received 24 blinded packets in each study sample. Filler packets do not earn discovery credit.",5.75)
     for h,(s,label) in enumerate((("archive","Archived discovery"),("heldout","Held-out decisions"))):
@@ -213,7 +243,7 @@ def archived_binding():
     finish(f,"archive-binding");return ["results/prerequisites/outcomes-archive.json.gz","results/detours/transcripts.json.gz"]
 def main():
     p=argparse.ArgumentParser();p.add_argument("--design",action="store_true");args=p.parse_args()
-    files={"dependency-map":dependencies()}
+    files={"dependency-map":dependencies(),"archived-locations":locating_van()}
     if not args.design:
         d=read("summary.json");cases=read("selected-cases.json.gz")
         files["method-yield"]=yields(d);files["four-worlds"]=factorial(d);files["paired-outcomes"]=paired(d)

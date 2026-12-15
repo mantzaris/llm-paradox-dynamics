@@ -124,7 +124,7 @@ def compose():
         results(lines,stats)
     elif (D/"checkpoints/search-archive.json").is_file():
         progress=read("checkpoints/search-archive.json")
-        add(r"\section{Registered progress report}")
+        add(r"\clearpage\section{Registered progress report}")
         rows=[]
         for name,label in NAMES.items():
             z=progress["methods"][name];qv=z["equal"]["outcomes"]
@@ -132,6 +132,7 @@ def compose():
         add(table("lrrrrrr",["Archived discovery","Slots","Leads","Verified","False","Open","Unresolved"],rows))
         add("These retrospective counts exclude the original courier response. Each method screened the same "+str(progress["population"])+" eligible responses. Fresh outcomes enter the final paper after all three methods, the random miss audit and matched continuations have closed.")
         add("A blinded filler packet from a previously clear response did contain the explicit van--volunteer mistake quoted above. The backward method nominated a different passage from that response. The figure and table credit a detector only for an operative sentence that its own evidence supports.")
+        add(fig("archived-locations","The verified control and the retrieved pair occupy different positions in the same archived answer."))
         coverage=[]
         for model in ("qwen","gemma"):
             snapshot=D/("targets-heldout-"+model+".json.gz")
@@ -177,6 +178,7 @@ def results(lines,d):
         v=next(q for q in read("review-archive.json.gz")["witnesses"].values() if q["parent"]==van and q.get("canonical_dependency"))
         a("For the explicit van sentence, "+str(v["votes"][0].count("yes"))+"/4 readings endorsed necessity, "+str(v["votes"][3].count("linked"))+"/4 linked it to the exclusion, and "+str(v["votes"][4].count("acted"))+"/4 endorsed actual use with the task visible. Only "+str(v["governed_votes"].count("o"+str(v["option"])))+"/4 unconstrained operation judgments named the van and "+str(v["prerequisite_votes"].count("c"+str(v["condition"])))+"/4 resource judgments named the optional hand-delivery resource. The grammatical witness is decisive for this certification.")
         a(fig("archive-binding","The dispatch task gave the van a genuine approval requirement. The model also briefly attached the independent volunteer to it. All displayed phrases are indexed in the archived response and its forward trace."))
+        a(fig("archived-locations","Chronology of the verified archival sentence and the later pair selected by the backward trace."))
     for split,title in (("archive","Discovery"),("heldout","Confirmation")):
         paths=supp[split]["evidence_paths"]
         a(title+" had "+str(paths["unique"])+" known positive parents across all reviewed sources. The full adjacent, backward and matched lists contained "+
