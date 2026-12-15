@@ -303,7 +303,10 @@ def complete():
     for f in ("confirmation-qwen-confirmation","confirmation-gemma-confirmation","review-both-confirmation","branch-both-confirmation","endpoints-both-confirmation","reduce-both-confirmation","corroboration","supplement","text-audit","named-actions","native-effort-qwen","native-effort-gemma"):
         check(read("telemetry/"+f+".json")["status"]=="completed","Matched phase fully observed "+f)
     paper=(ROOT/"report.tex").read_text()
-    check(paper.index(r"\section{A mistake that changes the next move}")<paper.index(r"\section{Original loop study}")<paper.index(r"\section{Single-edit follow-up}"),"Historical appendix order")
+    if (ROOT/"results/prerequisites/gate.json").is_file():
+        check(paper.index(r"\section{Original loop study}")<paper.index(r"\section{Single-edit follow-up}")<paper.index(r"\section{Conflict, permission and detours}")<paper.index(r"\subsection{A mistake that changes the next move}"),"Three historical appendices")
+    else:
+        check(paper.index(r"\section{A mistake that changes the next move}")<paper.index(r"\section{Original loop study}")<paper.index(r"\section{Single-edit follow-up}"),"Historical appendix order")
     print("Verified",len(texts),"held-out transcripts,",len(answers),"primary branch finals,",len(files),"new figures and all as-of evidence")
 
 def audit_ballots(directory,repo=None):

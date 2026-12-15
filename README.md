@@ -1,10 +1,32 @@
-# When a model solves the wrong problem
+# Which option needs the volunteer?
+
+The paper opens with a study of misplaced prerequisites. A model can describe a resource as necessary for the wrong option, then still recommend a feasible action. We score the explanation and the first action separately. The experiment compares the earlier adjacent-clause detector, a backward trace from an operative consequence, and an explicit feasibility change between matched answers. The analysis uses the original 288 detour responses for discovery and reserves the original courier case for development. Eight new mechanisms cross the requirement, resource availability, and which option the coordinator should prefer.
+
+The registration contains the exact 64 held-out prompts, model revisions, per-draw seeds, seven-question verifier, and budgets. The evidence directory retains every emitted lead, all three equal-effort rosters, disagreements, random miss audits and complete selected pairs. Every verified episode has a recorded replay or an explicit reason it could not be edited. Appendix A preserves the original loop study, Appendix B the single-edit follow-up and Appendix C the original detour study. [Combined paper](report.pdf) · [Registration and results](results/prerequisites/) · [Figures](figures/prerequisites/)
+
+## Reproduce the prerequisite study
+
+Use the one-device CUDA environment described below. Set `STUDY_DATA_ROOT` to a fresh directory outside the repository and `STUDY_SCRATCH_ROOT` to external scratch. `PREREQUISITE_OLD_ARCHIVE` points to the original detour study's native archive, including its target tokens and original reviewer packets. Set `PYTHONPATH=src`, `CUDA_VISIBLE_DEVICES=0`, `HF_HOME` and `STUDY_SOURCE_COMMIT`. Keep the published registration, gate receipt and discovery proof files together. The held-out runner checks their digests before each phase.
+
+```bash
+python scripts/prerequisite_run.py generate heldout --model qwen
+python scripts/prerequisite_run.py generate heldout --model gemma
+for phase in baseline extract trace verify audit outcomes fork; do
+  python scripts/prerequisite_run.py "$phase" heldout
+done
+python scripts/prerequisite_run.py reduce all
+python scripts/prerequisite_supplement.py
+```
+
+The final two commands also require the archive and courier-pilot outputs. The pilot uses the same generation entry point with `pilot`. The archive begins at `baseline archive` and reuses the three-study release's native records. Run `extract`, `trace`, `verify`, `audit`, `outcomes` and `fork` on those splits. `calibrate fixtures` reconstructs the automated positive and negative controls. For a new registration, complete discovery and calibration in an independent run, publish `freeze all`'s file, and bind its commit and SHA-256 before generating any held-out answer. `python scripts/prerequisite_verify.py --git .` verifies the released registration and older Git objects. Supplying `--archive DIR --prior DIR` also checks every new raw shard, blinded ballot projection and native replay history.
+
+## Earlier study of reasoning detours
 
 The detour study asks whether keeping a mistaken reasoning passage affects a later feasible decision. Six decision mechanisms cross logical, interpersonal and mixed recommendations with compatible controls and permission twins. The experiment compares intact passages, token-matched neutral replacements and equally budgeted fresh work on one GPU.
 
 Of 288 held-out responses, the registered scorer nominated four detours, with 254 clear and 30 unresolved. One Qwen courier decision survived the scope check. The model discounted an available courier because a volunteer might be absent, reopened the option, and later invoked the same concern. Across the four nominations, two paired draws per passage yielded 6/8 valid intact finals, 7/8 with neutral text and 6/8 with fresh work under the registered scorer. A later audit of explicit first actions found 8/8 feasible under each treatment. All six courier continuations explicitly chose the approved van before the answer cap. The experiment identified no harmful or helpful matched draw under its registered criteria.
 
-The root paper opens with the detour study. Appendix A contains the original loop study and Appendix B the single-edit follow-up. Their frozen data and figures are checked against commit `991be677b68f96d577a5ae934a1cc1e3c7144c0a`. The release includes all 288 target texts, all 96 matched continuations, exact evidence cuts, conflicting review votes, the post hoc text audit, and source records for each plotted case. [Paper](report.pdf) · [Evidence and registration](results/detours/) · [Figures](figures/detours/)
+The prior release checked its two predecessor studies against commit `991be677b68f96d577a5ae934a1cc1e3c7144c0a`. It includes all 288 target texts, all 96 matched continuations, exact evidence cuts, conflicting review votes, the post hoc text audit, and source records for each plotted case. [Evidence and registration](results/detours/) · [Figures](figures/detours/)
 
 ## Build the paper from the released evidence
 

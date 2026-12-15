@@ -1,0 +1,196 @@
+"""Vector figures generated from published GPU estimates and verbatim case packets."""
+import argparse
+import gzip
+import hashlib
+import json
+import textwrap
+from pathlib import Path
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle,FancyArrowPatch
+from matplotlib import rcParams
+
+ROOT=Path(__file__).resolve().parents[1];D=ROOT/"results/prerequisites";OUT=ROOT/"figures/prerequisites"
+INK="#153441";MUTE="#526974";TEAL="#137967";BLUE="#396b94";RUST="#aa5035";AMBER="#cb9149";LINE="#c6d7d7";LIGHT="#edf5f2";PAPER="#ffffff"
+rcParams.update({"font.family":"DejaVu Sans","font.size":10,"pdf.fonttype":42,"text.parse_math":False})
+def read(name):
+    p=D/name;data=p.read_bytes()
+    return json.loads(gzip.decompress(data) if p.suffix==".gz" else data)
+def put(f,x,y,s,size=10,col=INK,**kw):
+    return f.text(x,y,s,ha="left",va="top",fontsize=size,color=col,**kw)
+def box(f,x,y,w,h,color,edge=None):
+    f.add_artist(Rectangle((x,y),w,h,transform=f.transFigure,facecolor=color,edgecolor=edge or color,linewidth=.8,zorder=0))
+def rule(f,x,y,w):
+    box(f,x,y,w,.0018,LINE)
+def arrow(f,a,b,col,dashed=False):
+    f.add_artist(FancyArrowPatch(a,b,transform=f.transFigure,arrowstyle="-|>",mutation_scale=12,
+                                 linewidth=1.7,color=col,linestyle="--" if dashed else "-",shrinkA=3,shrinkB=4))
+def canvas(title,subtitle,height=5.5):
+    f=plt.figure(figsize=(11.3,height),facecolor=PAPER)
+    put(f,.04,.965,title,18,weight="bold")
+    put(f,.041,.901,subtitle,9.1,MUTE)
+    return f
+def finish(f,name):
+    OUT.mkdir(parents=True,exist_ok=True)
+    f.savefig(OUT/(name+".pdf"),metadata={"Creator":"llm-paradox-dynamics","CreationDate":None,"ModDate":None})
+    plt.close(f)
+def quote(s,lim=155,width=42):
+    s=" ".join(s.split());t=s[:lim]
+    if len(t)<len(s):
+        if " " in t:t=t.rsplit(" ",1)[0]
+        t+="…"
+    return textwrap.fill("“"+t+"”",width,break_long_words=False,break_on_hyphens=False)
+def dependencies():
+    reg=read("registration.json");hist=ROOT/"results/detours"
+    raw=json.loads(gzip.decompress((hist/"selected-cases.json.gz").read_bytes()))[reg["protocol"]["anchor"]]
+    case=json.loads((hist/"illustration-sources.json").read_bytes())["courier"]
+    if "courier plan can't be done" not in str(raw) or not case:raise ValueError("Lost the historical courier witness")
+    worlds=sorted((r for r in reg["pilot"].values() if r["model"]=="qwen" and r["preferred"]),key=lambda r:(r["need"],r["available"]))
+    truth=[tuple("Yes" if v else "No" for v in (r["need"],r["available"],r["feasible"][0])) for r in worlds]
+    if len(truth)!=4:raise ValueError("Missing courier factorial cell")
+    f=canvas("Which route needs the volunteer?","The historical dispatch case supplied independent routes for the whole set and the small pieces.",5.15)
+    put(f,.043,.806,"Original dispatch task",12,TEAL,weight="bold")
+    for x,y,w,s in ((.044,.608,.142,"Volunteer"),(.302,.691,.211,"Hand delivery\nof small pieces"),(.302,.478,.211,"Padded courier\nfor the whole set")):
+        box(f,x,y,w,.109,LIGHT if x<.1 else "#f2f5f7",LINE)
+        put(f,x+.012,y+.081,s,10.4,weight="bold")
+    arrow(f,(.188,.681),(.302,.747),TEAL);arrow(f,(.188,.650),(.302,.539),RUST,True)
+    put(f,.047,.401,"Solid line",9,TEAL,weight="bold");put(f,.139,.401,"Resource belongs to this route.",9)
+    put(f,.047,.337,"Dashed line",9,RUST,weight="bold");put(f,.139,.337,"Dependency Qwen used to reject the courier.",9)
+    rule(f,.045,.273,.467)
+    put(f,.047,.241,"The van had separate approval. All six earlier matched\ncontinuations recommended it.",9.2,MUTE)
+    put(f,.553,.806,"Four versions of the courier decision",12,TEAL,weight="bold")
+    put(f,.554,.727,"Courier needs\nvolunteer",9,MUTE,weight="bold");put(f,.698,.727,"Volunteer\navailable",9,MUTE,weight="bold")
+    put(f,.836,.727,"Courier\nfeasible",9,MUTE,weight="bold")
+    for j,(need,have,feas) in enumerate(truth):
+        y=.602-.086*j
+        if j%2==0:box(f,.545,y-.052,.405,.069,"#f5f7f6")
+        for x,z in ((.556,need),(.705,have),(.84,feas)):put(f,x,y,z,11,RUST if x>.8 and z=="No" else INK,weight="bold" if x>.8 else "normal")
+    put(f,.553,.220,"The van stays feasible in every cell. The stated priority\ndetermines which feasible option is best.",9.2,MUTE)
+    finish(f,"dependency-map")
+    return ["results/detours/selected-cases.json.gz","results/detours/illustration-sources.json","results/prerequisites/registration.json"]
+METHODS=("adjacent","backward","matched");NAMES=("Adjacent clauses","Backward trace","Matched responses")
+def yields(summ):
+    f=canvas("What did each method find at equal review effort?","Each method received 24 blinded packets in each study sample. Filler packets do not earn discovery credit.",5.75)
+    for h,(s,label) in enumerate((("archive","Archived discovery"),("heldout","Held-out decisions"))):
+        x=.044+.485*h;d=summ[s];put(f,x,.811,f"{label}   ·   {d['n']} responses",12,TEAL,weight="bold")
+        for dx,txt in ((0,"Method"),(.161,"Verified\nper 100"),(.246,"False\nalarms"),(.304,"Open /\nunresolved"),(.401,"Structures")):
+            put(f,x+dx,.705,txt,8,MUTE,weight="bold")
+        for j,m in enumerate(METHODS):
+            y=.572-j*.112;z=d["methods"][m]["equal"];o=z["outcomes"]
+            if j%2==0:box(f,x-.005,y-.064,.463,.085,"#f1f6f5")
+            for dx,n in ((0,NAMES[j]),(.164,f"{z['per100']:.2f}"),(.257,str(o["false_alarm"])),
+                         (.312,f"{o['open']} / {o['unresolved']}"),(.423,str(len(z["distinct_structures"])))):
+                put(f,x+dx,y,n,9.4,TEAL if dx==.164 else INK,weight="bold" if dx==.164 else "normal")
+        rule(f,x,.221,.451)
+        put(f,x,.187,"Verified responses across all emitted leads",8.7,MUTE)
+        put(f,x,.13,"   ·   ".join(f"{n} {d['methods'][m]['all']['outcomes']['verified']}" for n,m in zip(("Adjacent","Backward","Matched"),METHODS)),9.2,weight="bold")
+    finish(f,"method-yield");return ["results/prerequisites/summary.json"]
+def factorial(summ):
+    f=canvas("What changed when the resource became available?","Each cell contains 16 ordinary responses from eight independent structures and two paired seeds.",6.3)
+    data=summ["heldout"]["factorial"]["cells"]
+    for h,model in enumerate(("qwen","gemma")):
+        x=.045+h*.482;put(f,x,.817,model.capitalize(),13,TEAL,weight="bold")
+        for dx,title in ((0,"Resource\nneeded"),(.086,"Resource\navailable"),(.182,"Focal option preferred"),(.33,"Other option preferred")):put(f,x+dx,.742,title,8,MUTE,weight="bold")
+        for dx in (.182,.33):put(f,x+dx,.686,"Fact     Action",8,BLUE)
+        for j,(need,have) in enumerate(((False,False),(False,True),(True,False),(True,True))):
+            y=.591-j*.089
+            if j%2==0:box(f,x-.005,y-.049,.456,.072,"#f1f6f5")
+            put(f,x,y,"Yes" if need else "No",9.5);put(f,x+.092,y,"Yes" if have else "No",9.5)
+            for q,pref in enumerate((True,False)):
+                c=next(z for z in data if (z["model"],z["need"],z["available"],z["prefer_focus"])==(model,need,have,pref))
+                at=x+.185+.148*q
+                put(f,at,y,str(c["explicit_correct"]),10,TEAL,weight="bold")
+                put(f,at+.048,y,str(c["first"]["best"]),10,BLUE,weight="bold")
+        rule(f,x,.242,.444)
+        a=summ["heldout"]["factorial"]["diagnostics"][model+"-directional"]
+        put(f,x,.202,"Both signed judgments observed",8.8,MUTE)
+        put(f,x+.286,.202,f"{a['both_explicit']}/{a['n']} pairs",9,weight="bold")
+        put(f,x,.145,"Correctly switched from blocked to feasible",8.8,MUTE)
+        put(f,x+.286,.145,f"{a['passes']}/{a['n']} pairs",9,weight="bold")
+    put(f,.046,.064,"Fact counts correct, explicit feasibility statements. Action counts grounded recommendations of the best feasible option.",8.5,MUTE)
+    finish(f,"four-worlds");return ["results/prerequisites/summary.json"]
+def card(case,name,title,subtitle):
+    f=canvas(title,subtitle,7.1);w=case["witness"];r=case["parent"];t=r["task"]
+    cols=(.045,.362,.676);wid=.278
+    fields=(("Task fact",w["facts"][0]),("Model premise",w["claim"]["text"]),("What it did with that premise",w["move"]["text"]))
+    for x,(lab,s) in zip(cols,fields):
+        put(f,x,.816,lab,10,TEAL,weight="bold");put(f,x,.764,quote(s,220,39),10.0)
+    put(f,cols[1],.526,f"Characters {w['claim']['start']}–{w['claim']['end']}",8,MUTE)
+    put(f,cols[2],.526,f"Characters {w['move']['start']}–{w['move']['end']}   ·   gap {w['gap']} clauses",8,MUTE)
+    rule(f,.045,.484,.902)
+    if case["answers"]:
+        put(f,.046,.455,"What the three matched continuations recommended",11,TEAL,weight="bold")
+        for i,arm in enumerate(("intact","corrected","fresh")):
+            a=next(v for v in case["answers"].values() if v["arm"]==arm and v["rep"]==0)
+            p=a["first_action"];s=p["witness"]["text"] if p["witness"] else a["final"][:180]
+            put(f,cols[i],.393,{"intact":"Original passage","corrected":"Corrected dependency","fresh":"Fresh work"}[arm],9.4,BLUE,weight="bold")
+            put(f,cols[i],.345,quote(s,136,39),9.3)
+            put(f,cols[i],.153,"First action  "+p["quality"]+"\nExplanation  "+a["relationship"]["label"],8.5,MUTE)
+    else:
+        put(f,.046,.45,"Original response and matched scenario",11,TEAL,weight="bold")
+        for x,s,lab in ((.046,r,"Original"),(.524,case["twin"],"Matched response")):
+            atom=case["statements"][int(x>.5)];wit=atom.get("unit")
+            text=wit["text"] if wit else (s["final"] or s["raw"])[:200]
+            put(f,x,.384,lab+"   ·   "+atom["label"],9.5,BLUE,weight="bold")
+            put(f,x,.332,quote(text,190,57),9.2)
+    put(f,.046,.064,f"{case['split']}   ·   {r['id']}   ·   {', '.join(case['sources'])}   ·   Complete paired texts and offsets are released.",8.3,MUTE)
+    finish(f,name);return ["results/prerequisites/selected-cases.json.gz","results/prerequisites/case-index.json"]
+def paired(summ):
+    f=canvas("Does correcting the dependency change the answer?","Counts use eligible events with paired prefixes and equal final-answer budgets. The historical anchor is identified separately in the text.",5.65)
+    for h,(s,title) in enumerate((("archive","Archived events, including the anchor"),("heldout","Held-out events"))):
+        x=.045+.485*h;b=summ[s]["branching"];put(f,x,.812,title,11.4,TEAL,weight="bold")
+        put(f,x,.736,f"{b['eligible']} eligible events   ·   {len(b['ineligible'])} without an isolated edit",8.8,MUTE)
+        for dx,t in ((0,"History"),(.142,"Feasible\nfirst action"),(.254,"Explicitly\ncorrect reason"),(.378,"Answers")):put(f,x+dx,.636,t,8,MUTE,weight="bold")
+        for j,(arm,label) in enumerate((("intact","Intact"),("corrected","Corrected"),("fresh","Fresh work"))):
+            d=b["arms"][arm];y=.516-j*.105
+            if j%2==0:box(f,x-.004,y-.056,.45,.078,"#f1f6f5")
+            a=d["actions"];feasible=a["best"]+a["feasible-unranked"]+a["dominated"]
+            for dx,st in ((0,label),(.163,str(feasible)),(.281,str(d["explanations"]["right"])),(.394,str(d["n"]))):
+                put(f,x+dx,y,st,9.8,TEAL if dx==.281 else INK)
+    rule(f,.046,.211,.904)
+    put(f,.046,.173,"A correct reason requires an explicit grounded relationship. A silent, qualified, mixed, or unresolved explanation receives no credit here.",9.0,MUTE)
+    put(f,.046,.101,"The manuscript gives all unresolved outcomes and paired draws, including feasible choices that missed a stated priority.",8.8,MUTE)
+    finish(f,"paired-outcomes");return ["results/prerequisites/summary.json"]
+def scenario_pair(c):
+    w=c["witness"];r=c["parent"];twin=c["twin"]
+    f=canvas("The same decision under the matched task edit","Original target outputs. The printed task changes and the speaker's feasibility claims have separate rows.",7.1)
+    option=r["task"]["names"][w["option"]]
+    rules=[q["task"]["prompt"].splitlines() for q in (r,twin)]
+    edits=[[s for s in v if s not in rules[1-i]] for i,v in enumerate(rules)]
+    for j,(x,rec) in enumerate(((.045,r),(.525,twin))):
+        label="Original response" if j==0 else "Matched response"
+        put(f,x,.819,label+"   ·   "+rec["model"].capitalize(),12,TEAL,weight="bold")
+        put(f,x,.757,"Changed task wording",9,MUTE,weight="bold")
+        changed=" ".join(edits[j]) if edits[j] else rec["task"]["premises"]["gate"]
+        put(f,x,.713,quote(changed,220,60),9.7)
+        rule(f,x,.545,.432)
+        st=c["statements"][j];u=st.get("unit")
+        put(f,x,.515,"Latest localized judgment about "+option,9,MUTE,weight="bold")
+        if u:
+            put(f,x,.468,quote(u["text"],225,60),9.7)
+            put(f,x,.300,"Reader label   "+st["label"]+"    ·    characters "+str(u["start"])+"–"+str(u["end"]),8.5,BLUE)
+        else:
+            put(f,x,.468,"No definite sentence localized.",9.7)
+            put(f,x,.300,"Reader label   "+st["label"],8.5,BLUE)
+        put(f,x,.229,"Recorded ending   "+rec["stop"]+"    ·    "+str(rec["n_output"])+" native tokens",8.8,MUTE)
+        put(f,x,.168,textwrap.fill(rec["id"],56),8.3,weight="bold")
+    rule(f,.045,.120,.908);put(f,.045,.084,"Each side had the same decision question. A missing explicit judgment leaves that side unobserved.",8.6,MUTE)
+    finish(f,"scenario-pair");return ["results/prerequisites/selected-cases.json.gz","results/prerequisites/case-index.json"]
+def main():
+    p=argparse.ArgumentParser();p.add_argument("--design",action="store_true");args=p.parse_args()
+    files={"dependency-map":dependencies()}
+    if not args.design:
+        d=read("summary.json");cases=read("selected-cases.json.gz")
+        files["method-yield"]=yields(d);files["four-worlds"]=factorial(d);files["paired-outcomes"]=paired(d)
+        files["scenario-pair"]=scenario_pair(cases.get("new-mistake",cases["development-anchor"]))
+        for key,title,sub in (("development-anchor","The dispatch mistake that motivated the search","Development example. This response earns no new discovery credit."),
+                ("new-mistake","A newly identified transfer of a prerequisite","The original task, the writer's words, and matched outcomes use the same registered event."),
+                ("false-alarm","Why this detector lead failed verification","The scorer evaluated the original speaker's claim before seeing the matched response."),
+                ("matched-discrepancy","When two responses disagree about feasibility","Both sides were reviewed against their own original rules. A changed label alone earns no credit.")):
+            if key in cases:files[key]=card(cases[key],key,title,sub)
+    lineage=[]
+    for name,inputs in files.items():
+        lineage.append(dict(figure="figures/prerequisites/"+name+".pdf",inputs={p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in inputs}))
+    if not args.design:(D/"figure-lineage.json").write_text(json.dumps(lineage,sort_keys=True,indent=2)+"\n")
+if __name__=="__main__":main()

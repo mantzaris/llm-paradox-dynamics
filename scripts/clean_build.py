@@ -40,6 +40,10 @@ def main():
                        "text-audit-plan.json","text-audit-summary.json","text-audit.json.gz","text-example.json.gz","text-audit-index.json.gz","illustration-sources.json",
                        "named-action-plan.json","named-action-summary.json","named-action-evidence.json.gz","named-action-index.json.gz"))
         required.update(row["figure"] for row in json.loads((ROOT/"results/detours/figure-lineage.json").read_bytes()))
+    prerequisites="results/prerequisites/summary.json" in tracked
+    if prerequisites:
+        required.update("results/prerequisites/"+n for n in ("preservation.json","registration.json","gate.json","summary.json","supplement.json","figure-lineage.json","archive-index.json.gz","selected-cases.json.gz","case-index.json","calibration-canonical.json.gz","replay-heldout.json.gz","outcomes-heldout.json.gz","audit-heldout.json.gz"))
+        required.update(row["figure"] for row in json.loads((ROOT/"results/prerequisites/figure-lineage.json").read_bytes()))
     if required-tracked:raise ValueError(f"Missing required tracked artifacts {sorted(required-tracked)}")
     important=sorted(p for p in tracked if p in required or p.startswith(("src/","scripts/","tests/","configs/","prompts/","figures/","results/")))
     ignored=subprocess.run(["git","check-ignore","--no-index","-z","--stdin"],cwd=ROOT,
@@ -87,6 +91,7 @@ def main():
         with tarfile.open(fileobj=io.BytesIO(data)) as t:t.extractall(project,filter="data")
         paths=["report.tex","report.pdf","results/manifests/figure-lineage.json"]+sorted(str(p.relative_to(project)) for p in (project/"figures").rglob("*.pdf"))
         if detours:paths.extend(["results/revisit/figure-lineage.json","results/detours/figure-lineage.json","results/detours/phase-ledger.json","results/detours/illustration-sources.json"])
+        if prerequisites:paths.append("results/prerequisites/figure-lineage.json")
         shipped={k:(project/k).read_bytes() for k in paths}
         # Operate only on the extracted copy. Force regeneration from empty build caches.
         for k in paths:(project/k).unlink()

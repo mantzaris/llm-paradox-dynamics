@@ -13,12 +13,14 @@ figures:
 	$(PYTHON) scripts/figures.py
 	$(if $(wildcard results/revisit/summary.json),$(PYTHON) scripts/revisit_figures.py,$(if $(wildcard results/revisit/validation-initial.json),$(PYTHON) scripts/revisit_figures.py --validation))
 	$(if $(wildcard results/detours/summary.json),$(PYTHON) scripts/detours_figures.py,$(if $(wildcard results/detours/registration.json),$(PYTHON) scripts/detours_figures.py --calibration))
+	$(if $(wildcard results/prerequisites/summary.json),$(PYTHON) scripts/prerequisite_figures.py,$(if $(wildcard results/prerequisites/gate.json),$(PYTHON) scripts/prerequisite_figures.py --design))
 
 paper: figures
-	$(if $(wildcard results/detours/registration.json),$(PYTHON) scripts/detours_report.py,$(PYTHON) scripts/manuscript.py)
+	$(if $(wildcard results/prerequisites/gate.json),$(PYTHON) scripts/prerequisite_report.py,$(if $(wildcard results/detours/registration.json),$(PYTHON) scripts/detours_report.py,$(PYTHON) scripts/manuscript.py))
 	latexmk -pdf -interaction=nonstopmode -halt-on-error report.tex
 
 verify:
 	$(PYTHON) scripts/verify.py
 	$(if $(wildcard results/revisit/summary.json),$(PYTHON) scripts/revisit_verify.py)
 	$(if $(wildcard results/detours/registration.json),$(PYTHON) scripts/detours_verify.py)
+	$(if $(wildcard results/prerequisites/gate.json),$(PYTHON) scripts/prerequisite_verify.py)

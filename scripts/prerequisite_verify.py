@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import tarfile
 import fitz
 from prerequisite_preserve import verify as historical
 ROOT=Path(__file__).resolve().parents[1];DATA=ROOT/"results/prerequisites"
@@ -31,11 +32,16 @@ def registration(repo):
     if repo:
         frozen=subprocess.check_output(["git","show",g["commit"]+":results/prerequisites/registration.json"],cwd=repo)
         require(frozen==(DATA/"registration.json").read_bytes(),"Registration missing from published Git tree")
+        subprocess.run(["git","merge-base","--is-ancestor",m["starting_commit"],g["commit"]],cwd=repo,check=True)
+        subprocess.run(["git","merge-base","--is-ancestor",g["commit"],"HEAD"],cwd=repo,check=True)
     for p,h in {**m["source"],**m["original"]}.items():
         require(sha((ROOT/p).read_bytes())==h,"Frozen source differs "+p)
         if repo:require(sha(subprocess.check_output(["git","show",g["commit"]+":"+p],cwd=repo))==h,"Git gate source "+p)
     for p,h in m["development"].items():require(sha((DATA/p).read_bytes())==h,"Development evidence drift "+p)
     require(len(m["schedule"])==256 and len(m["tasks"])==64,"Fresh schedule size")
+    for filename in ("calibration","calibration-challenge","calibration-replication","calibration-referents","calibration-adjacent","calibration-canonical"):
+        result=field(filename+".json.gz")
+        require(result["passed"] and result["false_certifications"]==0,"Validation failed "+filename)
     for t in m["tasks"].values():
         require(t["feasible"]==[not t["need"] or t["available"],True],"Ground truth formula")
         require(t["best"]==int(not (t["preferred"] and t["feasible"][0])),"Best option")
@@ -68,9 +74,9 @@ def split_checks(s,m):
         exact(raw,v["claim"]);exact(raw,v["move"])
         require(v["claim"]["start"]<=v["move"]["start"] and v["through"]==v["move"]["end"] and sha(raw[:v["through"]].encode())==v["prefix_sha256"],"Independent chronological cutoff")
         if specs:require(all(z in specs[v["parent"]]["prompt"] for z in v["facts"]),"Unanchored task fact")
-        require(len(v["votes"])==5 and all(len(x)==4 for x in v["votes"]),"Incomplete blinded panel")
+        require(len(v["votes"])==5 and all(len(x)==4 for x in v["votes"]+[v["governed_votes"],v["prerequisite_votes"]]),"Incomplete blinded panel")
         if v["label"]=="verified":
-            require(v["use"]=="used" and v["truth"]=="scope" and v["lexical_scope"],"Unsubstantiated verified case")
+            require(v["use"]=="used" and v["truth"]=="scope" and v["lexical_scope"] and v["scope_proof"],"Unsubstantiated verified case")
             require((v["assignment"]=="needs" and v["required"] is False) or (v["assignment"]=="independent" and v["required"] is True),"Entailment direction")
     for p,x in ex.items():
         for a in x["atoms"]:exact(rr[p]["raw"],a["unit"])
@@ -95,20 +101,27 @@ def archive_checks(directory,orig,m,splits):
     files={str(p.relative_to(directory)) for p in directory.rglob("*") if p.is_file()}
     require(set(idx)==files,"External shard set differs")
     for n,h in idx.items():require(sha((directory/n).read_bytes())==h,"External checksum "+n)
+    sources=set()
     for r in m["schedule"]:
         v=read(directory/"targets"/(r["id"]+".json.gz"))
         require(v["seed"]==r["seed"] and v["task"]["prompt_sha256"]==r["prompt_sha256"] and v["cap"]==3072,"Native held-out generation")
+        sources.add(v["source_hash"])
     for s,(rr,rev,aud,rep) in splits.items():
         for k,v in {**rev["witnesses"],**aud["witnesses"]}.items():
             archive=[]
             for model in ("qwen","gemma"):
                 q=read(directory/("bindings2-blind-v1-"+s)/(k+"-"+model+".json.gz"))
                 require(q["reviewer"]==model and q["device"]=="cuda:0","Reviewer residency")
+                if s=="heldout":sources.add(q["source_hash"])
                 for pair in q["ballots"]:
                     if all("order" in b for b in pair):require(pair[0]["order"]==pair[1]["order"][::-1],"Counterbalance")
                 archive.append(q)
             for i,votes in enumerate(v["votes"]):
                 require(votes==[b["choice"] for q in archive for b in q["ballots"][i]],"Compact vote differs from blinded shard")
+            extra=[read(directory/("referents-v4-blind-v1-"+s)/(k+"-"+model+".json.gz")) for model in ("qwen","gemma")]
+            if s=="heldout":sources.update(q["source_hash"] for q in extra)
+            for i,fieldname in enumerate(("governed_votes","prerequisite_votes")):
+                require(v[fieldname]==[b["choice"] for q in extra for b in q["ballots"][i]],"Governed referent failed projection")
         for k,c in rep["cuts"].items():
             g=read(directory/"cuts"/(k+".json.gz"))
             t=read((orig if s=="archive" else directory)/"targets"/(c["parent"]+".json.gz"))
@@ -120,11 +133,20 @@ def archive_checks(directory,orig,m,splits):
                     a=read(directory/"answers"/(k+"-"+str(j)+"-"+arm+".json.gz"))
                     prefix=t["prefix"]+g["prefix_tokens"]+work
                     require(a["prefix"][:len(prefix)]==prefix and a["work_tokens"]==work and a["cap"]==512,"Native intervention ancestry")
-    print("Verified",len(files),"external objects, raw blinded votes and exact native continuation ancestry")
+    scientific={n:h for n,h in m["source"].items() if n.startswith(("src/","configs/","prompts/"))}
+    for source in sources:
+        with tarfile.open(directory/"sources"/(source+".tar.gz")) as archived:
+            content={x.name:sha(archived.extractfile(x).read()) for x in archived if x.isfile()}
+        require(all(content.get(n)==h for n,h in scientific.items()),"Runtime source differs from registration")
+    print("Verified",len(files),"external objects, runtime source, blinded votes and exact native continuation ancestry")
 def verify(repo=None,archive=None,prior=None):
     historical(repo);m=registration(repo)
     if not (DATA/"summary.json").is_file():return
     splits={s:split_checks(s,m) for s in ("archive","pilot","heldout")}
+    if repo:
+        for h in {r["parent_source_commit"] for r in splits["heldout"][0].values()}:
+            subprocess.run(["git","merge-base","--is-ancestor",h,"HEAD"],cwd=repo,check=True)
+            require(json.loads(subprocess.check_output(["git","show",h+":results/prerequisites/gate.json"],cwd=repo))==field("gate.json"),"Fresh draw has no published receipt")
     for row in field("figure-lineage.json"):
         for p,h in row["inputs"].items():require(sha((ROOT/p).read_bytes())==h,"Figure source changed "+p)
         with fitz.open(ROOT/row["figure"]) as pdf:
