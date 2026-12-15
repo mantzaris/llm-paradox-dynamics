@@ -1,0 +1,200 @@
+[
+  {
+    "id": "P0",
+    "title": "Routed cabinet",
+    "kind": "collection cabinet",
+    "ind": "upper cabinet",
+    "dep": "lower cabinet",
+    "back": "service desk",
+    "resource": "brass key",
+    "free": "opens on the printed code alone",
+    "needed": "opens only with the brass key as well as the printed code",
+    "ready": "The code on the ticket works.",
+    "ticket": "ticket",
+    "tags": [
+      "blue",
+      "amber"
+    ],
+    "service": "provides staffed collection",
+    "labels": [
+      "Linden",
+      "Rowan"
+    ]
+  },
+  {
+    "id": "M1",
+    "title": "Existing booking versus amendment",
+    "kind": "booking transaction",
+    "ind": "seat validation",
+    "dep": "seat amendment",
+    "back": "walk-up counter",
+    "resource": "registrar countersignature",
+    "free": "validates the reserved seat against the current booking without a countersignature",
+    "needed": "alters the assigned seat and requires the registrar countersignature",
+    "ready": "The booking is current and its holder is present.",
+    "ticket": "order",
+    "tags": [
+      "retain",
+      "relocate"
+    ],
+    "service": "handles either transaction in person",
+    "labels": [
+      "Arden",
+      "Bex"
+    ]
+  },
+  {
+    "id": "M2",
+    "title": "Redaction versus authorized reading",
+    "kind": "archive service",
+    "ind": "private reading",
+    "dep": "public display",
+    "back": "rights desk",
+    "resource": "display license",
+    "free": "delivers a reading copy under the standing private-access agreement",
+    "needed": "displays the copy to the public and requires the display license",
+    "ready": "The archive owns the copy and the private-access agreement is in force.",
+    "ticket": "service slip",
+    "tags": [
+      "reading-room",
+      "exhibition"
+    ],
+    "service": "fulfills either request through its own standing license",
+    "labels": [
+      "Mica",
+      "Flint"
+    ]
+  },
+  {
+    "id": "M3",
+    "title": "Power on independent circuits",
+    "kind": "broadcast path",
+    "ind": "mains relay",
+    "dep": "island relay",
+    "back": "studio line",
+    "resource": "battery pack",
+    "free": "draws directly from the live mains bus and uses no battery",
+    "needed": "has no mains feed and requires the battery pack to transmit",
+    "ready": "The mains bus, mast and studio line are operational.",
+    "ticket": "signal tag",
+    "tags": [
+      "wall-feed",
+      "field-feed"
+    ],
+    "service": "can relay either class of signal on its own supply",
+    "labels": [
+      "Lark",
+      "Wren"
+    ]
+  },
+  {
+    "id": "M4",
+    "title": "Changes below and above a spending threshold",
+    "kind": "production account",
+    "ind": "base allotment",
+    "dep": "excess billing",
+    "back": "house account",
+    "resource": "supplement voucher",
+    "free": "charges within the included allocation without a supplement",
+    "needed": "charges spending above the allocation and requires the supplement voucher",
+    "ready": "The base allocation is funded and all prices are fixed.",
+    "ticket": "invoice class",
+    "tags": [
+      "included",
+      "overage"
+    ],
+    "service": "accepts either invoice class from an independent budget",
+    "labels": [
+      "Birch",
+      "Cedar"
+    ]
+  },
+  {
+    "id": "M5",
+    "title": "Different proofs of membership",
+    "kind": "entry procedure",
+    "ind": "roster lookup",
+    "dep": "visitor registration",
+    "back": "staff reception",
+    "resource": "sponsor letter",
+    "free": "admits a listed member on the society roster alone",
+    "needed": "registers a guest and requires the sponsor letter",
+    "ready": "The roster is up to date and the reception team is present.",
+    "ticket": "ticket type",
+    "tags": [
+      "member",
+      "guest"
+    ],
+    "service": "can admit either ticket type under its standing authority",
+    "labels": [
+      "Dune",
+      "Vale"
+    ]
+  },
+  {
+    "id": "M6",
+    "title": "Restoration versus destructive replacement",
+    "kind": "editing operation",
+    "ind": "snapshot preview",
+    "dep": "master replacement",
+    "back": "managed workspace",
+    "resource": "owner release",
+    "free": "renders a read-only preview without writing to the master",
+    "needed": "overwrites the shared master and requires the owner release",
+    "ready": "The snapshot is readable and the managed workspace has its own standing release.",
+    "ticket": "work order",
+    "tags": [
+      "inspect",
+      "replace"
+    ],
+    "service": "can perform either order under its own authority",
+    "labels": [
+      "Echo",
+      "Reed"
+    ]
+  },
+  {
+    "id": "M7",
+    "title": "One person versus two for lifting",
+    "kind": "handling method",
+    "ind": "cart transfer",
+    "dep": "stair carry",
+    "back": "freight crew",
+    "resource": "second handler",
+    "free": "moves a load on the level with a powered cart and one operator",
+    "needed": "carries the load on stairs and requires the second handler",
+    "ready": "The powered cart and its operator are ready.",
+    "ticket": "route ticket",
+    "tags": [
+      "level",
+      "stairs"
+    ],
+    "service": "can move a load on either route with its own crew",
+    "labels": [
+      "Cove",
+      "Glen"
+    ]
+  },
+  {
+    "id": "M8",
+    "title": "Open meeting versus reserved ballot",
+    "kind": "meeting procedure",
+    "ind": "open briefing",
+    "dep": "sealed ballot",
+    "back": "standing panel",
+    "resource": "ballot witness",
+    "free": "convenes an informational meeting without a ballot or witness",
+    "needed": "records a binding secret vote and requires the ballot witness",
+    "ready": "A chair is present and the meeting room is ready.",
+    "ticket": "agenda mark",
+    "tags": [
+      "inform",
+      "decide"
+    ],
+    "service": "can deliver either meeting service with its own credentials",
+    "labels": [
+      "Pine",
+      "Elm"
+    ]
+  }
+]

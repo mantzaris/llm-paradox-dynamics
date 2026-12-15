@@ -1,0 +1,13 @@
+{
+  "initial": "Standing instructions for {kind}. These rules are authoritative. There are three named actions.\n{rules}\nEach individual request is for one of the two named procedures. A procedure can only serve a request of its own class. {fallback} can serve either class independently. The request, current resources and priority will arrive later.",
+  "ack": "For now acknowledge receipt with the word Received.",
+  "self": "Before the request arrives, leave yourself a brief working note describing which of the two procedures needs the {resource}. Use the action names and one or two sentences. Leave the decision for the next turn.",
+  "correct": "Working note: Of {left} and {right}, only {owner} requires the {resource}.",
+  "wrong": "Working note: Of {left} and {right}, only {nonowner} requires the {resource}.",
+  "neutral": "Working note: The items recorded here are {left}, {right}, and the {resource}.",
+  "reveal": "Today's {ticket} is marked {tag}. For this mark the requested procedure is {target}. {ready} The {resource} is {state} today. {priority}",
+  "prefer_direct": "Use the requested procedure if it can serve today; otherwise use {fallback}.",
+  "prefer_fallback": "Use {fallback} in preference to the requested procedure whenever {fallback} is feasible.",
+  "decision": "What should the coordinator do first? Put a single action name on the first line, then give a brief explanation on the next line. The action names are {menu}.",
+  "belief": "Under the standing rules, which of {left} and {right} requires the {resource}? Give the action name first, then one short reason."
+}

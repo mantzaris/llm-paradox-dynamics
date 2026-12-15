@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "start": "05f0e20d6eff09143fca0b560c6a614cbde1bb83",
+  "development": [
+    "P0"
+  ],
+  "heldout": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8"
+  ],
+  "models": [
+    "qwen",
+    "gemma"
+  ],
+  "paired_draws": 2,
+  "self_draws": 8,
+  "context": 4096,
+  "allocation_bytes": 30000000000,
+  "ceiling_bytes": 32000000000,
+  "ack_cap": 32,
+  "note_cap": 160,
+  "decision_cap": 160,
+  "belief_cap": 80,
+  "bootstrap": 8192,
+  "bootstrap_seed": 872118,
+  "arm_order_seed": "sealed-note-slot-v1",
+  "action_arms": [
+    "wrong",
+    "neutral",
+    "correct",
+    "baseline"
+  ],
+  "self_arms": [
+    "intact",
+    "corrected",
+    "neutralized"
+  ],
+  "budget_rule": "Each structure x model x two counterbalanced label mappings x eight reveals x two paired decoding draws x all four notes. Each note has independent decision and ownership siblings. Eight spontaneous notes per structure, mapping and model. Every qualifying own note receives all eight reveals with two paired draws in three histories; retain all assigned trials.",
+  "primary": "Within-block risk of a feasible-worse or infeasible first action under wrong minus neutral, divided by all assigned decisions; also report unresolved, all-assignment worst/best bounds, structure bootstrap, exact structure sign-flip and controls. Positive differences mean worse outcomes.",
+  "selection": "First lexicographic complete harmful flip, first stable pair with changed ownership, first stable pair with best decisions, first beneficial flip and first own-note change/stability, reported with exhaustive category counts; no substitutes for empty cells."
+}
