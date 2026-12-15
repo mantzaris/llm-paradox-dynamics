@@ -1,0 +1,11 @@
+{
+  "eligibility_commit": "9d4d3ec5ab079fa817c99ee553390e13f6657a4f",
+  "extensions": "Both pre-decision reviews may use 512 tokens. Preserve the native 112-token prefix exactly. Reuse completed EOS reviews, use the original target, input and RNG seed for capped reviews, and retain the original reveal budgets and seed. Stop at EOS or the new ceiling. Capped, ambiguous or already decided reviews remain unresolved.",
+  "implementation": "ae74ad3ae76160d4724fd67462ec709dd2e6f3c0a7c6b9b41121055a23f06220",
+  "label": "Exploratory measurement checks after the registered confirmation",
+  "motivation": "The sole registered check regression gave two answers beginning Fern. Many intervening checks ended at 112 tokens. The original grades, denominators and assignment stay intact.",
+  "opening": "Apply the fixed extractor to a leading public action name followed by sentence punctuation, a line break or end. Preserve ambiguous lists and other nonmatching answers under the registered reader. This records the printed first choice. Report the registered reader alongside it, with caps, all paired flows, family uncertainty and original versus longer reviews. All numerical summaries run on CUDA.",
+  "original_analysis": "e093619430120bb3229a85cfc13d3da19435aaee01eb602d256a05371340e5d6",
+  "population": "All 82 already sealed sources across both targets and all three source types. No new source, seed, reveal or family. Read all four registered decision worlds for the opening-action audit. Extend D and G only for the sensitive reveal and its separate ownership sibling.",
+  "selection": "Show first model-order/lexicographic eligible longer-review rescue, regression, persistent bad and stable pair wherever present. Separate planted, accurate and model-written analyses. Report disagreements with the prospective method as post-hoc sensitivity."
+}
