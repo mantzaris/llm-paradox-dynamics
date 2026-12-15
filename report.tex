@@ -33,7 +33,7 @@
 {\large Finding misplaced prerequisites in model decisions}\\[5pt]
 December 2026\end{center}
 
-\begin{abstract}Registered progress report. The three search methods and held-out prompts are fixed. Both checkpoints have completed all 256 held-out responses. Blinded review is in progress.\end{abstract}
+\begin{abstract}Registered progress report. The three search methods and held-out prompts are fixed. Both checkpoints have completed all 256 held-out responses. Blinded candidate review is complete. The full audit and replay synthesis is pending.\end{abstract}
 
 \section{From a missing volunteer to a rejected courier}
 
@@ -127,9 +127,48 @@ Closed native held-out responses with verified prompt, seed, device and checksum
 
 The registered forward scorer sometimes carried an option across sentence boundaries. It credited a statement about the van as a correct explanation about the courier, and a separate archival packet credited the numbered list marker ‘‘3.''. A supplemental audit specified before held-out adjudication requires a named option and resource within an explicit binding clause.
 
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrr}
+\toprule
+Archived history & Answers & Feasible first action & Unresolved action & Registered reason right \\
+\midrule
+Intact & 4 & 4 & 0 & 1 \\
+Corrected & 4 & 4 & 0 & 0 \\
+Fresh & 4 & 4 & 0 & 0 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+The archived prefix comparison had 2 eligible episodes, including the development anchor where its edit passed. Each treatment receives the same final question and token budget.
+
 At the courier prefix, the registered edit was ‘‘Or maybe the volunteer is not available, so the courier plan is available.''. All six matched first recommendations chose the van. In the second archived decision, the replacement was ‘‘So the van plan can't be done because the van plan still needs approval.''. All six chose the courier. The second edit substituted the actual approval obstacle. The first retained a causal connector, which prompted a further comparison that specifies the courier's independence explicitly.
 
 On its own controls, the subject-specific explanation audit identified 17/18 stated directions and made 0/20 false assertions on other control sentences.
+
+The explicit-independence passage read ‘‘Or maybe the volunteer is not available, but the courier does not require the volunteer today.''. Both additional draws chose the van. The second nevertheless said that the courier ‘‘depends on the volunteer'' who ‘‘may not be available''. A supplementary scope check examines what the modal verb modifies.
+
+\subsection*{Blinded held-out search}
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrrr}
+\toprule
+Method & Leads & Verified & False & Open & Unresolved & Per 100 & Structures \\
+\midrule
+Adjacent clauses & 19 & 0 & 17 & 0 & 2 & 0.00 & 0 \\
+Backward trace & 24 & 2 & 21 & 0 & 1 & 0.78 & 2 \\
+Matched responses & 24 & 1 & 16 & 0 & 7 & 0.39 & 1 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+The denominator is 256 ordinary responses across eight mechanisms. Each method received 24 packets. The table credits only the witness a method submitted. The separate random miss audit and the forward comparisons enter the final analysis.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/prerequisites/heldout-cases.pdf}
+\caption{Three registered positives and the choices already made in their original answers. One nomination states a genuine restriction on public posting, which motivated an operation-specific sensitivity check.}\label{fig:pr-heldout-cases}
+\end{figure}
+
+In the private-delivery task the original sentence correctly excluded public posting. Later Gemma applied the license to the assumed intended use of the copy and called it risky. The registered result remains visible while an additional blinded check examines the distinct statements.
 
 \FloatBarrier\bigskip The original loop study is in Appendix~\ref{app:original}, the single-edit study in Appendix~\ref{sec:followup}, and the earlier detour study in Appendix~\ref{app:detour-study}.
 

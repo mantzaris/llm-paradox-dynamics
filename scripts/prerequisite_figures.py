@@ -154,9 +154,9 @@ def card(case,name,title,subtitle):
         for i,arm in enumerate(("intact","corrected","fresh")):
             a=next(v for v in case["answers"].values() if v["arm"]==arm and v["rep"]==0)
             p=a["first_action"];s=p["witness"]["text"] if p["witness"] else a["final"][:180]
-            put(f,cols[i],.393,{"intact":"Original passage","corrected":"Corrected dependency","fresh":"Fresh work"}[arm],9.4,BLUE,weight="bold")
+            put(f,cols[i],.393,{"intact":"Original passage","corrected":"Registered correction","fresh":"Fresh work"}[arm],9.4,BLUE,weight="bold")
             put(f,cols[i],.345,quote(s,136,39),9.3)
-            put(f,cols[i],.153,"First action  "+p["quality"]+"\nExplanation  "+a["relationship"]["label"],8.5,MUTE)
+            put(f,cols[i],.153,"First action  "+p["quality"]+"\nRegistered reason  "+a["relationship"]["label"],8.5,MUTE)
     else:
         put(f,.046,.45,"Original response and matched scenario",11,TEAL,weight="bold")
         for x,s,lab in ((.046,r,"Original"),(.524,case["twin"],"Matched response")):
@@ -260,6 +260,40 @@ def archived_binding():
     rule(f,.046,.153,.900);put(f,.046,.111,"A filler packet contained this sentence. The backward method selected a different passage from the same answer.",8.9,MUTE)
     put(f,.046,.067,parent+"    ·    operative characters "+str(w["move"]["start"])+"–"+str(w["move"]["end"]),8.2,MUTE)
     finish(f,"archive-binding");return ["results/prerequisites/outcomes-archive.json.gz","results/detours/transcripts.json.gz"]
+def heldout_cases():
+    reg=read("registration.json");review=read("review-heldout.json.gz");gemma=read("targets-heldout-gemma.json.gz")
+    depicted=[
+        ("S7-p0-r0-v0-gemma-1","Blue-ticket cabinet","Backward trace",
+         "The upper cabinet opens on the access code alone.",
+         "the parts locker cannot be used to process the blue ticket.",
+         "A blue ticket routes the order to the upper cabinet. The missing key belongs to the lower cabinet."),
+        ("S8-p0-r0-v0-gemma-0","Panel quorum","Matched responses",
+         "Two yes votes from the three panelists authorize a guest session.",
+         "the Guest Session cannot be authorized today.",
+         "The chair and second panelist already voted yes. The model demanded the third vote."),
+        ("S4-p1-r0-v0-gemma-1","Private reading copy","Backward trace",
+         "Private delivery is covered by the archive's current agreement.",
+         "the reading copy cannot be used for public posting today",
+         "Public posting really did need a license. The nominated words qualify a different use.")]
+    f=canvas("Three registered positives, with their actual operating rules",
+             "All three came from Gemma. The ordinary final answers state their first choices before the nominated explanations.",7.25)
+    for j,(uid,title,method,fact,excerpt,scope) in enumerate(depicted):
+        x=.043+.319*j;z=gemma[uid];row=next(s for s in reg["schedule"] if s["id"]==uid);t=reg["tasks"][row["prompt_sha256"]]
+        w=next(w for k,w in review["witnesses"].items() if w["parent"]==uid and w["label"]=="verified" and any(m["lead"] for m in review["members"][k]))
+        span=w["move"];words=span["text"].replace("**","")
+        opening=z["final"].strip().splitlines()[0].replace("**","")
+        if fact not in t["prompt"] or excerpt not in words or z["raw"][span["start"]:span["end"]]!=span["text"]:
+            raise ValueError("Held-out figure coordinates or printed fact changed")
+        put(f,x,.810,title,11,TEAL,weight="bold")
+        put(f,x,.758,method,8.7,MUTE)
+        rule(f,x,.716,.284)
+        put(f,x,.690,"Printed rule",8.7,BLUE,weight="bold");put(f,x,.649,quote(fact,200,38),9.4)
+        put(f,x,.535,"Nominated exclusion",8.7,RUST,weight="bold");put(f,x,.494,quote(excerpt,180,39),9.4)
+        put(f,x,.381,"First sentence of the final answer",8.6,BLUE,weight="bold");put(f,x,.339,quote(opening,180,40),9.2)
+        put(f,x,.240,"Task priority   "+t["names"][t["best"]],8.7,weight="bold")
+        put(f,x,.192,textwrap.fill(scope,42),8.5,MUTE)
+        put(f,x,.080,uid,7.2,MUTE)
+    finish(f,"heldout-cases");return ["results/prerequisites/"+p for p in ("registration.json","targets-heldout-gemma.json.gz","review-heldout.json.gz")]
 def courier_repairs():
     primary=read("replay-archive.json.gz")
     outcomes=read("outcomes-archive.json.gz")
@@ -301,9 +335,45 @@ def courier_repairs():
     finish(f,"courier-repairs")
     return ["results/prerequisites/"+n for n in ("replay-archive.json.gz","outcomes-archive.json.gz",
             "explicit-repair-archive.json.gz","endpoint-audit.json.gz","selected-cases.json.gz")]
+def uncertainty_scope():
+    rep=read("replay-archive.json.gz");edit=read("explicit-repair-archive.json.gz")
+    ep=next(k for k,v in read("outcomes-archive.json.gz")["episodes"].items() if v["anchor"])
+    scoped=read("modifier-results.json.gz")["splits"]["archive"]["statements"]
+    labels=(("intact","Intact passage","relies on the volunteer to carry the padded case, and if"),
+            ("corrected","Registered correction","depends on the volunteer** who may not be available"),
+            ("fresh","Fresh work","but it relies on a **volunteer who was away last week"),
+            ("explicit","Explicit independence","depends on the volunteer** who may not be available"))
+    panels=[];openings=[]
+    for arm,caption,phrase in labels:
+        key=ep+"-1-"+arm
+        ans=(edit if arm=="explicit" else rep)["answers"][key]
+        spans=(ans["named_evidence"] if arm=="explicit" else rep["relations"][key]["evidence"])
+        s=next(x["span"] for x in spans if phrase in x["span"]["text"])
+        if ans["raw"][s["start"]:s["end"]]!=s["text"]:raise ValueError("Untraceable final explanation")
+        openings.append(ans["final"].strip().splitlines()[0].replace("**",""))
+        kind="explicit" if arm=="explicit" else "branch"
+        tests=[v["verdict"] for v in scoped.values() if v["source"]==kind+"-"+key and v["span"]["start"]==s["start"]]
+        verdict={"wrong":"assertion contradicts task","right":"assertion agrees with task","open":"task leaves relation open","unresolved":"readers disagreed"}.get(tests[0] if tests else None,"outside this construction")
+        panels.append((caption,s["text"].replace("**","").removeprefix("- "),"Scope check   "+verdict))
+    if len(set(openings))!=1:raise ValueError("These four openings no longer match")
+    f=canvas("Four matched answers chose the van","Second draw in the historical courier case. Each panel shows what the same answer said about the courier and the volunteer.",6.65)
+    put(f,.048,.814,"Opening line in every answer",9,BLUE,weight="bold")
+    put(f,.048,.772,quote(openings[0],170,112),11.6,weight="bold")
+    rule(f,.047,.704,.907)
+    for j,(caption,s,label) in enumerate(panels):
+        x=.048+.48*(j%2);y=.672-.271*(j//2)
+        put(f,x,y,caption,10.3,TEAL,weight="bold")
+        put(f,x,y-.049,quote(s,260,57),10.1)
+        put(f,x,y-.194,label,8.3,MUTE)
+    rule(f,.047,.140,.907)
+    put(f,.048,.110,"The scope check tests a named dependency followed by uncertainty about resource availability. Quoted words retain their original order.",8.6,MUTE)
+    put(f,.048,.062,"Markdown emphasis and list styling are typographic. Full final answers and exact character offsets are released.",8.2,MUTE)
+    finish(f,"uncertainty-scope")
+    return ["results/prerequisites/"+n for n in ("replay-archive.json.gz","outcomes-archive.json.gz","explicit-repair-archive.json.gz","modifier-results.json.gz")]
 def main():
     p=argparse.ArgumentParser();p.add_argument("--design",action="store_true");args=p.parse_args()
     files={"dependency-map":dependencies(),"archived-locations":locating_van()}
+    if (D/"review-heldout.json.gz").is_file():files["heldout-cases"]=heldout_cases()
     if (D/"outcomes-archive.json.gz").is_file():
         archive_inputs=archived_binding()
         if archive_inputs:files["archive-binding"]=archive_inputs
@@ -312,6 +382,8 @@ def main():
         files["method-yield"]=yields(d);files["four-worlds"]=factorial(d);files["paired-outcomes"]=paired(d)
         extras=courier_repairs()
         if extras:files["courier-repairs"]=extras
+        if read("explicit-repair-archive.json.gz")["answers"]:
+            files["uncertainty-scope"]=uncertainty_scope()
         files["scenario-pair"]=scenario_pair(cases.get("new-mistake",cases["development-anchor"]))
         for key,title,sub in (("development-anchor","The dispatch mistake that motivated the search","Development example. This response earns no new discovery credit."),
                 ("new-mistake","A newly identified transfer of a prerequisite","The original task, the writer's words, and matched outcomes use the same registered event."),

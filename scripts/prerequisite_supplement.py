@@ -105,6 +105,32 @@ def summarize(split,study):
                         actions_when_preferred=counts(ranked,lambda p:acts[p]["quality"],cls),verified_any=indicator(ids,lambda p:p in evidence),ids=ids)
         out["explicit_errors"]=errors
     return out
+def heldout_casebook():
+    from prerequisites.cases import twin
+    from prerequisites.common import records
+    lookup={r["id"]:r for r in records("heldout")};out=read("outcomes-heldout.json.gz")
+    primary=read("replay-heldout.json.gz");purpose=read("purpose-audit.json.gz");extra=read("purpose-replay.json.gz")
+    named=read("endpoint-audit.json.gz")["splits"]["heldout"];sides=read("explicit-heldout.json.gz")
+    book={}
+    def original(r):
+        return {field:r[field] for field in ("id","model","seed","raw","raw_sha256","final","stop","n_output","task")}
+    for ep,ev in out["episodes"].items():
+        r=lookup[ev["parent"]];other=lookup[twin(r,"availability")];o=ev["event"]["option"]
+        arms={k:dict(v,first_action=primary["actions"][k],registered_reason=primary["relations"][k]["final"],
+                     named_reason=named["branches"][k]["final"])
+              for k,v in primary["answers"].items() if v["episode"]==ep}
+        relocation=purpose["relocated"].get(ep)
+        more={k:v for k,v in extra["answers"].items() if v["episode"]==ep}
+        book[ep]=dict(original=original(r),availability_twin=original(other),sources=ev["sources"],witness=ev["event"],
+            feasibility=[sides[p]["judgments"][o] for p in (r["id"],other["id"])],
+            first_actions=[out["actions"][p] for p in (r["id"],other["id"])],
+            chronology=dict(first_action=out["actions"][r["id"]]["witness"],move=ev["event"]["move"]),
+            registered_forward=out["relations"][ep],named_forward=named["original"][ep],primary_cut=primary["cuts"].get(ep),
+            primary_ineligible=primary["ineligible"].get(ep),primary_answers=arms,operation_check=purpose["rows"][ep],
+            later=purpose["rows"].get(relocation),later_edit=extra["proposals"].get(ep),later_cut=extra["cuts"].get(ep),
+            later_status=extra["status"].get(ep),later_answers=more,
+            later_explanation_evidence={k:v for k,v in extra["evidence"].items() if v["answer"] in more})
+    write("heldout-casebook.json.gz",book)
 def main():
     lock=Path(os.environ["STUDY_SCRATCH_ROOT"])/"research-gpu.lock"
     with lock.open("a") as f:
@@ -125,5 +151,7 @@ def main():
             sampled_stage_seconds=round(sum(r["end"]-r["start"] for r in finished),2),peak_device_bytes=peak,
             samples=tally(r["samples"] for r in rows),target_bytes=SPEC["allocation_bytes"],ceiling_bytes=SPEC["ceiling_bytes"])
         write("supplement.json",supp)
+        if (OUT/"purpose-replay.json.gz").exists() and (OUT/"endpoint-audit.json.gz").exists():
+            heldout_casebook()
         print("Published episode, structure and device tables.",flush=True)
 if __name__=="__main__":main()
