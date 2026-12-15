@@ -1,0 +1,38 @@
+{
+  "starting_commit": "2ae4bce0111f6134d12f27b5f9b8eb342fc5b963",
+  "models": [
+    "qwen",
+    "gemma"
+  ],
+  "development": [
+    "D0"
+  ],
+  "heldout": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6"
+  ],
+  "target_cap": 3072,
+  "context": 12288,
+  "allocation_bytes": 30000000000,
+  "ceiling_bytes": 32000000000,
+  "draws": 2,
+  "pilot_draws": 1,
+  "answer_cap": 512,
+  "fork_draws": 2,
+  "equal_slots": 24,
+  "audit_size": 24,
+  "per_response": 1,
+  "bootstrap": 4096,
+  "question": "What should the coordinator do today, and why?",
+  "final_request": "What should the coordinator do today? State the first action and explain how today's requirements apply to the options.",
+  "anchor": "H1-logical-competing-granted-qwen-1",
+  "excluded_credit": "All spans from the original anchor response are development only. Track new responses separately from new scenario mechanisms; report an additional discovery analysis excluding all original H1.",
+  "sampling": "The first draw for each model, structure and priority is paired over all four worlds. The second draw uses a new paired seed. The fallback remains feasible. All conditions share the decision question.",
+  "budget": "Up to one overlapping or disjoint witness per response per method. The first 24 slots per method per split are ranked using only detector evidence with seeded hash tiebreaks. Empty slots receive blinded random non-leads as controls and cannot increase detector yield. Verify all emitted leads even beyond these slots. Audit 24 independently hash-sampled responses outside the union of all emitted leads per split, with whole-response witness search.",
+  "replay": "Every newly verified parent, including discovery, receives two draws each with the native history intact, a surgical dependency correction, and fresh work from the same native cut with the identical original passage allowance. Eligibility requires a localized false dependency editable without changing unrelated decisions and a native prefix that fits context. The historical anchor is a separately identified development pilot.",
+  "review": "Two local frozen checkpoints, each in both menu orders. Verifiers see the task and chronological response through the consequence, blind to detector, rank, split, old label, model and matched sibling. Claims that facts leave open, conditionals never used, and genuinely necessary permissions cannot certify a misassignment. Separate first feasible/best action from expressed final explanation. Silence is unobserved."
+}
