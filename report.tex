@@ -41,6 +41,8 @@ A coordinator could book a padded courier for the entire exhibit. A volunteer co
 
 A mistaken prerequisite is a relation between an option and a resource. A missing resource blocks an option only when the governing rule makes that resource necessary here. A wrong attribution earns credit when the speaker uses it to exclude, delay, request clearance for, or proceed with a specific option. An unexplored contingency and a preference for another option supply insufficient evidence. The observer can certify a statement before a model reaches its final recommendation.
 
+For Qwen, the search sees the reasoning text returned by its native template as well as the answer. Gemma uses its ordinary answer template. The explanation endpoint reads the final answer alone. A mistake visible earlier can thus coexist with an accurate public explanation. Both measures concern emitted text.
+
 \begin{figure}[!htbp]\centering
 \includegraphics[width=\linewidth]{figures/prerequisites/dependency-map.pdf}
 \caption{The historical task and the new controlled courier design. The dashed edge is the dependency Qwen imposed on the wrong route.}\label{fig:pr-dependency-map}
@@ -116,7 +118,7 @@ A blinded filler packet from a previously clear response did contain the explici
 \caption{The verified control and the retrieved pair occupy different positions in the same archived answer.}\label{fig:pr-archived-locations}
 \end{figure}
 
-Closed native held-out responses with verified prompt, seed, device and checksum at this checkpoint were Qwen 32/128.
+Closed native held-out responses with verified prompt, seed, device and checksum at this checkpoint were Qwen 64/128.
 
 \FloatBarrier\bigskip The original loop study is in Appendix~\ref{app:original}, the single-edit study in Appendix~\ref{sec:followup}, and the earlier detour study in Appendix~\ref{app:detour-study}.
 
