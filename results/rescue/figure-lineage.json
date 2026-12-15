@@ -4,7 +4,7 @@
       "results/rescue/analysis-pilot.json.gz": "5e003b836d968ff19e2ca15a2f777497dfcd9d30bcb0d4e491f66ec2239ba6e9",
       "results/rescue/registration.json": "410e363841fa3b3acca83d5c213c7b304fc1065e177c93c1708a16b56943d84f",
       "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e",
-      "scripts/rescue_figures.py": "131fff81da45cef24bc537f361ff7cdba2c4cc614229b7c705c2b9badde19cc9"
+      "scripts/rescue_figures.py": "01eb150168bc59d45fcaefd9b1460847424e9258bc0a62f7c7e2f6b78c7f91dd"
     },
     "path": "figures/rescue/design.pdf"
   },
@@ -12,7 +12,7 @@
     "inputs": {
       "results/rescue/analysis-heldout.json.gz": "e093619430120bb3229a85cfc13d3da19435aaee01eb602d256a05371340e5d6",
       "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e",
-      "scripts/rescue_figures.py": "131fff81da45cef24bc537f361ff7cdba2c4cc614229b7c705c2b9badde19cc9"
+      "scripts/rescue_figures.py": "01eb150168bc59d45fcaefd9b1460847424e9258bc0a62f7c7e2f6b78c7f91dd"
     },
     "path": "figures/rescue/family-flows.pdf"
   },
@@ -20,7 +20,7 @@
     "inputs": {
       "results/rescue/analysis-heldout.json.gz": "e093619430120bb3229a85cfc13d3da19435aaee01eb602d256a05371340e5d6",
       "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e",
-      "scripts/rescue_figures.py": "131fff81da45cef24bc537f361ff7cdba2c4cc614229b7c705c2b9badde19cc9"
+      "scripts/rescue_figures.py": "01eb150168bc59d45fcaefd9b1460847424e9258bc0a62f7c7e2f6b78c7f91dd"
     },
     "path": "figures/rescue/first-actions.pdf"
   },
@@ -29,7 +29,7 @@
       "results/rescue/analysis-heldout.json.gz": "e093619430120bb3229a85cfc13d3da19435aaee01eb602d256a05371340e5d6",
       "results/rescue/casebook-heldout.json.gz": "1454264a764a3fb4b09eec7f098ec1a3748d95d4766496652056f2b49ed9f1ee",
       "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e",
-      "scripts/rescue_figures.py": "131fff81da45cef24bc537f361ff7cdba2c4cc614229b7c705c2b9badde19cc9"
+      "scripts/rescue_figures.py": "01eb150168bc59d45fcaefd9b1460847424e9258bc0a62f7c7e2f6b78c7f91dd"
     },
     "path": "figures/rescue/external-rescue.pdf"
   },
@@ -38,7 +38,7 @@
       "results/rescue/analysis-heldout.json.gz": "e093619430120bb3229a85cfc13d3da19435aaee01eb602d256a05371340e5d6",
       "results/rescue/casebook-heldout.json.gz": "1454264a764a3fb4b09eec7f098ec1a3748d95d4766496652056f2b49ed9f1ee",
       "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e",
-      "scripts/rescue_figures.py": "131fff81da45cef24bc537f361ff7cdba2c4cc614229b7c705c2b9badde19cc9"
+      "scripts/rescue_figures.py": "01eb150168bc59d45fcaefd9b1460847424e9258bc0a62f7c7e2f6b78c7f91dd"
     },
     "path": "figures/rescue/external-adverse.pdf"
   },
@@ -47,8 +47,33 @@
       "results/rescue/analysis-heldout.json.gz": "e093619430120bb3229a85cfc13d3da19435aaee01eb602d256a05371340e5d6",
       "results/rescue/casebook-heldout.json.gz": "1454264a764a3fb4b09eec7f098ec1a3748d95d4766496652056f2b49ed9f1ee",
       "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e",
-      "scripts/rescue_figures.py": "131fff81da45cef24bc537f361ff7cdba2c4cc614229b7c705c2b9badde19cc9"
+      "scripts/rescue_figures.py": "01eb150168bc59d45fcaefd9b1460847424e9258bc0a62f7c7e2f6b78c7f91dd"
     },
     "path": "figures/rescue/self-adverse.pdf"
+  },
+  {
+    "inputs": {
+      "results/rescue/sensitivity-summary.json.gz": "dd2dcbf79c0f7d57b2761862fc6f3db17d4c703be6ed4beac720c006b926245d",
+      "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e",
+      "scripts/rescue_figures.py": "01eb150168bc59d45fcaefd9b1460847424e9258bc0a62f7c7e2f6b78c7f91dd"
+    },
+    "path": "figures/rescue/review-budget.pdf"
+  },
+  {
+    "inputs": {
+      "prompts/decision_rescue/text.json": "077362fdb85d6f410fe5688311ac0814ac1899f8bef30ff9a02f17994933f82c",
+      "results/rescue/sensitivity-cases.json.gz": "479a647efc548b17da33d3bc78a1939af050b1fa390086bde9c01eac19a5c01b",
+      "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e",
+      "scripts/rescue_figures.py": "01eb150168bc59d45fcaefd9b1460847424e9258bc0a62f7c7e2f6b78c7f91dd"
+    },
+    "path": "figures/rescue/extended-rescue.pdf"
+  },
+  {
+    "inputs": {
+      "results/rescue/world-audit.json.gz": "ade0cc30c2bb5e7238e908bcd42d1dab31d2a34b90ef4998347ac532350eb108",
+      "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e",
+      "scripts/rescue_figures.py": "01eb150168bc59d45fcaefd9b1460847424e9258bc0a62f7c7e2f6b78c7f91dd"
+    },
+    "path": "figures/rescue/fallback-regression.pdf"
   }
 ]

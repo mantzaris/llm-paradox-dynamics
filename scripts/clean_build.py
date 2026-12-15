@@ -34,6 +34,13 @@ def main():
     if rescue:
         required.update("results/rescue/"+n for n in ("registration.json","gate.json","preservation.json","eligibility-gate.json","eligibility-roster.json","eligibility-heldout.json.gz","assigned-heldout.json.gz","analysis-heldout.json.gz","casebook-heldout.json.gz","native-heldout-gemma.json.gz","native-heldout-qwen.json.gz","archive-index.json.gz","figure-lineage.json"))
         required.update(r["path"] for r in json.loads((ROOT/"results/rescue/figure-lineage.json").read_bytes()))
+        if "results/rescue/sensitivity-summary.json.gz" in tracked:
+            required.update("results/rescue/"+n for n in ("sensitivity-plan.json","sensitivity-summary.json.gz","sensitivity-cases.json.gz","sensitivity-assignments.json.gz","extended-readings.json.gz","extended-ballots.json.gz","world-audit.json.gz"))
+            required.update("results/rescue/"+p+"-"+m+".json.gz" for p in ("extended-reviews","extended-ends") for m in ("qwen","gemma"))
+            required.update(("scripts/rescue_sensitivity.py","scripts/rescue_worlds.py"))
+            if "results/rescue/control-extension-plan.json" in tracked:
+                required.add("scripts/rescue_control_replay.py")
+                required.update("results/rescue/"+n for n in ("extended-controls-gemma.json.gz","extended-controls-qwen.json.gz","extended-control-ballots.json.gz","extended-control-grades.json.gz","extended-control-summary.json.gz"))
     first_decisions="results/first_decision/analysis-heldout.json" in tracked
     if first_decisions:
         required.update("results/first_decision/"+n for n in ("registration.json","gate.json","preservation.json","validation.json","qualification-validation.json","assigned-heldout.json.gz","native-dictionary-heldout.json.gz","scores-heldout.json.gz","casebook-heldout.json.gz","figure-lineage.json"))

@@ -154,6 +154,31 @@ def verify_sensitivity(archive,git,seen):
         for k,c in ws["cases"].items():
             for a,d in c["arms"].items():ck(d["score"]["evidence"] in d["answer"],"Matched control case wording")
     print("Verified the registered token prefixes in",n_reviews,"reviews and",n_ends,"equal-budget sensitive continuations")
+    if (OUT/"extended-control-summary.json.gz").exists():
+        cp=rd("control-extension-plan.json")
+        ck(cp["implementation"]==sha((ROOT/"scripts/rescue_control_replay.py").read_bytes()) and cp["sensitive_results"]==sha((OUT/"sensitivity-summary.json.gz").read_bytes()),"Changed invariant-reveal schedule")
+        grades=rd("extended-control-grades.json.gz");ballots=rd("extended-control-ballots.json.gz");count=0;commits=set()
+        for m in CFG["models"]:
+            ext=rd("extended-controls-"+m+".json.gz");rv=rd("extended-reviews-"+m+".json.gz");src=rd("native-heldout-"+m+".json.gz");prior=rd("endpoints-heldout-"+m+".json.gz");parts=src["parts"]
+            keys=[k for k in sources if notes[k.removeprefix("planted-")]["model"]==m]
+            for k in keys:
+                for a in ("generic","self-check"):
+                    rid=k+"-"+a;common=[t for p in src["histories"][rid][:3] for t in parts[p]["ids"]]+rv[rid]["ids"]
+                    for w in CFG["worlds"][1:]:
+                        uid=k+"-"+w+"-0-"+a+"-decision";orig=prior[uid];v=ext[uid];r=v["record"];ids=common+parts[orig["tail"]]["ids"]
+                        ck(r["prefix_sha"]==sha(canonical(ids)) and r["seed"]==orig["record"]["seed"] and r["cap"]==orig["record"]["cap"] and r["device"]=="cuda:0" and r["cache_tensors_checked"]>0 and r["device_used_bytes"]<=32_000_000_000,"Unmatched extended control")
+                        for g in grades[uid].values():ck(g["evidence"] in r["final"] and (wr[rid]["native_ok"] or g["quality"]=="unresolved"),"Unlocalized control action")
+                        if archive:
+                            raw=record(archive,v["group"],uid);ck(raw["prefix"]==ids and all(raw[q]==val for q,val in r.items()),"Altered native control continuation")
+                            if v["group"]=="control-extended":commits.add(raw["parent_source_commit"])
+                        count+=1
+        ck(count==len(grades)==len(ballots)==len(sources)*6,"Incomplete three-world review check")
+        if archive:
+            for v in walk_votes(ballots):
+                if v["packet"] not in seen:verify_ballot(archive,v);seen.add(v["packet"])
+            if git:
+                for revision in commits:ck(subprocess.check_output(["git","show",revision+":results/rescue/control-extension-plan.json"],cwd=git)==(OUT/"control-extension-plan.json").read_bytes(),"Unregistered control extension")
+        print("Verified all",count,"native continuations under the three matched control reveals")
 def main():
     p=argparse.ArgumentParser();p.add_argument("--git",type=Path);p.add_argument("--archive",type=Path);p.add_argument("--seal-eligibility",action="store_true");p.add_argument("--index",action="store_true");a=p.parse_args()
     preserved(a.git)

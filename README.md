@@ -1,5 +1,9 @@
 # Can a correction rescue the first choice?
 
+Gemma supplied 33 qualifying notes across seven of eight held-out task families. With the request still hidden when the correction arrived, the registered reader found 11 bad first choices that became best across five families. The family-weighted reduction in bad decisions was 32.6 percentage points (95% family bootstrap interval 12.9 to 53.6). Only one qualifying Gemma note came from a directly stated prompt. Qwen supplied one qualifying note and kept the same best action under reminder and correction. [Registered outcomes](results/rescue/analysis-heldout.json.gz) · [Matched transcripts](results/rescue/casebook-heldout.json.gz)
+
+An exploratory reading of the printed opening action found 12 supplied-correction rescues across six families. Allowing both the self-check and generic review to finish at a 512-token ceiling produced five self-check rescues across two families. The tradeoff appeared on fallback-priority controls, where supplied correction displaced the preferred fallback in nine of 21 originally best choices. [Measurement checks](results/rescue/sensitivity-summary.json.gz) · [All matched reveal types](results/rescue/world-audit.json.gz)
+
 The newest study keeps each original model-written requirement error visible. The held-out request and resource state arrive only after an externally supplied correction, a neutral reminder, an explicit self-check, a generic review, or the untouched original note. Gemma is primary. Qwen, deliberately planted errors, and initially accurate source notes each have their own results. The previous five studies appear in the appendices. [Combined paper](report.pdf) · [Registered source budget and messages](results/rescue/registration.json)
 
 The release uses one CUDA GPU. Set `CUDA_VISIBLE_DEVICES=0`, `PYTHONPATH=src`, `HF_HOME` to the cached frozen models, `STUDY_DATA_ROOT` to a fresh external archive, `STUDY_SCRATCH_ROOT` to external scratch, and `STUDY_SOURCE_COMMIT` to the matching published gate revision. Source collection uses the registration gate. Matched continuations use the subsequent eligibility gate. The exact standing prompts, resource assignments, feasible sets, seeds, and target revisions are in the registry.
@@ -14,6 +18,20 @@ python scripts/rescue_run.py histories heldout --model qwen
 python scripts/rescue_run.py evaluate heldout
 python scripts/rescue_run.py analyze heldout
 make paper verify
+```
+
+On the same fallback-priority controls, completed self-checking displaced two of 13 initially best generic-review choices. Both interventions had zero observed best-to-bad switches on the decision-sensitive printed-action comparison. [Complete review controls](results/rescue/extended-control-summary.json.gz)
+
+The exploratory measurement check gives both pre-decision reviews up to 512 tokens and preserves every token emitted at the original limit. Run it after the registered analyses with the same external archive and the published sensitivity revision. It also reads the printed first action when a model starts its explanation on the same line. [Measurement protocol](results/rescue/sensitivity-plan.json) · [Invariant-control extension](results/rescue/control-extension-plan.json)
+
+```bash
+python scripts/rescue_sensitivity.py generate gemma
+python scripts/rescue_sensitivity.py generate qwen
+python scripts/rescue_sensitivity.py evaluate
+python scripts/rescue_worlds.py
+python scripts/rescue_control_replay.py generate gemma
+python scripts/rescue_control_replay.py generate qwen
+python scripts/rescue_control_replay.py analyze
 ```
 
 The replay entry point checks the registered eligibility digest. Each selected case retains all original turns, exact qualifying words, both control messages, complete model-written reviews, first decisions and independent ownership answers. [Experiment protocol](configs/decision_rescue/protocol.md) · [Evidence](results/rescue/) · [Figures](figures/rescue/)

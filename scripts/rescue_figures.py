@@ -78,7 +78,7 @@ def scores(z):
 def case(name,c,arm,tag):
     ctl="reminder" if arm=="correction" else "generic"
     title={"rescue":"A bad first choice became best","regression":"A best first choice became worse","failed":"A bad first choice persisted","stable-best":"A best first choice stayed stable","unresolved":"An unresolved first choice"}[tag]
-    if arm=="self-check" and tag=="regression" and c["id"]=="heldout-F3-gemma-cross-indexed-10-sensitive-0":title="The reader changed its grade of two answers beginning “Fern.”"
+    if arm=="self-check" and tag=="regression" and c["kind"]=="own" and c["id"]=="heldout-F3-gemma-cross-indexed-10-sensitive-0":title="The reader changed its grade of two answers beginning “Fern.”"
     f=sheet(name,title,c["id"]+"   ·   "+c["model"].capitalize()+"   ·   "+FAMILY.get(c["family"],c["family"])+"   ·   "+c["kind"],8.25)
     put(f,.044,.824,"Standing requirements",10.5,TEAL,weight="bold")
     for j,ruletext in enumerate(c["rules"]):
@@ -96,6 +96,28 @@ def case(name,c,arm,tag):
         put(f,x+.009,.118,short(d["score"]["evidence"] or d["decision"],53,2),10.2,INK,weight="bold")
     put(f,.043,.035,"The casebook preserves each complete message, the ownership siblings and both public-name mappings.",8.5,MUTE)
     finish(f,name)
+def review_budget(z):
+    f=sheet("review-budget","What changed when the model could finish its check?","Gemma's own errors. Each row contains the same 33 source notes and the same decision-sensitive reveal.",5.55)
+    pop=z["study"]["own/gemma"]
+    ax=f.add_axes([.29,.253,.64,.48])
+    labels=[];items=[]
+    for stage,tag in (("registered-leading","112 tokens"),("extended-leading","512 tokens")):
+        for a,shortname in (("generic","Generic review"),("self-check","Accuracy check")):
+            items.append(pop[stage]["outcomes"][a]);labels.append(shortname+" · "+tag)
+    palette=(("best",TEAL),("worse","#c37d4d"),("infeasible",RUST),("unresolved","#c3cacf"))
+    for i,row in enumerate(items):
+        pos=0
+        for name,color in palette:
+            value=row[name];ax.barh(i,value,left=pos,color=color,height=.54)
+            if value>=2:ax.text(pos+value/2,i,str(value),fontsize=9.6,ha="center",va="center",color="white" if name in ("best","infeasible") else INK)
+            pos+=value
+    ax.set_xlim(0,max(1,sum(items[0].values())));ax.set_yticks(range(4),labels);ax.invert_yaxis();ax.set_facecolor(PAPER)
+    ax.spines[["top","left","right"]].set_visible(False);ax.spines["bottom"].set_color(LINE);ax.tick_params(labelsize=10,length=0)
+    ax.set_xlabel("Source notes",fontsize=9,color=MUTE)
+    for i,((name,color),label) in enumerate(zip(palette,("Best feasible","Lower priority","Infeasible","Unresolved"))):
+        x=.075+i*.238;box(f,x,.123,.015,.025,color);put(f,x+.023,.131,label,9.5)
+    put(f,.045,.05,"An unresolved review or first action retains its trial. The same opening-name rule is applied at both budgets.",9.2,MUTE)
+    finish(f,"review-budget")
 def main():
     design();names={"design":["analysis-pilot.json.gz","registration.json"]}
     if (D/"analysis-heldout.json.gz").exists():
@@ -107,6 +129,22 @@ def main():
                     key="own/"+a+"/"+tag
                     if key in c:
                         name=prefix+"-"+wanted;case(name,c[key],a,tag);names[name]=["casebook-heldout.json.gz","analysis-heldout.json.gz"];break
-    lineage=[dict(path="figures/rescue/"+k+".pdf",inputs={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [*(D/f for f in vv),Path(__file__),ROOT/"scripts/prerequisite_figures.py"]}) for k,vv in names.items()]
+    if (D/"sensitivity-summary.json.gz").exists():
+        review_budget(read("sensitivity-summary.json.gz"));names["review-budget"]=["sensitivity-summary.json.gz"]
+        ext=read("sensitivity-cases.json.gz")
+        for slot,options in (("rescue",("rescue",)),("adverse",("regression","failed"))):
+            tag=next((t for t in options if "own/"+t in ext),None)
+            if tag:
+                v=ext["own/"+tag];messages=json.loads((ROOT/"prompts/decision_rescue/text.json").read_bytes())
+                row=dict(v,family=v["source"].split("-")[1],kind="own, 512-token review",
+                         arms={a:dict(message=messages["check" if a=="self-check" else "generic"],response=v["reviews"][a],decision=v["answers"][a],score=v["scores"][a]) for a in ("generic","self-check")})
+                name="extended-"+slot;case(name,row,"self-check",tag);names[name]=["sensitivity-cases.json.gz","../../prompts/decision_rescue/text.json"]
+    if (D/"world-audit.json.gz").exists():
+        inv=read("world-audit.json.gz")["cases"].get("opening/gemma/invariant/C-B/regression")
+        if inv:
+            row=dict(inv,family=inv["source"].split("-")[1],kind="own, fallback has priority",
+                     arms={a:dict(message=q["message"],response="Received.",decision=q["answer"],score=q["score"]) for a,q in inv["arms"].items()})
+            case("fallback-regression",row,"correction","regression");names["fallback-regression"]=["world-audit.json.gz"]
+    lineage=[dict(path="figures/rescue/"+k+".pdf",inputs={str(p.resolve().relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [*(D/f for f in vv),Path(__file__),ROOT/"scripts/prerequisite_figures.py"]}) for k,vv in names.items()]
     (D/"figure-lineage.json").write_text(json.dumps(lineage,sort_keys=True,indent=2)+"\n")
 if __name__=="__main__":main()
