@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end": 1797335579.6748765,
+  "peak_device_bytes": 8518631424,
+  "samples": 421,
+  "stage": "self-heldout-qwen",
+  "start": 1797335275.2032716,
+  "status": "complete"
+}

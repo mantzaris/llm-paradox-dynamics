@@ -18,5 +18,71 @@
       "scripts/first_decision_figures.py": "beea8b6e9dc5c51c17cd8a2d53e6338f08b95afb0d961215eba04bba382372ae",
       "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e"
     }
+  },
+  {
+    "figure": "figures/first_decision/two-endpoints.pdf",
+    "inputs": {
+      "configs/first_decision/scenarios.json": "2f24959fa337256bbbc2c33898c30fbb58f3b109141a2fd054fbc21e061aee0c",
+      "results/first_decision/analysis-heldout.json": "3014d6d1e6e5f5e0a0ce517336d91fcd4904ceb25eb7c5d0fd065964a7097822",
+      "scripts/first_decision_figures.py": "beea8b6e9dc5c51c17cd8a2d53e6338f08b95afb0d961215eba04bba382372ae",
+      "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e"
+    }
+  },
+  {
+    "figure": "figures/first_decision/mechanisms.pdf",
+    "inputs": {
+      "configs/first_decision/scenarios.json": "2f24959fa337256bbbc2c33898c30fbb58f3b109141a2fd054fbc21e061aee0c",
+      "results/first_decision/analysis-heldout.json": "3014d6d1e6e5f5e0a0ce517336d91fcd4904ceb25eb7c5d0fd065964a7097822",
+      "scripts/first_decision_figures.py": "beea8b6e9dc5c51c17cd8a2d53e6338f08b95afb0d961215eba04bba382372ae",
+      "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e"
+    }
+  },
+  {
+    "figure": "figures/first_decision/eight-reveals.pdf",
+    "inputs": {
+      "configs/first_decision/scenarios.json": "2f24959fa337256bbbc2c33898c30fbb58f3b109141a2fd054fbc21e061aee0c",
+      "results/first_decision/analysis-heldout.json": "3014d6d1e6e5f5e0a0ce517336d91fcd4904ceb25eb7c5d0fd065964a7097822",
+      "scripts/first_decision_figures.py": "beea8b6e9dc5c51c17cd8a2d53e6338f08b95afb0d961215eba04bba382372ae",
+      "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e"
+    }
+  },
+  {
+    "figure": "figures/first_decision/self-written.pdf",
+    "inputs": {
+      "configs/first_decision/scenarios.json": "2f24959fa337256bbbc2c33898c30fbb58f3b109141a2fd054fbc21e061aee0c",
+      "results/first_decision/analysis-heldout.json": "3014d6d1e6e5f5e0a0ce517336d91fcd4904ceb25eb7c5d0fd065964a7097822",
+      "scripts/first_decision_figures.py": "beea8b6e9dc5c51c17cd8a2d53e6338f08b95afb0d961215eba04bba382372ae",
+      "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e"
+    }
+  },
+  {
+    "figure": "figures/first_decision/planted-change.pdf",
+    "inputs": {
+      "configs/first_decision/scenarios.json": "2f24959fa337256bbbc2c33898c30fbb58f3b109141a2fd054fbc21e061aee0c",
+      "results/first_decision/analysis-heldout.json": "3014d6d1e6e5f5e0a0ce517336d91fcd4904ceb25eb7c5d0fd065964a7097822",
+      "results/first_decision/casebook-heldout.json.gz": "34882b155192edd2d83f83d1ed4102724612391c032a02068a7985dab66ffc0f",
+      "scripts/first_decision_figures.py": "beea8b6e9dc5c51c17cd8a2d53e6338f08b95afb0d961215eba04bba382372ae",
+      "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e"
+    }
+  },
+  {
+    "figure": "figures/first_decision/planted-stable.pdf",
+    "inputs": {
+      "configs/first_decision/scenarios.json": "2f24959fa337256bbbc2c33898c30fbb58f3b109141a2fd054fbc21e061aee0c",
+      "results/first_decision/analysis-heldout.json": "3014d6d1e6e5f5e0a0ce517336d91fcd4904ceb25eb7c5d0fd065964a7097822",
+      "results/first_decision/casebook-heldout.json.gz": "34882b155192edd2d83f83d1ed4102724612391c032a02068a7985dab66ffc0f",
+      "scripts/first_decision_figures.py": "beea8b6e9dc5c51c17cd8a2d53e6338f08b95afb0d961215eba04bba382372ae",
+      "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e"
+    }
+  },
+  {
+    "figure": "figures/first_decision/self-stable.pdf",
+    "inputs": {
+      "configs/first_decision/scenarios.json": "2f24959fa337256bbbc2c33898c30fbb58f3b109141a2fd054fbc21e061aee0c",
+      "results/first_decision/analysis-heldout.json": "3014d6d1e6e5f5e0a0ce517336d91fcd4904ceb25eb7c5d0fd065964a7097822",
+      "results/first_decision/casebook-heldout.json.gz": "34882b155192edd2d83f83d1ed4102724612391c032a02068a7985dab66ffc0f",
+      "scripts/first_decision_figures.py": "beea8b6e9dc5c51c17cd8a2d53e6338f08b95afb0d961215eba04bba382372ae",
+      "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e"
+    }
   }
 ]

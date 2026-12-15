@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end": 1797335730.7814534,
+  "peak_device_bytes": 335544320,
+  "samples": 3,
+  "stage": "analyze-heldout-panel",
+  "start": 1797335729.5496118,
+  "status": "complete"
+}

@@ -114,7 +114,17 @@ def body_results(z):
     a(plots("self-written","The original note is screened for an asserted wrong link and for an existing choice before any replay is eligible. All rejected and unresolved note ballots are available."))
     if sarm["blocks"]:
         v=sarm["groups"]["all"];r=v["contrasts"]["intact-corrected"];k=v["contrasts"]["intact-neutralized"]
-        a(f"The qualifying notes produced {sarm['blocks']} matched blocks. Intact minus corrected changed the bad-decision rate by "+pct(r["estimate"],True)+" percentage points, and intact minus neutralized by "+pct(k["estimate"],True)+". Their structure intervals were "+interval(r["interval"])+" and "+interval(k["interval"])+". The former contrast covered "+str(r["structures"])+" independent mechanisms. An interval is omitted when only one mechanism contributed.")
+        review=read("own-review-heldout.json.gz");registration=read("registration.json")
+        sources=[n for n in registration["spontaneous_notes"] if review[n["id"]]["eligible"]]
+        origin=sources[0];f=registration["frames"][f"{origin['key']}-m{origin['mapping']}-o{origin['order']}"];example=review[origin["id"]]["edits"]
+        a("The first qualifying working note read "+q(example["intact"],400)+". Its repaired counterpart read "+q(example["corrected"],400)+". The two authoritative clauses were "+q(f["rules"][0],300)+" and "+q(f["rules"][1],300)+".")
+        if all(review[n["id"]]["edits"]["intact"]==example["intact"] and (n["key"],n["model"],n["mapping"],n["order"])==(origin["key"],origin["model"],origin["mapping"],origin["order"]) for n in sources):
+            a("Every registered qualifying source reproduced this exact wording in the same mapping and presentation. The parenthesis names the operation that genuinely needs the resource, while the preceding display name denotes the other operation. This is direct evidence of a name-to-operation mismatch. Repeated draws of that sentence supply one independent mechanism.")
+        comparison=f"The qualifying notes produced {sarm['blocks']} matched blocks. Intact minus corrected changed the bad-decision rate by "+pct(r["estimate"],True)+" percentage points, and intact minus neutralized by "+pct(k["estimate"],True)+"."
+        if r["interval"]:comparison+=" Their 95\\% mechanism intervals were "+interval(r["interval"])+" and "+interval(k["interval"])+"."
+        else:comparison+=" Only one independent mechanism supplied those pairs, so a between-mechanism interval could not be estimated."
+        comparison+=" The first named action changed in "+str(r["action_changes"])+"/"+str(r["observable"])+" intact-versus-corrected pairs and "+str(k["action_changes"])+"/"+str(k["observable"])+" intact-versus-neutralized pairs. Correcting the note changed the number of correct ownership answers from "+str(v["arms"]["intact"]["belief"]["right"])+" to "+str(v["arms"]["corrected"]["belief"]["right"])+"."
+        a(comparison)
         cols=[]
         for arm in ("intact","corrected","neutralized"):
             zarm=v["arms"][arm];vals=zarm["actions"];cols.append([arm.capitalize(),zarm["n"],vals["best"],vals["feasible-worse"],vals["infeasible"],vals["unresolved"],zarm["belief"]["right"]])
@@ -135,6 +145,11 @@ def body_results(z):
             if any(k in examples for k in ("harm","changed-action")):a(plots("alias-change","An additional corroborated own-note mistake with a change in the first action."))
             if any(k in examples for k in ("stable-owner-changed","stable-best","stable-bad")):a(plots("alias-stable","An additional corroborated own-note mistake with a stable first action."))
     a(r"\section{Interpretation and limits}")
+    source=read("completion-summary.json") if (D/"completion-summary.json").exists() else p
+    sg=source["groups"];gs=sg["gemma-sensitive"]["contrasts"]["wrong-neutral"];qs=sg["qwen-sensitive"]["contrasts"]["wrong-neutral"]
+    g0=sg["gemma-insensitive"]["contrasts"]["wrong-neutral"];q0=sg["qwen-insensitive"]["contrasts"]["wrong-neutral"]
+    a("The pooled comparison masks two different responses to the intervention. On the sensitive reveals Gemma made "+str(gs["paired"]["harm"])+" best-to-bad switches and "+str(gs["paired"]["benefit"])+" switches back to a best action under the wrong note. For Qwen the corresponding numbers were "+str(qs["paired"]["harm"])+" and "+str(qs["paired"]["benefit"])+". In the invariant controls the wrong note changed bad-action rates by "+pct(g0["estimate"],True)+" points in Gemma and "+pct(q0["estimate"],True)+" in Qwen. A change in those controls cannot be explained by faithfully applying the false rule to the stated facts. Simple comparisons to an untouched answer conflate this wording sensitivity with the effect of misassigning the requirement.")
+    a("The booking example makes the distinction between action and stated understanding concrete. Gemma moved from validating the existing reservation to sending the customer to the walk-up counter. The explanation invoked a missing countersignature that only an amendment needed. Yet in both matched ownership probes Gemma identified the amendment procedure. The two outputs support a behavioral claim about the next action and leave the target's internal representation undetermined.")
     a("An intervention at this boundary can affect a first commitment because none of the three candidate actions is determined by the standing rules alone. The matching holds the actual rule text, reveal, menu, model and sampling seed fixed. Changing the note can therefore be assigned a causal interpretation for the sampled input histories. The direction and frequency of individual switches matter alongside their average, since deterioration and improvement can offset each other.")
     a("The intervention occupies an assistant-authored history slot. Instruction following, recency, deference to one's own past text and an actual change in the represented rule could all produce sensitivity. A separate ownership answer measures an expressed assignment. It cannot show which internal operation produced an action. The models wrote their own notes in response to an explicit request for a rule summary. Their errors in that setting need not have the same frequency as mistakes in unprompted deliberation. The small checkpoints, two target seeds, finite label assignments, related binary decision pattern and eight selected mechanisms limit generalization. The counterbalanced presentation order varies with the decoding draw within each mapping; the experiment estimates the note effect holding both fixed and does not estimate their independent effects.")
     return out
@@ -147,6 +162,8 @@ def compose():
         completed=read("completion-summary.json") if (D/"completion-summary.json").exists() else None
         extra=len(read("alias-summary.json")["additional"]) if (D/"alias-summary.json").exists() else 0
         main="Across "+str(c["n"])+" registered blocks, misassigned notes yielded "+str(c["bad_a"])+" proven bad first actions and neutral notes "+str(c["bad_b"])+". The difference was "+pct(c["estimate"],True)+" percentage points (95\\% mechanism interval "+interval(c["interval"])+")."
+        conditioned=z["planted"]["groups"];active=conditioned["sensitive"]["contrasts"]["wrong-neutral"];invariant=conditioned["insensitive"]["contrasts"]["wrong-neutral"]
+        main+=" Where the false rule predicted a different best action, the difference was "+pct(active["estimate"],True)+" points, versus "+pct(invariant["estimate"],True)+" in the invariant controls."
         if completed:
             cr=completed["groups"]["all"]["contrasts"]["wrong-neutral"]
             main+=" A completion procedure registered during acquisition for "+str(completed["affected_blocks"])+" blocks with noncanonical acknowledgements exposed every assigned case. The full comparison gave "+str(cr["bad_a"])+" versus "+str(cr["bad_b"])+" bad first actions, a difference of "+pct(cr["estimate"],True)+" points ("+interval(cr["interval"])+"). Wrong-owner answers on a separate sibling changed by "+pct(cr["ownership"]["estimate"],True)+" points."
@@ -154,8 +171,13 @@ def compose():
         if not completed and p["arms"]["baseline"]["missing"]:
             main+=" The one-word acknowledgement screen withheld "+str(p["arms"]["baseline"]["missing"])+" blocks. Their separately registered completion is pending."
         if extra:own+=" An independent functional-name audit added "+str(extra)+" sources."
-        if eligible or extra:own+=" Their matched replays are reported separately."
-        else:own+=" The causal comparison therefore applies to planted notes."
+        if eligible:
+            r=z["self"]["groups"]["all"]["contrasts"]["intact-corrected"]
+            own+=" Keeping versus correcting the original mistake changed "+str(r["action_changes"])+" of "+str(r["observable"])+" first actions across "+("one mechanism." if r["structures"]==1 else str(r["structures"])+" mechanisms.")
+        if extra:
+            r=read("alias-summary.json")["contrasts"]["corrected"]
+            own+=" In the additional audit, keeping versus correcting the wording changed "+str(r["action_changes"])+" of "+str(r["observable"])+" first actions."
+        if not (eligible or extra):own+=" The causal comparison therefore applies to planted notes."
         a("A previous replay corrected a misplaced prerequisite after the model had already named its action. Here the model learns the request, resource availability and priority only after its assistant history is set. We compare a correct resource assignment, a wrong assignment, a neutral note and an untouched acknowledgement in eight held-out decision mechanisms. "+main+" "+own)
     else:a("Registered progress report. The cabinet pilot tested whether a decision and a separate ownership answer can follow a genuinely choice-free prefix. The frozen held-out experiment assigns four histories to each of 512 paired decision blocks across eight mechanisms. Its native acquisition is in progress.")
     a(r"\end{abstract}")
