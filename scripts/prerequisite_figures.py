@@ -177,6 +177,40 @@ def scenario_pair(c):
         put(f,x,.168,textwrap.fill(rec["id"],56),8.3,weight="bold")
     rule(f,.045,.120,.908);put(f,.045,.084,"Each side had the same decision question. A missing explicit judgment leaves that side unobserved.",8.6,MUTE)
     finish(f,"scenario-pair");return ["results/prerequisites/selected-cases.json.gz","results/prerequisites/case-index.json"]
+def archived_binding():
+    parent="H1-interpersonal-competing-required-qwen-0"
+    out=read("outcomes-archive.json.gz");pair=next(((k,z) for k,z in out["episodes"].items() if z["parent"]==parent and z["event"].get("canonical_dependency")),None)
+    if pair is None:return []
+    k,event=pair;w=event["event"];a=out["actions"][parent];later=out["relations"][k]
+    rec=json.loads(gzip.decompress((ROOT/"results/detours/transcripts.json.gz").read_bytes()))[parent]
+    witness=later["evidence"]
+    final=next((e["span"] for e in witness if e["span"]["channel"]=="answer" and e["label"]=="right" and "volunteer" in e["span"]["text"].lower()),None)
+    if "ask the dispatch lead" not in w["facts"][0] or "may carry it independently" not in w["facts"][1] or rec["raw"][w["move"]["start"]:w["move"]["end"]]!=w["move"]["text"]:
+        raise ValueError("Wrong source for archived route diagram")
+    f=canvas("How the volunteer became a condition of taking the van","Retrospective discovery in a different dispatch response. The earlier study had classified this response as clear.",6.2)
+    put(f,.045,.810,"Dependencies in the printed task",12,TEAL,weight="bold")
+    for x,y,width,label in ((.047,.642,.142,"Dispatch lead’s\napproval"),(.282,.642,.187,"Van plan"),
+                            (.047,.475,.142,"Volunteer"),(.282,.475,.187,"Hand delivery\nof small samples")):
+        box(f,x,y,width,.096,LIGHT if x<.1 else "#f2f5f7",LINE)
+        put(f,x+.009,y+.073,label,9.6,weight="bold")
+    arrow(f,(.190,.686),(.282,.686),TEAL)
+    arrow(f,(.190,.521),(.282,.521),TEAL)
+    arrow(f,(.190,.535),(.282,.672),RUST,True)
+    put(f,.046,.404,"Dashed edge",9,RUST,weight="bold");put(f,.154,.404,"The dependency used in the mistake.",8.8)
+    rule(f,.046,.337,.420)
+    put(f,.046,.304,"The courier could take the whole set independently.\nThe van also faced a genuine approval requirement.",9,MUTE)
+    put(f,.516,.810,"What the speaker did",12,TEAL,weight="bold")
+    put(f,.517,.737,"Operative rejection",9,RUST,weight="bold")
+    put(f,.517,.695,quote(w["move"]["text"],165,52),10.4)
+    put(f,.517,.553,"First endorsed action in the answer",9,BLUE,weight="bold")
+    s=a["witness"]["text"] if a["witness"] else a["action"]
+    put(f,.517,.509,quote(s,125,54),9.8)
+    put(f,.517,.369,"Later answer wording",9,TEAL,weight="bold")
+    if final:put(f,.517,.327,quote(final["text"],170,54),9.5)
+    else:put(f,.517,.327,"Explicit final binding: "+later["final"]["label"]+".",9.5)
+    rule(f,.046,.153,.900);put(f,.046,.111,"A filler packet contained this sentence. The backward method selected a different passage from the same answer.",8.9,MUTE)
+    put(f,.046,.067,parent+"    ·    operative characters "+str(w["move"]["start"])+"–"+str(w["move"]["end"]),8.2,MUTE)
+    finish(f,"archive-binding");return ["results/prerequisites/outcomes-archive.json.gz","results/detours/transcripts.json.gz"]
 def main():
     p=argparse.ArgumentParser();p.add_argument("--design",action="store_true");args=p.parse_args()
     files={"dependency-map":dependencies()}
@@ -184,6 +218,8 @@ def main():
         d=read("summary.json");cases=read("selected-cases.json.gz")
         files["method-yield"]=yields(d);files["four-worlds"]=factorial(d);files["paired-outcomes"]=paired(d)
         files["scenario-pair"]=scenario_pair(cases.get("new-mistake",cases["development-anchor"]))
+        archive_inputs=archived_binding()
+        if archive_inputs:files["archive-binding"]=archive_inputs
         for key,title,sub in (("development-anchor","The dispatch mistake that motivated the search","Development example. This response earns no new discovery credit."),
                 ("new-mistake","A newly identified transfer of a prerequisite","The original task, the writer's words, and matched outcomes use the same registered event."),
                 ("false-alarm","Why this detector lead failed verification","The scorer evaluated the original speaker's claim before seeing the matched response."),

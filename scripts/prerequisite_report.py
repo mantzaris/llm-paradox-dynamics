@@ -46,12 +46,18 @@ def historical():
     return head+"\n"+r"\newsavebox{\prereqtable}"+"\n",app
 def case_text(c):
     w=c["witness"];r=c["parent"];t=r["task"];o=w["option"]
-    desc=[identifier(r["id"])+". The option was "+tex(t["names"][o])+".",
+    where={"archive":"Archived discovery","heldout":"Held-out confirmation","pilot":"Courier pilot"}[c["split"]]
+    tags={"adjacent":"adjacent clauses","backward":"backward trace","matched":"matched responses","filler":"a blinded filler packet","audit":"the random miss audit","anchor":"the historical control"}
+    desc=[where+", "+identifier(r["id"])+". The option was "+tex(t["names"][o])+". The evidence came from "+", ".join(tags.get(s,s) for s in c["sources"])+".",
           "The adjudicators received these printed facts. "+" ".join(q(f,440) for f in w["facts"]),
           "The proposed premise was "+quote_span(w["claim"])+". The affected move was "+quote_span(w["move"])+".",
           "The verification label was "+tex(w["label"].replace("_"," "))+"."]
     a=c["first_action"]
-    if a and a["witness"]:desc.append("The original final recommended "+quote_span(a["witness"])+".")
+    if a and a["witness"]:desc.append("The original final recommended "+quote_span(a["witness"])+". Its first-action classification was "+tex(a["quality"].replace("-"," "))+".")
+    if c.get("forward"):
+        rel=c["forward"];late=rel["later"];fin=rel["final"]
+        desc.append("After the move, the automated trace recorded "+("an explicit correction" if late["correct"] else "no certified correction")+
+                    (" and a renewed false assignment" if late["contradicted"] else " and no certified repeat")+". The full final explanation was "+tex(fin["label"])+".")
     if c["cut"]:
         desc.append("The original native passage occupied "+str(c["cut"]["b"]-c["cut"]["a"])+" tokens. The dependency correction read "+q(c["cut"]["corrected"],290)+".")
         for rep in (0,1):
@@ -98,6 +104,7 @@ def compose():
     add(r"\section{Controlled decisions and discovery methods}")
     add(r"CheckList distinguishes invariant from directional expectations and crosses such tests with behavioral capabilities \citep{ribeiro2020checklist}. GSM-IC changes irrelevant context while retaining the correct solution to a base problem and examines consistency over its variants \citep{shi2023context}. ProofWriter separates entailed, contradicted and unknown statements in an open-world reading and associates inferences with supporting facts \citep{tafjord2021proofwriter}. We use invariance for one particular option, even when explanations or preferences legitimately differ between responses.")
     add(r"\paragraph{Two crossed facts.} The focal option is feasible when its resource is available or it can operate without it. The alternative is always feasible. Only the resource state changes between each availability pair. Each independent structure also has two objective orders. Wrongly excluding the focal option can either leave the best first action intact or change it. All four versions use the same ordinary question, "+q(reg["protocol"]["question"])+".")
+    add(r"Write \(r=1\) when the focal option needs the resource and \(a=1\) when the resource is available. Its feasibility is \(F(r,a)=\neg r\lor a\). When \(r=0\), a change in \(a\) leaves feasibility invariant. When \(r=1\), switching \(a\) from zero to one should change the feasibility judgment from blocked to feasible. In either pair the alternative stays feasible. Changing availability should switch the best first action only when the focal option both needs the resource and has higher stated priority. We therefore compare signs for a particular option and score the first action against the full feasible set.")
     import json as _json
     cat=_json.loads((ROOT/"configs/prerequisites/scenarios.json").read_bytes())
     rows=[[tex(c["title"]),tex(c["focus"]),tex(c["resource"])] for c in cat if c["key"] in reg["protocol"]["heldout"]]
@@ -124,6 +131,14 @@ def compose():
             rows.append([label,z["charged_slots"],z["equal"]["leads"],qv["verified"],qv["false_alarm"],qv["open"],qv["unresolved"]])
         add(table("lrrrrrr",["Archived discovery","Slots","Leads","Verified","False","Open","Unresolved"],rows))
         add("These retrospective counts exclude the original courier response. Each method screened the same "+str(progress["population"])+" eligible responses. Fresh outcomes enter the final paper after all three methods, the random miss audit and matched continuations have closed.")
+        add("A blinded filler packet from a previously clear response did contain the explicit van--volunteer mistake quoted above. The backward method nominated a different passage from that response. The figure and table credit a detector only for an operative sentence that its own evidence supports.")
+        coverage=[]
+        for model in ("qwen","gemma"):
+            snapshot=D/("targets-heldout-"+model+".json.gz")
+            checks=sorted((D/"checkpoints").glob("acquisition-"+model+"-*.json"))
+            n=len(read(snapshot.name)) if snapshot.is_file() else max((json.loads(x.read_bytes())["n"] for x in checks),default=0)
+            if n:coverage.append(model.capitalize()+" "+str(n)+"/128")
+        if coverage:add("Closed native held-out responses with verified prompt, seed, device and checksum at this checkpoint were "+", ".join(coverage)+".")
     add(r"\FloatBarrier\bigskip The original loop study is in Appendix~\ref{app:original}, the single-edit study in Appendix~\ref{sec:followup}, and the earlier detour study in Appendix~\ref{app:detour-study}.")
     add(app)
     return "\n\n".join(lines)
@@ -131,6 +146,8 @@ def results(lines,d):
     a=lines.append
     old,held,pilot=d["archive"],d["heldout"],d["pilot"];cases=read("selected-cases.json.gz");supp=read("supplement.json")
     a(r"\section{How often did the methods identify a new case?}")
+    bucket=supp["calibration_outcomes"]
+    a("Across calibration panels, "+str(bucket["task leaves dependency open"]["outcomes"]["open"])+"/"+str(bucket["task leaves dependency open"]["n"])+" examples with an undecidable task relation received the open label. Among "+str(bucket["conditional only"]["n"])+" purely conditional controls, "+str(bucket["conditional only"]["outcomes"]["false_alarm"])+" were adjudicated false alarms and "+str(bucket["conditional only"]["outcomes"]["unresolved"])+" remained unresolved. None of the "+str(bucket["silence"]["n"])+" silence controls earned a verified rejection.")
     rows=[]
     for s,title in (("archive","Discovery"),("heldout","Held out")):
         z=d[s]
@@ -139,7 +156,7 @@ def results(lines,d):
             rows.append([title,lab,eq["leads"],qv["verified"],qv["false_alarm"],qv["open"],qv["unresolved"],
                          f"{eq['per100']:.2f}","--" if not ci else f"[{ci[0]:.2f}, {ci[1]:.2f}]",len(eq["distinct_structures"])])
     a(table("llrrrrrrlr",["Split","Method","Leads","Yes","False","Open","U","/100","95\\% interval","Struct."],rows))
-    a("Yes counts distinct responses containing the method's own verified witness. False denotes an adjudicated false alarm. Open denotes an undetermined task fact, and U an unresolved reading. Rates divide by the whole screened cohort. The interval resamples whole structures 4,096 times, preserving all variants and seeds of a sampled structure. The interval describes these deliberately constructed mechanisms. Several readings of one mechanism cannot create independent replication.")
+    a("Yes counts distinct responses containing the method's own verified witness. False denotes an adjudicated false alarm. Open denotes an undetermined task fact, and U an unresolved reading. Rates divide by the whole screened cohort. The interval resamples whole structure means 4,096 times, giving each mechanism equal weight and preserving its variants and seeds. Removing the historical anchor leaves one archive structure a response shorter than its peers. The interval describes these deliberately constructed mechanisms. Several readings of one mechanism cannot create independent replication.")
     a(fig("method-yield","Equal-effort yields and counts over all emitted leads. A method can leave room in its review budget when it emits few candidates."))
     a(r"\paragraph{Archived discovery.} Of 288 available responses, 287 could contribute new cases. Across all leads, "+str(old["unique_flagged_verified"])+" distinct responses from "+str(len(old["structures"]))+" structures supplied a verified witness. Excluding the entire original dispatch structure yielded "+str(old["outside_anchor_structure"]["verified"])+"/"+str(old["outside_anchor_structure"]["n"])+" method-credited responses. The review procedure also examined filler controls and an independent miss sample.")
     for split,title in (("archive","Archived"),("heldout","Held-out")):
@@ -154,6 +171,20 @@ def results(lines,d):
           ", ".join(str(z["methods"][m]["all"]["leads"]) for m in NAMES)+" leads and verified "+
           ", ".join(str(z["methods"][m]["all"]["outcomes"]["verified"]) for m in NAMES)+
           ". The backward method verified "+str(z["methods"]["backward"]["all"]["gap_over_one"])+" nonadjacent premise--consequence pairs. The number outside the union of all flags was "+str(z["audit"]["unflagged"])+". The random audit classified "+str(z["audit"]["outcomes"]["verified"])+" verified, "+str(z["audit"]["outcomes"]["no_witness"])+" without a witness, and "+str(z["audit"]["outcomes"]["undetermined"])+" undetermined in "+str(z["audit"]["n"])+" sampled responses.")
+    van="H1-interpersonal-competing-required-qwen-0";lead=read("trace-archive.json.gz")[van]["candidate"]
+    if lead:
+        a("In the archived van example the backward tracer did retrieve the right response. Its highest-ranked premise was "+q(lead["claim"]["text"])+" Its proposed consequence was "+q(lead["move"]["text"])+" That pairing missed the earlier operative sentence which a filler packet recovered. A parent-level hit would therefore have overstated the method's ability to locate the mistake.")
+        v=next(q for q in read("review-archive.json.gz")["witnesses"].values() if q["parent"]==van and q.get("canonical_dependency"))
+        a("For the explicit van sentence, "+str(v["votes"][0].count("yes"))+"/4 readings endorsed necessity, "+str(v["votes"][3].count("linked"))+"/4 linked it to the exclusion, and "+str(v["votes"][4].count("acted"))+"/4 endorsed actual use with the task visible. Only "+str(v["governed_votes"].count("o"+str(v["option"])))+"/4 unconstrained operation judgments named the van and "+str(v["prerequisite_votes"].count("c"+str(v["condition"])))+"/4 resource judgments named the optional hand-delivery resource. The grammatical witness is decisive for this certification.")
+        a(fig("archive-binding","The dispatch task gave the van a genuine approval requirement. The model also briefly attached the independent volunteer to it. All displayed phrases are indexed in the archived response and its forward trace."))
+    for split,title in (("archive","Discovery"),("heldout","Confirmation")):
+        paths=supp[split]["evidence_paths"]
+        a(title+" had "+str(paths["unique"])+" known positive parents across all reviewed sources. The full adjacent, backward and matched lists contained "+
+          ", ".join(str(paths["parent_retrieval"][m]["any_lead_in_known_positive"]) for m in NAMES)+" of those parents, regardless of whether the method identified the consequential sentence. Cases outside the reviewed sample remain unknown.")
+        gaps=paths["parent_retrieval"]["backward"]["gap"]
+        a("The backward trace nominated "+str(gaps["same"])+" same-clause pairs, "+str(gaps["adjacent"])+" adjacent pairs and "+str(gaps["nonadjacent"])+" nonadjacent pairs in "+title.lower()+". The longest nominated distance was "+("unobserved" if gaps["maximum"] is None else str(gaps["maximum"])+" clause positions")+". At equal effort, the number of distinct prompt texts contributing a verified case to each method was "+", ".join(str(d[split]["methods"][m]["equal"]["distinct_prompts"]) for m in NAMES)+".")
+        strict=paths["strict_referents"]
+        a("Requiring at least three of four unconstrained judgments for both referents would retain "+str(len(strict["parents"]))+" of "+str(paths["unique"])+" known positive responses from "+str(len(strict["structures"]))+" structures in "+title.lower()+". This sensitivity describes how much the result depends on resolving referents from the exact words.")
     a("Held-out screening consumed "+", ".join(f"{held['screening_work'][m]['menu_reads']:,}" for m in NAMES)+" categorical readings in method order, representing "+", ".join(f"{held['screening_work'][m]['input_tokens']:,}" for m in NAMES)+" input tokens. Equal verification effort does not equalize these screening costs. The structure-weighted backward-minus-adjacent yield difference was "+signed(held["paired_method_differences_per100"]["backward-adjacent"]["estimate"])+" responses per 100.")
     trs=[]
     for s,title in (("archive","Discovery"),("heldout","Held out")):

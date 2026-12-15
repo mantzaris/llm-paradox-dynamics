@@ -54,6 +54,29 @@ def summarize(split,study):
     if not paths["structures"] and mechanisms:
         alpha=torch.tensor(.05,dtype=torch.float64,device=DEVICE)
         paths["zero_structure_upper95"]=float(1-alpha.pow(1/len(mechanisms)))
+    slots=read("review-"+split+".json.gz")["slots"]
+    localization={}
+    for name,file in (("adjacent","adjacent"),("backward","trace"),("matched","matched")):
+        bank=read(file+"-"+split+".json.gz")
+        if name=="matched":bank=bank["parents"]
+        flagged={p for p,q in bank.items() if q["candidate"]} & set(cohort)
+        ranked={q["parent"] for q in slots[name] if q["lead"]}
+        localization[name]=dict(any_lead_in_known_positive=indicator(evidence,lambda p:p in flagged),
+                equal_lead_in_known_positive=indicator(evidence,lambda p:p in ranked),known_positive_parents=len(evidence))
+        gaps=[bank[p]["candidate"]["gap"] for p in flagged]
+        localization[name]["gap"]=dict(same=tally(x==0 for x in gaps),adjacent=tally(x==1 for x in gaps),
+                    nonadjacent=tally(x>1 for x in gaps),maximum=int(torch.tensor(gaps,device=DEVICE).max()) if gaps else None)
+    paths["parent_retrieval"]=localization
+    episodes=read("outcomes-"+split+".json.gz")["episodes"]
+    strict=set();by_grammar={"literal_adjacent":set(),"literal_single":set()}
+    for event in episodes.values():
+        if event["anchor"]:continue
+        w=event["event"];parent=event["parent"]
+        if w["governed_votes"].count("o"+str(w["option"]))>=3 and w["prerequisite_votes"].count("c"+str(w["condition"]))>=3:strict.add(parent)
+        if w.get("exclusive_adjacent"):by_grammar["literal_adjacent"].add(parent)
+        if w.get("canonical_dependency"):by_grammar["literal_single"].add(parent)
+    paths["strict_referents"]=dict(parents=sorted(strict),structures=sorted({lookup[p]["task"]["structure"] for p in strict}),
+        literal_adjacent=sorted(by_grammar["literal_adjacent"]),literal_single=sorted(by_grammar["literal_single"]))
     out=dict(follow=f,models=models,structures=by_structure,evidence_paths=paths)
     if held:
         acts=read("outcomes-"+split+".json.gz")["actions"]
@@ -69,6 +92,11 @@ def main():
         peak=max(r["peak_device_bytes"] for r in rows)
         if peak>SPEC["ceiling_bytes"]:raise ValueError("Device ceiling exceeded")
         supp={s:summarize(s,stats[s]) for s in ("archive","pilot","heldout")}
+        cases=[r for n in ("calibration","calibration-challenge","calibration-replication","calibration-referents","calibration-adjacent","calibration-canonical") for r in read(n+".json.gz")["cases"]]
+        groups={"task leaves dependency open":[r for r in cases if r["expected"]=="open"],
+                "conditional only":[r for r in cases if r["expected"]=="negative" and ("conditional" in r["kind"] or "hypothetical" in r["kind"])],
+                "silence":[r for r in cases if r["kind"] in ("silence","silent")]}
+        supp["calibration_outcomes"]={k:dict(n=len(v),outcomes=counts(v,lambda r:r["result"]["label"],("verified","false_alarm","open","unresolved"))) for k,v in groups.items()}
         supp["telemetry"]=dict(device=str(DEVICE),total_stages=len(rows),completed=len(finished),
             earliest_recorded=min(r["start"] for r in rows),latest_recorded=max(r["end"] for r in finished),
             sampled_stage_seconds=round(sum(r["end"]-r["start"] for r in finished),2),peak_device_bytes=peak,
