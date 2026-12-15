@@ -63,7 +63,21 @@ def method_rates(split,lookup,rev):
                by_structure={s:dict(n=len(values),verified=tally(values)) for s,values in grou.items()})
             if mode=="equal":case_sets[m]=yes
             else:screened[m]=yes
-        table.update(charged_slots=len(slots),fillers=indicator(slots,lambda s:not s["lead"]))
+        menu_sizes=[]
+        for slot in slots:
+            k=next(k for k,rows in rev["members"].items() if any(z["method"]==m and z["parent"]==slot["parent"] and z["lead"]==slot["lead"] for z in rows))
+            votes=[one for model in SPEC["models"] for pair in load(data_root()/("bindings2-blind-v1-"+split)/(k+"-"+model+".json.gz"))["ballots"] for one in pair]
+            menu_sizes.append(tally(one.get("input_tokens",0) for one in votes))
+        consumed=0;charged=[]
+        for slot,native_n in zip(slots,menu_sizes):
+            if consumed+native_n>SPEC["verification_token_budget"]:break
+            charged.append(slot);consumed+=native_n
+        selected_token={z["parent"]:allw[z["parent"]] for z in charged if z["lead"]}
+        wins={p for p,w in selected_token.items() if w["label"]=="verified"}
+        table.update(charged_slots=len(slots),fillers=indicator(slots,lambda s:not s["lead"]),verification_input_tokens=tally(menu_sizes),
+            token_budget=dict(allowance=SPEC["verification_token_budget"],used=consumed,packets=len(charged),leads=len(selected_token),
+                outcomes=counts(selected_token,lambda p:selected_token[p]["label"],LABELS),per100=100*len(wins)/len(pop),
+                distinct_structures=sorted({lookup[p]["task"]["structure"] for p in wins})))
         tables[m]=table
     contrasts={}
     for pair in (("backward","adjacent"),("matched","adjacent"),("backward","matched")):
