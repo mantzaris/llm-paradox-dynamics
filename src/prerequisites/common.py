@@ -63,7 +63,13 @@ def judge(name):
 def panel(group, jobs):
     """Each job is (opaque key, questions). Store immutable, counterbalanced ballots."""
     for m in SPEC["models"]:
-        todo=[(k,qs) for k,qs in jobs if not restore(group,k+"-"+m)]
+        todo=[]
+        for k,qs in jobs:
+            existing=restore(group,k+"-"+m)
+            if existing is None:
+                todo.append((k,qs))
+            elif existing["question_sha"]!=digest(canonical(qs)) or existing["reviewer"]!=m:
+                raise ValueError("Cached reviewer inputs differ for "+group+"/"+k)
         if not todo:continue
         reader=judge(m)
         for i,(k,qs) in enumerate(todo):

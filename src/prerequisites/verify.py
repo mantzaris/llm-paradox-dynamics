@@ -171,5 +171,7 @@ def execute(stage,split):
     if stage=="calibrate":
         from .fixtures import calibration
         calibration()
+        from .outcome_fixtures import run
+        run()
     elif stage=="audit":audit(split)
     else:verify(split)

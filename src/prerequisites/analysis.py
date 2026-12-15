@@ -1,7 +1,9 @@
 """GPU reductions for discovery, equal review effort, factorial predictions and paired continuations."""
 from collections import defaultdict
+import os
+from pathlib import Path
 import torch
-from .common import DEVICE, SPEC, digest, canonical, data_root, read, records, write
+from .common import DEVICE, SPEC, digest, canonical, data_root, load, read, records, write
 from .detect import rankhash
 
 METHODS=("adjacent","backward","matched")
@@ -10,6 +12,21 @@ def tally(values):
     return int(torch.as_tensor(list(values),dtype=torch.int64,device=DEVICE).sum())
 def indicator(items,fn):
     return tally(fn(x) for x in items)
+def screening_cost(split):
+    old=Path(os.environ.get("PREREQUISITE_OLD_ARCHIVE","/workspace/paradox-detours-data")) if split=="archive" else data_root()
+    stage="confirmation" if split=="archive" else "prerequisite-"+split
+    paths={"adjacent":[old/("d2-"+stage+"-window"),old/("d3-"+stage+"-proof")],
+           "backward":[data_root()/("trace-v1-"+split)],"matched":[data_root()/("explicit-v1-"+split)]}
+    out={}
+    for method,groups in paths.items():
+        sizes=[]
+        for directory in groups:
+            if not directory.is_dir():raise ValueError("Missing panel inputs "+str(directory))
+            for p in directory.glob("*.json.gz"):
+                z=load(p)
+                sizes.extend(one.get("input_tokens",0) for pair in z["ballots"] for one in pair)
+        out[method]=dict(menu_reads=len(sizes),input_tokens=tally(sizes),outside_context=tally(x==0 for x in sizes))
+    return out
 def counts(items,fn,levels):
     values=[fn(x) for x in items]
     return {k:tally(x==k for x in values) for k in levels}
@@ -148,7 +165,7 @@ def summary(split):
         if not labels and any(any(a!="none" for a in x) for x in votes):return "undetermined"
         return "no_witness"
     result=dict(device=str(DEVICE),methods=tables,paired_method_differences_per100=delta,n=len(primary),cohorts=cohorts,parents=membership,
-         unique_flagged_verified=len(unique),structures=sorted({lookup[p]["task"]["structure"] for p in unique}),
+         unique_flagged_verified=len(unique),structures=sorted({lookup[p]["task"]["structure"] for p in unique}),screening_work=screening_cost(split),
          union_raw=len(primary)-rev["unflagged"],audit=dict(n=len(audit["parents"]),unflagged=rev["unflagged"],missed=sorted(audit_yes),
            outcomes=counts(audit["parents"],audit_verdict,("verified","no_witness","undetermined"))),
          old_status=counts(unique,lambda p:rev["original_labels"][p],("confirmed","clear","unresolved")),forward=follow,
@@ -161,6 +178,8 @@ def reduce():
     stats={split:summary(split) for split in ("archive","pilot","heldout")}
     stats["device"]=str(DEVICE);stats["start"]=SPEC["starting_commit"]
     write("summary.json",stats)
+    from .cases import bundle
+    bundle(stats)
     raw={str(p.relative_to(data_root())):digest(p.read_bytes()) for p in sorted(data_root().rglob("*")) if p.is_file() and not p.name.endswith(".partial")}
     write("archive-index.json.gz",raw)
     print("RESULT",[(k,v["n"],v["unique_flagged_verified"],v["audit"]["missed"]) for k,v in stats.items() if isinstance(v,dict)],flush=True)
