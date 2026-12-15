@@ -7,7 +7,7 @@ from prerequisites.common import generate, watch
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("stage",choices=["generate","baseline","extract","trace","verify","audit","calibrate","freeze","outcomes","fork","reduce"])
+    p.add_argument("stage",choices=["generate","baseline","extract","pairs","trace","verify","audit","calibrate","freeze","outcomes","fork","reduce"])
     p.add_argument("split",choices=["archive","pilot","heldout","fixtures","all"])
     p.add_argument("--model",choices=["qwen","gemma"])
     a=p.parse_args()
@@ -19,7 +19,7 @@ def main():
                 from prerequisites.freeze import check
                 check()
             if a.stage=="generate":generate(a.split,a.model)
-            elif a.stage in ("baseline","extract","trace"):
+            elif a.stage in ("baseline","extract","pairs","trace"):
                 from prerequisites.detect import detect
                 detect(a.stage,a.split)
             elif a.stage in ("verify","audit","calibrate"):

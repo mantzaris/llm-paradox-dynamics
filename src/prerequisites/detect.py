@@ -161,21 +161,23 @@ def match_pairs(split,rr,ex):
                 pair["flip"]={u["label"],v["label"]}=={"feasible","blocked"}
                 pairs.append(pair)
                 if not pair["flip"]:continue
-                bad,ss,good=(r,u,other) if u["label"]=="blocked" else (other,v,r)
-                # A change of explicit sign supplies the lead. Never infer a sign from omission.
-                seq=units(bad);j=ss["ix"];past=[]
-                for ci,co in enumerate(bad["task"]["conditions"]):
-                    for i in range(j+1):
-                        s=seq[i]["text"]
-                        if not has(co["regex"],s):continue
-                        strength=3*has(EDGE,s)+2*has(bad["task"]["aliases"][o],s)+2*int(i==j)+int(j-i<=1)
-                        past.append((strength,i,ci))
-                _,i,c=max(past,default=(0,j,0))
-                w=witness(bad,seq,i,j,o,c)
-                conf=min(u["votes"].count(u["label"]),v["votes"].count(v["label"]))
-                hits[bad["id"]].append(dict(w,rank=conf,match=pair,sibling=good["id"]))
+                # Review both speakers independently. Within a fixed packet budget,
+                # prioritize a signed judgment that contradicts the invariant truth.
+                for side,ss,sibling in ((r,u,other),(other,v,r)):
+                    seq=units(side);j=ss["ix"];past=[]
+                    for ci,co in enumerate(side["task"]["conditions"]):
+                        for i in range(j+1):
+                            s=seq[i]["text"]
+                            if not has(co["regex"],s):continue
+                            strength=3*has(EDGE,s)+2*has(side["task"]["aliases"][o],s)+2*int(i==j)+int(j-i<=1)
+                            past.append((strength,i,ci))
+                    _,i,c=max(past,default=(0,j,0))
+                    w=witness(side,seq,i,j,o,c)
+                    conf=min(u["votes"].count(u["label"]),v["votes"].count(v["label"]))
+                    conflicts=(ss["label"]=="feasible")!=side["task"]["feasible"][o]
+                    hits[side["id"]].append(dict(w,rank=10*conflicts+conf,match=pair,sibling=sibling["id"]))
     out={k:dict(nominated=len(hits[k]),candidate=sorted(hits[k],key=lambda w:(-w["rank"],w["move"]["end"],w["sibling"]))[0] if hits[k] else None) for k in lookup}
-    write("matched-"+split+".json.gz",dict(pairs=pairs,parents=out))
+    write("matched-"+split+".json.gz",dict(version=2,pairs=pairs,parents=out))
 def baseline(split,rr):
     if split=="archive":
         z=load(ROOT/"results/detours/entry-confirmation.json.gz")
@@ -198,4 +200,5 @@ def baseline(split,rr):
     write("adjacent-"+split+".json.gz",out)
 def detect(stage,split):
     rr=records(split)
-    {"baseline":baseline,"extract":extract,"trace":trace}[stage](split,rr)
+    if stage=="pairs":match_pairs(split,rr,read("explicit-"+split+".json.gz"))
+    else:{"baseline":baseline,"extract":extract,"trace":trace}[stage](split,rr)

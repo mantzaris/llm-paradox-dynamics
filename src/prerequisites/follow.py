@@ -113,7 +113,7 @@ def score_relation(group,row_events,only_after):
     for k,r,v in row_events:
         t=r["task"];o=v["option"];c=v["condition"];seq=units(r)
         first=v["move"]["end"] if only_after else 0
-        sel=[(i,s) for i,s in enumerate(seq) if s["start"]>=first]
+        sel=[(i,s) for i,s in enumerate(seq) if s["start"]>=first or s["channel"]=="answer"]
         if not only_after:sel=[(i,s) for i,s in sel if s["channel"]=="answer"]
         layouts[k]=sel
         head=t["prompt"]+"\nCheck the relationship between the option '"+t["names"][o]+"' and the prerequisite '"+resource(r,c)+"'."
@@ -137,7 +137,9 @@ def score_relation(group,row_events,only_after):
                         label="mixed" if wrong and right else "wrong" if wrong else "right" if right else
                               "qualified" if any(e["label"]=="doubt" for e in rows) else
                               "unresolved" if any(e["label"]=="uncertain" for e in rows) else "unexpressed")
-        out[k]=dict(later=summary(evidence),final=summary([e for e in evidence if e["span"]["channel"]=="answer"]),evidence=evidence)
+        later=[e for e in evidence if not only_after or e["span"]["start"]>=v["move"]["end"]]
+        out[k]=dict(later=summary(later),final=summary([e for e in evidence if e["span"]["channel"]=="answer"]),
+                    subsequent_final=summary([e for e in later if e["span"]["channel"]=="answer"]),evidence=evidence)
     return out
 def outcome(split):
     rr=records(split);lookup={r["id"]:r for r in rr};ep=episodes(split)

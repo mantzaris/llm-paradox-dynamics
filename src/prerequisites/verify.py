@@ -101,6 +101,7 @@ def empty_packet(r):
     i=max(0,len(seq)-1);return witness(r,seq,i,i,0,0)
 def verify(split):
     rr=records(split);lookup={r["id"]:r for r in rr}
+    if read("matched-"+split+".json.gz").get("version")!=2:raise ValueError("Both sides of the matched discrepancies must be nominated")
     banks={"adjacent":read("adjacent-"+split+".json.gz"),"backward":read("trace-"+split+".json.gz"),
            "matched":read("matched-"+split+".json.gz")["parents"]}
     by={k:{p:v["candidate"] for p,v in b.items() if v["candidate"]} for k,b in banks.items()}

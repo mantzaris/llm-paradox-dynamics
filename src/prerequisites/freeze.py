@@ -29,7 +29,7 @@ def register():
     write("registration.json",dict(starting_commit=SPEC["starting_commit"],protocol=SPEC,models=CONFIG["models"],tasks=tasks,schedule=cells,
           source=inventory(),original=historical_hashes(),development={n:digest((OUT/n).read_bytes()) for n in devfiles},
           primary="Unique new responses with a witnessed contradiction actually used, per 100 screened at 24 charged review packets per method; whole-structure paired resampling. Also publish all original leads, overlaps and misses. The anchor never earns new credit.",
-          paired="Only oppositely signed explicit judgments on a truth-preserving edit create the third detector's lead. The rejected side is submitted. Conditional statements, silence and unresolved polarity do not make a pair.",
+          paired="Only oppositely signed explicit judgments on a truth-preserving edit create a matched lead. Both sides are submitted separately. The fixed budget prioritizes the side with the wrong registered truth value. Conditional statements, silence and unresolved polarity do not make a pair.",
           decisions="Current feasibility of each option, first endorsed action, and explicit final explanation are different endpoints. An equally ranked or unranked feasible historical choice cannot be called dominated. A change in matched continuations is conditional on a verified case and is reported by structure.",
           stage="registered before held-out draws",device="cuda:0"))
 def check():
