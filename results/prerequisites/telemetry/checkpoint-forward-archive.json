@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end": 1797313277.5305471,
+  "peak_device_bytes": 697303040,
+  "samples": 2,
+  "stage": "checkpoint-forward-archive",
+  "start": 1797313277.2069929,
+  "status": "complete"
+}
