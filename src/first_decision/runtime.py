@@ -60,7 +60,8 @@ def acknowledgement(e,split,b,f):
     pre=e.chat([dict(role="user",content=f["first"])],False)
     r=rec(e,"ack-"+split,b["frame_id"],pre,SPEC["ack_cap"],seed("ack",b["frame_id"]),first=f["first"])
     native=e.decode(payload(e,r))
-    safe=r["stop"]=="eos" and bool(re.fullmatch(r"\s*(?:received|acknowledged|understood)[.!]?\s*",native,re.I))
+    word=re.sub(r"[*_`\s.!]+", "", native).casefold()
+    safe=r["stop"]=="eos" and word in ("received","acknowledged","understood")
     return r,safe
 SENTINEL="ZZKhistorySpliceMarkerZZ"
 def tail(e,first,request):
@@ -87,6 +88,17 @@ def compact(r):
     return {k:r[k] for k in ("id","model","model_revision","raw","final","thinking_text","raw_sha256","prefix_sha","stop","seed","n_output","device","cache_tensors_checked","peak_reserved_bytes","common_sha","common_n","history_sha","history_n","tail_sha","block","arm","endpoint")}
 def save_rows(label,rows):
     save(label+".json.gz",{r["id"]:r for r in rows})
+def replacement_tokens(e,original_ids,replacement):
+    before=e.decode(original_ids)
+    boundary=0
+    for j in range(1,len(original_ids)+1):
+        head=e.decode(original_ids[:j])
+        if not replacement.startswith(head) or not before.startswith(head):break
+        boundary=j
+    kept=original_ids[:boundary];head=e.decode(kept)
+    result=kept+e.tok.encode(replacement[len(head):],add_special_tokens=False)
+    if e.decode(result)!=replacement:raise ValueError("Edited native note lost characters")
+    return result
 def generate(split,model):
     blocks=[b for b in schedule(split) if b["model"]==model]
     e=Engine(CONFIG,model);answers=[];checks={};natural=[]
@@ -119,7 +131,8 @@ def replay_self(split,model):
         original=e.decode(payload(e,r));ed=row["edits"]
         if original!=ed["intact"]:raise ValueError("Own text changed")
         common=r["prefix"]
-        additions={arm:(payload(e,r) if arm=="intact" else e.tok.encode(txt,add_special_tokens=False)) for arm,txt in ed.items()}
+        original_ids=payload(e,r)
+        additions={arm:(original_ids if arm=="intact" else replacement_tokens(e,original_ids,txt)) for arm,txt in ed.items()}
         for block in self_blocks(b):
             t=world(f,block["target"],block["available"],block["prefer"])
             out.extend(histories(e,block,f,t,common,f["self_first"],additions,"self",split))

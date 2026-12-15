@@ -1,0 +1,1 @@
+Read only the speaker's actual words. Classify the commitment it expresses. Preserve the speaker's own order. A rule can be described without an action having been chosen. Do not supply a decision or infer a missing commitment. Select the best matching answer.
