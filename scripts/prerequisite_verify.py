@@ -152,6 +152,17 @@ def verify(repo=None,archive=None,prior=None):
     historical(repo);m=registration(repo)
     if not (DATA/"summary.json").is_file():return
     splits={s:split_checks(s,m) for s in ("archive","pilot","heldout")}
+    plan=field("endpoint-audit-plan.json")
+    require(sha((ROOT/"scripts/prerequisite_explicit_audit.py").read_bytes())==plan["code_sha256"],"Supplementary explanation rubric changed")
+    require(field("endpoint-audit-calibration.json.gz")["passed"],"Supplemental clause calibration")
+    audit=field("endpoint-audit.json.gz")["splits"]
+    for s,(rr,rev,aud,rep) in splits.items():
+        orig=field("outcomes-"+s+".json.gz")
+        require(set(audit[s]["original"])==set(orig["episodes"]) and set(audit[s]["branches"])==set(rep["answers"]),"Incomplete named-clause audit")
+        for k,z in audit[s]["original"].items():
+            for e in z["evidence"]:exact(rr[z["parent"]]["raw"],e["span"])
+        for k,z in audit[s]["branches"].items():
+            for e in z["evidence"]:exact(rep["answers"][k]["raw"],e["span"])
     if repo:
         for h in {r["parent_source_commit"] for r in splits["heldout"][0].values()}:
             subprocess.run(["git","merge-base","--is-ancestor",h,"HEAD"],cwd=repo,check=True)

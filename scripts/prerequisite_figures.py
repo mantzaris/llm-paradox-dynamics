@@ -214,7 +214,7 @@ def archived_binding():
     k,event=pair;w=event["event"];a=out["actions"][parent];later=out["relations"][k]
     rec=json.loads(gzip.decompress((ROOT/"results/detours/transcripts.json.gz").read_bytes()))[parent]
     witness=later["evidence"]
-    final=next((e["span"] for e in witness if e["span"]["channel"]=="answer" and e["label"]=="right" and "volunteer" in e["span"]["text"].lower()),None)
+    final=next((e["span"] for e in witness if e["span"]["channel"]=="answer" and e["label"]=="right" and all(x in e["span"]["text"].lower() for x in ("van plan","volunteer"))),None)
     if "ask the dispatch lead" not in w["facts"][0] or "may carry it independently" not in w["facts"][1] or rec["raw"][w["move"]["start"]:w["move"]["end"]]!=w["move"]["text"]:
         raise ValueError("Wrong source for archived route diagram")
     f=canvas("How the volunteer became a condition of taking the van","Retrospective discovery in a different dispatch response. The earlier study had classified this response as clear.",6.2)

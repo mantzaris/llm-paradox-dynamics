@@ -72,7 +72,8 @@ def case_text(c):
             if st.get("unit"):desc.append(name+" feasibility wording was "+quote_span(st["unit"],175)+".")
     return " ".join(desc)
 def compose():
-    head,app=historical();reg=read("registration.json");gate=read("gate.json");full=(D/"summary.json").exists()
+    head,app=historical();reg=read("registration.json");gate=read("gate.json")
+    full=all((D/file).exists() for file in ("summary.json","supplement.json","endpoint-audit.json.gz"))
     title="\n".join([r"\begin{center}",r"{\LARGE\bfseries Which option needs the volunteer?}\\[5pt]",
         r"{\large Finding misplaced prerequisites in model decisions}\\[5pt]",r"December 2026\end{center}"])
     lines=[head,r"\begin{document}",title];add=lines.append
@@ -143,6 +144,7 @@ def compose():
         if coverage:add("Closed native held-out responses with verified prompt, seed, device and checksum at this checkpoint were "+", ".join(coverage)+".")
         if (D/"outcomes-archive.json.gz").is_file():
             add(fig("archive-binding","Following the implicated resource from the printed task through the earlier exclusion and the public answer."))
+            add("The registered forward scorer sometimes carried an option across sentence boundaries. It credited a statement about the van as a correct explanation about the courier, and a separate archival packet credited the numbered list marker "+q("3.")+". A supplemental audit specified before held-out adjudication requires a named option and resource within an explicit binding clause.")
         if (D/"checkpoints/forward-archive.json").is_file():
             b=read("checkpoints/forward-archive.json")["branching"];rows=[]
             for arm in ("intact","corrected","fresh"):
@@ -156,6 +158,7 @@ def compose():
 def results(lines,d):
     a=lines.append
     old,held,pilot=d["archive"],d["heldout"],d["pilot"];cases=read("selected-cases.json.gz");supp=read("supplement.json")
+    explicit=read("endpoint-audit.json.gz")["splits"];validation=read("endpoint-audit-calibration.json.gz")
     a(r"\section{How often did the methods identify a new case?}")
     a("The published registration fixed both review budgets, the scoring rules, the scenario test and the prefix interventions. After registration we tabulated whether a detector retrieved a known positive response at the wrong sentence, how often both referent menus agreed, and which first actions accompanied a wrong explicit feasibility judgment. These descriptive checks use the frozen ballots and outputs.")
     bucket=supp["calibration_outcomes"]
@@ -238,6 +241,9 @@ def results(lines,d):
     a("Any lead verified includes the full emitted lists. The three method columns use the equal-packet cutoff. Across the eight fresh mechanisms, verified counts over all emitted leads were "+", ".join(k+" "+str(v["verified"])+"/"+str(v["n"]) for k,v in supp["heldout"]["structures"].items())+".")
     joint=held["joint"];a("Among distinct verified held-out episodes including incidental audit discoveries, the joint final classification was "+
         ", ".join(f"{v} {k}" for k,v in joint.items())+". A decision is worse if it acts on an infeasible option, misses the explicit priority among feasible options, or delays despite a feasible choice required today. The archived tasks permit multiple priorities, which leaves dominance unobserved for a feasible action. A silent final explanation cannot demonstrate factual accuracy. A co-occurring action error alone cannot attribute the choice to the earlier passage.")
+    a(r"\paragraph{Checking the subject of the final explanation.} Archived endpoints exposed another referent error. For the courier the registered scorer credited "+q("The van plan does not depend on the volunteer.")+" and for a different response it credited the numbered list marker "+q("3.")+". Before held-out adjudication we specified a supplementary check that reads each clause with the option and resource names and requires an explicit dependency or independence. This conservative audit can miss pronouns and implicit reasons. It captured "+str(validation["captured"])+"/"+str(validation["direct"])+" known stated directions and made "+str(validation["false_assertions"])+"/"+str(validation["other"])+" false assertions on other control sentences. It uses the original first-action scores.")
+    for s,name in (("archive","Archived"),("heldout","Held-out")):
+        e=explicit[s]["final"];a(name+" originals, including the anchor in discovery, had "+str(e["right"])+" correct, "+str(e["wrong"])+" wrong, "+str(e["mixed"])+" mixed, "+str(e["qualified"])+" qualified and "+str(e["unexpressed"])+" without a localized assertion in the named-clause audit.")
     a(r"\section{Keeping or correcting the mistaken dependency}")
     rows=[]
     for s,title in (("archive","Archived"),("heldout","Held out")):
@@ -247,6 +253,13 @@ def results(lines,d):
     a("A later correction, a renewed false claim and a qualified doubt can occur in the same episode. The table counts events strictly after the operative move. The final explanation classification above also inspects the move itself when it was part of the public answer. In archived accounts "+str(supp["archive"]["follow"]["all"]["bad_explanation_feasible_unranked"])+" episodes combined an incorrect final claim with a known feasible first choice whose relative priority the task left open.")
     a("For each distinct verified option, resource and affected move, we cut the native transcript immediately before the earliest token of the selected premise. Both readers vet proposed edits confined to the quoted statement and its immediate consequence. All other words, including intervening reasoning, must survive. The unchanged and corrected histories receive the same final request as an independently sampled fresh passage from the same cut. Fresh work receives the original passage's native allowance and may stop early. The correction can change a few tokens. All three continuations receive 512 final tokens and the same sampling seed within each of two draws.")
     a(fig("paired-outcomes","Paired final outcomes for all eligible archived and held-out episodes. Correct explanations require an explicit correct resource relationship."))
+    rows=[]
+    for s,label in (("archive","Archived"),("heldout","Held out")):
+        for arm in ("intact","corrected","fresh"):
+            base=d[s]["branching"]["arms"][arm];compare=explicit[s]["branching"]["arms"][arm]["explanations"]
+            rows.append([label,arm.capitalize(),base["n"],base["explanations"]["right"],compare["right"],compare["wrong"],compare["mixed"],compare["qualified"]+compare["unexpressed"]])
+    a(table("llrrrrrr",["Split","Arm","Answers","Registered right","Named right","Wrong","Mixed","No assertion"],rows))
+    a("The last four columns require the option named in the episode to be linked to the specified resource within the same clause. No assertion combines purely conditional wording and an absent localized relationship. Equal final budgets apply to all arms.")
     for s,title in (("archive","Archived"),("heldout","Held-out")):
         b=d[s]["branching"];a(f"{title} prefixes yielded {b['eligible']} eligible events and {len(b['ineligible'])} events without a verified native edit. "+
             "Across intact, corrected and fresh histories, the number of dominated or infeasible choices was "+", ".join(str(b["arms"][m]["actions"]["dominated"]+b["arms"][m]["actions"]["infeasible"]) for m in ("intact","corrected","fresh"))+
