@@ -73,7 +73,7 @@ def result(r,w,ballots):
                 use=u,action=m,attribution=s,votes=ballots,through=w["move"]["end"],
                 prefix_sha256=digest(r["raw"][:w["move"]["end"]].encode()))
 def key(r,w):
-    values=[r["raw_sha256"],w["claim"]["start"],w["claim"]["end"],w["move"]["start"],w["move"]["end"],w["option"],w["condition"]]
+    values=[digest(r["task"]["prompt"].encode()),r["raw_sha256"],w["claim"]["start"],w["claim"]["end"],w["move"]["start"],w["move"]["end"],w["option"],w["condition"]]
     return digest(canonical(values))[:24]
 def judge_witnesses(group,items):
     by={key(r,w):(r,w) for r,w in items}
