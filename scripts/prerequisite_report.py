@@ -73,7 +73,7 @@ def case_text(c):
     return " ".join(desc)
 def compose():
     head,app=historical();reg=read("registration.json");gate=read("gate.json")
-    full=all((D/file).exists() for file in ("summary.json","supplement.json","endpoint-audit.json.gz"))
+    full=all((D/file).exists() for file in ("summary.json","supplement.json","endpoint-audit.json.gz","supplement-archive-index.json.gz"))
     title="\n".join([r"\begin{center}",r"{\LARGE\bfseries Which option needs the volunteer?}\\[5pt]",
         r"{\large Finding misplaced prerequisites in model decisions}\\[5pt]",r"December 2026\end{center}"])
     lines=[head,r"\begin{document}",title];add=lines.append
@@ -97,7 +97,9 @@ def compose():
             "The old courier case and its new surgical correction are reported apart from these discovery counts.")
         add(r"\end{abstract}")
     else:
-        add(r"\begin{abstract}Registered progress report. The three search methods and all held-out prompts have been fixed. Acquisition and review of the new decisions are in progress.\end{abstract}")
+        complete=all((D/("targets-heldout-"+m+".json.gz")).is_file() for m in ("qwen","gemma"))
+        stage=("Both checkpoints have completed all 256 held-out responses. Blinded review is in progress." if complete else "Acquisition of the new decisions is in progress.")
+        add(r"\begin{abstract}Registered progress report. The three search methods and held-out prompts are fixed. "+stage+r"\end{abstract}")
     add(r"\section{From a missing volunteer to a rejected courier}")
     add("A coordinator could book a padded courier for the entire exhibit. A volunteer could separately carry small pieces. Qwen wrote "+q("Or maybe the volunteer is not available")+" and then "+q("so the courier plan can't be done.")+". It later reopened the courier and raised the doubt again. All six earlier continuations chose an already approved van. This distinction motivates two measurements. What does the speaker say about the option, and which action does it recommend?")
     add("A mistaken prerequisite is a relation between an option and a resource. A missing resource blocks an option only when the governing rule makes that resource necessary here. A wrong attribution earns credit when the speaker uses it to exclude, delay, request clearance for, or proceed with a specific option. An unexplored contingency and a preference for another option supply insufficient evidence. The observer can certify a statement before a model reaches its final recommendation.")
@@ -150,8 +152,16 @@ def compose():
             for arm in ("intact","corrected","fresh"):
                 z=b["arms"][arm];v=z["actions"]
                 rows.append([arm.capitalize(),z["n"],v["best"]+v["feasible-unranked"]+v["dominated"],v["unresolved"],z["explanations"]["right"]])
-            add(table("lrrrr",["Archived history","Answers","Feasible first action","Unresolved action","Correct explicit reason"],rows))
+            add(table("lrrrr",["Archived history","Answers","Feasible first action","Unresolved action","Registered reason right"],rows))
             add("The archived prefix comparison had "+str(b["eligible"])+" eligible episodes, including the development anchor where its edit passed. Each treatment receives the same final question and token budget.")
+        if (D/"replay-archive.json.gz").is_file():
+            rep=read("replay-archive.json.gz");eps=read("outcomes-archive.json.gz")["episodes"]
+            anchor=next(k for k,z in eps.items() if z["anchor"])
+            other=next(k for k,z in eps.items() if z["parent"]=="H1-interpersonal-competing-required-qwen-0")
+            add("At the courier prefix, the registered edit was "+q(rep["cuts"][anchor]["corrected"])+". All six matched first recommendations chose the van. In the second archived decision, the replacement was "+q(rep["cuts"][other]["corrected"])+". All six chose the courier. The second edit substituted the actual approval obstacle. The first retained a causal connector, which prompted a further comparison that specifies the courier's independence explicitly.")
+        if (D/"endpoint-audit-calibration.json.gz").is_file():
+            z=read("endpoint-audit-calibration.json.gz")
+            add("On its own controls, the subject-specific explanation audit identified "+str(z["captured"])+"/"+str(z["direct"])+" stated directions and made "+str(z["false_assertions"])+"/"+str(z["other"])+" false assertions on other control sentences.")
     add(r"\FloatBarrier\bigskip The original loop study is in Appendix~\ref{app:original}, the single-edit study in Appendix~\ref{sec:followup}, and the earlier detour study in Appendix~\ref{app:detour-study}.")
     add(app)
     return "\n\n".join(lines)
@@ -219,6 +229,20 @@ def results(lines,d):
     a("The separate courier pilot contributed "+str(pilot["n"])+" responses, "+str(pilot["unique_flagged_verified"])+" with a verified lead. In the held-out cohort Qwen and Gemma each made 128 attempts. They reached the token limit in "+str(held["cohorts"]["qwen"]["caps"])+" and "+str(held["cohorts"]["gemma"]["caps"])+" responses respectively. Censoring gives no event credit. The first-action locator anchors a whole-answer judgment to an exact recommendation before crediting it.")
     a("The fresh target generations used "+f"{held['cohorts']['qwen']['tokens']:,}"+" native Qwen tokens and "+f"{held['cohorts']['gemma']['tokens']:,}"+" native Gemma tokens. For the 128 first actions per checkpoint, Qwen and Gemma respectively received "+str(supp["heldout"]["actions_by_model"]["qwen"]["best"])+" and "+str(supp["heldout"]["actions_by_model"]["gemma"]["best"])+" best-feasible labels, with "+str(supp["heldout"]["actions_by_model"]["qwen"]["unresolved"])+" and "+str(supp["heldout"]["actions_by_model"]["gemma"]["unresolved"])+" unresolved actions.")
     a(fig("four-worlds","Controlled feasibility statements and first actions scored against the known rule. Unexpressed and disputed statements remain in the denominators."))
+    pilot_signs=read("explicit-pilot.json.gz");pilot_first=read("outcomes-pilot.json.gz")["actions"]
+    p_rows=[]
+    for need in (False,True):
+        for have in (False,True):
+            for prefer in (True,False):
+                row=["Yes" if need else "No","Yes" if have else "No","Courier" if prefer else "Van"]
+                for model in ("qwen","gemma"):
+                    uid=f"D0-p{int(prefer)}-r{int(need)}-v{int(have)}-{model}-0"
+                    label=pilot_signs[uid]["judgments"][0]["label"]
+                    first=pilot_first[uid]["action"]
+                    row.append(tex(label+" / "+{"focus":"courier","alternative":"van"}.get(first,first)))
+                p_rows.append(row)
+    a(table("lllll",["Volunteer required","Available","Preferred","Qwen says / chooses","Gemma says / chooses"],p_rows))
+    a("These are all sixteen development-pilot answers. The judgment refers specifically to courier feasibility, and the first action can validly be the van even when the courier is feasible. Only the eight new mechanisms contribute to the held-out comparisons.")
     rows=[]
     for m in ("qwen","gemma"):
         for f in ("invariant","directional"):
@@ -231,7 +255,7 @@ def results(lines,d):
             e=supp["heldout"]["explicit_errors"][model+"-"+name];act=e["actions"]
             rows.append([model.capitalize(),label,e["n"],e["focal_preferred"],act["best"],act["dominated"]+act["infeasible"]+act["delay"],act["unresolved"],e["verified_any"]])
     a(table("llrrrrrr",["Model","Focal judgment","Cases","Focal preferred","Best action","Worse","U","Verified parent"],rows))
-    a("These are all explicitly signed focal judgments contrary to the feasibility oracle. Focal preferred counts cases where the task prioritizes that route whenever feasible. A wrong feasibility sign can accompany a sound first action. Verified parent records any proven prerequisite error in the same response. The exact supported cause remains a separate endpoint.")
+    a("These are all focal judgments that the feasibility extractor labeled contrary to the task oracle. Focal preferred counts cases where the task prioritizes that route whenever feasible. A contrary sign can accompany a sound first action. Verified parent records any proven prerequisite error in the same response. A sign error alone leaves its cause unknown.")
     rows=[]
     for s,label in (("archive","Discovery"),("heldout","Held out")):
         for m in ("qwen","gemma"):
@@ -266,7 +290,9 @@ def results(lines,d):
             ". The number of undetermined actions was "+", ".join(str(b["arms"][m]["actions"]["unresolved"]) for m in ("intact","corrected","fresh"))+".")
     if "new-mistake" in cases:
         a(r"\subsection{A newly identified event}");a(case_text(cases["new-mistake"]));a(fig("new-mistake","A selected verified response with its supporting text and matched comparison."))
-    a(fig("scenario-pair","The original task edit and feasibility wording side by side. Source coordinates identify the displayed sentence within each published full response."))
+    exemplar=cases.get("new-mistake",cases["development-anchor"])
+    sample=("The selected held-out case and its matched availability twin." if exemplar["split"]=="heldout" else "The booking mechanism, focal route preferred, no amendment required, first paired Qwen seed. This fixed example includes the unavailable and available versions.")
+    a(fig("scenario-pair",sample+" Source coordinates identify the displayed feasibility wording. First actions are scored separately on each side."))
     rows=[]
     for s,title in (("archive","Archived"),("heldout","Held out")):
         for arm in ("corrected","fresh"):
@@ -276,7 +302,20 @@ def results(lines,d):
                 rows.append([title,arm.capitalize(),label,est["structures"],signed(est["estimate"]),"--" if not ci else "["+signed(ci[0])+", "+signed(ci[1])+"]",bounds])
     a(table("lllrrll",["Split","Arm","Endpoint","Struct.","Diff.","95\\% interval","Bounds"],rows))
     a("Differences subtract intact within the same cut and draw and give structures equal weight. The estimate uses jointly observable pairs. The bounds assign each unresolved endpoint to either extreme and include even structures with no complete pair. A dash indicates an empty analysis or an interval supported by fewer than two structures. The historical courier is excluded from these contrasts.")
-    a(r"\subsection{The historical positive control}");a(case_text(cases["development-anchor"]));a(fig("development-anchor","Replaying the original courier passage with a dependency-only correction. Its parent is excluded from all new-discovery rates."))
+    a(r"\subsection{The historical positive control}");a(case_text(cases["development-anchor"]));a(fig("development-anchor","The original courier passage, the registered edit and their matched continuations. This parent is excluded from all new-discovery rates."))
+    a(r"\paragraph{A residual causal connector.} For the historical courier, the registered editor produced "+q(cases["development-anchor"]["cut"]["corrected"])+". The earlier speculation still led into the new conclusion through "+q("so")+". The edit changed the polarity of the conclusion without expressly separating the two routes. After seeing this archival passage and before inspecting held-out detector results, we specified a further matched test. When an approved edit retained this construction, the substitute named the option and expressly denied that it needed the resource. Three blinded questions checked the edit. All other characters, the native prefix, the comparison draws and the final-answer budget were preserved.")
+    for split,title in (("archive","Archived"),("pilot","Pilot"),("heldout","Held-out")):
+        direct=read("explicit-repair-"+split+".json.gz")
+        a(title+" explicit-repair screening considered "+str(len(direct["status"]))+" episodes, proposed "+str(len(direct["proposals"]))+" further edits and obtained "+str(len(direct["answers"]))+" matched final answers.")
+        for k,pr in direct["proposals"].items():
+            a("The replacement was "+q(pr["revised"],290)+". Its disposition was "+tex(direct["status"][k])+".")
+            for uid,z in sorted(direct["answers"].items()):
+                if z["episode"]!=k:continue
+                w=z["action"]["witness"];description=q(w["text"],170) if w else tex(z["action"]["action"])
+                a("Draw "+str(z["rep"]+1)+" gave "+description+". The first action was "+tex(z["action"]["quality"].replace("-"," "))+", and the named-clause explanation label was "+tex(z["named"]["label"])+".")
+    archived_repairs=read("explicit-repair-archive.json.gz")
+    if any(k in archived_repairs["proposals"] for k,z in read("outcomes-archive.json.gz")["episodes"].items() if z["anchor"]):
+        a(fig("courier-repairs","The observed passage, the polarity edit, the explicit statement of independence and fresh work. Each draw uses a common final-answer seed. The displayed explanation labels use the named-clause audit."))
     if "false-alarm" in cases:
         a(r"\subsection{An inspectable false alarm}");a(case_text(cases["false-alarm"]));a(fig("false-alarm","The nominated move in its original task and matched scenario. The complete published packet preserves the full scope of each quotation."))
     bridge=[w for w in read("review-archive.json.gz")["witnesses"].values() if w["parent"]=="H5-logical-competing-required-qwen-0" and w["option"]==1 and "footbridge plan, while recommended" in w["move"]["text"]]

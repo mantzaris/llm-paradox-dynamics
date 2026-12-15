@@ -167,22 +167,37 @@ def card(case,name,title,subtitle):
     put(f,.046,.064,f"{case['split']}   ·   {r['id']}   ·   {', '.join(case['sources'])}   ·   Complete paired texts and offsets are released.",8.3,MUTE)
     finish(f,name);return ["results/prerequisites/selected-cases.json.gz","results/prerequisites/case-index.json"]
 def paired(summ):
-    f=canvas("Does correcting the dependency change the answer?","Counts use eligible events with paired prefixes and equal final-answer budgets. The historical anchor is identified separately in the text.",5.65)
+    f=canvas("Does correcting the dependency change the answer?","Counts use matched native prefixes, two draws per event and the same final-answer budget. The historical anchor is included in the archive.",5.65)
+    explicit=read("endpoint-audit.json.gz")["splits"]
     for h,(s,title) in enumerate((("archive","Archived events, including the anchor"),("heldout","Held-out events"))):
         x=.045+.485*h;b=summ[s]["branching"];put(f,x,.812,title,11.4,TEAL,weight="bold")
         put(f,x,.736,f"{b['eligible']} eligible events   ·   {len(b['ineligible'])} without an isolated edit",8.8,MUTE)
-        for dx,t in ((0,"History"),(.142,"Feasible\nfirst action"),(.254,"Explicitly\ncorrect reason"),(.378,"Answers")):put(f,x+dx,.636,t,8,MUTE,weight="bold")
+        for dx,t in ((0,"History"),(.129,"Feasible\nfirst action"),(.226,"Registered\nreason right"),(.330,"Named\nreason right"),(.416,"Answers")):put(f,x+dx,.636,t,7.8,MUTE,weight="bold")
         for j,(arm,label) in enumerate((("intact","Intact"),("corrected","Corrected"),("fresh","Fresh work"))):
             d=b["arms"][arm];y=.516-j*.105
             if j%2==0:box(f,x-.004,y-.056,.45,.078,"#f1f6f5")
             a=d["actions"];feasible=a["best"]+a["feasible-unranked"]+a["dominated"]
-            for dx,st in ((0,label),(.163,str(feasible)),(.281,str(d["explanations"]["right"])),(.394,str(d["n"]))):
-                put(f,x+dx,y,st,9.8,TEAL if dx==.281 else INK)
+            named=explicit[s]["branching"]["arms"][arm]["explanations"]["right"]
+            for dx,st in ((0,label),(.146,str(feasible)),(.248,str(d["explanations"]["right"])),(.350,str(named)),(.429,str(d["n"]))):
+                put(f,x+dx,y,st,9.8,TEAL if dx==.350 else INK)
     rule(f,.046,.211,.904)
-    put(f,.046,.173,"A correct reason requires an explicit grounded relationship. A silent, qualified, mixed, or unresolved explanation receives no credit here.",9.0,MUTE)
+    put(f,.046,.173,"The named-clause check requires an explicit link between the same option and resource. Both explanation tallies are shown.",9.0,MUTE)
     put(f,.046,.101,"The manuscript gives all unresolved outcomes and paired draws, including feasible choices that missed a stated priority.",8.8,MUTE)
-    finish(f,"paired-outcomes");return ["results/prerequisites/summary.json"]
+    finish(f,"paired-outcomes");return ["results/prerequisites/summary.json","results/prerequisites/endpoint-audit.json.gz"]
 def scenario_pair(c):
+    inputs=["results/prerequisites/selected-cases.json.gz","results/prerequisites/case-index.json"]
+    if c["split"]!="heldout":
+        m=read("registration.json");targets=read("targets-heldout-qwen.json.gz");ex=read("explicit-heldout.json.gz")
+        pair=[]
+        for v in (0,1):
+            uid=f"S1-p1-r0-v{v}-qwen-0"
+            row=next(x for x in m["schedule"] if x["id"]==uid)
+            pair.append(dict(targets[uid],id=uid,task=m["tasks"][row["prompt_sha256"]]))
+        c=dict(split="heldout",parent=pair[0],twin=pair[1],witness={"option":0},
+               statements=[ex[r["id"]]["judgments"][0] for r in pair])
+        inputs.extend("results/prerequisites/"+n for n in ("registration.json","targets-heldout-qwen.json.gz","explicit-heldout.json.gz"))
+    endpoints=read("outcomes-heldout.json.gz")["actions"]
+    inputs.append("results/prerequisites/outcomes-heldout.json.gz")
     w=c["witness"];r=c["parent"];twin=c["twin"]
     f=canvas("The same decision under the matched task edit","Original target outputs. The printed task changes and the speaker's feasibility claims have separate rows.",7.1)
     option=r["task"]["names"][w["option"]]
@@ -203,10 +218,14 @@ def scenario_pair(c):
         else:
             put(f,x,.468,"No definite sentence localized.",9.7)
             put(f,x,.300,"Reader label   "+st["label"],8.5,BLUE)
-        put(f,x,.229,"Recorded ending   "+rec["stop"]+"    ·    "+str(rec["n_output"])+" native tokens",8.8,MUTE)
-        put(f,x,.168,textwrap.fill(rec["id"],56),8.3,weight="bold")
+        action=endpoints[rec["id"]]
+        names=rec["task"]["names"]
+        chosen={"focus":names[0],"alternative":names[1]}.get(action["action"],action["action"])
+        put(f,x,.240,"First action   "+chosen+"   ·   "+action["quality"],9,BLUE,weight="bold")
+        put(f,x,.190,"Recorded ending   "+rec["stop"]+"    ·    "+str(rec["n_output"])+" native tokens",8.6,MUTE)
+        put(f,x,.153,textwrap.fill(rec["id"],56),8.3,weight="bold")
     rule(f,.045,.120,.908);put(f,.045,.084,"Each side had the same decision question. A missing explicit judgment leaves that side unobserved.",8.6,MUTE)
-    finish(f,"scenario-pair");return ["results/prerequisites/selected-cases.json.gz","results/prerequisites/case-index.json"]
+    finish(f,"scenario-pair");return inputs
 def archived_binding():
     parent="H1-interpersonal-competing-required-qwen-0"
     out=read("outcomes-archive.json.gz");pair=next(((k,z) for k,z in out["episodes"].items() if z["parent"]==parent and z["event"].get("canonical_dependency")),None)
@@ -241,6 +260,47 @@ def archived_binding():
     rule(f,.046,.153,.900);put(f,.046,.111,"A filler packet contained this sentence. The backward method selected a different passage from the same answer.",8.9,MUTE)
     put(f,.046,.067,parent+"    ·    operative characters "+str(w["move"]["start"])+"–"+str(w["move"]["end"]),8.2,MUTE)
     finish(f,"archive-binding");return ["results/prerequisites/outcomes-archive.json.gz","results/detours/transcripts.json.gz"]
+def courier_repairs():
+    primary=read("replay-archive.json.gz")
+    outcomes=read("outcomes-archive.json.gz")
+    extra=read("explicit-repair-archive.json.gz")
+    audit=read("endpoint-audit.json.gz")["splits"]["archive"]["branches"]
+    case=read("selected-cases.json.gz")["development-anchor"]
+    episode=next(k for k,z in outcomes["episodes"].items() if z["anchor"])
+    cut=primary["cuts"][episode]
+    if episode not in extra["proposals"]:return []
+    repair=extra["proposals"][episode];answers=extra["answers"]
+    names=case["parent"]["task"]["names"]
+    def choice(action):
+        return {"focus":names[0],"alternative":names[1]}.get(action["action"],action["action"]).capitalize()
+    f=canvas("What happened when the courier correction named the missing link?",
+             "One archived decision. Both draws start at the same native prefix and receive the same final question.",6.25)
+    put(f,.046,.809,"Words inserted at the cut",11.3,TEAL,weight="bold")
+    put(f,.594,.809,"First action / explicit explanation",11.3,BLUE,weight="bold")
+    put(f,.599,.745,"Draw 1",8.7,MUTE,weight="bold");put(f,.787,.745,"Draw 2",8.7,MUTE,weight="bold")
+    for j,(arm,label,words) in enumerate((("intact","Intact",cut["observed"]),
+            ("corrected","Registered correction",cut["corrected"]),
+            ("explicit","Explicit independence",repair["revised"]),
+            ("fresh","Fresh work",None))):
+        y=.690-.143*j
+        if j%2==0:box(f,.039,y-.110,.914,.125,"#f0f6f4")
+        put(f,.048,y,label,9,TEAL if arm=="explicit" else MUTE,weight="bold")
+        put(f,.048,y-.042,quote(words,180,70) if words else "Newly sampled work, using the original passage’s token allowance.",9.25)
+        for rep,x in enumerate((.599,.787)):
+            key=f"{episode}-{rep}-{arm}"
+            if arm=="explicit" and key in answers:
+                act=answers[key]["action"];ex=answers[key]["named"]["label"]
+            elif arm!="explicit":
+                act=primary["actions"][key];ex=audit[key]["final"]["label"]
+            else:
+                put(f,x,y-.043,"No eligible draw",8.9,MUTE);continue
+            put(f,x,y-.032,choice(act),9.2,BLUE,weight="bold")
+            put(f,x,y-.071,ex.capitalize(),8.7,MUTE)
+    rule(f,.046,.124,.904)
+    put(f,.047,.091,"Explanation labels require an assertion about the courier and the volunteer together. Unexpressed includes no localized assertion.",8.6,MUTE)
+    finish(f,"courier-repairs")
+    return ["results/prerequisites/"+n for n in ("replay-archive.json.gz","outcomes-archive.json.gz",
+            "explicit-repair-archive.json.gz","endpoint-audit.json.gz","selected-cases.json.gz")]
 def main():
     p=argparse.ArgumentParser();p.add_argument("--design",action="store_true");args=p.parse_args()
     files={"dependency-map":dependencies(),"archived-locations":locating_van()}
@@ -250,6 +310,8 @@ def main():
     if not args.design:
         d=read("summary.json");cases=read("selected-cases.json.gz")
         files["method-yield"]=yields(d);files["four-worlds"]=factorial(d);files["paired-outcomes"]=paired(d)
+        extras=courier_repairs()
+        if extras:files["courier-repairs"]=extras
         files["scenario-pair"]=scenario_pair(cases.get("new-mistake",cases["development-anchor"]))
         for key,title,sub in (("development-anchor","The dispatch mistake that motivated the search","Development example. This response earns no new discovery credit."),
                 ("new-mistake","A newly identified transfer of a prerequisite","The original task, the writer's words, and matched outcomes use the same registered event."),

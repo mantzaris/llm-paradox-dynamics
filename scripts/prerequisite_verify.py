@@ -107,6 +107,9 @@ def split_checks(s,m):
     return rr,rev,aud,rep
 def archive_checks(directory,orig,m,splits):
     idx=field("archive-index.json.gz")
+    extra=field("supplement-archive-index.json.gz")
+    require(not (set(idx)&set(extra)),"Supplement duplicates primary index entries")
+    idx={**idx,**extra}
     files={str(p.relative_to(directory)) for p in directory.rglob("*") if p.is_file()}
     require(set(idx)==files,"External shard set differs")
     for n,h in idx.items():require(sha((directory/n).read_bytes())==h,"External checksum "+n)
@@ -116,6 +119,15 @@ def archive_checks(directory,orig,m,splits):
         require(v["seed"]==r["seed"] and v["task"]["prompt_sha256"]==r["prompt_sha256"] and v["cap"]==3072,"Native held-out generation")
         sources.add(v["source_hash"])
     for s,(rr,rev,aud,rep) in splits.items():
+        repairs=field("explicit-repair-"+s+".json.gz")
+        for uid,ans in repairs["answers"].items():
+            k=ans["episode"];base=read(directory/"cuts"/(k+".json.gz"));cut=read(directory/"repair-cuts"/(k+".json.gz"))
+            native=read(directory/"repair-answers"/(uid+".json.gz"));intact=read(directory/"answers"/(ans["paired_intact"]+".json.gz"))
+            target=read((orig if s=="archive" else directory)/"targets"/(ans["parent"]+".json.gz"))
+            require(cut["prefix_tokens"]==base["prefix_tokens"] and native["work_tokens"]==cut["work_tokens"],"Explicit repair rewrote native prefix")
+            history=target["prefix"]+cut["prefix_tokens"]+cut["work_tokens"]
+            require(native["prefix"][:len(history)]==history and native["cap"]==intact["cap"]==512 and native["seed"]==intact["seed"],"Explicit repair has unmatched resources")
+            require(native["raw"]==ans["raw"],"Supplemental native answer mismatch")
         for k,v in {**rev["witnesses"],**aud["witnesses"]}.items():
             archive=[]
             for model in ("qwen","gemma"):
@@ -170,7 +182,22 @@ def verify(repo=None,archive=None,prior=None):
             for e in z["evidence"]:exact(rr[z["parent"]]["raw"],e["span"])
         for k,z in audit[s]["branches"].items():
             for e in z["evidence"]:exact(rep["answers"][k]["raw"],e["span"])
+        direct=field("explicit-repair-"+s+".json.gz")
+        require(set(direct["status"])==set(orig["episodes"]),"Incomplete explicit correction eligibility")
+        for uid,ans in direct["answers"].items():
+            k=ans["episode"];c=rep["cuts"][k];p=direct["proposals"][k]
+            require(p["revised"]==c["observed"][:p["start"]]+p["new"]+c["observed"][p["end"]:] and c["observed"][p["start"]:p["end"]]==p["old"],"Edited outside operative statement")
+            require(ans["seed"]==rep["answers"][ans["paired_intact"]]["seed"] and ans["raw_sha256"]==sha(ans["raw"].encode()),"Explicit correction seed or text")
+            if ans["action"]["witness"]:exact(ans["raw"],ans["action"]["witness"])
+            for e in ans["named_evidence"]:exact(ans["raw"],e["span"])
+    require(sha((ROOT/"scripts/prerequisite_repair.py").read_bytes())==field("explicit-repair-plan.json")["code_sha256"],"Explicit correction protocol changed")
+    repair_gate=field("explicit-repair-gate.json")
+    require(sha((DATA/"explicit-repair-plan.json").read_bytes())==repair_gate["sha256"],"Explicit correction plan digest")
     if repo:
+        version=repair_gate["commit"]
+        require(subprocess.check_output(["git","show",version+":results/prerequisites/explicit-repair-plan.json"],cwd=repo)==(DATA/"explicit-repair-plan.json").read_bytes(),"Published explicit correction plan")
+        require(sha(subprocess.check_output(["git","show",version+":scripts/prerequisite_repair.py"],cwd=repo))==field("explicit-repair-plan.json")["code_sha256"],"Published correction script")
+        subprocess.run(["git","merge-base","--is-ancestor",supplement_gate["commit"],version],cwd=repo,check=True)
         for h in {r["parent_source_commit"] for r in splits["heldout"][0].values()}:
             subprocess.run(["git","merge-base","--is-ancestor",h,"HEAD"],cwd=repo,check=True)
             require(json.loads(subprocess.check_output(["git","show",h+":results/prerequisites/gate.json"],cwd=repo))==field("gate.json"),"Fresh draw has no published receipt")
