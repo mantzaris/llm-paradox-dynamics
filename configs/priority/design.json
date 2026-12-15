@@ -1,0 +1,37 @@
+{
+  "start": "4f97e708895d91a8dfada1b0d93b77d4bb9fc981",
+  "models": [
+    "gemma",
+    "qwen"
+  ],
+  "development": [
+    "mail-practice"
+  ],
+  "heldout": [
+    "fruit-service",
+    "theater-visit",
+    "retail-return",
+    "garden-visit",
+    "survey-response",
+    "specimen-measurement",
+    "music-lesson",
+    "wall-display",
+    "weather-summary",
+    "event-navigation",
+    "illustrated-news",
+    "room-cleaning"
+  ],
+  "own_per_family": {
+    "gemma": 96,
+    "qwen": 48
+  },
+  "planted_per_family": 12,
+  "accurate_per_family": 2,
+  "audit_rejects_per_family": 4,
+  "dev_notes": 6,
+  "note_cap": 144,
+  "decision_cap": 72,
+  "probe_cap": 36,
+  "bootstrap": 8192,
+  "seed": 935211
+}

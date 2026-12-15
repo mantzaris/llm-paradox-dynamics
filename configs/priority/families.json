@@ -1,0 +1,119 @@
+{
+  "mail-practice": [
+    "Mail (development only)",
+    "deliver the packet",
+    "tracking label",
+    "send by standard mail",
+    "hold for pickup",
+    "send by tracked mail",
+    "Delivery staff and the pickup counter are available."
+  ],
+  "fruit-service": [
+    "Fruit preparation",
+    "serve the fruit",
+    "blender",
+    "serve sliced fruit",
+    "serve whole fruit",
+    "blend fruit smoothies",
+    "The fruit is ready and the kitchen is staffed."
+  ],
+  "theater-visit": [
+    "Community theater",
+    "provide a theater activity",
+    "performance licence",
+    "lead an acting workshop",
+    "host a costume demonstration",
+    "stage the licensed play",
+    "The room, costumes and performers are available."
+  ],
+  "retail-return": [
+    "Retail returns",
+    "settle the customer's return",
+    "original card receipt",
+    "issue store credit",
+    "exchange the item",
+    "refund the payment card",
+    "The item qualifies for a return under store policy."
+  ],
+  "garden-visit": [
+    "Garden access",
+    "show visitors the garden",
+    "roof access permit",
+    "give a courtyard tour",
+    "lead a greenhouse walk",
+    "open the rooftop garden",
+    "All three garden areas are ready for visitors."
+  ],
+  "survey-response": [
+    "Survey collection",
+    "collect the survey response",
+    "verified email address",
+    "take a telephone response",
+    "accept a paper response",
+    "send a personal survey link",
+    "The interviewer and collection desk are available."
+  ],
+  "specimen-measurement": [
+    "Specimen measurement",
+    "measure the specimen",
+    "current calibration certificate",
+    "measure with a ruler",
+    "measure with a tape",
+    "use the precision gauge",
+    "All three instruments are present and the specimen is ready."
+  ],
+  "music-lesson": [
+    "Music instruction",
+    "give the student a music lesson",
+    "guest singer",
+    "teach breathing exercises",
+    "coach a solo song",
+    "rehearse a vocal duet",
+    "The student and instructor are ready to begin."
+  ],
+  "wall-display": [
+    "Wall display",
+    "display the notice",
+    "drilling permit",
+    "use a standing frame",
+    "hang the notice with clips",
+    "mount a screwed display case",
+    "The frame, clips and case are ready."
+  ],
+  "weather-summary": [
+    "Weather reporting",
+    "prepare the weather summary",
+    "previous evening reading",
+    "report the current temperature",
+    "report the current wind speed",
+    "report the overnight temperature change",
+    "The current temperature and wind speed have been measured."
+  ],
+  "event-navigation": [
+    "Event navigation",
+    "guide arrivals to the hall",
+    "outdoor power connection",
+    "post directional signs",
+    "station a walking guide",
+    "light an electric arrow",
+    "The signs, guide and electric arrow are ready."
+  ],
+  "illustrated-news": [
+    "Newsletter production",
+    "publish the neighborhood update",
+    "photo release",
+    "print a written account",
+    "print a line drawing",
+    "print a resident portrait",
+    "The copy, drawing and portrait are ready for publication."
+  ],
+  "room-cleaning": [
+    "Room cleaning",
+    "clean the floor",
+    "steam attachment",
+    "sweep the floor",
+    "mop the floor",
+    "steam clean the floor",
+    "The cleaning crew and ordinary supplies are available."
+  ]
+}

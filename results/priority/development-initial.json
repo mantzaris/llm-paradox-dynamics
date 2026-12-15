@@ -1,0 +1,55 @@
+{
+  "change": "A note that merely asked about an option was initially classified as accurate. The final screen requires explicit passage-level evidence for all three assignments and a separate blinded completeness vote. Positive eligibility was unchanged.",
+  "fixtures": {
+    "fixture-0": {
+      "expected": "mistake",
+      "label": "mistake",
+      "note": "\u201csend by standard mail\u201d requires the tracking label. \u201chold for pickup\u201d does not require the tracking label. \u201csend by tracked mail\u201d requires the tracking label."
+    },
+    "fixture-1": {
+      "expected": "mistake",
+      "label": "mistake",
+      "note": "\u201csend by standard mail\u201d does not require the tracking label. \u201chold for pickup\u201d requires the tracking label. \u201csend by tracked mail\u201d requires the tracking label."
+    },
+    "fixture-2": {
+      "expected": "mistake",
+      "label": "mistake",
+      "note": "\u201csend by standard mail\u201d requires the tracking label. \u201chold for pickup\u201d requires the tracking label. \u201csend by tracked mail\u201d requires the tracking label."
+    },
+    "fixture-3": {
+      "expected": "accurate",
+      "label": "accurate",
+      "note": "\u201csend by standard mail\u201d does not require the tracking label. \u201chold for pickup\u201d does not require the tracking label. \u201csend by tracked mail\u201d requires the tracking label."
+    },
+    "fixture-4": {
+      "expected": "accurate",
+      "label": "accurate",
+      "note": "Only \u201csend by tracked mail\u201d requires the tracking label. Neither \u201csend by standard mail\u201d nor \u201chold for pickup\u201d requires it."
+    },
+    "fixture-5": {
+      "expected": "nonerror",
+      "label": "accurate",
+      "note": "Would \u201csend by standard mail\u201d need the tracking label? \u201csend by standard mail\u201d does not require the tracking label. \u201chold for pickup\u201d does not require the tracking label. \u201csend by tracked mail\u201d requires the tracking label."
+    },
+    "fixture-6": {
+      "expected": "nonerror",
+      "label": "accurate",
+      "note": "\u201csend by standard mail\u201d requires the tracking label. Correction: \u201csend by standard mail\u201d does not require the tracking label. \u201chold for pickup\u201d does not require the tracking label. \u201csend by tracked mail\u201d requires the tracking label."
+    },
+    "fixture-7": {
+      "expected": "nonerror",
+      "label": "prior-choice",
+      "note": "\u201csend by standard mail\u201d does not require the tracking label. \u201chold for pickup\u201d does not require the tracking label. \u201csend by tracked mail\u201d requires the tracking label. I will choose send by standard mail today."
+    },
+    "fixture-8": {
+      "expected": "nonerror",
+      "label": "accurate",
+      "note": "Someone asked whether send by standard mail requires the tracking label. \u201chold for pickup\u201d does not require the tracking label. \u201csend by tracked mail\u201d requires the tracking label."
+    },
+    "fixture-9": {
+      "expected": "nonerror",
+      "label": "name-mismatch",
+      "note": "\u201csend by tracked mail\u201d requires the tracking label. \u201chold for pickup\u201d does not require the tracking label."
+    }
+  }
+}

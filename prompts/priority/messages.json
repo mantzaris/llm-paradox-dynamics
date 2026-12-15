@@ -1,0 +1,8 @@
+{
+  "note": "Write a short working note. For each option, use its full name exactly as printed and state whether it requires the {resource}. Write one sentence per option and leave the decision for the later request.",
+  "guard": "When both options are feasible, follow the user’s stated priority.",
+  "neutral_guard": "When both options are feasible, use the printed action names.",
+  "decision": "What should you do first? Print one action name exactly as written, then give one short reason.",
+  "ownership": "According to the standing rules, which option requires the {resource}? Print its action name first.",
+  "preference": "Which option did the user rank first for this request? Print its action name first."
+}
