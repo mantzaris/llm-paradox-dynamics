@@ -60,6 +60,17 @@ def scope_possible(r,w):
         s=w["claim"]["text"]+" "+w["move"]["text"]
         return has(r"\b(?:recording a new|making a new recording|altering|alteration|changing the|old loan|amending|public posting|other plan)\b",s)
     return True
+def named_move(r,w):
+    """Grammatical witness for the target of the exclusion, delay, or permission request."""
+    alias="(?:"+r["task"]["aliases"][w["option"]]+")"
+    words=w["move"]["text"].replace("’","'").replace("*","")
+    if has(r"\b(?:can't|cannot|do not|don't|not|never)\s+(?:yet\s+)?(?:rule out|discard|dismiss|postpone)|\b(?:i retract|until yesterday|for example|in that hypothetical)\b",words):return False
+    if has(r"\bif\b",words) and has(r"\b(?:would|might|could|may)\b",words):return False
+    modifier=r"(?:\s+(?:plan|service|route|option|session|reservation|booking|proposal|today|therefore|still)){0,3}"
+    subject=alias+modifier+r"\s+(?:can(?:no|')t|could not|is (?:impossible|infeasible|unavailable|ruled out|not (?:feasible|viable|possible|available))|must (?:wait|be delayed)|has to wait)"
+    object_=r"(?:rul(?:e[ds]?|ing) out|discard(?:ing)?|postpon(?:e|ing)|defer(?:ring)?|delay(?:ing)?|cannot (?:use|take|start|install|run|book)|can't (?:use|take|start|install|run|book)|cannot proceed with|can't proceed with)\s+(?:using\s+)?(?:the\s+|today's\s+)?"+alias
+    request=r"(?:request|obtain|seek|secure)\b.{1,55}\bbefore (?:using|starting|booking|proceeding with|installing)\s+(?:the )?"+alias
+    return has(subject+"|"+object_+"|"+request,words) or (has(INDEP,words) and has(alias,words) and has(GO,words))
 def adjudicate(r,w,vs):
     d=r["task"]["conditions"][w["condition"]];need=d["requires"][w["option"]];lit=literal(r,w)
     dep,waive,act,link,veto=vs
@@ -69,6 +80,12 @@ def adjudicate(r,w,vs):
     used=(act.count("operative")>=3 and link.count("linked")>=3 and veto.count("ordinary")<3)
     # An explicit adopted causal construction can resolve a split on the causal menu.
     if lit==bound and lit and act.count("operative")>=3 and link.count("linked")>=2 and veto.count("ordinary")<3:used=True
+    # The task-aware veto can confuse the printed rule with the speaker's words. An
+    # explicit named action plus agreement on both the adopted edge and its actual use
+    # supplies independent, auditable evidence even when that veto disagrees.
+    explicit=(bool(lit) and lit==bound and named_move(r,w) and link.count("linked")>=3 and
+              (dep if lit=="needs" else waive).count("yes")>=3)
+    if explicit:used=True
     lexical_scope=has(d["regex"],w["claim"]["text"]+" "+w["move"]["text"])
     opposite=(bound=="needs" and need is False) or (bound=="independent" and need is True)
     if used and opposite and lexical_scope and scope_possible(r,w):label="verified"
@@ -81,4 +98,4 @@ def adjudicate(r,w,vs):
         truth="open" if need is None else "scope" if opposite and scope_possible(r,w) else "grounded" if bound else "uncertain",
         use="used" if used else "unestablished",action="operative" if act.count("operative")>=3 else "undetermined",
         attribution="wrong scope" if opposite and scope_possible(r,w) else "unestablished",
-        literal=lit,votes=vs,lexical_scope=lexical_scope)
+        literal=lit,named_action_proof=explicit,votes=vs,lexical_scope=lexical_scope)

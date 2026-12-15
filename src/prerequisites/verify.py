@@ -121,7 +121,7 @@ def verify(split):
             w=empty_packet(lookup[p]);evidence=key(lookup[p],w)
             packets.append((lookup[p],w));members[evidence].append(dict(parent=p,method=method,lead=False))
     adjud=judge_witnesses("blind-v1-"+split,packets)
-    write("review-"+split+".json.gz",dict(slots=slots,members=dict(members),witnesses=adjud,
+    write("review-"+split+".json.gz",dict(verifier="binding-and-named-action-v3",slots=slots,members=dict(members),witnesses=adjud,
           random_audit=zero[:SPEC["audit_size"]],unflagged=len(zero),population=ids,
           original_labels={p:z["original_label"] for p,z in banks["adjacent"].items()}))
 def choice_chunks(r,seq,last=None,move=None):
