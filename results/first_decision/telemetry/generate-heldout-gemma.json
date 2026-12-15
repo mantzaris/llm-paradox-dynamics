@@ -1,0 +1,9 @@
+{
+  "device": "cuda:0",
+  "end": 1797335202.7528112,
+  "peak_device_bytes": 16354639872,
+  "samples": 2325,
+  "stage": "generate-heldout-gemma",
+  "start": 1797333516.203871,
+  "status": "complete"
+}

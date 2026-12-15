@@ -215,6 +215,14 @@ def main():
         if not args.archive:raise ValueError("External archive required")
         idx=archive_index(args.archive);(OUT/"archive-index.json.gz").write_bytes(gzip.compress(canonical(idx),mtime=0))
     preserved(args.git);gate=require_gate();m=rd("registration.json")
+    for key in SPEC["heldout"]:
+        for model in SPEC["models"]:
+            schedule=[b for b in m["assignments"] if b["key"]==key and b["model"]==model]
+            cells={tuple(b[d] for d in ("mapping","order","target","available","prefer")) for b in schedule}
+            ck(len(cells)==len(schedule)==32 and all(sorted(b["arms"])==sorted(ARMS) for b in schedule),"Within-structure counterbalancing")
+        for order in (0,1):
+            left,right=frame(key,0,order),frame(key,1,order)
+            ck(left["actions"][:2]==right["actions"][:2][::-1],"Names did not exchange their rule roles")
     if args.git:
         def blob(commit,path):return subprocess.check_output(["git","show",commit+":"+path],cwd=args.git)
         ck(sha(blob(gate["commit"],"results/first_decision/registration.json"))==gate["sha256"],"Published registration")
@@ -232,7 +240,7 @@ def main():
     seen=set()
     for s in ("pilot","heldout"):
         if (OUT/("analysis-"+s+".json")).is_file():split_checks(s,args.archive,gc,seen)
-    if (OUT/"stability.json").is_file():supplemental(args.archive,args.git,seen)
+    if (OUT/"native-alias-dictionary-heldout.json.gz").is_file() and (OUT/"stability.json").is_file():supplemental(args.archive,args.git,seen)
     if (OUT/"completion-summary.json").is_file():completed_check(args.archive,args.git,seen)
     if (OUT/"numerical-verification.json").is_file():
         pr=rd("numerical-verification.json");ck(pr["device"]=="cuda:0" and pr["contrasts"]==42 and pr["source_sha256"]==file_sha(ROOT/"scripts/first_decision_numeric_verify.py"),"Independent CUDA reconstruction")

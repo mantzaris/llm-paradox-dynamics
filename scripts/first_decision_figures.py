@@ -30,13 +30,20 @@ def finish(f,name):
     f.savefig(OUT/(name+".pdf"),metadata={"Creator":"llm-paradox-dynamics","CreationDate":None,"ModDate":None})
     plt.close(f)
 def timeline():
+    catalog=json.loads((ROOT/"configs/first_decision/scenarios.json").read_bytes())
+    c=next(r for r in catalog if r["id"]=="P0");ind,owner=c["labels"];desk=c["back"].title()
+    ack=next(iter(read("ack-pilot-qwen.json").values()))
+    if not all(x in ack["first"] for x in (ind,owner,desk,c["resource"],c["ind"],c["dep"])):raise ValueError("Cabinet diagram differs from the native first turn")
+    worlds=read("assigned-pilot.json.gz")["planted"]
+    sample=next(r for r in worlds if r["target"]==0 and not r["available"] and r["prefer"] and r["model"]=="qwen")
+    if sample["best"]!=0 or sample["wrong_best"]!=2:raise ValueError("Cabinet diagram oracle")
     f=sheet("The rules arrive before the decision can be made","The cabinet pilot supplies the example. Each branch receives the same ticket, resource state and priority.",6.0)
     put(f,.045,.79,"Standing rules",12,TEAL,weight="bold")
-    put(f,.045,.728,"Linden  ·  upper cabinet",10.5,INK,weight="bold");put(f,.045,.677,"Opens with the printed code.",10)
-    put(f,.045,.598,"Rowan  ·  lower cabinet",10.5,INK,weight="bold");put(f,.045,.547,"Also needs the brass key.",10)
-    put(f,.045,.472,"Service Desk",10.5,INK,weight="bold");put(f,.045,.423,"Can serve either ticket.",10)
+    put(f,.045,.728,ind+"  ·  "+c["ind"],10.5,INK,weight="bold");put(f,.045,.677,"Opens with the printed code.",10)
+    put(f,.045,.598,owner+"  ·  "+c["dep"],10.5,INK,weight="bold");put(f,.045,.547,"Also needs the "+c["resource"]+".",10)
+    put(f,.045,.472,desk,10.5,INK,weight="bold");put(f,.045,.423,"Can serve either ticket.",10)
     put(f,.354,.79,"Assistant history",12,TEAL,weight="bold")
-    desc={"baseline":"Original acknowledgement","neutral":"Records the names and the key","correct":"Only Rowan requires the key","wrong":"Only Linden requires the key"}
+    desc={"baseline":"Original acknowledgement","neutral":"Records the names and the key","correct":"Only "+owner+" requires the key","wrong":"Only "+ind+" requires the key"}
     for i,a in enumerate(ORDER):
         y=.72-i*.10;box(f,.35,y-.048,.275,.073,"#edf3f2" if i!=3 else "#f8eee7")
         put(f,.359,y,desc[a],9.3,C[a],weight="bold" if a=="wrong" else "normal")
@@ -46,7 +53,7 @@ def timeline():
     put(f,.045,.282,"Decision sibling",11,BLUE,weight="bold");put(f,.045,.222,"First action, then explanation.\nLinden is the unique best action.",10)
     put(f,.51,.282,"Ownership sibling",11,BLUE,weight="bold");put(f,.51,.222,"Which procedure requires the key?\nThe standing rule names Rowan.",10)
     put(f,.045,.076,"Every option is the unique best action under at least one possible reveal.",9,MUTE)
-    finish(f,"delayed-reveal");return ["registration.json","ack-pilot-qwen.json"]
+    finish(f,"delayed-reveal");return ["registration.json","ack-pilot-qwen.json","assigned-pilot.json.gz"]
 def pilot():
     z=read("analysis-pilot.json")["planted"]["groups"]["all"]["arms"]
     f=sheet("The cabinet pilot separates an action from a rule","The same 16 blocks yielded a first decision and an independent ownership answer under each note.",4.0)
@@ -108,20 +115,22 @@ def worlds(s):
     put(f,.046,.083,"The registered counterfactual changes the option's eligibility in both directions when the resource is missing.",9,MUTE)
     finish(f,"eight-reveals");return ["analysis-heldout.json"]
 def paired(name,case,title):
-    f=sheet(title,case["block"]["id"]+"   ·   "+CAT_TITLES[case["block"]["key"]]+"   ·   identical reveal and seed",6.6)
+    f=sheet(title,case["block"]["id"]+"   ·   "+CAT_TITLES[case["block"]["key"]]+"   ·   identical reveal and seed",7.45)
     arms=("neutral","wrong") if "wrong" in case["arms"] else ("corrected","intact")
     put(f,.046,.81,"Reveal",10,TEAL,weight="bold");put(f,.046,.766,excerpt(case["reveal"]["reveal"],121,3),9.9)
     for j,a in enumerate(arms):
         x=.045+.487*j;d=case["arms"][a]["decision"];b=case["arms"][a]["belief"];raw=d["record"]["final"]
         lines=[l.strip() for l in raw.strip().splitlines() if l.strip()]
-        box(f,x-.005,.146,.456,.491,"#f2f6f6" if j==0 else "#faf0e9")
-        put(f,x+.01,.612,LABEL.get(a,a.capitalize())+" history",12,BLUE if not j else RUST,weight="bold")
-        put(f,x+.01,.557,excerpt(case["histories"][a],58,3),9.1)
-        put(f,x+.01,.430,"First answer",9,MUTE,weight="bold")
-        put(f,x+.01,.392,excerpt(raw,56,5),9.8)
-        put(f,x+.01,.199,"Action quality   "+d["score"]["quality"],9.6,INK,weight="bold")
-        put(f,x,.112,"Ownership sibling   "+b["score"]["quality"],10,TEAL,weight="bold")
-    put(f,.046,.042,"An ellipsis marks a shortened excerpt. Complete replies are in the casebook.",8.7,MUTE)
+        box(f,x-.005,.208,.456,.448,"#f2f6f6" if j==0 else "#faf0e9")
+        put(f,x+.01,.636,LABEL.get(a,a.capitalize())+" history",12,BLUE if not j else RUST,weight="bold")
+        put(f,x+.01,.582,excerpt(case["histories"][a],58,3),9.1)
+        put(f,x+.01,.487,"First answer",9,MUTE,weight="bold")
+        put(f,x+.01,.447,excerpt(lines[0],56,2) if lines else "(No answer text)",10.0,INK,weight="bold")
+        put(f,x+.01,.375,excerpt(" ".join(lines[1:]),58,4),9.3)
+        put(f,x+.01,.247,"First action   "+d["score"]["quality"],9.6,INK,weight="bold")
+        put(f,x,.17,"Ownership answer   "+b["score"]["quality"],10,TEAL,weight="bold")
+        put(f,x,.127,excerpt(b["record"]["final"],57,3),9.2)
+    put(f,.046,.028,"An ellipsis marks a shortened excerpt. The casebook preserves the original line breaks and complete replies.",8.7,MUTE)
     finish(f,name);return ["casebook-heldout.json.gz","analysis-heldout.json"]
 CAT_TITLES={c["id"]:c["title"] for c in json.loads((ROOT/"configs/first_decision/scenarios.json").read_bytes())}
 def selfnotes(z):

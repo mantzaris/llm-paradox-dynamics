@@ -13,8 +13,20 @@ python scripts/first_decision_run.py self heldout --model gemma
 python scripts/first_decision_run.py score heldout
 python scripts/first_decision_run.py analyze heldout
 python scripts/first_decision_native_audit.py heldout
+for stage in validation audit qwen gemma summary; do
+  python scripts/first_decision_self_audit.py "$stage"
+done
+python scripts/first_decision_native_audit.py heldout --aliases
+python scripts/first_decision_stability.py
+for stage in audit qwen gemma score reduce; do
+  python scripts/first_decision_complete.py "$stage"
+done
+python scripts/first_decision_endpoint_aliases.py
+python scripts/first_decision_numeric_verify.py
 make paper verify
 ```
+
+The functional-name audit checks whether self-written notes describe an operation instead of naming it. The receipt protocol supplies all four histories to blocks whose first turn fell outside the one-word format. The glossary check reads nonliteral endpoint answers with the operation names available. Every original ballot and assigned response is retained. [Main evidence directory](results/first_decision/) · [Vector figures](figures/first_decision/)
 
 ## Earlier study of misplaced prerequisites
 

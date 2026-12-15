@@ -32,9 +32,10 @@ def main():
     required.update("figures/"+n+".pdf" for n in ("incidence-atlas","trace-anatomy","exit-routes","passage-value","fact-swap","idea-origins","training-transfer","review-calibration","pilot-monitor"))
     first_decisions="results/first_decision/analysis-heldout.json" in tracked
     if first_decisions:
-        required.update("results/first_decision/"+n for n in ("registration.json","gate.json","preservation.json","validation.json","qualification-validation.json","assigned-heldout.json.gz","native-dictionary-heldout.json.gz","scores-heldout.json.gz","casebook-heldout.json.gz","figure-lineage.json","archive-index.json.gz"))
+        required.update("results/first_decision/"+n for n in ("registration.json","gate.json","preservation.json","validation.json","qualification-validation.json","assigned-heldout.json.gz","native-dictionary-heldout.json.gz","scores-heldout.json.gz","casebook-heldout.json.gz","figure-lineage.json"))
         required.update(row["figure"] for row in json.loads((ROOT/"results/first_decision/figure-lineage.json").read_bytes()))
-        required.update("results/first_decision/"+n for n in ("completion-plan.json","completion-gate.json","completion-review.json.gz","completion-summary.json","completion-assigned.json.gz","completion-casebook.json.gz","alias-plan.json","alias-gate.json","alias-summary.json","alias-audit.json.gz","alias-casebook.json.gz","native-alias-dictionary-heldout.json.gz","phase-summary.json","stability.json"))
+        if "results/first_decision/numerical-verification.json" in tracked:
+            required.update("results/first_decision/"+n for n in ("completion-plan.json","completion-gate.json","completion-review.json.gz","completion-summary.json","completion-assigned.json.gz","completion-casebook.json.gz","alias-plan.json","alias-gate.json","alias-summary.json","alias-audit.json.gz","alias-casebook.json.gz","native-alias-dictionary-heldout.json.gz","phase-summary.json","stability.json","archive-index.json.gz","glossary-summary.json"))
     detours="results/detours/summary.json" in tracked
     if detours:
         required.update("results/detours/"+n for n in ("registration.json","gate.json","preservation.json","attempts.json.gz",
@@ -103,7 +104,8 @@ def main():
         paths=["report.tex","report.pdf","results/manifests/figure-lineage.json"]+sorted(str(p.relative_to(project)) for p in (project/"figures").rglob("*.pdf"))
         if detours:paths.extend(["results/revisit/figure-lineage.json","results/detours/figure-lineage.json","results/detours/phase-ledger.json","results/detours/illustration-sources.json"])
         if prerequisites:paths.append("results/prerequisites/figure-lineage.json")
-        if first_decisions:paths.extend(["results/first_decision/figure-lineage.json","results/first_decision/phase-summary.json"])
+        if first_decisions:paths.append("results/first_decision/figure-lineage.json")
+        if "results/first_decision/phase-summary.json" in tracked:paths.append("results/first_decision/phase-summary.json")
         shipped={k:(project/k).read_bytes() for k in paths}
         # Operate only on the extracted copy. Force regeneration from empty build caches.
         for k in paths:(project/k).unlink()
