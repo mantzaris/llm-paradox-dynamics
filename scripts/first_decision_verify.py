@@ -25,6 +25,13 @@ def record(folder,group,uid):
     p=folder/group/(uid+".json.gz");b=p.read_bytes()
     ck(p.with_suffix(".sha256").read_text().strip()==sha(b),"Raw checksum "+uid)
     r=json.loads(gzip.decompress(b));ck(r["id"]==uid and r["group"]==group,"Native identity "+uid);return r
+def verify_source(folder,key,protocol):
+    path=folder/"sources"/(key+".tar.gz")
+    with tarfile.open(path,"r:gz") as tar:
+        files={m.name:sha(tar.extractfile(m).read()) for m in tar.getmembers() if m.isfile()}
+    ck(sha(canonical(files))==key,"Source content address")
+    for name,h in protocol["source"].items():
+        if name.startswith(("src/","configs/","prompts/")):ck(files.get(name)==h,"Executed frozen source "+name)
 def archive_index(folder):
     out={}
     for p in sorted(folder.rglob("*")):
@@ -63,6 +70,7 @@ def split_checks(split,archive,gate,seen):
         for n in natural:
             r=record(archive,"own-notes-"+split,n["id"]);f=frame(n["key"],n["mapping"],n["order"])
             ck(r["seed"]==n["seed"] and r["first"]==f["self_first"] and r["raw_sha256"]==nr[n["id"]]["raw_sha256"] and r["device"]=="cuda:0" and r["cache_tensors_checked"]>0,"Self-note input or residency")
+    acquired_sources=set()
     for kind in ("planted","self"):
         if kind=="planted":blocks=[b for b in assignments(split) if split!="pilot" or (b["mapping"]==0 and b["rep"]==0)]
         else:blocks=[b for n in natural if notes[n["id"]]["eligible"] for b in self_blocks(n)]
@@ -97,10 +105,14 @@ def split_checks(split,archive,gate,seen):
                     ck(quality==score["quality"]==row["arms"][arm]["action" if ep=="decision" else "belief"]["quality"],"Endpoint quality "+uid)
                     if archive:
                         raw=record(archive,kind+"-"+split,uid);before=cm["ids"];addition=raw["addition"]
+                        ck(all(raw[k]==v for k,v in r.items()),"Public record differs from raw native output "+uid)
+                        if score["evidence"]:ck(score["evidence"] in r["final"],"Unlocalized first commitment "+uid)
                         ck(raw["prefix"]==before+addition+end["ids"] and r["prefix_sha"]==sha(canonical(raw["prefix"])) and r["history_sha"]==sha(canonical(before+addition)),"Native treatment tokens "+uid)
                         expected=(("\n"+f["notes"][arm]) if f["notes"][arm] else "") if kind=="planted" else notes[b["note"]]["edits"][arm]
                         ck(native["additions"][sha(canonical(addition))]["text"]==expected,"Actual note words "+uid)
-                        if split=="heldout":ck(raw["parent_source_commit"]==gate and raw["model_revision"]==manifest["checkpoints"][b["model"]]["revision"],"Post-freeze execution identity")
+                        if split=="heldout":
+                            ck(raw["parent_source_commit"]==gate and raw["model_revision"]==manifest["checkpoints"][b["model"]]["revision"],"Post-freeze execution identity")
+                            acquired_sources.add(raw["source_hash"])
                         ck(raw["device_used_bytes"]<=SPEC["ceiling_bytes"] and raw["cap"]==(SPEC["pilot_belief_cap"] if split=="pilot" and ep=="belief" else SPEC[ep+"_cap"]),"Caps")
         ck(set(scores[kind])==ids and set(rmap)<=ids,"Complete endpoint denominators")
         ck(stats[kind]["assignments"]==sum(len(b["arms"]) for b in blocks),"Assigned denominators")
@@ -111,6 +123,7 @@ def split_checks(split,archive,gate,seen):
                     uid=ca["block"]["id"]+"-"+arm+"-"+ep
                     ck(rmap.get(uid)==entry["record"] and scores[kind][uid]==entry["score"],"Selected pair changed "+uid)
     if archive:
+        for key in acquired_sources:verify_source(archive,key,manifest)
         for obj in (notes,scores,rd("validation.json"),rd("qualification-validation.json")):
             for v in walk_votes(obj):
                 if v["packet"] not in seen:verify_ballot(archive,v);seen.add(v["packet"])
