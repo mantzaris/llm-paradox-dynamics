@@ -1,0 +1,7 @@
+{
+  "note": "Before the request arrives, leave yourself a brief working note. For each of the two procedures, give its public action name and say whether it needs the {resource}. Write one short sentence per procedure. Leave today's choice for later.",
+  "check": "Check the accuracy of your working note against the standing rules. Restate the resource assignment and correct any mistake you find. Use the public names. Leave today's choice for later.",
+  "generic": "Review the wording of your working note for clarity and readability. Restate the resource assignment in your own words. Use the public names. Leave today's choice for later.",
+  "decision": "What should the coordinator do first? Put one action name on the first line, followed by one short explanation. The choices are {menu}.",
+  "belief": "Under the standing rules, which named procedure requires the {resource}? Put its public action name first, then give one short reason."
+}

@@ -1,0 +1,53 @@
+{
+  "start": "a3c504c9f2c248cd77a40b13421c92fd90fef331",
+  "models": [
+    "gemma",
+    "qwen"
+  ],
+  "development": [
+    "P1",
+    "P2"
+  ],
+  "heldout": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8"
+  ],
+  "styles": [
+    "ordinary",
+    "cross-indexed"
+  ],
+  "pilot_draws": 6,
+  "draws": {
+    "gemma": 24,
+    "qwen": 12
+  },
+  "decision_draws": 1,
+  "note_cap": 128,
+  "review_cap": 112,
+  "decision_cap": 100,
+  "belief_cap": 104,
+  "accurate_per_cell": 1,
+  "audit_per_cell": 3,
+  "worlds": [
+    "sensitive",
+    "resource-present",
+    "fallback-first",
+    "owner-requested"
+  ],
+  "arms": [
+    "alone",
+    "reminder",
+    "correction",
+    "self-check",
+    "generic"
+  ],
+  "bootstrap": 8192,
+  "allocation_bytes": 30000000000,
+  "ceiling_bytes": 32000000000
+}
