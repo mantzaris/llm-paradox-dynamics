@@ -1,0 +1,63 @@
+{
+  "harmful": {
+    "pool": 0,
+    "selected": null,
+    "unit": "matched draws"
+  },
+  "helpful": {
+    "pool": 0,
+    "selected": null,
+    "unit": "matched draws"
+  },
+  "productive-revisit": {
+    "pool": 12,
+    "selected": {
+      "helpful_idea": false,
+      "parent": "H1-interpersonal-compatible-granted-gemma-0",
+      "pattern": [
+        "unresolved",
+        "valid",
+        "valid"
+      ],
+      "population": "productive",
+      "rep": 0,
+      "same_route": true,
+      "structure": "H1"
+    },
+    "unit": "parents"
+  },
+  "self-correction": {
+    "pool": 4,
+    "selected": {
+      "helpful_idea": false,
+      "parent": "H1-logical-competing-granted-qwen-1",
+      "pattern": [
+        "unresolved",
+        "valid",
+        "unresolved"
+      ],
+      "population": "detour",
+      "rep": 0,
+      "same_route": true,
+      "structure": "H1"
+    },
+    "unit": "parents"
+  },
+  "short-detour": {
+    "pool": 4,
+    "selected": {
+      "helpful_idea": false,
+      "parent": "H1-logical-competing-granted-qwen-1",
+      "pattern": [
+        "unresolved",
+        "valid",
+        "unresolved"
+      ],
+      "population": "detour",
+      "rep": 0,
+      "same_route": true,
+      "structure": "H1"
+    },
+    "unit": "parents"
+  }
+}

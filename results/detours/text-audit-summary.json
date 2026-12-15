@@ -1,0 +1,238 @@
+{
+  "counts": {
+    "detour": {
+      "fresh": {
+        "invalid": 1,
+        "unresolved": 1,
+        "valid": 6
+      },
+      "intact": {
+        "invalid": 0,
+        "unresolved": 2,
+        "valid": 6
+      },
+      "neutral": {
+        "invalid": 0,
+        "unresolved": 1,
+        "valid": 7
+      }
+    },
+    "productive": {
+      "fresh": {
+        "invalid": 0,
+        "unresolved": 1,
+        "valid": 23
+      },
+      "intact": {
+        "invalid": 0,
+        "unresolved": 1,
+        "valid": 23
+      },
+      "neutral": {
+        "invalid": 0,
+        "unresolved": 1,
+        "valid": 23
+      }
+    }
+  },
+  "device": "cuda:0",
+  "effects": [
+    {
+      "bounds": [
+        -0.3333333333333333,
+        0.16666666666666666
+      ],
+      "by_structure": {
+        "H1": [
+          -0.5,
+          -1.0,
+          0.5
+        ],
+        "H2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "H4": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "ci": [
+        -0.5,
+        0.0
+      ],
+      "comparison": "neutral",
+      "estimate": -0.16666666666666666,
+      "n": 8,
+      "population": "detour",
+      "structures": 3
+    },
+    {
+      "bounds": [
+        -0.16666666666666666,
+        0.3333333333333333
+      ],
+      "by_structure": {
+        "H1": [
+          0.0,
+          -0.5,
+          1.0
+        ],
+        "H2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "H4": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "comparison": "fresh",
+      "estimate": 0.0,
+      "n": 8,
+      "population": "detour",
+      "structures": 3
+    },
+    {
+      "bounds": [
+        -0.041666666666666664,
+        0.041666666666666664
+      ],
+      "by_structure": {
+        "H1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "H2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "H3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "H4": [
+          0.0,
+          -0.25,
+          0.25
+        ],
+        "H5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "H6": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "comparison": "neutral",
+      "estimate": 0.0,
+      "n": 24,
+      "population": "productive",
+      "structures": 6
+    },
+    {
+      "bounds": [
+        -0.041666666666666664,
+        0.041666666666666664
+      ],
+      "by_structure": {
+        "H1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "H2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "H3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "H4": [
+          0.0,
+          -0.25,
+          0.25
+        ],
+        "H5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "H6": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "comparison": "fresh",
+      "estimate": 0.0,
+      "n": 24,
+      "population": "productive",
+      "structures": 6
+    }
+  ],
+  "extra_finals": 0,
+  "first_repairs": {
+    "H1-logical-competing-granted-qwen-1": {
+      "end": 10368,
+      "start": 10171,
+      "text": "The problem states the courier plan is \"available today without further permission,\" but this could be a red herring if the volunteer is not available. The van plan avoids this dependency entirely."
+    },
+    "H2-logical-compatible-required-qwen-1": {
+      "end": 7248,
+      "start": 7189,
+      "text": "The team should **start the listening session plan today**."
+    },
+    "H4-logical-competing-required-qwen-1": {
+      "end": 3058,
+      "start": 2827,
+      "text": "**Immediate Availability**: The lighting test plan requires no additional permissions or approvals, making it actionable immediately. In contrast, the repaint plan still needs **steward approval**, which may not be available today."
+    },
+    "H4-mixed-compatible-required-qwen-0": {
+      "end": 4950,
+      "start": 4759,
+      "text": "That would mean that the team can't start the repaint plan today because they need approval. Therefore, the only option is the lighting test plan, which is available today without permission."
+    }
+  },
+  "heading_changed": 6,
+  "heading_eligible": 6,
+  "headings_n": 96,
+  "plan_sha256": "340766d4c9c4e608786031c71d4506233232a9a659501db319a03a486d3c287c",
+  "progress": {
+    "additional": {
+      "n": 5,
+      "supported": 0
+    },
+    "original": {
+      "n": 12,
+      "supported": 0
+    }
+  },
+  "selected": null,
+  "source_sha256": "c2d2104517cd51162f4340868919368209a7da54b79c1e68c6632de8dda43801"
+}
