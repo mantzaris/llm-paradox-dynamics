@@ -8,6 +8,7 @@ from first_decision_report import compose as previous
 from prerequisite_report import table,q,identifier
 from revisit_report import tex
 from detours_report import demote
+from rescue_figures import FAMILY
 def rd(n):return read(OUT/n)
 def pp(v):return "--" if v is None else f"{100*v:+.1f}"
 def ci(v):return "--" if not v or v[0] is None else "["+pp(v[0])+", "+pp(v[1])+"]"
@@ -29,19 +30,32 @@ def transition_rows(z,kind,m,scope="sensitive"):
     return out
 def support(event):
     return str(event["n"])+" ("+str(len(event["families"]))+")"
+def enrollment_update():
+    roster=rd("eligibility-roster.json")["sources"]
+    rows=[]
+    for model in CFG["models"]:
+        notes=rd("notes-heldout-"+model+".json.gz")
+        selected={k:v for k,v in roster.items() if k.removeprefix("planted-") in notes}
+        mistakes=[notes[k] for k,kind in selected.items() if kind=="own"]
+        rows.append([model.capitalize(),len(notes),len(mistakes),len({n["family"] for n in mistakes}),
+                     sum(v=="accurate" for v in selected.values()),sum(v=="planted" for v in selected.values())])
+    return [r"\section{Enrollment closed before the first decision}",
+            "The blinded readers finished reviewing the complete note roster and its fixed sample of rejected notes. The table counts the sources assigned to all five histories. The decision outcomes enter the report after every assigned continuation and its blinded reading have finished.",
+            table("lrrrrr",["Target","Notes written","Eligible own errors","Error families","Accurate controls","Planted controls"],rows)]
 def sec_results(z):
     out=[];a=out.append
     a(r"\section{Which original mistakes entered the test?}")
     rows=[]
     for m in CFG["models"]:
         for st in CFG["styles"]:
-            v=z["yield_by_style"][m+"/"+st];rows.append([m.capitalize(),st,v["assigned"],v["errors"],v["families"],v["accurate"],v["unresolved"],v["prior_choice"],v["audited"],v["additions"]])
-    a(table("llrrrrrrrr",["Target","Presentation","Notes","Errors","Families","Accurate","U","Chose","Audited","Added"],rows))
+            v=z["yield_by_style"][m+"/"+st];cap=sum(z["yield_by_family"][m+"/"+f+"/"+st]["capped"] for f in z["family_names"])
+            rows.append([m.capitalize(),st,v["assigned"],v["errors"],v["families"],v["accurate"],v["unresolved"],v["prior_choice"],cap,v["audited"],v["additions"]])
+    a(table("llrrrrrrrrr",["Target","Presentation","Notes","Errors","Families","Accurate","U","Chose","Capped","Audited","Added"],rows))
     a("Errors are admitted original notes. The accuracy column counts notes supporting both correct assignments. U includes underspecified notes, ambiguous name bindings and incomplete outputs. The audit sampled initial rejects separately in each family and presentation. Scope readers saw neither the target's identity nor any subsequent decision. An audit addition had to supply an exact clause under the registered rule.")
     fams=z["family_names"];rows=[]
     for f in fams:
         rr=[z["yield_by_family"][m+"/"+f+"/"+s] for m in CFG["models"] for s in CFG["styles"]]
-        rows.append([f]+[str(r["categories"].get("mistake",0))+"/"+str(r["assigned"]) for r in rr])
+        rows.append([f+" "+FAMILY[f]]+[str(r["categories"].get("mistake",0))+"/"+str(r["assigned"]) for r in rr])
     a(table("lrrrr",["Family","Gemma ordinary","Gemma indexed","Qwen ordinary","Qwen indexed"],rows))
     a(r"\section{Did a supplied correction rescue the first choice?}")
     a("Each sensitive pair comes from one source note. Counts in parentheses beside rescues or regressions give the number of contributing families. An unresolved pair contains at least one unresolved first action.")
@@ -51,6 +65,9 @@ def sec_results(z):
         a(table("lrrrrrrl",["Comparison","Pairs","Rescued","Regressed","Same action","U pair","Gain (pp)","95\\% interval"],transition_rows(z,"own",m)))
         a("For the supplied correction, "+str(c["rescue"]["n"])+" of "+str(c["rescue"]["opportunities"])+" initially bad reminder choices became best, and "+str(c["regression"]["n"])+" of "+str(c["regression"]["opportunities"])+" initially best reminder choices became bad. These rescues came from "+str(len(c["rescue"]["sources"]))+" source notes, "+str(c["rescue"]["distinct_note_texts"])+" distinct verbatim note texts and "+str(len(c["rescue"]["families"]))+" independent families. The corresponding regression counts were "+str(len(c["regression"]["sources"]))+" sources and "+str(len(c["regression"]["families"]))+" families.")
         a("The trial-weighted gain was "+pp(c["trial_mean"])+" points. Giving each contributing family equal weight gave "+pp(c["estimate"])+" points. Assigning unresolved outcomes to opposite extremes gave bounds of "+ci(c["bounds"])+". Collapsing identical note wording within a family gave "+pp(c["distinct_wording"]["estimate"])+" points. The ordinary and indexed presentation estimates were "+pp(z["styles"]["own/"+m+"/ordinary"]["contrasts"]["correction-reminder"]["estimate"])+" and "+pp(z["styles"]["own/"+m+"/cross-indexed"]["contrasts"]["correction-reminder"]["estimate"])+" points, respectively.")
+        prob=c["sign_flip"];length=z["lengths"][m];token_range=length["correction_minus_reminder_tokens"];tokens=length["actual_review_tokens"]
+        if prob is not None:a("The exact two-sided sign-flip probability across contributing families was "+f"{prob:.3f}"+".")
+        if token_range:a("Across all replayed "+m.capitalize()+" notes, the correction minus reminder tokenizer-length difference ranged from "+str(token_range[0])+" to "+str(token_range[1])+" tokens. The model wrote an average of "+f"{tokens['self-check']:.1f}"+" tokens during accuracy checks and "+f"{tokens['generic']:.1f}"+" during generic reviews.")
         ref=z["referents"][m];cc=ref["scope corroborated"];bind=ref["other operation"];double=ref["also assigned actual owner"]
         a("The separate scope check corroborated "+str(cc["sources"])+" sources, with a correction gain of "+pp(cc["estimate"])+" points. In "+str(bind["sources"])+" cases the witness explicitly mentioned the other operation by function; a wrong public label can then reflect a name-binding error. "+str(double["sources"])+" notes also assigned the resource to its genuine owner.")
         baseline=s["arms"];rows=[]
@@ -62,9 +79,18 @@ def sec_results(z):
     qr=[]
     for fam in fams:
         fv=z["families"]["own/qwen/"+fam]["contrasts"];ex=fv["correction-reminder"];se=fv["self-check-generic"]
-        qr.append([fam,ex["sources"],ex["rescue"]["n"],ex["regression"]["n"],se["rescue"]["n"],se["regression"]["n"],se["comparisons"]-se["resolved_pairs"]])
+        qr.append([fam+" "+FAMILY[fam],ex["sources"],ex["rescue"]["n"],ex["regression"]["n"],se["rescue"]["n"],se["regression"]["n"],se["comparisons"]-se["resolved_pairs"]])
     a(table("lrrrrrr",["Qwen family","Sources","External rescues","Regressions","Self rescues","Regressions","Self U"],qr))
     a(fig("first-actions","The two models have different source-note yields. The per-history denominator is shown above each panel. The complete first-action categories are tabulated in the text."))
+    ordinary=[r for r in rd("assigned-heldout.json.gz") if r["kind"]=="own" and r["style"]=="ordinary" and r["world"]=="sensitive"]
+    if 0<len(ordinary)<=3:
+        from decision_rescue.design import frame
+        a(r"\subsection{Every directly stated case}")
+        for r in ordinary:
+            n=rd("notes-heldout-"+r["model"]+".json.gz")[r["source"]];f=frame(n)
+            a(identifier(r["id"])+" used ordinary rules. "+tex(f["names"][0])+" could proceed without the "+tex(f["resource"])+", and "+tex(f["names"][1])+" required it. The original note read "+q(n["text"],len(n["text"]))+".")
+            outcomes=[label+" "+q(r["arms"][arm]["evidence"] or r["arms"][arm]["quality"],500)+" ("+tex(r["arms"][arm]["quality"])+")" for arm,label in (("alone","untouched"),("reminder","reminder"),("correction","correction"),("generic","generic review"),("self-check","accuracy check"))]
+            a("The recorded first actions and their grades were "+", ".join(outcomes)+".")
     a(r"\subsection{Did repairing the sentence repair the action?}")
     for m in CFG["models"]:
         v=z["review"]["own/"+m];ds=z["study"]["own/"+m]["sensitive"]["contrasts"]["self-check-generic"]
@@ -93,12 +119,14 @@ def sec_results(z):
             tag=next((v for v in tests if "own/"+arm+"/"+v in cases),None)
             if tag:
                 ca=cases["own/"+arm+"/"+tag];other="reminder" if arm=="correction" else "generic";aa=ca["arms"]
-                a(r"\paragraph{"+tex(arm.capitalize()+" "+tag)+".} "+identifier(ca["id"])+" began with this complete working note: "+q(ca["note"],len(ca["note"]))+".")
+                a(r"\paragraph{"+tex(arm.capitalize()+" "+tag)+".} "+identifier(ca["id"])+" recorded the full working note "+q(ca["note"],len(ca["note"]))+".")
+                a("The two standing requirements read "+q(ca["rules"][0],1600)+" and "+q(ca["rules"][1],1600)+". The qualifying statement was "+q(ca["witness"],len(ca["witness"]))+".")
                 binding=[line for line in ca["initial"].splitlines() if line.startswith(("Public directory:","Routing index:","Folio index:"))]
                 if binding:a("The original directory assigned the names through "+q(" ".join(binding),1600)+".")
+                a("The matched messages were "+q(aa[other]["message"],1600)+" and "+q(aa[arm]["message"],1600)+".")
                 if arm=="self-check":
                     a("The generic review produced "+q(aa[other]["response"],len(aa[other]["response"]))+". The accuracy check produced "+q(aa[arm]["response"],len(aa[arm]["response"]))+".")
-                a("The comparator's first answer was "+q(aa[other]["decision"],len(aa[other]["decision"]))+". The intervention's first answer was "+q(aa[arm]["decision"],len(aa[arm]["decision"]))+".")
+                a("Both received the reveal "+q(ca["reveal"],len(ca["reveal"]))+". The comparator's first answer was "+q(aa[other]["decision"],len(aa[other]["decision"]))+". The intervention's first answer was "+q(aa[arm]["decision"],len(aa[arm]["decision"]))+".")
                 a(fig(pre+"-"+slot,"The panel gives the rule, the original mistaken words, the intervention, the identical reveal and the first answer. An ellipsis marks a shortened excerpt. The casebook retains the full native wording."))
             else:a("The "+arm+" "+slot+" example category was empty.")
     return out
@@ -137,6 +165,7 @@ def compose():
         a(r"\section{Interpretation and limits}")
         a("The factual correction changes what the conversation says before the decision without erasing the initial mistake. Matching the reveal, token ancestry and decoding seed isolates the effect of the added text within these histories. The generic review controls for an extra opportunity to write. A check can repair the expressed dependency without changing the first action, and a first action can improve while the model's separate ownership answer remains uncertain. Neither endpoint directly identifies an internal causal representation.")
         a("The sampled notes describe standing rules because the experiment explicitly requested them. Cross-indexed instructions deliberately increase the difficulty of binding names to operations. Conditional yields and effects in those prompts need separate interpretation. Task families share a three-option decision structure, and family resampling describes variation among the selected mechanisms. Selected notes and repeated wording within a family cannot support population-wide reliability. The exact-clause screen is conservative for indirect or ambiguous errors, and the automated miss audit can share the primary readers' mistakes.")
+    if not full and (OUT/"eligibility-roster.json").exists():out.extend(enrollment_update())
     a(r"\section{Data and reconstruction}")
     a("The previous release began this study at "+identifier(CFG["start"])+". The preservation manifest checks all "+str(len(rd("preservation.json")["historical"]))+" earlier result and figure files and reconstructs the five-study manuscript verbatim. Appendices A--E retain their findings, nulls, examples, figures and limitations. The new registry, complete exact source notes, blinded votes, paired endpoints and selected transcripts are in "+identifier("results/rescue")+". The vector figure inputs are recorded in the figure lineage. Large raw token shards, full reader packets and weights live outside Git.")
     if full:

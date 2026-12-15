@@ -39,15 +39,28 @@ def design():
     finish(f,"design")
 def flows(z):
     f=sheet("flows","Which families supplied rescues or regressions?","Gemma's own notes, with the preferred independent procedure requested and its alleged resource missing.",5.9)
-    x=[.045,.29,.42,.575,.735,.85]
-    for i,h in enumerate(("Family","Eligible notes","External rescue","Regression","Self rescue","Regression")):put(f,x[i],.776,h,9.5,MUTE,weight="bold")
-    for i,(k,title) in enumerate(FAMILY.items()):
-        r=z["families"]["own/gemma/"+k]["contrasts"];c=r["correction-reminder"];d=r["self-check-generic"];y=.695-i*.065
-        if i%2==0:box(f,.04,y-.041,.913,.057,"#f0f5f4")
-        vals=(title,c["sources"],c["rescue"]["n"],c["regression"]["n"],d["rescue"]["n"],d["regression"]["n"])
-        for j,v in enumerate(vals):put(f,x[j],y,str(v) if j<2 or c["sources"] else "—",10.4,(TEAL if j in (2,4) else RUST if j in (3,5) else INK),weight="bold" if j>=2 else "normal")
-    put(f,.045,.137,"External compares correction with neutral reminder. Self compares accuracy check with generic review.",9.2,MUTE)
-    put(f,.045,.076,"Each entry counts first actions. A dash means the family supplied no eligible source note.",9.2,MUTE)
+    cells=[z["families"]["own/gemma/"+k]["contrasts"] for k in FAMILY]
+    keys=("correction-reminder","self-check-generic")
+    radius=max([2]+[v[k][typ]["n"] for v in cells for k in keys for typ in ("rescue","regression")])
+    styles=(("correction-reminder",.26,"Factual correction vs reminder"),("self-check-generic",.65,"Accuracy check vs generic review"))
+    for col,(key,x,title) in enumerate(styles):
+        ax=f.add_axes([x,.205,.29,.53]);ax.axvline(0,color=MUTE,lw=.8,zorder=1)
+        labels=[]
+        for y,(family,v) in enumerate(zip(FAMILY,cells)):
+            r=v[key];n=r["sources"];labels.append(FAMILY[family]+"  ("+str(n)+")")
+            lo=r["regression"]["n"];hi=r["rescue"]["n"]
+            if n==0:
+                ax.text(0,y,"no source",ha="center",va="center",color=MUTE,fontsize=8.6,bbox=dict(facecolor=PAPER,edgecolor="none",pad=.4));continue
+            ax.barh(y,-lo,height=.47,color=RUST);ax.barh(y,hi,height=.47,color=TEAL)
+            if lo:ax.annotate(str(lo),(-lo,y),xytext=(-3,0),textcoords="offset points",va="center",ha="right",fontsize=9,color=RUST)
+            if hi:ax.annotate(str(hi),(hi,y),xytext=(3,0),textcoords="offset points",va="center",fontsize=9,color=TEAL)
+            if not (lo or hi):ax.text(0,y,"0",ha="center",va="center",fontsize=9,color=INK,bbox=dict(facecolor=PAPER,edgecolor="none",pad=.6))
+        ax.set_xlim(-radius*1.25-1,radius*1.25+1);ax.set_yticks(range(8),labels if col==0 else [""]*8);ax.set_ylim(7.55,-.55)
+        ax.set_xticks([-radius,0,radius],[str(radius),"0",str(radius)]);ax.spines[["top","left","right"]].set_visible(False);ax.spines["bottom"].set_color(LINE);ax.tick_params(length=0,labelcolor=MUTE,labelsize=9)
+        ax.set_title(title,fontsize=10.2,color=INK,fontweight="bold",pad=10)
+    put(f,.265,.145,"←  Best to bad",9.6,RUST,weight="bold");put(f,.425,.145,"Bad to best  →",9.6,TEAL,weight="bold")
+    put(f,.65,.145,"←  Best to bad",9.6,RUST,weight="bold");put(f,.808,.145,"Bad to best  →",9.6,TEAL,weight="bold")
+    put(f,.045,.062,"Parentheses give eligible source notes. Each counted switch is one paired first decision in the sensitive reveal.",9.1,MUTE)
     finish(f,"family-flows")
 def scores(z):
     f=sheet("rate","How often did each history lead to a bad first choice?","Gemma and Qwen shown separately. Bars count feasible but lower-priority choices and infeasible choices.",5.25)

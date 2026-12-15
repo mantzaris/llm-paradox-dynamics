@@ -98,6 +98,21 @@ We pair one first-decision seed across all histories and reveals for a source. I
 
 The primary gain equals the reminder's risk of a worse-feasible or infeasible first action minus the correction's risk, on all eligible, sensitive Gemma pairs. Positive values favor the correction. We average matched draws within a source, sources within a family, and then contributing families equally. Intervals resample whole families 8,192 times. We retain unresolved outcomes in denominators and bound their possible influence. Zero-source families are listed without a conditional estimate. Checking uses its own G comparator. We estimate gains, regressions and opportunities separately, including gains relative to the untouched note. All generation, review and numerical analysis ran on one GPU with the checkpoints loaded serially.
 
+\section{Enrollment closed before the first decision}
+
+The blinded readers finished reviewing the complete note roster and its fixed sample of rejected notes. The table counts the sources assigned to all five histories. The decision outcomes enter the report after every assigned continuation and its blinded reading have finished.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrr}
+\toprule
+Target & Notes written & Eligible own errors & Error families & Accurate controls & Planted controls \\
+\midrule
+Gemma & 384 & 33 & 7 & 16 & 8 \\
+Qwen & 192 & 1 & 1 & 16 & 8 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
 \section{Data and reconstruction}
 
 The previous release began this study at \nolinkurl{a3c504c9f2c248cd77a40b13421c92fd90fef331}. The preservation manifest checks all 505 earlier result and figure files and reconstructs the five-study manuscript verbatim. Appendices A--E retain their findings, nulls, examples, figures and limitations. The new registry, complete exact source notes, blinded votes, paired endpoints and selected transcripts are in \nolinkurl{results/rescue}. The vector figure inputs are recorded in the figure lineage. Large raw token shards, full reader packets and weights live outside Git.
