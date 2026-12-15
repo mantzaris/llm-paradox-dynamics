@@ -149,9 +149,16 @@ def summary(split):
     follow=[]
     for k,ev in ep.items():
         p=ev["parent"];v=ev["event"];rel=out["relations"][k];act=out["actions"][p]
+        wrong=rel["final"]["contradicted"];correct=rel["final"]["correct"]
+        poorer=True if act["quality"] in ("dominated","infeasible","delay") else False if act["quality"]=="best" else None
+        if poorer is None or (not wrong and not correct):joint="undetermined"
+        elif poorer and wrong:joint="both"
+        elif poorer:joint="decision only"
+        elif wrong:joint="explanation only"
+        else:joint="neither"
         follow.append(dict(episode=k,parent=p,structure=lookup[p]["task"]["structure"],model=lookup[p]["model"],anchor=ev["anchor"],
             sources=ev["sources"],gap=v["gap"],old_label=rev["original_labels"][p],later=rel["later"],final=rel["final"],
-            action=act["action"],quality=act["quality"],ending=lookup[p]["stop"]))
+            subsequent_final=rel["subsequent_final"],joint=joint,action=act["action"],quality=act["quality"],ending=lookup[p]["stop"]))
     cohorts={}
     for m in SPEC["models"]:
         ids=[p for p in rev["population"] if lookup[p]["model"]==m]
@@ -173,6 +180,19 @@ def summary(split):
          outside_anchor_structure=dict(n=indicator(primary,lambda p:lookup[p]["task"]["structure"]!="H1"),
                verified=indicator(unique,lambda p:lookup[p]["task"]["structure"]!="H1")))
     if split!="archive":result["factorial"]=explicit_tests(split,lookup,ex,out["actions"])
+    result["joint"]=counts([r for r in follow if not r["anchor"]],lambda r:r["joint"],("explanation only","decision only","both","neither","undetermined"))
+    if split=="heldout":
+        for mode in ("all","equal"):
+            parents=set().union(*(result["methods"][m][mode]["verified"] for m in METHODS))
+            within=defaultdict(set);across=defaultdict(set)
+            for p in parents:
+                r=lookup[p];t=r["task"]
+                cell=(t["structure"],t["preferred"],t["need"],t["available"])
+                within[cell+(r["model"],)].add(t["rep"]);across[cell].add(r["model"])
+            stru=sorted({lookup[p]["task"]["structure"] for p in parents})
+            result.setdefault("replication",{})[mode]=dict(structures=stru,at_least_two=len(stru)>=2,
+                both_seeds=[list(c) for c,v in sorted(within.items()) if len(v)==2],
+                both_models=[list(c) for c,v in sorted(across.items()) if len(v)==2])
     return result
 def reduce():
     stats={split:summary(split) for split in ("archive","pilot","heldout")}

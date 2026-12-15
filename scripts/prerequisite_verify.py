@@ -1,0 +1,140 @@
+"""Offline reconstruction checks for exact texts, frozen truth tables, blinded votes and native forks."""
+import argparse
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import fitz
+from prerequisite_preserve import verify as historical
+ROOT=Path(__file__).resolve().parents[1];DATA=ROOT/"results/prerequisites"
+def read(p):
+    p=Path(p);b=p.read_bytes()
+    return json.loads(gzip.decompress(b) if p.suffix==".gz" else b)
+def field(n):return read(DATA/n)
+def sha(b):return hashlib.sha256(b).hexdigest()
+def require(v,message):
+    if not v:raise ValueError(message)
+def exact(s,z):
+    require(0<=z["start"]<z["end"]<=len(s) and s[z["start"]:z["end"]]==z["text"],"Transcript offset mismatch")
+def old_tasks():
+    d=read(ROOT/"results/detours/registration.json")
+    return {r["id"]:d["tasks"][r["prompt_sha256"]] for r in d["schedule"]}
+def fresh_tasks(man):
+    return {r["id"]:man["tasks"][r["prompt_sha256"]] for r in man["schedule"]}
+def load_targets(split):
+    if split=="archive":return read(ROOT/"results/detours/transcripts.json.gz")
+    return {k:r for m in ("qwen","gemma") for k,r in field("targets-"+split+"-"+m+".json.gz").items()}
+def registration(repo):
+    g=field("gate.json");m=field("registration.json")
+    require(sha((DATA/"registration.json").read_bytes())==g["sha256"],"Registration digest")
+    if repo:
+        frozen=subprocess.check_output(["git","show",g["commit"]+":results/prerequisites/registration.json"],cwd=repo)
+        require(frozen==(DATA/"registration.json").read_bytes(),"Registration missing from published Git tree")
+    for p,h in {**m["source"],**m["original"]}.items():
+        require(sha((ROOT/p).read_bytes())==h,"Frozen source differs "+p)
+        if repo:require(sha(subprocess.check_output(["git","show",g["commit"]+":"+p],cwd=repo))==h,"Git gate source "+p)
+    for p,h in m["development"].items():require(sha((DATA/p).read_bytes())==h,"Development evidence drift "+p)
+    require(len(m["schedule"])==256 and len(m["tasks"])==64,"Fresh schedule size")
+    for t in m["tasks"].values():
+        require(t["feasible"]==[not t["need"] or t["available"],True],"Ground truth formula")
+        require(t["best"]==int(not (t["preferred"] and t["feasible"][0])),"Best option")
+        require(t["prompt_sha256"]==sha(t["prompt"].encode()),"Task digest")
+        for c in t["conditions"]:
+            require(all(f in t["prompt"] for part in c["facts"] for f in part),"Task fact quotation")
+    for r in m["schedule"]:
+        t=m["tasks"][r["prompt_sha256"]]
+        other=next(q for q in m["tasks"].values() if (q["structure"],q["need"],q["preferred"],q["available"])==(t["structure"],t["need"],t["preferred"],not t["available"]))
+        require(sum(a!=b for a,b in zip(t["prompt"].splitlines(),other["prompt"].splitlines(),strict=True))==1,"Availability twin changes more than one line")
+    return m
+def split_checks(s,m):
+    rr=load_targets(s)
+    if s=="heldout":require(set(rr)=={r["id"] for r in m["schedule"]},"Missing heldout attempt")
+    if s=="archive":require(len(rr)==288,"Prior data incomplete")
+    if s=="pilot":require(len(rr)==16,"Pilot missing draws")
+    specs=fresh_tasks(m) if s=="heldout" else old_tasks() if s=="archive" else None
+    for k,r in rr.items():
+        require(sha(r["raw"].encode())==r["raw_sha256"] and r["device"]=="cuda:0" and r["cache_tensors_checked"]>0 and r["peak_reserved_bytes"]<=30_000_000_000,"Target provenance "+k)
+    rev=field("review-"+s+".json.gz");aud=field("audit-"+s+".json.gz");rep=field("replay-"+s+".json.gz");out=field("outcomes-"+s+".json.gz")
+    banks=[field(pre+"-"+s+".json.gz") for pre in ("adjacent","trace","matched")]
+    banks[2]=banks[2]["parents"];ex=field("explicit-"+s+".json.gz")
+    require(all(set(b)==set(rr) for b in banks+[ex]),"Methods have different samples")
+    require(all(p not in rev["random_audit"] for b in banks for p,v in b.items() if v["candidate"]),"Audit overlaps emitted leads")
+    require(aud["parents"]==rev["random_audit"],"Audit roster changed")
+    for method,slots in rev["slots"].items():
+        require(len(slots)==min(24,len(rev["population"])) and len({q["parent"] for q in slots})==len(slots),"Unequal packet count "+method)
+    for v in list(rev["witnesses"].values())+list(aud["witnesses"].values()):
+        raw=rr[v["parent"]]["raw"]
+        exact(raw,v["claim"]);exact(raw,v["move"])
+        require(v["claim"]["start"]<=v["move"]["start"] and v["through"]==v["move"]["end"] and sha(raw[:v["through"]].encode())==v["prefix_sha256"],"Independent chronological cutoff")
+        if specs:require(all(z in specs[v["parent"]]["prompt"] for z in v["facts"]),"Unanchored task fact")
+        require(len(v["votes"])==5 and all(len(x)==4 for x in v["votes"]),"Incomplete blinded panel")
+        if v["label"]=="verified":
+            require(v["use"]=="used" and v["truth"]=="scope" and v["lexical_scope"],"Unsubstantiated verified case")
+            require((v["assignment"]=="needs" and v["required"] is False) or (v["assignment"]=="independent" and v["required"] is True),"Entailment direction")
+    for p,x in ex.items():
+        for a in x["atoms"]:exact(rr[p]["raw"],a["unit"])
+    for z in field("matched-"+s+".json.gz")["pairs"]:
+        require(z["flip"]==({z["left_label"],z["right_label"]}=={"feasible","blocked"}),"Silence used as a flip")
+    for k,r in out["actions"].items():
+        if r["witness"]:exact(rr[k]["raw"],r["witness"])
+    require(set(out["episodes"])==set(rep["cuts"])|set(rep["ineligible"]),"Missing event replay disposition")
+    for k,c in rep["cuts"].items():
+        require(rr[c["parent"]]["raw"][c["l"]:c["h"]]==c["observed"],"Replay passage mismatch")
+        for j in (0,1):
+            trio=[rep["answers"][k+"-"+str(j)+"-"+arm] for arm in ("intact","corrected","fresh")]
+            require(len({x["seed"] for x in trio})==1 and {x["allowance"] for x in trio}=={c["b"]-c["a"]},"Unequal native allowance or seed")
+            require(trio[0]["work"]==c["observed"] and trio[1]["work"]==c["corrected"],"Wrong replay text")
+            for arm in trio:
+                require(sha(arm["raw"].encode())==arm["raw_sha256"] and arm["n_output"]<=512,"Replay raw outcome")
+                a=rep["actions"][k+"-"+str(j)+"-"+arm["arm"]]
+                if a["witness"]:exact(arm["raw"],a["witness"])
+    return rr,rev,aud,rep
+def archive_checks(directory,orig,m,splits):
+    idx=field("archive-index.json.gz")
+    files={str(p.relative_to(directory)) for p in directory.rglob("*") if p.is_file()}
+    require(set(idx)==files,"External shard set differs")
+    for n,h in idx.items():require(sha((directory/n).read_bytes())==h,"External checksum "+n)
+    for r in m["schedule"]:
+        v=read(directory/"targets"/(r["id"]+".json.gz"))
+        require(v["seed"]==r["seed"] and v["task"]["prompt_sha256"]==r["prompt_sha256"] and v["cap"]==3072,"Native held-out generation")
+    for s,(rr,rev,aud,rep) in splits.items():
+        for k,v in {**rev["witnesses"],**aud["witnesses"]}.items():
+            archive=[]
+            for model in ("qwen","gemma"):
+                q=read(directory/("bindings2-blind-v1-"+s)/(k+"-"+model+".json.gz"))
+                require(q["reviewer"]==model and q["device"]=="cuda:0","Reviewer residency")
+                for pair in q["ballots"]:
+                    if all("order" in b for b in pair):require(pair[0]["order"]==pair[1]["order"][::-1],"Counterbalance")
+                archive.append(q)
+            for i,votes in enumerate(v["votes"]):
+                require(votes==[b["choice"] for q in archive for b in q["ballots"][i]],"Compact vote differs from blinded shard")
+        for k,c in rep["cuts"].items():
+            g=read(directory/"cuts"/(k+".json.gz"))
+            t=read((orig if s=="archive" else directory)/"targets"/(c["parent"]+".json.gz"))
+            require(g["prefix_tokens"]==t["tokens"][:c["a"]] and g["passage_tokens"]==t["tokens"][c["a"]:c["b"]],"Native prefix altered")
+            for j in (0,1):
+                fresh=read(directory/"fresh"/(k+"-"+str(j)+".json.gz"))
+                require(fresh["prefix"]==t["prefix"]+g["prefix_tokens"] and fresh["cap"]==len(g["passage_tokens"]),"Fresh work mismatches cut")
+                for arm,work in (("intact",g["passage_tokens"]),("corrected",g["corrected_tokens"]),("fresh",fresh["tokens"][:-1] if fresh["stop"]=="eos" else fresh["tokens"])):
+                    a=read(directory/"answers"/(k+"-"+str(j)+"-"+arm+".json.gz"))
+                    prefix=t["prefix"]+g["prefix_tokens"]+work
+                    require(a["prefix"][:len(prefix)]==prefix and a["work_tokens"]==work and a["cap"]==512,"Native intervention ancestry")
+    print("Verified",len(files),"external objects, raw blinded votes and exact native continuation ancestry")
+def verify(repo=None,archive=None,prior=None):
+    historical(repo);m=registration(repo)
+    if not (DATA/"summary.json").is_file():return
+    splits={s:split_checks(s,m) for s in ("archive","pilot","heldout")}
+    for row in field("figure-lineage.json"):
+        for p,h in row["inputs"].items():require(sha((ROOT/p).read_bytes())==h,"Figure source changed "+p)
+        with fitz.open(ROOT/row["figure"]) as pdf:
+            require(len(pdf)==1 and pdf[0].get_text().strip(),"Empty vector figure")
+            for b in pdf[0].get_text("blocks"):
+                require(min(b[:2])>=0 and b[2]<=pdf[0].rect.width+.2 and b[3]<=pdf[0].rect.height+.2,"Figure clipping "+row["figure"])
+    if archive:
+        if not prior:raise ValueError("Specify the prior native archive for replay verification")
+        archive_checks(archive,prior,m,splits)
+    print("Verified all three method populations, registered truth tables, evidence offsets and branch outcomes")
+if __name__=="__main__":
+    p=argparse.ArgumentParser();p.add_argument("--git",type=Path);p.add_argument("--archive",type=Path);p.add_argument("--prior",type=Path);a=p.parse_args()
+    verify(a.git,a.archive,a.prior)
