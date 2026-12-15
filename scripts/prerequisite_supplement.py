@@ -67,6 +67,21 @@ def summarize(split,study):
         localization[name]["gap"]=dict(same=tally(x==0 for x in gaps),adjacent=tally(x==1 for x in gaps),
                     nonadjacent=tally(x>1 for x in gaps),maximum=int(torch.tensor(gaps,device=DEVICE).max()) if gaps else None)
     paths["parent_retrieval"]=localization
+    review=read("review-"+split+".json.gz")
+    failures={}
+    for method in ("adjacent","backward","matched"):
+        rows=[review["witnesses"][key] for key,members in review["members"].items()
+              if any(m["lead"] and m["method"]==method and m["parent"] in cohort for m in members)
+              and review["witnesses"][key]["label"]!="verified"]
+        failures[method]=dict(n=len(rows),
+            grounded_assignment=indicator(rows,lambda w:(w["assignment"]=="needs" and w["required"] is True) or
+                                                    (w["assignment"]=="independent" and w["required"] is False)),
+            missing_use=indicator(rows,lambda w:w["votes"][2].count("mentioned")>=3 or
+                    w["votes"][3].count("separate")>=3 or w["votes"][4].count("ordinary")>=3),
+            other_referent=indicator(rows,lambda w:w["governed_operation"] not in ("uncertain","o"+str(w["option"])) or
+                    w["operative_resource"] not in ("uncertain","c"+str(w["condition"]))),
+            lost_at_binding=indicator(rows,lambda w:w["development_v3_label"]=="verified"))
+    paths["unconfirmed_lead_checks"]=failures
     episodes=read("outcomes-"+split+".json.gz")["episodes"]
     strict=set();by_grammar={"literal_adjacent":set(),"literal_single":set()}
     for event in episodes.values():
