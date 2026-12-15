@@ -30,6 +30,10 @@ def main():
               "results/metrics/incidence.json","results/metrics/fork-summary.json","results/metrics/training.json",
               "results/metrics/representation.json","results/metrics/cost-and-coverage.json"}
     required.update("figures/"+n+".pdf" for n in ("incidence-atlas","trace-anatomy","exit-routes","passage-value","fact-swap","idea-origins","training-transfer","review-calibration","pilot-monitor"))
+    first_decisions="results/first_decision/analysis-heldout.json" in tracked
+    if first_decisions:
+        required.update("results/first_decision/"+n for n in ("registration.json","gate.json","preservation.json","validation.json","qualification-validation.json","assigned-heldout.json.gz","native-dictionary-heldout.json.gz","scores-heldout.json.gz","casebook-heldout.json.gz","figure-lineage.json","archive-index.json.gz"))
+        required.update(row["figure"] for row in json.loads((ROOT/"results/first_decision/figure-lineage.json").read_bytes()))
     detours="results/detours/summary.json" in tracked
     if detours:
         required.update("results/detours/"+n for n in ("registration.json","gate.json","preservation.json","attempts.json.gz",
@@ -98,6 +102,7 @@ def main():
         paths=["report.tex","report.pdf","results/manifests/figure-lineage.json"]+sorted(str(p.relative_to(project)) for p in (project/"figures").rglob("*.pdf"))
         if detours:paths.extend(["results/revisit/figure-lineage.json","results/detours/figure-lineage.json","results/detours/phase-ledger.json","results/detours/illustration-sources.json"])
         if prerequisites:paths.append("results/prerequisites/figure-lineage.json")
+        if first_decisions:paths.append("results/first_decision/figure-lineage.json")
         shipped={k:(project/k).read_bytes() for k in paths}
         # Operate only on the extracted copy. Force regeneration from empty build caches.
         for k in paths:(project/k).unlink()

@@ -1,6 +1,24 @@
-# Which option needs the volunteer?
+# Can a misplaced requirement change the first decision?
 
-The paper opens with a study of misplaced prerequisites. A model can describe a resource as necessary for the wrong option, then still recommend a feasible action. We score the explanation and the first action separately. The experiment compares the earlier adjacent-clause detector, a backward trace from an operative consequence, and an explicit feasibility change between matched answers. The analysis uses the original 288 detour responses for discovery and reserves the original courier case for development. Eight new mechanisms cross the requirement, resource availability, and which option the coordinator should prefer.
+The new experiment separates standing rules from today's request. Two target models receive their own acknowledgement and one of four histories before learning the requested operation, current resources and priority. A decision and an ownership question continue independently from each assigned history. A second arm obtains notes written by the targets and replays every qualified, choice-free error. The registration contains every held-out prompt, feasible set, unique best action, presentation order and seed. [Study registration](results/first_decision/registration.json) · [Combined paper](report.pdf)
+
+Set `CUDA_VISIBLE_DEVICES=0`, `PYTHONPATH=src`, `STUDY_DATA_ROOT` to a new archive outside the checkout, `STUDY_SCRATCH_ROOT` to external scratch, and `STUDY_SOURCE_COMMIT` to the revision being run. Use the model revisions and GPU environment below. The development records included in the release authenticate the gate.
+
+```bash
+python scripts/first_decision_run.py generate heldout --model qwen
+python scripts/first_decision_run.py generate heldout --model gemma
+python scripts/first_decision_run.py qualify heldout
+python scripts/first_decision_run.py self heldout --model qwen
+python scripts/first_decision_run.py self heldout --model gemma
+python scripts/first_decision_run.py score heldout
+python scripts/first_decision_run.py analyze heldout
+python scripts/first_decision_native_audit.py heldout
+make paper verify
+```
+
+## Earlier study of misplaced prerequisites
+
+Appendix D presents the preceding study of misplaced prerequisites. A model can describe a resource as necessary for the wrong option, then still recommend a feasible action. We score the explanation and the first action separately. The experiment compares the earlier adjacent-clause detector, a backward trace from an operative consequence, and an explicit feasibility change between matched answers. The analysis uses the original 288 detour responses for discovery and reserves the original courier case for development. Eight mechanisms cross the requirement, resource availability, and which option the coordinator should prefer.
 
 With 24 review packets per method across 256 fresh responses, the registered verifier credited backward tracing with two Gemma answers and the matched method with one. The adjacent detector found zero. One backward nomination correctly ruled out public posting in a task about private delivery. Requiring the nominated exclusion to govern the requested operation left one wrong cabinet dependency and one wrong quorum threshold, each in a different Gemma response. Neither recurred across seeds or checkpoints. Both answers chose the best feasible action. The private-delivery response chose a lower-priority desk visit and used the public-use license later in its explanation. A separate archived control exposed another dispatch error that all three methods missed at the operative sentence.
 
