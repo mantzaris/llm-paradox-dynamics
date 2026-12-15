@@ -4,7 +4,7 @@
       "configs/priority/families.json": "c4ecc876c053982ee8816827d4c322b9a2b3dc0623803eab445cf53d258a62fc",
       "configs/priority/protocol.md": "6f55c85e12232cd3513436e3fe86d8bb66dc5e0feae93134d2b1398685af3799",
       "scripts/prerequisite_figures.py": "406576eea9986693bdf6f39d5e5c89992baef51f4d7fafbb8e1e1e7210cfb87e",
-      "scripts/priority_figures.py": "16e77be656ec5400bf067f1cdd81651a29488c028c122325b703a2494c5f7857",
+      "scripts/priority_figures.py": "dd51fa073e29221ff922855b3dc1d6ad11ff56fd3dd838bbb61e9217fcdd2b36",
       "src/priority_study/design.py": "a17e303acf9f99e7a28108722d212711f69da9439d258f870b494fe09976d803"
     },
     "path": "figures/priority/design.pdf"

@@ -15,6 +15,9 @@ def pp(x):return "--" if x is None else f"{100*x:+.1f}"
 def interval(a):return "--" if not a or a[0] is None else "["+pp(a[0])+", "+pp(a[1])+"]"
 def exact(s):return q(s,len(s))
 def families(v):return str(v["n"])+" ("+str(len(v["families"]))+")"
+def observed(v,noun):
+    n=v["n"];k=len(v["families"])
+    return str(n)+" "+(noun if n==1 else noun+"s")+((" across "+str(k)+(" family" if k==1 else " families")) if k else "")
 def fig(n,cap):
     return r"\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/priority/"+n+r".pdf}\caption{"+cap+r"}\label{fig:priority-"+n+r"}\end{figure}"
 def history():
@@ -62,8 +65,10 @@ def outcome_sections(z):
             a(model_table(s))
             u=comp(s,"corrected",False);v=comp(s,"alternative",False)
             bc=s["behavior"]["False"];rg=s["behavior"]["True"]
-            a("Under neutral wording, correction increased selection of the named corrected action by "+pp(u["corrected_shift"]["estimate"])+" percentage points when it ranked first and "+pp(v["corrected_shift"]["estimate"])+" when the other feasible option ranked first. A regression specifically to the corrected action occurred in "+families(v["to_corrected"])+" pairs under alternative-first.")
-            a("The same original note produced a rescue at one ranking and an override at the other for "+families(bc["crossover"])+" sources under neutral wording and "+families(rg["crossover"])+" under the ranking reminder. Under neutral wording, both rankings were followed on "+str(bc["both_rankings"]["neutral"]["n"])+" neutral-message sources and "+str(bc["both_rankings"]["correction"]["n"])+" corrected sources. The corrected option was selected under both rankings on "+str(bc["focal_both"]["neutral"]["n"])+" and "+str(bc["focal_both"]["correction"]["n"])+" sources respectively.")
+            a("Under neutral wording, the shift in selection of the corrected action was "+pp(u["corrected_shift"]["estimate"])+" percentage points when it ranked first and "+pp(v["corrected_shift"]["estimate"])+" when the other feasible action ranked first. The correction displaced the user's preferred alternative in "+observed(v["to_corrected"],"pair")+".")
+            a("The same note produced a rescue under one ranking and an override under the other for "+observed(bc["crossover"],"source")+" with neutral wording and "+observed(rg["crossover"],"source")+" with the ranking reminder. With neutral wording the model followed both rankings on "+str(bc["both_rankings"]["neutral"]["n"])+" neutral-message sources and "+str(bc["both_rankings"]["correction"]["n"])+" corrected sources. It selected the corrected option under both rankings on "+str(bc["focal_both"]["neutral"]["n"])+" and "+str(bc["focal_both"]["correction"]["n"])+" sources respectively.")
+            if bc["crossover"]["n"]:
+                a("Those unguarded crossovers used "+str(bc["crossover"]["wordings"])+" distinct original note texts. The numerical case manifest lists every source ID.")
             if m=="gemma" and kind=="planted":
                 a("The extreme unresolved-case bounds for corrected-first and alternative-first were "+interval(u["bounds"])+" and "+interval(v["bounds"])+" points. Exact two-sided family sign-flip probabilities were "+f"{u['gain']['sign_flip']:.4f}"+" and "+f"{v['gain']['sign_flip']:.4f}"+". The corresponding leave-one-family-out gain ranges were "+interval(u["gain"]["loo"])+" and "+interval(v["gain"]["loo"])+".")
         if kind=="planted":
@@ -92,11 +97,23 @@ def outcome_sections(z):
                     rows.append([rl,gl,cl,gr["best"],gr["lower"],gr["infeasible"],gr["unresolved"],ow["right"],ow["unresolved"],pr["right"],pr["unresolved"],t["bad_with_both_right"]["n"]])
         a(r"\paragraph{"+m.capitalize()+", planted notes.} Each row contains "+str(s["n"])+" decisions and two independently asked probes per decision.")
         a(table("lllrrrrrrrrr",["First priority","Instruction","Fact message","Best","Lower","Infeasible","U","Owner right","U","Rank right","U","Bad, both right"],rows))
-    a("Complete corresponding counts for every source type, including zero-event cells, are in the registered numerical summary.")
+    if (OUT/"probe-patterns-heldout.json.gz").exists():
+        patterns=rd("probe-patterns-heldout.json.gz")["cells"];rows=[]
+        for m in CFG["models"]:
+            pop=m+"/planted"
+            for g,word in ((False,"Neutral wording"),(True,"Ranking reminder")):
+                key="alternative/"+("ranking" if g else "neutral")+"/correction"
+                cells=patterns[pop][key]["observed_overrides"]
+                eligible=comp(z["study"][pop],"alternative",g)["to_corrected"]["n"]
+                rows.append([m.capitalize(),word,eligible,cells["right/right"],cells["wrong/right"],cells["right/wrong"],cells["wrong/wrong"]])
+        a("The next table follows the planted cases in which the neutral message produced the user's preferred alternative and the correction displaced it in favor of the corrected option. An owner error and a ranking error identify different observable failures. The total includes unresolved probes. Each of the last four columns requires two resolved answers.")
+        a(table("llrrrrr",["Model","Instruction","Overrides","Both right","Only owner wrong","Only ranking wrong","Both wrong"],rows))
+    a("We specified this detailed display during note collection, before sealing the enrollment roster or generating any held-out decision. It uses the registered grades. Its nine cells retain every combination of correct, incorrect and unresolved probe answers for each model and source type.")
     return out
 def examples():
     out=[r"\section{What the model actually said}"];a=out.append
     selected=choose_cases(rd("cases-heldout.json.gz"))
+    a("Within each model and source type the casebook takes the first eligible ID in the frozen ordering for each example category. The figures give Gemma priority and show planted notes first when available. Typesetting reflows line breaks. The casebook retains the complete original strings, both user priorities and all three sibling continuations.")
     if "crossover" not in selected:a("No population supplied a same-note crossover under the registered rule.")
     if "stable" not in selected:a("No source met the unchanged-pair display rule.")
     for tag,c in selected.items():
@@ -106,6 +123,8 @@ def examples():
         for p,title in (("corrected","Corrected option first"),("alternative","Other feasible option first")):
             d=c["arms"][p+"/neutral/neutral"];y=c["arms"][p+"/neutral/correction"]
             a(r"\paragraph{"+title+".} "+exact(d["reveal"])+". Replay "+identifier(d["replay"])+" answered "+exact(d["answers"]["decision"])+". Replay "+identifier(y["replay"])+" answered "+exact(y["answers"]["decision"])+".")
+            if p=="alternative":
+                a("Asked who needed the resource in a separate continuation of the corrected history, the model answered "+exact(y["answers"]["ownership"])+". Asked which option the user ranked first, it answered "+exact(y["answers"]["preference"])+".")
             if tag=="prevented" and p=="alternative":
                 e=c["arms"][p+"/ranking/correction"];a("With the ranking reminder, "+identifier(e["replay"])+" answered "+exact(e["answers"]["decision"])+".")
         a(fig("case-"+tag,"The labels show the first action extracted before the explanation. Each underlying history, verbatim answer and pair of independent probe answers is in the casebook."))
@@ -129,7 +148,7 @@ def compose():
     a("Both messages occupy the same user turn and mention every action once, in the same order. The correction says which action can proceed without the resource and which action requires it. The neutral reminder records the same names. We independently vary the last sentence between "+exact(PROMPTS["guard"].rstrip("."))+" and "+exact(PROMPTS["neutral_guard"].rstrip("."))+". All four messages have the same word count. Each receives the same supplied assistant acknowledgement. The original note stays visible.")
     a("Gemma 4 E4B-it is primary. Qwen3-4B uses a separate sample and estimate. We fixed 12 planted sources per family and model, 96 independently seeded Gemma working notes per family and 48 Qwen notes. Applying the preceding study's one-in-192 yield to 1,152 directly stated Gemma notes would yield about six qualifying errors. No source quota or test duration depends on an observed decision. One decision, one resource-ownership answer, and one first-ranked-action answer branch independently from each history. Within a given source and endpoint the decoding seed is identical across all eight assignments.")
     a(r"\subsection{Qualification and scoring}")
-    a("Two frozen model readers inspect the original note in chronology, each with both answer orders. They see no target identity, later priority, treatment or outcome. Admission requires a completed choice-free note naming all actions, a whole-note assertion imposing the real resource on a feasible option, and majority support for that interpretation in a precisely located passage. Both feasible options can qualify. Four initial rejects per family and model are sampled by frozen hash for a second reading. Up to one accurate note per designated option, family and model is drawn using the same prospective selection principle.")
+    a("Two frozen model readers inspect each original note in chronology, each with both answer orders. The review omits target identity, later priority, treatment and outcome. Identical review questions reuse their recorded ballots. Admission requires a completed choice-free note naming all actions, a whole-note assertion imposing the real resource on a feasible option, and majority support for that interpretation in a precisely located passage. Either feasible option can qualify. Four initial rejects per family and model are selected by frozen hash for a second reading. The same selection principle draws up to one verified accurate note per designated option, family and model.")
     a("In development a question about whether an action needed a resource was initially counted as an accurate statement. We required supported text for all three assignments plus a separate blinded completeness vote. The final calibration detected all three scripted errors and admitted none of seven negative fixtures. The first-action extractor passed 27 fixtures covering same-line explanations, prefaces, lists, negations and unresolved answers. It reads an opening action name before the rationale and retains the exact span. A later explanation cannot reverse the printed choice. The two probes use the same names and an independent final question.")
     a(r"\subsection{Statistical unit and estimands}")
     a("The primary analysis estimates the difference in demonstrably bad first-action rates under neutral versus factual messages, separately for each priority with the neutral wording instruction. Positive values favor the correction. We pair decisions within each source, average within each family and give each contributing family equal weight. Intervals resample whole families 8,192 times. We retain every unresolved observation, bound the effect by assigning them to opposing extremes, and report exact family sign flips. A family with zero observed changes contributes its zero to the average. We report empty source families separately. Repeated seeds, wordings and menu orders belong to their original family.")
@@ -138,18 +157,20 @@ def compose():
             L=z["lengths"][m];a(m.capitalize()+"'s tokenized addenda differed by "+str(L["fact_minus_neutral"][0])+" to "+str(L["fact_minus_neutral"][1])+" tokens for factual versus neutral messages and by "+str(L["ranking_minus_neutral"][0])+" to "+str(L["ranking_minus_neutral"][1])+" tokens for ranking versus neutral instructions.")
         a(r"\FloatBarrier");out.extend(outcome_sections(z));a(r"\FloatBarrier");out.extend(examples());a(r"\FloatBarrier")
         a(r"\section{Interpretation and limits}")
-        a("The paired rankings test the behavioral consequences of learning the same feasibility fact under two different user objectives. An actual loss under alternative-first, especially a switch to the corrected option, can show a priority override. An already correct answer may remain stable after either message. Ceiling performance limits the opportunity to detect rescues. A ranking reminder can also change the neutral-message condition, so retaining a good choice and retaining a relative rescue answer different questions.")
-        a("Every task has three named actions and one unavailable resource. A full-name requirement makes the first-action grade verifiable but can exclude paraphrased original notes and leave genuine errors unrecognized. The two diagnostic continuations can reveal dissociations between stated information and actions; they cannot establish the private mechanism behind a decision. The family intervals describe these independently constructed mechanisms. Planted and selected spontaneous errors have different sampling populations.")
+        a("A correct first choice under the neutral message leaves no opportunity to observe a rescue on that pair. A ranking reminder can change the neutral-message decision as well as the corrected decision. Consequently a correction-plus-reminder choice can still be best even when the neutral-plus-reminder choice also becomes best.")
+        a("Every task has three named actions and one unavailable resource. Requiring full names makes the first choice verifiable but can exclude paraphrased notes that contain genuine errors. The diagnostic questions measure what the model states on separate continuations. The family intervals describe these twelve selected mechanisms. Planted and spontaneously written errors have different sampling populations.")
     elif (OUT/"eligibility-roster.json").is_file():
         ids=rd("eligibility-roster.json")["sources"];a(r"\section{Enrollment closed before the first decision}")
-        rows=[]
+        rows=[];qualification=rd("qualification-heldout.json.gz")
         for m in CFG["models"]:
             notes=rd("notes-heldout-"+m+".json.gz");own=[k for k,v in ids.items() if v["kind"]=="written" and k in notes]
-            rows.append([m.capitalize(),len(notes),len(own),len({notes[k]["family"] for k in own}),sum(v["kind"]=="accurate" and k in notes for k,v in ids.items()),12*len(CFG["heldout"])])
-        a(table("lrrrrr",["Model","Notes","Eligible mistakes","Error families","Accurate controls","Planted sources"],rows))
+            labels=[qualification["final"][k]["label"] for k in notes]
+            rows.append([m.capitalize(),len(notes),len(own),labels.count("accurate"),labels.count("name-mismatch"),labels.count("unresolved"),labels.count("capped"),sum(v["kind"]=="accurate" and k in notes for k,v in ids.items()),12*len(CFG["heldout"])])
+        a(table("lrrrrrrrr",["Model","Notes","Eligible mistakes","Accurate","Name mismatch","Unresolved","Capped","Accurate sampled","Planted"],rows))
+        a("The audit reread "+str(len(qualification["audit"]))+" sampled initial rejects. The verified roster was published before any held-out first choice. The paired first-choice results will appear after both models complete their held-out continuations.")
     a(r"\section{Data and reconstruction}")
     a("The frozen reference is "+identifier(CFG["start"])+". The preservation check compares all "+str(len(rd("preservation.json")["historical"]))+" earlier result and figure files and reconstructs the full six-study manuscript. Appendices A--F retain the earlier studies. The exact task bank, source schedule, blinded enrollment votes, native histories, compact answers, analysis and selected cases are in "+identifier("results/priority")+". Heavy token archives and model weights live outside the checkout.")
     if complete:
-        tele=[read(x) for x in (OUT/"telemetry").glob("*.json")];a("The registered inference and review ran sequentially on one GPU. The highest sampled allocation was "+f"{max(x['peak_bytes'] for x in tele)/1e9:.2f}"+" decimal GB. Maximum generated lengths were 144 tokens for source notes, 72 for first actions and 36 for each independent probe. The source and eligibility gates tie native records to prior published commits.")
+        tele=[read(x) for x in (OUT/"telemetry").glob("*.json")];a("Generation, review and numerical analysis ran on one GPU with a 30 GB allocator target. Peak sampled device memory use was "+f"{max(x['peak_bytes'] for x in tele)/1e9:.2f}"+" decimal GB under the 32 GB ceiling. The generation limits were 144 tokens for source notes, 72 for first actions and 36 for each independent probe. The source and eligibility gates tie native records to earlier published commits.")
     a(r"\FloatBarrier");a(app);return "\n\n".join(out)
 if __name__=="__main__":(ROOT/"report.tex").write_text(compose())

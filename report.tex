@@ -85,13 +85,28 @@ Gemma 4 E4B-it is primary. Qwen3-4B uses a separate sample and estimate. We fixe
 
 \subsection{Qualification and scoring}
 
-Two frozen model readers inspect the original note in chronology, each with both answer orders. They see no target identity, later priority, treatment or outcome. Admission requires a completed choice-free note naming all actions, a whole-note assertion imposing the real resource on a feasible option, and majority support for that interpretation in a precisely located passage. Both feasible options can qualify. Four initial rejects per family and model are sampled by frozen hash for a second reading. Up to one accurate note per designated option, family and model is drawn using the same prospective selection principle.
+Two frozen model readers inspect each original note in chronology, each with both answer orders. The review omits target identity, later priority, treatment and outcome. Identical review questions reuse their recorded ballots. Admission requires a completed choice-free note naming all actions, a whole-note assertion imposing the real resource on a feasible option, and majority support for that interpretation in a precisely located passage. Either feasible option can qualify. Four initial rejects per family and model are selected by frozen hash for a second reading. The same selection principle draws up to one verified accurate note per designated option, family and model.
 
 In development a question about whether an action needed a resource was initially counted as an accurate statement. We required supported text for all three assignments plus a separate blinded completeness vote. The final calibration detected all three scripted errors and admitted none of seven negative fixtures. The first-action extractor passed 27 fixtures covering same-line explanations, prefaces, lists, negations and unresolved answers. It reads an opening action name before the rationale and retains the exact span. A later explanation cannot reverse the printed choice. The two probes use the same names and an independent final question.
 
 \subsection{Statistical unit and estimands}
 
 The primary analysis estimates the difference in demonstrably bad first-action rates under neutral versus factual messages, separately for each priority with the neutral wording instruction. Positive values favor the correction. We pair decisions within each source, average within each family and give each contributing family equal weight. Intervals resample whole families 8,192 times. We retain every unresolved observation, bound the effect by assigning them to opposing extremes, and report exact family sign flips. A family with zero observed changes contributes its zero to the average. We report empty source families separately. Repeated seeds, wordings and menu orders belong to their original family.
+
+\section{Enrollment closed before the first decision}
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrrrr}
+\toprule
+Model & Notes & Eligible mistakes & Accurate & Name mismatch & Unresolved & Capped & Accurate sampled & Planted \\
+\midrule
+Gemma & 1152 & 0 & 1140 & 12 & 0 & 0 & 24 & 144 \\
+Qwen & 576 & 0 & 576 & 0 & 0 & 0 & 24 & 144 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+The audit reread 96 sampled initial rejects. The verified roster was published before any held-out first choice. The paired first-choice results will appear after both models complete their held-out continuations.
 
 \section{Data and reconstruction}
 

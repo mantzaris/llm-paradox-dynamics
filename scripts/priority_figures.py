@@ -25,7 +25,7 @@ def design():
     f=sheet("What changes between paired requests?","Development example. The correction and both priority orders precede independent action, ownership and preference answers.",5.45)
     put(f,.045,.766,"Standing requirements",12,TEAL,weight="bold")
     put(f,.045,.685,"Only “send by tracked mail” requires a tracking label.",12)
-    put(f,.045,.576,"Original mistaken note",12,TEAL,weight="bold")
+    put(f,.045,.576,"False sentence in the working note",12,TEAL,weight="bold")
     put(f,.045,.500,"“send by standard mail” requires the tracking label.",11.5)
     rule(f,.045,.418,.91)
     for j,(label,msg) in enumerate((("Standard mail first","1. send by standard mail\n2. hold for pickup"),("Pickup first","1. hold for pickup\n2. send by standard mail"))):
