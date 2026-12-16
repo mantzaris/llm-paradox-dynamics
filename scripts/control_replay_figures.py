@@ -31,13 +31,13 @@ def finish(fig,name):
     plt.close(fig)
 def counts():
     z=read("summary.json")["recurrence"];f=z["full"]
-    fig=sheet("Ordinary continuations and the terminal alarm","Full Qwen control study  ·  A terminal alarm requires a recurrence signal in the last four moves and a token cutoff.",5.6)
+    fig=sheet("Ordinary continuations and the terminal alarm","Full Qwen control study  ·  A terminal alarm requires a recurrence signal in the last four moves and a token cutoff.",6.8)
     cols=[.044,.344,.491,.644,.82]
     for x,h in zip(cols,["Continuation","Eligible cuts","Any alarm","Terminal alarm","Verified terminal"]):
-        txt(fig,x,.751,h,10,weight="bold")
-    rule(fig,.714)
+        txt(fig,x,.785,h,10,weight="bold")
+    rule(fig,.758)
     for j,arm in enumerate(["No intervention","Learned vectors","Random vectors","Pasted passage"]):
-        y=.662-j*.076
+        y=.719-j*.052
         txt(fig,cols[0],y,arm,10.8,TEAL if not j else GRAY,weight="bold" if not j else "normal")
         if j==0:
             for x,v in zip(cols[1:],[z["cuts"],f["any_alarm"]["hits"],f["tail_alarm"]["hits"],f["verified_terminal"]["hits"]]):
@@ -45,12 +45,25 @@ def counts():
         else:
             txt(fig,cols[1],y,"No observations",9.8,GRAY)
             for x in cols[2:]:txt(fig,x,y,"—",12,GRAY)
-    rule(fig,.371)
-    txt(fig,.045,.319,"Published whole responses, rescored",11,weight="bold")
+    rule(fig,.529)
+    txt(fig,.045,.488,"Observed rates",11,weight="bold")
     o=z["original"]
-    txt(fig,.045,.249,f'{o["any_alarm"]["n"]} original responses from the same {z["structures"]} structures; {o["any_alarm"]["hits"]} had any alarm and {o["tail_alarm"]["hits"]} met the terminal endpoint.',10.3)
-    txt(fig,.045,.177,"Initial context, decoding seed and remaining budget differ between the original and replay cohorts.",9.8,GRAY)
-    txt(fig,.045,.095,"A dash denotes an unmeasured condition. Initial text-vector control and additional fitting histories were also unmeasured.",9,GRAY)
+    ax=fig.add_axes([.28,.155,.655,.277])
+    keys=["cap","any_alarm","tail_alarm","visible_valid"]
+    for delta,c,sym,group in ((.12,TEAL,"o",f),(-.12,RUST,"s",o)):
+        for i,k in enumerate(keys):
+            val=group[k];lo,hi=(100*q for q in val["interval"]);mid=val["rate"]*100
+            ax.plot([lo,hi],[i+delta]*2,color=c,lw=2.4,solid_capstyle="round")
+            ax.plot(mid,i+delta,sym,ms=5.5,color=c,clip_on=False)
+    ax.set(xlim=(-2,102),ylim=(3.6,-.6),xticks=[0,25,50,75,100],yticks=list(range(4)),
+           yticklabels=["Reached token limit","Any recurrence alarm","Limit with late alarm","Correct visible decision"])
+    ax.tick_params(length=0,labelsize=9.2,labelcolor=INK,pad=6)
+    ax.grid(axis="x",color=LINE,lw=.65);ax.set_axisbelow(True)
+    for spine in ax.spines.values():spine.set_visible(False)
+    txt(fig,.282,.488,"●  Ordinary continuations",9.5,TEAL)
+    txt(fig,.56,.488,"■  Original whole responses",9.5,RUST)
+    txt(fig,.045,.085,"Percentage of eligible outputs. Bars show 95% intervals from resampling whole structures.",9,GRAY)
+    txt(fig,.045,.043,f'Original N = {o["any_alarm"]["n"]}; replay N = {z["cuts"]}. Context and budget differ. Dashes above denote unmeasured conditions.',9,GRAY)
     finish(fig,"recurrence-comparison")
 def families():
     z=read("priority-analysis.json.gz")["planted"]; fam=z["by_family"]

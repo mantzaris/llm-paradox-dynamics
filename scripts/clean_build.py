@@ -36,6 +36,7 @@ def main():
         required.update("results/control_replay/"+n for n in ("summary.json","preservation.json","figure-lineage.json","full-histories.json.gz","full-scores.json.gz","quick-histories.json.gz","quick-scores.json.gz","historical-scores.json.gz","review-assignment.json","review-contexts.json.gz","review-qwen.json.gz","review-gemma.json.gz","adjudication.json.gz","recurrence-outcomes.json.gz","priority-assigned.json.gz","priority-cases.json.gz","priority-analysis.json.gz","priority-endpoints.json.gz","archive-index.json.gz"))
         required.update(json.loads((ROOT/"results/control_replay/figure-lineage.json").read_bytes()))
         required.add("configs/control_replay/protocol.md")
+        required.update(("configs/control_replay/reading-checks.md","results/control_replay/reading-checks.json"))
     if priority:
         required.update(("scripts/priority_probe_table.py","results/priority/probe-patterns-heldout.json.gz"))
         required.update("results/priority/"+n for n in ("registration.json","gate.json","source-roster.json.gz","task-bank.json.gz","preservation.json","qualification-heldout.json.gz","eligibility-roster.json","eligibility-gate.json","assigned-heldout.json.gz","scores-heldout.json.gz","analysis-heldout.json.gz","cases-heldout.json.gz","archive-index.json.gz","figure-lineage.json"))

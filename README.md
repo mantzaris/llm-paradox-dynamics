@@ -1,4 +1,10 @@
-# Does factual correction respect the user's priority?
+# Ordinary Qwen continuations and first choices
+
+The latest study replays untreated Qwen continuations on 18 held-out decision structures and the 168 Qwen sources from the plain-language priority experiment. The recurrence audit separates a late detector alarm, token exhaustion and agreement between two blinded reviewers. The priority replay keeps the original token prefixes, seeds, budgets and scoring rule for all 4,032 endpoints. [Registered control protocol](configs/control_replay/protocol.md) · [Supplementary reading checks](configs/control_replay/reading-checks.md)
+
+The learned, random, pasted and initialization conditions have no observations in this release. Mehdi Yazdani contributed the matched mid-response comparison design in PR 1, commit `74a6c7d`.
+
+## Does factual correction respect the user's priority?
 
 Gemma recovered the user's preferred action in **4 of 144 planted-note pairs** when that action was the one corrected. Each recovery came from a different task family. The estimated reduction in poor choices was 2.8 percentage points (95% family bootstrap interval 0.7 to 4.9). When the user preferred the other feasible action, all 143 readable pairs kept it and one pair was unresolved. No source showed a rescue at one ranking and an override at the other. [Paired choices](figures/priority/paired-priorities.pdf) · [Family results](figures/priority/family-changes.pdf)
 

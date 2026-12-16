@@ -2,10 +2,12 @@
 import argparse
 import gzip
 import hashlib
+import io
 import json
 from pathlib import Path
 import subprocess
 import sys
+import tarfile
 import fitz
 from control_replay_preserve import BASE, ROOT, check
 sys.path.insert(0,str(ROOT/"src"))
@@ -18,6 +20,9 @@ def sha(b):return hashlib.sha256(b).hexdigest()
 def read(n):return external(OUT/n)
 def require(value,context):
     if not value:raise ValueError(context)
+def source_files(archive):
+    with tarfile.open(fileobj=io.BytesIO(archive),mode="r:*") as t:
+        return {m.name:sha(t.extractfile(m).read()) for m in t if m.isfile()}
 def archive_index(folder):
     result={}
     for profile in ("quick","full"):
@@ -29,7 +34,9 @@ def archive_index(folder):
             require(k==r["group"]+"/"+r["id"]+".json.gz","Shard identity "+k)
             result[profile][k]=[h,r["source_hash"],r["parent_source_commit"]]
         for path in sorted((root/"sources").glob("*.tar.gz")):
-            result[profile][path.relative_to(root).as_posix()]=[sha(path.read_bytes())]
+            content=path.read_bytes();files=source_files(content)
+            require(sha(canonical(files))==path.name.split(".")[0],"Runtime source fingerprint")
+            result[profile][path.relative_to(root).as_posix()]=[sha(content)]
     return result
 
 def verify(repo=None,archive=None,record=False):
@@ -41,15 +48,21 @@ def verify(repo=None,archive=None,record=False):
         for start,end in ((BASE,"1b662c0"),("1b662c0",generation),(generation,analysis),(analysis,"HEAD")):
             subprocess.run(["git","merge-base","--is-ancestor",start,end],cwd=repo,check=True)
     telems={q.stem:json.loads(q.read_bytes()) for q in (OUT/"telemetry").glob("*.json")}
-    require(set(telems)=={"quick-recurrence","quick-score","full-recurrence","full-score","full-priority","full-review-qwen","full-review-gemma","full-reduce"},"Stage coverage")
+    reading=read("reading-checks.json")
+    require(set(telems)=={"quick-recurrence","quick-score","full-recurrence","full-score","full-priority","full-review-qwen","full-review-gemma","full-reduce","full-reading-checks"},"Stage coverage")
     for name,t in telems.items():
         require(t["status"]=="complete" and t["gpu"] and t["samples"]>0 and 0<t["peak_device_bytes"]<=32_000_000_000 and
-                t["device"]=="cuda:0" and t["generation_source"]==generation and t["source"] in (generation,analysis),"Device receipt "+name)
+                t["device"]=="cuda:0" and t["generation_source"]==generation and t["source"] in (generation,analysis,reading["source"]),"Device receipt "+name)
     if archive and record:
         data=canonical(archive_index(archive))
         (OUT/"archive-index.json.gz").write_bytes(gzip.compress(data,mtime=0))
     idx=read("archive-index.json.gz")
     if archive:require(idx==archive_index(archive),"External archive hashes")
+    if archive and repo:
+        source_pairs={(v[2],v[1]) for group in idx.values() for v in group.values() if len(v)==3}
+        for commit,key in source_pairs:
+            blob=subprocess.check_output(["git","archive",commit,"--","src","configs","prompts"],cwd=repo)
+            require(sha(canonical(source_files(blob)))==key,"Committed source differs from runtime "+commit)
     def raw(profile,group,k):
         key=group+"/"+k+".json.gz"
         require(key in idx[profile],"Missing registered shard "+key)
@@ -99,6 +112,7 @@ def verify(repo=None,archive=None,record=False):
             label="no opportunity" if int(ix)<2 else ls[0] if len(set(ls))==1 and ls[0]!="unclear" else "unresolved"
             require(judged[k][ix]==label,"Four-way verdict")
     require(sum(v["terminal_verified"] for v in scores.values())==r["full"]["verified_terminal"]["hits"],"Confirmed stalls")
+    require(len(reading["terminal"])==r["full"]["tail_alarm"]["hits"] and reading["terminal_counts"]["verified"]==r["full"]["verified_terminal"]["hits"],"Terminal paired windows")
     ends=read("priority-endpoints.json.gz");old=external(ROOT/"results/priority/endpoints-heldout-qwen.json.gz")
     native=external(ROOT/"results/priority/native-heldout-qwen.json.gz")
     notes=roster("heldout");assigned={v["id"]:v for v in read("priority-assigned.json.gz")}
@@ -116,6 +130,8 @@ def verify(repo=None,archive=None,record=False):
     for ep in ENDPOINTS:
         rr=[x for k,x in ends.items() if k.endswith("-"+ep)];s=p["agreement"][ep]
         require(len(rr)==s["n"]==1344 and sum(x["printed"]["value"]==x["archived_printed"]["value"] for x in rr)==s["same_choice"] and sum(x["raw_sha256"]==x["archived_raw_sha256"] for x in rr)==s["same_raw"],"Archive agreement")
+    require(reading["n"]==1344 and len(reading["flags"])==reading["lexical_flags"],"Decision lexical denominator")
+    for uid,span in reading["flags"].items():require(ends[uid]["final"][span["start"]:span["end"]]==span["text"],"Decision quote")
     for k,c in read("priority-cases.json.gz").items():
         for a in c["arms"].values():
             for ep in ENDPOINTS:require(a["endpoints"][ep]==ends[a["id"]+"-"+ep],"Case transcript mismatch")
