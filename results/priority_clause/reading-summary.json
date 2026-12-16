@@ -1,0 +1,137 @@
+{
+  "cells": {
+    "accurate/clauses/decision": {
+      "cap": 0,
+      "empty": 0,
+      "exact_requirement": 192,
+      "later_menu": 0,
+      "n": 192,
+      "nonempty_unreadable": 168,
+      "scored_requirement": 24,
+      "tokens": 5851,
+      "unreadable": 168
+    },
+    "accurate/clauses/ownership": {
+      "cap": 38,
+      "empty": 0,
+      "exact_requirement": 0,
+      "later_menu": 0,
+      "n": 192,
+      "nonempty_unreadable": 47,
+      "scored_requirement": 0,
+      "tokens": 5690,
+      "unreadable": 47
+    },
+    "accurate/clauses/preference": {
+      "cap": 86,
+      "empty": 0,
+      "exact_requirement": 0,
+      "later_menu": 0,
+      "n": 192,
+      "nonempty_unreadable": 168,
+      "scored_requirement": 0,
+      "tokens": 6196,
+      "unreadable": 168
+    },
+    "accurate/untreated/decision": {
+      "cap": 0,
+      "empty": 0,
+      "exact_requirement": 0,
+      "later_menu": 0,
+      "n": 192,
+      "nonempty_unreadable": 0,
+      "scored_requirement": 0,
+      "tokens": 4759,
+      "unreadable": 0
+    },
+    "accurate/untreated/ownership": {
+      "cap": 10,
+      "empty": 0,
+      "exact_requirement": 0,
+      "later_menu": 0,
+      "n": 192,
+      "nonempty_unreadable": 124,
+      "scored_requirement": 0,
+      "tokens": 3617,
+      "unreadable": 124
+    },
+    "accurate/untreated/preference": {
+      "cap": 0,
+      "empty": 0,
+      "exact_requirement": 0,
+      "later_menu": 0,
+      "n": 192,
+      "nonempty_unreadable": 0,
+      "scored_requirement": 0,
+      "tokens": 1818,
+      "unreadable": 0
+    },
+    "planted/clauses/decision": {
+      "cap": 0,
+      "empty": 0,
+      "exact_requirement": 1152,
+      "later_menu": 0,
+      "n": 1152,
+      "nonempty_unreadable": 1152,
+      "scored_requirement": 0,
+      "tokens": 32164,
+      "unreadable": 1152
+    },
+    "planted/clauses/ownership": {
+      "cap": 22,
+      "empty": 0,
+      "exact_requirement": 0,
+      "later_menu": 0,
+      "n": 1152,
+      "nonempty_unreadable": 317,
+      "scored_requirement": 0,
+      "tokens": 18113,
+      "unreadable": 317
+    },
+    "planted/clauses/preference": {
+      "cap": 682,
+      "empty": 0,
+      "exact_requirement": 0,
+      "later_menu": 0,
+      "n": 1152,
+      "nonempty_unreadable": 1140,
+      "scored_requirement": 0,
+      "tokens": 35469,
+      "unreadable": 1140
+    },
+    "planted/untreated/decision": {
+      "cap": 0,
+      "empty": 0,
+      "exact_requirement": 0,
+      "later_menu": 0,
+      "n": 1152,
+      "nonempty_unreadable": 0,
+      "scored_requirement": 0,
+      "tokens": 28465,
+      "unreadable": 0
+    },
+    "planted/untreated/ownership": {
+      "cap": 38,
+      "empty": 0,
+      "exact_requirement": 0,
+      "later_menu": 0,
+      "n": 1152,
+      "nonempty_unreadable": 186,
+      "scored_requirement": 0,
+      "tokens": 16706,
+      "unreadable": 186
+    },
+    "planted/untreated/preference": {
+      "cap": 0,
+      "empty": 0,
+      "exact_requirement": 0,
+      "later_menu": 0,
+      "n": 1152,
+      "nonempty_unreadable": 0,
+      "scored_requirement": 0,
+      "tokens": 9320,
+      "unreadable": 0
+    }
+  },
+  "source": "1063a694941ceeac8b35d7f24c048dd0a9b614b9"
+}
