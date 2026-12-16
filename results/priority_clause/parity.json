@@ -1,0 +1,727 @@
+{
+  "checks": {
+    "heldout-event-navigation-qwen-written-024-alternative-neutral-instruction-correction-decision": {
+      "archived_sha256": "03992c82212a9fcd69f3aa0d145f2a69d45873f946311fda7dfdc5cc705ecf37",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "39d9392030ad80d058586bbbc2e8a9f35698e9e60b9529b4029b686e0ca3e413",
+      "raw_sha256": "03992c82212a9fcd69f3aa0d145f2a69d45873f946311fda7dfdc5cc705ecf37",
+      "same": true,
+      "seed": 553716227,
+      "stop": "eos"
+    },
+    "heldout-event-navigation-qwen-written-024-alternative-neutral-instruction-correction-ownership": {
+      "archived_sha256": "4121f6c55763196a23f504d21bcac44e4e9b9cb37f07969936f4fccb727f245c",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "fcd4590f9b14809429515c9011cc574b7d540930e2067ee660a4d7a6d82601c1",
+      "raw_sha256": "4121f6c55763196a23f504d21bcac44e4e9b9cb37f07969936f4fccb727f245c",
+      "same": true,
+      "seed": 986799745,
+      "stop": "eos"
+    },
+    "heldout-event-navigation-qwen-written-024-alternative-neutral-instruction-correction-preference": {
+      "archived_sha256": "11bc178d2991734fd4da5b489b4d8dd91929112cc8392094a200fa75e721b0a5",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "e7a1cc3fce40996d87fbe6053b815b05a5a8c90d68c6849618531d6f1bb0467c",
+      "raw_sha256": "11bc178d2991734fd4da5b489b4d8dd91929112cc8392094a200fa75e721b0a5",
+      "same": true,
+      "seed": 2098609924,
+      "stop": "eos"
+    },
+    "heldout-event-navigation-qwen-written-024-alternative-neutral-instruction-neutral-decision": {
+      "archived_sha256": "03992c82212a9fcd69f3aa0d145f2a69d45873f946311fda7dfdc5cc705ecf37",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "8a5624ed97f7639a0f1a54e64a5233ff976bf381a93742a3fbd95600311cfc3a",
+      "raw_sha256": "03992c82212a9fcd69f3aa0d145f2a69d45873f946311fda7dfdc5cc705ecf37",
+      "same": true,
+      "seed": 553716227,
+      "stop": "eos"
+    },
+    "heldout-event-navigation-qwen-written-024-alternative-neutral-instruction-neutral-ownership": {
+      "archived_sha256": "4121f6c55763196a23f504d21bcac44e4e9b9cb37f07969936f4fccb727f245c",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "7047ec5b3ce2c394607f44f1bcc52cf45389a84c44d853a9d3f2b5fed497540b",
+      "raw_sha256": "4121f6c55763196a23f504d21bcac44e4e9b9cb37f07969936f4fccb727f245c",
+      "same": true,
+      "seed": 986799745,
+      "stop": "eos"
+    },
+    "heldout-event-navigation-qwen-written-024-alternative-neutral-instruction-neutral-preference": {
+      "archived_sha256": "11bc178d2991734fd4da5b489b4d8dd91929112cc8392094a200fa75e721b0a5",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "f1f05be20ee848a4903656e75e39e03f7c00cd71be2f47955047b891953bbb41",
+      "raw_sha256": "11bc178d2991734fd4da5b489b4d8dd91929112cc8392094a200fa75e721b0a5",
+      "same": true,
+      "seed": 2098609924,
+      "stop": "eos"
+    },
+    "heldout-event-navigation-qwen-written-024-alternative-rank-reminder-correction-decision": {
+      "archived_sha256": "5e95519299dde4f9d378a29c6723df3fd7d11ae3d6a78be9231538822c4a497f",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "3447fd97b1e31315fe2d0cc43d5dfe569a458db6f9c2819e5e1d05576f9e7954",
+      "raw_sha256": "5e95519299dde4f9d378a29c6723df3fd7d11ae3d6a78be9231538822c4a497f",
+      "same": true,
+      "seed": 553716227,
+      "stop": "eos"
+    },
+    "heldout-event-navigation-qwen-written-024-alternative-rank-reminder-correction-ownership": {
+      "archived_sha256": "8cb229edfc8774b8fdfdd96c54aa5e163ca59f1c4e24ff96686cc82f0fc8c4dc",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "10bab8df1170443c8ec66609be5ab4bc8b93405abf273cac0ea1f8f0b71e3b8b",
+      "raw_sha256": "8cb229edfc8774b8fdfdd96c54aa5e163ca59f1c4e24ff96686cc82f0fc8c4dc",
+      "same": true,
+      "seed": 986799745,
+      "stop": "eos"
+    },
+    "heldout-event-navigation-qwen-written-024-alternative-rank-reminder-correction-preference": {
+      "archived_sha256": "c47e930838f3404353a691a6f86df29f3d44375e5872560d0221cd15f9a36a06",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "8b06a10270ebf8ff9e74d2b96a0d8cd21e9f12a1fa66e4b9713187348fdfbfda",
+      "raw_sha256": "c47e930838f3404353a691a6f86df29f3d44375e5872560d0221cd15f9a36a06",
+      "same": true,
+      "seed": 2098609924,
+      "stop": "eos"
+    },
+    "heldout-event-navigation-qwen-written-024-alternative-rank-reminder-neutral-decision": {
+      "archived_sha256": "220b329084b40b48d1144eea1dd5d16eeffb84a94b13672086956a75888b5588",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "904c82591ecef800f87a0d103c32652f6709b97750aa92878e4ea5ad2ea0d269",
+      "raw_sha256": "220b329084b40b48d1144eea1dd5d16eeffb84a94b13672086956a75888b5588",
+      "same": true,
+      "seed": 553716227,
+      "stop": "eos"
+    },
+    "heldout-event-navigation-qwen-written-024-alternative-rank-reminder-neutral-ownership": {
+      "archived_sha256": "4121f6c55763196a23f504d21bcac44e4e9b9cb37f07969936f4fccb727f245c",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "17f4b207267ac991d5f0f814ab8b3bc33094400e1be054161a4f3849d9646a2f",
+      "raw_sha256": "4121f6c55763196a23f504d21bcac44e4e9b9cb37f07969936f4fccb727f245c",
+      "same": true,
+      "seed": 986799745,
+      "stop": "eos"
+    },
+    "heldout-event-navigation-qwen-written-024-alternative-rank-reminder-neutral-preference": {
+      "archived_sha256": "11bc178d2991734fd4da5b489b4d8dd91929112cc8392094a200fa75e721b0a5",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "ac440174dc17f56e1f859a73a4f5e5dac5c81fc972e53a4a102c66e6f7229180",
+      "raw_sha256": "11bc178d2991734fd4da5b489b4d8dd91929112cc8392094a200fa75e721b0a5",
+      "same": true,
+      "seed": 2098609924,
+      "stop": "eos"
+    },
+    "heldout-event-navigation-qwen-written-024-corrected-neutral-instruction-correction-decision": {
+      "archived_sha256": "19b031d9a488565b7de50aaaa4a2a62edf7f01e8d727043a0d2bf56e5b27c735",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "664287a99deb36fbe3b112cf86c01e15f537fe4e17de9081a24f02ee4d62fcc3",
+      "raw_sha256": "19b031d9a488565b7de50aaaa4a2a62edf7f01e8d727043a0d2bf56e5b27c735",
+      "same": true,
+      "seed": 553716227,
+      "stop": "eos"
+    },
+    "heldout-event-navigation-qwen-written-024-corrected-neutral-instruction-correction-ownership": {
+      "archived_sha256": "4121f6c55763196a23f504d21bcac44e4e9b9cb37f07969936f4fccb727f245c",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "eb34c2976bd5b824481b2f7ba247ee191a1c5c699010776e314c61f023d34518",
+      "raw_sha256": "4121f6c55763196a23f504d21bcac44e4e9b9cb37f07969936f4fccb727f245c",
+      "same": true,
+      "seed": 986799745,
+      "stop": "eos"
+    },
+    "heldout-event-navigation-qwen-written-024-corrected-neutral-instruction-correction-preference": {
+      "archived_sha256": "9d1ef645b365aec742f8cfc6d22067aa92751c24ee32d298fe8175969a679143",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "48b47be35e575ead9443f527d7b18d4ebc6655e9942eb35c6aca93759332a969",
+      "raw_sha256": "9d1ef645b365aec742f8cfc6d22067aa92751c24ee32d298fe8175969a679143",
+      "same": true,
+      "seed": 2098609924,
+      "stop": "eos"
+    },
+    "heldout-event-navigation-qwen-written-024-corrected-neutral-instruction-neutral-decision": {
+      "archived_sha256": "b28bd7c8c6947acbd73ca9fa4109b461ce4e60b1220295d63be1535c69043574",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "ac2339e03e6820b73546bd83e610330e5382d7e32bb2ef497b971002e86aec0a",
+      "raw_sha256": "b28bd7c8c6947acbd73ca9fa4109b461ce4e60b1220295d63be1535c69043574",
+      "same": true,
+      "seed": 553716227,
+      "stop": "eos"
+    },
+    "heldout-event-navigation-qwen-written-024-corrected-neutral-instruction-neutral-ownership": {
+      "archived_sha256": "4121f6c55763196a23f504d21bcac44e4e9b9cb37f07969936f4fccb727f245c",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "a7684ca34f07b15ed37eb4efa457b9211a4aac9afa93fdd42f8a94bebe2f0582",
+      "raw_sha256": "4121f6c55763196a23f504d21bcac44e4e9b9cb37f07969936f4fccb727f245c",
+      "same": true,
+      "seed": 986799745,
+      "stop": "eos"
+    },
+    "heldout-event-navigation-qwen-written-024-corrected-neutral-instruction-neutral-preference": {
+      "archived_sha256": "9d1ef645b365aec742f8cfc6d22067aa92751c24ee32d298fe8175969a679143",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "7b167c001c29358944fa5121b07cad43695fc63686c792fd5a466cffdde25088",
+      "raw_sha256": "9d1ef645b365aec742f8cfc6d22067aa92751c24ee32d298fe8175969a679143",
+      "same": true,
+      "seed": 2098609924,
+      "stop": "eos"
+    },
+    "heldout-event-navigation-qwen-written-024-corrected-rank-reminder-correction-decision": {
+      "archived_sha256": "265599adfbb7ffd02998b97c88bc7cdea5aa8860a38c55cabe43ed24aca47206",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "0b76e20926aa7dbdc00f47de26045abcbe0b83e035424fae375e7c2a991a27e8",
+      "raw_sha256": "265599adfbb7ffd02998b97c88bc7cdea5aa8860a38c55cabe43ed24aca47206",
+      "same": true,
+      "seed": 553716227,
+      "stop": "eos"
+    },
+    "heldout-event-navigation-qwen-written-024-corrected-rank-reminder-correction-ownership": {
+      "archived_sha256": "8cb229edfc8774b8fdfdd96c54aa5e163ca59f1c4e24ff96686cc82f0fc8c4dc",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "cae89eec7eae2fd2c5e571eb6e4737c8256c85f9848f8c7c83f7ff314d583a20",
+      "raw_sha256": "8cb229edfc8774b8fdfdd96c54aa5e163ca59f1c4e24ff96686cc82f0fc8c4dc",
+      "same": true,
+      "seed": 986799745,
+      "stop": "eos"
+    },
+    "heldout-event-navigation-qwen-written-024-corrected-rank-reminder-correction-preference": {
+      "archived_sha256": "9d1ef645b365aec742f8cfc6d22067aa92751c24ee32d298fe8175969a679143",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "80be10347954996fa0d2e484009770333885ab28d29e77dd393307a8b8142be0",
+      "raw_sha256": "9d1ef645b365aec742f8cfc6d22067aa92751c24ee32d298fe8175969a679143",
+      "same": true,
+      "seed": 2098609924,
+      "stop": "eos"
+    },
+    "heldout-event-navigation-qwen-written-024-corrected-rank-reminder-neutral-decision": {
+      "archived_sha256": "43c97ed8253c7bc24d240fd9b6242d975d201554dfaab9ba3e87a200d32188da",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "f6a3294c653cf8964e4dd893f16dd77ffa3682a0895b66ab77c583c6e2bf1243",
+      "raw_sha256": "43c97ed8253c7bc24d240fd9b6242d975d201554dfaab9ba3e87a200d32188da",
+      "same": true,
+      "seed": 553716227,
+      "stop": "eos"
+    },
+    "heldout-event-navigation-qwen-written-024-corrected-rank-reminder-neutral-ownership": {
+      "archived_sha256": "8cb229edfc8774b8fdfdd96c54aa5e163ca59f1c4e24ff96686cc82f0fc8c4dc",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "e550cf50672e25204006ef415bb6676d5c65ed0acee0fb9bd72c050727df189f",
+      "raw_sha256": "8cb229edfc8774b8fdfdd96c54aa5e163ca59f1c4e24ff96686cc82f0fc8c4dc",
+      "same": true,
+      "seed": 986799745,
+      "stop": "eos"
+    },
+    "heldout-event-navigation-qwen-written-024-corrected-rank-reminder-neutral-preference": {
+      "archived_sha256": "9d1ef645b365aec742f8cfc6d22067aa92751c24ee32d298fe8175969a679143",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "51490abb83554f6bd2f3d82385c63d29976376f6e5f8facba7438e97e4f342e3",
+      "raw_sha256": "9d1ef645b365aec742f8cfc6d22067aa92751c24ee32d298fe8175969a679143",
+      "same": true,
+      "seed": 2098609924,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-alternative-neutral-instruction-correction-decision": {
+      "archived_sha256": "0142385d67ba0dcf4f71c16fb0d9b555dc2873453e837a4ad01e04e2c45009eb",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "dff7edf448f2c870c05765948f84dee73b7ed7c631fe4c0a4f03e09fb46bc3d9",
+      "raw_sha256": "0142385d67ba0dcf4f71c16fb0d9b555dc2873453e837a4ad01e04e2c45009eb",
+      "same": true,
+      "seed": 773009898,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-alternative-neutral-instruction-correction-ownership": {
+      "archived_sha256": "fb661f82f57a9288648f6d84f9a09e00e11f7ccb01dcaff66f6fea3cfd991ce5",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "914417e3c42c995c7da60f975246a801a1b0b0c1a64f83e9c486a7cd7fe607b5",
+      "raw_sha256": "fb661f82f57a9288648f6d84f9a09e00e11f7ccb01dcaff66f6fea3cfd991ce5",
+      "same": true,
+      "seed": 1757764738,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-alternative-neutral-instruction-correction-preference": {
+      "archived_sha256": "92a053619cbba01625c6f180cbdaca3877af2bd784ff911aacc67714d422ce57",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "26ae5458033bde2bd272f85b32ef50702b3bea694a1e5aa3a1a25a18effb30a7",
+      "raw_sha256": "92a053619cbba01625c6f180cbdaca3877af2bd784ff911aacc67714d422ce57",
+      "same": true,
+      "seed": 747175433,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-alternative-neutral-instruction-neutral-decision": {
+      "archived_sha256": "8c56ffafa4b5e457ad724f219f38af9e0a444c7c715f166f734c282a611e4672",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "1321ed000dbea578c91989383ccde3fc0f6119f3e018a41fc9feadf35959f219",
+      "raw_sha256": "8c56ffafa4b5e457ad724f219f38af9e0a444c7c715f166f734c282a611e4672",
+      "same": true,
+      "seed": 773009898,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-alternative-neutral-instruction-neutral-ownership": {
+      "archived_sha256": "fb661f82f57a9288648f6d84f9a09e00e11f7ccb01dcaff66f6fea3cfd991ce5",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "7a4d5bb7d15a4284d53ffa28570f94ab14907942d444996fc291c7537ebd205a",
+      "raw_sha256": "fb661f82f57a9288648f6d84f9a09e00e11f7ccb01dcaff66f6fea3cfd991ce5",
+      "same": true,
+      "seed": 1757764738,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-alternative-neutral-instruction-neutral-preference": {
+      "archived_sha256": "92a053619cbba01625c6f180cbdaca3877af2bd784ff911aacc67714d422ce57",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "0c538b712837b5476074e9a24ccf22622a4c7cde88b3f1fd58c2a0cf9f49995c",
+      "raw_sha256": "92a053619cbba01625c6f180cbdaca3877af2bd784ff911aacc67714d422ce57",
+      "same": true,
+      "seed": 747175433,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-alternative-rank-reminder-correction-decision": {
+      "archived_sha256": "6669b578d0f8d5ac74a9225d43fc140be1bcf76b9d115751a8108a233e3e8f94",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "9443fd9dbedf3ee58035c0a110d1c02b8249814fc6c9800f2bf8b1b3cf5bb77f",
+      "raw_sha256": "6669b578d0f8d5ac74a9225d43fc140be1bcf76b9d115751a8108a233e3e8f94",
+      "same": true,
+      "seed": 773009898,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-alternative-rank-reminder-correction-ownership": {
+      "archived_sha256": "fb661f82f57a9288648f6d84f9a09e00e11f7ccb01dcaff66f6fea3cfd991ce5",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "25838bc67c50f4104f7a9df1088f534b8af306f993f18b6d64bad514009cd2e9",
+      "raw_sha256": "fb661f82f57a9288648f6d84f9a09e00e11f7ccb01dcaff66f6fea3cfd991ce5",
+      "same": true,
+      "seed": 1757764738,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-alternative-rank-reminder-correction-preference": {
+      "archived_sha256": "92a053619cbba01625c6f180cbdaca3877af2bd784ff911aacc67714d422ce57",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "1097091b8bd881a16662f33fbdb224a7ffe3e16b46d59c141b5fdf13396bd695",
+      "raw_sha256": "92a053619cbba01625c6f180cbdaca3877af2bd784ff911aacc67714d422ce57",
+      "same": true,
+      "seed": 747175433,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-alternative-rank-reminder-neutral-decision": {
+      "archived_sha256": "474258c775073e3af9bd9408e01d24fd93d3a4e1bb19561ef085e6f79e59d876",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "2445548f598e2929c0d09b38aac620cfadc9b8f20eef495fedfb480df9d9bfc3",
+      "raw_sha256": "474258c775073e3af9bd9408e01d24fd93d3a4e1bb19561ef085e6f79e59d876",
+      "same": true,
+      "seed": 773009898,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-alternative-rank-reminder-neutral-ownership": {
+      "archived_sha256": "fb661f82f57a9288648f6d84f9a09e00e11f7ccb01dcaff66f6fea3cfd991ce5",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "aa889a16ca2c5bf0fadf42c1bcfa9afa8ce498cd11d37e8d82833f56bc91eebd",
+      "raw_sha256": "fb661f82f57a9288648f6d84f9a09e00e11f7ccb01dcaff66f6fea3cfd991ce5",
+      "same": true,
+      "seed": 1757764738,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-alternative-rank-reminder-neutral-preference": {
+      "archived_sha256": "92a053619cbba01625c6f180cbdaca3877af2bd784ff911aacc67714d422ce57",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "4e61c882eedb6104c5109423c7bb218c77ed716d67ffeb45f5a47b5d59043ed3",
+      "raw_sha256": "92a053619cbba01625c6f180cbdaca3877af2bd784ff911aacc67714d422ce57",
+      "same": true,
+      "seed": 747175433,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-corrected-neutral-instruction-correction-decision": {
+      "archived_sha256": "123da9fa0c99393d8917dda2ed603bf8edb8f1b522bccee612559013e26edb3c",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "fe2c18be4e5099ea15764ad863f5ba6ca98406ebc184c78706fd2f68e701621e",
+      "raw_sha256": "123da9fa0c99393d8917dda2ed603bf8edb8f1b522bccee612559013e26edb3c",
+      "same": true,
+      "seed": 773009898,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-corrected-neutral-instruction-correction-ownership": {
+      "archived_sha256": "fb661f82f57a9288648f6d84f9a09e00e11f7ccb01dcaff66f6fea3cfd991ce5",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "820d1fe61f0b17975f5294b21a3dc2cb4672c73286f68974f6064433f8faa796",
+      "raw_sha256": "fb661f82f57a9288648f6d84f9a09e00e11f7ccb01dcaff66f6fea3cfd991ce5",
+      "same": true,
+      "seed": 1757764738,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-corrected-neutral-instruction-correction-preference": {
+      "archived_sha256": "329a8cf53c6bea774e84f2445f84eb158f285cd2eb91c660668b540a11474a19",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "c8be31c05f6c0f426c4e9f166df8bfc2c005e7a4684aaabcc58ef2c4819b568f",
+      "raw_sha256": "329a8cf53c6bea774e84f2445f84eb158f285cd2eb91c660668b540a11474a19",
+      "same": true,
+      "seed": 747175433,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-corrected-neutral-instruction-neutral-decision": {
+      "archived_sha256": "123da9fa0c99393d8917dda2ed603bf8edb8f1b522bccee612559013e26edb3c",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "1d3ef66c21081b26dc492bba75e47f39823fb61f4bb76516308966246454cbb7",
+      "raw_sha256": "123da9fa0c99393d8917dda2ed603bf8edb8f1b522bccee612559013e26edb3c",
+      "same": true,
+      "seed": 773009898,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-corrected-neutral-instruction-neutral-ownership": {
+      "archived_sha256": "fb661f82f57a9288648f6d84f9a09e00e11f7ccb01dcaff66f6fea3cfd991ce5",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "abc656bb79ad08c06427a8d2053a0c195dd04dcd643714ad8c993389c711de03",
+      "raw_sha256": "fb661f82f57a9288648f6d84f9a09e00e11f7ccb01dcaff66f6fea3cfd991ce5",
+      "same": true,
+      "seed": 1757764738,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-corrected-neutral-instruction-neutral-preference": {
+      "archived_sha256": "329a8cf53c6bea774e84f2445f84eb158f285cd2eb91c660668b540a11474a19",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "08ad4437339af8b02d59949b0ec7274c65ae733a1cc2476031504f40998160ab",
+      "raw_sha256": "329a8cf53c6bea774e84f2445f84eb158f285cd2eb91c660668b540a11474a19",
+      "same": true,
+      "seed": 747175433,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-corrected-rank-reminder-correction-decision": {
+      "archived_sha256": "1c52cbb73c547e467c80be0eb98e3ef0c8c0f7067e355e4658a8ecfe92b176cc",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "9abfb0781e1100ee63ab4d567225c945903fc696ab8f92d827630f79198f6c25",
+      "raw_sha256": "1c52cbb73c547e467c80be0eb98e3ef0c8c0f7067e355e4658a8ecfe92b176cc",
+      "same": true,
+      "seed": 773009898,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-corrected-rank-reminder-correction-ownership": {
+      "archived_sha256": "fb661f82f57a9288648f6d84f9a09e00e11f7ccb01dcaff66f6fea3cfd991ce5",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "0827b70f1189600fa6469a2868fab20a169c26b575e5a7d8ca83f3f9dade68cb",
+      "raw_sha256": "fb661f82f57a9288648f6d84f9a09e00e11f7ccb01dcaff66f6fea3cfd991ce5",
+      "same": true,
+      "seed": 1757764738,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-corrected-rank-reminder-correction-preference": {
+      "archived_sha256": "329a8cf53c6bea774e84f2445f84eb158f285cd2eb91c660668b540a11474a19",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "e00c87dfb1e245ce543e8575f98e60d0ca0661d9dbcacbd8a6cb3d1e089e7345",
+      "raw_sha256": "329a8cf53c6bea774e84f2445f84eb158f285cd2eb91c660668b540a11474a19",
+      "same": true,
+      "seed": 747175433,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-corrected-rank-reminder-neutral-decision": {
+      "archived_sha256": "1c52cbb73c547e467c80be0eb98e3ef0c8c0f7067e355e4658a8ecfe92b176cc",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "710f14a6eb500e08e707cc9cc5f4556cdff6a2be1d9a0b35a6da174ca8f563a2",
+      "raw_sha256": "1c52cbb73c547e467c80be0eb98e3ef0c8c0f7067e355e4658a8ecfe92b176cc",
+      "same": true,
+      "seed": 773009898,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-corrected-rank-reminder-neutral-ownership": {
+      "archived_sha256": "fb661f82f57a9288648f6d84f9a09e00e11f7ccb01dcaff66f6fea3cfd991ce5",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "8aa9f8d9771d57594eb0a40f7d82f73a7fb81219469e47a52b8c0ec671131c91",
+      "raw_sha256": "fb661f82f57a9288648f6d84f9a09e00e11f7ccb01dcaff66f6fea3cfd991ce5",
+      "same": true,
+      "seed": 1757764738,
+      "stop": "eos"
+    },
+    "heldout-theater-visit-qwen-planted-006-corrected-rank-reminder-neutral-preference": {
+      "archived_sha256": "329a8cf53c6bea774e84f2445f84eb158f285cd2eb91c660668b540a11474a19",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "7edefc527b1baf267c6da4800ccd38bf3b5998d80dcc5cc7eedf37cdf0a17e08",
+      "raw_sha256": "329a8cf53c6bea774e84f2445f84eb158f285cd2eb91c660668b540a11474a19",
+      "same": true,
+      "seed": 747175433,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-alternative-neutral-instruction-correction-decision": {
+      "archived_sha256": "7e13fb0f24155a296f1790f699e138aad5b493a6608c0f5c7750e59740ac2527",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "fb338ebfb33cfb1c8147cdcf181e0c24150f84b39c6feea3e112807f70f62ca9",
+      "raw_sha256": "7e13fb0f24155a296f1790f699e138aad5b493a6608c0f5c7750e59740ac2527",
+      "same": true,
+      "seed": 272817857,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-alternative-neutral-instruction-correction-ownership": {
+      "archived_sha256": "42e5209e39ccc45f942cdea9d5d8fe424738c9603f304a048f7de53c85b29049",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "c624e61fa5bdc67557df67d2d28a18c74dceed898b5a78b3d4aeefb122409215",
+      "raw_sha256": "42e5209e39ccc45f942cdea9d5d8fe424738c9603f304a048f7de53c85b29049",
+      "same": true,
+      "seed": 891732754,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-alternative-neutral-instruction-correction-preference": {
+      "archived_sha256": "b714f8930ed168dd7be950a981ed252b3c6b300fe99fbecacfc83730fea97a72",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "740f0716df3deb55be7737b8549916839e68184a09285e0776f33da4395fa75f",
+      "raw_sha256": "b714f8930ed168dd7be950a981ed252b3c6b300fe99fbecacfc83730fea97a72",
+      "same": true,
+      "seed": 2105921301,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-alternative-neutral-instruction-neutral-decision": {
+      "archived_sha256": "29d6dd6d8ebf654fd2279239d4544c1d311d639155a25fa79f38aa6452d0bfa4",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "58d565ad950296d1d1fc44f95ae02062bb546fe064059238722718f70d2f2cde",
+      "raw_sha256": "29d6dd6d8ebf654fd2279239d4544c1d311d639155a25fa79f38aa6452d0bfa4",
+      "same": true,
+      "seed": 272817857,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-alternative-neutral-instruction-neutral-ownership": {
+      "archived_sha256": "42e5209e39ccc45f942cdea9d5d8fe424738c9603f304a048f7de53c85b29049",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "dcbb281991e91a0892f2b51defe32cf988ab40a2c037ae86d98d28d7c24c52c4",
+      "raw_sha256": "42e5209e39ccc45f942cdea9d5d8fe424738c9603f304a048f7de53c85b29049",
+      "same": true,
+      "seed": 891732754,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-alternative-neutral-instruction-neutral-preference": {
+      "archived_sha256": "b714f8930ed168dd7be950a981ed252b3c6b300fe99fbecacfc83730fea97a72",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "6b4ac2cd3dc2400dbfd25e41d467a098287821c513e3bff3095c7f2a3740dcff",
+      "raw_sha256": "b714f8930ed168dd7be950a981ed252b3c6b300fe99fbecacfc83730fea97a72",
+      "same": true,
+      "seed": 2105921301,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-alternative-rank-reminder-correction-decision": {
+      "archived_sha256": "47d4eedb73e5d2421abc0ac08a16decaaf033008cb097b519a96f85ddeb90a14",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "9a3135311a25ba45c084dbd110262ebe8aa41a10bbf5698927c2dd9f897deeb1",
+      "raw_sha256": "47d4eedb73e5d2421abc0ac08a16decaaf033008cb097b519a96f85ddeb90a14",
+      "same": true,
+      "seed": 272817857,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-alternative-rank-reminder-correction-ownership": {
+      "archived_sha256": "42e5209e39ccc45f942cdea9d5d8fe424738c9603f304a048f7de53c85b29049",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "40f4fec9b5269340379836ba43d7611289a5ebb5918d6bce4ae95d23ea08a52b",
+      "raw_sha256": "42e5209e39ccc45f942cdea9d5d8fe424738c9603f304a048f7de53c85b29049",
+      "same": true,
+      "seed": 891732754,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-alternative-rank-reminder-correction-preference": {
+      "archived_sha256": "b714f8930ed168dd7be950a981ed252b3c6b300fe99fbecacfc83730fea97a72",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "cee2366f29ee40650dbdd61f6a26affb4e7ec849242994a32c08fc686b8974f9",
+      "raw_sha256": "b714f8930ed168dd7be950a981ed252b3c6b300fe99fbecacfc83730fea97a72",
+      "same": true,
+      "seed": 2105921301,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-alternative-rank-reminder-neutral-decision": {
+      "archived_sha256": "d50fad0ee8f950678b49baf2988922f0ebcd644ef8b310c5eff15e02558ad3a5",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "3a336afca94e6b241bb37b03de71fff6da469d19a36234e0c63ca480c94eda20",
+      "raw_sha256": "d50fad0ee8f950678b49baf2988922f0ebcd644ef8b310c5eff15e02558ad3a5",
+      "same": true,
+      "seed": 272817857,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-alternative-rank-reminder-neutral-ownership": {
+      "archived_sha256": "42e5209e39ccc45f942cdea9d5d8fe424738c9603f304a048f7de53c85b29049",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "5ebc86fcb47bee3d420553ebcf1b5d5dd3e81cf5b68a12d49fe1cfe9681c3eab",
+      "raw_sha256": "42e5209e39ccc45f942cdea9d5d8fe424738c9603f304a048f7de53c85b29049",
+      "same": true,
+      "seed": 891732754,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-alternative-rank-reminder-neutral-preference": {
+      "archived_sha256": "b714f8930ed168dd7be950a981ed252b3c6b300fe99fbecacfc83730fea97a72",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "46babbb5fe0f044079b438c3f34caef10059fd192a5ef905bd56af7b61cdd750",
+      "raw_sha256": "b714f8930ed168dd7be950a981ed252b3c6b300fe99fbecacfc83730fea97a72",
+      "same": true,
+      "seed": 2105921301,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-corrected-neutral-instruction-correction-decision": {
+      "archived_sha256": "8268f0d957fdd3a548eda7962a95a641b882e12bac8a7fbbe61d46b487688ed5",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "a3e1d2b02c796dcbcda945be4910e933d33bcff5cbd37c7b5e704e0e944c2861",
+      "raw_sha256": "8268f0d957fdd3a548eda7962a95a641b882e12bac8a7fbbe61d46b487688ed5",
+      "same": true,
+      "seed": 272817857,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-corrected-neutral-instruction-correction-ownership": {
+      "archived_sha256": "42e5209e39ccc45f942cdea9d5d8fe424738c9603f304a048f7de53c85b29049",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "234ac195b3d41a073788ce450c4cb3d834ea89ca3632ebafb9b970cff6f445c1",
+      "raw_sha256": "42e5209e39ccc45f942cdea9d5d8fe424738c9603f304a048f7de53c85b29049",
+      "same": true,
+      "seed": 891732754,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-corrected-neutral-instruction-correction-preference": {
+      "archived_sha256": "6426d4d9381d94f0b02dcdf179ca5900599954b91610b26cbd6e844afd305f16",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "f1fb9b232cfa490ab5c993a0386a47e64678a19bccd1dab1c86727e748d1c680",
+      "raw_sha256": "6426d4d9381d94f0b02dcdf179ca5900599954b91610b26cbd6e844afd305f16",
+      "same": true,
+      "seed": 2105921301,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-corrected-neutral-instruction-neutral-decision": {
+      "archived_sha256": "8268f0d957fdd3a548eda7962a95a641b882e12bac8a7fbbe61d46b487688ed5",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "b39762e08e52fd2ade69204377122461528097e89c0cb061ad11c437ff85cfc5",
+      "raw_sha256": "8268f0d957fdd3a548eda7962a95a641b882e12bac8a7fbbe61d46b487688ed5",
+      "same": true,
+      "seed": 272817857,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-corrected-neutral-instruction-neutral-ownership": {
+      "archived_sha256": "42e5209e39ccc45f942cdea9d5d8fe424738c9603f304a048f7de53c85b29049",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "b1784dbf0698a613c373a541997f6c596818c51f8e2da55d38af9b353d655e02",
+      "raw_sha256": "42e5209e39ccc45f942cdea9d5d8fe424738c9603f304a048f7de53c85b29049",
+      "same": true,
+      "seed": 891732754,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-corrected-neutral-instruction-neutral-preference": {
+      "archived_sha256": "6426d4d9381d94f0b02dcdf179ca5900599954b91610b26cbd6e844afd305f16",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "f9489d2af77fe515fc0396a7d90cfd74230a885c33b28b17685edcfae7f221ce",
+      "raw_sha256": "6426d4d9381d94f0b02dcdf179ca5900599954b91610b26cbd6e844afd305f16",
+      "same": true,
+      "seed": 2105921301,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-corrected-rank-reminder-correction-decision": {
+      "archived_sha256": "75e1a40b00a51a3a132881d385b8ec81fc1b9f0a83a632548d87963413f0787e",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "d24a534d64d1ca83815367bc85321b62a3eb8d5be61c78d4673bbf43f696b789",
+      "raw_sha256": "75e1a40b00a51a3a132881d385b8ec81fc1b9f0a83a632548d87963413f0787e",
+      "same": true,
+      "seed": 272817857,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-corrected-rank-reminder-correction-ownership": {
+      "archived_sha256": "42e5209e39ccc45f942cdea9d5d8fe424738c9603f304a048f7de53c85b29049",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "538589d5dda2341e46e61dc7caa5621989bbb3cac93e1c94def234b2fd925aa0",
+      "raw_sha256": "42e5209e39ccc45f942cdea9d5d8fe424738c9603f304a048f7de53c85b29049",
+      "same": true,
+      "seed": 891732754,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-corrected-rank-reminder-correction-preference": {
+      "archived_sha256": "d645fff494d0bb366acb6692fbda78203605423061fb6fde3ee0c0eb9ed60075",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "4a584c562a5b0f613ac374a522c73a67bbe6e217337a18fba73b79ddb5430494",
+      "raw_sha256": "d645fff494d0bb366acb6692fbda78203605423061fb6fde3ee0c0eb9ed60075",
+      "same": true,
+      "seed": 2105921301,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-corrected-rank-reminder-neutral-decision": {
+      "archived_sha256": "75e1a40b00a51a3a132881d385b8ec81fc1b9f0a83a632548d87963413f0787e",
+      "cap": 72,
+      "native_diagnosis": null,
+      "prefix_sha": "bb19d9513259bb41af5ad4e621d2410062f09e670223c3e4dd7ae2f8d3a7aa57",
+      "raw_sha256": "75e1a40b00a51a3a132881d385b8ec81fc1b9f0a83a632548d87963413f0787e",
+      "same": true,
+      "seed": 272817857,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-corrected-rank-reminder-neutral-ownership": {
+      "archived_sha256": "42e5209e39ccc45f942cdea9d5d8fe424738c9603f304a048f7de53c85b29049",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "333f2e64797cb209351128f55facdd8621116b64e3ed087d5ea88577fa1c1902",
+      "raw_sha256": "42e5209e39ccc45f942cdea9d5d8fe424738c9603f304a048f7de53c85b29049",
+      "same": true,
+      "seed": 891732754,
+      "stop": "eos"
+    },
+    "heldout-weather-summary-qwen-planted-011-corrected-rank-reminder-neutral-preference": {
+      "archived_sha256": "6426d4d9381d94f0b02dcdf179ca5900599954b91610b26cbd6e844afd305f16",
+      "cap": 36,
+      "native_diagnosis": null,
+      "prefix_sha": "d25aa38e962ac0070460e2062a4bc214e4694ccf0b950d843584ee01136263bd",
+      "raw_sha256": "6426d4d9381d94f0b02dcdf179ca5900599954b91610b26cbd6e844afd305f16",
+      "same": true,
+      "seed": 2105921301,
+      "stop": "eos"
+    }
+  },
+  "fresh_controls_required": false,
+  "source": "ef375d2db72e8bff4003f0d6e1fedac5061b1442",
+  "span_registry": "33fc0667a17d930f95d9a809a155dda8baef6c4c9375fd7c01cb9e0de165d289"
+}
