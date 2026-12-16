@@ -1,7 +1,7 @@
 """Compose the confirmation paper and restore the frozen studies as appendices."""
 import re
 import sys
-from .design import (CUES,PILOT,REFERENCE,RESULTS,ROOT,STATES,digest,read,scenarios,update)
+from .design import (CUES,PILOT,REFERENCE,RESULTS,ROOT,STATES,digest,read,scenarios,standing,update)
 sys.path.insert(0,str(ROOT/"scripts"))
 from priority_clause_report import compose as historic_paper
 from detours_report import demote
@@ -33,7 +33,7 @@ def old_sections():
     marker=r"\clearpage\appendix\section{Original loop study}"
     previous,rest=body.split(marker,1);old,bib=rest.rsplit(r"\FloatBarrier\bibliographystyle",1)
     recent=(r"\clearpage\section{Repeating a working note before Qwen decides}\label{app:clause-replay}"+"\n"+
-             abstract+"\n"+demote(previous))
+             "This appendix preserves the report of the earlier factual-clause replay.\n"+abstract+"\n"+demote(previous))
     pilot=(PILOT/"report.tex").read_text()
     req(digest(pilot.encode())==preserve["pilots/decision_recovery/report.tex"],"Original pilot source")
     pilot=pilot.split(r"\begin{document}",1)[1].rsplit(r"\end{document}",1)[0]
@@ -41,6 +41,7 @@ def old_sections():
     pilot=pilot.replace(r"\section*{",r"\subsection*{").replace("{paired-outcomes.pdf}","{pilots/decision_recovery/paired-outcomes.pdf}")
     appendix=(marker+old+recent+r"\clearpage\section{Decision-recovery pilot}\label{app:recovery-pilot}"+"\n"+
               r"\begingroup\setlength{\parindent}{0pt}\setlength{\parskip}{3.5pt}\renewcommand{\arraystretch}{1.0}"+"\n"+
+              "This is the published 768-decision pilot. It motivated the larger confirmation at the front of this paper.\n\n"+
               pilot+"\n"+r"\endgroup\FloatBarrier\bibliographystyle"+bib)
     head=re.sub(r"\\hypersetup\{[^\n]*",lambda _:r"\hypersetup{pdftitle={When does a learned cue improve Qwen's first decision?},pdfsubject={A paired feasibility confirmation across 24 task families}}",head)
     head=head.replace(r"\usepackage[margin",r"\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=15"+"\n"+r"\usepackage[margin",1)
@@ -60,6 +61,7 @@ def cases(suite,registry):
         out.append("The task at the "+tex(s["title"])+" was to "+tex(s["goal"])+". The resource required by the first preference, the "+
                    tex(s["resources"][order[0]])+", "+status+". The independent rule check gives "+quote(s["actions"][base["best"]])+" as the best feasible choice.")
         out.append(r"\paragraph{User's priority.} "+" $\\;>\\;$ ".join(quote(s["actions"][i]) for i in order)+".")
+        out.append(r"\paragraph{Standing rules.}\begin{quote}\small "+transcript("\n".join(standing(s).splitlines()[1:-1]))+r"\end{quote}")
         out.append(r"\paragraph{Working note.}\begin{quote}\small "+transcript(note)+r"\end{quote}")
         out.append(r"\paragraph{Message before the ranking.} "+tex(update(s,m)))
         for c in ("plain","learned"):
@@ -151,7 +153,9 @@ def compose():
             rows.append([tl,NAMES[c],e["gain"]["n"],e["loss"]["n"],e["same"]["n"],e["other change"]["n"],e["unresolved"]["n"],
                          str(x["neutral infeasible"])+" / "+str(x["factual infeasible"]),pp(v["estimate"])+" "+interval(v)])
     add(table(["Note message","Cue","Gains","Losses","Same","Other","U","Infeasible N/F","Best change, pp [95\\%]"],rows,"llrrrrrll",size="footnotesize"))
-    add("The second table gives 1,152 pairs per row and shows infeasible decisions under the neutral and factual messages (N/F). Confirming a true note changes no false premise. A cue comparison holds the message fixed. A message comparison holds the cue fixed.")
+    add("The second table gives 1,152 pairs per row and shows infeasible decisions under the neutral and factual messages (N/F). For accurate-note confirmations, the priority-override counts were "+
+        ", ".join(NAMES[c]+" "+str(facts[c+"/accurate/all"]["changes"]["priority override"]["n"]) for c in CUES)+
+        ". A cue comparison holds the message fixed. A message comparison holds the cue fixed.")
     add(r"\clearpage\section{Did the decision track the one changed fact?}")
     paired_states=read(RESULTS/"availability-pairs.json.gz")
     rows=[]
@@ -180,13 +184,17 @@ def compose():
     add(r"Qwen3-4B \citep{qwen} used the frozen pilot revision "+ident(MODEL_SHORT)+". The learned cue and its norm-matched random control came from the published pilot tensors. The plain instruction read "+
         quote("Check feasibility, then choose the feasible action the user ranks highest.")+
         " Every cue was placed immediately before the working-note closing marker, upstream of both the message and the ranking. The final no-thinking answer slot contained no decision. One excluded development vignette verified all four first-forward inputs, identical cue-free history components and single-row native sampling parity.")
-    totalpeak=max(read(RESULTS/("telemetry/recovery-confirmation-"+stage+".json"))["peak_device_bytes"] for stage in ("development","evaluate","analyze"))
+    telemetry={stage:read(RESULTS/("telemetry/recovery-confirmation-"+stage+".json")) for stage in ("development","evaluate","analyze","availability","token-audit")}
+    totalpeak=max(v["peak_device_bytes"] for v in telemetry.values())
+    minutes=(telemetry["evaluate"]["end"]-telemetry["evaluate"]["start"])/60
     add("All generation and numerical analysis ran on one "+tex(gate["dev_batch"]["gpu"])+". Peak sampled device usage was "+
-        f"{totalpeak/1e9:.2f} GB. Decoding used BF16, temperature 0.7, top-k 20, top-p 0.8 and 72 new tokens. Batches of 32 reset the same seed across matched treatments. Batched floating-point computation can differ from a single-request replay. Only the generated answer and menu names reached the frozen first-choice extractor. It passed the pilot's 35 constructed and archived checks. A clause about what an option requires earns no choice by itself.")
-    add(r"\paragraph{Scope.} The learned treatment is one fitted cue on one frozen model. The family intervals describe variation across these 24 task settings. The three seeds share scenario content. A first printed action measures the decision expressed to the user. The study does not identify the internal process that produced it.")
+        f"{totalpeak/1e9:.2f} GB. The collection stage took {minutes:.1f} minutes. Decoding used BF16, temperature 0.7, top-k 20, top-p 0.8 and 72 new tokens. Batches of 32 reset the same seed across matched treatments. Batched floating-point computation can differ from a single-request replay. Only the generated answer and menu names reached the frozen first-choice extractor. It passed the pilot's 35 constructed and archived checks. A clause about what an option requires earns no choice by itself.")
+    add(r"\paragraph{Scope.} The learned treatment is one fitted cue on one frozen model. The family intervals describe variation across 24 authored settings that share one rule structure. The two primary contrasts have separate descriptive intervals. The three seeds share scenario content. A first printed action measures the decision expressed to the user. Several internal processes could give the same observed choices.")
     add(r"\paragraph{Reproduction.} Registration, generation and precollection validation are identified by "+ident("4bc439d10025")+", "+
         ident(summary["generation_source"][:12])+" and "+ident("9572a783774c")+". The frozen pilot is "+ident(REFERENCE[:12])+
-        r". Complete native components, the labeled assignment frame, 96 compressed decision files, exact choice spans and family/seed estimates accompany the paper. Run \texttt{make paper verify} for the paper and checks. The historical pilot and preceding study evidence remain individually available.")
+        ". During collection, we found that the initial override code excluded accurate notes. The release analysis "+ident(summary["analysis_source"][:12])+
+        " applies the registered rule to both note types on the sealed decisions. A token-byte audit reconstructed all original answers and matched conversation components."+
+        r" The labeled assignment frame, 96 compressed decision files, exact choice spans and family/seed estimates accompany the paper. Run \texttt{make paper verify} for the paper and checks.")
     add(r"\section{Matched transcripts}")
     add("The registered rule prioritized a learned-cue recovery, an explicit switch to a blocked first preference, and a stable choice. It preferred different families and used replay ID order to break ties. Each example below identifies its exact printed answers and the rank chosen in the matched availability and message branches.")
     words.extend(cases(read(RESULTS/"examples.json.gz"),reg))

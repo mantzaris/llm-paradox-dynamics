@@ -2,10 +2,8 @@
 import argparse
 import base64
 from collections import Counter,defaultdict
-import gzip
-import hashlib
-import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 from .design import (CUES,MODEL,PILOT,REFERENCE,RESULTS,ROOT,STATES,canonical,digest,histories,key,
@@ -34,10 +32,26 @@ def check_gate():
             and len({canonical(v["shared_history"]) for v in q.values()})==1,"Development matched histories")
     require(reg["template"]==read(PILOT/"evidence/registry.json.gz")["template"],"Native no-thinking template")
     require(len(reg["histories"])==97*16 and all(reg["parts"][h["right"]][0]==reg["note_end"] for h in reg["histories"].values()),"Closed note")
+    worlds={s["id"]:s for s in [*scenarios(True),*scenarios()]}
     for sid,x in reg["forms"].items():
         lengths=x["lengths"];require(abs(lengths["repeated"]-lengths["summary"])<=max(4,lengths["repeated"]*.1),"Note lengths")
         lines=x["forms"]["repeated"].splitlines();counter=Counter(lines)
         require(sorted(counter.values())==[1,1,1,2] and len(set(x["forms"]["summary"].splitlines()))==4,"Repeated and summary clauses")
+        s=worlds[sid];expected={(i,s["resources"][i],True) for i in range(2)}
+        expected.update(((2,None,False),(s["focal"],s["extra_resource"],s["mistaken"])))
+        for form,note in x["forms"].items():
+            claims=[];order=[]
+            for line in note.splitlines():
+                m=re.fullmatch(r'“([^”]+)” (.+)\.',line);require(m is not None,"Malformed note")
+                i=s["actions"].index(m[1]);body=m[2]
+                if not order or order[-1]!=i:order.append(i)
+                res=next((q for q in [*s["resources"],s["extra_resource"]] if body.endswith("the "+q)),None)
+                positive=not any(p in body for p in ("no ","not ","without "))
+                claims.append((i,res,positive))
+            require(set(claims)==expected and order==s["note_order"],"Dependency content and option order")
+            if form=="repeated":
+                duplicate=(s["focal"],s["extra_resource"],s["mistaken"]);idx=claims.index(duplicate)
+                require(claims[idx+1]==duplicate,"Discussed clause is repeated adjacent to itself")
     t=read(RESULTS/"telemetry/recovery-confirmation-development.json")
     require(t["status"]=="complete" and t["device"]=="cuda:0" and t["baseline"]==REFERENCE and t["source"]==dev["source"]
             and 0<t["peak_device_bytes"]<=32_000_000_000,"Development device")
@@ -182,6 +196,12 @@ def git_preservation(repo):
     allowed={"Makefile","README.md","report.tex","report.pdf","scripts/clean_build.py"}
     changed=set(git("diff","--diff-filter=MDTR","--name-only",REFERENCE,"HEAD").decode().splitlines())
     require(not (changed-allowed),"Modified prior evidence "+str(changed-allowed))
+    head=git("ls-tree","-r","HEAD").splitlines()
+    for label,folder in (("pilot","pilots/decision_recovery/"),("earlier figures","figures/"),("earlier results","results/")):
+        prefix=folder.encode();new=(folder+"recovery_confirmation/").encode()
+        subset=[line for line in head if (name:=line.split(b"\t",1)[1]).startswith(prefix) and not name.startswith(new)]
+        target=prior["groups"][label]
+        require(len(subset)==target["files"] and digest(b"\n".join(subset))==target["git_tree_entries_sha256"],"Historical tree "+label)
     for p,h in prior["files"].items():require(digest(git("show",REFERENCE+":"+p))==h,"Baseline hash")
     require(digest((ROOT/"references.bib").read_bytes())==prior["files"]["references.bib"],"Single historic bibliography")
     print("Verified frozen pilot and earlier tracked evidence against",REFERENCE)
@@ -212,6 +232,13 @@ def main():
             if args.stage=="full":
                 check_results(e,r)
                 if (RESULTS/"token-audit.json.gz").exists():verify_token_bytes(e,reg)
+                if (RESULTS/"selected-transcripts.json.gz").exists():
+                    from .casebook import assemble
+                    require(assemble()==read(RESULTS/"selected-transcripts.json.gz"),"Complete selected-case transcripts")
+                if (RESULTS/"figure-lineage.json").exists():
+                    for p,v in read(RESULTS/"figure-lineage.json").items():
+                        require(digest((ROOT/p).read_bytes())==v["sha256"] and
+                                all(digest((ROOT/f).read_bytes())==h for f,h in v["inputs"].items()),"Figure input or output")
     if args.git:git_preservation(args.git)
     print("Verified",args.stage)
 if __name__=="__main__":main()

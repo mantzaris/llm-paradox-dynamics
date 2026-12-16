@@ -22,6 +22,7 @@ figures:
 	$(if $(wildcard results/control_replay/summary.json),$(PYTHON) scripts/control_replay_figures.py)
 	$(if $(wildcard results/priority_clause/summary.json),$(PYTHON) scripts/priority_clause_figures.py)
 	$(if $(wildcard results/recovery_confirmation/summary.json),$(PYTHON) -m recovery_confirmation.figures)
+	$(if $(wildcard results/recovery_confirmation/token-audit.json.gz),$(PYTHON) -m recovery_confirmation.casebook)
 
 paper: figures
 	$(if $(wildcard results/priority/gate.json),$(PYTHON) scripts/priority_report.py,$(if $(wildcard results/rescue/gate.json),$(PYTHON) scripts/rescue_report.py,$(if $(wildcard results/first_decision/gate.json),$(PYTHON) scripts/first_decision_report.py,$(if $(wildcard results/prerequisites/gate.json),$(PYTHON) scripts/prerequisite_report.py,$(if $(wildcard results/detours/registration.json),$(PYTHON) scripts/detours_report.py,$(PYTHON) scripts/manuscript.py)))))

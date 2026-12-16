@@ -4,7 +4,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
-from .design import CUES,RESULTS,ROOT,STATES,read,scenarios
+from .design import CUES,RESULTS,ROOT,STATES,digest,read,save as save_json,scenarios
 
 DEST=ROOT/"figures/recovery_confirmation"
 TEAL="#177465";RUST="#b84d32";NAVY="#203c4d";MUTED="#576770";GRID="#d9e2e2"
@@ -65,3 +65,10 @@ def families():
     save(fig,"family-gains-and-losses")
 if __name__=="__main__":
     arms();families()
+    provenance={}
+    for name,inputs in (("first-actions",("summary.json",)),("family-gains-and-losses",("family-effects.json.gz",))):
+        out=DEST/(name+".pdf")
+        paths=[RESULTS/f for f in inputs]
+        paths.extend((ROOT/"src/recovery_confirmation/figures.py",ROOT/"configs/recovery_confirmation/families.json"))
+        provenance[str(out.relative_to(ROOT))]=dict(sha256=digest(out.read_bytes()),inputs={str(p.relative_to(ROOT)):digest(p.read_bytes()) for p in paths})
+    save_json(RESULTS/"figure-lineage.json",provenance)

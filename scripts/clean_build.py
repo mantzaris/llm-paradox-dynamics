@@ -35,7 +35,8 @@ def main():
         root="results/recovery_confirmation/"
         required.update(root+n for n in ("assignments.json.gz","rule-checks.json.gz","native-registry.json.gz",
             "development.json.gz","scorer-fixtures.json.gz","overlap.json.gz","scores.json.gz","examples.json.gz",
-            "factual.json.gz","contrasts.json.gz","family-effects.json.gz","paired-events.json.gz","preservation.json","availability-pairs.json.gz"))
+            "factual.json.gz","contrasts.json.gz","family-effects.json.gz","paired-events.json.gz","preservation.json",
+            "availability-pairs.json.gz","token-audit.json.gz","selected-transcripts.json.gz","figure-lineage.json"))
         required.update(root+"decisions/"+sid+".json.gz" for sid in json.loads((ROOT/root/"summary.json").read_bytes())["family_files"])
         required.update(("configs/recovery_confirmation/protocol.md","configs/recovery_confirmation/families.json",
                          "figures/recovery_confirmation/first-actions.pdf","figures/recovery_confirmation/family-gains-and-losses.pdf",
@@ -154,6 +155,8 @@ def main():
         if priority:paths.append("results/priority/figure-lineage.json")
         if control:paths.append("results/control_replay/figure-lineage.json")
         if clauses:paths.extend(["results/priority_clause/figure-lineage.json","results/priority_clause/reading-case.json.gz"])
+        if "results/recovery_confirmation/summary.json" in tracked:
+            paths.extend(["results/recovery_confirmation/figure-lineage.json","results/recovery_confirmation/selected-transcripts.json.gz"])
         if first_decisions:paths.append("results/first_decision/figure-lineage.json")
         if "results/first_decision/phase-summary.json" in tracked:paths.append("results/first_decision/phase-summary.json")
         shipped={k:(project/k).read_bytes() for k in paths}
