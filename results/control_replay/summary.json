@@ -1,0 +1,455 @@
+{
+  "analysis_commit": "626e313cc2fb3d800ee925eec205f89e7dd63daa",
+  "generation_commit": "17cc8816bf02cbc0f0c0fcb75695aa532c53a76d",
+  "priority": {
+    "accurate": 24,
+    "agreement": {
+      "decision": {
+        "cap": 0,
+        "different_ids": [],
+        "n": 1344,
+        "same_choice": 1344,
+        "same_length": 1344,
+        "same_raw": 1344,
+        "same_stop": 1344
+      },
+      "ownership": {
+        "cap": 48,
+        "different_ids": [],
+        "n": 1344,
+        "same_choice": 1344,
+        "same_length": 1344,
+        "same_raw": 1344,
+        "same_stop": 1344
+      },
+      "preference": {
+        "cap": 0,
+        "different_ids": [],
+        "n": 1344,
+        "same_choice": 1344,
+        "same_length": 1344,
+        "same_raw": 1344,
+        "same_stop": 1344
+      }
+    },
+    "archived_flow_identity": {
+      "accurate": true,
+      "planted": false
+    },
+    "families": 12,
+    "planted": 144
+  },
+  "recurrence": {
+    "audited_windows": 32,
+    "by_split": {
+      "confirmation": {
+        "any_alarm": {
+          "hits": 4,
+          "interval": [
+            0.010416666666666666,
+            0.07620192307692308
+          ],
+          "n": 96,
+          "rate": 0.041666666666666664,
+          "structures_with_hits": 4
+        },
+        "cap": {
+          "hits": 95,
+          "interval": [
+            0.9659090909090909,
+            1.0
+          ],
+          "n": 96,
+          "rate": 0.9895833333333334,
+          "structures_with_hits": 12
+        },
+        "literal": {
+          "hits": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "n": 96,
+          "rate": 0.0,
+          "structures_with_hits": 0
+        },
+        "productive": {
+          "hits": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "n": 96,
+          "rate": 0.0,
+          "structures_with_hits": 0
+        },
+        "tail_alarm": {
+          "hits": 1,
+          "interval": [
+            0.0,
+            0.03409090909090909
+          ],
+          "n": 96,
+          "rate": 0.010416666666666666,
+          "structures_with_hits": 1
+        },
+        "valid": {
+          "hits": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "n": 96,
+          "rate": 0.0,
+          "structures_with_hits": 0
+        },
+        "visible_valid": {
+          "hits": 1,
+          "interval": [
+            0.0,
+            0.03409090909090909
+          ],
+          "n": 96,
+          "rate": 0.010416666666666666,
+          "structures_with_hits": 1
+        }
+      },
+      "posttraining_test": {
+        "any_alarm": {
+          "hits": 2,
+          "interval": [
+            0.0,
+            0.09375
+          ],
+          "n": 48,
+          "rate": 0.041666666666666664,
+          "structures_with_hits": 2
+        },
+        "cap": {
+          "hits": 48,
+          "interval": [
+            1.0,
+            1.0
+          ],
+          "n": 48,
+          "rate": 1.0,
+          "structures_with_hits": 6
+        },
+        "literal": {
+          "hits": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "n": 48,
+          "rate": 0.0,
+          "structures_with_hits": 0
+        },
+        "productive": {
+          "hits": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "n": 48,
+          "rate": 0.0,
+          "structures_with_hits": 0
+        },
+        "tail_alarm": {
+          "hits": 1,
+          "interval": [
+            0.0,
+            0.0625
+          ],
+          "n": 48,
+          "rate": 0.020833333333333332,
+          "structures_with_hits": 1
+        },
+        "valid": {
+          "hits": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "n": 48,
+          "rate": 0.0,
+          "structures_with_hits": 0
+        },
+        "visible_valid": {
+          "hits": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "n": 48,
+          "rate": 0.0,
+          "structures_with_hits": 0
+        }
+      }
+    },
+    "cuts": 144,
+    "full": {
+      "any_alarm": {
+        "hits": 6,
+        "interval": [
+          0.013888888888888888,
+          0.06944444444444445
+        ],
+        "n": 144,
+        "rate": 0.041666666666666664,
+        "structures_with_hits": 6
+      },
+      "cap": {
+        "hits": 143,
+        "interval": [
+          0.9791666666666666,
+          1.0
+        ],
+        "n": 144,
+        "rate": 0.9930555555555556,
+        "structures_with_hits": 18
+      },
+      "copied_span": {
+        "hits": 0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "n": 144,
+        "rate": 0.0,
+        "structures_with_hits": 0
+      },
+      "four_copies": {
+        "hits": 0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "n": 144,
+        "rate": 0.0,
+        "structures_with_hits": 0
+      },
+      "later_milestone_given_alarm": {
+        "hits": 1,
+        "interval": [
+          0.0,
+          0.5
+        ],
+        "n": 6,
+        "rate": 0.16666666666666666,
+        "structures_with_hits": 1
+      },
+      "literal": {
+        "hits": 0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "n": 144,
+        "rate": 0.0,
+        "structures_with_hits": 0
+      },
+      "productive": {
+        "hits": 0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "n": 144,
+        "rate": 0.0,
+        "structures_with_hits": 0
+      },
+      "tail_alarm": {
+        "hits": 2,
+        "interval": [
+          0.0,
+          0.034722222222222224
+        ],
+        "n": 144,
+        "rate": 0.013888888888888888,
+        "structures_with_hits": 2
+      },
+      "valid": {
+        "hits": 0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "n": 144,
+        "rate": 0.0,
+        "structures_with_hits": 0
+      },
+      "verified_terminal": {
+        "hits": 0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "n": 144,
+        "rate": 0.0,
+        "structures_with_hits": 0
+      },
+      "visible_valid": {
+        "hits": 1,
+        "interval": [
+          0.0,
+          0.020833333333333332
+        ],
+        "n": 144,
+        "rate": 0.006944444444444444,
+        "structures_with_hits": 1
+      }
+    },
+    "histories": 72,
+    "missing_depths": [],
+    "missing_histories": [],
+    "original": {
+      "any_alarm": {
+        "hits": 16,
+        "interval": [
+          0.1388888888888889,
+          0.3194444444444444
+        ],
+        "n": 72,
+        "rate": 0.2222222222222222,
+        "structures_with_hits": 12
+      },
+      "cap": {
+        "hits": 29,
+        "interval": [
+          0.25,
+          0.5555555555555556
+        ],
+        "n": 72,
+        "rate": 0.4027777777777778,
+        "structures_with_hits": 13
+      },
+      "literal": {
+        "hits": 2,
+        "interval": [
+          0.0,
+          0.06944444444444445
+        ],
+        "n": 72,
+        "rate": 0.027777777777777776,
+        "structures_with_hits": 2
+      },
+      "productive": {
+        "hits": 0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "n": 72,
+        "rate": 0.0,
+        "structures_with_hits": 0
+      },
+      "tail_alarm": {
+        "hits": 1,
+        "interval": [
+          0.0,
+          0.041666666666666664
+        ],
+        "n": 72,
+        "rate": 0.013888888888888888,
+        "structures_with_hits": 1
+      },
+      "valid": {
+        "hits": 5,
+        "interval": [
+          0.0,
+          0.1527777777777778
+        ],
+        "n": 72,
+        "rate": 0.06944444444444445,
+        "structures_with_hits": 3
+      },
+      "visible_valid": {
+        "hits": 43,
+        "interval": [
+          0.4583333333333333,
+          0.7361111111111112
+        ],
+        "n": 72,
+        "rate": 0.5972222222222222,
+        "structures_with_hits": 17
+      }
+    },
+    "original_alarm_disagreements": 0,
+    "original_review": {
+      "no_event": 13,
+      "unresolved": 59
+    },
+    "paired_effects": null,
+    "rows_per_structure": {
+      "C01": 8,
+      "C02": 8,
+      "C03": 8,
+      "C04": 8,
+      "C05": 8,
+      "C06": 8,
+      "C07": 8,
+      "C08": 8,
+      "C09": 8,
+      "C10": 8,
+      "C11": 8,
+      "C12": 8,
+      "H01": 8,
+      "H02": 8,
+      "H03": 8,
+      "H04": 8,
+      "H05": 8,
+      "H06": 8
+    },
+    "second_round_histories": null,
+    "strata": {
+      "alarmed": {
+        "n": 6,
+        "statuses": {
+          "cycle": 0,
+          "resolved without cycle": 1,
+          "unresolved": 5
+        },
+        "windows": 8
+      },
+      "audited": {
+        "n": 30,
+        "statuses": {
+          "cycle": 0,
+          "resolved without cycle": 8,
+          "unresolved": 22
+        },
+        "windows": 32
+      },
+      "controls": {
+        "n": 24,
+        "statuses": {
+          "cycle": 0,
+          "resolved without cycle": 7,
+          "unresolved": 17
+        },
+        "windows": 24
+      },
+      "terminal": {
+        "n": 2,
+        "statuses": {
+          "cycle": 0,
+          "resolved without cycle": 0,
+          "unresolved": 2
+        },
+        "windows": 4
+      }
+    },
+    "structures": 18,
+    "unavailable": [
+      "learned",
+      "random",
+      "pasted",
+      "initialization"
+    ],
+    "votes": {
+      "progress": 8,
+      "unresolved": 24
+    }
+  }
+}

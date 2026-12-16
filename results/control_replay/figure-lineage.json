@@ -1,0 +1,14 @@
+{
+  "figures/control_replay/paired-excerpts.pdf": {
+    "results/control_replay/priority-cases.json.gz": "f7adef3e702e7c56a70ce2ad86b6068f6d3f54c118e79e82cffc57d737dd760a",
+    "scripts/control_replay_figures.py": "53e7f88b5ac50b80078931ff71cf859caaba1a3e373171d7dd55497838de2483"
+  },
+  "figures/control_replay/paired-priorities.pdf": {
+    "results/control_replay/priority-analysis.json.gz": "2647d7afe3ab4dabc1acbfe01bf54141ff71944969827fe8d0aa4d69cb5ca806",
+    "scripts/control_replay_figures.py": "53e7f88b5ac50b80078931ff71cf859caaba1a3e373171d7dd55497838de2483"
+  },
+  "figures/control_replay/recurrence-comparison.pdf": {
+    "results/control_replay/summary.json": "84357c7a367ecebc7663bc150599742951428059e84af5d7fc6e6ce1a0ab6ae0",
+    "scripts/control_replay_figures.py": "53e7f88b5ac50b80078931ff71cf859caaba1a3e373171d7dd55497838de2483"
+  }
+}

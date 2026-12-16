@@ -63,7 +63,7 @@ def counts():
     txt(fig,.282,.488,"●  Ordinary continuations",9.5,TEAL)
     txt(fig,.56,.488,"■  Original whole responses",9.5,RUST)
     txt(fig,.045,.085,"Percentage of eligible outputs. Bars show 95% intervals from resampling whole structures.",9,GRAY)
-    txt(fig,.045,.043,f'Original N = {o["any_alarm"]["n"]}; replay N = {z["cuts"]}. Context and budget differ. Dashes above denote unmeasured conditions.',9,GRAY)
+    txt(fig,.045,.043,f'{o["any_alarm"]["n"]} original responses and {z["cuts"]} new continuations had different contexts and budgets. Dashes denote unmeasured conditions.',9,GRAY)
     finish(fig,"recurrence-comparison")
 def families():
     z=read("priority-analysis.json.gz")["planted"]; fam=z["by_family"]
