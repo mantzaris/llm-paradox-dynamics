@@ -102,7 +102,17 @@ class FrozenModel(Pilot):
             if observed:return
             actual=kwargs.get("inputs_embeds")
             if actual is None or not actual.is_cuda or not torch.equal(actual,inp):raise ValueError("First GPU input mismatch")
-            if not torch.equal(kwargs["attention_mask"],mask):raise ValueError("Changed attention mask")
+            mask_arg=kwargs.get("attention_mask")
+            masks=mask_arg.values() if isinstance(mask_arg,dict) else (mask_arg,)
+            for effective in masks:
+                if effective is None:
+                    if not torch.all(mask==1):raise ValueError("Missing padding mask")
+                elif effective.ndim==2:
+                    if not torch.equal(effective,mask):raise ValueError("Changed padding mask")
+                else:
+                    last=effective[:,0,-1,:width]
+                    allowed=last if last.dtype==torch.bool else last==0
+                    if not torch.equal(allowed,mask.bool()):raise ValueError("Changed causal padding mask")
             for j,((k,c),length,(_,start)) in enumerate(zip(jobs,lengths,pieces)):
                 valid=actual[j,-length:]
                 pair=(k,c)
