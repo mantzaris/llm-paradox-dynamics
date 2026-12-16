@@ -183,13 +183,31 @@ def verify_results(reg,gate,applied):
     tables=data("report-tables.json.gz")
     verify_pairs(scores,stats,tables)
     require(tables["trial_source"]==gate["source"],"Table input provenance")
+    subset=data("requirements.json.gz")
+    require(subset["trial_source"]==gate["source"],"Requirement analysis input")
+    for key,entry in subset["groups"].items():
+        kind,rank=key.split("/")
+        for c,report in entry["counts"].items():
+            rows=[r for r in scores.values() if r["cue"]==c and rank in ("all",r["rank"]) and r["mistaken"]==(kind=="mistaken")]
+            first=[r for r in rows if r["reading"]["value"]==(0 if r["rank"]=="focal-first" else 1)]
+            require(len(rows)==report["outcomes"]["n"] and len(first)==report["chose_first_preference"]["n"]
+                    and {r["scenario"] for r in first}==set(report["chose_first_preference"]["scenarios"]),"First-preference counts")
+            require(all(sum(r["grade"]==g for r in rows)==v["n"] for g,v in report["outcomes"]["grades"].items()),"Stratified outcome")
+        for label,start_best,end_best in (("improved",False,True),("harmed",True,False)):
+            rows=[r for r in scores.values() if r["cue"]=="learned" and rank in ("all",r["rank"]) and r["mistaken"]==(kind=="mistaken")]
+            rows=[r for r in rows if (r["grade"]=="best")==end_best and
+                  (scores[r["id"].rsplit("/",1)[0]+"/plain"]["grade"]=="best")==start_best]
+            event=entry["learned_vs_plain"]["events"][label]
+            require(len(rows)==event["n"] and {r["scenario"] for r in rows}==set(event["scenarios"]) and
+                    {r["family"] for r in rows}==set(event["families"]),"Requirement-specific pair support")
     for c,stats_ in tables["readability"].items():
         rows=[r for r in scores.values() if r["cue"]==c]
         require(stats_==dict(n=len(rows),total_generated_tokens=sum(len(raw[r["id"]]["tokens"]) for r in rows),
                 readable_capped=sum(r["stop"]=="cap" and r["reading"]["status"]=="choice" for r in rows)),"Length and cap counts")
-    for stage in ("evaluate","analyze","tables"):
+    for stage in ("evaluate","analyze","tables","requirements"):
         t=data("telemetry/recovery-pilot-"+stage+".json")
-        require(t["status"]=="complete" and t["source"]==(tables["source"] if stage=="tables" else gate["source"])
+        stage_source={"tables":tables["source"],"requirements":subset["source"]}.get(stage,gate["source"])
+        require(t["status"]=="complete" and t["source"]==stage_source
                 and 0<t["peak_device_bytes"]<=32_000_000_000,"GPU stage "+stage)
     print("Verified 768 decisions, endpoint hashes, scores, paired cases and the practical threshold")
 

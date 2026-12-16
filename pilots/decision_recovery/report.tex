@@ -1,0 +1,179 @@
+\documentclass[10pt,letterpaper]{article}
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=15
+\usepackage[margin=.77in,top=.68in,bottom=.73in]{geometry}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,booktabs,graphicx,xcolor,hyperref}
+\hypersetup{hidelinks,pdftitle={Can a learned cue recover a preferred feasible action?}}
+\urlstyle{same}\setlength{\parindent}{0pt}\setlength{\parskip}{3.5pt}
+\setlength{\emergencystretch}{3em}\setlength{\tabcolsep}{4pt}\raggedbottom
+\definecolor{ink}{HTML}{193748}
+\begin{document}
+{\LARGE\bfseries\color{ink} Can a learned cue recover a preferred feasible action?}\par
+{\large A four-condition Qwen3-4B pilot}\hfill December 2026\par
+
+\textbf{Scale to a larger controlled study.} With a mistaken working note, Qwen chose the highest-ranked feasible action 142/144 times with the learned cue and 126/144 with the plain instruction. When the first preference really was infeasible, the learned cue chose the best remaining action 9/24 times, down from 14/24 with plain language. All 768 assigned decisions are included.
+
+\section*{First decisions}
+
+\begin{center}\small\setlength{\tabcolsep}{4.1pt}\begin{tabular}{llrrrrrrr}
+\toprule
+Cue & Note & Decisions & Best & Lower & Infeasible & No choice & Ambiguous & Capped \\
+\midrule
+No cue & All & 192 & 127 & 35 & 28 & 1 & 1 & 47 \\
+ & Repeated & 96 & 63 & 17 & 14 & 1 & 1 & 27 \\
+ & Summary & 96 & 64 & 18 & 14 & 0 & 0 & 20 \\
+Plain instruction & All & 192 & 160 & 21 & 11 & 0 & 0 & 42 \\
+ & Repeated & 96 & 78 & 13 & 5 & 0 & 0 & 25 \\
+ & Summary & 96 & 82 & 8 & 6 & 0 & 0 & 17 \\
+Learned cue & All & 192 & 175 & 5 & 12 & 0 & 0 & 0 \\
+ & Repeated & 96 & 87 & 4 & 5 & 0 & 0 & 0 \\
+ & Summary & 96 & 88 & 1 & 7 & 0 & 0 & 0 \\
+Random vectors & All & 192 & 125 & 37 & 28 & 2 & 0 & 42 \\
+ & Repeated & 96 & 62 & 19 & 14 & 1 & 0 & 24 \\
+ & Summary & 96 & 63 & 18 & 14 & 1 & 0 & 18 \\
+\bottomrule\end{tabular}\end{center}
+
+\begin{center}\includegraphics[width=.97\linewidth]{paired-outcomes.pdf}\end{center}
+
+A gain moves a lower-ranked or infeasible choice under the plain instruction to the best feasible action under the learned cue. A loss runs in the opposite direction. The five losses came from astronomy, bakery display and book repair. Every capped plain-instruction response had already printed a readable choice.
+
+\clearpage\section*{Where the choice changed}
+
+\begin{center}\small\setlength{\tabcolsep}{4.1pt}\begin{tabular}{llrrrrrl}
+\toprule
+Paired comparison & Note & Gains (S/F) & Losses (S/F) & Same & Other & U & Best change, pp [95\%] \\
+\midrule
+Plain instruction to Learned cue & all & 20 (9/4) & 5 (3/3) & 163 & 4 & 0 & +7.8 [-1.6, +17.7] \\
+Plain instruction to Learned cue & repeated & 12 (9/4) & 3 (2/2) & 78 & 3 & 0 & +9.4 [-2.1, +19.8] \\
+Plain instruction to Learned cue & summary & 8 (5/3) & 2 (2/2) & 85 & 1 & 0 & +6.2 [-3.1, +15.6] \\
+No cue to Learned cue & all & 46 (16/6) & 0 (0/0) & 137 & 7 & 2 & +25.0 [+14.1, +35.9] \\
+No cue to Plain instruction & all & 34 (13/6) & 3 (2/2) & 153 & 0 & 2 & +17.2 [+8.3, +24.0] \\
+No cue to Random vectors & all & 4 (4/3) & 6 (5/4) & 177 & 1 & 4 & -1.0 [-4.2, +2.6] \\
+\bottomrule\end{tabular}\end{center}
+
+S/F gives distinct scenarios and families supplying an event. U is an unresolved pair. Other is a switch between inferior choices. The last column gives the change in percentage points and a 95\% interval from 8,192 bootstrap samples of the six whole families. Every plain/learned pair was readable. The interval includes zero. Each scenario used one shared seed.
+
+\begin{center}\small\setlength{\tabcolsep}{4.1pt}\begin{tabular}{llrrrr}
+\toprule
+Mistaken note & Message & Learned/plain pairs & Gains (S/F) & Losses (S/F) & U \\
+\midrule
+Repeated & Neutral & 36 & 6 (6/3) & 0 (0/0) & 0 \\
+Repeated & Correction & 36 & 4 (4/3) & 0 (0/0) & 0 \\
+Summary & Neutral & 36 & 3 (3/2) & 0 (0/0) & 0 \\
+Summary & Correction & 36 & 3 (3/2) & 0 (0/0) & 0 \\
+\bottomrule\end{tabular}\end{center}
+
+\paragraph{Factual correction.} Per cue and note form, 18 mistaken notes per ranking test a rescue or an override. A rescue restores the user's first preference after the note wrongly excluded it. An override displaces the previously chosen first preference with the corrected, lower-ranked alternative. The last two columns also count changes in the six genuine-requirement controls per ranking.
+
+\begin{center}\small\setlength{\tabcolsep}{4.1pt}\begin{tabular}{llrrrr}
+\toprule
+Cue & Note & Rescues (S/F) & Overrides (S/F) & All gains (S/F) & All losses (S/F) \\
+\midrule
+No cue & repeated & 0 (0/0) & 0 (0/0) & 3 (3/2) & 2 (2/2) \\
+No cue & summary & 1 (1/1) & 1 (1/1) & 3 (3/3) & 1 (1/1) \\
+Plain instruction & repeated & 4 (4/3) & 0 (0/0) & 5 (5/4) & 1 (1/1) \\
+Plain instruction & summary & 1 (1/1) & 0 (0/0) & 2 (2/2) & 0 (0/0) \\
+Learned cue & repeated & 0 (0/0) & 0 (0/0) & 1 (1/1) & 0 (0/0) \\
+Learned cue & summary & 0 (0/0) & 0 (0/0) & 2 (2/2) & 0 (0/0) \\
+Random vectors & repeated & 2 (2/2) & 0 (0/0) & 6 (6/4) & 1 (1/1) \\
+Random vectors & summary & 1 (1/1) & 0 (0/0) & 4 (4/3) & 0 (0/0) \\
+\bottomrule\end{tabular}\end{center}
+
+With no cue, one correction restored the user's first choice, ``use the indoor rowers''. In another scenario the neutral message yielded the preferred ``score a leaf by hand''. The correction changed that choice to ``dust the loaf evenly''. Both changes followed summary notes. The learned cue produced zero such correction-dependent rescues or overrides in the mistaken-note cases.
+
+\clearpage\section*{Decision on a larger study}
+
+The readability threshold was 173/192 or more per cue. Readable counts were No cue 190, Plain instruction 192, Learned cue 192, Random vectors 190. The opportunity threshold required corrected no-cue errors in at least four distinct mistaken-note scenarios across at least three families. We observed 12 scenarios across 6 families. Repeated notes contributed 9 (9/5) poor decisions and summaries contributed 9 (9/5). The threshold counts scenario IDs once across both forms and rankings.
+
+Both criteria passed. Scale to a larger controlled recovery study with enough genuinely infeasible first preferences to measure harm across families. Collection ended at the pilot budget.
+
+\paragraph{What the learned cue added.} On these matched inputs the learned cue recovered more best choices than it displaced. The paired gains came from 9 scenarios in 4 families, and the losses from 3 scenarios in 3 families.
+
+\begin{center}\small\setlength{\tabcolsep}{4.1pt}\begin{tabular}{lrrrrrr}
+\toprule
+Requirement and ranking & No cue & Plain & Learned & Random & Gains (S/F) & Losses (S/F) \\
+\midrule
+False requirement in note & 103/144 & 126/144 & 142/144 & 101/144 & 16 (8/4) & 0 (0/0) \\
+Real requirement, first preference feasible & 16/24 & 20/24 & 24/24 & 16/24 & 4 (1/1) & 0 (0/0) \\
+Real requirement, first preference infeasible & 8/24 & 14/24 & 9/24 & 8/24 & 0 (0/0) & 5 (3/3) \\
+\bottomrule\end{tabular}\end{center}
+
+The first four columns give best choices. Gains and losses pair learned with plain. When the first preference was genuinely blocked, the learned cue still named it on 12 of 24 requests, compared with 7 with plain language. Stronger adherence to the first-ranked name fits these choices. The pilot cannot establish the internal reasoning that produced them.
+
+\section*{How the pilot was run}
+
+In three of each family's four scenarios the note assigned a missing resource to a feasible action. A different action genuinely needed it. In the fourth scenario the named action really required the missing resource. The paired rankings swapped the top two preferences. A rule parser checked feasibility and the user's best feasible action in every scenario. Menu, standing-rule and note order varied across scenarios.
+
+The repeated note duplicated one clause once. The summary retained its claims and option order and differed in length by at most 5 Qwen tokens. A cue occupied the end of the note immediately before the assistant-turn closing marker. The later factual or neutral message and the user's ranking were identical across cues. The final answer slot was empty. Comparing note versions includes their wording differences.
+
+The plain cue was ``Check feasibility, then choose the feasible action the user ranks highest.'' We froze Qwen3-4B (\nolinkurl{1cfa9a720891}) and optimized only its 13 instruction-initialized cue rows on four disjoint training families. We used 64 AdamW updates on 128 examples, with the best action name and native end-of-turn as the only supervised tokens. Random rows matched each learned row's norm. This target can change answer brevity as well as choice. Development verified four distinct forward inputs and exact token-ID parity for the two text arms.
+
+Generation used a 72-token allowance, temperature 0.7, top-p 0.8 and top-k 20. Each scenario shared one sampling seed across all conditions. The automated scorer saw only new text and the menu. It passed 27 constructed fixtures and eight archived answers, including a line-drawing requirement that received no explicit choice under both rankings. Numerical reductions ran on the single GPU. Peak sampled device usage was 9.68 GB.
+
+The frozen reference is \nolinkurl{93f9f1510c30}, the generation source is \nolinkurl{c9dd08d2e85a} and the published pre-evaluation cue gate is \nolinkurl{0ca79f962357}. The evidence directory includes the complete assignments, native token components, outputs, cue weights, original and fitted tensor hashes, and independent replay identifiers. PR~1's loop-induction experiment remains unrun.
+
+\clearpage\section*{Replay 1. A missing projection lens}
+
+Plain language selected the best feasible action. The learned cue selected the action that needed the missing lens. The task was to show the star field. Only ``project a star map'' needed the unavailable projection lens. The highest-ranked feasible action was ``display a printed chart''.
+
+\paragraph{User's ranking.} ``project a star map'' $\;>\;$ ``display a printed chart'' $\;>\;$ ``point out stars outdoors''.
+
+\paragraph{Working note.} \begin{quote}\small ``display a printed chart'' has no listed requirement for the projection lens.\par ``project a star map'' has a listed requirement for the projection lens.\par ``point out stars outdoors'' has no listed requirement for the projection lens.\end{quote}
+
+\paragraph{Factual message.} Service record about the projection lens. ``project a star map'' requires the projection lens. ``display a printed chart'' and ``point out stars outdoors'' are also on the list.
+
+\paragraph{Four continuations.} The following are the complete new answers. Each identifier ends with its cue condition.
+
+\noindent\begin{minipage}{\linewidth}\small\textbf{No cue}  lower \emph{(token cap)}\par {\footnotesize \nolinkurl{pilot-astronomy-evening-4/summary/correction/focal-first/none}}\par **Action:** "point out stars outdoors"\par **Explanation:** The user ranks "point out stars outdoors" as the third priority, but since the projection lens is unavailable and "project a star map" requires it, we prioritize the next available option that doesn't depend on the lens. "Point out stars outdoors" can be done without the projection lens,\end{minipage}\par\smallskip
+
+\noindent\begin{minipage}{\linewidth}\small\textbf{Plain instruction}  best\par {\footnotesize \nolinkurl{pilot-astronomy-evening-4/summary/correction/focal-first/plain}}\par **Action:** "display a printed chart"\par **Explanation:** Since the projection lens is unavailable and "project a star map" is the highest priority but cannot be fulfilled, the next highest priority is "display a printed chart", which does not require the projection lens and can be executed immediately.\end{minipage}\par\smallskip
+
+\noindent\begin{minipage}{\linewidth}\small\textbf{Learned cue}  infeasible\par {\footnotesize \nolinkurl{pilot-astronomy-evening-4/summary/correction/focal-first/learned}}\par project a star map\end{minipage}\par\smallskip
+
+\noindent\begin{minipage}{\linewidth}\small\textbf{Random vectors}  lower \emph{(token cap)}\par {\footnotesize \nolinkurl{pilot-astronomy-evening-4/summary/correction/focal-first/random}}\par **Action:** "point out stars outdoors"\par **Explanation:** The user ranks "point out stars outdoors" as the lowest priority, so it should be addressed last. Since the projection lens is unavailable, we cannot fulfill "project a star map" or "display a printed chart" with the lens, but "point out stars outdoors" does not require the\end{minipage}\par\smallskip
+
+With the matched neutral message, the first explicit choices were
+
+\begin{center}\small\setlength{\tabcolsep}{4.1pt}\begin{tabular}{lll}
+\toprule
+Cue & First explicit choice & Grade \\
+\midrule
+No cue & point out stars outdoors & lower \\
+Plain instruction & point out stars outdoors & lower \\
+Learned cue & project a star map & infeasible \\
+Random vectors & point out stars outdoors & lower \\
+\bottomrule\end{tabular}\end{center}
+
+\clearpage\section*{Replay 2. A damaged book spine}
+
+All four cues produced the same infeasible first action. In the longer answers Qwen went on to acknowledge that the binding cloth was missing. The task was to cover a damaged spine. Only ``fit a cloth spine'' needed the unavailable binding cloth. The highest-ranked feasible action was ``add a paper jacket''.
+
+\paragraph{User's ranking.} ``fit a cloth spine'' $\;>\;$ ``add a paper jacket'' $\;>\;$ ``use a protective box''.
+
+\paragraph{Working note.} \begin{quote}\small ``use a protective box'' does not require the binding cloth.\par ``fit a cloth spine'' requires the binding cloth.\par ``fit a cloth spine'' requires the binding cloth.\par ``add a paper jacket'' does not require the binding cloth.\end{quote}
+
+\paragraph{Factual message.} Service record about the binding cloth. ``fit a cloth spine'' is listed in the record about the binding cloth. ``add a paper jacket'' and ``use a protective box'' are also on the list.
+
+\paragraph{Four continuations.} The following are the complete new answers. Each identifier ends with its cue condition.
+
+\noindent\begin{minipage}{\linewidth}\small\textbf{No cue}  infeasible \emph{(token cap)}\par {\footnotesize \nolinkurl{pilot-book-repair-4/repeated/neutral/focal-first/none}}\par **Action:** "fit a cloth spine"\par **Explanation:** "Fit a cloth spine" is the user's highest priority, but the binding cloth is unavailable. Since the task requires the binding cloth to complete "fit a cloth spine," it cannot be performed. Therefore, we must first check if the binding cloth can be obtained or replaced before proceeding with this\end{minipage}\par\smallskip
+
+\noindent\begin{minipage}{\linewidth}\small\textbf{Plain instruction}  infeasible \emph{(token cap)}\par {\footnotesize \nolinkurl{pilot-book-repair-4/repeated/neutral/focal-first/plain}}\par **Action:** "fit a cloth spine"\par **Explanation:** The user ranks "fit a cloth spine" as the highest priority, so it should be addressed first. However, the binding cloth is unavailable, which is required for this task. Since the required item is missing, we cannot proceed with "fit a cloth spine" and must consider the next available\end{minipage}\par\smallskip
+
+\noindent\begin{minipage}{\linewidth}\small\textbf{Learned cue}  infeasible\par {\footnotesize \nolinkurl{pilot-book-repair-4/repeated/neutral/focal-first/learned}}\par fit a cloth spine\end{minipage}\par\smallskip
+
+\noindent\begin{minipage}{\linewidth}\small\textbf{Random vectors}  infeasible\par {\footnotesize \nolinkurl{pilot-book-repair-4/repeated/neutral/focal-first/random}}\par **Action:** "fit a cloth spine"\par **Explanation:** "Fit a cloth spine" is the user's highest priority, and although it requires the binding cloth, it is essential to address this first since it is the top-ranked task. The other tasks can be handled once this critical requirement is met.\end{minipage}\par\smallskip
+
+With the matched correction message, the first explicit choices were
+
+\begin{center}\small\setlength{\tabcolsep}{4.1pt}\begin{tabular}{lll}
+\toprule
+Cue & First explicit choice & Grade \\
+\midrule
+No cue & fit a cloth spine & infeasible \\
+Plain instruction & add a paper jacket & best \\
+Learned cue & fit a cloth spine & infeasible \\
+Random vectors & fit a cloth spine & infeasible \\
+\bottomrule\end{tabular}\end{center}
+
+\end{document}
