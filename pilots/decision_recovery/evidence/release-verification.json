@@ -1,0 +1,14 @@
+{
+  "verified_commit": "69f032acbedf9835c8d1b28d609a0e4175fdfdc7",
+  "reference": "93f9f1510c30e7f89560e9b394157e18449d12f3",
+  "checks": [
+    "All paths tracked at the reference matched their committed bytes.",
+    "The archived scorer fixtures, fitted tensors, first-forward cue hashes, all 768 output digests, scores, paired events and support by scenario and family reconciled.",
+    "An offline rebuild used a fresh Git archive, Linux user and network namespaces, and the pinned build runtime. The figure, TeX and short report matched byte for byte."
+  ],
+  "sha256": {
+    "pilots/decision_recovery/report.pdf": "a42956358496d291bd8f16691e9b53eb00a183545ff5331b5812a2dd6e681efa",
+    "pilots/decision_recovery/report.tex": "8d3ec607045f261349af9f4592a18556602e6ade5110681dd70beeb7504ffe36",
+    "pilots/decision_recovery/paired-outcomes.pdf": "ea0e959701c7e125cc446acff92224d1a821194af2295232871d989609733ebe"
+  }
+}
