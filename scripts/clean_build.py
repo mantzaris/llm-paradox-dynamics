@@ -35,7 +35,7 @@ def main():
         root="results/recovery_confirmation/"
         required.update(root+n for n in ("assignments.json.gz","rule-checks.json.gz","native-registry.json.gz",
             "development.json.gz","scorer-fixtures.json.gz","overlap.json.gz","scores.json.gz","examples.json.gz",
-            "factual.json.gz","contrasts.json.gz","family-effects.json.gz","paired-events.json.gz","preservation.json"))
+            "factual.json.gz","contrasts.json.gz","family-effects.json.gz","paired-events.json.gz","preservation.json","availability-pairs.json.gz"))
         required.update(root+"decisions/"+sid+".json.gz" for sid in json.loads((ROOT/root/"summary.json").read_bytes())["family_files"])
         required.update(("configs/recovery_confirmation/protocol.md","configs/recovery_confirmation/families.json",
                          "figures/recovery_confirmation/first-actions.pdf","figures/recovery_confirmation/family-gains-and-losses.pdf",

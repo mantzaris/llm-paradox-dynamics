@@ -1,8 +1,7 @@
 """Compose the confirmation paper and restore the frozen studies as appendices."""
-from pathlib import Path
 import re
 import sys
-from .design import (CUES,NOTES,PILOT,REFERENCE,RESULTS,ROOT,STATES,digest,read,reveal,scenarios,update)
+from .design import (CUES,PILOT,REFERENCE,RESULTS,ROOT,STATES,digest,read,scenarios,update)
 sys.path.insert(0,str(ROOT/"scripts"))
 from priority_clause_report import compose as historic_paper
 from detours_report import demote
@@ -20,7 +19,7 @@ def interval(metric):return "["+", ".join(pp(v) for v in metric["interval"])+"]"
 def n_sf(ev):return f'{ev["n"]} ({len(ev["scenarios"])}/{len(ev["families"])})'
 def table(headers,rows,cols,size="small"):
     def row(s):return " & ".join(str(v) for v in s)+r" \\"
-    return "\n".join([r"\begin{center}\\".replace("\\\\","\\")+size+r"\setlength{\tabcolsep}{4.2pt}\begin{tabular}{"+cols+"}",
+    return "\n".join(["\\begin{center}\\"+size+r"\setlength{\tabcolsep}{4.2pt}\begin{tabular}{"+cols+"}",
        r"\toprule",row(headers),r"\midrule",*[row(r) for r in rows],r"\bottomrule\end{tabular}\end{center}"])
 def figure(path,frac=1):
     return r"\begin{center}\includegraphics[width="+str(frac)+r"\linewidth]{figures/recovery_confirmation/"+path+r".pdf}\end{center}"
@@ -153,6 +152,19 @@ def compose():
                          str(x["neutral infeasible"])+" / "+str(x["factual infeasible"]),pp(v["estimate"])+" "+interval(v)])
     add(table(["Note message","Cue","Gains","Losses","Same","Other","U","Infeasible N/F","Best change, pp [95\\%]"],rows,"llrrrrrll",size="footnotesize"))
     add("The second table gives 1,152 pairs per row and shows infeasible decisions under the neutral and factual messages (N/F). Confirming a true note changes no false premise. A cue comparison holds the message fixed. A message comparison holds the cue fixed.")
+    add(r"\clearpage\section{Did the decision track the one changed fact?}")
+    paired_states=read(RESULTS/"availability-pairs.json.gz")
+    rows=[]
+    for c in CUES:
+        matrix=paired_states["matrices"][c];known=sum(v["n"] for k,v in matrix.items() if "no explicit choice" not in k and "ambiguous" not in k)
+        rows.append([NAMES[c],matrix["first/second"]["n"],matrix["first/first"]["n"],matrix["second/second"]["n"],
+                     matrix["second/first"]["n"],known-sum(matrix[k]["n"] for k in ("first/second","first/first","second/second","second/first")),2304-known])
+    add("Each of the 2,304 pairs per cue has the same ranking, note, message and seed. Only the first preference's required resource changes from available to unavailable. Choosing first and then second answers both versions correctly. Choosing first twice follows the ranking even when the first option becomes impossible.")
+    add(table(["Cue","First to second","First twice","Second twice","Second to first","Other readable","U"],rows,"lrrrrrr"))
+    joint=paired_states["learned_minus_plain"]
+    add("The learned-minus-plain difference in answering both versions correctly was "+pp(joint["best_in_both"]["estimate"])+
+        " percentage points, with a family interval of "+interval(joint["best_in_both"])+". The difference in choosing first twice was "+
+        pp(joint["first_in_both"]["estimate"])+" points "+interval(joint["first_in_both"])+". This descriptive pairing was specified during collection before reviewing outcomes.")
     add(r"\subsection{Does the cue advantage depend on repetition or message?}")
     rows=[]
     for b in STATES:

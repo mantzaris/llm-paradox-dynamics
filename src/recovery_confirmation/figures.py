@@ -1,11 +1,9 @@
 """Draw confirmation plots from the published GPU tables."""
-from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
-from matplotlib.ticker import MaxNLocator
 from .design import CUES,RESULTS,ROOT,STATES,read,scenarios
 
 DEST=ROOT/"figures/recovery_confirmation"
@@ -57,7 +55,7 @@ def families():
             if not left and not right:ax.plot(0,j,"o",ms=3,color=MUTED)
         ax.axvline(0,color=MUTED,lw=.7,zorder=1);ax.set_xlim(-lim*1.19,lim*1.19)
         ax.set_ylim(len(names)-.4,-.65);ax.set_yticks(range(len(names)),[LABELS[f] for f in names])
-        ticks=[-lim,-lim//2,0,lim//2,lim];ax.set_xticks(ticks,[str(abs(v)) for v in ticks])
+        ticks=[-lim,-(lim//2),0,lim//2,lim];ax.set_xticks(ticks,[str(abs(v)) for v in ticks])
         ax.set_title(title,color=NAVY,weight="bold",fontsize=11);styles(ax)
     fig.text(.043,.936,"Where did the learned cue gain or lose a best choice?",fontsize=15,weight="bold",color=NAVY)
     fig.text(.043,.895,"Learned versus plain on the same request and seed. Each family supplies 96 pairs per panel.",fontsize=9.7,color=MUTED)

@@ -158,6 +158,23 @@ def check_results(endpoints,records):
         require(t["status"]=="complete" and t["baseline"]==REFERENCE and t["device"]=="cuda:0" and
                 t["generation_source"]==s["generation_source"] and t["source"]==s["generation_source" if stage=="evaluate" else "analysis_source"]
                 and 0<t["peak_device_bytes"]<=32_000_000_000,"Final GPU receipt")
+    if (RESULTS/"availability-pairs.json.gz").exists():
+        pairs=read(RESULTS/"availability-pairs.json.gz")
+        require(pairs["pairs_per_cue"]==2304 and pairs["generation"]==s["generation_source"],"Availability table source")
+        def rank_outcome(r):
+            if r["choice"] is None:return r["grade"]
+            return "third" if r["choice"]==2 else "first" if r["choice"]==r["first"] else "second"
+        for c,matrix in pairs["matrices"].items():
+            bins=defaultdict(list)
+            for r in scores.values():
+                if r["cue"]!=c or r["state"]!="feasible":continue
+                blocked=scores[r["id"].replace("/feasible/","/blocked/")]
+                bins[rank_outcome(r)+"/"+rank_outcome(blocked)].append(r)
+            for k,ev in matrix.items():support(bins[k],ev)
+            require(sum(z["n"] for z in matrix.values())==2304,"Availability completeness")
+        t=read(RESULTS/"telemetry/recovery-confirmation-availability.json")
+        require(t["status"]=="complete" and t["source"]==pairs["source"] and t["generation_source"]==pairs["generation"]
+                and 0<t["peak_device_bytes"]<=32_000_000_000,"Availability device")
 def git_preservation(repo):
     prior=read(RESULTS/"preservation.json")
     def git(*args):return subprocess.check_output(["git",*args],cwd=repo)
