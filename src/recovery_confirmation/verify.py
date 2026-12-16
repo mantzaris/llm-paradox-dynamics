@@ -205,7 +205,7 @@ def git_preservation(repo):
     require(not (changed-allowed),"Modified prior evidence "+str(changed-allowed))
     head=git("ls-tree","-r","HEAD").splitlines()
     for label,folder in (("pilot","pilots/decision_recovery/"),("earlier figures","figures/"),("earlier results","results/")):
-        prefix=folder.encode();new=(folder+"recovery_confirmation/").encode()
+        prefix=folder.encode();new=tuple((folder+name+"/").encode() for name in ("recovery_confirmation","prose_priority"))
         subset=[line for line in head if (name:=line.split(b"\t",1)[1]).startswith(prefix) and not name.startswith(new)]
         target=prior["groups"][label]
         require(len(subset)==target["files"] and digest(b"\n".join(subset))==target["git_tree_entries_sha256"],"Historical tree "+label)

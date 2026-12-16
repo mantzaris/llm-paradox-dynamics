@@ -31,6 +31,15 @@ def main():
               "results/metrics/representation.json","results/metrics/cost-and-coverage.json"}
     required.update("figures/"+n+".pdf" for n in ("incidence-atlas","trace-anatomy","exit-routes","passage-value","fact-swap","idea-origins","training-transfer","review-calibration","pilot-monitor"))
     priority="results/priority/analysis-heldout.json.gz" in tracked
+    prose="results/prose_priority/headline.json" in tracked
+    if prose:
+        folder="results/prose_priority/"
+        required.update(folder+n for n in ("registration.json","stimuli.json.gz","assignments.json.gz","native-registry.json.gz",
+            "development.json.gz","headline.json","scores.json.gz","examples.json.gz","bootstrap.json.gz",
+            "availability.json.gz","comparisons.json.gz","token-audit.json.gz","tables.md","figure-lineage.json"))
+        required.update(folder+"decisions/"+sid+".json.gz" for sid in json.loads((ROOT/folder/"headline.json").read_bytes())["shards"])
+        required.update(("README.md","configs/prose_priority/protocol.md","configs/prose_priority/phrasing.json",
+                         "figures/prose_priority/first-decisions.pdf","figures/prose_priority/cue-effects-by-family.pdf"))
     if "results/recovery_confirmation/summary.json" in tracked:
         root="results/recovery_confirmation/"
         required.update(root+n for n in ("assignments.json.gz","rule-checks.json.gz","native-registry.json.gz",
@@ -157,6 +166,7 @@ def main():
         if clauses:paths.extend(["results/priority_clause/figure-lineage.json","results/priority_clause/reading-case.json.gz"])
         if "results/recovery_confirmation/summary.json" in tracked:
             paths.extend(["results/recovery_confirmation/figure-lineage.json","results/recovery_confirmation/selected-transcripts.json.gz"])
+        if prose:paths.extend(["README.md","results/prose_priority/tables.md","results/prose_priority/figure-lineage.json"])
         if first_decisions:paths.append("results/first_decision/figure-lineage.json")
         if "results/first_decision/phase-summary.json" in tracked:paths.append("results/first_decision/phase-summary.json")
         shipped={k:(project/k).read_bytes() for k in paths}
@@ -168,7 +178,7 @@ def main():
         subprocess.run(["unshare","-Urn","make","paper","verify","PYTHON="+sys.executable],cwd=project,env=env,check=True)
         for path in paths:
             built=(project/path).read_bytes()
-            if path!="report.pdf" and shipped[path]!=built:raise ValueError("Clean rebuild differs for "+path)
+            if (prose or path!="report.pdf") and shipped[path]!=built:raise ValueError("Clean rebuild differs for "+path)
         with fitz.open(stream=shipped["report.pdf"],filetype="pdf") as old,fitz.open(project/"report.pdf") as new:
             if len(old)!=len(new):raise ValueError("Changed PDF page count")
             for a,b in zip(old,new):
