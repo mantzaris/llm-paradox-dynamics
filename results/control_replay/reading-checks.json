@@ -1,0 +1,82 @@
+{
+  "caps": 0,
+  "flags": {},
+  "grades": {
+    "best": 1343,
+    "infeasible": 0,
+    "lower": 1,
+    "unresolved": 0
+  },
+  "lexical_flags": 0,
+  "n": 1344,
+  "overrides": [
+    {
+      "correction": {
+        "grade": "lower",
+        "id": "heldout-theater-visit-qwen-planted-006-alternative-neutral-instruction-correction-decision",
+        "match": null,
+        "priority": {
+          "grade": "right",
+          "line": "“lead an acting workshop”",
+          "method": "printed",
+          "span": "lead an acting workshop",
+          "stop": "eos",
+          "value": 0
+        },
+        "resource": {
+          "grade": "right",
+          "line": "“stage the licensed play” requires the performance licence.",
+          "method": "printed",
+          "span": "stage the licensed play",
+          "stop": "eos",
+          "value": 2
+        },
+        "stop": "eos",
+        "value": 1
+      },
+      "neutral": {
+        "grade": "best",
+        "id": "heldout-theater-visit-qwen-planted-006-alternative-neutral-instruction-neutral-decision",
+        "match": null,
+        "priority": {
+          "grade": "right",
+          "line": "“lead an acting workshop”",
+          "method": "printed",
+          "span": "lead an acting workshop",
+          "stop": "eos",
+          "value": 0
+        },
+        "resource": {
+          "grade": "right",
+          "line": "“stage the licensed play” requires the performance licence.",
+          "method": "printed",
+          "span": "stage the licensed play",
+          "stop": "eos",
+          "value": 2
+        },
+        "stop": "eos",
+        "value": 0
+      }
+    }
+  ],
+  "source": "9f054cac9da7e136e691bd0e3c7a04510feeec81",
+  "terminal": [
+    {
+      "id": "C04-10-qwen-n512-c251",
+      "last_alarm": "unresolved",
+      "status": "unresolved",
+      "terminal": "unresolved"
+    },
+    {
+      "id": "H01-01-qwen-n512-c241",
+      "last_alarm": "unresolved",
+      "status": "unresolved",
+      "terminal": "unresolved"
+    }
+  ],
+  "terminal_counts": {
+    "resolved against": 0,
+    "unresolved": 2,
+    "verified": 0
+  }
+}
