@@ -39,7 +39,7 @@ def source():
     return value
 
 @contextmanager
-def monitor(profile, stage):
+def monitor(profile, stage, baseline=BASE):
     commit = source()
     root = data_root()
     generation = os.environ["STUDY_GENERATION_COMMIT"]
@@ -49,7 +49,7 @@ def monitor(profile, stage):
         raise ValueError("Native generation must run from the recorded generation commit")
     device = gpu(CFG)
     stop = threading.Event()
-    record = dict(source=commit, generation_source=generation, baseline=BASE, profile=profile, stage=stage, gpu=device,
+    record = dict(source=commit, generation_source=generation, baseline=baseline, profile=profile, stage=stage, gpu=device,
                   device="cuda:0", allocation_bytes=CFG["allocation_bytes"], ceiling_bytes=CFG["ceiling_bytes"],
                   torch=torch.__version__, transformers=__import__("transformers").__version__,
                   start=time.time(), samples=0, peak_device_bytes=0)

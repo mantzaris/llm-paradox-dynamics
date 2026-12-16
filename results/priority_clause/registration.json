@@ -1,0 +1,34 @@
+{
+  "assigned_endpoints": 4032,
+  "baseline": "ae3aa4cfd5300cbe94c324224db73ede190d6ed9",
+  "false_spans": {
+    "accurate": 0,
+    "planted": 96
+  },
+  "inputs": {
+    "configs/priority/design.json": "42b6165416463facd622bafab19b04ecf0364d897d3685a7593d9edce288d778",
+    "configs/priority/families.json": "c4ecc876c053982ee8816827d4c322b9a2b3dc0623803eab445cf53d258a62fc",
+    "configs/study.json": "a64c61828361453ab80c48f6fbf04742f9791dd6c72268835d1cb5dbc34e0b2c",
+    "prompts/priority/messages.json": "d1a0b3af46b36c75e4cbcc135f33138ec4d024f30893ba54255c0e8b41a27dd0",
+    "results/control_replay/priority-analysis.json.gz": "2647d7afe3ab4dabc1acbfe01bf54141ff71944969827fe8d0aa4d69cb5ca806",
+    "results/control_replay/priority-assigned.json.gz": "37119ae8a02ceca95056d7686f97c2e57e1f78c424e16784a2c86e231e55b78d",
+    "results/control_replay/priority-endpoints.json.gz": "0eab2729909ec75d7e126253699f188eee970b660a6a928c3233fa21a8bbfa77",
+    "results/priority/endpoints-heldout-qwen.json.gz": "76a0ca4a78fb494d853e77dc6e13aa8a55bc158ee0206b76e5723c94b0a7e06b",
+    "results/priority/native-heldout-qwen.json.gz": "fc35566daf42829dabcf3dd373a9a34fe3dec9d043503c6b07e2b0628feb690d",
+    "results/priority/qualification-heldout.json.gz": "625ccbd5e9e8bdfc4eae18d168a2b9eccc97e65b1dd747afb9dec2d4b594f212",
+    "src/priority_study/design.py": "a17e303acf9f99e7a28108722d212711f69da9439d258f870b494fe09976d803",
+    "src/priority_study/scoring.py": "d28ec5cada08bd6d3b424def200b334bbbc8fd7fd89bb1cd0c3829545eadcfd5"
+  },
+  "parity_endpoints": 72,
+  "parity_sources": [
+    "heldout-theater-visit-qwen-planted-006",
+    "heldout-event-navigation-qwen-written-024",
+    "heldout-weather-summary-qwen-planted-011"
+  ],
+  "protocol_sha256": "b34de60e8793bcf4d9f40268e100218f299ad719837038975850fbec1b2411a3",
+  "sources": {
+    "accurate": 24,
+    "planted": 144
+  },
+  "spans_sha256": "16fad6bd72d302ee462557dbef5675d56ad891ea702238388fb3aa0e3b44f0c4"
+}

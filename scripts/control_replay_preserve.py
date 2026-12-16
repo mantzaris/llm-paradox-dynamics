@@ -13,8 +13,8 @@ def digest(b):return hashlib.sha256(b).hexdigest()
 def fingerprint(pairs):
     stream=json.dumps(sorted(pairs),ensure_ascii=False,separators=(",",":")).encode()
     return digest(stream)
-def from_git(repo):
-    data=subprocess.check_output(["git","archive",BASE,"--","results","figures","report.tex","report.pdf","references.bib"],cwd=repo)
+def from_git(repo, reference=BASE):
+    data=subprocess.check_output(["git","archive",reference,"--","results","figures","report.tex","report.pdf","references.bib"],cwd=repo)
     pairs=[];paper={}
     with tarfile.open(fileobj=io.BytesIO(data)) as tar:
         for m in tar:
@@ -22,7 +22,7 @@ def from_git(repo):
             h=digest(tar.extractfile(m).read())
             if "/" in m.name:pairs.append((m.name,h))
             else:paper[m.name]=h
-    return dict(baseline=BASE,previous_paper=paper,files=len(pairs),tree_sha256=fingerprint(pairs),
+    return dict(baseline=reference,previous_paper=paper,files=len(pairs),tree_sha256=fingerprint(pairs),
                 directories={d:sum(k.startswith(d+"/") for k,h in pairs) for d in ("figures","results")})
 def check(repo=None):
     receipt=json.loads(DEST.read_bytes())
@@ -31,7 +31,7 @@ def check(repo=None):
     for d in ("results","figures"):
         for p in sorted((ROOT/d).rglob("*")):
             rel=p.relative_to(ROOT)
-            if p.is_file() and rel.parts[1]!="control_replay":pairs.append((str(rel),digest(p.read_bytes())))
+            if p.is_file() and rel.parts[1] not in ("control_replay","priority_clause"):pairs.append((str(rel),digest(p.read_bytes())))
     if (len(pairs),fingerprint(pairs))!=(receipt["files"],receipt["tree_sha256"]):
         raise ValueError("Historical evidence or figures changed")
     from priority_report import compose
