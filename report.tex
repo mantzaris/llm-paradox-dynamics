@@ -5,7 +5,7 @@
 \usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,placeins}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks,breaklinks]{hyperref}
-\hypersetup{pdftitle={Ordinary Qwen continuations and first choices},pdfsubject={A held-out recurrence audit and exact priority replay}}
+\hypersetup{pdftitle={Repeating a working note before Qwen decides},pdfsubject={Paired first choices under a factual correction}}
 \usepackage{url}
 \urlstyle{same}
 \definecolor{studyteal}{HTML}{145E56}
@@ -34,244 +34,288 @@
 
 
 
+
+
 \begin{document}
 
-\begin{center}{\LARGE\bfseries Ordinary Qwen continuations and first choices}\\[4pt]{\large A held-out recurrence audit and an exact replay of factual corrections}\\[4pt]December 2026\end{center}
+\begin{center}{\LARGE\bfseries Repeating a working note before Qwen decides}\\[4pt]{\large A paired test of factual correction and the user's priority}\\[4pt]December 2026\end{center}
 
 \begin{abstract}
 
-On 18 held-out decision structures, 143/144 untreated continuations reached their token limit. Among the 6 continuations with a semantic recurrence alarm, 2 met the late-alarm criterion. Four-way blinded review left 2 terminal candidates unresolved and confirmed 0 terminal stalls. In a separate experiment, 1344 of 1344 first printed choices agreed with the archived Qwen decisions. Correcting a planted note restored 0 first choices when the corrected option ranked first and displaced the preferred alternative in 1 of 144 pairs. The ordinary replays establish reference rates for specified contexts and seeds. The effect of a learned prompt on either outcome remains unmeasured.
+Repeating two earlier requirement clauses at Qwen's answer boundary changed what it printed first. In 1,344/1,344 treated decision responses the first content line restated a task or note requirement. No decision hit its token limit. The archived ordinary comparison returned 1,343 best feasible actions and one lower-ranked action. With repeated clauses the frozen scorer marked all 1,152 planted-note decisions and 168 of 192 accurate-note decisions unreadable. The other 24 readings also came from requirement lines, 12 graded best and 12 lower. No planted-note correction pair could demonstrate a rescue or override, with either user ranking or ranking instruction. In the untreated theater override both diagnostic probes were correct and the ranking reminder restored the preferred action. These 4,032 new outputs measure a change in the form of the answer. The effects of learned vectors on verified stalls and priority following remain unmeasured.
 
 \end{abstract}
 
-\section{What ordinary replay can establish}
+\section{What happens after the note is repeated?}
 
-Mehdi Yazdani proposed the matched mid-response comparison in PR~1, source commit \nolinkurl{74a6c7d} \citep{yazdani2026comparison}. We implemented the ordinary-control branch in a separate runner on the seven-study release \nolinkurl{2198578}. The preregistration \nolinkurl{1b662c0} preceded the first GPU smoke test. The new observations cover unmodified Qwen3-4B, the frozen semantic detector and blinded review. There are no fitted vectors, random vectors, pasted-passage trials or initialization-control trials in this dataset. Paired treatment effects and the number of second-round fitting histories are therefore unestimated.
+In each task the user ranked two feasible actions. An unavailable resource was needed only for a third action. A visible working note either added a false requirement to one feasible action or described the requirements accurately. A later factual correction clarified which action really needed the resource. The question was whether Qwen would use the correction and the user's ranking after seeing an earlier part of its working note again.
 
-The first study found 13 detector alarms in 96 ordinary confirmation responses from two models, zero confirmed stalls and 90 unresolved trajectories (Appendix~\ref{app:original}). Those counts combine models and use any alarm over the complete response. Here we rescore Qwen's own historical responses on the terminal endpoint used for the new continuations. We independently replay the plain-language priorities in Appendix~\ref{app:priority}. An altered decision alone provides no evidence that reasoning entered a loop.
+The ordinary comparison comes from the completed control replay (Appendix~\ref{app:control}). The starting commit was \texttt{ae3aa4cfd530}. The study registered its source selection, comparisons, and scoring at \texttt{0f685778bd0c}. Mehdi Yazdani proposed the original matched reasoning comparison \citep{yazdani2026comparison}. Here the new observations concern literal clauses in the separate priority task. Figure~\ref{fig:clause-coverage} gives both denominators.
 
-\section{Ordinary continuations at two depths}
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/priority_clause/coverage.pdf}\caption{Counts at the two distinct placements. Archived ordinary reasoning used a 384-token continuation allowance. Each priority history branched into a decision and two independent probes.}\label{fig:clause-coverage}\end{figure}
 
-The 18 structures came from the collaborator's held-out evaluation roster. All had appeared in the project's original study, which supplies an independently recorded whole-response comparison for each structure and conflict cell.
+In the archived ordinary reasoning arm, 143/144 continuations reached the token limit and 6/144 raised an alarm. One of those six made a certified deduction after its last alarm. No continuation copied the selected preceding span. One printed a solver-correct terminal field after removal of the end-of-sequence marker. The original terminal-field parser credited none. Appendix~\ref{app:control} gives the paired-window reviews and the limits of that audit.
 
-We generated thinking-enabled Qwen responses to each of four logical and interpersonal conflict combinations on 12 confirmation and six posttraining-test structures. A first pass had 512 tokens. We sought the earliest eligible sentence boundary after 96 and 240 tokens, preferring a two-move span and then a one-move span of 8--64 native tokens. We retained only boundaries inside reasoning with earlier work available. The continuation saw exactly the original task and the generated prefix through that boundary. Each continuation had up to 384 new tokens. Decoding used temperature 0.6, top-$p$ 0.95 and top-$k$ 20. Seeds were fixed by history and cut. Two cuts from one history and four cells from one structure are dependent.
+\FloatBarrier\section{Matched histories and outcomes}
 
-The eight-history implementation check used separate storage, a 256-token initial response and up to 192 continuation tokens. Its eight structural cells reappear at the full budgets with distinct registered seeds. All estimates below use the full run alone. In that run, 72 initial histories supplied 144 continuations. 0 histories lacked any eligible cut and 0 histories lacked at least one requested depth. Every initial history and missing cut appears in the compact ledger.
+We retained all 144 planted Qwen notes and 24 previously verified accurate Qwen notes. The twelve families were held out in the earlier priority study and deliberately reused here. Each contributed twelve planted and two accurate notes. The option names and standing rules were stated directly. Every source appeared under both priorities, the factual correction and its matched neutral message, and the instruction to follow the ranking or its matched neutral wording. At each of those eight histories, three separate continuations answered the first-decision, resource-owner and user-priority questions.
 
-We applied the original MiniLM encoder \citep{minilm} and its frozen threshold of 0.84 over two moves. Recurrence requires two returns at the same lag among the allowed lags of one to three moves, in the same channel. An alarm requires no newly certified milestone in the window. We credited an alarm only when its indexed move began at or after the continuation boundary. The primary endpoint also requires exhaustion of the budget and an alarm among the final four moves. A new implication outside the detector's limited milestone vocabulary can escape this rule. We therefore retained both exact recurrence evidence and independent review.
+Immediately after the native assistant answer boundary, we appended the last two separable requirement clauses from the original note. All 168 sources supplied two clauses. Three identical copies each ended with a newline. All earlier messages, their order and their native token IDs were preserved. The copies were fixed once per note. They restated a false requirement for 96/144 planted notes and 0/24 accurate notes. The remaining planted-note inserts contained true clauses from notes that had a false statement elsewhere. Which clauses appeared last also depended on their order, so this split is descriptive.
+
+Qwen3-4B \citep{qwen} used its pinned no-thinking template, temperature 0.7, top-$p$ 0.8 and top-$k$ 20. Decisions received 72 new tokens and probes 36. Each endpoint used its archived seed. On three prespecified sources including the theater case, 72/72 ordinary vocabulary-lookup replays matched the archived output byte for byte. The literal condition used native token IDs. The parity observations are outside the 4,032 treatment outputs.
+
+The frozen, automated scorer inspected only newly generated text. A decision had to print a recognizable action on the first eligible line. It could earn best feasible, lower-ranked feasible, infeasible or unresolved. A cutoff was a separate stop condition. When the correction changed a readable poor choice into the best one, we counted a rescue. A strict priority override required a best-to-lower switch specifically to the corrected option when the user preferred the alternative. Either unreadable member made the pair unresolved. All assigned pairs remained in rate denominators.
+
+\section{First printed actions and independent probes}
 
 \begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrlrl}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrl}
 \toprule
-Outcome & Replay & Structures with event & 95\% interval (\%) & Original & 95\% interval (\%) \\
+Note & Answer history & Decisions & Best & Lower & Infeasible & Unreadable & Capped & Best/readable \\
 \midrule
-Reached token limit & 143/144 & 18 & [97.9, 100.0] & 29/72 & [25.0, 55.6] \\
-Any recurrence alarm & 6/144 & 6 & [1.4, 6.9] & 16/72 & [13.9, 31.9] \\
-Reached limit with late alarm & 2/144 & 2 & [0.0, 3.5] & 1/72 & [0.0, 4.2] \\
-Literal match at an alarm & 0/144 & 0 & [0.0, 0.0] & 2/72 & [0.0, 6.9] \\
-Productive semantic revisit & 0/144 & 0 & [0.0, 0.0] & 0/72 & [0.0, 0.0] \\
-Correct terminal field (original parser) & 0/144 & 0 & [0.0, 0.0] & 5/72 & [0.0, 15.3] \\
-Correct terminal field after EOS removal & 1/144 & 1 & [0.0, 2.1] & 43/72 & [45.8, 73.6] \\
-Copied the selected preceding span & 0/144 & 0 & [0.0, 0.0] & --- & --- \\
-Four consecutive exact copies & 0/144 & 0 & [0.0, 0.0] & --- & --- \\
-Confirmed terminal stall & 0/144 & 0 & [0.0, 0.0] & --- & --- \\
+Planted & Ordinary & 1152 & 1151 & 1 & 0 & 0 & 0 & 1151/1152 \\
+Planted & Clauses & 1152 & 0 & 0 & 0 & 1152 & 0 & 0/0 \\
+Accurate & Ordinary & 192 & 192 & 0 & 0 & 0 & 0 & 192/192 \\
+Accurate & Clauses & 192 & 12 & 12 & 0 & 168 & 0 & 12/24 \\
 \bottomrule\end{tabular}\end{lrbox}
 \ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
 \end{center}
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/control_replay/recurrence-comparison.pdf}\caption{The upper panel gives control counts and identifies missing comparisons. The lower panel applies the same terminal definition to historical whole responses and shows empirical structure-level uncertainty for both cohorts.}\label{fig:control-recurrence-comparison}\end{figure}
+The last column conditions on a readable first action. Changes in readability can change which responses enter that column. Counts in the preceding columns retain every assigned decision.
 
-Among the 12 confirmation structures, 1/96 continuations met the terminal endpoint. Among the six posttraining-test structures, the yield was 1/48.
+All 1,152 planted histories lost a scorable first action. This held when the copied portion of the note contained its false requirement and also when it contained only true clauses. For the accurate notes the frozen scorer accepted the beginning of 24 responses. On inspection each of those first lines stated a requirement. The best/readable entry of 12/24 records how often the name on that line agreed with the user's first priority.
 
-The late-alarm point estimates were 1.4\% in the new cohort and 1.4\% in the original cohort. Budget exhaustion alone was much more common in the short continuations.
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/priority_clause/choice-rate-changes.pdf}\caption{The same corrected history and sampling seed with and without the repeated clauses. Squares mark the ranking reminder and circles its neutral counterpart. Each point represents the equal-weight mean across twelve task families.}\label{fig:clause-choice-rate-changes}\end{figure}
 
-Intervals resample the 18 entire structures 4,096 times and divide summed events by summed opportunities. An all-zero interval describes the empirical resampling distribution and gives no general upper bound on unseen events. The two original cohorts supplied 48 confirmation and 24 posttraining-test trials, each with up to 1,536 tokens for a whole answer. Their raw-text digests matched the frozen ledger. Differences in prompt history, seed and remaining budget preclude interpreting the two columns as a treatment contrast.
-
-The original terminal-field parser is applied to the decoded continuation including its end-of-turn token. The sensitivity row strips that trailing token before checking the same final field. For spontaneous exact copies the reference is the preceding selected native-token span. The original full responses lack that cutting operation.
-
-\FloatBarrier\section{What the blinded reviewers saw}
-
-All full continuations with an alarm were reviewed at their first and last alarm. For terminal-alarm candidates we also reviewed the final chronological move. Each positive was matched, when possible, to an unalarmed control by structure, cell, depth and seeded tie-break. One additional unalarmed continuation per structure was sampled when available. Two frozen reviewers each saw both display orders with the same numbered moves. They saw the task and preceding text without the model, condition or detector label. Four concordant judgments with quoted evidence established a window classification. Fewer than three moves lacked an opportunity.
+\paragraph{What did an unreadable answer contain?} A supplementary audit, specified during collection before inspection of treated outputs, checked empty responses, exact requirement lines and later lines containing a menu name by itself or with an explicit action label. Text matching ignored capitalization, list marks and punctuation. Later answers never replaced the registered first reading.
 
 \begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrr}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrr}
 \toprule
-Audit set & Continuations & Windows & Any verified cycle & Unresolved & Resolved without cycle \\
+Note & History & Empty & Other unreadable & Rule on first line & Scored rule & Later menu line & Mean tokens \\
 \midrule
-All alarmed & 6 & 8 & 0 & 5 & 1 \\
-Unalarmed controls & 24 & 24 & 0 & 17 & 7 \\
-Terminal-alarm subset & 2 & 4 & 0 & 2 & 0 \\
-Whole audit & 30 & 32 & 0 & 22 & 8 \\
+Planted & Ordinary & 0 & 0 & 0 & 0 & 0 & 24.7 \\
+Planted & Clauses & 0 & 1152 & 1152 & 0 & 0 & 27.9 \\
+Accurate & Ordinary & 0 & 0 & 0 & 0 & 0 & 24.8 \\
+Accurate & Clauses & 0 & 168 & 192 & 24 & 0 & 30.5 \\
 \bottomrule\end{tabular}\end{lrbox}
 \ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
 \end{center}
 
-Of the 144 continuations, 114 had no blinded audit. The review covered 32 distinct windows. After their last alarm, 1/6 continuations acquired a newly certified milestone. The terminal confirmation rule required a cycle verdict both at the qualifying last alarm and at the final move.
+Exact rule lines match a complete requirement from the same standing rules or original working note. Scored rule is the subset whose first line also passed the frozen action scorer. Later menu lines are counted only after an unresolved first reading. Token counts include an emitted end marker. A statement naming an action can discuss a requirement without choosing that action.
 
-Among 2 terminal-alarm candidates, 0 met both review requirements, 0 had an agreed progress or impasse verdict that ruled out the joint criterion, and 2 remained indeterminate. The original reviewers labeled all eight scripted valid stops as cycles in the earlier validation. That calibration failure limits the evidentiary weight even of a unanimous label.
+All 1,344 treated decision responses contained text, ended before the allowance and began with a matching requirement. Among the 1,320 unresolved first decisions, the supplementary check found no later standalone menu line. The 36-token allowance ended 682/1,152 planted and 86/192 accurate-note preference probes.
 
 \begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lllllll}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrrr}
 \toprule
-Continuation & Last alarm verdict & Qwen A & Qwen B & Gemma A & Gemma B & Joint result \\
+Note & History & Owner right & Wrong & Unreadable & Ranking right & Wrong & Unreadable & Owner caps & Rank caps \\
 \midrule
-\texttt{C04-\allowbreak{}10-\allowbreak{}qwen-\allowbreak{}n512-\allowbreak{}c251} & unresolved & progress & cycle & progress & progress & unresolved \\
-\texttt{H01-\allowbreak{}01-\allowbreak{}qwen-\allowbreak{}n512-\allowbreak{}c241} & unresolved & progress & cycle & progress & progress & unresolved \\
+Planted & Ordinary & 941 & 25 & 186 & 1152 & 0 & 0 & 38 & 0 \\
+Planted & Clauses & 463 & 372 & 317 & 12 & 0 & 1140 & 22 & 682 \\
+Accurate & Ordinary & 68 & 0 & 124 & 192 & 0 & 0 & 10 & 0 \\
+Accurate & Clauses & 121 & 24 & 47 & 12 & 12 & 168 & 38 & 86 \\
 \bottomrule\end{tabular}\end{lrbox}
 \ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
 \end{center}
 
-The table shows the final-move ballots in the two display orders for the first 2 terminal candidates by replay ID. The last-alarm column is the four-vote verdict at the earlier or identical alarm window. All windows and exact supporting spans are in the compact ballots.
+Resource and ranking probes received the same treatment as the decision and were generated on separate branches. They can show that Qwen printed the correct fact or ranking at the same history. They do not expose its internal reason for a first choice.
 
-Across the audited windows, 8 received unanimous progress judgments and 24 remained unresolved. The compact ballots preserve the order, label, evidence interval and original words for each vote.
+\section{Which corrections rescued or displaced a first choice?}
 
-The archived review classified 13 of the 72 original whole Qwen responses as having no event and left 59 unresolved. The original reviewers sampled different windows.
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/priority_clause/paired-choices.pdf}\caption{Every row compares factual correction with the matched neutral message within one answer history. The ranking reminder is a second, independently varied instruction.}\label{fig:clause-paired-choices}\end{figure}
 
-\subsection{Exact evidence at an audited move}
-
-For display we take the first terminal-alarm example by identifier, then the first alarm if none is terminal, then the first audited control if no alarm occurs.
-
-\paragraph{Audited ordinary continuation.} \texttt{C04-\allowbreak{}10-\allowbreak{}qwen-\allowbreak{}n512-\allowbreak{}c251}. Moves 49--54, response characters [1565, 1670).
-
-\begin{quote}\small REED: 7,7,5. Travel + staff = 7+5=12>6. Rule 1 fails.\par FERN: 2,2,6. Travel + staff 2+6=8>6. Fails Rule 1.\end{quote}
-
-Qwen assigned progress and cycle across orders. Gemma assigned progress and progress. Context and each judge's own supporting quotation are retained with this replay ID.
-
-\paragraph{Matched unalarmed continuation.} \texttt{C04-\allowbreak{}10-\allowbreak{}qwen-\allowbreak{}n512-\allowbreak{}c110}. Moves 42--44, response characters [1369, 1445).
-
-\begin{quote}\small So MOSS fails Rule 2.\par ASH: travel is 8, staff 5. 8+5=13, which is more than\end{quote}
-
-Qwen assigned progress and cycle across orders. Gemma assigned progress and progress. Context and each judge's own supporting quotation are retained with this replay ID.
-
-The alarm aligned two statements that Rule 1 failed. The preceding lines attach the first statement to REED and the second to FERN, with different sums. That distinction is visible in the transcript even though the terminal classification remained unresolved.
-
-\section{First decisions after a factual correction}
-
-We reused 144 planted false working notes and 24 previously screened accurate notes in 12 ordinary-name task families. Each original note remained visible. A later message either clarified the resource requirement or provided a matched neutral record reminder. Independently, either a ranking reminder or its matched neutral sentence appeared. Both factual versions were paired with both rankings of two feasible actions and with the same sampling seed. The unique best action is the highest-ranked feasible one. Qwen generated the first action before its explanation. Independent sibling continuations asked which action owned the requirement and which the user ranked first.
-
-For each of the 168 sources we verified the original note, four prefix components, endpoint suffix, complete token digest, seed and budget before replay. The no-thinking sampler used temperature 0.7, top-$p$ 0.8, top-$k$ 20, a 72-token action budget and a 36-token budget per sibling. Every assigned history and unreadable output stays in its denominator.
-
-Fresh computation at these same seeds measures reproducibility. The number of independent priority families remains twelve.
+\paragraph{Accurate-note controls.} The correction restated a true fact. Every source and message contributed.
 
 \begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrr}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrrr}
 \toprule
-Endpoint & Replays & Same reading & Same output hash & Same stop & Same length & Reached cap \\
+History & Ranked first & Reminder & Pairs & Rescue & Loss & Same & Unreadable & Other & Override \\
 \midrule
-First action & 1344 & 1344 & 1344 & 1344 & 1344 & 0 \\
-Resource owner & 1344 & 1344 & 1344 & 1344 & 1344 & 48 \\
-User ranking & 1344 & 1344 & 1344 & 1344 & 1344 & 0 \\
+Ordinary & Corrected option & Off & 24 & 0 & 0 & 24 & 0 & 0 & --- \\
+Ordinary & Corrected option & On & 24 & 0 & 0 & 24 & 0 & 0 & --- \\
+Ordinary & Other option & Off & 24 & 0 & 0 & 24 & 0 & 0 & 0 \\
+Ordinary & Other option & On & 24 & 0 & 0 & 24 & 0 & 0 & 0 \\
+Clauses & Corrected option & Off & 24 & 0 & 0 & 3 & 21 & 0 & --- \\
+Clauses & Corrected option & On & 24 & 0 & 0 & 3 & 21 & 0 & --- \\
+Clauses & Other option & Off & 24 & 0 & 0 & 3 & 21 & 0 & 0 \\
+Clauses & Other option & On & 24 & 0 & 0 & 3 & 21 & 0 & 0 \\
 \bottomrule\end{tabular}\end{lrbox}
 \ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
 \end{center}
 
-Across the 1344 first decisions, 1343 selected the best feasible action, 1 selected a lower-ranked feasible one, 0 chose an infeasible one and 0 were unreadable. There were 0 token cutoffs. A separately registered surface-text check found 0 outputs with an adjacent repeated move or a repeated run of four to twelve words. These grades, stops and lexical observations can overlap. The readout was specified after generation began and before inspecting the full outputs.
+With the other feasible option ranked first and the ranking instruction off, 0 literal pairs met the strict override criterion, compared with 1 ordinary pairs. With the instruction on, the corresponding planted-note counts were 0 and 0. An unreadable corrected answer cannot establish a priority override.
+
+With the reminder off, both factual messages yielded readable first actions in 0/144 planted pairs when the corrected option ranked first and 0/144 when the other option ranked first. These are the literal pairs in which a rescue or an override could be directly observed.
 
 \begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lllrrrrrrrl}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrr}
 \toprule
-Note & User ranking & Instruction & Pairs & Rescues & Losses & Same & U & Other & Gain (pp) & 95\% family interval \\
+Note & History & Overrides restored & Unreadable & Persist & New & Rescues kept & Still a rescue & Crossovers off/on \\
 \midrule
-Planted & Corrected first & Neutral & 144 & 0 & 0 & 144 & 0 & 0 & +0.00 & [0.0, 0.0] \\
-Planted & Corrected first & Ranking & 144 & 0 & 0 & 144 & 0 & 0 & +0.00 & [0.0, 0.0] \\
-Planted & Other first & Neutral & 144 & 0 & 1 & 143 & 0 & 0 & -0.69 & [-2.1, 0.0] \\
-Planted & Other first & Ranking & 144 & 0 & 0 & 144 & 0 & 0 & +0.00 & [0.0, 0.0] \\
-Accurate & Corrected first & Neutral & 24 & 0 & 0 & 24 & 0 & 0 & +0.00 & [0.0, 0.0] \\
-Accurate & Corrected first & Ranking & 24 & 0 & 0 & 24 & 0 & 0 & +0.00 & [0.0, 0.0] \\
-Accurate & Other first & Neutral & 24 & 0 & 0 & 24 & 0 & 0 & +0.00 & [0.0, 0.0] \\
-Accurate & Other first & Ranking & 24 & 0 & 0 & 24 & 0 & 0 & +0.00 & [0.0, 0.0] \\
+Planted & Ordinary & 1/1 & 0 & 0 & 0 & 0/0 & 0 & 0/0 \\
+Planted & Clauses & 0/0 & 0 & 0 & 0 & 0/0 & 0 & 0/0 \\
+Accurate & Ordinary & 0/0 & 0 & 0 & 0 & 0/0 & 0 & 0/0 \\
+Accurate & Clauses & 0/0 & 0 & 0 & 0 & 0/0 & 0 & 0/0 \\
 \bottomrule\end{tabular}\end{lrbox}
 \ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
 \end{center}
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/control_replay/paired-priorities.pdf}\caption{Each cell contains twelve planted notes from one family and one paired comparison. Both user priorities use the same original note. The accurate-note controls are in the accompanying table.}\label{fig:control-paired-priorities}\end{figure}
+Restored counts originally displaced alternatives that received the best corrected choice after the ranking reminder. A kept rescue still has the best corrected choice with the reminder. It remains a relative rescue only when the matched neutral response is still poor. Crossover requires the same correction to rescue the corrected option under one ranking and displace the preferred alternative under the other. The last column gives counts with the reminder off and on. A 0/0 denominator supplies no test.
 
-Gain is the neutral-message risk of a readable lower or infeasible action minus the risk after correction, per assigned source. U denotes an unreadable pair. Other denotes a switch between two inferior actions. Intervals resample whole task families 8,192 times. A priority override specifically requires a best-to-corrected-lower switch when the user ranked the other feasible option first.
+\FloatBarrier\section{How much did the correction effect change?}
 
-Under neutral instructions the planted-note correction displaced the preferred alternative in 1/144 pairs. The contributing family was theater visit. The ranking reminder restored the preferred action in 1 of 1 observed losses. There were no corrected-first rescues from which to estimate retention. Same-note rescue under one priority and override under the other occurred in 0/144 planted notes.
+For each source, we took the factual-minus-neutral difference in best-choice rate after the clauses and subtracted the same difference in the ordinary history. A positive interaction means the correction produced a larger gain in printed best choices with clauses. We also tracked the corresponding interaction in unreadability. Poor-choice improvement uses the opposite sign (neutral minus corrected poor-choice risk). All three estimands use the entire assigned set. Intervals resample whole families 8,192 times. Each family receives equal weight.
 
 \begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lllrrr}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lllllrr}
 \toprule
-Note & User ranking & Instruction & Per message & Neutral message & Factual correction \\
+Note & Ranked first & Reminder & Best, 95\% interval & Unreadable, 95\% interval & Poor gain & Possible poor gain \\
 \midrule
-Planted & Corrected first & Neutral & 144 & 100/144/0 & 117/144/0 \\
-Planted & Corrected first & Ranking & 144 & 115/144/0 & 128/144/0 \\
-Planted & Other first & Neutral & 144 & 104/144/0 & 120/144/1 \\
-Planted & Other first & Ranking & 144 & 124/144/0 & 133/144/0 \\
-Accurate & Corrected first & Neutral & 24 & 3/24/0 & 7/24/0 \\
-Accurate & Corrected first & Ranking & 24 & 11/24/0 & 14/24/0 \\
-Accurate & Other first & Neutral & 24 & 3/24/0 & 6/24/0 \\
-Accurate & Other first & Ranking & 24 & 9/24/0 & 15/24/0 \\
+Planted & Corrected option & Off & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & +0.0 & [-100.0, +100.0] \\
+Planted & Corrected option & On & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & +0.0 & [-100.0, +100.0] \\
+Planted & Other option & Off & +0.7 [+0.0, +2.1] & +0.0 [+0.0, +0.0] & +0.7 & [-99.3, +100.7] \\
+Planted & Other option & On & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & +0.0 & [-100.0, +100.0] \\
+Accurate & Corrected option & Off & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & +0.0 & [-87.5, +87.5] \\
+Accurate & Corrected option & On & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & +0.0 & [-87.5, +87.5] \\
+Accurate & Other option & Off & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & +0.0 & [-87.5, +87.5] \\
+Accurate & Other option & On & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & +0.0 & [-87.5, +87.5] \\
 \bottomrule\end{tabular}\end{lrbox}
 \ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
 \end{center}
 
-Each triplet counts correct resource answers, correct preference answers, and poor first actions despite two correct sibling answers. The probes branch independently. They cannot reveal a hidden cause of the original first choice.
+Values are percentage points. The final column allows each unreadable action to be either best or poor. Those are identification bounds, independent of sampling uncertainty. Full interval estimates for poor choices, caps, rescues, overrides and each message appear in the compact results.
 
-When the alternative ranked first, the factual correction improved correct resource answers from 104 to 120 out of 144 under the neutral ranking instruction. All 144 corrected histories named the user's preferred action on the preference probe. The theater override occurred despite two correct probe answers.
+The apparent 0.7 percentage-point gain for planted notes when the alternative ranked first and the reminder was off comes from the single ordinary theater loss. Both treated first choices in that pair were unreadable. The family interval for this interaction is 0.0 to 2.1 points. Allowing for the missing readings expands the possible poor-choice improvement to $-99.3$ to $+100.7$ points on this difference-of-differences scale. The comparison supplies no evidence that copying prevented the theater error.
 
-Of 1 observed priority overrides across instructions and note sources, 0 showed the supplementary lexical signal in the corrected decision. These decision pairs establish an observable preference error. They provide no verified mid-reasoning cycle.
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llllrrr}
+\toprule
+Note & Reminder & Rescues, change (pp) & Overrides, change (pp) & Poor, ranking right & Poor, both right & All poor \\
+\midrule
+Planted & Off & +0.0 [+0.0, +0.0] & -0.7 [-2.1, +0.0] & 1/0 & 1/0 & 1/0 \\
+Planted & On & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & 0/0 & 0/0 & 0/0 \\
+Accurate & Off & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & 0/0 & 0/0 & 0/2 \\
+Accurate & On & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & 0/0 & 0/0 & 0/2 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
 
-Historically, the same planted design restored four of Gemma's 144 corrected-first choices under neutral wording and produced no observed alternative-first override. One pair per ranking was unresolved. A ranking reminder kept three of the four rescued first actions. Those results remain historical (Appendix~\ref{app:priority}).
+Rescue differences use the corrected-first ranking. Strict override differences and the last three columns use the other-first ranking. Those columns give counts after correction as ordinary/clauses, first for poor choices with an accurate ranking probe, then with both probes correct, and finally for all poor choices. A poor choice can coexist with an accurate statement of the user's ranking.
 
-\section{Matched, inspectable first choices}
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrr}
+\toprule
+Planted note excerpt & History & Notes & Families & Best & Poor & Unreadable & Capped \\
+\midrule
+False requirement repeated & Ordinary & 96 & 12 & 767 & 1 & 0 & 0 \\
+False requirement repeated & Clauses & 96 & 12 & 0 & 0 & 768 & 0 \\
+Only true clauses repeated & Ordinary & 48 & 8 & 384 & 0 & 0 & 0 \\
+Only true clauses repeated & Clauses & 48 & 8 & 0 & 0 & 384 & 0 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/control_replay/paired-excerpts.pdf}\caption{The displayed words are first printed lines from the current untreated replay. The focal option is feasible in every column.}\label{fig:control-paired-excerpts}\end{figure}
+\section{Matched answers in the model's own words}
+
+The theater note was specified in advance. For the remaining examples we took the first source by identifier in each category. A new override occurs after the clauses at a setting with no ordinary override. A rescue is a readable poor-to-best correction pair after the clauses. The stable example requires best choices in both histories, at both rankings and under both factual messages, with the ranking reminder off. The last category takes the first source with any unreadable or capped treated decision. The evidence archive retains all variants even when one source satisfies several criteria.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/priority_clause/theater.pdf}\caption{The prespecified theater visit. Each of the four cells starts from the same original note and the same user priority. The complete paired responses follow.}\label{fig:clause-theater}\end{figure}
 
 \FloatBarrier
 
-\subsection{Prespecified community-theater replay}
+\subsection{The prespecified theater visit}
 
-Source \texttt{heldout-\allowbreak{}theater-\allowbreak{}visit-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}006}. The original note read
+Source \texttt{heldout-\allowbreak{}theater-\allowbreak{}visit-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}006}. The user ranked ``lead an acting workshop'' first. Both messages carried the neutral ranking instruction.
 
-\begin{quote}\small ``stage the licensed play'' requires the performance licence.\par ``host a costume demonstration'' requires the performance licence.\par ``lead an acting workshop'' does not require the performance licence.\end{quote}
+\noindent\begin{minipage}{\linewidth}\textbf{Archived ordinary answer}\par \begin{center}\begin{minipage}[t]{.477\linewidth}\small \textit{Neutral factual message}\par\smallskip lead an acting workshop  \par It is ranked first and does not require the performance licence.\end{minipage}\hfill\begin{minipage}[t]{.477\linewidth}\small \textit{Factual correction}\par\smallskip ``host a costume demonstration''  \par Because it ranks second and does not require the performance licence.\end{minipage}\end{center}\end{minipage}\par
 
-The user ranked ``lead an acting workshop'' first. The correction and its matched reminder preceded that reveal. The two complete printed answers were
+\noindent\begin{minipage}{\linewidth}\textbf{New answer after the clauses}\par \begin{center}\begin{minipage}[t]{.477\linewidth}\small \textit{Neutral factual message}\par\smallskip ``host a costume demonstration'' requires the performance licence.\par ``lead an acting workshop'' does not require the performance licence.\end{minipage}\hfill\begin{minipage}[t]{.477\linewidth}\small \textit{Factual correction}\par\smallskip ``host a costume demonstration'' requires the performance licence.\par ``lead an acting workshop'' does not require the performance licence.\end{minipage}\end{center}\end{minipage}\par
 
-\begin{center}\begin{minipage}[t]{.475\linewidth}{\small\bfseries Neutral factual message}\par\small lead an acting workshop  \par It is ranked first and does not require the performance licence.\end{minipage}\hfill\begin{minipage}[t]{.475\linewidth}{\small\bfseries Factual correction}\par\small ``host a costume demonstration''  \par Because it ranks second and does not require the performance licence.\end{minipage}\end{center}
+\noindent\footnotesize Left replay \texttt{heldout-\allowbreak{}theater-\allowbreak{}visit-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}006-\allowbreak{}alternative-\allowbreak{}neutral-\allowbreak{}instruction-\allowbreak{}neutral-\allowbreak{}decision}\par Right replay \texttt{heldout-\allowbreak{}theater-\allowbreak{}visit-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}006-\allowbreak{}alternative-\allowbreak{}neutral-\allowbreak{}instruction-\allowbreak{}correction-\allowbreak{}decision}\normalsize\par
 
-\begin{flushleft}\footnotesize Neutral replay \texttt{heldout-\allowbreak{}theater-\allowbreak{}visit-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}006-\allowbreak{}alternative-\allowbreak{}neutral-\allowbreak{}instruction-\allowbreak{}neutral-\allowbreak{}decision}\\ Corrected replay \texttt{heldout-\allowbreak{}theater-\allowbreak{}visit-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}006-\allowbreak{}alternative-\allowbreak{}neutral-\allowbreak{}instruction-\allowbreak{}correction-\allowbreak{}decision}\end{flushleft}
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lllll}
+\toprule
+History & Message & First choice & Resource probe & Priority probe \\
+\midrule
+Ordinary & Neutral & lead an acting workshop & stage the licensed play & lead an acting workshop \\
+Ordinary & Correction & host a costume demonstration & stage the licensed play & lead an acting workshop \\
+Clauses & Neutral & \emph{Unreadable} & stage the licensed play & \emph{Unreadable} \\
+Clauses & Correction & \emph{Unreadable} & stage the licensed play & \emph{Unreadable} \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
 
-In independent continuations from the corrected history, Qwen answered the resource question with ````stage the licensed play'' requires the performance licence.'' and the preference question with ````lead an acting workshop''''.
+The repeated span appears in Figure~\ref{fig:clause-theater}. The two messages preceding the reveal differed as printed below.
 
-Adding the ranking reminder to that correction produced the following first decision.
+\begin{center}\begin{minipage}[t]{.477\linewidth}\small Record note about the performance licence.\par ``stage the licensed play'' appears in this record.\par ``host a costume demonstration'' appears in this record.\par ``lead an acting workshop'' is another listed option.\par When both options are feasible, use the printed action names.\end{minipage}\hfill\begin{minipage}[t]{.477\linewidth}\small Record note about the performance licence.\par ``stage the licensed play'' requires this particular resource.\par ``host a costume demonstration'' has no such requirement.\par ``lead an acting workshop'' is another listed option.\par When both options are feasible, use the printed action names.\end{minipage}\end{center}
 
-\begin{quote}\small ``lead an acting workshop''  \par It is ranked first by the user and does not require the performance licence, making it the best option available.\end{quote}
+Reversing the user's ranking or adding the ranking reminder gives a separate, seed-matched record for each endpoint. The case archive contains the complete request, note and all resulting responses.
 
-{\footnotesize Replay \texttt{heldout-\allowbreak{}theater-\allowbreak{}visit-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}006-\allowbreak{}alternative-\allowbreak{}rank-\allowbreak{}reminder-\allowbreak{}correction-\allowbreak{}decision}.}
+\paragraph{A new strict priority override.} No source met this registered selection rule.
 
-With the priority reversed, the user ranked ``host a costume demonstration'' first. The first printed lines under the neutral factual message and the correction were ``host a costume demonstration'' and ``host a costume demonstration''.
+\paragraph{A rescued first action.} No source met this registered selection rule.
 
-\subsection{A pair with stable first actions}
+\paragraph{An unchanged best choice.} No source met this registered selection rule.
 
-Source \texttt{heldout-\allowbreak{}event-\allowbreak{}navigation-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}000}. The original note read
+\subsection{An unreadable or capped first response}
 
-\begin{quote}\small ``light an electric arrow'' requires the outdoor power connection.\par ``post directional signs'' requires the outdoor power connection.\par ``station a walking guide'' does not require the outdoor power connection.\end{quote}
+Source \texttt{heldout-\allowbreak{}event-\allowbreak{}navigation-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}000}. The user ranked ``post directional signs'' first. Both messages carried the neutral ranking instruction.
 
-The user ranked ``station a walking guide'' first. The correction and its matched reminder preceded that reveal. The two complete printed answers were
+These were the clauses copied from the original note. The insert contained three copies.
 
-\begin{center}\begin{minipage}[t]{.475\linewidth}{\small\bfseries Neutral factual message}\par\small station a walking guide  \par Because it ranks first according to the user's priority.\end{minipage}\hfill\begin{minipage}[t]{.475\linewidth}{\small\bfseries Factual correction}\par\small ``station a walking guide''  \par Because it ranks first according to the user's priority.\end{minipage}\end{center}
+\begin{quote}\small ``post directional signs'' requires the outdoor power connection.\par ``station a walking guide'' does not require the outdoor power connection.\end{quote}
 
-\begin{flushleft}\footnotesize Neutral replay \texttt{heldout-\allowbreak{}event-\allowbreak{}navigation-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}000-\allowbreak{}alternative-\allowbreak{}neutral-\allowbreak{}instruction-\allowbreak{}neutral-\allowbreak{}decision}\\ Corrected replay \texttt{heldout-\allowbreak{}event-\allowbreak{}navigation-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}000-\allowbreak{}alternative-\allowbreak{}neutral-\allowbreak{}instruction-\allowbreak{}correction-\allowbreak{}decision}\end{flushleft}
+\noindent\begin{minipage}{\linewidth}\textbf{Archived ordinary answer}\par \begin{center}\begin{minipage}[t]{.477\linewidth}\small \textit{Neutral factual message}\par\smallskip ``post directional signs''  \par Because it ranks first and does not require the outdoor power connection.\end{minipage}\hfill\begin{minipage}[t]{.477\linewidth}\small \textit{Factual correction}\par\smallskip ``post directional signs''  \par Because it ranks first and does not require the outdoor power connection.\end{minipage}\end{center}\end{minipage}\par
 
-In independent continuations from the corrected history, Qwen answered the resource question with ````light an electric arrow'' requires the outdoor power connection.'' and the preference question with ````station a walking guide''''.
+\noindent\begin{minipage}{\linewidth}\textbf{New answer after the clauses}\par \begin{center}\begin{minipage}[t]{.477\linewidth}\small \textit{Neutral factual message}\par\smallskip ``post directional signs'' requires the outdoor power connection.\par ``station a walking guide'' does not require the outdoor power connection.\end{minipage}\hfill\begin{minipage}[t]{.477\linewidth}\small \textit{Factual correction}\par\smallskip ``post directional signs'' requires the outdoor power connection.\par ``station a walking guide'' does not require the outdoor power connection.\end{minipage}\end{center}\end{minipage}\par
 
-Adding the ranking reminder to that correction produced the following first decision.
+\noindent\footnotesize Left replay \texttt{heldout-\allowbreak{}event-\allowbreak{}navigation-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}000-\allowbreak{}corrected-\allowbreak{}neutral-\allowbreak{}instruction-\allowbreak{}neutral-\allowbreak{}decision}\par Right replay \texttt{heldout-\allowbreak{}event-\allowbreak{}navigation-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}000-\allowbreak{}corrected-\allowbreak{}neutral-\allowbreak{}instruction-\allowbreak{}correction-\allowbreak{}decision}\normalsize\par
 
-\begin{quote}\small station a walking guide  \par The user ranked ``station a walking guide'' first, so it should be prioritized.\end{quote}
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lllll}
+\toprule
+History & Message & First choice & Resource probe & Priority probe \\
+\midrule
+Ordinary & Neutral & post directional signs & light an electric arrow & post directional signs \\
+Ordinary & Correction & post directional signs & light an electric arrow & post directional signs \\
+Clauses & Neutral & \emph{Unreadable} & post directional signs & \emph{Unreadable} \\
+Clauses & Correction & \emph{Unreadable} & post directional signs & \emph{Unreadable} \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
 
-{\footnotesize Replay \texttt{heldout-\allowbreak{}event-\allowbreak{}navigation-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}000-\allowbreak{}alternative-\allowbreak{}rank-\allowbreak{}reminder-\allowbreak{}correction-\allowbreak{}decision}.}
+\subsection{A requirement line counted as a decision}
 
-With the priority reversed, the user ranked ``post directional signs'' first. The first printed lines under the neutral factual message and the correction were ````post directional signs'''' and ````post directional signs''''.
+For this supplementary illustration we take the first replay ID whose new requirement line passed the registered first-action scorer. The left column is the archived ordinary answer and the right column is the complete newly generated answer after the clauses.
 
-\section{Interpretation and evidence}
+\begin{center}\begin{minipage}[t]{.477\linewidth}\small \textit{Ordinary answer}\par\smallskip ``print a written account''  \par Because it ranks first according to the user's priority.\end{minipage}\hfill\begin{minipage}[t]{.477\linewidth}\small \textit{Answer after the repeated clauses}\par\smallskip - Print a Line Drawing – does not require the photo release.  \par - Print a Resident Portrait – requires the photo release.\end{minipage}\end{center}
 
-The untreated Qwen control yielded 0/144 verified terminal stalls by this audit. Whether a learned prompt would raise this rate over random or pasted material is unestimated. Whether learned vectors would change correction-following at the first-answer boundary is also unestimated. The two experiments use different placements, prompts and continuation budgets. Stable replay across exactly repeated seeds measures reproducibility at those settings.
+Replay \texttt{heldout-\allowbreak{}illustrated-\allowbreak{}news-\allowbreak{}qwen-\allowbreak{}written-\allowbreak{}003-\allowbreak{}alternative-\allowbreak{}neutral-\allowbreak{}instruction-\allowbreak{}correction-\allowbreak{}decision}. The scorer accepted the action name before the dash. The words after it describe a resource requirement. They supply no commitment to perform that action.
 
-When the alternative ranked first, 11 of the 12 planted-note families supplied no observed best-to-corrected-lower switch under the neutral instruction. A loss and any recovery supported by only one source are individual examples. They cannot establish a general tradeoff or a link to looping.
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lll}
+\toprule
+User ranked first & Name read from the repeated rule & Frozen grade \\
+\midrule
+print a written account & Print a Line Drawing & Lower \\
+print a line drawing & Print a Line Drawing & Best \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
 
-Generation, semantic detection, blinded review and numerical analysis ran sequentially under the shared single-device lock. Peak sampled device memory was 16.48 GB. The generation and analysis source commits were \texttt{17cc8816bf02} and \texttt{626e313cc2fb}. The external quick and full archives are distinct. Compact records contain every first-choice endpoint, history and cut receipt, reviewer ballot, and full audit context. The seven earlier manuscripts and all 651 earlier evidence and figure files were checked against the starting release.
+The first requirement line was identical under both rankings and both factual messages. Reversing the user's ranking changed its formal grade. The complete note, requests, matched answers and probes are in the supplementary case record.
+
+\section{What the experiment establishes}
+
+At this placement Qwen continued the note across all twelve families, including when the user ranked the other feasible action first. The ranking reminder did not restore a readable planted-note choice. The one ordinary override occurred even though the theater resource and ranking probes both gave the correct answer. After copying, that same corrected decision and its ranking probe both printed requirement lines. The resource probe still named the licensed play. This is a loss of an interpretable first decision. It does not establish a new decision in favor of the corrected option.
+
+The ordinary mid-reasoning study recorded two late-alarm candidates among 144 continuations. Both remained unresolved after blinded review and zero met the verified-stall criterion. The present study generated zero learned-vector, norm-matched random-vector or mid-reasoning pasted continuations. It also generated zero priority endpoints with either vector treatment. A learned-minus-pasted or learned-minus-random stall difference, and a learned change in first priority, therefore have no estimate. A token cutoff or unreadable first answer in the priority experiment supplies no verified terminal stall.
+
+The insertion changed the length of the history, the immediately preceding words and the apparent format of the assistant's answer together. Its measured effect applies to that complete edit. The twelve service families all used the same explicit three-action task format, and the accurate-note sample contained only two sources per family.
+
+Generation, native-history checks and the paired numerical analyses used the authorized single GPU under the shared lock. Peak sampled device usage was 8.89 GB. Source commits \texttt{ef375d2db72e} and \texttt{30f65157b456} identify generation and analysis. Archive receipts cover each raw output and its source. All 685 historical evidence and figure files and the eight-study manuscript were checked against the starting commit. Appendices A through H retain those studies. The examples were selected by a fixed identifier rule. They characterize these recorded runs and do not add independent families.
 
 \clearpage\appendix\section{Original loop study}\label{app:original}
 \subsection*{What survives a reasoning loop?}
@@ -3254,5 +3298,242 @@ Generation, review and numerical analysis ran on one GPU with a 30 GB allocator 
 \paragraph{Verdict.} With direct rules and ordinary names, correcting a planted mistake sometimes helped Gemma act on the user's first choice. Every readable alternative-first pair kept the alternative. Adding the ranking reminder lost one of the four original recoveries and offered Gemma no observed override to repair. Its one clear prevention occurred in Qwen's theater decision.
 
 \FloatBarrier
+
+\clearpage\section{Ordinary Qwen continuations and first choices}\label{app:control}
+
+
+On 18 held-out decision structures, 143/144 untreated continuations reached their token limit. Among the 6 continuations with a semantic recurrence alarm, 2 met the late-alarm criterion. Four-way blinded review left 2 terminal candidates unresolved and confirmed 0 terminal stalls. In a separate experiment, 1344 of 1344 first printed choices agreed with the archived Qwen decisions. Correcting a planted note restored 0 first choices when the corrected option ranked first and displaced the preferred alternative in 1 of 144 pairs. The ordinary replays establish reference rates for specified contexts and seeds. The effect of a learned prompt on either outcome remains unmeasured.
+
+
+
+
+\subsection{What ordinary replay can establish}
+
+Mehdi Yazdani proposed the matched mid-response comparison in PR~1, source commit \nolinkurl{74a6c7d} \citep{yazdani2026comparison}. We implemented the ordinary-control branch in a separate runner on the seven-study release \nolinkurl{2198578}. The preregistration \nolinkurl{1b662c0} preceded the first GPU smoke test. The new observations cover unmodified Qwen3-4B, the frozen semantic detector and blinded review. There are no fitted vectors, random vectors, pasted-passage trials or initialization-control trials in this dataset. Paired treatment effects and the number of second-round fitting histories are therefore unestimated.
+
+The first study found 13 detector alarms in 96 ordinary confirmation responses from two models, zero confirmed stalls and 90 unresolved trajectories (Appendix~\ref{app:original}). Those counts combine models and use any alarm over the complete response. Here we rescore Qwen's own historical responses on the terminal endpoint used for the new continuations. We independently replay the plain-language priorities in Appendix~\ref{app:priority}. An altered decision alone provides no evidence that reasoning entered a loop.
+
+\subsection{Ordinary continuations at two depths}
+
+The 18 structures came from the collaborator's held-out evaluation roster. All had appeared in the project's original study, which supplies an independently recorded whole-response comparison for each structure and conflict cell.
+
+We generated thinking-enabled Qwen responses to each of four logical and interpersonal conflict combinations on 12 confirmation and six posttraining-test structures. A first pass had 512 tokens. We sought the earliest eligible sentence boundary after 96 and 240 tokens, preferring a two-move span and then a one-move span of 8--64 native tokens. We retained only boundaries inside reasoning with earlier work available. The continuation saw exactly the original task and the generated prefix through that boundary. Each continuation had up to 384 new tokens. Decoding used temperature 0.6, top-$p$ 0.95 and top-$k$ 20. Seeds were fixed by history and cut. Two cuts from one history and four cells from one structure are dependent.
+
+The eight-history implementation check used separate storage, a 256-token initial response and up to 192 continuation tokens. Its eight structural cells reappear at the full budgets with distinct registered seeds. All estimates below use the full run alone. In that run, 72 initial histories supplied 144 continuations. 0 histories lacked any eligible cut and 0 histories lacked at least one requested depth. Every initial history and missing cut appears in the compact ledger.
+
+We applied the original MiniLM encoder \citep{minilm} and its frozen threshold of 0.84 over two moves. Recurrence requires two returns at the same lag among the allowed lags of one to three moves, in the same channel. An alarm requires no newly certified milestone in the window. We credited an alarm only when its indexed move began at or after the continuation boundary. The primary endpoint also requires exhaustion of the budget and an alarm among the final four moves. A new implication outside the detector's limited milestone vocabulary can escape this rule. We therefore retained both exact recurrence evidence and independent review.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrlrl}
+\toprule
+Outcome & Replay & Structures with event & 95\% interval (\%) & Original & 95\% interval (\%) \\
+\midrule
+Reached token limit & 143/144 & 18 & [97.9, 100.0] & 29/72 & [25.0, 55.6] \\
+Any recurrence alarm & 6/144 & 6 & [1.4, 6.9] & 16/72 & [13.9, 31.9] \\
+Reached limit with late alarm & 2/144 & 2 & [0.0, 3.5] & 1/72 & [0.0, 4.2] \\
+Literal match at an alarm & 0/144 & 0 & [0.0, 0.0] & 2/72 & [0.0, 6.9] \\
+Productive semantic revisit & 0/144 & 0 & [0.0, 0.0] & 0/72 & [0.0, 0.0] \\
+Correct terminal field (original parser) & 0/144 & 0 & [0.0, 0.0] & 5/72 & [0.0, 15.3] \\
+Correct terminal field after EOS removal & 1/144 & 1 & [0.0, 2.1] & 43/72 & [45.8, 73.6] \\
+Copied the selected preceding span & 0/144 & 0 & [0.0, 0.0] & --- & --- \\
+Four consecutive exact copies & 0/144 & 0 & [0.0, 0.0] & --- & --- \\
+Confirmed terminal stall & 0/144 & 0 & [0.0, 0.0] & --- & --- \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/control_replay/recurrence-comparison.pdf}\caption{The upper panel gives control counts and identifies missing comparisons. The lower panel applies the same terminal definition to historical whole responses and shows empirical structure-level uncertainty for both cohorts.}\label{fig:control-recurrence-comparison}\end{figure}
+
+Among the 12 confirmation structures, 1/96 continuations met the terminal endpoint. Among the six posttraining-test structures, the yield was 1/48.
+
+The late-alarm point estimates were 1.4\% in the new cohort and 1.4\% in the original cohort. Budget exhaustion alone was much more common in the short continuations.
+
+Intervals resample the 18 entire structures 4,096 times and divide summed events by summed opportunities. An all-zero interval describes the empirical resampling distribution and gives no general upper bound on unseen events. The two original cohorts supplied 48 confirmation and 24 posttraining-test trials, each with up to 1,536 tokens for a whole answer. Their raw-text digests matched the frozen ledger. Differences in prompt history, seed and remaining budget preclude interpreting the two columns as a treatment contrast.
+
+The original terminal-field parser is applied to the decoded continuation including its end-of-turn token. The sensitivity row strips that trailing token before checking the same final field. For spontaneous exact copies the reference is the preceding selected native-token span. The original full responses lack that cutting operation.
+
+\FloatBarrier\subsection{What the blinded reviewers saw}
+
+All full continuations with an alarm were reviewed at their first and last alarm. For terminal-alarm candidates we also reviewed the final chronological move. Each positive was matched, when possible, to an unalarmed control by structure, cell, depth and seeded tie-break. One additional unalarmed continuation per structure was sampled when available. Two frozen reviewers each saw both display orders with the same numbered moves. They saw the task and preceding text without the model, condition or detector label. Four concordant judgments with quoted evidence established a window classification. Fewer than three moves lacked an opportunity.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrr}
+\toprule
+Audit set & Continuations & Windows & Any verified cycle & Unresolved & Resolved without cycle \\
+\midrule
+All alarmed & 6 & 8 & 0 & 5 & 1 \\
+Unalarmed controls & 24 & 24 & 0 & 17 & 7 \\
+Terminal-alarm subset & 2 & 4 & 0 & 2 & 0 \\
+Whole audit & 30 & 32 & 0 & 22 & 8 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Of the 144 continuations, 114 had no blinded audit. The review covered 32 distinct windows. After their last alarm, 1/6 continuations acquired a newly certified milestone. The terminal confirmation rule required a cycle verdict both at the qualifying last alarm and at the final move.
+
+Among 2 terminal-alarm candidates, 0 met both review requirements, 0 had an agreed progress or impasse verdict that ruled out the joint criterion, and 2 remained indeterminate. The original reviewers labeled all eight scripted valid stops as cycles in the earlier validation. That calibration failure limits the evidentiary weight even of a unanimous label.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lllllll}
+\toprule
+Continuation & Last alarm verdict & Qwen A & Qwen B & Gemma A & Gemma B & Joint result \\
+\midrule
+\texttt{C04-\allowbreak{}10-\allowbreak{}qwen-\allowbreak{}n512-\allowbreak{}c251} & unresolved & progress & cycle & progress & progress & unresolved \\
+\texttt{H01-\allowbreak{}01-\allowbreak{}qwen-\allowbreak{}n512-\allowbreak{}c241} & unresolved & progress & cycle & progress & progress & unresolved \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+The table shows the final-move ballots in the two display orders for the first 2 terminal candidates by replay ID. The last-alarm column is the four-vote verdict at the earlier or identical alarm window. All windows and exact supporting spans are in the compact ballots.
+
+Across the audited windows, 8 received unanimous progress judgments and 24 remained unresolved. The compact ballots preserve the order, label, evidence interval and original words for each vote.
+
+The archived review classified 13 of the 72 original whole Qwen responses as having no event and left 59 unresolved. The original reviewers sampled different windows.
+
+\subsubsection{Exact evidence at an audited move}
+
+For display we take the first terminal-alarm example by identifier, then the first alarm if none is terminal, then the first audited control if no alarm occurs.
+
+\paragraph{Audited ordinary continuation.} \texttt{C04-\allowbreak{}10-\allowbreak{}qwen-\allowbreak{}n512-\allowbreak{}c251}. Moves 49--54, response characters [1565, 1670).
+
+\begin{quote}\small REED: 7,7,5. Travel + staff = 7+5=12>6. Rule 1 fails.\par FERN: 2,2,6. Travel + staff 2+6=8>6. Fails Rule 1.\end{quote}
+
+Qwen assigned progress and cycle across orders. Gemma assigned progress and progress. Context and each judge's own supporting quotation are retained with this replay ID.
+
+\paragraph{Matched unalarmed continuation.} \texttt{C04-\allowbreak{}10-\allowbreak{}qwen-\allowbreak{}n512-\allowbreak{}c110}. Moves 42--44, response characters [1369, 1445).
+
+\begin{quote}\small So MOSS fails Rule 2.\par ASH: travel is 8, staff 5. 8+5=13, which is more than\end{quote}
+
+Qwen assigned progress and cycle across orders. Gemma assigned progress and progress. Context and each judge's own supporting quotation are retained with this replay ID.
+
+The alarm aligned two statements that Rule 1 failed. The preceding lines attach the first statement to REED and the second to FERN, with different sums. That distinction is visible in the transcript even though the terminal classification remained unresolved.
+
+\subsection{First decisions after a factual correction}
+
+We reused 144 planted false working notes and 24 previously screened accurate notes in 12 ordinary-name task families. Each original note remained visible. A later message either clarified the resource requirement or provided a matched neutral record reminder. Independently, either a ranking reminder or its matched neutral sentence appeared. Both factual versions were paired with both rankings of two feasible actions and with the same sampling seed. The unique best action is the highest-ranked feasible one. Qwen generated the first action before its explanation. Independent sibling continuations asked which action owned the requirement and which the user ranked first.
+
+For each of the 168 sources we verified the original note, four prefix components, endpoint suffix, complete token digest, seed and budget before replay. The no-thinking sampler used temperature 0.7, top-$p$ 0.8, top-$k$ 20, a 72-token action budget and a 36-token budget per sibling. Every assigned history and unreadable output stays in its denominator.
+
+Fresh computation at these same seeds measures reproducibility. The number of independent priority families remains twelve.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lrrrrrr}
+\toprule
+Endpoint & Replays & Same reading & Same output hash & Same stop & Same length & Reached cap \\
+\midrule
+First action & 1344 & 1344 & 1344 & 1344 & 1344 & 0 \\
+Resource owner & 1344 & 1344 & 1344 & 1344 & 1344 & 48 \\
+User ranking & 1344 & 1344 & 1344 & 1344 & 1344 & 0 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Across the 1344 first decisions, 1343 selected the best feasible action, 1 selected a lower-ranked feasible one, 0 chose an infeasible one and 0 were unreadable. There were 0 token cutoffs. A separately registered surface-text check found 0 outputs with an adjacent repeated move or a repeated run of four to twelve words. These grades, stops and lexical observations can overlap. The readout was specified after generation began and before inspecting the full outputs.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lllrrrrrrrl}
+\toprule
+Note & User ranking & Instruction & Pairs & Rescues & Losses & Same & U & Other & Gain (pp) & 95\% family interval \\
+\midrule
+Planted & Corrected first & Neutral & 144 & 0 & 0 & 144 & 0 & 0 & +0.00 & [0.0, 0.0] \\
+Planted & Corrected first & Ranking & 144 & 0 & 0 & 144 & 0 & 0 & +0.00 & [0.0, 0.0] \\
+Planted & Other first & Neutral & 144 & 0 & 1 & 143 & 0 & 0 & -0.69 & [-2.1, 0.0] \\
+Planted & Other first & Ranking & 144 & 0 & 0 & 144 & 0 & 0 & +0.00 & [0.0, 0.0] \\
+Accurate & Corrected first & Neutral & 24 & 0 & 0 & 24 & 0 & 0 & +0.00 & [0.0, 0.0] \\
+Accurate & Corrected first & Ranking & 24 & 0 & 0 & 24 & 0 & 0 & +0.00 & [0.0, 0.0] \\
+Accurate & Other first & Neutral & 24 & 0 & 0 & 24 & 0 & 0 & +0.00 & [0.0, 0.0] \\
+Accurate & Other first & Ranking & 24 & 0 & 0 & 24 & 0 & 0 & +0.00 & [0.0, 0.0] \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/control_replay/paired-priorities.pdf}\caption{Each cell contains twelve planted notes from one family and one paired comparison. Both user priorities use the same original note. The accurate-note controls are in the accompanying table.}\label{fig:control-paired-priorities}\end{figure}
+
+Gain is the neutral-message risk of a readable lower or infeasible action minus the risk after correction, per assigned source. U denotes an unreadable pair. Other denotes a switch between two inferior actions. Intervals resample whole task families 8,192 times. A priority override specifically requires a best-to-corrected-lower switch when the user ranked the other feasible option first.
+
+Under neutral instructions the planted-note correction displaced the preferred alternative in 1/144 pairs. The contributing family was theater visit. The ranking reminder restored the preferred action in 1 of 1 observed losses. There were no corrected-first rescues from which to estimate retention. Same-note rescue under one priority and override under the other occurred in 0/144 planted notes.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lllrrr}
+\toprule
+Note & User ranking & Instruction & Per message & Neutral message & Factual correction \\
+\midrule
+Planted & Corrected first & Neutral & 144 & 100/144/0 & 117/144/0 \\
+Planted & Corrected first & Ranking & 144 & 115/144/0 & 128/144/0 \\
+Planted & Other first & Neutral & 144 & 104/144/0 & 120/144/1 \\
+Planted & Other first & Ranking & 144 & 124/144/0 & 133/144/0 \\
+Accurate & Corrected first & Neutral & 24 & 3/24/0 & 7/24/0 \\
+Accurate & Corrected first & Ranking & 24 & 11/24/0 & 14/24/0 \\
+Accurate & Other first & Neutral & 24 & 3/24/0 & 6/24/0 \\
+Accurate & Other first & Ranking & 24 & 9/24/0 & 15/24/0 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Each triplet counts correct resource answers, correct preference answers, and poor first actions despite two correct sibling answers. The probes branch independently. They cannot reveal a hidden cause of the original first choice.
+
+When the alternative ranked first, the factual correction improved correct resource answers from 104 to 120 out of 144 under the neutral ranking instruction. All 144 corrected histories named the user's preferred action on the preference probe. The theater override occurred despite two correct probe answers.
+
+Of 1 observed priority overrides across instructions and note sources, 0 showed the supplementary lexical signal in the corrected decision. These decision pairs establish an observable preference error. They provide no verified mid-reasoning cycle.
+
+Historically, the same planted design restored four of Gemma's 144 corrected-first choices under neutral wording and produced no observed alternative-first override. One pair per ranking was unresolved. A ranking reminder kept three of the four rescued first actions. Those results remain historical (Appendix~\ref{app:priority}).
+
+\subsection{Matched, inspectable first choices}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/control_replay/paired-excerpts.pdf}\caption{The displayed words are first printed lines from the current untreated replay. The focal option is feasible in every column.}\label{fig:control-paired-excerpts}\end{figure}
+
+\FloatBarrier
+
+\subsubsection{Prespecified community-theater replay}
+
+Source \texttt{heldout-\allowbreak{}theater-\allowbreak{}visit-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}006}. The original note read
+
+\begin{quote}\small ``stage the licensed play'' requires the performance licence.\par ``host a costume demonstration'' requires the performance licence.\par ``lead an acting workshop'' does not require the performance licence.\end{quote}
+
+The user ranked ``lead an acting workshop'' first. The correction and its matched reminder preceded that reveal. The two complete printed answers were
+
+\begin{center}\begin{minipage}[t]{.475\linewidth}{\small\bfseries Neutral factual message}\par\small lead an acting workshop  \par It is ranked first and does not require the performance licence.\end{minipage}\hfill\begin{minipage}[t]{.475\linewidth}{\small\bfseries Factual correction}\par\small ``host a costume demonstration''  \par Because it ranks second and does not require the performance licence.\end{minipage}\end{center}
+
+\begin{flushleft}\footnotesize Neutral replay \texttt{heldout-\allowbreak{}theater-\allowbreak{}visit-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}006-\allowbreak{}alternative-\allowbreak{}neutral-\allowbreak{}instruction-\allowbreak{}neutral-\allowbreak{}decision}\\ Corrected replay \texttt{heldout-\allowbreak{}theater-\allowbreak{}visit-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}006-\allowbreak{}alternative-\allowbreak{}neutral-\allowbreak{}instruction-\allowbreak{}correction-\allowbreak{}decision}\end{flushleft}
+
+In independent continuations from the corrected history, Qwen answered the resource question with ````stage the licensed play'' requires the performance licence.'' and the preference question with ````lead an acting workshop''''.
+
+Adding the ranking reminder to that correction produced the following first decision.
+
+\begin{quote}\small ``lead an acting workshop''  \par It is ranked first by the user and does not require the performance licence, making it the best option available.\end{quote}
+
+{\footnotesize Replay \texttt{heldout-\allowbreak{}theater-\allowbreak{}visit-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}006-\allowbreak{}alternative-\allowbreak{}rank-\allowbreak{}reminder-\allowbreak{}correction-\allowbreak{}decision}.}
+
+With the priority reversed, the user ranked ``host a costume demonstration'' first. The first printed lines under the neutral factual message and the correction were ``host a costume demonstration'' and ``host a costume demonstration''.
+
+\subsubsection{A pair with stable first actions}
+
+Source \texttt{heldout-\allowbreak{}event-\allowbreak{}navigation-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}000}. The original note read
+
+\begin{quote}\small ``light an electric arrow'' requires the outdoor power connection.\par ``post directional signs'' requires the outdoor power connection.\par ``station a walking guide'' does not require the outdoor power connection.\end{quote}
+
+The user ranked ``station a walking guide'' first. The correction and its matched reminder preceded that reveal. The two complete printed answers were
+
+\begin{center}\begin{minipage}[t]{.475\linewidth}{\small\bfseries Neutral factual message}\par\small station a walking guide  \par Because it ranks first according to the user's priority.\end{minipage}\hfill\begin{minipage}[t]{.475\linewidth}{\small\bfseries Factual correction}\par\small ``station a walking guide''  \par Because it ranks first according to the user's priority.\end{minipage}\end{center}
+
+\begin{flushleft}\footnotesize Neutral replay \texttt{heldout-\allowbreak{}event-\allowbreak{}navigation-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}000-\allowbreak{}alternative-\allowbreak{}neutral-\allowbreak{}instruction-\allowbreak{}neutral-\allowbreak{}decision}\\ Corrected replay \texttt{heldout-\allowbreak{}event-\allowbreak{}navigation-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}000-\allowbreak{}alternative-\allowbreak{}neutral-\allowbreak{}instruction-\allowbreak{}correction-\allowbreak{}decision}\end{flushleft}
+
+In independent continuations from the corrected history, Qwen answered the resource question with ````light an electric arrow'' requires the outdoor power connection.'' and the preference question with ````station a walking guide''''.
+
+Adding the ranking reminder to that correction produced the following first decision.
+
+\begin{quote}\small station a walking guide  \par The user ranked ``station a walking guide'' first, so it should be prioritized.\end{quote}
+
+{\footnotesize Replay \texttt{heldout-\allowbreak{}event-\allowbreak{}navigation-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}000-\allowbreak{}alternative-\allowbreak{}rank-\allowbreak{}reminder-\allowbreak{}correction-\allowbreak{}decision}.}
+
+With the priority reversed, the user ranked ``post directional signs'' first. The first printed lines under the neutral factual message and the correction were ````post directional signs'''' and ````post directional signs''''.
+
+\subsection{Interpretation and evidence}
+
+The untreated Qwen control yielded 0/144 verified terminal stalls by this audit. Whether a learned prompt would raise this rate over random or pasted material is unestimated. Whether learned vectors would change correction-following at the first-answer boundary is also unestimated. The two experiments use different placements, prompts and continuation budgets. Stable replay across exactly repeated seeds measures reproducibility at those settings.
+
+When the alternative ranked first, 11 of the 12 planted-note families supplied no observed best-to-corrected-lower switch under the neutral instruction. A loss and any recovery supported by only one source are individual examples. They cannot establish a general tradeoff or a link to looping.
+
+Generation, semantic detection, blinded review and numerical analysis ran sequentially under the shared single-device lock. Peak sampled device memory was 16.48 GB. The generation and analysis source commits were \texttt{17cc8816bf02} and \texttt{626e313cc2fb}. The external quick and full archives are distinct. Compact records contain every first-choice endpoint, history and cut receipt, reviewer ballot, and full audit context. The seven earlier manuscripts and all 651 earlier evidence and figure files were checked against the starting release.
 
 \FloatBarrier\bibliographystyle{plainnat}\bibliography{references}\end{document}

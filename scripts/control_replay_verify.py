@@ -23,9 +23,9 @@ def require(value,context):
 def source_files(archive):
     with tarfile.open(fileobj=io.BytesIO(archive),mode="r:*") as t:
         return {m.name:sha(t.extractfile(m).read()) for m in t if m.isfile()}
-def archive_index(folder):
+def archive_index(folder, profiles=("quick","full")):
     result={}
-    for profile in ("quick","full"):
+    for profile in profiles:
         root=folder/profile;result[profile]={}
         for keyfile in sorted(root.glob("*/*.json.sha256")):
             raw=keyfile.with_suffix(".gz");data=raw.read_bytes()

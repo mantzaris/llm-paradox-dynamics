@@ -32,6 +32,16 @@ def main():
     required.update("figures/"+n+".pdf" for n in ("incidence-atlas","trace-anatomy","exit-routes","passage-value","fact-swap","idea-origins","training-transfer","review-calibration","pilot-monitor"))
     priority="results/priority/analysis-heldout.json.gz" in tracked
     control="results/control_replay/summary.json" in tracked
+    clauses="results/priority_clause/summary.json" in tracked
+    if clauses:
+        required.update("results/priority_clause/"+n for n in ("summary.json","registration.json","preservation.json","spans.json.gz",
+                "parity.json","endpoints.json.gz","native-additions.json.gz","assigned.json.gz","cases.json.gz","estimates.json.gz",
+                "archive-index.json.gz","figure-lineage.json","checkpoint-1008.json","checkpoint-2016.json","checkpoint-3024.json"))
+        required.update(json.loads((ROOT/"results/priority_clause/figure-lineage.json").read_bytes()))
+        required.update(("configs/priority_clause/protocol.md","scripts/priority_clause_run.py","scripts/priority_clause_verify.py"))
+        required.update(("configs/priority_clause/reading-audit.md","results/priority_clause/reading-summary.json",
+                         "results/priority_clause/reading-lines.json.gz","results/priority_clause/reading-case.json.gz",
+                         "scripts/priority_clause_reading_case.py"))
     if control:
         required.update("results/control_replay/"+n for n in ("summary.json","preservation.json","figure-lineage.json","full-histories.json.gz","full-scores.json.gz","quick-histories.json.gz","quick-scores.json.gz","historical-scores.json.gz","review-assignment.json","review-contexts.json.gz","review-qwen.json.gz","review-gemma.json.gz","adjudication.json.gz","recurrence-outcomes.json.gz","priority-assigned.json.gz","priority-cases.json.gz","priority-analysis.json.gz","priority-endpoints.json.gz","archive-index.json.gz"))
         required.update(json.loads((ROOT/"results/control_replay/figure-lineage.json").read_bytes()))
@@ -134,6 +144,7 @@ def main():
         if rescue:paths.append("results/rescue/figure-lineage.json")
         if priority:paths.append("results/priority/figure-lineage.json")
         if control:paths.append("results/control_replay/figure-lineage.json")
+        if clauses:paths.extend(["results/priority_clause/figure-lineage.json","results/priority_clause/reading-case.json.gz"])
         if first_decisions:paths.append("results/first_decision/figure-lineage.json")
         if "results/first_decision/phase-summary.json" in tracked:paths.append("results/first_decision/phase-summary.json")
         shipped={k:(project/k).read_bytes() for k in paths}
