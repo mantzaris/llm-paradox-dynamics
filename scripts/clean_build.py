@@ -31,6 +31,11 @@ def main():
               "results/metrics/representation.json","results/metrics/cost-and-coverage.json"}
     required.update("figures/"+n+".pdf" for n in ("incidence-atlas","trace-anatomy","exit-routes","passage-value","fact-swap","idea-origins","training-transfer","review-calibration","pilot-monitor"))
     priority="results/priority/analysis-heldout.json.gz" in tracked
+    control="results/control_replay/summary.json" in tracked
+    if control:
+        required.update("results/control_replay/"+n for n in ("summary.json","preservation.json","figure-lineage.json","full-histories.json.gz","full-scores.json.gz","quick-histories.json.gz","quick-scores.json.gz","historical-scores.json.gz","review-assignment.json","review-contexts.json.gz","review-qwen.json.gz","review-gemma.json.gz","adjudication.json.gz","recurrence-outcomes.json.gz","priority-assigned.json.gz","priority-cases.json.gz","priority-analysis.json.gz","priority-endpoints.json.gz","archive-index.json.gz"))
+        required.update(json.loads((ROOT/"results/control_replay/figure-lineage.json").read_bytes()))
+        required.add("configs/control_replay/protocol.md")
     if priority:
         required.update(("scripts/priority_probe_table.py","results/priority/probe-patterns-heldout.json.gz"))
         required.update("results/priority/"+n for n in ("registration.json","gate.json","source-roster.json.gz","task-bank.json.gz","preservation.json","qualification-heldout.json.gz","eligibility-roster.json","eligibility-gate.json","assigned-heldout.json.gz","scores-heldout.json.gz","analysis-heldout.json.gz","cases-heldout.json.gz","archive-index.json.gz","figure-lineage.json"))
@@ -126,6 +131,7 @@ def main():
         if prerequisites:paths.append("results/prerequisites/figure-lineage.json")
         if rescue:paths.append("results/rescue/figure-lineage.json")
         if priority:paths.append("results/priority/figure-lineage.json")
+        if control:paths.append("results/control_replay/figure-lineage.json")
         if first_decisions:paths.append("results/first_decision/figure-lineage.json")
         if "results/first_decision/phase-summary.json" in tracked:paths.append("results/first_decision/phase-summary.json")
         shipped={k:(project/k).read_bytes() for k in paths}
