@@ -1,8 +1,14 @@
-# Repeating a working note before Qwen decides
+# When does a learned cue improve Qwen's first decision?
+
+Across 24 fresh task families, Qwen3-4B chose the user's first preference when feasible in 98.8% of requests with the learned cue and 92.4% with the plain instruction. When a single resource change blocked that preference, Qwen chose it anyway in 40.1% of requests with the learned cue and 24.3% with the plain instruction. The rate of choosing the best remaining option fell from 60.2% to 57.4%, with a 95% family-bootstrap interval of −10.2 to +4.4 percentage points for the difference. The same 96 vignettes supplied all three paired seed draws. [Paper and appendices](report.pdf) · [Results for all four cues](figures/recovery_confirmation/first-actions.pdf) · [Gains and losses by family](figures/recovery_confirmation/family-gains-and-losses.pdf)
+
+All 18,432 confirmation decisions used the pilot's frozen checkpoint, tokenizer and cues. The registration specifies the one-word resource changes, two note forms, factual and neutral messages, independent best-action check, scorer and example selection. Appendix J reproduces the 768-decision pilot. [Registration](configs/recovery_confirmation/protocol.md) · [Scores and uncertainty](results/recovery_confirmation/) · [Complete matched transcripts](results/recovery_confirmation/selected-transcripts.json.gz) · [Offline rebuild and GPU reproduction](configs/recovery_confirmation/reproduction.md) · [Original pilot](pilots/decision_recovery/report.pdf)
+
+## Repeating a working note before Qwen decides
 
 Qwen received the last two requirement clauses from its original note three times before printing a first action. The paired comparison uses the archived ordinary answers at the same native token histories, sampling seeds, resource facts and user rankings. There are 144 planted notes and 24 accurate notes across twelve families. Each condition includes the first choice and two independent probes. [Registered protocol](configs/priority_clause/protocol.md) · [Frozen excerpts](results/priority_clause/spans.json.gz) · [Reading audit](configs/priority_clause/reading-audit.md)
 
-The report leads with this first-answer placement. Appendix H contains the ordinary reasoning and priority replay. Appendices A through G preserve the preceding studies. [Full paper and appendices](report.pdf)
+Appendix I contains this first-answer placement study. Appendix H contains the ordinary reasoning and priority replay. Appendices A through G preserve the preceding studies. [Full paper and appendices](report.pdf)
 
 All **1,344** treated first decision lines restated a known requirement, and none reached the token limit. The frozen scorer marked all 1,152 planted-note decisions and 168 of 192 accurate-note decisions unreadable. It accepted the option name on 24 other requirement lines, grading 12 best and 12 lower. Ordinary Qwen printed the preferred action 1,343 times. Its one corrected, lower-ranked choice in the theater task disappeared into an unreadable pair after copying. This leaves the ranking reminder with no observable planted-note rescue to retain or override to prevent. The learned-vector effects on stalls and priority following remain unestimated. [Paired choices](figures/priority_clause/paired-choices.pdf) · [First lines in the theater case](figures/priority_clause/theater.pdf)
 

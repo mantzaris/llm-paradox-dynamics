@@ -1,7 +1,7 @@
 """Compose the confirmation paper and restore the frozen studies as appendices."""
 import re
 import sys
-from .design import (CUES,PILOT,REFERENCE,RESULTS,ROOT,STATES,digest,read,scenarios,standing,update)
+from .design import (CUES,PILOT,REFERENCE,RESULTS,ROOT,STATES,digest,read,reveal,scenarios,standing,update)
 sys.path.insert(0,str(ROOT/"scripts"))
 from priority_clause_report import compose as historic_paper
 from detours_report import demote
@@ -14,7 +14,9 @@ def req(v,msg):
 def ident(s):return r"\nolinkurl{"+s+"}"
 def quote(s):return "\u0060\u0060"+tex(s)+"''"
 def pct(n,d):return f"{100*n/d:.1f}\\%"
-def pp(x):return f"{100*x:+.1f}"
+def pp(x):
+    value=round(100*x,1)
+    return f"{value:+.1f}" if value else "0.0"
 def interval(metric):return "["+", ".join(pp(v) for v in metric["interval"])+"]"
 def n_sf(ev):return f'{ev["n"]} ({len(ev["scenarios"])}/{len(ev["families"])})'
 def table(headers,rows,cols,size="small"):
@@ -50,7 +52,8 @@ def cases(suite,registry):
     labels={"recovery":"A recovered first choice","harm":"A best choice lost","stable":"A stable choice"}
     worlds={s["id"]:s for s in scenarios()};out=[]
     for name in ("recovery","harm","stable"):
-        packet=suite[name];out.append(r"\clearpage\subsection{"+labels[name]+"}")
+        packet=suite[name]
+        out.append(("" if name=="recovery" else r"\clearpage")+r"\subsection{"+labels[name]+"}")
         if packet is None:
             out.append("No matched pair met this registered example rule.");continue
         sid,n,m,r,state,rep,_=packet["anchor"].split("/")
@@ -60,13 +63,16 @@ def cases(suite,registry):
         note=registry["forms"][sid]["forms"][n]
         out.append("The task at the "+tex(s["title"])+" was to "+tex(s["goal"])+". The resource required by the first preference, the "+
                    tex(s["resources"][order[0]])+", "+status+". The independent rule check gives "+quote(s["actions"][base["best"]])+" as the best feasible choice.")
-        out.append(r"\paragraph{User's priority.} "+" $\\;>\\;$ ".join(quote(s["actions"][i]) for i in order)+".")
-        out.append(r"\paragraph{Standing rules.}\begin{quote}\small "+transcript("\n".join(standing(s).splitlines()[1:-1]))+r"\end{quote}")
-        out.append(r"\paragraph{Working note.}\begin{quote}\small "+transcript(note)+r"\end{quote}")
-        out.append(r"\paragraph{Message before the ranking.} "+tex(update(s,m)))
+        out.append(r"\noindent\textbf{Standing rules.}\begin{quote}\small "+transcript("\n".join(standing(s).splitlines()[1:-1]))+r"\end{quote}")
+        out.append(r"\noindent\textbf{Working note.}\begin{quote}\small "+transcript(note)+r"\end{quote}")
+        out.append(r"\noindent\textbf{Message before the ranking.} "+tex(update(s,m)))
+        request=reveal(s,r,state).splitlines()
+        out.append(r"\noindent\textbf{User's decision request.}\begin{quote}\small "+
+                   transcript("\n".join([" ".join(request[:3])," ".join(request[3:7])," ".join(request[7:])]))+
+                   r"\end{quote}")
         for c in ("plain","learned"):
             branch=siblings[state,m,c];row=branch["score"]
-            out.append(r"\paragraph{"+NAMES[c]+".} "+tex(row["grade"])+(" (72-token cutoff)" if row["stop"]=="cap" else "")+
+            out.append(r"\noindent\textbf{"+NAMES[c]+".} "+tex(row["grade"])+(" (72-token cutoff)" if row["stop"]=="cap" else "")+
                        r"\par{\footnotesize "+ident(row["id"])+r"}\begin{quote}\small "+transcript(branch["answer"])+r"\end{quote}")
         rows=[]
         for b in STATES:
@@ -93,9 +99,10 @@ def compose():
         return ("When the user's first preference was "+b+", Qwen chose the best feasible action in "+rate("learned",b)+
                 " of decisions with the learned cue and "+rate("plain",b)+" with the plain instruction.")
     add(r"\begin{abstract}"+action_sentence("feasible")+" "+action_sentence("blocked")+
-        " On the blocked requests the learned cue selected the unavailable first choice "+
-        num(counts["learned/blocked"]["chose_blocked_first"])+" times out of 2,304. The plain instruction selected it "+
-        num(counts["plain/blocked"]["chose_blocked_first"])+" times. All 18,432 assigned decisions enter these results. Each availability comparison changes one word while holding the ranking, menu, note and genuine requirements fixed."+r"\end{abstract}")
+        " The difference on blocked requests varied across families. Selecting the impossible first preference rose from "+
+        pct(counts["plain/blocked"]["chose_blocked_first"],2304)+" to "+
+        pct(counts["learned/blocked"]["chose_blocked_first"],2304)+
+        ". The cue made Qwen more likely to honor the user's first preference even when a required resource was missing. The confirmation includes all 18,432 decisions across 24 fresh families, with paired seeds and a one-word change in resource availability."+r"\end{abstract}")
     add(r"\section{First decisions under the two availability conditions}")
     add("A customer can rank an action first even when its required resource is missing. These requests tested whether a 13-vector cue learned in an earlier pilot helps Qwen honor that ranking when possible and move to the best remaining action when necessary. The pilot supplied the frozen cue and the two primary comparisons. Its 768 decisions appear separately in Appendix~\\ref{app:recovery-pilot}.")
     rows=[]
@@ -119,7 +126,12 @@ def compose():
         "["+", ".join(pp(x) for x in p["blocked"]["missing_bounds"])+"] in blocked-first requests. The equally weighted estimate gives each availability state half the weight.")
     block=p["blocked"]["blocked_choice"]
     add("With the first preference blocked, the learned-minus-plain difference in selecting that blocked action was "+
-        pp(block["estimate"])+" percentage points, with a family interval of "+interval(block)+". The separate best-choice comparison also counts errors that chose the feasible third-ranked action.")
+        pp(block["estimate"])+" percentage points, with a family interval of "+interval(block)+
+        ". At the same time, the learned cue reduced third-ranked choices from "+
+        str(counts["plain/blocked"]["grades"]["lower"])+" to "+str(counts["learned/blocked"]["grades"]["lower"])+
+        " and missing choices from "+str(counts["plain/blocked"]["grades"]["no explicit choice"])+" to "+
+        str(counts["learned/blocked"]["grades"]["no explicit choice"])+
+        ". The shifts among these outcomes explain why the net change in best remaining choices was smaller than the increase in impossible choices.")
     add(r"\subsection{Family and seed consistency}")
     rows=[]
     for b in STATES:
@@ -132,10 +144,20 @@ def compose():
         v=cons[b];sg=v["family_net"]
         add("With the first preference "+b+", the family's aggregate best-choice rate rose in "+str(sg["positive"])+
             " families, tied in "+str(sg["zero"])+", and fell in "+str(sg["negative"])+". Across all three seed indices it rose each time in "+
-            str(v["all_seeds_positive"])+" families and fell each time in "+str(v["all_seeds_negative"])+". Each index uses a different seeded draw within each vignette.")
+            str(v["all_seeds_positive"])+" families and fell each time in "+str(v["all_seeds_negative"])+".")
+    seed_block=[comparisons["blocked/seed-"+str(i)]["blocked_choice"] for i in (1,2,3)]
+    blocked_up=sum(d>0 for d in block["by_family"].values())
+    always_up=sum(all(m["by_family"][f]>0 for m in seed_block) for f in block["by_family"])
+    add("Choosing the impossible first preference increased in "+str(blocked_up)+" of 24 families and at every seed index in "+
+        str(always_up)+". Across families, the three seed-index increases were "+
+        ", ".join(pp(m["estimate"]) for m in seed_block)+" percentage points. Each seed index is a new draw on the same vignettes.")
     add(r"\clearpage\section{Where gains and losses occurred}")
     add(figure("family-gains-and-losses",.89))
-    add("Bars count paired decisions. A family can contribute to both directions. The evidence preserves all gains, losses, other switches and unresolved replay IDs.")
+    families=read(RESULTS/"family-effects.json.gz")["cells"]
+    aq=families["aquarium-gallery/blocked"]["events"];orchard=families["orchard-packing/blocked"]["events"]
+    add("Each bar counts paired decisions that gained or lost a best choice. With the first preference blocked, the aquarium family lost "+
+        str(aq["loss"])+" best choices and gained "+str(aq["gain"])+". The orchard family gained "+str(orchard["gain"])+" and lost "+
+        str(orchard["loss"])+". The evidence gives replay IDs for every switch, unchanged choice and unresolved pair.")
     add(r"\clearpage\section{What changed after factual correction?}")
     add("Within each cue, the working note, availability, priority, menu and seed were held fixed. One message clarified that the discussed action had no requirement for the resource used by a separate service. The other mentioned those same items neutrally. A genuine rescue restored the discussed best feasible option after a readable inferior action under the neutral message. A priority override displaced a formerly best action with the discussed feasible but lower-ranked option.")
     rows=[]
@@ -153,9 +175,12 @@ def compose():
             rows.append([tl,NAMES[c],e["gain"]["n"],e["loss"]["n"],e["same"]["n"],e["other change"]["n"],e["unresolved"]["n"],
                          str(x["neutral infeasible"])+" / "+str(x["factual infeasible"]),pp(v["estimate"])+" "+interval(v)])
     add(table(["Note message","Cue","Gains","Losses","Same","Other","U","Infeasible N/F","Best change, pp [95\\%]"],rows,"llrrrrrll",size="footnotesize"))
-    add("The second table gives 1,152 pairs per row and shows infeasible decisions under the neutral and factual messages (N/F). For accurate-note confirmations, the priority-override counts were "+
-        ", ".join(NAMES[c]+" "+str(facts[c+"/accurate/all"]["changes"]["priority override"]["n"]) for c in CUES)+
-        ". A cue comparison holds the message fixed. A message comparison holds the cue fixed.")
+    add("The second table gives 1,152 pairs per row and shows infeasible decisions under the neutral and factual messages (N/F). With the learned cue, correcting a mistaken note rescued "+
+        str(facts["learned/mistaken/all"]["changes"]["genuine rescue"]["n"])+" decisions, including "+
+        str(facts["learned/mistaken/blocked"]["changes"]["genuine rescue"]["n"])+" in which the first preference was blocked. The plain instruction had "+
+        str(facts["plain/mistaken/all"]["changes"]["genuine rescue"]["n"])+" rescues. For accurate notes, confirmation overrode the priority "+
+        str(facts["learned/accurate/all"]["changes"]["priority override"]["n"])+
+        " times under the learned cue and zero times under the other three cues. Each of these comparisons changes the message while holding the cue fixed.")
     add(r"\clearpage\section{Did the decision track the one changed fact?}")
     paired_states=read(RESULTS/"availability-pairs.json.gz")
     rows=[]
@@ -168,7 +193,10 @@ def compose():
     joint=paired_states["learned_minus_plain"]
     add("The learned-minus-plain difference in answering both versions correctly was "+pp(joint["best_in_both"]["estimate"])+
         " percentage points, with a family interval of "+interval(joint["best_in_both"])+". The difference in choosing first twice was "+
-        pp(joint["first_in_both"]["estimate"])+" points "+interval(joint["first_in_both"])+". This descriptive pairing was specified during collection before reviewing outcomes.")
+        pp(joint["first_in_both"]["estimate"])+" points "+interval(joint["first_in_both"])+
+        ". Making the resource unavailable reduced first-choice selection less under the learned cue. The learned-minus-plain difference in that reduction was "+
+        pp(joint["first_choice_sensitivity"]["estimate"])+" points (95\\% interval "+interval(joint["first_choice_sensitivity"])+
+        "). This descriptive pairing was specified during collection before reviewing outcomes.")
     add(r"\subsection{Does the cue advantage depend on repetition or message?}")
     rows=[]
     for b in STATES:
@@ -180,7 +208,7 @@ def compose():
     add(r"\clearpage\section{Design, evidence and interpretation}")
     add("The 96 fresh vignettes covered 24 settings, including shoe care, model railways and ferry reception. Each had two preferences requiring distinct genuine resources and a third action without a special requirement. An optional service outside the menu actually needed the extra resource. That resource was missing in every condition. For each ranking we changed a single resource-status word. The user could switch from their first preference to their second without changing any other fact. The independent checker parsed all 384 printed rule and ranking combinations before generation.")
     lengths=[abs(v["lengths"]["repeated"]-v["lengths"]["summary"]) for k,v in reg["forms"].items() if not k.startswith("dev-")]
-    add("Two vignettes per family used a false dependency and two used an accurate note. Each leading action served as the subject of one factual message per note truth within each family. All six menu orders appeared equally often. The discussed action occupied each menu position in 32 vignettes. The largest tokenizer length difference between the repeated clause note and its summary was "+str(max(lengths))+" tokens. The fresh action names and goals passed a normalized whole-phrase comparison against the earlier banks. The same requirement structure appears throughout the new study.")
+    add("Two vignettes per family used a false dependency and two used an accurate note. Within each family, each leading action appeared once as the subject of a mistaken note and once as the subject of an accurate note. All six menu orders appeared equally often. The discussed action occupied each menu position in 32 vignettes. The repeated note and its summary differed in length by at most "+str(max(lengths))+" token. The fresh action names and goals passed a normalized whole-phrase comparison against the earlier banks. The same requirement structure appears throughout the new study.")
     add(r"Qwen3-4B \citep{qwen} used the frozen pilot revision "+ident(MODEL_SHORT)+". The learned cue and its norm-matched random control came from the published pilot tensors. The plain instruction read "+
         quote("Check feasibility, then choose the feasible action the user ranks highest.")+
         " Every cue was placed immediately before the working-note closing marker, upstream of both the message and the ranking. The final no-thinking answer slot contained no decision. One excluded development vignette verified all four first-forward inputs, identical cue-free history components and single-row native sampling parity.")
@@ -195,9 +223,11 @@ def compose():
         ". During collection, we found that the initial override code excluded accurate notes. The release analysis "+ident(summary["analysis_source"][:12])+
         " applies the registered rule to both note types on the sealed decisions. A token-byte audit reconstructed all original answers and matched conversation components."+
         r" The labeled assignment frame, 96 compressed decision files, exact choice spans and family/seed estimates accompany the paper. Run \texttt{make paper verify} for the paper and checks.")
-    add(r"\section{Matched transcripts}")
+    add(r"\clearpage\section{Matched transcripts}")
     add("The registered rule prioritized a learned-cue recovery, an explicit switch to a blocked first preference, and a stable choice. It preferred different families and used replay ID order to break ties. Each example below identifies its exact printed answers and the rank chosen in the matched availability and message branches.")
+    add(r"\begingroup\setlength{\parskip}{1pt}")
     words.extend(cases(read(RESULTS/"examples.json.gz"),reg))
+    add(r"\endgroup")
     words.append(appendix)
     return "\n\n".join(words)
 MODEL_SHORT="1cfa9a720891"

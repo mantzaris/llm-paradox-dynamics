@@ -1,0 +1,18 @@
+{
+  "figures/recovery_confirmation/family-gains-and-losses.pdf": {
+    "inputs": {
+      "configs/recovery_confirmation/families.json": "3591cd64a596b6ee46d5438b0e4df15b6d262266885bcb10304e63859d9aec97",
+      "results/recovery_confirmation/family-effects.json.gz": "88f9db1bcf5deecb8fe3b73343fee7de554f52f876d91149799bf7a8263ae66a",
+      "src/recovery_confirmation/figures.py": "9bed42101825d4363d262d5d3419173316da4cbd9de303606451437a6474fb69"
+    },
+    "sha256": "021b6afdc28924a4350c73604304ce564cd52a10ff9c47afd7966b1c9cb5473c"
+  },
+  "figures/recovery_confirmation/first-actions.pdf": {
+    "inputs": {
+      "configs/recovery_confirmation/families.json": "3591cd64a596b6ee46d5438b0e4df15b6d262266885bcb10304e63859d9aec97",
+      "results/recovery_confirmation/summary.json": "245ab5c90256cfd619a2238c61b997a41296f5add8c2529f92a832e99ec4df7b",
+      "src/recovery_confirmation/figures.py": "9bed42101825d4363d262d5d3419173316da4cbd9de303606451437a6474fb69"
+    },
+    "sha256": "cf33aa638e77ab23c6a0afac67035ad120ff9bafb88d2d5d3ca1ec62439edd9e"
+  }
+}

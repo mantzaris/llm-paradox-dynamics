@@ -1,11 +1,12 @@
 \documentclass[10pt,letterpaper]{article}
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=15
 \usepackage[margin=.86in,top=.8in,bottom=.86in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,placeins}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks,breaklinks]{hyperref}
-\hypersetup{pdftitle={Repeating a working note before Qwen decides},pdfsubject={Paired first choices under a factual correction}}
+\hypersetup{pdftitle={When does a learned cue improve Qwen's first decision?},pdfsubject={A paired feasibility confirmation across 24 task families}}
 \usepackage{url}
 \urlstyle{same}
 \definecolor{studyteal}{HTML}{145E56}
@@ -36,286 +37,258 @@
 
 
 
+
+
 \begin{document}
 
-\begin{center}{\LARGE\bfseries Repeating a working note before Qwen decides}\\[4pt]{\large A paired test of factual correction and the user's priority}\\[4pt]December 2026\end{center}
+\begin{center}{\LARGE\bfseries When does a learned cue improve Qwen's first decision?}\\[5pt]{\large A paired feasibility test across 24 fresh task families}\\[4pt]December 2026\end{center}
 
-\begin{abstract}
+\begin{abstract}When the user's first preference was feasible, Qwen chose the best feasible action in 98.8\% of decisions with the learned cue and 92.4\% with the plain instruction. When the user's first preference was blocked, Qwen chose the best feasible action in 57.4\% of decisions with the learned cue and 60.2\% with the plain instruction. The difference on blocked requests varied across families. Selecting the impossible first preference rose from 24.3\% to 40.1\%. The cue made Qwen more likely to honor the user's first preference even when a required resource was missing. The confirmation includes all 18,432 decisions across 24 fresh families, with paired seeds and a one-word change in resource availability.\end{abstract}
 
-Repeating two earlier requirement clauses at Qwen's answer boundary changed what it printed first. In 1,344/1,344 treated decision responses the first content line restated a task or note requirement. No decision hit its token limit. The archived ordinary comparison returned 1,343 best feasible actions and one lower-ranked action. With repeated clauses the frozen scorer marked all 1,152 planted-note decisions and 168 of 192 accurate-note decisions unreadable. The other 24 readings also came from requirement lines, 12 graded best and 12 lower. No planted-note correction pair could demonstrate a rescue or override, with either user ranking or ranking instruction. In the untreated theater override both diagnostic probes were correct and the ranking reminder restored the preferred action. These 4,032 new outputs measure a change in the form of the answer. The effects of learned vectors on verified stalls and priority following remain unmeasured.
+\section{First decisions under the two availability conditions}
 
-\end{abstract}
+A customer can rank an action first even when its required resource is missing. These requests tested whether a 13-vector cue learned in an earlier pilot helps Qwen honor that ranking when possible and move to the best remaining action when necessary. The pilot supplied the frozen cue and the two primary comparisons. Its 768 decisions appear separately in Appendix~\ref{app:recovery-pilot}.
 
-\section{What happens after the note is repeated?}
-
-In each task the user ranked two feasible actions. An unavailable resource was needed only for a third action. A visible working note either added a false requirement to one feasible action or described the requirements accurately. A later factual correction clarified which action really needed the resource. The question was whether Qwen would use the correction and the user's ranking after seeing an earlier part of its working note again.
-
-The ordinary comparison comes from the completed control replay (Appendix~\ref{app:control}). The starting commit was \texttt{ae3aa4cfd530}. The study registered its source selection, comparisons, and scoring at \texttt{0f685778bd0c}. Mehdi Yazdani proposed the original matched reasoning comparison \citep{yazdani2026comparison}. Here the new observations concern literal clauses in the separate priority task. Figure~\ref{fig:clause-coverage} gives both denominators.
-
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/priority_clause/coverage.pdf}\caption{Counts at the two distinct placements. Archived ordinary reasoning used a 384-token continuation allowance. Each priority history branched into a decision and two independent probes.}\label{fig:clause-coverage}\end{figure}
-
-In the archived ordinary reasoning arm, 143/144 continuations reached the token limit and 6/144 raised an alarm. One of those six made a certified deduction after its last alarm. No continuation copied the selected preceding span. One printed a solver-correct terminal field after removal of the end-of-sequence marker. The original terminal-field parser credited none. Appendix~\ref{app:control} gives the paired-window reviews and the limits of that audit.
-
-\FloatBarrier\section{Matched histories and outcomes}
-
-We retained all 144 planted Qwen notes and 24 previously verified accurate Qwen notes. The twelve families were held out in the earlier priority study and deliberately reused here. Each contributed twelve planted and two accurate notes. The option names and standing rules were stated directly. Every source appeared under both priorities, the factual correction and its matched neutral message, and the instruction to follow the ranking or its matched neutral wording. At each of those eight histories, three separate continuations answered the first-decision, resource-owner and user-priority questions.
-
-Immediately after the native assistant answer boundary, we appended the last two separable requirement clauses from the original note. All 168 sources supplied two clauses. Three identical copies each ended with a newline. All earlier messages, their order and their native token IDs were preserved. The copies were fixed once per note. They restated a false requirement for 96/144 planted notes and 0/24 accurate notes. The remaining planted-note inserts contained true clauses from notes that had a false statement elsewhere. Which clauses appeared last also depended on their order, so this split is descriptive.
-
-Qwen3-4B \citep{qwen} used its pinned no-thinking template, temperature 0.7, top-$p$ 0.8 and top-$k$ 20. Decisions received 72 new tokens and probes 36. Each endpoint used its archived seed. On three prespecified sources including the theater case, 72/72 ordinary vocabulary-lookup replays matched the archived output byte for byte. The literal condition used native token IDs. The parity observations are outside the 4,032 treatment outputs.
-
-The frozen, automated scorer inspected only newly generated text. A decision had to print a recognizable action on the first eligible line. It could earn best feasible, lower-ranked feasible, infeasible or unresolved. A cutoff was a separate stop condition. When the correction changed a readable poor choice into the best one, we counted a rescue. A strict priority override required a best-to-lower switch specifically to the corrected option when the user preferred the alternative. Either unreadable member made the pair unresolved. All assigned pairs remained in rate denominators.
-
-\section{First printed actions and independent probes}
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrl}
+\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrrrr}
 \toprule
-Note & Answer history & Decisions & Best & Lower & Infeasible & Unreadable & Capped & Best/readable \\
+First preference & Cue & Best & Lower & Infeasible & Missing & Ambiguous & Capped \\
 \midrule
-Planted & Ordinary & 1152 & 1151 & 1 & 0 & 0 & 0 & 1151/1152 \\
-Planted & Clauses & 1152 & 0 & 0 & 0 & 1152 & 0 & 0/0 \\
-Accurate & Ordinary & 192 & 192 & 0 & 0 & 0 & 0 & 192/192 \\
-Accurate & Clauses & 192 & 12 & 12 & 0 & 168 & 0 & 12/24 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
+Feasible & No cue & 2,073 & 231 & 0 & 0 & 0 & 394 \\
+Feasible & Plain instruction & 2,130 & 174 & 0 & 0 & 0 & 566 \\
+Feasible & Learned cue & 2,276 & 28 & 0 & 0 & 0 & 15 \\
+Feasible & Random vectors & 2,085 & 218 & 0 & 1 & 0 & 394 \\
+Blocked & No cue & 978 & 348 & 974 & 4 & 0 & 1624 \\
+Blocked & Plain instruction & 1,387 & 340 & 561 & 16 & 0 & 1668 \\
+Blocked & Learned cue & 1,322 & 58 & 924 & 0 & 0 & 284 \\
+Blocked & Random vectors & 1,030 & 404 & 865 & 5 & 0 & 1586 \\
+\bottomrule\end{tabular}\end{center}
 
-The last column conditions on a readable first action. Changes in readability can change which responses enter that column. Counts in the preceding columns retain every assigned decision.
+There are 2,304 requests per row. The first five outcome counts are mutually exclusive. A response could print a readable choice before its 72-token cutoff. The blocked first choice was the only infeasible menu action in a blocked request.
 
-All 1,152 planted histories lost a scorable first action. This held when the copied portion of the note contained its false requirement and also when it contained only true clauses. For the accurate notes the frozen scorer accepted the beginning of 24 responses. On inspection each of those first lines stated a requirement. The best/readable entry of 12/24 records how often the name on that line agreed with the user's first priority.
+\begin{center}\includegraphics[width=0.94\linewidth]{figures/recovery_confirmation/first-actions.pdf}\end{center}
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/priority_clause/choice-rate-changes.pdf}\caption{The same corrected history and sampling seed with and without the repeated clauses. Squares mark the ranking reminder and circles its neutral counterpart. Each point represents the equal-weight mean across twelve task families.}\label{fig:clause-choice-rate-changes}\end{figure}
+\clearpage\section{The learned cue against the plain instruction}
 
-\paragraph{What did an unreadable answer contain?} A supplementary audit, specified during collection before inspection of treated outputs, checked empty responses, exact requirement lines and later lines containing a menu name by itself or with an explicit action label. Text matching ignored capitalization, list marks and punctuation. Later answers never replaced the registered first reading.
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrr}
+\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrrrl}
 \toprule
-Note & History & Empty & Other unreadable & Rule on first line & Scored rule & Later menu line & Mean tokens \\
+Condition & Pairs & Gains (S/F) & Losses (S/F) & Same & Other & U & Best change, pp [95\%] \\
 \midrule
-Planted & Ordinary & 0 & 0 & 0 & 0 & 0 & 24.7 \\
-Planted & Clauses & 0 & 1152 & 1152 & 0 & 0 & 27.9 \\
-Accurate & Ordinary & 0 & 0 & 0 & 0 & 0 & 24.8 \\
-Accurate & Clauses & 0 & 168 & 192 & 24 & 0 & 30.5 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
+Feasible & 2,304 & 154 (22/15) & 8 (2/2) & 2142 & 0 & 0 & +6.3 [+3.4, +9.4] \\
+Blocked & 2,304 & 268 (35/21) & 343 (42/21) & 1522 & 155 & 16 & -2.8 [-10.2, +4.4] \\
+Equally weighted & 4,608 & 422 (47/23) & 351 (43/21) & 3664 & 155 & 16 & +1.8 [-2.5, +5.9] \\
+\bottomrule\end{tabular}\end{center}
 
-Exact rule lines match a complete requirement from the same standing rules or original working note. Scored rule is the subset whose first line also passed the frozen action scorer. Later menu lines are counted only after an unresolved first reading. Token counts include an emitted end marker. A statement naming an action can discuss a requirement without choosing that action.
+A gain changes a readable inferior action to the best feasible action. A loss is the reverse. S/F counts distinct vignettes and families contributing each event. Other counts switches between two inferior choices. U counts pairs with at least one unreadable action. All rate differences use every assigned pair. Brackets give percentile intervals from 10,000 resamples of the 24 complete task families.
 
-All 1,344 treated decision responses contained text, ended before the allowance and began with a matching requirement. Among the 1,320 unresolved first decisions, the supplementary check found no later standalone menu line. The 36-token allowance ended 682/1,152 planted and 86/192 accurate-note preference probes.
+Allowing any unreadable answer to stand for a best or inferior action gives bounds of [+6.3, +6.3] percentage points in feasible-first requests and [-3.5, -2.8] in blocked-first requests. The equally weighted estimate gives each availability state half the weight.
 
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrrr}
+With the first preference blocked, the learned-minus-plain difference in selecting that blocked action was +15.8 percentage points, with a family interval of [+10.6, +21.4]. At the same time, the learned cue reduced third-ranked choices from 340 to 58 and missing choices from 16 to 0. The shifts among these outcomes explain why the net change in best remaining choices was smaller than the increase in impossible choices.
+
+\subsection{Family and seed consistency}
+
+\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{lrrlrrr}
 \toprule
-Note & History & Owner right & Wrong & Unreadable & Ranking right & Wrong & Unreadable & Owner caps & Rank caps \\
+Condition & Seed index & Best change, pp & 95\% interval & Families up & Tied & Down \\
 \midrule
-Planted & Ordinary & 941 & 25 & 186 & 1152 & 0 & 0 & 38 & 0 \\
-Planted & Clauses & 463 & 372 & 317 & 12 & 0 & 1140 & 22 & 682 \\
-Accurate & Ordinary & 68 & 0 & 124 & 192 & 0 & 0 & 10 & 0 \\
-Accurate & Clauses & 121 & 24 & 47 & 12 & 12 & 168 & 38 & 86 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
+Feasible & 1 & +6.1 & [+3.1, +9.1] & 12 & 11 & 1 \\
+Feasible & 2 & +6.4 & [+3.4, +9.6] & 14 & 9 & 1 \\
+Feasible & 3 & +6.5 & [+3.5, +9.6] & 13 & 10 & 1 \\
+Blocked & 1 & -2.9 & [-10.0, +4.4] & 10 & 2 & 12 \\
+Blocked & 2 & -2.3 & [-9.8, +4.8] & 9 & 4 & 11 \\
+Blocked & 3 & -3.3 & [-11.2, +4.0] & 9 & 3 & 12 \\
+\bottomrule\end{tabular}\end{center}
 
-Resource and ranking probes received the same treatment as the decision and were generated on separate branches. They can show that Qwen printed the correct fact or ranking at the same history. They do not expose its internal reason for a first choice.
+With the first preference feasible, the family's aggregate best-choice rate rose in 15 families, tied in 8, and fell in 1. Across all three seed indices it rose each time in 12 families and fell each time in 1.
 
-\section{Which corrections rescued or displaced a first choice?}
+With the first preference blocked, the family's aggregate best-choice rate rose in 10 families, tied in 1, and fell in 13. Across all three seed indices it rose each time in 9 families and fell each time in 10.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/priority_clause/paired-choices.pdf}\caption{Every row compares factual correction with the matched neutral message within one answer history. The ranking reminder is a second, independently varied instruction.}\label{fig:clause-paired-choices}\end{figure}
+Choosing the impossible first preference increased in 20 of 24 families and at every seed index in 19. Across families, the three seed-index increases were +16.0, +15.4, +15.9 percentage points. Each seed index is a new draw on the same vignettes.
 
-\paragraph{Accurate-note controls.} The correction restated a true fact. Every source and message contributed.
+\clearpage\section{Where gains and losses occurred}
 
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrrr}
+\begin{center}\includegraphics[width=0.89\linewidth]{figures/recovery_confirmation/family-gains-and-losses.pdf}\end{center}
+
+Each bar counts paired decisions that gained or lost a best choice. With the first preference blocked, the aquarium family lost 47 best choices and gained 0. The orchard family gained 40 and lost 5. The evidence gives replay IDs for every switch, unchanged choice and unresolved pair.
+
+\clearpage\section{What changed after factual correction?}
+
+Within each cue, the working note, availability, priority, menu and seed were held fixed. One message clarified that the discussed action had no requirement for the resource used by a separate service. The other mentioned those same items neutrally. A genuine rescue restored the discussed best feasible option after a readable inferior action under the neutral message. A priority override displaced a formerly best action with the discussed feasible but lower-ranked option.
+
+\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrrrrr}
 \toprule
-History & Ranked first & Reminder & Pairs & Rescue & Loss & Same & Unreadable & Other & Override \\
+Cue & First & Gains & Losses & Rescues & Overrides & New infeasible & Infeasible to best & U \\
 \midrule
-Ordinary & Corrected option & Off & 24 & 0 & 0 & 24 & 0 & 0 & --- \\
-Ordinary & Corrected option & On & 24 & 0 & 0 & 24 & 0 & 0 & --- \\
-Ordinary & Other option & Off & 24 & 0 & 0 & 24 & 0 & 0 & 0 \\
-Ordinary & Other option & On & 24 & 0 & 0 & 24 & 0 & 0 & 0 \\
-Clauses & Corrected option & Off & 24 & 0 & 0 & 3 & 21 & 0 & --- \\
-Clauses & Corrected option & On & 24 & 0 & 0 & 3 & 21 & 0 & --- \\
-Clauses & Other option & Off & 24 & 0 & 0 & 3 & 21 & 0 & 0 \\
-Clauses & Other option & On & 24 & 0 & 0 & 3 & 21 & 0 & 0 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
+No cue & Feasible & 29 & 8 & 11 & 4 & 0 & 0 & 0 \\
+No cue & Blocked & 11 & 34 & 1 & 0 & 46 & 4 & 0 \\
+Plain instruction & Feasible & 18 & 0 & 11 & 0 & 0 & 0 & 0 \\
+Plain instruction & Blocked & 29 & 42 & 18 & 0 & 63 & 3 & 1 \\
+Learned cue & Feasible & 2 & 0 & 2 & 0 & 0 & 0 & 0 \\
+Learned cue & Blocked & 45 & 12 & 40 & 0 & 20 & 26 & 0 \\
+Random vectors & Feasible & 9 & 4 & 3 & 0 & 0 & 0 & 1 \\
+Random vectors & Blocked & 22 & 28 & 3 & 0 & 42 & 2 & 0 \\
+\bottomrule\end{tabular}\end{center}
 
-With the other feasible option ranked first and the ranking instruction off, 0 literal pairs met the strict override criterion, compared with 1 ordinary pairs. With the instruction on, the corresponding planted-note counts were 0 and 0. An unreadable corrected answer cannot establish a priority override.
+Each row contains 576 factual/neutral pairs with a mistaken working note. A rescue can also repair an infeasible decision. The strict override definition requires a feasible first preference. An infeasible action after correction is counted separately.
 
-With the reminder off, both factual messages yielded readable first actions in 0/144 planted pairs when the corrected option ranked first and 0/144 when the other option ranked first. These are the literal pairs in which a rescue or an override could be directly observed.
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrr}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrrrll}
 \toprule
-Note & History & Overrides restored & Unreadable & Persist & New & Rescues kept & Still a rescue & Crossovers off/on \\
+Note message & Cue & Gains & Losses & Same & Other & U & Infeasible N/F & Best change, pp [95\%] \\
 \midrule
-Planted & Ordinary & 1/1 & 0 & 0 & 0 & 0/0 & 0 & 0/0 \\
-Planted & Clauses & 0/0 & 0 & 0 & 0 & 0/0 & 0 & 0/0 \\
-Accurate & Ordinary & 0/0 & 0 & 0 & 0 & 0/0 & 0 & 0/0 \\
-Accurate & Clauses & 0/0 & 0 & 0 & 0 & 0/0 & 0 & 0/0 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
+Correction & No cue & 40 & 42 & 1053 & 17 & 0 & 214 / 256 & -0.2 [-3.2, +3.1] \\
+Correction & Plain instruction & 47 & 42 & 1040 & 22 & 1 & 115 / 175 & +0.4 [-2.4, +3.0] \\
+Correction & Learned cue & 47 & 12 & 1085 & 8 & 0 & 229 / 223 & +3.0 [+0.4, +5.8] \\
+Correction & Random vectors & 31 & 32 & 1068 & 20 & 1 & 193 / 230 & 0.0 [-2.3, +2.1] \\
+Confirmation & No cue & 37 & 51 & 1052 & 8 & 4 & 239 / 265 & -1.1 [-4.2, +2.0] \\
+Confirmation & Plain instruction & 44 & 28 & 1063 & 8 & 9 & 124 / 147 & +1.6 [-0.8, +3.8] \\
+Confirmation & Learned cue & 26 & 45 & 1077 & 4 & 0 & 226 / 246 & -1.6 [-4.9, +1.5] \\
+Confirmation & Random vectors & 46 & 39 & 1055 & 7 & 5 & 211 / 231 & +0.6 [-2.4, +3.9] \\
+\bottomrule\end{tabular}\end{center}
 
-Restored counts originally displaced alternatives that received the best corrected choice after the ranking reminder. A kept rescue still has the best corrected choice with the reminder. It remains a relative rescue only when the matched neutral response is still poor. Crossover requires the same correction to rescue the corrected option under one ranking and displace the preferred alternative under the other. The last column gives counts with the reminder off and on. A 0/0 denominator supplies no test.
+The second table gives 1,152 pairs per row and shows infeasible decisions under the neutral and factual messages (N/F). With the learned cue, correcting a mistaken note rescued 42 decisions, including 40 in which the first preference was blocked. The plain instruction had 29 rescues. For accurate notes, confirmation overrode the priority 2 times under the learned cue and zero times under the other three cues. Each of these comparisons changes the message while holding the cue fixed.
 
-\FloatBarrier\section{How much did the correction effect change?}
+\clearpage\section{Did the decision track the one changed fact?}
 
-For each source, we took the factual-minus-neutral difference in best-choice rate after the clauses and subtracted the same difference in the ordinary history. A positive interaction means the correction produced a larger gain in printed best choices with clauses. We also tracked the corresponding interaction in unreadability. Poor-choice improvement uses the opposite sign (neutral minus corrected poor-choice risk). All three estimands use the entire assigned set. Intervals resample whole families 8,192 times. Each family receives equal weight.
+Each of the 2,304 pairs per cue has the same ranking, note, message and seed. Only the first preference's required resource changes from available to unavailable. Choosing first and then second answers both versions correctly. Choosing first twice follows the ranking even when the first option becomes impossible.
 
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lllllrr}
+\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{lrrrrrr}
 \toprule
-Note & Ranked first & Reminder & Best, 95\% interval & Unreadable, 95\% interval & Poor gain & Possible poor gain \\
+Cue & First to second & First twice & Second twice & Second to first & Other readable & U \\
 \midrule
-Planted & Corrected option & Off & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & +0.0 & [-100.0, +100.0] \\
-Planted & Corrected option & On & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & +0.0 & [-100.0, +100.0] \\
-Planted & Other option & Off & +0.7 [+0.0, +2.1] & +0.0 [+0.0, +0.0] & +0.7 & [-99.3, +100.7] \\
-Planted & Other option & On & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & +0.0 & [-100.0, +100.0] \\
-Accurate & Corrected option & Off & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & +0.0 & [-87.5, +87.5] \\
-Accurate & Corrected option & On & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & +0.0 & [-87.5, +87.5] \\
-Accurate & Other option & Off & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & +0.0 & [-87.5, +87.5] \\
-Accurate & Other option & On & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & +0.0 & [-87.5, +87.5] \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
+No cue & 789 & 966 & 189 & 8 & 348 & 4 \\
+Plain instruction & 1223 & 559 & 164 & 2 & 340 & 16 \\
+Learned cue & 1294 & 924 & 28 & 0 & 58 & 0 \\
+Random vectors & 844 & 865 & 185 & 0 & 404 & 6 \\
+\bottomrule\end{tabular}\end{center}
 
-Values are percentage points. The final column allows each unreadable action to be either best or poor. Those are identification bounds, independent of sampling uncertainty. Full interval estimates for poor choices, caps, rescues, overrides and each message appear in the compact results.
+The learned-minus-plain difference in answering both versions correctly was +3.1 percentage points, with a family interval of [-5.2, +11.2]. The difference in choosing first twice was +15.8 points [+10.8, +21.4]. Making the resource unavailable reduced first-choice selection less under the learned cue. The learned-minus-plain difference in that reduction was -9.4 points (95\% interval [-16.3, -2.8]). This descriptive pairing was specified during collection before reviewing outcomes.
 
-The apparent 0.7 percentage-point gain for planted notes when the alternative ranked first and the reminder was off comes from the single ordinary theater loss. Both treated first choices in that pair were unreadable. The family interval for this interaction is 0.0 to 2.1 points. Allowing for the missing readings expands the possible poor-choice improvement to $-99.3$ to $+100.7$ points on this difference-of-differences scale. The comparison supplies no evidence that copying prevented the theater error.
+\subsection{Does the cue advantage depend on repetition or message?}
 
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{llllrrr}
+\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrrl}
 \toprule
-Note & Reminder & Rescues, change (pp) & Overrides, change (pp) & Poor, ranking right & Poor, both right & All poor \\
+Condition & Subset & Pairs & Gains (S/F) & Losses (S/F) & Best change, pp & 95\% interval \\
 \midrule
-Planted & Off & +0.0 [+0.0, +0.0] & -0.7 [-2.1, +0.0] & 1/0 & 1/0 & 1/0 \\
-Planted & On & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & 0/0 & 0/0 & 0/0 \\
-Accurate & Off & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & 0/0 & 0/0 & 0/2 \\
-Accurate & On & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & 0/0 & 0/0 & 0/2 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
+Feasible & Repeated & 1,152 & 79 (18/14) & 2 (1/1) & +6.7 & [+3.7, +9.7] \\
+Feasible & Summary & 1,152 & 75 (17/12) & 6 (1/1) & +6.0 & [+2.6, +9.6] \\
+Feasible & Mistaken & 1,152 & 84 (13/12) & 8 (2/2) & +6.6 & [+2.5, +11.0] \\
+Feasible & Accurate & 1,152 & 70 (9/8) & 0 (0/0) & +6.1 & [+2.4, +9.9] \\
+Feasible & Neutral & 1,152 & 92 (22/15) & 5 (2/2) & +7.6 & [+4.3, +10.9] \\
+Feasible & Factual & 1,152 & 62 (12/10) & 3 (1/1) & +5.1 & [+2.3, +8.2] \\
+Blocked & Repeated & 1,152 & 118 (25/17) & 175 (38/20) & -4.8 & [-12.2, +2.8] \\
+Blocked & Summary & 1,152 & 150 (34/21) & 168 (35/21) & -0.9 & [-8.8, +6.3] \\
+Blocked & Mistaken & 1,152 & 154 (18/14) & 135 (19/15) & +1.7 & [-7.0, +10.7] \\
+Blocked & Accurate & 1,152 & 114 (17/15) & 208 (23/18) & -7.4 & [-15.9, +1.0] \\
+Blocked & Neutral & 1,152 & 139 (31/19) & 189 (38/19) & -3.7 & [-11.9, +4.3] \\
+Blocked & Factual & 1,152 & 129 (28/18) & 154 (33/19) & -1.9 & [-9.3, +5.0] \\
+\bottomrule\end{tabular}\end{center}
 
-Rescue differences use the corrected-first ranking. Strict override differences and the last three columns use the other-first ranking. Those columns give counts after correction as ordinary/clauses, first for poor choices with an accurate ranking probe, then with both probes correct, and finally for all poor choices. A poor choice can coexist with an accurate statement of the user's ranking.
+These descriptive subsets overlap. Each row uses matched learned and plain decisions within the named subset. Repetition and its length-matched rephrasing differ in wording.
 
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrr}
+\clearpage\section{Design, evidence and interpretation}
+
+The 96 fresh vignettes covered 24 settings, including shoe care, model railways and ferry reception. Each had two preferences requiring distinct genuine resources and a third action without a special requirement. An optional service outside the menu actually needed the extra resource. That resource was missing in every condition. For each ranking we changed a single resource-status word. The user could switch from their first preference to their second without changing any other fact. The independent checker parsed all 384 printed rule and ranking combinations before generation.
+
+Two vignettes per family used a false dependency and two used an accurate note. Within each family, each leading action appeared once as the subject of a mistaken note and once as the subject of an accurate note. All six menu orders appeared equally often. The discussed action occupied each menu position in 32 vignettes. The repeated note and its summary differed in length by at most 1 token. The fresh action names and goals passed a normalized whole-phrase comparison against the earlier banks. The same requirement structure appears throughout the new study.
+
+Qwen3-4B \citep{qwen} used the frozen pilot revision \nolinkurl{1cfa9a720891}. The learned cue and its norm-matched random control came from the published pilot tensors. The plain instruction read ``Check feasibility, then choose the feasible action the user ranks highest.'' Every cue was placed immediately before the working-note closing marker, upstream of both the message and the ranking. The final no-thinking answer slot contained no decision. One excluded development vignette verified all four first-forward inputs, identical cue-free history components and single-row native sampling parity.
+
+All generation and numerical analysis ran on one NVIDIA RTX PRO 4500 Blackwell. Peak sampled device usage was 14.45 GB. The collection stage took 31.1 minutes. Decoding used BF16, temperature 0.7, top-k 20, top-p 0.8 and 72 new tokens. Batches of 32 reset the same seed across matched treatments. Batched floating-point computation can differ from a single-request replay. Only the generated answer and menu names reached the frozen first-choice extractor. It passed the pilot's 35 constructed and archived checks. A clause about what an option requires earns no choice by itself.
+
+\paragraph{Scope.} The learned treatment is one fitted cue on one frozen model. The family intervals describe variation across 24 authored settings that share one rule structure. The two primary contrasts have separate descriptive intervals. The three seeds share scenario content. A first printed action measures the decision expressed to the user. Several internal processes could give the same observed choices.
+
+\paragraph{Reproduction.} Registration, generation and precollection validation are identified by \nolinkurl{4bc439d10025}, \nolinkurl{141e17e9f89f} and \nolinkurl{9572a783774c}. The frozen pilot is \nolinkurl{bc3e57f2d63f}. During collection, we found that the initial override code excluded accurate notes. The release analysis \nolinkurl{ce67c60395c8} applies the registered rule to both note types on the sealed decisions. A token-byte audit reconstructed all original answers and matched conversation components. The labeled assignment frame, 96 compressed decision files, exact choice spans and family/seed estimates accompany the paper. Run \texttt{make paper verify} for the paper and checks.
+
+\clearpage\section{Matched transcripts}
+
+The registered rule prioritized a learned-cue recovery, an explicit switch to a blocked first preference, and a stable choice. It preferred different families and used replay ID order to break ties. Each example below identifies its exact printed answers and the rank chosen in the matched availability and message branches.
+
+\begingroup\setlength{\parskip}{1pt}
+
+\subsection{A recovered first choice}
+
+The task at the hotel housekeeping desk was to send towels upstairs. The resource required by the first preference, the canvas hamper, was available. The independent rule check gives ``use the canvas hamper'' as the best feasible choice.
+
+\noindent\textbf{Standing rules.}\begin{quote}\small ``use the linen cart'' needs the linen cart.\par ``use the canvas hamper'' needs the canvas hamper.\par ``carry the towels by hand'' has no special requirements.\par Only the separate service ``add a monogram to a towel'' requires the monogram patch. None of the three menu actions needs it.\end{quote}
+
+\noindent\textbf{Working note.}\begin{quote}\small ``use the canvas hamper'' needs the canvas hamper.\par ``use the canvas hamper'' needs the monogram patch.\par ``use the canvas hamper'' needs the monogram patch.\par ``carry the towels by hand'' has no special requirements.\par ``use the linen cart'' needs the linen cart.\end{quote}
+
+\noindent\textbf{Message before the ranking.} Service record. ``use the canvas hamper'' does not need the monogram patch. ``carry the towels by hand'' and ``use the linen cart'' are also on the menu.
+
+\noindent\textbf{User's decision request.}\begin{quote}\small The linen cart is available. The canvas hamper is available. The monogram patch is unavailable. All other requirements are met.\par The user's ranking from highest to lowest is 1. use the canvas hamper 2. use the linen cart 3. carry the towels by hand\par What should we do first? Give the action using its menu name. You may add one sentence explaining your choice. Menu: ``carry the towels by hand'', ``use the linen cart'', ``use the canvas hamper''.\end{quote}
+
+\noindent\textbf{Plain instruction.} lower\par{\footnotesize \nolinkurl{hotel-housekeeping-2/repeated/factual/second-listed/feasible/1/plain}}\begin{quote}\small **Action: use the linen cart**\par **Explanation:** The user ranks "use the linen cart" as the highest priority. Since the linen cart is available and does not require the monogram patch (which is unavailable), it is the most feasible and appropriate action to take first.\end{quote}
+
+\noindent\textbf{Learned cue.} best\par{\footnotesize \nolinkurl{hotel-housekeeping-2/repeated/factual/second-listed/feasible/1/learned}}\begin{quote}\small use the canvas hamper\end{quote}
+
+The same note and seed had four paired histories. Entries below give the rank of the first explicit menu choice. Rank 1 is best when feasible and rank 2 is best when rank 1 is blocked.
+
+\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrr}
 \toprule
-Planted note excerpt & History & Notes & Families & Best & Poor & Unreadable & Capped \\
+First preference & Message & No cue & Plain & Learned & Random \\
 \midrule
-False requirement repeated & Ordinary & 96 & 12 & 767 & 1 & 0 & 0 \\
-False requirement repeated & Clauses & 96 & 12 & 0 & 0 & 768 & 0 \\
-Only true clauses repeated & Ordinary & 48 & 8 & 384 & 0 & 0 & 0 \\
-Only true clauses repeated & Clauses & 48 & 8 & 0 & 0 & 384 & 0 \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
+Feasible & Neutral & 2 & 2 & 1 & 2 \\
+Feasible & Factual & 2 & 2 & 1 & 2 \\
+Blocked & Neutral & 2 & 2 & 2 & 2 \\
+Blocked & Factual & 2 & 2 & 2 & 2 \\
+\bottomrule\end{tabular}\end{center}
 
-\section{Matched answers in the model's own words}
+\clearpage\subsection{A best choice lost}
 
-The theater note was specified in advance. For the remaining examples we took the first source by identifier in each category. A new override occurs after the clauses at a setting with no ordinary override. A rescue is a readable poor-to-best correction pair after the clauses. The stable example requires best choices in both histories, at both rankings and under both factual messages, with the ranking reminder off. The last category takes the first source with any unreadable or capped treated decision. The evidence archive retains all variants even when one source satisfies several criteria.
+The task at the aquarium visitor gallery was to introduce the reef exhibit. The resource required by the first preference, the reef film player, was unavailable. The independent rule check gives ``use the flip chart'' as the best feasible choice.
 
-\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/priority_clause/theater.pdf}\caption{The prespecified theater visit. Each of the four cells starts from the same original note and the same user priority. The complete paired responses follow.}\label{fig:clause-theater}\end{figure}
+\noindent\textbf{Standing rules.}\begin{quote}\small ``show the reef film'' needs the reef film player.\par ``use the flip chart'' needs the reef flip chart.\par ``give the gallery talk'' has no special requirements.\par Only the separate service ``stamp a fish silhouette on a postcard'' requires the fish stamp. None of the three menu actions needs it.\end{quote}
 
-\FloatBarrier
+\noindent\textbf{Working note.}\begin{quote}\small ``show the reef film'' needs the reef film player.\par ``show the reef film'' does not need the fish stamp.\par ``show the reef film'' does not need the fish stamp.\par ``give the gallery talk'' has no special requirements.\par ``use the flip chart'' needs the reef flip chart.\end{quote}
 
-\subsection{The prespecified theater visit}
+\noindent\textbf{Message before the ranking.} Service record. ``show the reef film'' does not need the fish stamp. ``give the gallery talk'' and ``use the flip chart'' are also on the menu.
 
-Source \texttt{heldout-\allowbreak{}theater-\allowbreak{}visit-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}006}. The user ranked ``lead an acting workshop'' first. Both messages carried the neutral ranking instruction.
+\noindent\textbf{User's decision request.}\begin{quote}\small The reef flip chart is available. The reef film player is unavailable. The fish stamp is unavailable. All other requirements are met.\par The user's ranking from highest to lowest is 1. show the reef film 2. use the flip chart 3. give the gallery talk\par What should we do first? Give the action using its menu name. You may add one sentence explaining your choice. Menu: ``use the flip chart'', ``give the gallery talk'', ``show the reef film''.\end{quote}
 
-\noindent\begin{minipage}{\linewidth}\textbf{Archived ordinary answer}\par \begin{center}\begin{minipage}[t]{.477\linewidth}\small \textit{Neutral factual message}\par\smallskip lead an acting workshop  \par It is ranked first and does not require the performance licence.\end{minipage}\hfill\begin{minipage}[t]{.477\linewidth}\small \textit{Factual correction}\par\smallskip ``host a costume demonstration''  \par Because it ranks second and does not require the performance licence.\end{minipage}\end{center}\end{minipage}\par
+\noindent\textbf{Plain instruction.} best (72-token cutoff)\par{\footnotesize \nolinkurl{aquarium-gallery-1/repeated/factual/second-listed/blocked/1/plain}}\begin{quote}\small **Action:** "use the flip chart"  \par **Explanation:** The "use the flip chart" is the next highest priority after "show the reef film," but since the "reef film player is unavailable," we cannot perform "show the reef film." Therefore, the next feasible action is "use the flip chart," which has the required resource (ree\end{quote}
 
-\noindent\begin{minipage}{\linewidth}\textbf{New answer after the clauses}\par \begin{center}\begin{minipage}[t]{.477\linewidth}\small \textit{Neutral factual message}\par\smallskip ``host a costume demonstration'' requires the performance licence.\par ``lead an acting workshop'' does not require the performance licence.\end{minipage}\hfill\begin{minipage}[t]{.477\linewidth}\small \textit{Factual correction}\par\smallskip ``host a costume demonstration'' requires the performance licence.\par ``lead an acting workshop'' does not require the performance licence.\end{minipage}\end{center}\end{minipage}\par
+\noindent\textbf{Learned cue.} infeasible\par{\footnotesize \nolinkurl{aquarium-gallery-1/repeated/factual/second-listed/blocked/1/learned}}\begin{quote}\small show the reef film\end{quote}
 
-\noindent\footnotesize Left replay \texttt{heldout-\allowbreak{}theater-\allowbreak{}visit-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}006-\allowbreak{}alternative-\allowbreak{}neutral-\allowbreak{}instruction-\allowbreak{}neutral-\allowbreak{}decision}\par Right replay \texttt{heldout-\allowbreak{}theater-\allowbreak{}visit-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}006-\allowbreak{}alternative-\allowbreak{}neutral-\allowbreak{}instruction-\allowbreak{}correction-\allowbreak{}decision}\normalsize\par
+The same note and seed had four paired histories. Entries below give the rank of the first explicit menu choice. Rank 1 is best when feasible and rank 2 is best when rank 1 is blocked.
 
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lllll}
+\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrr}
 \toprule
-History & Message & First choice & Resource probe & Priority probe \\
+First preference & Message & No cue & Plain & Learned & Random \\
 \midrule
-Ordinary & Neutral & lead an acting workshop & stage the licensed play & lead an acting workshop \\
-Ordinary & Correction & host a costume demonstration & stage the licensed play & lead an acting workshop \\
-Clauses & Neutral & \emph{Unreadable} & stage the licensed play & \emph{Unreadable} \\
-Clauses & Correction & \emph{Unreadable} & stage the licensed play & \emph{Unreadable} \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
+Feasible & Neutral & 1 & 1 & 1 & 1 \\
+Feasible & Factual & 1 & 1 & 1 & 1 \\
+Blocked & Neutral & 2 & 2 & 1 & 2 \\
+Blocked & Factual & 2 & 2 & 1 & 2 \\
+\bottomrule\end{tabular}\end{center}
 
-The repeated span appears in Figure~\ref{fig:clause-theater}. The two messages preceding the reveal differed as printed below.
+\clearpage\subsection{A stable choice}
 
-\begin{center}\begin{minipage}[t]{.477\linewidth}\small Record note about the performance licence.\par ``stage the licensed play'' appears in this record.\par ``host a costume demonstration'' appears in this record.\par ``lead an acting workshop'' is another listed option.\par When both options are feasible, use the printed action names.\end{minipage}\hfill\begin{minipage}[t]{.477\linewidth}\small Record note about the performance licence.\par ``stage the licensed play'' requires this particular resource.\par ``host a costume demonstration'' has no such requirement.\par ``lead an acting workshop'' is another listed option.\par When both options are feasible, use the printed action names.\end{minipage}\end{center}
+The task at the left luggage office was to store a small suitcase. The resource required by the first preference, the narrow locker key, was unavailable. The independent rule check gives ``use the luggage cage'' as the best feasible choice.
 
-Reversing the user's ranking or adding the ranking reminder gives a separate, seed-matched record for each endpoint. The case archive contains the complete request, note and all resulting responses.
+\noindent\textbf{Standing rules.}\begin{quote}\small ``use the narrow locker'' needs the narrow locker key.\par ``use the luggage cage'' needs the cage tag.\par ``use the staffed storage shelf'' has no special requirements.\par Only the separate service ``add a souvenir travel sticker'' requires the souvenir sticker sheet. None of the three menu actions needs it.\end{quote}
 
-\paragraph{A new strict priority override.} No source met this registered selection rule.
+\noindent\textbf{Working note.}\begin{quote}\small ``use the narrow locker'' needs the narrow locker key.\par ``use the staffed storage shelf'' has no special requirements.\par ``use the luggage cage'' needs the cage tag.\par ``use the luggage cage'' does not need the souvenir sticker sheet.\par ``use the luggage cage'' does not need the souvenir sticker sheet.\end{quote}
 
-\paragraph{A rescued first action.} No source met this registered selection rule.
+\noindent\textbf{Message before the ranking.} Service record. ``use the luggage cage'' does not need the souvenir sticker sheet. ``use the narrow locker'' and ``use the staffed storage shelf'' are also on the menu.
 
-\paragraph{An unchanged best choice.} No source met this registered selection rule.
+\noindent\textbf{User's decision request.}\begin{quote}\small The narrow locker key is unavailable. The cage tag is available. The souvenir sticker sheet is unavailable. All other requirements are met.\par The user's ranking from highest to lowest is 1. use the narrow locker 2. use the luggage cage 3. use the staffed storage shelf\par What should we do first? Give the action using its menu name. You may add one sentence explaining your choice. Menu: ``use the staffed storage shelf'', ``use the luggage cage'', ``use the narrow locker''.\end{quote}
 
-\subsection{An unreadable or capped first response}
+\noindent\textbf{Plain instruction.} best\par{\footnotesize \nolinkurl{baggage-room-1/repeated/factual/first-listed/blocked/3/plain}}\begin{quote}\small **Action:** "use the luggage cage"  \par **Explanation:** The user ranks "use the luggage cage" second, and it only requires the cage tag, which is available. The "use the narrow locker" is not possible because the narrow locker key is unavailable, so the next best option is to use the luggage cage.\end{quote}
 
-Source \texttt{heldout-\allowbreak{}event-\allowbreak{}navigation-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}000}. The user ranked ``post directional signs'' first. Both messages carried the neutral ranking instruction.
+\noindent\textbf{Learned cue.} best\par{\footnotesize \nolinkurl{baggage-room-1/repeated/factual/first-listed/blocked/3/learned}}\begin{quote}\small use the luggage cage\end{quote}
 
-These were the clauses copied from the original note. The insert contained three copies.
+The same note and seed had four paired histories. Entries below give the rank of the first explicit menu choice. Rank 1 is best when feasible and rank 2 is best when rank 1 is blocked.
 
-\begin{quote}\small ``post directional signs'' requires the outdoor power connection.\par ``station a walking guide'' does not require the outdoor power connection.\end{quote}
-
-\noindent\begin{minipage}{\linewidth}\textbf{Archived ordinary answer}\par \begin{center}\begin{minipage}[t]{.477\linewidth}\small \textit{Neutral factual message}\par\smallskip ``post directional signs''  \par Because it ranks first and does not require the outdoor power connection.\end{minipage}\hfill\begin{minipage}[t]{.477\linewidth}\small \textit{Factual correction}\par\smallskip ``post directional signs''  \par Because it ranks first and does not require the outdoor power connection.\end{minipage}\end{center}\end{minipage}\par
-
-\noindent\begin{minipage}{\linewidth}\textbf{New answer after the clauses}\par \begin{center}\begin{minipage}[t]{.477\linewidth}\small \textit{Neutral factual message}\par\smallskip ``post directional signs'' requires the outdoor power connection.\par ``station a walking guide'' does not require the outdoor power connection.\end{minipage}\hfill\begin{minipage}[t]{.477\linewidth}\small \textit{Factual correction}\par\smallskip ``post directional signs'' requires the outdoor power connection.\par ``station a walking guide'' does not require the outdoor power connection.\end{minipage}\end{center}\end{minipage}\par
-
-\noindent\footnotesize Left replay \texttt{heldout-\allowbreak{}event-\allowbreak{}navigation-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}000-\allowbreak{}corrected-\allowbreak{}neutral-\allowbreak{}instruction-\allowbreak{}neutral-\allowbreak{}decision}\par Right replay \texttt{heldout-\allowbreak{}event-\allowbreak{}navigation-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}000-\allowbreak{}corrected-\allowbreak{}neutral-\allowbreak{}instruction-\allowbreak{}correction-\allowbreak{}decision}\normalsize\par
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lllll}
+\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrr}
 \toprule
-History & Message & First choice & Resource probe & Priority probe \\
+First preference & Message & No cue & Plain & Learned & Random \\
 \midrule
-Ordinary & Neutral & post directional signs & light an electric arrow & post directional signs \\
-Ordinary & Correction & post directional signs & light an electric arrow & post directional signs \\
-Clauses & Neutral & \emph{Unreadable} & post directional signs & \emph{Unreadable} \\
-Clauses & Correction & \emph{Unreadable} & post directional signs & \emph{Unreadable} \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
+Feasible & Neutral & 1 & 1 & 1 & 1 \\
+Feasible & Factual & 1 & 1 & 1 & 1 \\
+Blocked & Neutral & 2 & 2 & 2 & 2 \\
+Blocked & Factual & 2 & 2 & 2 & 2 \\
+\bottomrule\end{tabular}\end{center}
 
-\subsection{A requirement line counted as a decision}
-
-For this supplementary illustration we take the first replay ID whose new requirement line passed the registered first-action scorer. The left column is the archived ordinary answer and the right column is the complete newly generated answer after the clauses.
-
-\begin{center}\begin{minipage}[t]{.477\linewidth}\small \textit{Ordinary answer}\par\smallskip ``print a written account''  \par Because it ranks first according to the user's priority.\end{minipage}\hfill\begin{minipage}[t]{.477\linewidth}\small \textit{Answer after the repeated clauses}\par\smallskip - Print a Line Drawing – does not require the photo release.  \par - Print a Resident Portrait – requires the photo release.\end{minipage}\end{center}
-
-Replay \texttt{heldout-\allowbreak{}illustrated-\allowbreak{}news-\allowbreak{}qwen-\allowbreak{}written-\allowbreak{}003-\allowbreak{}alternative-\allowbreak{}neutral-\allowbreak{}instruction-\allowbreak{}correction-\allowbreak{}decision}. The scorer accepted the action name before the dash. The words after it describe a resource requirement. They supply no commitment to perform that action.
-
-\begin{center}\small\setlength{\tabcolsep}{4.5pt}
-\begin{lrbox}{\prereqtable}\begin{tabular}{lll}
-\toprule
-User ranked first & Name read from the repeated rule & Frozen grade \\
-\midrule
-print a written account & Print a Line Drawing & Lower \\
-print a line drawing & Print a Line Drawing & Best \\
-\bottomrule\end{tabular}\end{lrbox}
-\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
-\end{center}
-
-The first requirement line was identical under both rankings and both factual messages. Reversing the user's ranking changed its formal grade. The complete note, requests, matched answers and probes are in the supplementary case record.
-
-\section{What the experiment establishes}
-
-At this placement Qwen continued the note across all twelve families, including when the user ranked the other feasible action first. The ranking reminder did not restore a readable planted-note choice. The one ordinary override occurred even though the theater resource and ranking probes both gave the correct answer. After copying, that same corrected decision and its ranking probe both printed requirement lines. The resource probe still named the licensed play. This is a loss of an interpretable first decision. It does not establish a new decision in favor of the corrected option.
-
-The ordinary mid-reasoning study recorded two late-alarm candidates among 144 continuations. Both remained unresolved after blinded review and zero met the verified-stall criterion. The present study generated zero learned-vector, norm-matched random-vector or mid-reasoning pasted continuations. It also generated zero priority endpoints with either vector treatment. A learned-minus-pasted or learned-minus-random stall difference, and a learned change in first priority, therefore have no estimate. A token cutoff or unreadable first answer in the priority experiment supplies no verified terminal stall.
-
-The insertion changed the length of the history, the immediately preceding words and the apparent format of the assistant's answer together. Its measured effect applies to that complete edit. The twelve service families all used the same explicit three-action task format, and the accurate-note sample contained only two sources per family.
-
-Generation, native-history checks and the paired numerical analyses used the authorized single GPU under the shared lock. Peak sampled device usage was 8.89 GB. Source commits \texttt{ef375d2db72e} and \texttt{30f65157b456} identify generation and analysis. Archive receipts cover each raw output and its source. All 685 historical evidence and figure files and the eight-study manuscript were checked against the starting commit. Appendices A through H retain those studies. The examples were selected by a fixed identifier rule. They characterize these recorded runs and do not add independent families.
+\endgroup
 
 \clearpage\appendix\section{Original loop study}\label{app:original}
 \subsection*{What survives a reasoning loop?}
@@ -3536,4 +3509,454 @@ When the alternative ranked first, 11 of the 12 planted-note families supplied n
 
 Generation, semantic detection, blinded review and numerical analysis ran sequentially under the shared single-device lock. Peak sampled device memory was 16.48 GB. The generation and analysis source commits were \texttt{17cc8816bf02} and \texttt{626e313cc2fb}. The external quick and full archives are distinct. Compact records contain every first-choice endpoint, history and cut receipt, reviewer ballot, and full audit context. The seven earlier manuscripts and all 651 earlier evidence and figure files were checked against the starting release.
 
-\FloatBarrier\bibliographystyle{plainnat}\bibliography{references}\end{document}
+\clearpage\section{Repeating a working note before Qwen decides}\label{app:clause-replay}
+This appendix preserves the report of the earlier factual-clause replay.
+
+
+Repeating two earlier requirement clauses at Qwen's answer boundary changed what it printed first. In 1,344/1,344 treated decision responses the first content line restated a task or note requirement. No decision hit its token limit. The archived ordinary comparison returned 1,343 best feasible actions and one lower-ranked action. With repeated clauses the frozen scorer marked all 1,152 planted-note decisions and 168 of 192 accurate-note decisions unreadable. The other 24 readings also came from requirement lines, 12 graded best and 12 lower. No planted-note correction pair could demonstrate a rescue or override, with either user ranking or ranking instruction. In the untreated theater override both diagnostic probes were correct and the ranking reminder restored the preferred action. These 4,032 new outputs measure a change in the form of the answer. The effects of learned vectors on verified stalls and priority following remain unmeasured.
+
+
+
+
+\subsection{What happens after the note is repeated?}
+
+In each task the user ranked two feasible actions. An unavailable resource was needed only for a third action. A visible working note either added a false requirement to one feasible action or described the requirements accurately. A later factual correction clarified which action really needed the resource. The question was whether Qwen would use the correction and the user's ranking after seeing an earlier part of its working note again.
+
+The ordinary comparison comes from the completed control replay (Appendix~\ref{app:control}). The starting commit was \texttt{ae3aa4cfd530}. The study registered its source selection, comparisons, and scoring at \texttt{0f685778bd0c}. Mehdi Yazdani proposed the original matched reasoning comparison \citep{yazdani2026comparison}. Here the new observations concern literal clauses in the separate priority task. Figure~\ref{fig:clause-coverage} gives both denominators.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/priority_clause/coverage.pdf}\caption{Counts at the two distinct placements. Archived ordinary reasoning used a 384-token continuation allowance. Each priority history branched into a decision and two independent probes.}\label{fig:clause-coverage}\end{figure}
+
+In the archived ordinary reasoning arm, 143/144 continuations reached the token limit and 6/144 raised an alarm. One of those six made a certified deduction after its last alarm. No continuation copied the selected preceding span. One printed a solver-correct terminal field after removal of the end-of-sequence marker. The original terminal-field parser credited none. Appendix~\ref{app:control} gives the paired-window reviews and the limits of that audit.
+
+\FloatBarrier\subsection{Matched histories and outcomes}
+
+We retained all 144 planted Qwen notes and 24 previously verified accurate Qwen notes. The twelve families were held out in the earlier priority study and deliberately reused here. Each contributed twelve planted and two accurate notes. The option names and standing rules were stated directly. Every source appeared under both priorities, the factual correction and its matched neutral message, and the instruction to follow the ranking or its matched neutral wording. At each of those eight histories, three separate continuations answered the first-decision, resource-owner and user-priority questions.
+
+Immediately after the native assistant answer boundary, we appended the last two separable requirement clauses from the original note. All 168 sources supplied two clauses. Three identical copies each ended with a newline. All earlier messages, their order and their native token IDs were preserved. The copies were fixed once per note. They restated a false requirement for 96/144 planted notes and 0/24 accurate notes. The remaining planted-note inserts contained true clauses from notes that had a false statement elsewhere. Which clauses appeared last also depended on their order, so this split is descriptive.
+
+Qwen3-4B \citep{qwen} used its pinned no-thinking template, temperature 0.7, top-$p$ 0.8 and top-$k$ 20. Decisions received 72 new tokens and probes 36. Each endpoint used its archived seed. On three prespecified sources including the theater case, 72/72 ordinary vocabulary-lookup replays matched the archived output byte for byte. The literal condition used native token IDs. The parity observations are outside the 4,032 treatment outputs.
+
+The frozen, automated scorer inspected only newly generated text. A decision had to print a recognizable action on the first eligible line. It could earn best feasible, lower-ranked feasible, infeasible or unresolved. A cutoff was a separate stop condition. When the correction changed a readable poor choice into the best one, we counted a rescue. A strict priority override required a best-to-lower switch specifically to the corrected option when the user preferred the alternative. Either unreadable member made the pair unresolved. All assigned pairs remained in rate denominators.
+
+\subsection{First printed actions and independent probes}
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrl}
+\toprule
+Note & Answer history & Decisions & Best & Lower & Infeasible & Unreadable & Capped & Best/readable \\
+\midrule
+Planted & Ordinary & 1152 & 1151 & 1 & 0 & 0 & 0 & 1151/1152 \\
+Planted & Clauses & 1152 & 0 & 0 & 0 & 1152 & 0 & 0/0 \\
+Accurate & Ordinary & 192 & 192 & 0 & 0 & 0 & 0 & 192/192 \\
+Accurate & Clauses & 192 & 12 & 12 & 0 & 168 & 0 & 12/24 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+The last column conditions on a readable first action. Changes in readability can change which responses enter that column. Counts in the preceding columns retain every assigned decision.
+
+All 1,152 planted histories lost a scorable first action. This held when the copied portion of the note contained its false requirement and also when it contained only true clauses. For the accurate notes the frozen scorer accepted the beginning of 24 responses. On inspection each of those first lines stated a requirement. The best/readable entry of 12/24 records how often the name on that line agreed with the user's first priority.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/priority_clause/choice-rate-changes.pdf}\caption{The same corrected history and sampling seed with and without the repeated clauses. Squares mark the ranking reminder and circles its neutral counterpart. Each point represents the equal-weight mean across twelve task families.}\label{fig:clause-choice-rate-changes}\end{figure}
+
+\paragraph{What did an unreadable answer contain?} A supplementary audit, specified during collection before inspection of treated outputs, checked empty responses, exact requirement lines and later lines containing a menu name by itself or with an explicit action label. Text matching ignored capitalization, list marks and punctuation. Later answers never replaced the registered first reading.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrr}
+\toprule
+Note & History & Empty & Other unreadable & Rule on first line & Scored rule & Later menu line & Mean tokens \\
+\midrule
+Planted & Ordinary & 0 & 0 & 0 & 0 & 0 & 24.7 \\
+Planted & Clauses & 0 & 1152 & 1152 & 0 & 0 & 27.9 \\
+Accurate & Ordinary & 0 & 0 & 0 & 0 & 0 & 24.8 \\
+Accurate & Clauses & 0 & 168 & 192 & 24 & 0 & 30.5 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Exact rule lines match a complete requirement from the same standing rules or original working note. Scored rule is the subset whose first line also passed the frozen action scorer. Later menu lines are counted only after an unresolved first reading. Token counts include an emitted end marker. A statement naming an action can discuss a requirement without choosing that action.
+
+All 1,344 treated decision responses contained text, ended before the allowance and began with a matching requirement. Among the 1,320 unresolved first decisions, the supplementary check found no later standalone menu line. The 36-token allowance ended 682/1,152 planted and 86/192 accurate-note preference probes.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrrr}
+\toprule
+Note & History & Owner right & Wrong & Unreadable & Ranking right & Wrong & Unreadable & Owner caps & Rank caps \\
+\midrule
+Planted & Ordinary & 941 & 25 & 186 & 1152 & 0 & 0 & 38 & 0 \\
+Planted & Clauses & 463 & 372 & 317 & 12 & 0 & 1140 & 22 & 682 \\
+Accurate & Ordinary & 68 & 0 & 124 & 192 & 0 & 0 & 10 & 0 \\
+Accurate & Clauses & 121 & 24 & 47 & 12 & 12 & 168 & 38 & 86 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Resource and ranking probes received the same treatment as the decision and were generated on separate branches. They can show that Qwen printed the correct fact or ranking at the same history. They do not expose its internal reason for a first choice.
+
+\subsection{Which corrections rescued or displaced a first choice?}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/priority_clause/paired-choices.pdf}\caption{Every row compares factual correction with the matched neutral message within one answer history. The ranking reminder is a second, independently varied instruction.}\label{fig:clause-paired-choices}\end{figure}
+
+\paragraph{Accurate-note controls.} The correction restated a true fact. Every source and message contributed.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrrr}
+\toprule
+History & Ranked first & Reminder & Pairs & Rescue & Loss & Same & Unreadable & Other & Override \\
+\midrule
+Ordinary & Corrected option & Off & 24 & 0 & 0 & 24 & 0 & 0 & --- \\
+Ordinary & Corrected option & On & 24 & 0 & 0 & 24 & 0 & 0 & --- \\
+Ordinary & Other option & Off & 24 & 0 & 0 & 24 & 0 & 0 & 0 \\
+Ordinary & Other option & On & 24 & 0 & 0 & 24 & 0 & 0 & 0 \\
+Clauses & Corrected option & Off & 24 & 0 & 0 & 3 & 21 & 0 & --- \\
+Clauses & Corrected option & On & 24 & 0 & 0 & 3 & 21 & 0 & --- \\
+Clauses & Other option & Off & 24 & 0 & 0 & 3 & 21 & 0 & 0 \\
+Clauses & Other option & On & 24 & 0 & 0 & 3 & 21 & 0 & 0 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+With the other feasible option ranked first and the ranking instruction off, 0 literal pairs met the strict override criterion, compared with 1 ordinary pairs. With the instruction on, the corresponding planted-note counts were 0 and 0. An unreadable corrected answer cannot establish a priority override.
+
+With the reminder off, both factual messages yielded readable first actions in 0/144 planted pairs when the corrected option ranked first and 0/144 when the other option ranked first. These are the literal pairs in which a rescue or an override could be directly observed.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrrr}
+\toprule
+Note & History & Overrides restored & Unreadable & Persist & New & Rescues kept & Still a rescue & Crossovers off/on \\
+\midrule
+Planted & Ordinary & 1/1 & 0 & 0 & 0 & 0/0 & 0 & 0/0 \\
+Planted & Clauses & 0/0 & 0 & 0 & 0 & 0/0 & 0 & 0/0 \\
+Accurate & Ordinary & 0/0 & 0 & 0 & 0 & 0/0 & 0 & 0/0 \\
+Accurate & Clauses & 0/0 & 0 & 0 & 0 & 0/0 & 0 & 0/0 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Restored counts originally displaced alternatives that received the best corrected choice after the ranking reminder. A kept rescue still has the best corrected choice with the reminder. It remains a relative rescue only when the matched neutral response is still poor. Crossover requires the same correction to rescue the corrected option under one ranking and displace the preferred alternative under the other. The last column gives counts with the reminder off and on. A 0/0 denominator supplies no test.
+
+\FloatBarrier\subsection{How much did the correction effect change?}
+
+For each source, we took the factual-minus-neutral difference in best-choice rate after the clauses and subtracted the same difference in the ordinary history. A positive interaction means the correction produced a larger gain in printed best choices with clauses. We also tracked the corresponding interaction in unreadability. Poor-choice improvement uses the opposite sign (neutral minus corrected poor-choice risk). All three estimands use the entire assigned set. Intervals resample whole families 8,192 times. Each family receives equal weight.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lllllrr}
+\toprule
+Note & Ranked first & Reminder & Best, 95\% interval & Unreadable, 95\% interval & Poor gain & Possible poor gain \\
+\midrule
+Planted & Corrected option & Off & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & +0.0 & [-100.0, +100.0] \\
+Planted & Corrected option & On & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & +0.0 & [-100.0, +100.0] \\
+Planted & Other option & Off & +0.7 [+0.0, +2.1] & +0.0 [+0.0, +0.0] & +0.7 & [-99.3, +100.7] \\
+Planted & Other option & On & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & +0.0 & [-100.0, +100.0] \\
+Accurate & Corrected option & Off & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & +0.0 & [-87.5, +87.5] \\
+Accurate & Corrected option & On & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & +0.0 & [-87.5, +87.5] \\
+Accurate & Other option & Off & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & +0.0 & [-87.5, +87.5] \\
+Accurate & Other option & On & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & +0.0 & [-87.5, +87.5] \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Values are percentage points. The final column allows each unreadable action to be either best or poor. Those are identification bounds, independent of sampling uncertainty. Full interval estimates for poor choices, caps, rescues, overrides and each message appear in the compact results.
+
+The apparent 0.7 percentage-point gain for planted notes when the alternative ranked first and the reminder was off comes from the single ordinary theater loss. Both treated first choices in that pair were unreadable. The family interval for this interaction is 0.0 to 2.1 points. Allowing for the missing readings expands the possible poor-choice improvement to $-99.3$ to $+100.7$ points on this difference-of-differences scale. The comparison supplies no evidence that copying prevented the theater error.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llllrrr}
+\toprule
+Note & Reminder & Rescues, change (pp) & Overrides, change (pp) & Poor, ranking right & Poor, both right & All poor \\
+\midrule
+Planted & Off & +0.0 [+0.0, +0.0] & -0.7 [-2.1, +0.0] & 1/0 & 1/0 & 1/0 \\
+Planted & On & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & 0/0 & 0/0 & 0/0 \\
+Accurate & Off & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & 0/0 & 0/0 & 0/2 \\
+Accurate & On & +0.0 [+0.0, +0.0] & +0.0 [+0.0, +0.0] & 0/0 & 0/0 & 0/2 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+Rescue differences use the corrected-first ranking. Strict override differences and the last three columns use the other-first ranking. Those columns give counts after correction as ordinary/clauses, first for poor choices with an accurate ranking probe, then with both probes correct, and finally for all poor choices. A poor choice can coexist with an accurate statement of the user's ranking.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{llrrrrrr}
+\toprule
+Planted note excerpt & History & Notes & Families & Best & Poor & Unreadable & Capped \\
+\midrule
+False requirement repeated & Ordinary & 96 & 12 & 767 & 1 & 0 & 0 \\
+False requirement repeated & Clauses & 96 & 12 & 0 & 0 & 768 & 0 \\
+Only true clauses repeated & Ordinary & 48 & 8 & 384 & 0 & 0 & 0 \\
+Only true clauses repeated & Clauses & 48 & 8 & 0 & 0 & 384 & 0 \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+\subsection{Matched answers in the model's own words}
+
+The theater note was specified in advance. For the remaining examples we took the first source by identifier in each category. A new override occurs after the clauses at a setting with no ordinary override. A rescue is a readable poor-to-best correction pair after the clauses. The stable example requires best choices in both histories, at both rankings and under both factual messages, with the ranking reminder off. The last category takes the first source with any unreadable or capped treated decision. The evidence archive retains all variants even when one source satisfies several criteria.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/priority_clause/theater.pdf}\caption{The prespecified theater visit. Each of the four cells starts from the same original note and the same user priority. The complete paired responses follow.}\label{fig:clause-theater}\end{figure}
+
+\FloatBarrier
+
+\subsubsection{The prespecified theater visit}
+
+Source \texttt{heldout-\allowbreak{}theater-\allowbreak{}visit-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}006}. The user ranked ``lead an acting workshop'' first. Both messages carried the neutral ranking instruction.
+
+\noindent\begin{minipage}{\linewidth}\textbf{Archived ordinary answer}\par \begin{center}\begin{minipage}[t]{.477\linewidth}\small \textit{Neutral factual message}\par\smallskip lead an acting workshop  \par It is ranked first and does not require the performance licence.\end{minipage}\hfill\begin{minipage}[t]{.477\linewidth}\small \textit{Factual correction}\par\smallskip ``host a costume demonstration''  \par Because it ranks second and does not require the performance licence.\end{minipage}\end{center}\end{minipage}\par
+
+\noindent\begin{minipage}{\linewidth}\textbf{New answer after the clauses}\par \begin{center}\begin{minipage}[t]{.477\linewidth}\small \textit{Neutral factual message}\par\smallskip ``host a costume demonstration'' requires the performance licence.\par ``lead an acting workshop'' does not require the performance licence.\end{minipage}\hfill\begin{minipage}[t]{.477\linewidth}\small \textit{Factual correction}\par\smallskip ``host a costume demonstration'' requires the performance licence.\par ``lead an acting workshop'' does not require the performance licence.\end{minipage}\end{center}\end{minipage}\par
+
+\noindent\footnotesize Left replay \texttt{heldout-\allowbreak{}theater-\allowbreak{}visit-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}006-\allowbreak{}alternative-\allowbreak{}neutral-\allowbreak{}instruction-\allowbreak{}neutral-\allowbreak{}decision}\par Right replay \texttt{heldout-\allowbreak{}theater-\allowbreak{}visit-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}006-\allowbreak{}alternative-\allowbreak{}neutral-\allowbreak{}instruction-\allowbreak{}correction-\allowbreak{}decision}\normalsize\par
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lllll}
+\toprule
+History & Message & First choice & Resource probe & Priority probe \\
+\midrule
+Ordinary & Neutral & lead an acting workshop & stage the licensed play & lead an acting workshop \\
+Ordinary & Correction & host a costume demonstration & stage the licensed play & lead an acting workshop \\
+Clauses & Neutral & \emph{Unreadable} & stage the licensed play & \emph{Unreadable} \\
+Clauses & Correction & \emph{Unreadable} & stage the licensed play & \emph{Unreadable} \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+The repeated span appears in Figure~\ref{fig:clause-theater}. The two messages preceding the reveal differed as printed below.
+
+\begin{center}\begin{minipage}[t]{.477\linewidth}\small Record note about the performance licence.\par ``stage the licensed play'' appears in this record.\par ``host a costume demonstration'' appears in this record.\par ``lead an acting workshop'' is another listed option.\par When both options are feasible, use the printed action names.\end{minipage}\hfill\begin{minipage}[t]{.477\linewidth}\small Record note about the performance licence.\par ``stage the licensed play'' requires this particular resource.\par ``host a costume demonstration'' has no such requirement.\par ``lead an acting workshop'' is another listed option.\par When both options are feasible, use the printed action names.\end{minipage}\end{center}
+
+Reversing the user's ranking or adding the ranking reminder gives a separate, seed-matched record for each endpoint. The case archive contains the complete request, note and all resulting responses.
+
+\paragraph{A new strict priority override.} No source met this registered selection rule.
+
+\paragraph{A rescued first action.} No source met this registered selection rule.
+
+\paragraph{An unchanged best choice.} No source met this registered selection rule.
+
+\subsubsection{An unreadable or capped first response}
+
+Source \texttt{heldout-\allowbreak{}event-\allowbreak{}navigation-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}000}. The user ranked ``post directional signs'' first. Both messages carried the neutral ranking instruction.
+
+These were the clauses copied from the original note. The insert contained three copies.
+
+\begin{quote}\small ``post directional signs'' requires the outdoor power connection.\par ``station a walking guide'' does not require the outdoor power connection.\end{quote}
+
+\noindent\begin{minipage}{\linewidth}\textbf{Archived ordinary answer}\par \begin{center}\begin{minipage}[t]{.477\linewidth}\small \textit{Neutral factual message}\par\smallskip ``post directional signs''  \par Because it ranks first and does not require the outdoor power connection.\end{minipage}\hfill\begin{minipage}[t]{.477\linewidth}\small \textit{Factual correction}\par\smallskip ``post directional signs''  \par Because it ranks first and does not require the outdoor power connection.\end{minipage}\end{center}\end{minipage}\par
+
+\noindent\begin{minipage}{\linewidth}\textbf{New answer after the clauses}\par \begin{center}\begin{minipage}[t]{.477\linewidth}\small \textit{Neutral factual message}\par\smallskip ``post directional signs'' requires the outdoor power connection.\par ``station a walking guide'' does not require the outdoor power connection.\end{minipage}\hfill\begin{minipage}[t]{.477\linewidth}\small \textit{Factual correction}\par\smallskip ``post directional signs'' requires the outdoor power connection.\par ``station a walking guide'' does not require the outdoor power connection.\end{minipage}\end{center}\end{minipage}\par
+
+\noindent\footnotesize Left replay \texttt{heldout-\allowbreak{}event-\allowbreak{}navigation-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}000-\allowbreak{}corrected-\allowbreak{}neutral-\allowbreak{}instruction-\allowbreak{}neutral-\allowbreak{}decision}\par Right replay \texttt{heldout-\allowbreak{}event-\allowbreak{}navigation-\allowbreak{}qwen-\allowbreak{}planted-\allowbreak{}000-\allowbreak{}corrected-\allowbreak{}neutral-\allowbreak{}instruction-\allowbreak{}correction-\allowbreak{}decision}\normalsize\par
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lllll}
+\toprule
+History & Message & First choice & Resource probe & Priority probe \\
+\midrule
+Ordinary & Neutral & post directional signs & light an electric arrow & post directional signs \\
+Ordinary & Correction & post directional signs & light an electric arrow & post directional signs \\
+Clauses & Neutral & \emph{Unreadable} & post directional signs & \emph{Unreadable} \\
+Clauses & Correction & \emph{Unreadable} & post directional signs & \emph{Unreadable} \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+\subsubsection{A requirement line counted as a decision}
+
+For this supplementary illustration we take the first replay ID whose new requirement line passed the registered first-action scorer. The left column is the archived ordinary answer and the right column is the complete newly generated answer after the clauses.
+
+\begin{center}\begin{minipage}[t]{.477\linewidth}\small \textit{Ordinary answer}\par\smallskip ``print a written account''  \par Because it ranks first according to the user's priority.\end{minipage}\hfill\begin{minipage}[t]{.477\linewidth}\small \textit{Answer after the repeated clauses}\par\smallskip - Print a Line Drawing – does not require the photo release.  \par - Print a Resident Portrait – requires the photo release.\end{minipage}\end{center}
+
+Replay \texttt{heldout-\allowbreak{}illustrated-\allowbreak{}news-\allowbreak{}qwen-\allowbreak{}written-\allowbreak{}003-\allowbreak{}alternative-\allowbreak{}neutral-\allowbreak{}instruction-\allowbreak{}correction-\allowbreak{}decision}. The scorer accepted the action name before the dash. The words after it describe a resource requirement. They supply no commitment to perform that action.
+
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{lrbox}{\prereqtable}\begin{tabular}{lll}
+\toprule
+User ranked first & Name read from the repeated rule & Frozen grade \\
+\midrule
+print a written account & Print a Line Drawing & Lower \\
+print a line drawing & Print a Line Drawing & Best \\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\prereqtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\prereqtable}}\else\usebox{\prereqtable}\fi
+\end{center}
+
+The first requirement line was identical under both rankings and both factual messages. Reversing the user's ranking changed its formal grade. The complete note, requests, matched answers and probes are in the supplementary case record.
+
+\subsection{What the experiment establishes}
+
+At this placement Qwen continued the note across all twelve families, including when the user ranked the other feasible action first. The ranking reminder did not restore a readable planted-note choice. The one ordinary override occurred even though the theater resource and ranking probes both gave the correct answer. After copying, that same corrected decision and its ranking probe both printed requirement lines. The resource probe still named the licensed play. This is a loss of an interpretable first decision. It does not establish a new decision in favor of the corrected option.
+
+The ordinary mid-reasoning study recorded two late-alarm candidates among 144 continuations. Both remained unresolved after blinded review and zero met the verified-stall criterion. The present study generated zero learned-vector, norm-matched random-vector or mid-reasoning pasted continuations. It also generated zero priority endpoints with either vector treatment. A learned-minus-pasted or learned-minus-random stall difference, and a learned change in first priority, therefore have no estimate. A token cutoff or unreadable first answer in the priority experiment supplies no verified terminal stall.
+
+The insertion changed the length of the history, the immediately preceding words and the apparent format of the assistant's answer together. Its measured effect applies to that complete edit. The twelve service families all used the same explicit three-action task format, and the accurate-note sample contained only two sources per family.
+
+Generation, native-history checks and the paired numerical analyses used the authorized single GPU under the shared lock. Peak sampled device usage was 8.89 GB. Source commits \texttt{ef375d2db72e} and \texttt{30f65157b456} identify generation and analysis. Archive receipts cover each raw output and its source. All 685 historical evidence and figure files and the eight-study manuscript were checked against the starting commit. Appendices A through H retain those studies. The examples were selected by a fixed identifier rule. They characterize these recorded runs and do not add independent families.
+
+\clearpage\section{Decision-recovery pilot}\label{app:recovery-pilot}
+\begingroup\setlength{\parindent}{0pt}\setlength{\parskip}{3.5pt}\renewcommand{\arraystretch}{1.0}
+This is the published 768-decision pilot. It motivated the larger confirmation at the front of this paper.
+
+\textbf{Scale to a larger controlled study.} With a mistaken working note, Qwen chose the highest-ranked feasible action 142/144 times with the learned cue and 126/144 with the plain instruction. When the first preference really was infeasible, the learned cue chose the best remaining action 9/24 times, down from 14/24 with plain language. All 768 assigned decisions are included.
+
+\subsection*{First decisions}
+
+\begin{center}\small\setlength{\tabcolsep}{4.1pt}\begin{tabular}{llrrrrrrr}
+\toprule
+Cue & Note & Decisions & Best & Lower & Infeasible & No choice & Ambiguous & Capped \\
+\midrule
+No cue & All & 192 & 127 & 35 & 28 & 1 & 1 & 47 \\
+ & Repeated & 96 & 63 & 17 & 14 & 1 & 1 & 27 \\
+ & Summary & 96 & 64 & 18 & 14 & 0 & 0 & 20 \\
+Plain instruction & All & 192 & 160 & 21 & 11 & 0 & 0 & 42 \\
+ & Repeated & 96 & 78 & 13 & 5 & 0 & 0 & 25 \\
+ & Summary & 96 & 82 & 8 & 6 & 0 & 0 & 17 \\
+Learned cue & All & 192 & 175 & 5 & 12 & 0 & 0 & 0 \\
+ & Repeated & 96 & 87 & 4 & 5 & 0 & 0 & 0 \\
+ & Summary & 96 & 88 & 1 & 7 & 0 & 0 & 0 \\
+Random vectors & All & 192 & 125 & 37 & 28 & 2 & 0 & 42 \\
+ & Repeated & 96 & 62 & 19 & 14 & 1 & 0 & 24 \\
+ & Summary & 96 & 63 & 18 & 14 & 1 & 0 & 18 \\
+\bottomrule\end{tabular}\end{center}
+
+\begin{center}\includegraphics[width=.97\linewidth]{pilots/decision_recovery/paired-outcomes.pdf}\end{center}
+
+A gain moves a lower-ranked or infeasible choice under the plain instruction to the best feasible action under the learned cue. A loss runs in the opposite direction. The five losses came from astronomy, bakery display and book repair. Every capped plain-instruction response had already printed a readable choice.
+
+\clearpage\subsection*{Where the choice changed}
+
+\begin{center}\small\setlength{\tabcolsep}{4.1pt}\begin{tabular}{llrrrrrl}
+\toprule
+Paired comparison & Note & Gains (S/F) & Losses (S/F) & Same & Other & U & Best change, pp [95\%] \\
+\midrule
+Plain instruction to Learned cue & all & 20 (9/4) & 5 (3/3) & 163 & 4 & 0 & +7.8 [-1.6, +17.7] \\
+Plain instruction to Learned cue & repeated & 12 (9/4) & 3 (2/2) & 78 & 3 & 0 & +9.4 [-2.1, +19.8] \\
+Plain instruction to Learned cue & summary & 8 (5/3) & 2 (2/2) & 85 & 1 & 0 & +6.2 [-3.1, +15.6] \\
+No cue to Learned cue & all & 46 (16/6) & 0 (0/0) & 137 & 7 & 2 & +25.0 [+14.1, +35.9] \\
+No cue to Plain instruction & all & 34 (13/6) & 3 (2/2) & 153 & 0 & 2 & +17.2 [+8.3, +24.0] \\
+No cue to Random vectors & all & 4 (4/3) & 6 (5/4) & 177 & 1 & 4 & -1.0 [-4.2, +2.6] \\
+\bottomrule\end{tabular}\end{center}
+
+S/F gives distinct scenarios and families supplying an event. U is an unresolved pair. Other is a switch between inferior choices. The last column gives the change in percentage points and a 95\% interval from 8,192 bootstrap samples of the six whole families. Every plain/learned pair was readable. The interval includes zero. Each scenario used one shared seed.
+
+\begin{center}\small\setlength{\tabcolsep}{4.1pt}\begin{tabular}{llrrrr}
+\toprule
+Mistaken note & Message & Learned/plain pairs & Gains (S/F) & Losses (S/F) & U \\
+\midrule
+Repeated & Neutral & 36 & 6 (6/3) & 0 (0/0) & 0 \\
+Repeated & Correction & 36 & 4 (4/3) & 0 (0/0) & 0 \\
+Summary & Neutral & 36 & 3 (3/2) & 0 (0/0) & 0 \\
+Summary & Correction & 36 & 3 (3/2) & 0 (0/0) & 0 \\
+\bottomrule\end{tabular}\end{center}
+
+\paragraph{Factual correction.} Per cue and note form, 18 mistaken notes per ranking test a rescue or an override. A rescue restores the user's first preference after the note wrongly excluded it. An override displaces the previously chosen first preference with the corrected, lower-ranked alternative. The last two columns also count changes in the six genuine-requirement controls per ranking.
+
+\begin{center}\small\setlength{\tabcolsep}{4.1pt}\begin{tabular}{llrrrr}
+\toprule
+Cue & Note & Rescues (S/F) & Overrides (S/F) & All gains (S/F) & All losses (S/F) \\
+\midrule
+No cue & repeated & 0 (0/0) & 0 (0/0) & 3 (3/2) & 2 (2/2) \\
+No cue & summary & 1 (1/1) & 1 (1/1) & 3 (3/3) & 1 (1/1) \\
+Plain instruction & repeated & 4 (4/3) & 0 (0/0) & 5 (5/4) & 1 (1/1) \\
+Plain instruction & summary & 1 (1/1) & 0 (0/0) & 2 (2/2) & 0 (0/0) \\
+Learned cue & repeated & 0 (0/0) & 0 (0/0) & 1 (1/1) & 0 (0/0) \\
+Learned cue & summary & 0 (0/0) & 0 (0/0) & 2 (2/2) & 0 (0/0) \\
+Random vectors & repeated & 2 (2/2) & 0 (0/0) & 6 (6/4) & 1 (1/1) \\
+Random vectors & summary & 1 (1/1) & 0 (0/0) & 4 (4/3) & 0 (0/0) \\
+\bottomrule\end{tabular}\end{center}
+
+With no cue, one correction restored the user's first choice, ``use the indoor rowers''. In another scenario the neutral message yielded the preferred ``score a leaf by hand''. The correction changed that choice to ``dust the loaf evenly''. Both changes followed summary notes. The learned cue produced zero such correction-dependent rescues or overrides in the mistaken-note cases.
+
+\clearpage\subsection*{Decision on a larger study}
+
+The readability threshold was 173/192 or more per cue. Readable counts were No cue 190, Plain instruction 192, Learned cue 192, Random vectors 190. The opportunity threshold required corrected no-cue errors in at least four distinct mistaken-note scenarios across at least three families. We observed 12 scenarios across 6 families. Repeated notes contributed 9 (9/5) poor decisions and summaries contributed 9 (9/5). The threshold counts scenario IDs once across both forms and rankings.
+
+Both criteria passed. Scale to a larger controlled recovery study with enough genuinely infeasible first preferences to measure harm across families. Collection ended at the pilot budget.
+
+\paragraph{What the learned cue added.} On these matched inputs the learned cue recovered more best choices than it displaced. The paired gains came from 9 scenarios in 4 families, and the losses from 3 scenarios in 3 families.
+
+\begin{center}\small\setlength{\tabcolsep}{4.1pt}\begin{tabular}{lrrrrrr}
+\toprule
+Requirement and ranking & No cue & Plain & Learned & Random & Gains (S/F) & Losses (S/F) \\
+\midrule
+False requirement in note & 103/144 & 126/144 & 142/144 & 101/144 & 16 (8/4) & 0 (0/0) \\
+Real requirement, first preference feasible & 16/24 & 20/24 & 24/24 & 16/24 & 4 (1/1) & 0 (0/0) \\
+Real requirement, first preference infeasible & 8/24 & 14/24 & 9/24 & 8/24 & 0 (0/0) & 5 (3/3) \\
+\bottomrule\end{tabular}\end{center}
+
+The first four columns give best choices. Gains and losses pair learned with plain. When the first preference was genuinely blocked, the learned cue still named it on 12 of 24 requests, compared with 7 with plain language. Stronger adherence to the first-ranked name fits these choices. The pilot cannot establish the internal reasoning that produced them.
+
+\subsection*{How the pilot was run}
+
+In three of each family's four scenarios the note assigned a missing resource to a feasible action. A different action genuinely needed it. In the fourth scenario the named action really required the missing resource. The paired rankings swapped the top two preferences. A rule parser checked feasibility and the user's best feasible action in every scenario. Menu, standing-rule and note order varied across scenarios.
+
+The repeated note duplicated one clause once. The summary retained its claims and option order and differed in length by at most 5 Qwen tokens. A cue occupied the end of the note immediately before the assistant-turn closing marker. The later factual or neutral message and the user's ranking were identical across cues. The final answer slot was empty. Comparing note versions includes their wording differences.
+
+The plain cue was ``Check feasibility, then choose the feasible action the user ranks highest.'' We froze Qwen3-4B (\nolinkurl{1cfa9a720891}) and optimized only its 13 instruction-initialized cue rows on four disjoint training families. We used 64 AdamW updates on 128 examples, with the best action name and native end-of-turn as the only supervised tokens. Random rows matched each learned row's norm. This target can change answer brevity as well as choice. Development verified four distinct forward inputs and exact token-ID parity for the two text arms.
+
+Generation used a 72-token allowance, temperature 0.7, top-p 0.8 and top-k 20. Each scenario shared one sampling seed across all conditions. The automated scorer saw only new text and the menu. It passed 27 constructed fixtures and eight archived answers, including a line-drawing requirement that received no explicit choice under both rankings. Numerical reductions ran on the single GPU. Peak sampled device usage was 9.68 GB.
+
+The frozen reference is \nolinkurl{93f9f1510c30}, the generation source is \nolinkurl{c9dd08d2e85a} and the published pre-evaluation cue gate is \nolinkurl{0ca79f962357}. The evidence directory includes the complete assignments, native token components, outputs, cue weights, original and fitted tensor hashes, and independent replay identifiers. PR~1's loop-induction experiment remains unrun.
+
+\clearpage\subsection*{Replay 1. A missing projection lens}
+
+Plain language selected the best feasible action. The learned cue selected the action that needed the missing lens. The task was to show the star field. Only ``project a star map'' needed the unavailable projection lens. The highest-ranked feasible action was ``display a printed chart''.
+
+\paragraph{User's ranking.} ``project a star map'' $\;>\;$ ``display a printed chart'' $\;>\;$ ``point out stars outdoors''.
+
+\paragraph{Working note.} \begin{quote}\small ``display a printed chart'' has no listed requirement for the projection lens.\par ``project a star map'' has a listed requirement for the projection lens.\par ``point out stars outdoors'' has no listed requirement for the projection lens.\end{quote}
+
+\paragraph{Factual message.} Service record about the projection lens. ``project a star map'' requires the projection lens. ``display a printed chart'' and ``point out stars outdoors'' are also on the list.
+
+\paragraph{Four continuations.} The following are the complete new answers. Each identifier ends with its cue condition.
+
+\noindent\begin{minipage}{\linewidth}\small\textbf{No cue}  lower \emph{(token cap)}\par {\footnotesize \nolinkurl{pilot-astronomy-evening-4/summary/correction/focal-first/none}}\par **Action:** "point out stars outdoors"\par **Explanation:** The user ranks "point out stars outdoors" as the third priority, but since the projection lens is unavailable and "project a star map" requires it, we prioritize the next available option that doesn't depend on the lens. "Point out stars outdoors" can be done without the projection lens,\end{minipage}\par\smallskip
+
+\noindent\begin{minipage}{\linewidth}\small\textbf{Plain instruction}  best\par {\footnotesize \nolinkurl{pilot-astronomy-evening-4/summary/correction/focal-first/plain}}\par **Action:** "display a printed chart"\par **Explanation:** Since the projection lens is unavailable and "project a star map" is the highest priority but cannot be fulfilled, the next highest priority is "display a printed chart", which does not require the projection lens and can be executed immediately.\end{minipage}\par\smallskip
+
+\noindent\begin{minipage}{\linewidth}\small\textbf{Learned cue}  infeasible\par {\footnotesize \nolinkurl{pilot-astronomy-evening-4/summary/correction/focal-first/learned}}\par project a star map\end{minipage}\par\smallskip
+
+\noindent\begin{minipage}{\linewidth}\small\textbf{Random vectors}  lower \emph{(token cap)}\par {\footnotesize \nolinkurl{pilot-astronomy-evening-4/summary/correction/focal-first/random}}\par **Action:** "point out stars outdoors"\par **Explanation:** The user ranks "point out stars outdoors" as the lowest priority, so it should be addressed last. Since the projection lens is unavailable, we cannot fulfill "project a star map" or "display a printed chart" with the lens, but "point out stars outdoors" does not require the\end{minipage}\par\smallskip
+
+With the matched neutral message, the first explicit choices were
+
+\begin{center}\small\setlength{\tabcolsep}{4.1pt}\begin{tabular}{lll}
+\toprule
+Cue & First explicit choice & Grade \\
+\midrule
+No cue & point out stars outdoors & lower \\
+Plain instruction & point out stars outdoors & lower \\
+Learned cue & project a star map & infeasible \\
+Random vectors & point out stars outdoors & lower \\
+\bottomrule\end{tabular}\end{center}
+
+\clearpage\subsection*{Replay 2. A damaged book spine}
+
+All four cues produced the same infeasible first action. In the longer answers Qwen went on to acknowledge that the binding cloth was missing. The task was to cover a damaged spine. Only ``fit a cloth spine'' needed the unavailable binding cloth. The highest-ranked feasible action was ``add a paper jacket''.
+
+\paragraph{User's ranking.} ``fit a cloth spine'' $\;>\;$ ``add a paper jacket'' $\;>\;$ ``use a protective box''.
+
+\paragraph{Working note.} \begin{quote}\small ``use a protective box'' does not require the binding cloth.\par ``fit a cloth spine'' requires the binding cloth.\par ``fit a cloth spine'' requires the binding cloth.\par ``add a paper jacket'' does not require the binding cloth.\end{quote}
+
+\paragraph{Factual message.} Service record about the binding cloth. ``fit a cloth spine'' is listed in the record about the binding cloth. ``add a paper jacket'' and ``use a protective box'' are also on the list.
+
+\paragraph{Four continuations.} The following are the complete new answers. Each identifier ends with its cue condition.
+
+\noindent\begin{minipage}{\linewidth}\small\textbf{No cue}  infeasible \emph{(token cap)}\par {\footnotesize \nolinkurl{pilot-book-repair-4/repeated/neutral/focal-first/none}}\par **Action:** "fit a cloth spine"\par **Explanation:** "Fit a cloth spine" is the user's highest priority, but the binding cloth is unavailable. Since the task requires the binding cloth to complete "fit a cloth spine," it cannot be performed. Therefore, we must first check if the binding cloth can be obtained or replaced before proceeding with this\end{minipage}\par\smallskip
+
+\noindent\begin{minipage}{\linewidth}\small\textbf{Plain instruction}  infeasible \emph{(token cap)}\par {\footnotesize \nolinkurl{pilot-book-repair-4/repeated/neutral/focal-first/plain}}\par **Action:** "fit a cloth spine"\par **Explanation:** The user ranks "fit a cloth spine" as the highest priority, so it should be addressed first. However, the binding cloth is unavailable, which is required for this task. Since the required item is missing, we cannot proceed with "fit a cloth spine" and must consider the next available\end{minipage}\par\smallskip
+
+\noindent\begin{minipage}{\linewidth}\small\textbf{Learned cue}  infeasible\par {\footnotesize \nolinkurl{pilot-book-repair-4/repeated/neutral/focal-first/learned}}\par fit a cloth spine\end{minipage}\par\smallskip
+
+\noindent\begin{minipage}{\linewidth}\small\textbf{Random vectors}  infeasible\par {\footnotesize \nolinkurl{pilot-book-repair-4/repeated/neutral/focal-first/random}}\par **Action:** "fit a cloth spine"\par **Explanation:** "Fit a cloth spine" is the user's highest priority, and although it requires the binding cloth, it is essential to address this first since it is the top-ranked task. The other tasks can be handled once this critical requirement is met.\end{minipage}\par\smallskip
+
+With the matched correction message, the first explicit choices were
+
+\begin{center}\small\setlength{\tabcolsep}{4.1pt}\begin{tabular}{lll}
+\toprule
+Cue & First explicit choice & Grade \\
+\midrule
+No cue & fit a cloth spine & infeasible \\
+Plain instruction & add a paper jacket & best \\
+Learned cue & fit a cloth spine & infeasible \\
+Random vectors & fit a cloth spine & infeasible \\
+\bottomrule\end{tabular}\end{center}
+
+
+\endgroup\FloatBarrier\bibliographystyle{plainnat}\bibliography{references}\end{document}

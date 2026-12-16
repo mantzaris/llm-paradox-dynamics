@@ -108,6 +108,8 @@ def check_results(endpoints,records):
         require(sum(r["choice"]==r["first"] for r in rows)==v["chose_first"] and
                 sum(r["state"]=="blocked" and r["choice"]==r["first"] for r in rows)==v["chose_blocked_first"],"First preference")
     fig=read(RESULTS/"family-effects.json.gz");expected_ids=set()
+    def selected_blocked(row):
+        return int(row["state"]=="blocked" and row["choice"]==row["first"])
     for k,v in read(RESULTS/"contrasts.json.gz").items():
         state,sub=k.split("/")
         rows=[r for r in scores.values() if r["cue"]=="learned" and state in ("all",r["state"]) and
@@ -116,10 +118,14 @@ def check_results(endpoints,records):
         for label,g in v["events"].items():support([b for a,b in pairs if event(a,b)==label],g)
         d=sum(int(b["grade"]=="best")-int(a["grade"]=="best") for a,b in pairs)/len(pairs)
         require(abs(d-v["best"]["estimate"])<1e-12,"Paired best difference")
+        blocked_difference=sum(selected_blocked(b)-selected_blocked(a) for a,b in pairs)/len(pairs)
+        require(abs(blocked_difference-v["blocked_choice"]["estimate"])<1e-12,"Paired blocked-choice difference")
         for fam,mean in v["best"]["by_family"].items():
             part=[(a,b) for a,b in pairs if b["family"]==fam]
             delta=sum(int(b["grade"]=="best")-int(a["grade"]=="best") for a,b in part)
             require(abs(mean-delta/len(part))<1e-12,"Family-specific paired contrast")
+            family_blocked=sum(selected_blocked(b)-selected_blocked(a) for a,b in part)/len(part)
+            require(abs(family_blocked-v["blocked_choice"]["by_family"][fam])<1e-12,"Family-specific blocked choices")
             if sub=="all" and state!="all":
                 rec=fig["cells"][fam+"/"+state]
                 require(len(part)==rec["n"]==96 and all(sum(event(a,b)==label for a,b in part)==n for label,n in rec["events"].items()),"Family figure")
