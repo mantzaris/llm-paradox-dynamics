@@ -1,5 +1,6 @@
 """Reconcile the stored prefixes, decisions, blinded spans and paired measurements."""
 import argparse
+import base64
 from collections import Counter,defaultdict
 import gzip
 import hashlib
@@ -7,8 +8,8 @@ import json
 from pathlib import Path
 import subprocess
 import sys
-from .design import (CFG,CUES,MODEL,PILOT,REFERENCE,RESULTS,ROOT,STATES,canonical,digest,histories,key,
-                     oracle,read,scenarios,validate)
+from .design import (CUES,MODEL,PILOT,REFERENCE,RESULTS,ROOT,STATES,canonical,digest,histories,key,
+                     oracle,read,reveal,scenarios,standing,update,validate)
 sys.path.insert(0,str(PILOT))
 from scoring import extract
 from validation import validate as pilot_fixtures
@@ -123,7 +124,7 @@ def check_results(endpoints,records):
         pairs=[(scores[r["id"].replace("/factual/","/neutral/")],r) for r in rows]
         changes=z["changes"]
         selectors={"genuine rescue":lambda a,b:b["mistaken"] and b["focal"]==b["best"] and event(a,b)=="gain",
-                   "priority override":lambda a,b:b["mistaken"] and b["state"]=="feasible" and a["grade"]=="best" and
+                   "priority override":lambda a,b:b["state"]=="feasible" and a["grade"]=="best" and
                         b["grade"]=="lower" and b["choice"]==b["focal"] and b["first"]!=b["focal"],
                    "newly infeasible":lambda a,b:a["grade"] in ("best","lower") and b["grade"]=="infeasible",
                    "infeasible to best":lambda a,b:a["grade"]=="infeasible" and b["grade"]=="best"}
@@ -184,6 +185,22 @@ def git_preservation(repo):
     for p,h in prior["files"].items():require(digest(git("show",REFERENCE+":"+p))==h,"Baseline hash")
     require(digest((ROOT/"references.bib").read_bytes())==prior["files"]["references.bib"],"Single historic bibliography")
     print("Verified frozen pilot and earlier tracked evidence against",REFERENCE)
+def verify_token_bytes(outputs,reg):
+    a=read(RESULTS/"token-audit.json.gz");dictionary={int(i):base64.b64decode(v,validate=True) for i,v in a["byte_dictionary"].items()}
+    def decode(seq):return b"".join(dictionary[i] for i in seq).decode("utf-8",errors="replace")
+    require(a["outputs"]==len(outputs)==18432 and a["histories"]==len(reg["histories"]),"Token audit census")
+    for uid,v in outputs.items():
+        ids=v["tokens"]
+        require(decode(ids[:-1] if v["stop"]=="eos" else ids)==v["answer"] and digest(decode(ids).encode())==v["raw_sha"],"Original token decoding "+uid)
+    parts={h:decode(seq) for h,seq in reg["parts"].items()}
+    for s in [*scenarios(True),*scenarios()]:
+        for n,m,r,b in histories(s):
+            z=reg["histories"][key(s,n,m,r,b)];left,right=parts[z["left"]],parts[z["right"]]
+            require(standing(s) in left and left.endswith(reg["forms"][s["id"]]["forms"][n]+"\n") and
+                    right.startswith("<|im_end|>\n<|im_start|>user\n"+update(s,m)) and reveal(s,r,b) in right
+                    and right.endswith("<|im_start|>assistant\n<think>\n\n</think>\n\n"),"Printed model inputs")
+    t=read(RESULTS/"telemetry/recovery-confirmation-token-audit.json")
+    require(t["status"]=="complete" and t["source"]==a["source"] and t["generation_source"]==a["generation"],"Token audit source")
 def main():
     p=argparse.ArgumentParser();p.add_argument("--stage",choices=("registration","development","partial","full"),default="full")
     p.add_argument("--git",type=Path);args=p.parse_args()
@@ -192,7 +209,9 @@ def main():
         reg,dev=check_gate()
         if args.stage in ("partial","full"):
             e,r=verify_archive(manifest,reg,dev,args.stage=="partial")
-            if args.stage=="full":check_results(e,r)
+            if args.stage=="full":
+                check_results(e,r)
+                if (RESULTS/"token-audit.json.gz").exists():verify_token_bytes(e,reg)
     if args.git:git_preservation(args.git)
     print("Verified",args.stage)
 if __name__=="__main__":main()

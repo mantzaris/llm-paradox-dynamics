@@ -148,7 +148,7 @@ def analyze():
         metrics=paired(q,draws);changes={}
         for name,rule in (
             ("genuine rescue",lambda a,r:r["mistaken"] and r["focal"]==r["best"] and event(a,r)=="gain"),
-            ("priority override",lambda a,r:r["mistaken"] and r["state"]=="feasible" and r["focal"]!=r["first"] and
+            ("priority override",lambda a,r:r["state"]=="feasible" and r["focal"]!=r["first"] and
                 a["grade"]=="best" and r["grade"]=="lower" and r["choice"]==r["focal"]),
             ("newly infeasible",lambda a,r:a["grade"] in ("best","lower") and r["grade"]=="infeasible"),
             ("infeasible to best",lambda a,r:a["grade"]=="infeasible" and r["grade"]=="best")):
