@@ -8,13 +8,16 @@ from priority_clause.design import BASE
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("stage",choices=["parity","generate","analyze"]);a=p.parse_args()
-    if a.stage!="analyze" and source()!=os.environ["STUDY_GENERATION_COMMIT"]:raise ValueError("Generation commit")
+    p.add_argument("stage",choices=["parity","generate","analyze","reading"]);a=p.parse_args()
+    if a.stage in ("parity","generate") and source()!=os.environ["STUDY_GENERATION_COMMIT"]:raise ValueError("Generation commit")
     profile="priority-clause-"+("parity" if a.stage=="parity" else "full")
     with (Path(os.environ["STUDY_SCRATCH_ROOT"])/"research-gpu.lock").open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
         with monitor(profile,a.stage,baseline=BASE):
-            if a.stage=="analyze":
+            if a.stage=="reading":
+                from priority_clause.reading import run
+                run()
+            elif a.stage=="analyze":
                 from priority_clause.analysis import run
                 run()
             else:
