@@ -1,0 +1,25 @@
+{
+  "reference": "bc3e57f2d63f387d91495f1c69c5d2e492dc19ba",
+  "groups": {
+    "pilot": {
+      "files": 37,
+      "git_tree_entries_sha256": "eb5b74d8517297043c3b4cb5fd399d824545f1a9276df9fda1d607464d600371"
+    },
+    "earlier results": {
+      "files": 640,
+      "git_tree_entries_sha256": "eb0a1bad29ddadf51ee7dbd1b8ab5d67c5a216b6d0a9227c26ff87d958ce7e7b"
+    },
+    "earlier figures": {
+      "files": 72,
+      "git_tree_entries_sha256": "5b4f8f03c889185b37ffe9dc83b8aad0ae289ca028e633ac5a9e43ede3c86697"
+    }
+  },
+  "files": {
+    "report.tex": "4849944b4cb87989a3361de807675ede0b5eba49141b9eff6b9a2c0267268e8e",
+    "report.pdf": "419e05f4bb3d82b97f06148111d5d93c844de34df7a4b817d6e3a68a8e5d3798",
+    "references.bib": "1ad8cbef586627f96e590cdbb3f37628171cb9918a4cb676453eb090d74609e5",
+    "pilots/decision_recovery/report.tex": "8d3ec607045f261349af9f4592a18556602e6ade5110681dd70beeb7504ffe36",
+    "pilots/decision_recovery/report.pdf": "a42956358496d291bd8f16691e9b53eb00a183545ff5331b5812a2dd6e681efa",
+    "pilots/decision_recovery/paired-outcomes.pdf": "ea0e959701c7e125cc446acff92224d1a821194af2295232871d989609733ebe"
+  }
+}

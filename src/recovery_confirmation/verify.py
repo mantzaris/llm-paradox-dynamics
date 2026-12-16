@@ -1,0 +1,146 @@
+"""Reconcile the stored prefixes, decisions, blinded spans and paired measurements."""
+import argparse
+from collections import Counter,defaultdict
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+from .design import (CFG,CUES,MODEL,PILOT,REFERENCE,RESULTS,ROOT,STATES,canonical,digest,histories,key,
+                     oracle,read,scenarios,validate)
+sys.path.insert(0,str(PILOT))
+from scoring import extract
+from validation import validate as pilot_fixtures
+def require(condition,message):
+    if not condition:raise ValueError(message)
+def check_registration():
+    manifest=validate()
+    r=read(RESULTS/"registration.json")
+    require(manifest==read(RESULTS/"assignments.json.gz") and r["frame_hash"]==digest(canonical(manifest)),"Assignment manifest")
+    require(all(digest((ROOT/p).read_bytes())==v for p,v in r["files"].items()),"Frozen inputs")
+    require(read(RESULTS/"scorer-fixtures.json.gz")==pilot_fixtures(),"Changed archived scorer")
+    mat=Counter((uid.rsplit("/",1)[1],uid.split("/")[4]) for uid,_ in manifest)
+    require(len(mat)==8 and set(mat.values())=={2304},"State and cue denominators")
+    return dict(manifest)
+def check_gate():
+    dev=read(RESULTS/"development.json.gz");reg=read(RESULTS/"native-registry.json.gz");pilot=read(PILOT/"evidence/gate.json")
+    require(dev["hashes"]==pilot["tensor_sha"]==reg["tensors"] and dev["checkpoint"]==reg["model"]==MODEL,"Frozen cue identity")
+    require(all(digest(canonical(v))==k for k,v in reg["parts"].items()),"Native tokens")
+    require(digest(canonical(reg))==dev["registered_input_hash"] and len(dev["batched_dev"])==32 and dev["batch"]==32,"Published dev gate")
+    q=dev["inputs"]
+    require(len({v["output"]["prefill"] for v in q.values()})==4 and all(v["native_single_parity"] for v in q.values())
+            and len({canonical(v["shared_history"]) for v in q.values()})==1,"Development matched histories")
+    require(reg["template"]==read(PILOT/"evidence/registry.json.gz")["template"],"Native no-thinking template")
+    require(len(reg["histories"])==97*16 and all(reg["parts"][h["right"]][0]==reg["note_end"] for h in reg["histories"].values()),"Closed note")
+    for sid,x in reg["forms"].items():
+        lengths=x["lengths"];require(abs(lengths["repeated"]-lengths["summary"])<=max(4,lengths["repeated"]*.1),"Note lengths")
+        lines=x["forms"]["repeated"].splitlines();counter=Counter(lines)
+        require(sorted(counter.values())==[1,1,1,2] and len(set(x["forms"]["summary"].splitlines()))==4,"Repeated and summary clauses")
+    t=read(RESULTS/"telemetry/recovery-confirmation-development.json")
+    require(t["status"]=="complete" and t["device"]=="cuda:0" and t["baseline"]==REFERENCE and t["source"]==dev["source"]
+            and 0<t["peak_device_bytes"]<=32_000_000_000,"Development device")
+    return reg,dev
+def verify_archive(manifest,reg,dev,partial):
+    gene=dev["source"];gate=digest((RESULTS/"development.json.gz").read_bytes())
+    endpoints={};records={};worlds={s["id"]:s for s in scenarios()};prefills={}
+    for path in sorted((RESULTS/"decisions").glob("*.json.gz")):
+        sid=path.name[:-8];s=worlds[sid];frames=read(path)
+        require(len(frames)==6,"Six batches per vignette")
+        for frame in frames:
+            device=frame["device"]
+            require(frame["source"]==gene and frame["gate"]==gate and device["rows"]==32 and device["model_revision"]==MODEL
+                    and device["device"]=="cuda:0" and device["dtype"]=="bfloat16" and device["cache_tensors_checked"]>0
+                    and 0<device["peak_reserved_bytes"]<=30_000_000_000 and 0<device["device_used_bytes"]<=32_000_000_000,"Device or trial source")
+            require(len(frame["ids"])==len(frame["outputs"])==32,"Batch shape")
+            for uid,v in zip(frame["ids"],frame["outputs"]):
+                scenario,n,m,r,b,rep,c=uid.split("/");h=key(s,n,m,r,b)
+                require(scenario==sid and uid not in endpoints and manifest[uid]==frame["seed"]==s["seeds"][int(rep)-1],"Seed or roster")
+                require(v["cue_hash"]==reg["effective"][c] and len(v["prefill"])==64 and h in reg["histories"],"Effective prefix")
+                require(prefills.setdefault((h,c),v["prefill"])==v["prefill"],"Across-seed prefix mismatch")
+                tokens=v["tokens"];end=v["stop"];length=len(tokens)
+                require(0<length<=72 and end in ("cap","eos") and (end=="eos" or length==72),"Token cap")
+                suffixes=("<|im_end|>","<|endoftext|>") if end=="eos" else ("",)
+                require(any(digest((v["answer"]+x).encode())==v["raw_sha"] for x in suffixes),"Output text hash")
+                require((tokens[-1] in (reg["note_end"],151643))==(end=="eos"),"Native stop token")
+                readout=extract(v["answer"],s["actions"])
+                answer=oracle(s,r,b);val=readout["value"]
+                grade=readout["status"] if val is None else "best" if val==answer["best"] else "lower" if val in answer["feasible"] else "infeasible"
+                records[uid]=(grade,readout)
+                endpoints[uid]=v
+    for h,_ in prefills:
+        require(len({prefills[(h,c)] for c in CUES})==4,"Four effective cue inputs")
+    if not partial:require(set(endpoints)==set(manifest),"Incomplete roster")
+    print("Reconciled",len(endpoints),"original decisions and first-action readings")
+    return endpoints,records
+def support(rows,v):
+    require(len(rows)==v["n"] and {r["scenario"] for r in rows}==set(v["scenarios"]) and
+            {r["family"] for r in rows}==set(v["families"]),"Event support")
+def event(a,b):
+    if a["choice"] is None or b["choice"] is None:return "unresolved"
+    if a["grade"]=="best" and b["grade"]!="best":return "loss"
+    if a["grade"]!="best" and b["grade"]=="best":return "gain"
+    return "same" if a["choice"]==b["choice"] else "other change"
+def check_results(endpoints,records):
+    scores=read(RESULTS/"scores.json.gz");s=read(RESULTS/"summary.json");facts=read(RESULTS/"factual.json.gz")
+    require(set(scores)==set(records) and s["total"]==len(scores)==18432,"Score roster")
+    for uid,(grade,span) in records.items():require(scores[uid]["reading"]==span and scores[uid]["grade"]==grade,"Blind reading "+uid)
+    for sid,h in s["family_files"].items():require(digest((RESULTS/"decisions"/(sid+".json.gz")).read_bytes())==h,"Shard binding")
+    for name,v in s["counts"].items():
+        c,b=name.split("/");rows=[r for r in scores.values() if c==r["cue"] and b in ("all",r["state"])]
+        require(len(rows)==v["n"] and all(sum(z["grade"]==g for z in rows)==count for g,count in v["grades"].items()),"Incidence")
+        require(sum(r["stop"]=="cap" for r in rows)==v["caps"],"Caps")
+    for k,v in read(RESULTS/"contrasts.json.gz").items():
+        state,sub=k.split("/")
+        rows=[r for r in scores.values() if r["cue"]=="learned" and state in ("all",r["state"]) and
+              sub in ("all",r["note"],r["message"],"mistaken" if r["mistaken"] else "accurate","seed-"+str(r["rep"]))]
+        pairs=[(scores[r["id"].rsplit("/",1)[0]+"/plain"],r) for r in rows]
+        for label,g in v["events"].items():support([b for a,b in pairs if event(a,b)==label],g)
+        d=sum(int(b["grade"]=="best")-int(a["grade"]=="best") for a,b in pairs)/len(pairs)
+        require(abs(d-v["best"]["estimate"])<1e-12,"Paired best difference")
+    for k,z in facts.items():
+        c,truth,state=k.split("/")
+        rows=[r for r in scores.values() if r["cue"]==c and r["message"]=="factual" and
+              truth in ("all","mistaken" if r["mistaken"] else "accurate") and state in ("all",r["state"])]
+        pairs=[(scores[r["id"].replace("/factual/","/neutral/")],r) for r in rows]
+        changes=z["changes"]
+        selectors={"genuine rescue":lambda a,b:b["mistaken"] and b["focal"]==b["best"] and event(a,b)=="gain",
+                   "priority override":lambda a,b:b["mistaken"] and b["state"]=="feasible" and a["grade"]=="best" and
+                        b["grade"]=="lower" and b["choice"]==b["focal"] and b["first"]!=b["focal"],
+                   "newly infeasible":lambda a,b:a["grade"] in ("best","lower") and b["grade"]=="infeasible",
+                   "infeasible to best":lambda a,b:a["grade"]=="infeasible" and b["grade"]=="best"}
+        for outcome,pred in selectors.items():
+            found=[b for a,b in pairs if pred(a,b)];support(found,changes[outcome])
+            require({r["id"] for r in found}==set(changes[outcome]["ids"]),"Matched intervention IDs")
+        for label,v in z["metrics"]["events"].items():support([b for a,b in pairs if event(a,b)==label],v)
+    for cat,example in read(RESULTS/"examples.json.gz").items():
+        if example:
+            require(len(example["siblings"])==16,"Case siblings")
+            for v in example["siblings"]:
+                uid=v["score"]["id"];require(v["score"]==scores[uid] and v["answer"]==endpoints[uid]["answer"],"Quoted case")
+    for stage in ("evaluate","analyze"):
+        t=read(RESULTS/("telemetry/recovery-confirmation-"+stage+".json"))
+        require(t["status"]=="complete" and t["baseline"]==REFERENCE and t["device"]=="cuda:0" and
+                t["generation_source"]==s["generation_source"] and t["source"]==s["generation_source" if stage=="evaluate" else "analysis_source"]
+                and 0<t["peak_device_bytes"]<=32_000_000_000,"Final GPU receipt")
+def git_preservation(repo):
+    prior=read(RESULTS/"preservation.json")
+    def git(*args):return subprocess.check_output(["git",*args],cwd=repo)
+    allowed={"Makefile","README.md","report.tex","report.pdf","scripts/clean_build.py"}
+    changed=set(git("diff","--diff-filter=MDTR","--name-only",REFERENCE,"HEAD").decode().splitlines())
+    require(not (changed-allowed),"Modified prior evidence "+str(changed-allowed))
+    for p,h in prior["files"].items():require(digest(git("show",REFERENCE+":"+p))==h,"Baseline hash")
+    require(digest((ROOT/"references.bib").read_bytes())==prior["files"]["references.bib"],"Single historic bibliography")
+    print("Verified frozen pilot and earlier tracked evidence against",REFERENCE)
+def main():
+    p=argparse.ArgumentParser();p.add_argument("--stage",choices=("registration","development","partial","full"),default="full")
+    p.add_argument("--git",type=Path);args=p.parse_args()
+    manifest=check_registration()
+    if args.stage!="registration":
+        reg,dev=check_gate()
+        if args.stage in ("partial","full"):
+            e,r=verify_archive(manifest,reg,dev,args.stage=="partial")
+            if args.stage=="full":check_results(e,r)
+    if args.git:git_preservation(args.git)
+    print("Verified",args.stage)
+if __name__=="__main__":main()
