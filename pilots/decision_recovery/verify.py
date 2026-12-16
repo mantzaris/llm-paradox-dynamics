@@ -72,6 +72,70 @@ def verify_gate():
     print("Verified",len(logs),"supervised updates, changed weights, per-row norm match and four distinct development inputs")
     return reg,gate,applied
 
+def verify_pairs(records,stats,tables):
+    """Independently reconcile event supports with both first-action spans in each pair."""
+    def lookup(r,**changes):
+        key=dict(r,**changes)
+        return records["/".join(key[f] for f in ("scenario","note","message","rank","cue"))]
+    def transition(a,b):
+        if any(r["reading"]["status"]!="choice" for r in (a,b)):return "unresolved"
+        if a["grade"]=="best" and b["grade"]!="best":return "harmed"
+        if a["grade"]!="best" and b["grade"]=="best":return "improved"
+        return "unchanged" if a["reading"]["value"]==b["reading"]["value"] else "other switch"
+    def check_support(rows,s):
+        require(len(rows)==s["n"] and sorted({r["scenario"] for r in rows})==s["scenarios"]
+                and sorted({r["family"] for r in rows})==s["families"],"Event support")
+    def check_events(pairs,result):
+        require(len(pairs)==result["n"],"Pair denominator")
+        for label,s in result["events"].items():
+            check_support([b for a,b in pairs if transition(a,b)==label],s)
+    full_events=set()
+    for k,v in stats["cue_comparisons"].items():
+        left,right,n=k.split("/")
+        pairs=[(lookup(b,cue=left),b) for b in records.values() if b["cue"]==right and n in ("all",b["note"])]
+        check_events(pairs,v)
+        if n=="all":
+            full_events.update((a["id"],b["id"],transition(a,b)) for a,b in pairs if transition(a,b)!="unchanged")
+    detail=data("pair-events.json.gz")
+    require(full_events=={(x["left"],x["right"],x["state"]) for x in detail} and len(detail)==len(full_events),"Replay pair IDs")
+    for k,v in stats["corrections"].items():
+        c,n,r=k.split("/")
+        pairs=[(lookup(b,message="neutral"),b) for b in records.values() if b["cue"]==c and b["rank"]==r
+               and b["message"]=="correction" and n in ("all",b["note"])]
+        check_events(pairs,v)
+        rescues=[b for a,b in pairs if r=="focal-first" and transition(a,b)=="improved"]
+        overrides=[b for a,b in pairs if r=="other-first" and b["mistaken"] and transition(a,b)=="harmed"
+                   and b["reading"]["value"]==0]
+        for rows,field,name in ((rescues,"rescues","rescued_ids"),(overrides,"overrides","override_ids")):
+            check_support(rows,v[field])
+            require({b["id"] for b in rows}==set(v[name]),"Factual event IDs")
+    for family,by_note in tables["family_pairs"].items():
+        for note,events in by_note.items():
+            rows=[r for r in records.values() if r["family"]==family and r["cue"]=="learned" and r["note"]==note]
+            check_events([(lookup(b,cue="plain"),b) for b in rows],dict(n=16,events=events))
+    for key,entry in tables["subsets"].items():
+        kind,n,m=key.split("/")
+        rows=[r for r in records.values() if r["cue"]=="learned" and r["note"]==n and r["message"]==m and r["mistaken"]==(kind=="mistaken")]
+        check_events([(lookup(b,cue="plain"),b) for b in rows],entry)
+    for key,entry in tables["factual_changes"].items():
+        c,n=key.split("/")
+        pop=[b for b in records.values() if b["cue"]==c and b["note"]==n and b["message"]=="correction"]
+        for label,s in entry.items():
+            check_support([b for b in pop if transition(lookup(b,message="neutral"),b)==label],s)
+        factual=tables["mistaken_facts"][key]
+        focal=stats["corrections"]["/".join((c,n,"focal-first"))]
+        other=stats["corrections"]["/".join((c,n,"other-first"))]
+        check_support([records[i] for i in focal["rescued_ids"] if records[i]["mistaken"]],factual["rescues"])
+        check_support([records[i] for i in other["override_ids"]],factual["overrides"])
+    for n,table in tables["missing_pairs"].items():
+        unresolved={}
+        for b in records.values():
+            if b["cue"]!="learned" or n not in ("all",b["note"]):continue
+            a=lookup(b,cue="plain")
+            if transition(a,b)=="unresolved":unresolved.setdefault(a["grade"]+"/"+b["grade"],[]).append(b)
+        require(set(unresolved)==set(table),"Unresolved pair categories")
+        for label,rows in unresolved.items():check_support(rows,table[label])
+
 def verify_results(reg,gate,applied):
     raw=data("decisions.json.gz");scores=data("scores.json.gz");s0=data("summary.json");stats=data("statistics.json.gz")
     expected={replay_id(*row) for row in roster()}
@@ -116,9 +180,17 @@ def verify_results(reg,gate,applied):
         for group in case["transcripts"].values():
             for row in group.values():
                 require(row["answer"]==raw[row["id"]]["answer"] and row["score"]==scores[row["id"]],"Verbatim case")
-    for stage in ("evaluate","analyze"):
+    tables=data("report-tables.json.gz")
+    verify_pairs(scores,stats,tables)
+    require(tables["trial_source"]==gate["source"],"Table input provenance")
+    for c,stats_ in tables["readability"].items():
+        rows=[r for r in scores.values() if r["cue"]==c]
+        require(stats_==dict(n=len(rows),total_generated_tokens=sum(len(raw[r["id"]]["tokens"]) for r in rows),
+                readable_capped=sum(r["stop"]=="cap" and r["reading"]["status"]=="choice" for r in rows)),"Length and cap counts")
+    for stage in ("evaluate","analyze","tables"):
         t=data("telemetry/recovery-pilot-"+stage+".json")
-        require(t["status"]=="complete" and t["source"]==gate["source"] and 0<t["peak_device_bytes"]<=32_000_000_000,"GPU stage "+stage)
+        require(t["status"]=="complete" and t["source"]==(tables["source"] if stage=="tables" else gate["source"])
+                and 0<t["peak_device_bytes"]<=32_000_000_000,"GPU stage "+stage)
     print("Verified 768 decisions, endpoint hashes, scores, paired cases and the practical threshold")
 
 if __name__=="__main__":
