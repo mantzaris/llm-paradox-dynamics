@@ -105,6 +105,29 @@ def outcomes(scores):
     for source,view in ((effects,headline["primary"]),(avail["switch"],headline["switch_rates"])):
         for k,values in view.items():require(all(source[k][f]==v for f,v in values.items()),"Reader-facing estimate")
 
+def release_receipt(registered,headline,repo):
+    path=RESULTS/"release-verification.json"
+    if not path.is_file():
+        return
+    receipt=read(path)
+    counts={c:sum(v["n"] for k,v in headline["cells"].items() if k.endswith("/"+c)) for c in CUES}
+    require(receipt["reference"]==REFERENCE and receipt["frozen_trees"]==registered["historical"]
+            and receipt["decisions"]==headline["n"] and receipt["cue_counts"]==counts,"Release scope")
+    required={"README.md","report.tex","references.bib","report.pdf","configs/prose_priority/protocol.md",
+              "figures/prose_priority/first-decisions.pdf","figures/prose_priority/cue-effects-by-family.pdf"}
+    hashes=receipt["artifacts"]
+    require(required<=set(hashes) and all(digest((ROOT/name).read_bytes())==value for name,value in hashes.items()),
+            "Release artifact digest")
+    builds=receipt["builds"]
+    require([b["run"] for b in builds]==[1,2] and all(b["pdf_sha256"]==hashes["report.pdf"]
+            and len(b["log_sha256"])==64 for b in builds),"Two exact clean builds")
+    if repo:
+        candidate=receipt["paper_commit"]
+        require(subprocess.run(["git","merge-base","--is-ancestor",candidate,"HEAD"],cwd=repo).returncode==0,
+                "Checked paper commit ancestry")
+        require(all(digest(subprocess.check_output(["git","show",candidate+":"+name],cwd=repo))==value
+                    for name,value in hashes.items()),"Checked paper commit content")
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--stage",choices=("registration","development","partial","full"),default="full")
@@ -131,6 +154,7 @@ def main():
             if (RESULTS/"figure-lineage.json").exists():
                 for path,entry in read(RESULTS/"figure-lineage.json").items():
                     require(digest((ROOT/path).read_bytes())==entry["sha256"] and all(digest((ROOT/k).read_bytes())==v for k,v in entry["inputs"].items()),"Figure lineage")
+            release_receipt(registered,h,args.git)
         print("Reconciled",len(raw),"actual decisions in",len(shards),"complete vignettes")
     print("Verified prose study",args.stage)
 if __name__=="__main__":main()

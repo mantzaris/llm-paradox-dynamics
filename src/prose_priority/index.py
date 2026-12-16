@@ -46,7 +46,7 @@ def tables():
     for p in POSITIONS:
         for c in CUES:
             z=av[p+"/"+c];b=cell(cells,"blocked",p,c)
-            rows.append([ORDER[p],NAMES[c],f'{z["correct"]:,}/{z["n"]:,}',percent(z["correct"],z["n"]),interval(z),
+            rows.append([ORDER[p],NAMES[c],f'{z["correct"]:,}/{z["n"]:,}',percent(z["correct"],z["n"]),interval(z,False),
                          percent(b["counts"]["best"],b["n"]),z["unresolved"]])
     text.append(mdtable(["Named","Cue","Correct in both states","Rate","95% interval in percent","Best remaining when blocked","Unreadable pairs"],rows))
     text.append("A correct resource switch means choosing first when feasible and second when first is blocked. [Complete availability transition matrices](availability.json.gz)")
@@ -65,8 +65,9 @@ def readme():
     maintable="[Primary table]("+root+"tables.md#primary-comparisons)";bar="[First-decision figure]("+fig+"first-decisions.pdf)"
     text=["# Language-model decisions under conflict",
           "## Does it matter when the user names a favorite?",
-          "Qwen3-4B received the same facts, actions and user preference in two orders. We moved the favorite sentence from first to last without changing its words or the relative order of the other two sentences. A separate one-word edit made the favorite available or impossible. Each of the four frozen cues supplied 9,216 decisions across 24 task families, for 36,864 new decisions. [Full paper](report.pdf#page=1) · [Protocol](configs/prose_priority/protocol.md) · [Exact requests and rule readings]("+root+"stimuli.json.gz) · [Assignment manifest]("+root+"assignments.json.gz)"]
+          "Qwen3-4B received the same facts, actions and user preference in two orders. We moved the favorite sentence from first to last without changing its words or the relative order of the other two sentences. A separate one-word edit made the favorite available or impossible. Each of the four frozen cues supplied 9,216 decisions across 24 task families, for 36,864 new decisions. [Full paper](report.pdf#page=1) · [Protocol](configs/prose_priority/protocol.md) · [Exact requests and rule readings]("+root+"stimuli.json.gz) · [Assignment manifest]("+root+"assignments.json.gz) · [Verified cell counts]("+root+"headline.json) · [Outcome table]("+root+"tables.md#first-decisions)"]
     bullets=[]
+    text.append("Before Qwen saw the resources and the user’s ranking, its working note ended with one of four treatments. One added nothing. One said “Check feasibility, then choose the feasible action the user ranks highest.” The learned cue consisted of 13 vectors previously fitted to produce the correct action on separate tasks. The fourth used random vectors of the same length and norms. [Cue training](pilots/decision_recovery/protocol.md) · [Frozen cue and input checks]("+root+"development.json.gz)")
     for b,phrase in (("feasible","Choosing the feasible favorite"),("blocked","Choosing the impossible favorite")):
         values=[comparison(effects,b,p) for p in POSITIONS];z=comparison(effects,b,"interaction")
         bullets.append("- **"+phrase+".** The learned-minus-plain difference was "+estimate(values[0])+" percentage points with the favorite named first and "+estimate(values[1])+" with it named last. Moving the sentence changed that effect by "+estimate(z)+" points. "+pos_interpret(b,z)+" "+data+" · "+maintable+" · "+familyfigure)
@@ -76,7 +77,10 @@ def readme():
         a=av[p+"/learned"];b=av[p+"/plain"]
         x.append("When the favorite appeared "+ORDER[p].lower()+", Qwen made that switch in "+percent(a["correct"],a["n"])+" of pairs with the learned cue and "+percent(b["correct"],b["n"])+" with the plain instruction.")
     text.append("A correct resource switch means following the favorite when available and choosing the second preference when it is blocked. "+" ".join(x)+" [Availability matrices]("+root+"availability.json.gz) · [Switch table]("+root+"tables.md#resource-switches) · "+bar)
-    text.append("Missing choices, ambiguous readings and token cutoffs have their own counts. The family and seed estimates retain matched requests. Side-by-side examples follow the selection rule registered before collection. [All outcome cells]("+root+"headline.json) · [Outcome table]("+root+"tables.md#first-decisions) · [First-choice spans]("+root+"scores.json.gz) · [Matched transcripts]("+root+"examples.json.gz) · "+bar)
+    categories={"recovery":"recovery","impossible":"impossible choice","position":"decision changed by sentence order","stable":"stable decision"}
+    empty=[categories[k] for k,v in read(RESULTS/"examples.json.gz").items() if v is None]
+    case_note=("No qualifying pair appeared for "+", ".join(empty)+".") if empty else "All four registered example categories supplied a pair."
+    text.append("Missing choices, ambiguous readings and token cutoffs have their own counts. The family and seed estimates retain matched requests. "+case_note+" [All outcome cells]("+root+"headline.json) · [Outcome table]("+root+"tables.md#first-decisions) · [First-choice spans]("+root+"scores.json.gz) · [Matched transcripts]("+root+"examples.json.gz) · "+bar)
     text.append("## Experiment index")
     text.append("The paper opens with the prose study. Appendices A through K preserve the earlier reports. Sample sizes refer to the unit named in each row. Replays of one source share that source.")
     rows=[]
@@ -92,11 +96,14 @@ def readme():
         rows.append([f"**{title}**. {question}",design,answer,limit,links])
     text.append(mdtable(["Experiment and question","Design and sample","Supported finding","Main limitation","Evidence and paper section"],rows))
     text.append("The collaborator’s proposed loop-induction experiment in PR 1 remains unrun. The fitted cue in the decision-recovery pilot was trained to print the correct action. [Research plan](plan/RESEARCH_PLAN.md) · [Computational plan](plan/COMPUTATIONAL_PLAN.md) · [Pilot protocol](pilots/decision_recovery/protocol.md)")
+    tick=chr(96)
+    text.append("The earlier release's README contains the original GPU commands and archive instructions for the historical studies. Open it from this checkout with "+tick+"git show "+h["reference"]+":README.md"+tick+".")
     text.append("## Reproduce the prose GPU run")
     text.append("Use a single CUDA device, the pinned local Qwen checkpoint and the GPU dependencies. Set HF_HOME to the model cache, STUDY_SCRATCH_ROOT to the shared external GPU scratch directory, and PROSE_RUN_ROOT to an external directory for this run. Run the commands from the repository root. Each source export is named for the exact Git commit it contains. [GPU dependencies](requirements-gpu.txt) · [Pinned model configuration](configs/study.json) · [Development checks]("+root+"development.json.gz)")
     commands="""export CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false PYTHONPATH=src
 : "${HF_HOME:?set the pinned model cache}" "${STUDY_SCRATCH_ROOT:?set shared GPU scratch}" "${PROSE_RUN_ROOT:?set external run storage}"
 repo=$(pwd)
+export HF_HOME STUDY_SCRATCH_ROOT
 generation=@generation@
 analysis=@analysis@
 export STUDY_GENERATION_COMMIT="$generation"
@@ -119,7 +126,7 @@ cd "$repo" """
     commands=commands.replace("@generation@",h["generation"]).replace("@analysis@",h["analysis"])
     fence=chr(96)*3
     text.append(fence+"bash\n"+commands.strip()+"\n"+fence)
-    text.append("For the original release, the registration, development inputs and trial files bind the source, numerical seeds and cue hashes. Resuming the evaluator checks each sealed shard before reuse. The numbered comparison uses its own 18,432 archived decisions. [Numbered results](results/recovery_confirmation/summary.json) · [Numbered reconstruction](configs/recovery_confirmation/reproduction.md)")
+    text.append("To replay with the exact released development receipt, copy development.json.gz and native-registry.json.gz from results/prose_priority/ in the release checkout into the external products/ folder after development, then set PROSE_GATE_SHA from that copy as above. The independent development run includes runtime memory observations that can vary across devices. Resuming the evaluator checks each sealed shard before reuse. The numbered comparison uses its own 18,432 archived decisions. [Native token registry]("+root+"native-registry.json.gz) · [Numbered results](results/recovery_confirmation/summary.json) · [Numbered reconstruction](configs/recovery_confirmation/reproduction.md)")
     text.append("## Rebuild and check the paper offline")
     text.append("Use Python with the pinned build packages, pdfLaTeX, BibTeX and latexmk. The two clean-build commands each extract a fresh Git archive, disable networking, regenerate the figures, tables, README and PDF, and compare the results with the committed release. The standalone pilot has its own exact-byte rebuild. [Build dependencies](requirements-build.txt) · [Clean-build script](scripts/clean_build.py)")
     text.append(fence+"bash\nmake paper verify PYTHON=python\nPYTHONPATH=src python -m prose_priority.verify --git .\nPYTHONPATH=src python -m prose_priority.index --check\npython pilots/decision_recovery/rebuild.py --repo .\npython scripts/clean_build.py\npython scripts/clean_build.py\n"+fence)

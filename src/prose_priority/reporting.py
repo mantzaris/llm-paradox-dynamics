@@ -9,9 +9,9 @@ def points(value,sign=True):
     x=round(100*value,1)
     return (f"{x:+.1f}" if sign and x else f"{x:.1f}")
 
-def interval(measure):
+def interval(measure,sign=True):
     lo,hi=measure["interval"]
-    return "["+points(lo)+", "+points(hi)+"]"
+    return "["+points(lo,sign)+", "+points(hi,sign)+"]"
 
 def estimate(measure):
     return points(measure["estimate"])+" "+interval(measure)
@@ -28,8 +28,10 @@ def pos_interpret(state,metric):
         if lo>0:return label+", naming it last increased the cue effect. The interval places that increase below five points."
         if hi<0:return label+", naming it last reduced the cue effect. The interval places that reduction below five points."
         return label+", the interval lies within five points in either direction and includes zero."
-    if lo>0:return label+", naming it last increased the cue effect."
-    if hi<0:return label+", naming it last reduced the cue effect."
+    if lo>=.05:return label+", the interval puts the increase from naming it last at five points or more."
+    if hi<=-.05:return label+", the interval puts the reduction from naming it last at five points or more."
+    if lo>0:return label+", naming it last increased the cue effect. The interval admits both a smaller increase and one of at least five points, so its size remains uncertain."
+    if hi<0:return label+", naming it last reduced the cue effect. The interval admits both a smaller reduction and one of at least five points, so its size remains uncertain."
     if hi>=.05:return label+", the interval includes zero and an increase of at least five points from naming it last. The size remains uncertain."
     return label+", the interval includes zero and a reduction of at least five points from naming it last. The size remains uncertain."
 

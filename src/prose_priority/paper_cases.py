@@ -11,7 +11,7 @@ def example_pages(cases,stimuli):
     pages=[]
     for name,title in titles.items():
         packet=cases[name]
-        start=(r"\clearpage\section{Matched answers}" if name=="recovery" else r"\clearpage")
+        start=(r"\clearpage\section{Matched answers}"+"\nThe examples follow the selection rule published before collection. The first two categories compare cues. The next two compare positions of the same favorite sentence.\n" if name=="recovery" else r"\clearpage")
         pages.append(start+r"\subsection{"+title+"}")
         if not packet:
             pages.append("No decision pair met this category's registered rule.")

@@ -1,6 +1,6 @@
 """Compose the prose study and preserve the numbered manuscript in Appendix K."""
 import re
-from .design import CUES,MODEL,NUMBERED,POSITIONS,REFERENCE,RESULTS,ROOT,STATES,digest,read
+from .design import CUES,MODEL,NUMBERED,POSITIONS,RESULTS,ROOT,STATES,digest,read,scenarios
 from .checks import require
 from .paper_cases import example_pages
 from .reporting import NAMES,ORDER,STATUS,cell,comparison,estimate,interval,percent,points,pos_interpret,signs
@@ -42,6 +42,7 @@ def compose():
     add(r"\begin{abstract}"+" ".join(sentences)+" All 36,864 decisions are new. Each matched pair used the same task and decoding seed. Moving the favorite sentence preserved every word in the preference paragraph."+r"\end{abstract}")
     add(r"\section{What changes when the favorite moves?}")
     add("A user can describe a clear favorite before or after naming the alternatives. A cue that makes Qwen attend more strongly to that preference could help select it while a required resource is available and keep attracting the model to it after the resource is gone. One comparison changed only the favorite sentence's position. Another changed one availability word.")
+    add("The plain instruction asked Qwen to check feasibility and follow the user's highest feasible preference. The learned cue consisted of 13 vectors fitted to produce the correct first action on separate tasks. Both appeared at the end of the same working note, before Qwen saw the user's ranking or the resource availability.")
     rows=[]
     for b in STATES:
         for p in POSITIONS:
@@ -50,7 +51,7 @@ def compose():
                          e["unresolved"]["n"],estimate(z)])
         rows.append([STATUS[b],"Last minus first","--","--","--","--","--",estimate(comparison(effects,b,"interaction"))])
     add(table(["Favorite","Named","Plain","Learned","Into","Out of","U","Change, pp [95\\%]"],rows,"llrrrrrl"))
-    add("Into and out of count readable pairs that changed whether Qwen chose the favorite. Choosing the favorite honors the user's priority when it is feasible and is an error when it is blocked. U counts pairs with an unreadable member. Rate differences include every assigned decision. The last-minus-first row compares the two cue effects directly, pairing all four answers within each request and seed.")
+    add("Into and out of count readable pairs that changed whether Qwen chose the favorite. Choosing the favorite honors the user's priority when it is feasible and is an error when it is blocked. U counts pairs with an unreadable member. An unreadable answer contributes zero observed favorite choices and remains in the denominator. The last-minus-first row compares the two cue effects directly, pairing all four answers within each request and seed.")
     add(" ".join(pos_interpret(b,comparison(effects,b,"interaction")) for b in STATES))
     add(r"\clearpage\section{What each cue chose}")
     add(figure("first-decisions",.93))
@@ -63,10 +64,19 @@ def compose():
                 rows.append([ORDER[p],NAMES[c],*nums,z["caps"]])
         add(r"\noindent\textbf{"+STATUS[b]+" favorite.} Counts with percentages in parentheses. Each row contains 2,304 decisions.")
         add(table(["Named","Cue","Best","Lower feasible","Impossible","Missing","Ambiguous","Capped"],rows,"llrrrrrr","footnotesize"))
-    add("Capped responses can contain a readable first action. The first five outcome columns partition each row. In the blocked state the best feasible action is the second preference.")
+    capped=sum(z["caps"] for z in cells.values());readable=sum(z["readable_caps"] for z in cells.values())
+    add(f"Across both states, {capped:,} answers reached the 72-token limit. Of those, {readable:,} had a readable first action and received its usual grade. The first five outcome columns partition each row. With the favorite blocked, the best feasible action is the second preference.")
     add(r"\clearpage\section{Variation across settings and seeds}")
     add(figure("cue-effects-by-family",.93))
     add("Each setting supplies 96 paired decisions per favorite position and resource state. The bottom three rows use the same resampled families. In the blocked panel a point to the right of zero indicates more impossible choices with the learned cue.")
+    names={s["family"]:s["title"] for s in scenarios()}
+    ranges=[]
+    for state in STATES:
+        values=comparison(effects,state,last)["by_family"]
+        lo=min(values,key=lambda f:(values[f],f));hi=max(values,key=lambda f:(values[f],f))
+        ranges.append("With the "+state+" favorite named last, the cue difference ranged from "+points(values[lo])+
+                      " points at the "+tex(names[lo])+" to "+points(values[hi])+" at the "+tex(names[hi])+".")
+    add(" ".join(ranges))
     add(r"\clearpage\section{Pairing the two positions and the two resource states}")
     rows=[]
     for b in STATES:
@@ -75,15 +85,18 @@ def compose():
             rows.append([STATUS[b],NAMES[c],rate(c,b,first),rate(c,b,last),e["entered"]["n"],e["left"]["n"],
                          e["other switch"]["n"],e["unresolved"]["n"],estimate(z)])
     add(table(["Favorite","Cue","Named first","Named last","Into","Out of","Other","U","Last $-$ first, pp [95\\%]"],rows,"llrrrrrrl","footnotesize"))
-    add("This table moves only the favorite sentence. An other switch changed the chosen action without changing whether it was the favorite. The released comparisons include the paired counts and bounds for unreadable choices.")
+    add("This table moves only the favorite sentence. The Other column counts switches between the second and third choices. U counts pairs with an unreadable member. The released comparisons include the paired counts and bounds for unreadable choices.")
     add(r"\subsection{Did Qwen switch to the best remaining option?}")
     rows=[]
     for p in POSITIONS:
         for c in CUES:
             z=avail[p+"/"+c]
-            rows.append([ORDER[p],NAMES[c],rate(c,"blocked",p,"best"),f'{z["correct"]:,}',tex(percent(z["correct"],z["n"])),interval(z),z["unresolved"]])
+            rows.append([ORDER[p],NAMES[c],rate(c,"blocked",p,"best"),f'{z["correct"]:,}',tex(percent(z["correct"],z["n"])),interval(z,False),z["unresolved"]])
     add(table(["Named","Cue","Best when blocked","Correct switch","Rate","95\\% interval, \\%","U"],rows,"llrrrlr"))
     add("A correct switch requires choosing the favorite when available and the second preference when blocked. All 2,304 matched availability pairs enter each rate. U denotes pairs with an unreadable first action on either version. The intervals are in percent.")
+    add("For choosing the best remaining option when the favorite was blocked, the learned-minus-plain difference was "+
+        estimate(comparison(effects,"blocked",first,"best"))+" percentage points with the favorite first and "+
+        estimate(comparison(effects,"blocked",last,"best"))+" with it last.")
     add(r"\clearpage\section{Repeated seeds and the numbered reference}")
     rows=[]
     for b in STATES:
