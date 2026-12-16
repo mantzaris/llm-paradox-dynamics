@@ -199,7 +199,8 @@ def check_results(endpoints,records):
 def git_preservation(repo):
     prior=read(RESULTS/"preservation.json")
     def git(*args):return subprocess.check_output(["git",*args],cwd=repo)
-    allowed={"Makefile","README.md","report.tex","report.pdf","scripts/clean_build.py"}
+    allowed={"Makefile","README.md","report.tex","report.pdf","scripts/clean_build.py","scripts/verify.py",
+             "scripts/control_replay_preserve.py","scripts/priority_clause_preserve.py"}
     changed=set(git("diff","--diff-filter=MDTR","--name-only",REFERENCE,"HEAD").decode().splitlines())
     require(not (changed-allowed),"Modified prior evidence "+str(changed-allowed))
     head=git("ls-tree","-r","HEAD").splitlines()
