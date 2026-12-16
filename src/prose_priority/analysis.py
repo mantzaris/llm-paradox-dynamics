@@ -52,12 +52,13 @@ class FamilyIntervals:
     def support(self,mask):
         v=mask.reshape(24,4,24)
         return dict(n=int(v.sum().item()),vignettes=int(v.any(2).sum().item()),families=int(v.any(2).any(1).sum().item()))
-    def compare(self,left,right,test):
+    def compare(self,left,right,test,joint_status=False):
         # Raw incidences count observed outcomes on every assigned request.
         a=test(left);b=test(right);readable=(left<3)&(right<3)
         metrics=self.measure(b.long()-a.long())
+        same_label="same success status" if joint_status else "same action"
         events={"entered":readable&~a&b,"left":readable&a&~b,
-                "same action":readable&(left==right),
+                same_label:readable&(left==right),
                 "other switch":readable&(left!=right)&(a==b),"unresolved":~readable}
         metrics["events"]={k:self.support(v) for k,v in events.items()}
         require(sum(x["n"] for x in metrics["events"].values())==2304,"Transition partition")
@@ -85,6 +86,9 @@ def analyze():
     require(check_fixtures()==35, "Frozen scorer fixtures")
     scores,raw,hashes=collect(dest);save(dest/"scores.json.gz",scores)
     families,table=coordinates();rank,cap=planes(scores,table);ci=FamilyIntervals(families)
+    weights=torch.zeros_like(ci.draws)
+    weights.scatter_add_(1,ci.draws,torch.ones_like(ci.draws))
+    save(dest/"bootstrap.json.gz",dict(families=families,seed=461219,weights=weights.tolist()))
     cells={};effects={};joint={};matrices={};primary={}
     for b,p,c in product(STATES,POSITIONS,CUES):
         key="/".join((b,p,c));cells[key]=incidence(rank[p,b,c],cap[p,b,c],b)
@@ -120,9 +124,9 @@ def analyze():
                  both_readable=int(readable.sum().item()),unresolved=int((~readable).sum().item()))
         joint[p+"/"+c]=met
     for p in POSITIONS:
-        effects["switch/learned-minus-plain/"+p]=ci.compare(correct[p,"plain"],correct[p,"learned"],favorite)
+        effects["switch/learned-minus-plain/"+p]=ci.compare(correct[p,"plain"],correct[p,"learned"],favorite,joint_status=True)
     for c in CUES:
-        effects["switch/last-minus-first/"+c]=ci.compare(correct[POSITIONS[0],c],correct[POSITIONS[1],c],favorite)
+        effects["switch/last-minus-first/"+c]=ci.compare(correct[POSITIONS[0],c],correct[POSITIONS[1],c],favorite,joint_status=True)
     save(dest/"comparisons.json.gz",effects)
     save(dest/"availability.json.gz",dict(labels=LABELS,matrices=matrices,switch=joint))
     save(dest/"examples.json.gz",select(scores,raw))
