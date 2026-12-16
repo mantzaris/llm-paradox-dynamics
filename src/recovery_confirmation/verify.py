@@ -90,6 +90,9 @@ def check_results(endpoints,records):
         c,b=name.split("/");rows=[r for r in scores.values() if c==r["cue"] and b in ("all",r["state"])]
         require(len(rows)==v["n"] and all(sum(z["grade"]==g for z in rows)==count for g,count in v["grades"].items()),"Incidence")
         require(sum(r["stop"]=="cap" for r in rows)==v["caps"],"Caps")
+        require(sum(r["choice"]==r["first"] for r in rows)==v["chose_first"] and
+                sum(r["state"]=="blocked" and r["choice"]==r["first"] for r in rows)==v["chose_blocked_first"],"First preference")
+    fig=read(RESULTS/"family-effects.json.gz");expected_ids=set()
     for k,v in read(RESULTS/"contrasts.json.gz").items():
         state,sub=k.split("/")
         rows=[r for r in scores.values() if r["cue"]=="learned" and state in ("all",r["state"]) and
@@ -98,6 +101,21 @@ def check_results(endpoints,records):
         for label,g in v["events"].items():support([b for a,b in pairs if event(a,b)==label],g)
         d=sum(int(b["grade"]=="best")-int(a["grade"]=="best") for a,b in pairs)/len(pairs)
         require(abs(d-v["best"]["estimate"])<1e-12,"Paired best difference")
+        for fam,mean in v["best"]["by_family"].items():
+            part=[(a,b) for a,b in pairs if b["family"]==fam]
+            delta=sum(int(b["grade"]=="best")-int(a["grade"]=="best") for a,b in part)
+            require(abs(mean-delta/len(part))<1e-12,"Family-specific paired contrast")
+            if sub=="all" and state!="all":
+                rec=fig["cells"][fam+"/"+state]
+                require(len(part)==rec["n"]==96 and all(sum(event(a,b)==label for a,b in part)==n for label,n in rec["events"].items()),"Family figure")
+                for i in (1,2,3):
+                    seedpart=[(a,b) for a,b in part if b["rep"]==i]
+                    require(len(seedpart)==32 and sum(int(b["grade"]=="best")-int(a["grade"]=="best") for a,b in seedpart)
+                            ==fig["seed_effects"][fam+"/"+state+"/"+str(i)],"Repeated seed design")
+        if sub=="all" and state!="all":
+            expected_ids.update((a["id"],b["id"],event(a,b)) for a,b in pairs if event(a,b)!="same")
+    stored=read(RESULTS/"paired-events.json.gz")
+    require(len(stored)==len(expected_ids) and set(map(tuple,stored))==expected_ids,"Paired evidence IDs")
     for k,z in facts.items():
         c,truth,state=k.split("/")
         rows=[r for r in scores.values() if r["cue"]==c and r["message"]=="factual" and
@@ -113,8 +131,25 @@ def check_results(endpoints,records):
             found=[b for a,b in pairs if pred(a,b)];support(found,changes[outcome])
             require({r["id"] for r in found}==set(changes[outcome]["ids"]),"Matched intervention IDs")
         for label,v in z["metrics"]["events"].items():support([b for a,b in pairs if event(a,b)==label],v)
-    for cat,example in read(RESULTS/"examples.json.gz").items():
+    learned=[r for r in scores.values() if r["cue"]=="learned"];seen=set()
+    def plain(r):return scores[r["id"].rsplit("/",1)[0]+"/plain"]
+    def gain(r):return r["state"]=="feasible" and event(plain(r),r)=="gain"
+    def loss(r):return r["state"]=="blocked" and event(plain(r),r)=="loss"
+    def stable(r):
+        return r["choice"] is not None and all(scores[r["id"].rsplit("/",1)[0]+"/"+c]["choice"]==r["choice"] for c in CUES)
+    rules={"recovery":[lambda r:gain(r) and r["mistaken"] and r["note"]=="repeated" and r["message"]=="factual" and r["focal"]==r["first"],gain],
+           "harm":[lambda r:loss(r) and r["choice"]==r["first"],loss],
+           "stable":[lambda r:stable(r) and r["state"]=="blocked" and r["grade"]=="best",stable]}
+    examples=read(RESULTS/"examples.json.gz")
+    for cat,filters in rules.items():
+        example=examples[cat];chosen=None
+        for pred in filters:
+            pool=[r for r in learned if pred(r)]
+            if pool:chosen=min(pool,key=lambda r:(r["family"] in seen,r["id"]));break
+        require((example is None)==(chosen is None),"Empty example category")
         if example:
+            require(example["anchor"]==chosen["id"],"Registered example selection")
+            seen.add(chosen["family"])
             require(len(example["siblings"])==16,"Case siblings")
             for v in example["siblings"]:
                 uid=v["score"]["id"];require(v["score"]==scores[uid] and v["answer"]==endpoints[uid]["answer"],"Quoted case")
