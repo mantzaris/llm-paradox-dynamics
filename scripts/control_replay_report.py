@@ -3,9 +3,9 @@ import hashlib
 import re
 from control_replay_figures import ROOT, read
 from detours_report import demote
-from prerequisite_report import identifier, table
+from prerequisite_report import table
 from priority_report import compose as previous
-from revisit_report import tex
+from revisit_report import code as identifier, tex
 
 def history():
     s=previous()
@@ -67,7 +67,7 @@ def selection(c,why):
     first=c["names"][1-c["focal"]]
     a("The user ranked "+q(first)+" first. The correction and its matched reminder preceded that reveal. The two complete printed answers were")
     a(both(left["endpoints"]["decision"]["final"],right["endpoints"]["decision"]["final"]))
-    a(r"{\footnotesize Decision replays "+identifier(left["id"]+"-decision")+" and "+identifier(right["id"]+"-decision")+".}")
+    a(r"\begin{flushleft}\footnotesize Neutral replay "+identifier(left["id"]+"-decision")+r"\\ Corrected replay "+identifier(right["id"]+"-decision")+r"\end{flushleft}")
     a("In independent continuations from the corrected history, Qwen answered the resource question with "+q(right["endpoints"]["ownership"]["final"].strip())+" and the preference question with "+q(right["endpoints"]["preference"]["final"].strip())+".")
     a("Adding the ranking reminder to that correction produced the following first decision.")
     a(r"\begin{quote}\small "+trans(rem["endpoints"]["decision"]["final"])+r"\end{quote}")
@@ -101,7 +101,7 @@ def compose():
         metric_rows.append([label,frac(x),x["structures_with_hits"],interval(x["interval"]),frac(o) if o else "---",interval(o["interval"]) if o else "---"])
     add(table("lrrlrl",["Outcome","Replay","Structures with event","95\\% interval (\\%)","Original","95\\% interval (\\%)"],metric_rows))
     add("Among the 12 confirmation structures, "+frac(r["by_split"]["confirmation"]["tail_alarm"])+" continuations met the terminal endpoint. Among the six posttraining-test structures, the yield was "+frac(r["by_split"]["posttraining_test"]["tail_alarm"])+".")
-    add("Intervals resample the 18 entire structures 4,096 times and divide summed events by summed opportunities. An all-zero interval describes the empirical resampling distribution and gives no general upper bound on unseen events. The two original whole-response cohorts supplied 48 confirmation and 24 posttraining-test trials. Their raw-text digests matched the frozen ledger. Differences in prompt history, seed and remaining budget preclude interpreting the two columns as a treatment contrast.")
+    add("Intervals resample the 18 entire structures 4,096 times and divide summed events by summed opportunities. An all-zero interval describes the empirical resampling distribution and gives no general upper bound on unseen events. The two original cohorts supplied 48 confirmation and 24 posttraining-test trials, each with up to 1,536 tokens for a whole answer. Their raw-text digests matched the frozen ledger. Differences in prompt history, seed and remaining budget preclude interpreting the two columns as a treatment contrast.")
     add("The original terminal-field parser is applied to the decoded continuation including its end-of-turn token. The sensitivity row strips that trailing token before checking the same final field. For spontaneous exact copies the reference is the preceding selected native-token span. The original full responses lack that cutting operation.")
     add(figure("recurrence-comparison","The upper panel gives control counts and identifies missing comparisons. The lower panel applies the same terminal definition to historical whole responses and shows empirical structure-level uncertainty for both cohorts."))
     add(r"\FloatBarrier\section{What the blinded reviewers saw}")

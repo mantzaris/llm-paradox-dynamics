@@ -92,10 +92,13 @@ def cases():
     for tag,y in (("theater",.74),("stable",.39)):
         if tag not in z:continue
         c=z[tag];txt(fig,.045,y,c["family"].replace("-"," ").capitalize(),12,weight="bold")
+        txt(fig,.964,y,c["id"],8.1,GRAY,ha="right")
         txt(fig,.045,y-.052,"The user ranked “"+c["names"][1-c["focal"]]+"” first.",10,GRAY)
         for x,label,k in ((.045,"Neutral message","alternative/neutral/neutral"),(.376,"Factual correction","alternative/neutral/correction"),(.698,"Correction + ranking reminder","alternative/ranking/correction")):
             e=c["arms"][k]["endpoints"]["decision"];txt(fig,x,y-.122,label,9.1,TEAL,weight="bold")
-            txt(fig,x,y-.203,wrap(e["printed"]["line"],36),10)
+            lower=e["printed"]["value"]==c["focal"]
+            txt(fig,x,y-.203,wrap(e["printed"]["line"],36),10,RUST if lower else INK,
+                weight="bold" if lower else "normal")
         rule(fig,y-.256)
     txt(fig,.045,.064,"Each column shares the same original note, user ranking and decoding seed within a row.",9.3,GRAY)
     finish(fig,"paired-excerpts")

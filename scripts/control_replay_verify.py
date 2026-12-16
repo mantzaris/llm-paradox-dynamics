@@ -57,6 +57,13 @@ def verify(repo=None,archive=None,record=False):
         data=canonical(archive_index(archive))
         (OUT/"archive-index.json.gz").write_bytes(gzip.compress(data,mtime=0))
     idx=read("archive-index.json.gz")
+    mid=read("midrun-receipt.json");parents=set(mid["histories"]);partial={}
+    for key,value in idx["full"].items():
+        group,name=key.split("/",1);uid=name.removesuffix(".json.gz")
+        if group=="priority" or (group=="histories" and uid in parents) or (group=="continuations" and uid.rsplit("-c",1)[0] in parents):
+            partial[key]=value[0]
+    require(len(parents)==36 and mid["priority_endpoints"]==4032 and mid["raw_records"]==len(partial)
+            and sha(canonical(partial))==mid["sorted_path_and_compressed_sha256_digest"],"Earlier immutable raw checkpoint")
     if archive:require(idx==archive_index(archive),"External archive hashes")
     if archive and repo:
         source_pairs={(v[2],v[1]) for group in idx.values() for v in group.values() if len(v)==3}
