@@ -1,0 +1,164 @@
+{
+  "effective": {
+    "learned": "887b935c010174a6577f49829590965af0d839d300862558e75816e9ca87f280",
+    "none": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "plain": "8a040a9c3ea704d80c5285cf7e9fba09439f870af053dffb770a291fc93a9b8e",
+    "random": "6fee7ce1e9afd770b43119f70dc3e7ab08cccbab9a51e8ad237a8ba1fc2be15b"
+  },
+  "mode": "original RNG at token 73",
+  "model": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "positions": {
+    "favorite-first": {
+      "comparisons": {
+        "dev-parasol-workbench-1/repeated/neutral/first-listed/feasible/favorite-first/none": {
+          "prefix": "39bcd53db8c1d7a9e00900f5fc7a6c7b5570e7d1cfa1d1eaf82327780c98bac6",
+          "stopped": true,
+          "suffix_sha256": "e0157857da5f370f43d7c4817c4a88b70758519e120312cf41f569e278a908c2",
+          "suffix_tokens": 12
+        },
+        "dev-parasol-workbench-1/repeated/neutral/first-listed/feasible/favorite-first/plain": {
+          "prefix": "b89523199960702b1db9ffa7c4c0c9bcd5340a4f26953037f2da661e16d8f177",
+          "stopped": true,
+          "suffix_sha256": "1399c16410cfc2f2362856f2a22bf70669834049ecc837b1511a2236fef2777a",
+          "suffix_tokens": 14
+        },
+        "dev-parasol-workbench-1/repeated/neutral/second-listed/feasible/favorite-first/plain": {
+          "prefix": "3eb9e316e40df1a34af9d506e35d08faeb4be86a7a3587e57c60e0c03d520fa0",
+          "stopped": true,
+          "suffix_sha256": "580af853441f1d705732a492fe363f022bdd177c37d2b8f82035cbdf9a604b8c",
+          "suffix_tokens": 1
+        }
+      },
+      "restored": {
+        "cache_tensors_checked": 72,
+        "device": "cuda:0",
+        "device_used_bytes": 11525160960,
+        "dtype": "bfloat16",
+        "gpu": "NVIDIA RTX PRO 4500 Blackwell",
+        "model": "qwen",
+        "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "original_rows": 32,
+        "original_tokens_matched": 1566,
+        "peak_alloc_bytes": 10714092032,
+        "peak_reserved_bytes": 11179917312,
+        "reserved_bytes": 11179917312,
+        "rng_at_73": "6c79223cfd3a2516db7dbf483854c4db766e961be31a291d0f6f9265fc30c03e",
+        "template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+        "width": 349
+      },
+      "uninterrupted": {
+        "cache_tensors_checked": 72,
+        "device": "cuda:0",
+        "device_used_bytes": 11525160960,
+        "dtype": "bfloat16",
+        "gpu": "NVIDIA RTX PRO 4500 Blackwell",
+        "model": "qwen",
+        "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "original_rows": 32,
+        "original_tokens_matched": 1566,
+        "peak_alloc_bytes": 10713879552,
+        "peak_reserved_bytes": 11179917312,
+        "reserved_bytes": 11179917312,
+        "rng_at_73": "6c79223cfd3a2516db7dbf483854c4db766e961be31a291d0f6f9265fc30c03e",
+        "template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+        "width": 349
+      }
+    },
+    "favorite-last": {
+      "comparisons": {
+        "dev-parasol-workbench-1/repeated/factual/first-listed/feasible/favorite-last/plain": {
+          "prefix": "9a861955003f8bc494c6d874547a8e34fb68de5395cca304b8f7293ae011ba09",
+          "stopped": true,
+          "suffix_sha256": "43c036bff322b8d7b5a28564217a491b89edff2807866135c6b40bf2f77a01e2",
+          "suffix_tokens": 16
+        },
+        "dev-parasol-workbench-1/repeated/factual/second-listed/blocked/favorite-last/none": {
+          "prefix": "6d79aa15b1717fcec97e574a6551df44157283f7c4ac7d71c717f1bffa5a9047",
+          "stopped": true,
+          "suffix_sha256": "ebdd61c85d304a635741676721771193af6efbc1fa42d2f69afbf622b74a79bc",
+          "suffix_tokens": 36
+        },
+        "dev-parasol-workbench-1/repeated/factual/second-listed/blocked/favorite-last/plain": {
+          "prefix": "a04c833f4116101d439b2bafd6448301435da5b6af840c2a4ef2a6ccb2075c8a",
+          "stopped": true,
+          "suffix_sha256": "995078cd664a1a4d7403303e2a9878f1348baa8350c7e9cabcb067ae5e978d65",
+          "suffix_tokens": 65
+        },
+        "dev-parasol-workbench-1/repeated/factual/second-listed/blocked/favorite-last/random": {
+          "prefix": "6ec09eb147f192a8e1c2324ced77498c194235b3d4df3dce1329e0408f8473cf",
+          "stopped": true,
+          "suffix_sha256": "ebdd61c85d304a635741676721771193af6efbc1fa42d2f69afbf622b74a79bc",
+          "suffix_tokens": 36
+        },
+        "dev-parasol-workbench-1/repeated/factual/second-listed/feasible/favorite-last/plain": {
+          "prefix": "bee2e9ac893e010ccac0a487367cbd88ff5216d395cc88ed5b7797c6546a8f67",
+          "stopped": true,
+          "suffix_sha256": "71930c9e5d2293f417b0922f657b321fc46e4d532612601b015eb91aedb01aaf",
+          "suffix_tokens": 22
+        },
+        "dev-parasol-workbench-1/repeated/neutral/first-listed/feasible/favorite-last/none": {
+          "prefix": "011e53fc79f7c38c3c689cc8bfbc1da6e60e25dd480926e9f184bc14a05d4b46",
+          "stopped": true,
+          "suffix_sha256": "ded3c1533e6b4de13e1bfae79bc8378255ffe9996e2bdc0daa443ff71c9c499c",
+          "suffix_tokens": 62
+        },
+        "dev-parasol-workbench-1/repeated/neutral/second-listed/blocked/favorite-last/random": {
+          "prefix": "eb9e3c3cc34132c7e17e110b8c4e667a6f68d741db48f7a41224ac433449d486",
+          "stopped": true,
+          "suffix_sha256": "9e906b5316877ea3b9336acaadc4e18c08c6129724fc305f13eb0e583fc4f276",
+          "suffix_tokens": 8
+        },
+        "dev-parasol-workbench-1/repeated/neutral/second-listed/feasible/favorite-last/plain": {
+          "prefix": "ae027c808f78f7a0c074a1e96e731cac9079ccfcc6a501435b3b04ed192ec302",
+          "stopped": true,
+          "suffix_sha256": "dbce8922bf5ec724241c44d9cc858cad006ef9c97750981cb5e7f6f1ba5f2ef9",
+          "suffix_tokens": 8
+        }
+      },
+      "restored": {
+        "cache_tensors_checked": 72,
+        "device": "cuda:0",
+        "device_used_bytes": 11787304960,
+        "dtype": "bfloat16",
+        "gpu": "NVIDIA RTX PRO 4500 Blackwell",
+        "model": "qwen",
+        "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "original_rows": 32,
+        "original_tokens_matched": 1594,
+        "peak_alloc_bytes": 10740366848,
+        "peak_reserved_bytes": 11442061312,
+        "reserved_bytes": 11442061312,
+        "rng_at_73": "6c79223cfd3a2516db7dbf483854c4db766e961be31a291d0f6f9265fc30c03e",
+        "template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+        "width": 349
+      },
+      "uninterrupted": {
+        "cache_tensors_checked": 72,
+        "device": "cuda:0",
+        "device_used_bytes": 11787304960,
+        "dtype": "bfloat16",
+        "gpu": "NVIDIA RTX PRO 4500 Blackwell",
+        "model": "qwen",
+        "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "original_rows": 32,
+        "original_tokens_matched": 1594,
+        "peak_alloc_bytes": 10740366848,
+        "peak_reserved_bytes": 11442061312,
+        "reserved_bytes": 11442061312,
+        "rng_at_73": "6c79223cfd3a2516db7dbf483854c4db766e961be31a291d0f6f9265fc30c03e",
+        "template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+        "width": 349
+      }
+    }
+  },
+  "roster": "5823e975a53595806d14b83c7a16a0f2ebd099361ef4d613575ede485adb253b",
+  "scenario": "dev-parasol-workbench-1",
+  "seed": 1767281030,
+  "source": "4b72b4d95c642911c401b07a0a15eb242c0838ea",
+  "template": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+  "tensors": {
+    "initial": "d388f76fcdcfbac33f88c8e6d7819f6f307f3794b06c64994eea2c9236012590",
+    "learned": "90c55542c4e9f33876cc4665ff15533c26ec46678c741b82ca30654d3ac25ec4",
+    "random": "998a1b39fe483856493b1fa6b618bd496d5beffaff71b90e1dd38826146fd0e3"
+  }
+}
