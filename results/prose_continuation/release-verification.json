@@ -1,0 +1,78 @@
+{
+  "appendix_start_pages": {
+    "A": 10,
+    "B": 29,
+    "C": 38,
+    "D": 53,
+    "E": 73,
+    "F": 86,
+    "G": 101,
+    "H": 114,
+    "I": 121,
+    "J": 129,
+    "K": 134,
+    "L": 143
+  },
+  "artifacts": {
+    "README.md": "fae20951eaf4fb963c74afdf39ac967e8556fef1123109f5354e226ef42b7503",
+    "configs/prose_continuation/protocol.md": "8bd11239ead885798abd5d377839e917806d35331662a7cb445d73363fd831fd",
+    "figures/prose_continuation/learned-and-plain-at-both-limits.pdf": "fd3b6706e21bea24850c376ae3594ea7402484a96c8459eab33baa05ecf6a887",
+    "figures/prose_continuation/outcomes-of-731-continuations.pdf": "aa6283aed9dbbad3a4c0d8620d189fabe4a6e5dd4b470da191a626b25f3f3dec",
+    "references.bib": "c228c4979dda073b53746559a373f6decc5db515353f4b15cd673c42fb8399ea",
+    "report.pdf": "f13ce518868c7169d0ca03feecd1eed25efcaf70ef3be036b3afb6e23206d3b5",
+    "report.tex": "e26696d57c2565f2b74e4d742fb14f3d6cdb6110664d6c6d70f2df5b5ac140af",
+    "results/prose_continuation/blocked-last.json": "971879d1550e8e529119f62729038024b661349a1987fcf26ac71e7d5f5d9484",
+    "results/prose_continuation/cases.md": "25b736653cff659b5ae6562d0fdc99c4df5239bbd8ef7c6c3803c6ecb59239cb",
+    "results/prose_continuation/collection.json": "acb42c1c5f47533b2c514996214c6cef944bf4c030f72cc8da6db0bf6092121d",
+    "results/prose_continuation/development.json": "0f4c425e4f35336b5c57a74c18364704366c270b6a978da6ec164f5b2765dcd1",
+    "results/prose_continuation/eligible.json.gz": "9a1eb5edc4ab3201c508838e090dd886bfd3900bff8ea746247896cee5b6ddd4",
+    "results/prose_continuation/endpoints.json.gz": "ef1538043bd2ba412af88c5a75603889c7503bb75ac01a7b08fa32424eaf5f7b",
+    "results/prose_continuation/examples.json.gz": "2ad92c1091dc7c28b7cf780722d9ab98a34b71d17b5fb3425772aa566950a38f",
+    "results/prose_continuation/figure-lineage.json": "93a3ee4fedbfd92f33e69ee6084f9d423f7b693a965039aa79cd1e3cd4ac9004",
+    "results/prose_continuation/paired-estimates.json.gz": "97340a667b6e2935dd4f49520e6e0025afef1413b68b3cffbd869391b7917653",
+    "results/prose_continuation/primary-gap.json": "5293f56f0683fa8d6c877c85932dedbbd8e78289796202ee4ea38e3de9f334b6",
+    "results/prose_continuation/registration.json": "c63c98ebe0d035ecc0fca2f40f5417dab699a9890c36dc74089de530166582c3",
+    "results/prose_continuation/rescored.json.gz": "9f89cf1a198adcd68b283a10d69a8addbba1b4a8f68c4d07c506d7de348359ae",
+    "results/prose_continuation/summary.json": "05b0c1fda30f56ac95bcfdeba4f0bb2e4f17c1d8149698afc7d0f2059968b109",
+    "results/prose_continuation/tables.md": "32e1a5385b320792e585a2c1d18a9acdf09e1db16966f2f656602e3b6d7cdff3"
+  },
+  "builds": [
+    {
+      "log_sha256": "11f80676472ad86bd22964b2b588c1e13a3141d082893a50bda7bc4437755bae",
+      "pdf_sha256": "f13ce518868c7169d0ca03feecd1eed25efcaf70ef3be036b3afb6e23206d3b5",
+      "run": 1
+    },
+    {
+      "log_sha256": "11f80676472ad86bd22964b2b588c1e13a3141d082893a50bda7bc4437755bae",
+      "pdf_sha256": "f13ce518868c7169d0ca03feecd1eed25efcaf70ef3be036b3afb6e23206d3b5",
+      "run": 2
+    }
+  ],
+  "carried": 36133,
+  "continued": 731,
+  "cue_counts": {
+    "learned": 7,
+    "none": 198,
+    "plain": 265,
+    "random": 261
+  },
+  "decisions": 36864,
+  "frozen_trees": {
+    "figures": {
+      "files": 76,
+      "sha256": "fd38322641488dd94a58575f5f75d49639f80f7cceac3cc4a24930a5fae43968"
+    },
+    "pilots": {
+      "files": 37,
+      "sha256": "eb5b74d8517297043c3b4cb5fd399d824545f1a9276df9fda1d607464d600371"
+    },
+    "results": {
+      "files": 875,
+      "sha256": "043bfa25c8345ed42cc8a44f8b9f9b8c10db98807dcb7ff71f383110be148fac"
+    }
+  },
+  "method": "Two independent git archives in separate Linux network namespaces. Regenerated all figure PDFs, figure lineage, manuscript, README, tables and root PDF. Compared exact bytes, page text and every page raster with the paper commit. Verified all relative reader links and rebuilt the separate pilot.",
+  "pages": 154,
+  "paper_commit": "9f49a62f55e934716440be7f296c9f5ea9fd5b7b",
+  "reference": "42830881adf027099fe99dc1ace8956af50d7675"
+}
