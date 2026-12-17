@@ -211,7 +211,10 @@ def audit(archive=None):
             for x0,y0,x1,y1,*rest in page.get_text("blocks"):
                 must(x0>=1 and y0>=1 and x1<=page.rect.width-1 and y1<=page.rect.height-1,"Clipped figure text "+name)
     tex=(ROOT/"report.tex").read_text()
-    if (RES/"prose_priority/headline.json").is_file():
+    if (RES/"prose_continuation/summary.json").is_file():
+        from prose_continuation.paper import compose as integrated
+        expected=integrated()
+    elif (RES/"prose_priority/headline.json").is_file():
         from prose_priority.paper import compose as integrated
         expected=integrated()
     elif (RES/"recovery_confirmation/summary.json").is_file():

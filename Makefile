@@ -24,6 +24,7 @@ figures:
 	$(if $(wildcard results/recovery_confirmation/summary.json),$(PYTHON) -m recovery_confirmation.figures)
 	$(if $(wildcard results/recovery_confirmation/token-audit.json.gz),$(PYTHON) -m recovery_confirmation.casebook)
 	$(if $(wildcard results/prose_priority/headline.json),$(PYTHON) -m prose_priority.figures)
+	$(if $(wildcard results/prose_continuation/summary.json),$(PYTHON) -m prose_continuation.figures)
 
 paper: figures
 	$(if $(wildcard results/priority/gate.json),$(PYTHON) scripts/priority_report.py,$(if $(wildcard results/rescue/gate.json),$(PYTHON) scripts/rescue_report.py,$(if $(wildcard results/first_decision/gate.json),$(PYTHON) scripts/first_decision_report.py,$(if $(wildcard results/prerequisites/gate.json),$(PYTHON) scripts/prerequisite_report.py,$(if $(wildcard results/detours/registration.json),$(PYTHON) scripts/detours_report.py,$(PYTHON) scripts/manuscript.py)))))
@@ -32,6 +33,7 @@ paper: figures
 	$(if $(wildcard results/priority_clause/summary.json),$(PYTHON) scripts/priority_clause_report.py)
 	$(if $(wildcard results/recovery_confirmation/summary.json),$(PYTHON) -m recovery_confirmation.paper)
 	$(if $(wildcard results/prose_priority/headline.json),$(PYTHON) -m prose_priority.paper)
+	$(if $(wildcard results/prose_continuation/summary.json),$(PYTHON) -m prose_continuation.paper)
 	latexmk -pdf -interaction=nonstopmode -halt-on-error report.tex
 	$(if $(wildcard results/prose_priority/headline.json),$(PYTHON) -m prose_priority.index)
 
@@ -47,4 +49,5 @@ verify:
 	$(if $(wildcard results/priority_clause/summary.json),$(PYTHON) scripts/priority_clause_verify.py)
 	$(if $(wildcard results/recovery_confirmation/summary.json),$(PYTHON) -m recovery_confirmation.verify)
 	$(if $(wildcard results/prose_priority/headline.json),$(PYTHON) -m prose_priority.verify)
+	$(if $(wildcard results/prose_continuation/summary.json),$(PYTHON) -m prose_continuation.verify)
 	$(if $(wildcard results/prose_priority/headline.json),$(PYTHON) -m prose_priority.index --check)

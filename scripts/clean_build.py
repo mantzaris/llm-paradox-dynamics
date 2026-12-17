@@ -32,6 +32,16 @@ def main():
     required.update("figures/"+n+".pdf" for n in ("incidence-atlas","trace-anatomy","exit-routes","passage-value","fact-swap","idea-origins","training-transfer","review-calibration","pilot-monitor"))
     priority="results/priority/analysis-heldout.json.gz" in tracked
     prose="results/prose_priority/headline.json" in tracked
+    continuation="results/prose_continuation/summary.json" in tracked
+    if continuation:
+        folder="results/prose_continuation/"
+        required.update(folder+name for name in ("registration.json","eligible.json.gz","development.json","collection.json",
+            "endpoints.json.gz","rescored.json.gz","paired-estimates.json.gz","examples.json.gz","summary.json",
+            "primary-gap.json","blocked-last.json","tables.md","cases.md","figure-lineage.json"))
+        required.update(folder+"suffixes/"+family+".json.gz" for family in json.loads((ROOT/folder/"collection.json").read_bytes())["families"])
+        required.update(folder+"telemetry/prose-continuation-"+stage+".json" for stage in ("development","evaluate","analyze"))
+        required.update(("configs/prose_continuation/protocol.md","figures/prose_continuation/learned-and-plain-at-both-limits.pdf",
+                         "figures/prose_continuation/outcomes-of-731-continuations.pdf"))
     if prose:
         folder="results/prose_priority/"
         required.update(folder+n for n in ("registration.json","stimuli.json.gz","assignments.json.gz","native-registry.json.gz",
@@ -167,6 +177,8 @@ def main():
         if "results/recovery_confirmation/summary.json" in tracked:
             paths.extend(["results/recovery_confirmation/figure-lineage.json","results/recovery_confirmation/selected-transcripts.json.gz"])
         if prose:paths.extend(["README.md","results/prose_priority/tables.md","results/prose_priority/figure-lineage.json"])
+        if continuation:
+            paths.extend("results/prose_continuation/"+n for n in ("primary-gap.json","blocked-last.json","cases.md","tables.md","figure-lineage.json"))
         if first_decisions:paths.append("results/first_decision/figure-lineage.json")
         if "results/first_decision/phase-summary.json" in tracked:paths.append("results/first_decision/phase-summary.json")
         shipped={k:(project/k).read_bytes() for k in paths}

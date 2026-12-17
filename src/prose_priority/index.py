@@ -159,6 +159,9 @@ def check_links(path):
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("--check",action="store_true");args=parser.parse_args()
     values={RESULTS/"tables.md":tables(),ROOT/"README.md":readme()}
+    if (ROOT/"results/prose_continuation/summary.json").is_file():
+        from prose_continuation.index import outputs
+        values.update(outputs())
     if args.check:
         require(all(p.read_text()==text for p,text in values.items()),"README or reader tables differ from evidence")
     else:

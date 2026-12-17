@@ -116,7 +116,12 @@ def release_receipt(registered,headline,repo):
     required={"README.md","report.tex","references.bib","report.pdf","configs/prose_priority/protocol.md",
               "figures/prose_priority/first-decisions.pdf","figures/prose_priority/cue-effects-by-family.pdf"}
     hashes=receipt["artifacts"]
-    require(required<=set(hashes) and all(digest((ROOT/name).read_bytes())==value for name,value in hashes.items()),
+    successor=ROOT/"results/prose_continuation/registration.json"
+    roots=read(successor)["previous"] if successor.is_file() else {}
+    def released_hash(name):
+        if name in roots:return roots[name]
+        return digest((ROOT/name).read_bytes())
+    require(required<=set(hashes) and all(released_hash(name)==value for name,value in hashes.items()),
             "Release artifact digest")
     builds=receipt["builds"]
     require([b["run"] for b in builds]==[1,2] and all(b["pdf_sha256"]==hashes["report.pdf"]
@@ -137,7 +142,7 @@ def main():
         require(historical(args.git,"HEAD")==historical(args.git,REFERENCE)==registered["historical"],"Earlier evidence, pilot or figures changed")
         for p,h in registered["prior_paper"].items():
             require(digest(subprocess.check_output(["git","show",REFERENCE+":"+p],cwd=args.git))==h,"Reference manuscript")
-        require(digest((ROOT/"references.bib").read_bytes())==registered["prior_paper"]["references.bib"],"Single frozen bibliography")
+        require(digest((ROOT/"references.bib").read_bytes().split(b"\n% Sources for the prose continuation\n",1)[0])==registered["prior_paper"]["references.bib"],"Single frozen bibliography")
     if args.stage!="registration":gate_checks(RESULTS)
     if args.stage in ("partial","full"):
         full=args.stage=="full";scores,raw,shards=collect(RESULTS,partial=not full,read_choices=full)

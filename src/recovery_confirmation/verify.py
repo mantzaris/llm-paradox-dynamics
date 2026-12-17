@@ -200,17 +200,17 @@ def git_preservation(repo):
     prior=read(RESULTS/"preservation.json")
     def git(*args):return subprocess.check_output(["git",*args],cwd=repo)
     allowed={"Makefile","README.md","report.tex","report.pdf","scripts/clean_build.py","scripts/verify.py",
-             "scripts/control_replay_preserve.py","scripts/priority_clause_preserve.py"}
+             "scripts/control_replay_preserve.py","scripts/priority_clause_preserve.py","references.bib"}
     changed=set(git("diff","--diff-filter=MDTR","--name-only",REFERENCE,"HEAD").decode().splitlines())
     require(not (changed-allowed),"Modified prior evidence "+str(changed-allowed))
     head=git("ls-tree","-r","HEAD").splitlines()
     for label,folder in (("pilot","pilots/decision_recovery/"),("earlier figures","figures/"),("earlier results","results/")):
-        prefix=folder.encode();new=tuple((folder+name+"/").encode() for name in ("recovery_confirmation","prose_priority"))
+        prefix=folder.encode();new=tuple((folder+name+"/").encode() for name in ("recovery_confirmation","prose_priority","prose_continuation"))
         subset=[line for line in head if (name:=line.split(b"\t",1)[1]).startswith(prefix) and not name.startswith(new)]
         target=prior["groups"][label]
         require(len(subset)==target["files"] and digest(b"\n".join(subset))==target["git_tree_entries_sha256"],"Historical tree "+label)
     for p,h in prior["files"].items():require(digest(git("show",REFERENCE+":"+p))==h,"Baseline hash")
-    require(digest((ROOT/"references.bib").read_bytes())==prior["files"]["references.bib"],"Single historic bibliography")
+    require(digest((ROOT/"references.bib").read_bytes().split(b"\n% Sources for the prose continuation\n",1)[0])==prior["files"]["references.bib"],"Single historic bibliography")
     print("Verified frozen pilot and earlier tracked evidence against",REFERENCE)
 def verify_token_bytes(outputs,reg):
     a=read(RESULTS/"token-audit.json.gz");dictionary={int(i):base64.b64decode(v,validate=True) for i,v in a["byte_dictionary"].items()}

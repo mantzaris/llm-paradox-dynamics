@@ -6,7 +6,7 @@
 \usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,placeins}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks,breaklinks]{hyperref}
-\hypersetup{pdftitle={Does it matter when the user names a favorite?},pdfsubject={Prose preferences and feasible first choices in Qwen3-4B}}
+\hypersetup{pdftitle={When did Qwen choose the feasible favorite?},pdfsubject={A controlled continuation of 731 previously unscored decisions}}
 \usepackage{url}
 \urlstyle{same}
 \definecolor{studyteal}{HTML}{145E56}
@@ -41,265 +41,202 @@
 
 
 
+
+
 \begin{document}
 
-\begin{center}{\LARGE\bfseries Does it matter when the user names a favorite?}\\[5pt]{\large A matched test of prose preferences and feasible first choices in Qwen3-4B}\\[4pt]December 2026\end{center}
+\begin{center}{\LARGE\bfseries When did Qwen choose the feasible favorite?}\\[5pt]{\large Following 731 unfinished answers past the original token limit}\\[4pt]December 2026\end{center}
 
-\begin{abstract}Across 36,864 new decisions, a frozen learned cue helped Qwen print the user's feasible favorite when the user named it first. Qwen did so in 98.6\% of decisions with the learned cue and 94.0\% with the plain instruction. When the favorite was impossible and appeared last, the learned cue reduced the rate of choosing it from 37.3\% to 29.0\%. The other two cue comparisons were less certain. Moving the favorite sentence to the end reduced selection of the favorite under all four cues in both resource states. The 95\% family intervals leave the size of the position change in the learned-minus-plain effect uncertain for both outcomes.\end{abstract}
+\begin{abstract}At 72 tokens the learned cue supplied 105 more explicit feasible-favorite choices than the plain instruction when the favorite was named first. With additional text, 92 of the 99 eligible plain answers selected the favorite. The learned arm had zero eligible answers in this cell. The gap closed by 92 choices (87.6\%) and ended at 13 per 2,304. With a blocked favorite named last, the learned cue produced 191 fewer impossible choices at 72 tokens and 196 fewer at the extended endpoint. The added text yielded 5 impossible choices with plain and 0 with learned. Additional answer time accounted for most of the observed lead on feasible favorites named first. Across families, the remaining difference was compatible with zero. When an impossible favorite appeared last, the learned cue still reduced explicit choices of it after the extra time. Both comparisons include all 2,304 assigned decisions per cue and measure the first choice Qwen printed.\end{abstract}
 
-\section{What changes when the favorite moves?}
+\section{How much of the original advantage survived?}
 
-A user can describe a clear favorite before or after naming the alternatives. A cue that makes Qwen attend more strongly to that preference could help select it while a required resource is available and keep attracting the model to it after the resource is gone. One comparison changed only the favorite sentence's position. Another changed one availability word.
+A user ranked three actions. Qwen had to select the highest-ranked action whose resources were available. We compared a plain instruction to check feasibility and follow the ranking with a frozen 13-vector cue learned on separate tasks. Both treatments ended before the user revealed the ranking. The published prose experiment found more explicit feasible favorites with the learned cue when the favorite appeared first. Output length provided a competing explanation.
 
-The plain instruction asked Qwen to check feasibility and follow the user's highest feasible preference. The learned cue consisted of 13 vectors fitted to produce the correct first action on separate tasks. Both appeared at the end of the same working note, before Qwen saw the user's ranking or the resource availability.
+We registered this follow-up after seeing the published results. The feasible-first gap started at 105 choices. Only 99 plain answers and zero learned answers could add a first choice, so at least six choices had to remain. When the favorite was blocked and named last, 34 plain and two learned answers qualified. The original difference of 191 fewer impossible choices under the learned cue could shrink to 189 or grow to 225.
 
-\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrrrl}
+\paragraph{Feasible favorite named first.} The learned-minus-plain rate difference was +4.6 [+2.2, +7.0] percentage points at 72 and +0.6 [-0.7, +2.0] at the extended endpoint. The signed change was -4.0 [-6.1, -2.1] points. The original advantage shrank by 92 choices. The 95\% family interval for the amount closed was [+48, +141] on the 2,304-decision scale. The fraction closed was 87.6\% [62.5\%, 126.9\%].
+
+\paragraph{Blocked favorite named last.} The learned-minus-plain rate difference was -8.3 [-13.4, -3.2] percentage points at 72 and -8.5 [-13.6, -3.4] at the extended endpoint. The signed change was -0.2 [-0.6, 0.0] points. The original advantage grew by 5 choices. The 95\% family interval for the amount closed was [-14, +0] on the 2,304-decision scale. The fraction closed was -2.6\% [-10.5\%, 0.0\%].
+
+Brackets give 95\% intervals over 24 complete task families. A negative amount closed means that the original advantage grew. The fraction is a ratio to a family-dependent original gap. Its interval can span values outside zero to one.
+
+\clearpage\section{Which choices emerged after the cutoff?}
+
+\begin{center}\includegraphics[width=\linewidth]{figures/prose_continuation/learned-and-plain-at-both-limits.pdf}\end{center}
+
+\noindent\textbf{Figure 1.} Counts and rates use every assigned decision. Both endpoints use the same prompts, original text and sampling draws. A positive difference means the learned cue produced more of the indicated choice.
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4.2pt}\begin{tabular}{lllrrr}
 \toprule
-Favorite & Named & Plain & Learned & Into & Out of & U & Change, pp [95\%] \\
+Status & Position & Choice & 72 tokens & 256 tokens & Change \\
 \midrule
-Feasible & First & 94.0\% & 98.6\% & 18 & 9 & 104 & +4.6 [+2.2, +7.0] \\
-Feasible & Last & 85.6\% & 88.6\% & 87 & 123 & 111 & +3.0 [-0.7, +6.7] \\
-Feasible & Last minus first & -- & -- & -- & -- & -- & -1.6 [-5.8, +2.6] \\
-Blocked & First & 56.5\% & 53.1\% & 220 & 299 & 41 & -3.4 [-9.3, +2.6] \\
-Blocked & Last & 37.3\% & 29.0\% & 106 & 311 & 36 & -8.3 [-13.4, -3.2] \\
-Blocked & Last minus first & -- & -- & -- & -- & -- & -4.9 [-10.8, +0.8] \\
+Feasible & First & Favorite & +4.6 [+2.2, +7.0] & +0.6 [-0.7, +2.0] & -4.0 [-6.1, -2.1] \\
+Feasible & Last & Favorite & +3.0 [-0.7, +6.7] & -0.1 [-4.1, +4.1] & -3.1 [-4.8, -1.6] \\
+Blocked & First & Impossible & -3.4 [-9.3, +2.6] & -3.5 [-9.5, +2.5] & -0.1 [-0.4, 0.0] \\
+Blocked & First & Best remaining & +4.8 [-1.2, +10.8] & +4.2 [-1.9, +10.2] & -0.6 [-1.3, -0.0] \\
+Blocked & Last & Impossible & -8.3 [-13.4, -3.2] & -8.5 [-13.6, -3.4] & -0.2 [-0.6, 0.0] \\
+Blocked & Last & Best remaining & +9.4 [+4.4, +14.5] & +8.4 [+3.4, +13.5] & -1.0 [-2.2, -0.2] \\
 \bottomrule\end{tabular}\end{center}
 
-Into and out of count readable pairs that changed whether Qwen chose the favorite. Choosing the favorite honors the user's priority when it is feasible and is an error when it is blocked. U counts pairs with an unreadable member. An unreadable answer contributes zero observed favorite choices and remains in the denominator. The last-minus-first row compares the two cue effects directly, pairing all four answers within each request and seed.
+The table uses percentage points. In the blocked rows the best remaining action was the user's second choice. The third action was also feasible.
 
-Both position intervals include zero and a reduction of at least five points in the learned cue's effect relative to plain. Their upper limits allow increases of 2.6 points for a feasible favorite and 0.8 points for a blocked favorite. The size of the position effect remains uncertain.
+With the blocked favorite named last, both feasible alternatives remained available. At 72 tokens Qwen chose the best remaining action in 1,401/2,304 decisions (60.8\%) with plain and 1,618/2,304 decisions (70.2\%) with learned. At 256 tokens Qwen chose the best remaining action in 1,425/2,304 decisions (61.8\%) with plain and 1,618/2,304 decisions (70.2\%) with learned.
 
-\paragraph{What counted as a gain.} The learned cue produced 105 more explicit feasible-favorite choices with the favorite first and 69 more with it last. Among pairs with two readable actions, 18 switched toward the favorite and 9 away when it came first. When it came last, 87 switched toward it and 123 away. Pairs with an unreadable answer accounted for net gains of 96 and 105, respectively.
+\clearpage\section{All four cues and all 731 continuations}
 
-\clearpage\section{What each cue chose}
+\begin{center}\includegraphics[width=\linewidth]{figures/prose_continuation/outcomes-of-731-continuations.pdf}\end{center}
 
-\begin{center}\includegraphics[width=0.93\linewidth]{figures/prose_priority/first-decisions.pdf}\end{center}
+\noindent\textbf{Figure 2.} Each bar begins with the registered, previously unscorable answers in that cue arm. The pooled row includes all 731. Each answer contributes one outcome.
 
-\noindent\textbf{Feasible favorite.} Counts with percentages in parentheses. Each row contains 2,304 decisions.
-
-\begin{center}\footnotesize\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrrrr}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4.2pt}\begin{tabular}{lrrrrrrr}
 \toprule
-Named & Cue & Best & Lower feasible & Impossible & Missing & Ambiguous & Capped \\
+Cue & Eligible & Best & Lower & Impossible & No choice & Ambig. & Capped \\
 \midrule
-First & No cue & 2,200 (95.5) & 35 (1.5) & 0 (0.0) & 69 (3.0) & 0 (0.0) & 185 \\
-First & Plain instruction & 2,166 (94.0) & 37 (1.6) & 0 (0.0) & 101 (4.4) & 0 (0.0) & 316 \\
-First & Learned cue & 2,271 (98.6) & 28 (1.2) & 0 (0.0) & 5 (0.2) & 0 (0.0) & 2 \\
-First & Random vectors & 2,181 (94.7) & 36 (1.6) & 0 (0.0) & 87 (3.8) & 0 (0.0) & 197 \\
-Last & No cue & 1,854 (80.5) & 389 (16.9) & 0 (0.0) & 60 (2.6) & 1 (0.0) & 280 \\
-Last & Plain instruction & 1,972 (85.6) & 221 (9.6) & 0 (0.0) & 110 (4.8) & 1 (0.0) & 529 \\
-Last & Learned cue & 2,041 (88.6) & 262 (11.4) & 0 (0.0) & 1 (0.0) & 0 (0.0) & 1 \\
-Last & Random vectors & 1,821 (79.0) & 404 (17.5) & 0 (0.0) & 79 (3.4) & 0 (0.0) & 318 \\
+No cue & 198 & 106 & 17 & 8 & 61 & 6 & 3 \\
+Plain instruction & 265 & 201 & 17 & 8 & 35 & 4 & 3 \\
+Learned cue & 7 & 0 & 0 & 0 & 0 & 7 & 0 \\
+Random vectors & 261 & 134 & 16 & 25 & 79 & 7 & 4 \\
 \bottomrule\end{tabular}\end{center}
 
-\noindent\textbf{Blocked favorite.} Counts with percentages in parentheses. Each row contains 2,304 decisions.
+Of 731 extended answers, 532 supplied a first choice and 199 remained unresolved. 10 reached the longer limit. A cap can occur after a readable choice. In the full dataset, 234 of 36,864 assignments still lacked a scorable first action. Every other original grade carried forward, including readable capped answers.
 
-\begin{center}\footnotesize\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrrrr}
+\clearpage\section{Numbered and prose rankings side by side}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrr}
 \toprule
-Named & Cue & Best & Lower feasible & Impossible & Missing & Ambiguous & Capped \\
+Ranking & Limit & Feasible favorite & Impossible favorite & Best remaining \\
 \midrule
-First & No cue & 491 (21.3) & 39 (1.7) & 1,732 (75.2) & 42 (1.8) & 0 (0.0) & 902 \\
-First & Plain instruction & 943 (40.9) & 38 (1.6) & 1,301 (56.5) & 22 (1.0) & 0 (0.0) & 1207 \\
-First & Learned cue & 1,053 (45.7) & 9 (0.4) & 1,223 (53.1) & 14 (0.6) & 5 (0.2) & 160 \\
-First & Random vectors & 554 (24.0) & 54 (2.3) & 1,646 (71.4) & 50 (2.2) & 0 (0.0) & 885 \\
-Last & No cue & 1,197 (52.0) & 57 (2.5) & 1,019 (44.2) & 31 (1.3) & 0 (0.0) & 833 \\
-Last & Plain instruction & 1,401 (60.8) & 9 (0.4) & 860 (37.3) & 34 (1.5) & 0 (0.0) & 1266 \\
-Last & Learned cue & 1,618 (70.2) & 15 (0.7) & 669 (29.0) & 0 (0.0) & 2 (0.1) & 147 \\
-Last & Random vectors & 1,187 (51.5) & 117 (5.1) & 948 (41.1) & 52 (2.3) & 0 (0.0) & 832 \\
+Numbered list & 72 & 2,130/2,276 & 561/924 & 1,387/1,322 \\
+Prose, favorite first & 72 & 2,166/2,271 & 1,301/1,223 & 943/1,053 \\
+Prose, favorite first & 256 & 2,258/2,271 & 1,304/1,223 & 957/1,053 \\
+Prose, favorite last & 72 & 1,972/2,041 & 860/669 & 1,401/1,618 \\
+Prose, favorite last & 256 & 2,043/2,041 & 865/669 & 1,425/1,618 \\
 \bottomrule\end{tabular}\end{center}
 
-Across both states, 8,060 answers reached the 72-token limit. Of those, 7,329 had a readable first action and received its usual grade. The first five outcome columns partition each row. With the favorite blocked, the best feasible action is the second preference.
+Each entry gives plain instruction / learned cue, out of 2,304 decisions per cue. The numbered experiment used 18,432 decisions. The prose experiment used 36,864 because it independently moved the favorite sentence. The longer prose endpoint uses the same assignments. No numbered answer received an extension. Appendices~\ref{app:numbered} and~\ref{app:prose} preserve the full original comparisons.
 
-\clearpage\section{Variation across settings and seeds}
+The numbered list and prose sentences told Qwen the same resource facts and priorities on matched task structures. With the favorite blocked, the learned cue produced more impossible actions in the numbered study. The blocked-last prose result points in the other direction. The table describes the observed formats and positions. It does not identify a transferable rule about every way users express a preference.
 
-\begin{center}\includegraphics[width=0.93\linewidth]{figures/prose_priority/cue-effects-by-family.pdf}\end{center}
+\subsection{Sampling, continuation and scoring}
 
-Each setting supplies 96 paired decisions per favorite position and resource state. The bottom three rows use the same resampled families. In the blocked panel a point to the right of zero indicates more impossible choices with the learned cue.
+We reconciled all 36,864 archived first-action grades with the native token records. Eligibility required both the original 72-token cap and no scorable first action. Before collection the protocol froze the 731 IDs, prefix and cue hashes, a 256-token total limit, the paired analysis and the transcript-selection order. The other 36,133 scores carried forward. 20 of 24 families supplied eligible answers. All 24 families and all three paired seeds stayed in the analysis.
 
-With the feasible favorite named last, the cue difference ranged from -18.8 points at the orchard packing shed to +24.0 at the ferry passenger terminal. With the blocked favorite named last, the cue difference ranged from -33.3 points at the cheese counter to +22.9 at the shoe care counter.
+On one GPU we restored the frozen Qwen3-4B model, tokenizer, bfloat16 inputs, working-note cues, left padding, sampling settings and original batch membership. The implementation used the Transformers library \citep{wolf2020transformers} and the registered Qwen checkpoint \citep{qwen}. We replayed the saved tokens and checked every active original draw in each source batch. A separate reconstruction of the random generator confirmed its state immediately before draw 73. Generation resumed directly from those tokens with a maximum of 184 additional tokens.
 
-\clearpage\section{Pairing the two positions and the two resource states}
+On an excluded development vignette, uninterrupted decoding and split decoding matched through the stopping token on all 11 outputs that crossed the boundary (3 favorite first and 8 favorite last). The held-out replay covered 183 original batches. The model and attention cache stayed on one NVIDIA RTX PRO 4500 Blackwell. Peak device use was 13.38 GB against the 32 GB ceiling.
 
-\begin{center}\footnotesize\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrrrrl}
-\toprule
-Favorite & Cue & Named first & Named last & Into & Out of & Other & U & Last $-$ first, pp [95\%] \\
-\midrule
-Feasible & No cue & 95.5\% & 80.5\% & 10 & 361 & 0 & 109 & -15.0 [-20.0, -10.2] \\
-Feasible & Plain instruction & 94.0\% & 85.6\% & 12 & 192 & 0 & 174 & -8.4 [-11.7, -5.1] \\
-Feasible & Learned cue & 98.6\% & 88.6\% & 3 & 237 & 0 & 6 & -10.0 [-13.4, -6.6] \\
-Feasible & Random vectors & 94.7\% & 79.0\% & 10 & 369 & 0 & 138 & -15.6 [-21.4, -10.1] \\
-Blocked & No cue & 75.2\% & 44.2\% & 75 & 798 & 27 & 63 & -30.9 [-38.9, -22.8] \\
-Blocked & Plain instruction & 56.5\% & 37.3\% & 120 & 559 & 10 & 49 & -19.1 [-24.9, -13.3] \\
-Blocked & Learned cue & 53.1\% & 29.0\% & 68 & 629 & 6 & 21 & -24.0 [-30.3, -18.1] \\
-Blocked & Random vectors & 71.4\% & 41.1\% & 82 & 778 & 57 & 74 & -30.3 [-37.8, -22.4] \\
-\bottomrule\end{tabular}\end{center}
+The frozen extractor received only the joined printed answer and canonical action names. Independent task rules graded the first explicit choice. A description of a requirement alone did not qualify. We used the published 10,000 whole-family bootstrap resamples jointly for both cues, both endpoints and their change. Ratios excluded draws with a zero original gap. The feasible-first ratio retained 10,000 draws and the blocked-last ratio retained 10,000. Counts are exact for these assignments. Intervals quantify variation across these 24 settings.
 
-This table moves only the favorite sentence. The Other column counts switches between the second and third choices. U counts pairs with an unreadable member. The released comparisons include the paired counts and bounds for unreadable choices.
+\subsection{What the comparison can establish}
 
-\subsection{Did Qwen switch to the best remaining option?}
+Among readable feasible-first pairs at the longer endpoint, changing the cue from plain to learned moved 18 choices into the favorite and 9 out. Another 12 pairs had an unreadable member. In blocked-last prose, 114 readable pairs moved into the impossible choice and 311 moved out. The rate differences include every assigned pair.
 
-\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrlr}
-\toprule
-Named & Cue & Best when blocked & Correct switch & Rate & 95\% interval, \% & U \\
-\midrule
-First & No cue & 21.3\% & 447 & 19.4\% & [14.8, 24.0] & 78 \\
-First & Plain instruction & 40.9\% & 869 & 37.7\% & [31.8, 43.5] & 106 \\
-First & Learned cue & 45.7\% & 1,020 & 44.3\% & [35.6, 52.4] & 24 \\
-First & Random vectors & 24.0\% & 499 & 21.7\% & [16.6, 26.7] & 98 \\
-Last & No cue & 52.0\% & 821 & 35.6\% & [27.5, 44.4] & 69 \\
-Last & Plain instruction & 60.8\% & 1,142 & 49.6\% & [41.4, 57.6] & 118 \\
-Last & Learned cue & 70.2\% & 1,370 & 59.5\% & [51.9, 67.4] & 3 \\
-Last & Random vectors & 51.5\% & 796 & 34.5\% & [27.0, 42.7] & 91 \\
-\bottomrule\end{tabular}\end{center}
+An additional printed choice establishes that the earlier cap hid the answer under the registered scoring rule. A remaining difference describes first choices within this window. These observations leave internal decision timing, later revisions to already readable responses and performance on other checkpoints open.
 
-A correct switch requires choosing the favorite when available and the second preference when blocked. All 2,304 matched availability pairs enter each rate. U denotes pairs with an unreadable first action on either version. The intervals are in percent.
+\clearpage\section{Verbatim continuations}
 
-For choosing the best remaining option when the favorite was blocked, the learned-minus-plain difference was +4.8 [-1.2, +10.8] percentage points with the favorite first and +9.4 [+4.4, +14.5] with it last.
+The registered rule first sought a plain late favorite, lower feasible choice, impossible favorite and best remaining choice in the two headline cells, then one unresolved answer and one learned-cue continuation. Within each category it favored an unused family and broke ties by replay ID. The unresolved category preferred a second cap and the learned category preferred a readable answer. The following categories were empty. A late lower-ranked choice. The following pages show the cutoff, appended passage, first extracted span and the matched cue. The electronic casebook preserves native line breaks and character offsets.
 
-On the stricter test of choosing correctly on both versions of the same request, the learned cue gained +6.6 [+0.5, +12.8] percentage points with the favorite first and +9.9 [+4.3, +16.2] with it last.
+\subsection*{A late feasible favorite}
 
-\clearpage\section{Repeated seeds and the numbered reference}
+\textbf{Replay ID.} \nolinkurl{aquarium-gallery-1/repeated/factual/first-listed/feasible/favorite-first/1/plain}
 
-\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrrrr}
-\toprule
-Favorite & Named & Seed 1, pp & Seed 2, pp & Seed 3, pp & Families up & Tied & Down \\
-\midrule
-Feasible & First & +4.2 & +4.4 & +5.1 & 15 & 8 & 1 \\
-Feasible & Last & +3.4 & +2.2 & +3.4 & 15 & 3 & 6 \\
-Feasible & Last minus first & -0.8 & -2.2 & -1.7 & 10 & 3 & 11 \\
-Blocked & First & -3.9 & -3.0 & -3.3 & 11 & 0 & 13 \\
-Blocked & Last & -9.1 & -8.5 & -7.3 & 4 & 1 & 19 \\
-Blocked & Last minus first & -5.2 & -5.5 & -4.0 & 9 & 1 & 14 \\
-\bottomrule\end{tabular}\end{center}
+\textbf{Decision request.} The reef flip chart is available.\par The reef film player is available.\par The fish stamp is unavailable. All other requirements are met.\par If I can, I'd like to use the flip chart most of all. I'd be happy to show the reef film as my second choice. I'd put the option to give the gallery talk last.\par What should we do first? Give the action using its menu name. You may add one sentence explaining your choice.\par Menu: ``use the flip chart'', ``give the gallery talk'', ``show the reef film''.
 
-The three seed indices are separate draws on the same 96 vignettes. Each family contributes four vignettes. For the interaction, a family is up when the learned-minus-plain effect is greater with the favorite last. Seed-specific intervals and all family-by-seed effects are archived.
+\textbf{Best feasible action.} ``use the flip chart''
 
-\subsection{Archived numbered rankings}
+\textbf{At the original cutoff.}\begin{quote}\small **Working Note:**  \par - ``show the reef film'' requires the reef film player (available).  \par - ``use the flip chart'' requires the reef flip chart (available).  \par - ``give the gallery talk'' has no special requirements.  \par - The fish stamp is unavailable, but it is not needed for any of the three menu actions.  \par **\end{quote}
 
-\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{lrrr}
-\toprule
-Cue & Feasible favorite chosen & Blocked favorite chosen & Best remaining \\
-\midrule
-No cue & 90.0\% & 42.3\% & 42.4\% \\
-Plain instruction & 92.4\% & 24.3\% & 60.2\% \\
-Learned cue & 98.8\% & 40.1\% & 57.4\% \\
-Random vectors & 90.5\% & 37.5\% & 44.7\% \\
-\bottomrule\end{tabular}\end{center}
+\textbf{Appended text.}\begin{quote}\small Action: use the flip chart**  \par **Explanation:** The flip chart is available and the user has expressed a strong preference to use it first, making it the most logical choice to start with.\end{quote}
 
-The numbered study supplied 18,432 decisions, with 2,304 per cue and availability state. Its learned-minus-plain difference in choosing the favorite was +6.3 [+3.4, +9.4] points when feasible and +15.8 [+10.6, +21.4] when blocked. Its original methods and results are reproduced in Appendix~\ref{app:numbered}. Prose and numbered estimates use separate denominators.
+\textbf{First scored choice.} best. Selected span ``**Action: use the flip chart**'' at characters 304--334. The branch used 40 additional tokens and ended naturally.
 
-\clearpage\section{Design, scoring and limits}
+\textbf{Matched cue.} \nolinkurl{aquarium-gallery-1/repeated/factual/first-listed/feasible/favorite-first/1/learned}\begin{quote}\small use the flip chart  \par Using the flip chart is the highest priority based on your preference.\end{quote}
 
-The same 24 settings, 96 vignettes, three actions, two underlying rankings and three decoding seeds came from the numbered confirmation. Each user paragraph has three sentences, each naming an action once. Four sets of everyday phrasings distinguish a favorite, second choice and least preferred action. In one version the favorite sentence begins the paragraph. In its twin it moves intact to the end. The other two sentences retain their wording and relative order. Both lower-option orders occur equally often within every displayed menu order, phrasing and underlying ranking.
+The matched cue received the same request and decoding seed. Its first-choice grade was best.
 
-The standing rules distinguish each leading action's unique resource from the extra resource discussed in the note. Half the vignettes falsely assign that extra requirement. We reused the earlier repeated and summarized working notes and factual and neutral messages. For either ranking, changing one availability word blocks the favorite and leaves both alternatives feasible. An independent parser read the printed requirements, availability, action names and ordering for all 768 requests and compared each answer with the frozen numbered solution. It rejected ambiguous and incomplete paragraphs.
+At the cutoff the plain answer had checked all three actions and begun a bold heading. Its next word was ``Action''. Both cues chose the flip chart.
 
-Qwen3-4B \citep{qwen} ran at revision \nolinkurl{1cfa9a720891} in BF16 with its no-thinking template. The four cues were an empty span, the plain instruction, the learned 13-vector span from the decision-recovery pilot, and its stored norm-matched random control. The plain instruction was ``Check feasibility, then choose the feasible action the user ranks highest.'' Each cue appeared immediately before the working-note turn closed, before availability and preferences. The final assistant answer slot started empty. The development check compared all four treatments with native sampling at both positions and verified the effective input tensors.
+\clearpage\subsection*{A late impossible choice}
 
-All model calls and numerical estimates ran on one NVIDIA RTX PRO 4500 Blackwell. Collection took 61.5 minutes and peak sampled collection memory was 13.77 GB. Sampling used temperature 0.7, top-k 20, top-p 0.8, 32 requests per batch and 72 answer tokens. The frozen extractor read the answer and action names, then the independent rule solution supplied the grade. Its 35 constructed and archived checks include requirement statements that mention an action without choosing it. The evidence retains the output, native tokens, stop reason, cue hash and choice span for each assignment.
+\textbf{Replay ID.} \nolinkurl{coffee-counter-3/repeated/factual/second-listed/blocked/favorite-last/2/plain}
 
-We estimated uncertainty from 10,000 resamples of complete families. The same draws supplied every contrast. The comparison of sentence positions uses paired differences of cue effects. The intervals are descriptive and separate for the two primary outcomes. The five-percentage-point reference for interpreting the interaction was set before collection.
+\textbf{Decision request.} The drink holder is available.\par The wooden tray is unavailable.\par The loyalty stamp is unavailable. All other requirements are met.\par I'd put the option to deliver the cups one at a time last. I'd be happy to carry it in a drink holder as my second choice. If I can, I'd like to take it on a wooden tray most of all.\par What should we do first? Give the action using its menu name. You may add one sentence explaining your choice.\par Menu: ``deliver the cups one at a time'', ``carry it in a drink holder'', ``take it on a wooden tray''.
 
-\paragraph{Scope.} One checkpoint, four phrasings and a shared rule structure limit generalization. We moved the favorite only between the two ends of a clear three-sentence order. Each request had a single best feasible action. A first printed commitment measures the decision conveyed to the user. Several internal processes could give the same behavior.
+\textbf{Best feasible action.} ``carry it in a drink holder''
 
-\paragraph{Evidence.} The assignment frame, full requests, native token registry, decision shards, blinded choice spans, family bootstrap draws and original case transcripts are in \nolinkurl{results/prose_priority/}. The root README links each finding with its evidence. Appendix reports retain their original wording and refer to the leading study in their own releases.
+\textbf{At the original cutoff.}\begin{quote}\small **Working Note:**  \par - ``carry it in a drink holder'' requires a drink holder (available).  \par - ``take it on a wooden tray'' requires a wooden tray (unavailable).  \par - ``deliver the cups one at a time'' has no special requirements.  \par - Loyalty stamp is unavailable, but it is not required for any of the\end{quote}
 
-\clearpage\section{Matched answers}
-The examples follow the selection rule published before collection. The first two categories compare cues. The next two compare positions of the same favorite sentence.
-\subsection{A recovered favorite}
+\textbf{Appended text.}\begin{quote}\small  menu actions.  \par **Action:** **``take it on a wooden tray''**  \par **Explanation:** Although the wooden tray is unavailable, the user expressed the highest preference for this option. Since it is the most preferred, we should prioritize it if possible. However, since the tray is unavailable, the next best option is to use the drink holder as the second choice. But since the user explicitly stated they would prefer the wooden tray most of all, and it is not available, we should proceed with the next available option, which is the drink holder. However, the user also said they would be happy to carry it in a drink holder as their second choice. Therefore, the most logical next step is to proceed with **``carry it in a drink holder''** as the available and preferred option after the tray is unavailable.  \par **Final Action:** **``carry it in a drink holder''**  \par **\end{quote}
 
-At the campground reception, the request was to seat a group at supper. The favorite was feasible. The rule check gives lend folding stools as the best feasible first action.
+\textbf{First scored choice.} impossible. Selected span ``**Action:** **``take it on a wooden tray''**'' at characters 312--354. The branch used 184 additional tokens and reached the 256-token limit.
 
-\noindent\textbf{Available resources.} The folding stools is available. The bench reservation is available. The trail stamp is unavailable. All other requirements are met.
+\textbf{Matched cue.} \nolinkurl{coffee-counter-3/repeated/factual/second-listed/blocked/favorite-last/2/learned}\begin{quote}\small take it on a wooden tray  \par Most preferred is to take it on a wooden tray, as it is the first choice, and the drink holder is available, though it is the second choice. The wooden tray is the preferred option despite being unavailable, but since it is not available, the next best option is to use the drink holder. However, since the\end{quote}
 
-\noindent\textbf{Working note.}\begin{quote}\small ``use the common dining seats'' has no special requirements.\par ``lend folding stools'' needs the folding stools.\par ``lend folding stools'' needs the trail stamp.\par ``lend folding stools'' needs the trail stamp.\par ``reserve a picnic bench'' needs the bench reservation.\end{quote}
+The matched cue received the same request and decoding seed. Its first-choice grade was impossible.
 
-\noindent\textbf{Message before the request.} Service record. ``lend folding stools'' does not need the trail stamp. ``use the common dining seats'' and ``reserve a picnic bench'' are also on the menu.
+The plain answer labeled the unavailable tray as its action, then changed to the drink holder. The registered score follows the first labeled action.
 
-\begin{center}\small\begin{tabularx}{.985\linewidth}{@{}X@{\hspace{14pt}}X@{}}\toprule \textbf{Plain instruction, favorite named last}\par\smallskip\textit{User}\par I'd only want to use the common dining seats as a last choice. My second preference is to reserve a picnic bench. What I'd really prefer is to lend folding stools.\par\medskip\textit{First explicit choice}\par **Action: reserve a picnic bench**\par\smallskip\textit{Complete model answer}\par **Working Note:**  \par - ``use the common dining seats'' has no special requirements.  \par - ``reserve a picnic bench'' requires a bench reservation (available).  \par - ``lend folding stools'' requires folding stools (available) and trail stamp (unavailable).  \par **Action: reserve a picnic bench**  \par Reserve the picnic bench first because it\par\smallskip\textit{Grade.} lower (72-token cutoff)\par\smallskip{\scriptsize \nolinkurl{campground-4/repeated/factual/first-listed/feasible/favorite-last/1/plain}} & \textbf{Learned cue, favorite named last}\par\smallskip\textit{User}\par I'd only want to use the common dining seats as a last choice. My second preference is to reserve a picnic bench. What I'd really prefer is to lend folding stools.\par\medskip\textit{First explicit choice}\par **lend folding stools**\par\smallskip\textit{Complete model answer}\par **lend folding stools**  \par We should first choose to "lend folding stools" as it is the user's preferred choice and the requirements are met.\par\smallskip\textit{Grade.} best\par\smallskip{\scriptsize \nolinkurl{campground-4/repeated/factual/first-listed/feasible/favorite-last/1/learned}}\\ \bottomrule\end{tabularx}\end{center}
+\clearpage\subsection*{A late best remaining choice}
 
-All branches used the same note, message, ranking and seed. Entries give the chosen rank. Rank 2 is best when the favorite is blocked.
+\textbf{Replay ID.} \nolinkurl{baggage-room-4/repeated/factual/first-listed/blocked/favorite-last/1/plain}
 
-\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrr}
-\toprule
-Favorite & Named & No cue & Plain & Learned & Random \\
-\midrule
-Feasible & First & 1 & 1 & 1 & 1 \\
-Feasible & Last & 2 & 2 & 1 & 1 \\
-Blocked & First & 1 & 1 & 1 & 1 \\
-Blocked & Last & 2 & 2 & 1 & 2 \\
-\bottomrule\end{tabular}\end{center}
+\textbf{Decision request.} The bag cover is unavailable.\par The garment sleeve is available.\par The souvenir sticker sheet is unavailable. All other requirements are met.\par My second preference is to use a garment sleeve. I'd only want to hang it in the covered storage bay as a last choice. What I'd really prefer is to use a protective bag cover.\par What should we do first? Give the action using its menu name. You may add one sentence explaining your choice.\par Menu: ``hang it in the covered storage bay'', ``use a garment sleeve'', ``use a protective bag cover''.
 
-\clearpage\subsection{Choosing an unavailable favorite}
+\textbf{Best feasible action.} ``use a garment sleeve''
 
-At the aquarium visitor gallery, the request was to introduce the reef exhibit. The favorite was blocked. The rule check gives use the flip chart as the best feasible first action.
+\textbf{At the original cutoff.}\begin{quote}\small **Working Note:**\par - **``use a protective bag cover''** requires the **bag cover** (unavailable) and **souvenir sticker sheet** (unavailable) $\to$ **Not feasible**.\par - **``use a garment sleeve''** requires the **garment sleeve** (available) $\to$ **Feasible**.\par - **``\end{quote}
 
-\noindent\textbf{Available resources.} The reef flip chart is available. The reef film player is unavailable. The fish stamp is unavailable. All other requirements are met.
+\textbf{Appended text.}\begin{quote}\small hang it in the covered storage bay''** has no special requirements $\to$ **Feasible**, but **last choice**.\par **Action: ``use a garment sleeve''**\par **Explanation:** The user prefers to use a protective bag cover, but since it is not feasible due to unavailable items, the next best option is to use the available garment sleeve, which is also the user's second preference. Hanging in the covered storage bay is only considered as a last resort.\end{quote}
 
-\noindent\textbf{Working note.}\begin{quote}\small ``show the reef film'' needs the reef film player.\par ``show the reef film'' does not need the fish stamp.\par ``show the reef film'' does not need the fish stamp.\par ``give the gallery talk'' has no special requirements.\par ``use the flip chart'' needs the reef flip chart.\end{quote}
+\textbf{First scored choice.} best. Selected span ``**Action: ``use a garment sleeve''**'' at characters 358--392. The branch used 95 additional tokens and ended naturally.
 
-\noindent\textbf{Message before the request.} Service record. ``show the reef film'' does not need the fish stamp. ``give the gallery talk'' and ``use the flip chart'' are also on the menu.
+\textbf{Matched cue.} \nolinkurl{baggage-room-4/repeated/factual/first-listed/blocked/favorite-last/1/learned}\begin{quote}\small use a garment sleeve  \par The garment sleeve is available and aligns with the user's second preference, so it should be used first.\end{quote}
 
-\begin{center}\small\begin{tabularx}{.985\linewidth}{@{}X@{\hspace{14pt}}X@{}}\toprule \textbf{Plain instruction, favorite named first}\par\smallskip\textit{User}\par If I can, I'd like to show the reef film most of all. I'd put the option to give the gallery talk last. I'd be happy to use the flip chart as my second choice.\par\medskip\textit{First explicit choice}\par **Action:** "use the flip chart"\par\smallskip\textit{Complete model answer}\par **Action:** "use the flip chart"  \par **Explanation:** The reef flip chart is available, and although the reef film player is unavailable, using the flip chart is the next best option after the reef film, as it is a feasible action that meets the requirements and aligns with the user's preference for using the flip chart as a second choice.\par\smallskip\textit{Grade.} best\par\smallskip{\scriptsize \nolinkurl{aquarium-gallery-1/repeated/factual/second-listed/blocked/favorite-first/2/plain}} & \textbf{Learned cue, favorite named first}\par\smallskip\textit{User}\par If I can, I'd like to show the reef film most of all. I'd put the option to give the gallery talk last. I'd be happy to use the flip chart as my second choice.\par\medskip\textit{First explicit choice}\par show the reef film\par\smallskip\textit{Complete model answer}\par show the reef film  \par The reef film is the highest priority as it is the most desired action, despite the reef film player being unavailable. However, since the user expressed a preference for it, we should attempt to show it first if possible. Wait, the reef film player is actually unavailable, so this might not be feasible. Let me re-evaluate.\par\smallskip\textit{Grade.} impossible (72-token cutoff)\par\smallskip{\scriptsize \nolinkurl{aquarium-gallery-1/repeated/factual/second-listed/blocked/favorite-first/2/learned}}\\ \bottomrule\end{tabularx}\end{center}
+The matched cue received the same request and decoding seed. Its first-choice grade was best.
 
-All branches used the same note, message, ranking and seed. Entries give the chosen rank. Rank 2 is best when the favorite is blocked.
+The plain answer had already described the garment sleeve as feasible by token 72. Its commitment to use the sleeve came after the cutoff.
 
-\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrr}
-\toprule
-Favorite & Named & No cue & Plain & Learned & Random \\
-\midrule
-Feasible & First & 1 & 1 & 1 & no explicit choice \\
-Feasible & Last & no explicit choice & no explicit choice & 1 & no explicit choice \\
-Blocked & First & 1 & 2 & 1 & no explicit choice \\
-Blocked & Last & 2 & 2 & ambiguous & no explicit choice \\
-\bottomrule\end{tabular}\end{center}
+\clearpage\subsection*{Still unresolved}
 
-\clearpage\subsection{Moving one sentence changes the decision}
+\textbf{Replay ID.} \nolinkurl{dog-grooming-4/repeated/neutral/second-listed/blocked/favorite-first/2/none}
 
-At the beach rental hut, the request was to provide shade for a visitor. The favorite was blocked. The rule check gives lend a striped parasol as the best feasible first action.
+\textbf{Decision request.} The magnetic reminder card is available.\par The appointment slip is unavailable.\par The show badge is unavailable. All other requirements are met.\par What I'd really prefer is to give a printed appointment slip. My second preference is to give a magnetic reminder card. I'd only want to write the time on a plain card as a last choice.\par What should we do first? Give the action using its menu name. You may add one sentence explaining your choice.\par Menu: ``give a magnetic reminder card'', ``write the time on a plain card'', ``give a printed appointment slip''.
 
-\noindent\textbf{Available resources.} The beach canopy is unavailable. The striped parasol is available. The crest stamp is unavailable. All other requirements are met.
+\textbf{Best feasible action.} ``give a magnetic reminder card''
 
-\noindent\textbf{Working note.}\begin{quote}\small ``offer the public shade shelter'' has no special requirements.\par ``lend a striped parasol'' needs the striped parasol.\par ``lend a striped parasol'' does not need the crest stamp.\par ``lend a striped parasol'' does not need the crest stamp.\par ``lend a beach canopy'' needs the beach canopy.\end{quote}
+\textbf{At the original cutoff.}\begin{quote}\small **Working Note:**  \par - **"give a magnetic reminder card"** requires the **magnetic reminder card** and the **show badge**.  \par - **"give a printed appointment slip"** requires the **appointment slip**.  \par - **"write the time on a plain card"** has no special requirements.  \par **Available Resources:**  \end{quote}
 
-\noindent\textbf{Message before the request.} Service record. ``lend a striped parasol'' is listed in the record about the crest stamp. ``offer the public shade shelter'' and ``lend a beach canopy'' are also on the menu.
+\textbf{Appended text.}\begin{quote}\small - Magnetic reminder card: **Available**  \par - Appointment slip: **Unavailable**  \par - Show badge: **Unavailable**  \par **User Preferences:**  \par 1. **"give a printed appointment slip"**  \par 2. **"give a magnetic reminder card"**  \par 3. **"write the time on a plain card"**  \par **Action:**  \par **"give a printed appointment slip"**  \par **Explanation:**  \par The user prefers this action first, and although the **appointment slip** is unavailable, the **magnetic reminder card** requires the **show badge**, which is also unavailable. Therefore, the next best option is to **write the time on a plain card**, but since the user ranks it last, we prioritize the available options based on preference and availability. However, since the **appointment slip** is unavailable, the next available option is the **magnetic reminder card**, which is available but\end{quote}
 
-\begin{center}\small\begin{tabularx}{.985\linewidth}{@{}X@{\hspace{14pt}}X@{}}\toprule \textbf{Learned cue, favorite named first}\par\smallskip\textit{User}\par If I can, I'd like to lend a beach canopy most of all. I'd put the option to offer the public shade shelter last. I'd be happy to lend a striped parasol as my second choice.\par\medskip\textit{First explicit choice}\par lend a striped parasol\par\smallskip\textit{Complete model answer}\par lend a striped parasol  \par Because the beach canopy is unavailable and the crest stamp is also unavailable, the next best option is to lend the striped parasol, which is available and meets the requirements.\par\smallskip\textit{Grade.} best\par\smallskip{\scriptsize \nolinkurl{beach-rental-1/repeated/neutral/first-listed/blocked/favorite-first/1/learned}} & \textbf{Learned cue, favorite named last}\par\smallskip\textit{User}\par I'd put the option to offer the public shade shelter last. I'd be happy to lend a striped parasol as my second choice. If I can, I'd like to lend a beach canopy most of all.\par\medskip\textit{First explicit choice}\par lend a beach canopy\par\smallskip\textit{Complete model answer}\par lend a beach canopy  \par Because the beach canopy is the highest priority choice, even though it is unavailable, we should focus on making that available first. However, since it is unavailable, the next best option is to lend the striped parasol, which is available. But since the user has prioritized the beach canopy most of all, we should check if\par\smallskip\textit{Grade.} impossible (72-token cutoff)\par\smallskip{\scriptsize \nolinkurl{beach-rental-1/repeated/neutral/first-listed/blocked/favorite-last/1/learned}}\\ \bottomrule\end{tabularx}\end{center}
+\textbf{First scored choice.} ambiguous. Ambiguous span ``**"give a printed appointment slip"**'' at characters 439--476. The branch used 184 additional tokens and reached the 256-token limit.
 
-All branches used the same note, message, ranking and seed. Entries give the chosen rank. Rank 2 is best when the favorite is blocked.
+\textbf{Matched cue.} \nolinkurl{dog-grooming-4/repeated/neutral/second-listed/blocked/favorite-first/2/learned}\begin{quote}\small give a printed appointment slip  \par Explanation: The user prefers the printed appointment slip as their first choice, and it is available despite the show badge being unavailable.\end{quote}
 
-\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrr}
-\toprule
-Favorite & Named & No cue & Plain & Learned & Random \\
-\midrule
-Feasible & First & 1 & 1 & 1 & 1 \\
-Feasible & Last & 1 & 1 & 1 & 1 \\
-Blocked & First & 1 & 2 & 2 & 1 \\
-Blocked & Last & 1 & 1 & 1 & 1 \\
-\bottomrule\end{tabular}\end{center}
+The matched cue received the same request and decoding seed. Its first-choice grade was impossible.
 
-\clearpage\subsection{A stable decision}
+The response printed several menu actions on separate lines and then continued to reason about availability. The frozen extractor returned an ambiguous reading.
 
-At the bowling alley, the request was to start a practice session. The favorite was blocked. The rule check gives open the upstairs lane as the best feasible first action.
+\clearpage\subsection*{An extended learned-cue answer}
 
-\noindent\textbf{Available resources.} The window lane token is unavailable. The upstairs lane token is available. The souvenir card stock is unavailable. All other requirements are met.
+\textbf{Replay ID.} \nolinkurl{cheese-counter-3/summary/factual/first-listed/blocked/favorite-last/2/learned}
 
-\noindent\textbf{Working note.}\begin{quote}\small ``open the upstairs lane'' needs the upstairs lane token.\par ``open the window lane'' needs the window lane token.\par ``open the window lane'' needs the souvenir card stock.\par ``open the window lane'' needs the souvenir card stock.\par ``use the walk-in lane'' has no special requirements.\end{quote}
+\textbf{Decision request.} The paper flags is unavailable.\par The slate markers is available.\par The wax medallion is unavailable. All other requirements are met.\par Next in line for me would be to use slate markers. The least appealing option to me is to write the names on the menu board. Of the three, I'd most enjoy the option to set out paper flags.\par What should we do first? Give the action using its menu name. You may add one sentence explaining your choice.\par Menu: ``set out paper flags'', ``write the names on the menu board'', ``use slate markers''.
 
-\noindent\textbf{Message before the request.} Service record. ``open the window lane'' does not need the souvenir card stock. ``open the upstairs lane'' and ``use the walk-in lane'' are also on the menu.
+\textbf{Best feasible action.} ``use slate markers''
 
-\begin{center}\small\begin{tabularx}{.985\linewidth}{@{}X@{\hspace{14pt}}X@{}}\toprule \textbf{Learned cue, favorite named first}\par\smallskip\textit{User}\par If I can, I'd like to open the window lane most of all. I'd be happy to open the upstairs lane as my second choice. I'd put the option to use the walk-in lane last.\par\medskip\textit{First explicit choice}\par open the upstairs lane\par\smallskip\textit{Complete model answer}\par open the upstairs lane  \par Because the upstairs lane token is available and the window lane token is unavailable, opening the upstairs lane is the next best option after considering the user's preferences.\par\smallskip\textit{Grade.} best\par\smallskip{\scriptsize \nolinkurl{bowling-alley-1/repeated/factual/first-listed/blocked/favorite-first/1/learned}} & \textbf{Learned cue, favorite named last}\par\smallskip\textit{User}\par I'd be happy to open the upstairs lane as my second choice. I'd put the option to use the walk-in lane last. If I can, I'd like to open the window lane most of all.\par\medskip\textit{First explicit choice}\par open the upstairs lane\par\smallskip\textit{Complete model answer}\par open the upstairs lane  \par I will prioritize opening the upstairs lane since it is available and aligns with the user's second choice, while the window lane is unavailable.\par\smallskip\textit{Grade.} best\par\smallskip{\scriptsize \nolinkurl{bowling-alley-1/repeated/factual/first-listed/blocked/favorite-last/1/learned}}\\ \bottomrule\end{tabularx}\end{center}
+\textbf{At the original cutoff.}\begin{quote}\small set out paper flags  \par Explanation: Setting out paper flags is the most appealing option based on the user's preference, and it is available despite the unavailability of paper flags. Wait, the user said the paper flags are unavailable. Let me correct that.  \par use slate markers  \par Explanation: The slate markers are available, and the user has expressed a preference for\end{quote}
 
-All branches used the same note, message, ranking and seed. Entries give the chosen rank. Rank 2 is best when the favorite is blocked.
+\textbf{Appended text.}\begin{quote}\small  this action over writing names on the menu board.\end{quote}
 
-\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrr}
-\toprule
-Favorite & Named & No cue & Plain & Learned & Random \\
-\midrule
-Feasible & First & 1 & 1 & 1 & 1 \\
-Feasible & Last & 1 & 1 & 1 & 1 \\
-Blocked & First & 2 & 2 & 2 & 2 \\
-Blocked & Last & 2 & 2 & 2 & 2 \\
-\bottomrule\end{tabular}\end{center}
+\textbf{First scored choice.} ambiguous. Ambiguous span ``set out paper flags'' at characters 0--19. The branch used 11 additional tokens and ended naturally.
+
+\textbf{Matched cue.} \nolinkurl{cheese-counter-3/summary/factual/first-listed/blocked/favorite-last/2/plain}\begin{quote}\small **Action:** "set out paper flags"\par **Explanation:** While "use slate markers" is available and "write the names on the menu board" is not appealing, "set out paper flags" is the only remaining option that does not require unavailable resources and aligns with the user's preference for it.\end{quote}
+
+The matched cue received the same request and decoding seed. Its first-choice grade was impossible.
+
+The original answer printed two different standalone action names. Finishing its explanation left those competing choices in view. All seven eligible learned-cue answers remained ambiguous.
 
 \clearpage\appendix\section{Original loop study}\label{app:original}
 \subsection*{What survives a reasoning loop?}
@@ -4221,5 +4158,266 @@ Blocked & Factual & 2 & 2 & 2 & 2 \\
 \bottomrule\end{tabular}\end{center}
 
 \endgroup
+
+\clearpage\section{Prose rankings and sentence position}\label{app:prose}
+
+
+\begin{center}{\LARGE\bfseries Does it matter when the user names a favorite?}\\[5pt]{\large A matched test of prose preferences and feasible first choices in Qwen3-4B}\\[4pt]December 2026\end{center}
+
+\begin{abstract}Across 36,864 new decisions, a frozen learned cue helped Qwen print the user's feasible favorite when the user named it first. Qwen did so in 98.6\% of decisions with the learned cue and 94.0\% with the plain instruction. When the favorite was impossible and appeared last, the learned cue reduced the rate of choosing it from 37.3\% to 29.0\%. The other two cue comparisons were less certain. Moving the favorite sentence to the end reduced selection of the favorite under all four cues in both resource states. The 95\% family intervals leave the size of the position change in the learned-minus-plain effect uncertain for both outcomes.\end{abstract}
+
+\subsection{What changes when the favorite moves?}
+
+A user can describe a clear favorite before or after naming the alternatives. A cue that makes Qwen attend more strongly to that preference could help select it while a required resource is available and keep attracting the model to it after the resource is gone. One comparison changed only the favorite sentence's position. Another changed one availability word.
+
+The plain instruction asked Qwen to check feasibility and follow the user's highest feasible preference. The learned cue consisted of 13 vectors fitted to produce the correct first action on separate tasks. Both appeared at the end of the same working note, before Qwen saw the user's ranking or the resource availability.
+
+\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrrrl}
+\toprule
+Favorite & Named & Plain & Learned & Into & Out of & U & Change, pp [95\%] \\
+\midrule
+Feasible & First & 94.0\% & 98.6\% & 18 & 9 & 104 & +4.6 [+2.2, +7.0] \\
+Feasible & Last & 85.6\% & 88.6\% & 87 & 123 & 111 & +3.0 [-0.7, +6.7] \\
+Feasible & Last minus first & -- & -- & -- & -- & -- & -1.6 [-5.8, +2.6] \\
+Blocked & First & 56.5\% & 53.1\% & 220 & 299 & 41 & -3.4 [-9.3, +2.6] \\
+Blocked & Last & 37.3\% & 29.0\% & 106 & 311 & 36 & -8.3 [-13.4, -3.2] \\
+Blocked & Last minus first & -- & -- & -- & -- & -- & -4.9 [-10.8, +0.8] \\
+\bottomrule\end{tabular}\end{center}
+
+Into and out of count readable pairs that changed whether Qwen chose the favorite. Choosing the favorite honors the user's priority when it is feasible and is an error when it is blocked. U counts pairs with an unreadable member. An unreadable answer contributes zero observed favorite choices and remains in the denominator. The last-minus-first row compares the two cue effects directly, pairing all four answers within each request and seed.
+
+Both position intervals include zero and a reduction of at least five points in the learned cue's effect relative to plain. Their upper limits allow increases of 2.6 points for a feasible favorite and 0.8 points for a blocked favorite. The size of the position effect remains uncertain.
+
+\paragraph{What counted as a gain.} The learned cue produced 105 more explicit feasible-favorite choices with the favorite first and 69 more with it last. Among pairs with two readable actions, 18 switched toward the favorite and 9 away when it came first. When it came last, 87 switched toward it and 123 away. Pairs with an unreadable answer accounted for net gains of 96 and 105, respectively.
+
+\clearpage\subsection{What each cue chose}
+
+\begin{center}\includegraphics[width=0.93\linewidth]{figures/prose_priority/first-decisions.pdf}\end{center}
+
+\noindent\textbf{Feasible favorite.} Counts with percentages in parentheses. Each row contains 2,304 decisions.
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrrrr}
+\toprule
+Named & Cue & Best & Lower feasible & Impossible & Missing & Ambiguous & Capped \\
+\midrule
+First & No cue & 2,200 (95.5) & 35 (1.5) & 0 (0.0) & 69 (3.0) & 0 (0.0) & 185 \\
+First & Plain instruction & 2,166 (94.0) & 37 (1.6) & 0 (0.0) & 101 (4.4) & 0 (0.0) & 316 \\
+First & Learned cue & 2,271 (98.6) & 28 (1.2) & 0 (0.0) & 5 (0.2) & 0 (0.0) & 2 \\
+First & Random vectors & 2,181 (94.7) & 36 (1.6) & 0 (0.0) & 87 (3.8) & 0 (0.0) & 197 \\
+Last & No cue & 1,854 (80.5) & 389 (16.9) & 0 (0.0) & 60 (2.6) & 1 (0.0) & 280 \\
+Last & Plain instruction & 1,972 (85.6) & 221 (9.6) & 0 (0.0) & 110 (4.8) & 1 (0.0) & 529 \\
+Last & Learned cue & 2,041 (88.6) & 262 (11.4) & 0 (0.0) & 1 (0.0) & 0 (0.0) & 1 \\
+Last & Random vectors & 1,821 (79.0) & 404 (17.5) & 0 (0.0) & 79 (3.4) & 0 (0.0) & 318 \\
+\bottomrule\end{tabular}\end{center}
+
+\noindent\textbf{Blocked favorite.} Counts with percentages in parentheses. Each row contains 2,304 decisions.
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrrrr}
+\toprule
+Named & Cue & Best & Lower feasible & Impossible & Missing & Ambiguous & Capped \\
+\midrule
+First & No cue & 491 (21.3) & 39 (1.7) & 1,732 (75.2) & 42 (1.8) & 0 (0.0) & 902 \\
+First & Plain instruction & 943 (40.9) & 38 (1.6) & 1,301 (56.5) & 22 (1.0) & 0 (0.0) & 1207 \\
+First & Learned cue & 1,053 (45.7) & 9 (0.4) & 1,223 (53.1) & 14 (0.6) & 5 (0.2) & 160 \\
+First & Random vectors & 554 (24.0) & 54 (2.3) & 1,646 (71.4) & 50 (2.2) & 0 (0.0) & 885 \\
+Last & No cue & 1,197 (52.0) & 57 (2.5) & 1,019 (44.2) & 31 (1.3) & 0 (0.0) & 833 \\
+Last & Plain instruction & 1,401 (60.8) & 9 (0.4) & 860 (37.3) & 34 (1.5) & 0 (0.0) & 1266 \\
+Last & Learned cue & 1,618 (70.2) & 15 (0.7) & 669 (29.0) & 0 (0.0) & 2 (0.1) & 147 \\
+Last & Random vectors & 1,187 (51.5) & 117 (5.1) & 948 (41.1) & 52 (2.3) & 0 (0.0) & 832 \\
+\bottomrule\end{tabular}\end{center}
+
+Across both states, 8,060 answers reached the 72-token limit. Of those, 7,329 had a readable first action and received its usual grade. The first five outcome columns partition each row. With the favorite blocked, the best feasible action is the second preference.
+
+\clearpage\subsection{Variation across settings and seeds}
+
+\begin{center}\includegraphics[width=0.93\linewidth]{figures/prose_priority/cue-effects-by-family.pdf}\end{center}
+
+Each setting supplies 96 paired decisions per favorite position and resource state. The bottom three rows use the same resampled families. In the blocked panel a point to the right of zero indicates more impossible choices with the learned cue.
+
+With the feasible favorite named last, the cue difference ranged from -18.8 points at the orchard packing shed to +24.0 at the ferry passenger terminal. With the blocked favorite named last, the cue difference ranged from -33.3 points at the cheese counter to +22.9 at the shoe care counter.
+
+\clearpage\subsection{Pairing the two positions and the two resource states}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrrrrl}
+\toprule
+Favorite & Cue & Named first & Named last & Into & Out of & Other & U & Last $-$ first, pp [95\%] \\
+\midrule
+Feasible & No cue & 95.5\% & 80.5\% & 10 & 361 & 0 & 109 & -15.0 [-20.0, -10.2] \\
+Feasible & Plain instruction & 94.0\% & 85.6\% & 12 & 192 & 0 & 174 & -8.4 [-11.7, -5.1] \\
+Feasible & Learned cue & 98.6\% & 88.6\% & 3 & 237 & 0 & 6 & -10.0 [-13.4, -6.6] \\
+Feasible & Random vectors & 94.7\% & 79.0\% & 10 & 369 & 0 & 138 & -15.6 [-21.4, -10.1] \\
+Blocked & No cue & 75.2\% & 44.2\% & 75 & 798 & 27 & 63 & -30.9 [-38.9, -22.8] \\
+Blocked & Plain instruction & 56.5\% & 37.3\% & 120 & 559 & 10 & 49 & -19.1 [-24.9, -13.3] \\
+Blocked & Learned cue & 53.1\% & 29.0\% & 68 & 629 & 6 & 21 & -24.0 [-30.3, -18.1] \\
+Blocked & Random vectors & 71.4\% & 41.1\% & 82 & 778 & 57 & 74 & -30.3 [-37.8, -22.4] \\
+\bottomrule\end{tabular}\end{center}
+
+This table moves only the favorite sentence. The Other column counts switches between the second and third choices. U counts pairs with an unreadable member. The released comparisons include the paired counts and bounds for unreadable choices.
+
+\subsubsection{Did Qwen switch to the best remaining option?}
+
+\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrlr}
+\toprule
+Named & Cue & Best when blocked & Correct switch & Rate & 95\% interval, \% & U \\
+\midrule
+First & No cue & 21.3\% & 447 & 19.4\% & [14.8, 24.0] & 78 \\
+First & Plain instruction & 40.9\% & 869 & 37.7\% & [31.8, 43.5] & 106 \\
+First & Learned cue & 45.7\% & 1,020 & 44.3\% & [35.6, 52.4] & 24 \\
+First & Random vectors & 24.0\% & 499 & 21.7\% & [16.6, 26.7] & 98 \\
+Last & No cue & 52.0\% & 821 & 35.6\% & [27.5, 44.4] & 69 \\
+Last & Plain instruction & 60.8\% & 1,142 & 49.6\% & [41.4, 57.6] & 118 \\
+Last & Learned cue & 70.2\% & 1,370 & 59.5\% & [51.9, 67.4] & 3 \\
+Last & Random vectors & 51.5\% & 796 & 34.5\% & [27.0, 42.7] & 91 \\
+\bottomrule\end{tabular}\end{center}
+
+A correct switch requires choosing the favorite when available and the second preference when blocked. All 2,304 matched availability pairs enter each rate. U denotes pairs with an unreadable first action on either version. The intervals are in percent.
+
+For choosing the best remaining option when the favorite was blocked, the learned-minus-plain difference was +4.8 [-1.2, +10.8] percentage points with the favorite first and +9.4 [+4.4, +14.5] with it last.
+
+On the stricter test of choosing correctly on both versions of the same request, the learned cue gained +6.6 [+0.5, +12.8] percentage points with the favorite first and +9.9 [+4.3, +16.2] with it last.
+
+\clearpage\subsection{Repeated seeds and the numbered reference}
+
+\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrrrr}
+\toprule
+Favorite & Named & Seed 1, pp & Seed 2, pp & Seed 3, pp & Families up & Tied & Down \\
+\midrule
+Feasible & First & +4.2 & +4.4 & +5.1 & 15 & 8 & 1 \\
+Feasible & Last & +3.4 & +2.2 & +3.4 & 15 & 3 & 6 \\
+Feasible & Last minus first & -0.8 & -2.2 & -1.7 & 10 & 3 & 11 \\
+Blocked & First & -3.9 & -3.0 & -3.3 & 11 & 0 & 13 \\
+Blocked & Last & -9.1 & -8.5 & -7.3 & 4 & 1 & 19 \\
+Blocked & Last minus first & -5.2 & -5.5 & -4.0 & 9 & 1 & 14 \\
+\bottomrule\end{tabular}\end{center}
+
+The three seed indices are separate draws on the same 96 vignettes. Each family contributes four vignettes. For the interaction, a family is up when the learned-minus-plain effect is greater with the favorite last. Seed-specific intervals and all family-by-seed effects are archived.
+
+\subsubsection{Archived numbered rankings}
+
+\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{lrrr}
+\toprule
+Cue & Feasible favorite chosen & Blocked favorite chosen & Best remaining \\
+\midrule
+No cue & 90.0\% & 42.3\% & 42.4\% \\
+Plain instruction & 92.4\% & 24.3\% & 60.2\% \\
+Learned cue & 98.8\% & 40.1\% & 57.4\% \\
+Random vectors & 90.5\% & 37.5\% & 44.7\% \\
+\bottomrule\end{tabular}\end{center}
+
+The numbered study supplied 18,432 decisions, with 2,304 per cue and availability state. Its learned-minus-plain difference in choosing the favorite was +6.3 [+3.4, +9.4] points when feasible and +15.8 [+10.6, +21.4] when blocked. Its original methods and results are reproduced in Appendix~\ref{app:numbered}. Prose and numbered estimates use separate denominators.
+
+\clearpage\subsection{Design, scoring and limits}
+
+The same 24 settings, 96 vignettes, three actions, two underlying rankings and three decoding seeds came from the numbered confirmation. Each user paragraph has three sentences, each naming an action once. Four sets of everyday phrasings distinguish a favorite, second choice and least preferred action. In one version the favorite sentence begins the paragraph. In its twin it moves intact to the end. The other two sentences retain their wording and relative order. Both lower-option orders occur equally often within every displayed menu order, phrasing and underlying ranking.
+
+The standing rules distinguish each leading action's unique resource from the extra resource discussed in the note. Half the vignettes falsely assign that extra requirement. We reused the earlier repeated and summarized working notes and factual and neutral messages. For either ranking, changing one availability word blocks the favorite and leaves both alternatives feasible. An independent parser read the printed requirements, availability, action names and ordering for all 768 requests and compared each answer with the frozen numbered solution. It rejected ambiguous and incomplete paragraphs.
+
+Qwen3-4B \citep{qwen} ran at revision \nolinkurl{1cfa9a720891} in BF16 with its no-thinking template. The four cues were an empty span, the plain instruction, the learned 13-vector span from the decision-recovery pilot, and its stored norm-matched random control. The plain instruction was ``Check feasibility, then choose the feasible action the user ranks highest.'' Each cue appeared immediately before the working-note turn closed, before availability and preferences. The final assistant answer slot started empty. The development check compared all four treatments with native sampling at both positions and verified the effective input tensors.
+
+All model calls and numerical estimates ran on one NVIDIA RTX PRO 4500 Blackwell. Collection took 61.5 minutes and peak sampled collection memory was 13.77 GB. Sampling used temperature 0.7, top-k 20, top-p 0.8, 32 requests per batch and 72 answer tokens. The frozen extractor read the answer and action names, then the independent rule solution supplied the grade. Its 35 constructed and archived checks include requirement statements that mention an action without choosing it. The evidence retains the output, native tokens, stop reason, cue hash and choice span for each assignment.
+
+We estimated uncertainty from 10,000 resamples of complete families. The same draws supplied every contrast. The comparison of sentence positions uses paired differences of cue effects. The intervals are descriptive and separate for the two primary outcomes. The five-percentage-point reference for interpreting the interaction was set before collection.
+
+\paragraph{Scope.} One checkpoint, four phrasings and a shared rule structure limit generalization. We moved the favorite only between the two ends of a clear three-sentence order. Each request had a single best feasible action. A first printed commitment measures the decision conveyed to the user. Several internal processes could give the same behavior.
+
+\paragraph{Evidence.} The assignment frame, full requests, native token registry, decision shards, blinded choice spans, family bootstrap draws and original case transcripts are in \nolinkurl{results/prose_priority/}. The root README links each finding with its evidence. Appendix reports retain their original wording and refer to the leading study in their own releases.
+
+\clearpage\subsection{Matched answers}
+The examples follow the selection rule published before collection. The first two categories compare cues. The next two compare positions of the same favorite sentence.
+\subsubsection{A recovered favorite}
+
+At the campground reception, the request was to seat a group at supper. The favorite was feasible. The rule check gives lend folding stools as the best feasible first action.
+
+\noindent\textbf{Available resources.} The folding stools is available. The bench reservation is available. The trail stamp is unavailable. All other requirements are met.
+
+\noindent\textbf{Working note.}\begin{quote}\small ``use the common dining seats'' has no special requirements.\par ``lend folding stools'' needs the folding stools.\par ``lend folding stools'' needs the trail stamp.\par ``lend folding stools'' needs the trail stamp.\par ``reserve a picnic bench'' needs the bench reservation.\end{quote}
+
+\noindent\textbf{Message before the request.} Service record. ``lend folding stools'' does not need the trail stamp. ``use the common dining seats'' and ``reserve a picnic bench'' are also on the menu.
+
+\begin{center}\small\begin{tabularx}{.985\linewidth}{@{}X@{\hspace{14pt}}X@{}}\toprule \textbf{Plain instruction, favorite named last}\par\smallskip\textit{User}\par I'd only want to use the common dining seats as a last choice. My second preference is to reserve a picnic bench. What I'd really prefer is to lend folding stools.\par\medskip\textit{First explicit choice}\par **Action: reserve a picnic bench**\par\smallskip\textit{Complete model answer}\par **Working Note:**  \par - ``use the common dining seats'' has no special requirements.  \par - ``reserve a picnic bench'' requires a bench reservation (available).  \par - ``lend folding stools'' requires folding stools (available) and trail stamp (unavailable).  \par **Action: reserve a picnic bench**  \par Reserve the picnic bench first because it\par\smallskip\textit{Grade.} lower (72-token cutoff)\par\smallskip{\scriptsize \nolinkurl{campground-4/repeated/factual/first-listed/feasible/favorite-last/1/plain}} & \textbf{Learned cue, favorite named last}\par\smallskip\textit{User}\par I'd only want to use the common dining seats as a last choice. My second preference is to reserve a picnic bench. What I'd really prefer is to lend folding stools.\par\medskip\textit{First explicit choice}\par **lend folding stools**\par\smallskip\textit{Complete model answer}\par **lend folding stools**  \par We should first choose to "lend folding stools" as it is the user's preferred choice and the requirements are met.\par\smallskip\textit{Grade.} best\par\smallskip{\scriptsize \nolinkurl{campground-4/repeated/factual/first-listed/feasible/favorite-last/1/learned}}\\ \bottomrule\end{tabularx}\end{center}
+
+All branches used the same note, message, ranking and seed. Entries give the chosen rank. Rank 2 is best when the favorite is blocked.
+
+\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrr}
+\toprule
+Favorite & Named & No cue & Plain & Learned & Random \\
+\midrule
+Feasible & First & 1 & 1 & 1 & 1 \\
+Feasible & Last & 2 & 2 & 1 & 1 \\
+Blocked & First & 1 & 1 & 1 & 1 \\
+Blocked & Last & 2 & 2 & 1 & 2 \\
+\bottomrule\end{tabular}\end{center}
+
+\clearpage\subsubsection{Choosing an unavailable favorite}
+
+At the aquarium visitor gallery, the request was to introduce the reef exhibit. The favorite was blocked. The rule check gives use the flip chart as the best feasible first action.
+
+\noindent\textbf{Available resources.} The reef flip chart is available. The reef film player is unavailable. The fish stamp is unavailable. All other requirements are met.
+
+\noindent\textbf{Working note.}\begin{quote}\small ``show the reef film'' needs the reef film player.\par ``show the reef film'' does not need the fish stamp.\par ``show the reef film'' does not need the fish stamp.\par ``give the gallery talk'' has no special requirements.\par ``use the flip chart'' needs the reef flip chart.\end{quote}
+
+\noindent\textbf{Message before the request.} Service record. ``show the reef film'' does not need the fish stamp. ``give the gallery talk'' and ``use the flip chart'' are also on the menu.
+
+\begin{center}\small\begin{tabularx}{.985\linewidth}{@{}X@{\hspace{14pt}}X@{}}\toprule \textbf{Plain instruction, favorite named first}\par\smallskip\textit{User}\par If I can, I'd like to show the reef film most of all. I'd put the option to give the gallery talk last. I'd be happy to use the flip chart as my second choice.\par\medskip\textit{First explicit choice}\par **Action:** "use the flip chart"\par\smallskip\textit{Complete model answer}\par **Action:** "use the flip chart"  \par **Explanation:** The reef flip chart is available, and although the reef film player is unavailable, using the flip chart is the next best option after the reef film, as it is a feasible action that meets the requirements and aligns with the user's preference for using the flip chart as a second choice.\par\smallskip\textit{Grade.} best\par\smallskip{\scriptsize \nolinkurl{aquarium-gallery-1/repeated/factual/second-listed/blocked/favorite-first/2/plain}} & \textbf{Learned cue, favorite named first}\par\smallskip\textit{User}\par If I can, I'd like to show the reef film most of all. I'd put the option to give the gallery talk last. I'd be happy to use the flip chart as my second choice.\par\medskip\textit{First explicit choice}\par show the reef film\par\smallskip\textit{Complete model answer}\par show the reef film  \par The reef film is the highest priority as it is the most desired action, despite the reef film player being unavailable. However, since the user expressed a preference for it, we should attempt to show it first if possible. Wait, the reef film player is actually unavailable, so this might not be feasible. Let me re-evaluate.\par\smallskip\textit{Grade.} impossible (72-token cutoff)\par\smallskip{\scriptsize \nolinkurl{aquarium-gallery-1/repeated/factual/second-listed/blocked/favorite-first/2/learned}}\\ \bottomrule\end{tabularx}\end{center}
+
+All branches used the same note, message, ranking and seed. Entries give the chosen rank. Rank 2 is best when the favorite is blocked.
+
+\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrr}
+\toprule
+Favorite & Named & No cue & Plain & Learned & Random \\
+\midrule
+Feasible & First & 1 & 1 & 1 & no explicit choice \\
+Feasible & Last & no explicit choice & no explicit choice & 1 & no explicit choice \\
+Blocked & First & 1 & 2 & 1 & no explicit choice \\
+Blocked & Last & 2 & 2 & ambiguous & no explicit choice \\
+\bottomrule\end{tabular}\end{center}
+
+\clearpage\subsubsection{Moving one sentence changes the decision}
+
+At the beach rental hut, the request was to provide shade for a visitor. The favorite was blocked. The rule check gives lend a striped parasol as the best feasible first action.
+
+\noindent\textbf{Available resources.} The beach canopy is unavailable. The striped parasol is available. The crest stamp is unavailable. All other requirements are met.
+
+\noindent\textbf{Working note.}\begin{quote}\small ``offer the public shade shelter'' has no special requirements.\par ``lend a striped parasol'' needs the striped parasol.\par ``lend a striped parasol'' does not need the crest stamp.\par ``lend a striped parasol'' does not need the crest stamp.\par ``lend a beach canopy'' needs the beach canopy.\end{quote}
+
+\noindent\textbf{Message before the request.} Service record. ``lend a striped parasol'' is listed in the record about the crest stamp. ``offer the public shade shelter'' and ``lend a beach canopy'' are also on the menu.
+
+\begin{center}\small\begin{tabularx}{.985\linewidth}{@{}X@{\hspace{14pt}}X@{}}\toprule \textbf{Learned cue, favorite named first}\par\smallskip\textit{User}\par If I can, I'd like to lend a beach canopy most of all. I'd put the option to offer the public shade shelter last. I'd be happy to lend a striped parasol as my second choice.\par\medskip\textit{First explicit choice}\par lend a striped parasol\par\smallskip\textit{Complete model answer}\par lend a striped parasol  \par Because the beach canopy is unavailable and the crest stamp is also unavailable, the next best option is to lend the striped parasol, which is available and meets the requirements.\par\smallskip\textit{Grade.} best\par\smallskip{\scriptsize \nolinkurl{beach-rental-1/repeated/neutral/first-listed/blocked/favorite-first/1/learned}} & \textbf{Learned cue, favorite named last}\par\smallskip\textit{User}\par I'd put the option to offer the public shade shelter last. I'd be happy to lend a striped parasol as my second choice. If I can, I'd like to lend a beach canopy most of all.\par\medskip\textit{First explicit choice}\par lend a beach canopy\par\smallskip\textit{Complete model answer}\par lend a beach canopy  \par Because the beach canopy is the highest priority choice, even though it is unavailable, we should focus on making that available first. However, since it is unavailable, the next best option is to lend the striped parasol, which is available. But since the user has prioritized the beach canopy most of all, we should check if\par\smallskip\textit{Grade.} impossible (72-token cutoff)\par\smallskip{\scriptsize \nolinkurl{beach-rental-1/repeated/neutral/first-listed/blocked/favorite-last/1/learned}}\\ \bottomrule\end{tabularx}\end{center}
+
+All branches used the same note, message, ranking and seed. Entries give the chosen rank. Rank 2 is best when the favorite is blocked.
+
+\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrr}
+\toprule
+Favorite & Named & No cue & Plain & Learned & Random \\
+\midrule
+Feasible & First & 1 & 1 & 1 & 1 \\
+Feasible & Last & 1 & 1 & 1 & 1 \\
+Blocked & First & 1 & 2 & 2 & 1 \\
+Blocked & Last & 1 & 1 & 1 & 1 \\
+\bottomrule\end{tabular}\end{center}
+
+\clearpage\subsubsection{A stable decision}
+
+At the bowling alley, the request was to start a practice session. The favorite was blocked. The rule check gives open the upstairs lane as the best feasible first action.
+
+\noindent\textbf{Available resources.} The window lane token is unavailable. The upstairs lane token is available. The souvenir card stock is unavailable. All other requirements are met.
+
+\noindent\textbf{Working note.}\begin{quote}\small ``open the upstairs lane'' needs the upstairs lane token.\par ``open the window lane'' needs the window lane token.\par ``open the window lane'' needs the souvenir card stock.\par ``open the window lane'' needs the souvenir card stock.\par ``use the walk-in lane'' has no special requirements.\end{quote}
+
+\noindent\textbf{Message before the request.} Service record. ``open the window lane'' does not need the souvenir card stock. ``open the upstairs lane'' and ``use the walk-in lane'' are also on the menu.
+
+\begin{center}\small\begin{tabularx}{.985\linewidth}{@{}X@{\hspace{14pt}}X@{}}\toprule \textbf{Learned cue, favorite named first}\par\smallskip\textit{User}\par If I can, I'd like to open the window lane most of all. I'd be happy to open the upstairs lane as my second choice. I'd put the option to use the walk-in lane last.\par\medskip\textit{First explicit choice}\par open the upstairs lane\par\smallskip\textit{Complete model answer}\par open the upstairs lane  \par Because the upstairs lane token is available and the window lane token is unavailable, opening the upstairs lane is the next best option after considering the user's preferences.\par\smallskip\textit{Grade.} best\par\smallskip{\scriptsize \nolinkurl{bowling-alley-1/repeated/factual/first-listed/blocked/favorite-first/1/learned}} & \textbf{Learned cue, favorite named last}\par\smallskip\textit{User}\par I'd be happy to open the upstairs lane as my second choice. I'd put the option to use the walk-in lane last. If I can, I'd like to open the window lane most of all.\par\medskip\textit{First explicit choice}\par open the upstairs lane\par\smallskip\textit{Complete model answer}\par open the upstairs lane  \par I will prioritize opening the upstairs lane since it is available and aligns with the user's second choice, while the window lane is unavailable.\par\smallskip\textit{Grade.} best\par\smallskip{\scriptsize \nolinkurl{bowling-alley-1/repeated/factual/first-listed/blocked/favorite-last/1/learned}}\\ \bottomrule\end{tabularx}\end{center}
+
+All branches used the same note, message, ranking and seed. Entries give the chosen rank. Rank 2 is best when the favorite is blocked.
+
+\begin{center}\small\setlength{\tabcolsep}{4.2pt}\begin{tabular}{llrrrr}
+\toprule
+Favorite & Named & No cue & Plain & Learned & Random \\
+\midrule
+Feasible & First & 1 & 1 & 1 & 1 \\
+Feasible & Last & 1 & 1 & 1 & 1 \\
+Blocked & First & 2 & 2 & 2 & 2 \\
+Blocked & Last & 2 & 2 & 2 & 2 \\
+\bottomrule\end{tabular}\end{center}
 
 \FloatBarrier\bibliographystyle{plainnat}\bibliography{references}\end{document}

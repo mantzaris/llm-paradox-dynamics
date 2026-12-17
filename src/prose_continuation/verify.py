@@ -108,15 +108,45 @@ def verify(repo=None,stage="full"):
             set(suffixes)==set(ids) and len(old)==36864 and all(old[k]==new[k] for k in old.keys()-suffixes.keys()),"Endpoint population")
     require({k:[v["rank"],new[k]["rank"]] for k,v in old.items()}==read(RESULTS/"endpoints.json.gz") and
             {k:new[k] for k in suffixes}==read(RESULTS/"rescored.json.gz"),"All endpoint records")
-    require(select_examples(old,new,observed,suffixes,raw)==read(RESULTS/"examples.json.gz"),"Registered example selection")
+    cases=read(RESULTS/"examples.json.gz")
+    require(select_examples(old,new,observed,suffixes,raw)==cases,"Registered example selection")
+    from .show import show
+    for case in (v for v in cases.values() if v):
+        result=show(case["id"])
+        require((result["original_72"],result["appended"],result["complete"],result["first_reading"],result["grade"])==
+                (case["text"]["before"],case["text"]["appended"],case["text"]["answer"],case["extended"]["reading"],case["extended"]["grade"]),
+                "Single-replay reader")
     for phase,field in (("development","generation"),("evaluate","generation"),("analyze","analysis")):
         t=read(RESULTS/f"telemetry/prose-continuation-{phase}.json")
         require(t["source"]==h[field] and t["baseline"]==REFERENCE and t["status"]=="complete" and t["device"]=="cuda:0"
                 and 0<t["peak_device_bytes"]<=32000000000,"GPU stage")
     numbers(old,new,suffixes)
+    if (RESULTS/"primary-gap.json").is_file():
+        from .index import claims
+        require(all(read(p)==expected for p,expected in claims(h).items()),"Headline claim files")
+    if repo:
+        prior=read(RESULTS/"registration.json")["previous"]
+        bib=(ROOT/"references.bib").read_bytes().split(b"\n% Sources for the prose continuation\n",1)[0]
+        require(digest(bib)==prior["references.bib"],"Published bibliography prefix")
     if (RESULTS/"figure-lineage.json").is_file():
         for p,v in read(RESULTS/"figure-lineage.json").items():
             require(digest((ROOT/p).read_bytes())==v["sha256"] and all(digest((ROOT/k).read_bytes())==x for k,x in v["inputs"].items()),"Figure audit")
+    if (RESULTS/"release-verification.json").is_file():
+        release=read(RESULTS/"release-verification.json")
+        require(release["reference"]==REFERENCE and release["frozen_trees"]==read(RESULTS/"registration.json")["historical"]
+                and (release["decisions"],release["continued"],release["carried"])==(36864,731,36133)
+                and release["cue_counts"]==EXPECTED,"Release coverage")
+        files=release["artifacts"]
+        require({"README.md","report.tex","report.pdf","references.bib","results/prose_continuation/endpoints.json.gz",
+                 "results/prose_continuation/collection.json","results/prose_continuation/cases.md"}<=set(files)
+                and all(digest((ROOT/p).read_bytes())==v for p,v in files.items()),"Published paper artifacts")
+        require([v["run"] for v in release["builds"]]==[1,2] and all(v["pdf_sha256"]==files["report.pdf"]
+                and len(v["log_sha256"])==64 for v in release["builds"]),"Independent offline builds")
+        if repo:
+            paper=release["paper_commit"]
+            require(subprocess.run(["git","merge-base","--is-ancestor",paper,"HEAD"],cwd=repo).returncode==0
+                    and all(digest(subprocess.check_output(["git","show",paper+":"+p],cwd=repo))==v
+                            for p,v in files.items()),"Source of checked paper")
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()

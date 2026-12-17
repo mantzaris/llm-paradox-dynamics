@@ -31,7 +31,7 @@ def check(repo=None):
     for d in ("results","figures"):
         for p in sorted((ROOT/d).rglob("*")):
             rel=p.relative_to(ROOT)
-            if p.is_file() and rel.parts[1] not in ("control_replay","priority_clause","recovery_confirmation","prose_priority"):
+            if p.is_file() and rel.parts[1] not in ("control_replay","priority_clause","recovery_confirmation","prose_priority","prose_continuation"):
                 pairs.append((str(rel),digest(p.read_bytes())))
     if (len(pairs),fingerprint(pairs))!=(receipt["files"],receipt["tree_sha256"]):
         raise ValueError("Historical evidence or figures changed")

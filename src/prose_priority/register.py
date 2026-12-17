@@ -12,7 +12,7 @@ def historical(repo, reference=REFERENCE):
     groups={}
     for area in ("figures","results","pilots"):
         selected=[x for x in lines if x.split(b"\t",1)[1].startswith((area+"/").encode())
-                  and not x.split(b"\t",1)[1].startswith((area+"/prose_priority/").encode())]
+                  and not x.split(b"\t",1)[1].startswith(tuple((area+"/"+name+"/").encode() for name in ("prose_priority","prose_continuation")))]
         groups[area]=dict(files=len(selected),sha256=digest(b"\n".join(selected)))
     return groups
 
