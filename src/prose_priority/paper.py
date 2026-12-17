@@ -3,7 +3,7 @@ import re
 from .design import CUES,MODEL,NUMBERED,POSITIONS,RESULTS,ROOT,STATES,digest,read,scenarios
 from .checks import require
 from .paper_cases import example_pages
-from .reporting import NAMES,ORDER,STATUS,cell,comparison,estimate,interval,percent,points,pos_interpret,signs
+from .reporting import NAMES,ORDER,STATUS,cell,comparison,estimate,interval,percent,points,readable_favorite_changes,signs
 from recovery_confirmation.paper import compose as numbered_paper,ident,quote,table
 from detours_report import demote
 from revisit_report import tex
@@ -31,15 +31,12 @@ def compose():
     def rate(c,b,p,metric="favorite"):
         z=cell(cells,b,p,c);n=z["favorite"] if metric=="favorite" else z["counts"]["best"]
         return tex(percent(n,z["n"]))
-    sentences=[]
-    for b in STATES:
-        what="selecting a feasible favorite" if b=="feasible" else "selecting an impossible favorite"
-        z=comparison(effects,b,"interaction")
-        sentences.append("For "+what+", the learned cue changed Qwen's rate relative to the plain instruction by "+
-                         points(comparison(effects,b,first)["estimate"])+" percentage points with the favorite named first and "+
-                         points(comparison(effects,b,last)["estimate"])+" with it named last. The difference between those effects was "+
-                         points(z["estimate"])+" points (95\\% family interval "+interval(z)+").")
-    add(r"\begin{abstract}"+" ".join(sentences)+" All 36,864 decisions are new. Each matched pair used the same task and decoding seed. Moving the favorite sentence preserved every word in the preference paragraph."+r"\end{abstract}")
+    add(r"\begin{abstract}"+"Across 36,864 new decisions, a frozen learned cue helped Qwen print the user's feasible favorite when the user named it first. Qwen did so in "+
+        rate("learned","feasible",first)+" of decisions with the learned cue and "+rate("plain","feasible",first)+" with the plain instruction. "
+        "When the favorite was impossible and appeared last, the learned cue reduced the rate of choosing it from "+
+        rate("plain","blocked",last)+" to "+rate("learned","blocked",last)+". The other two cue comparisons were less certain. "
+        "Moving the favorite sentence to the end reduced selection of the favorite under all four cues in both resource states. "
+        "The 95\\% family intervals leave the size of the position change in the learned-minus-plain effect uncertain for both outcomes."+r"\end{abstract}")
     add(r"\section{What changes when the favorite moves?}")
     add("A user can describe a clear favorite before or after naming the alternatives. A cue that makes Qwen attend more strongly to that preference could help select it while a required resource is available and keep attracting the model to it after the resource is gone. One comparison changed only the favorite sentence's position. Another changed one availability word.")
     add("The plain instruction asked Qwen to check feasibility and follow the user's highest feasible preference. The learned cue consisted of 13 vectors fitted to produce the correct first action on separate tasks. Both appeared at the end of the same working note, before Qwen saw the user's ranking or the resource availability.")
@@ -52,7 +49,10 @@ def compose():
         rows.append([STATUS[b],"Last minus first","--","--","--","--","--",estimate(comparison(effects,b,"interaction"))])
     add(table(["Favorite","Named","Plain","Learned","Into","Out of","U","Change, pp [95\\%]"],rows,"llrrrrrl"))
     add("Into and out of count readable pairs that changed whether Qwen chose the favorite. Choosing the favorite honors the user's priority when it is feasible and is an error when it is blocked. U counts pairs with an unreadable member. An unreadable answer contributes zero observed favorite choices and remains in the denominator. The last-minus-first row compares the two cue effects directly, pairing all four answers within each request and seed.")
-    add(" ".join(pos_interpret(b,comparison(effects,b,"interaction")) for b in STATES))
+    upper=[points(comparison(effects,b,"interaction")["interval"][1],False) for b in STATES]
+    add("Both position intervals include zero and a reduction of at least five points in the learned cue's effect relative to plain. Their upper limits allow increases of "+
+        upper[0]+" points for a feasible favorite and "+upper[1]+" points for a blocked favorite. The size of the position effect remains uncertain.")
+    add(r"\paragraph{What counted as a gain.} "+readable_favorite_changes(cells,effects))
     add(r"\clearpage\section{What each cue chose}")
     add(figure("first-decisions",.93))
     for b in STATES:
@@ -97,6 +97,9 @@ def compose():
     add("For choosing the best remaining option when the favorite was blocked, the learned-minus-plain difference was "+
         estimate(comparison(effects,"blocked",first,"best"))+" percentage points with the favorite first and "+
         estimate(comparison(effects,"blocked",last,"best"))+" with it last.")
+    add("On the stricter test of choosing correctly on both versions of the same request, the learned cue gained "+
+        estimate(effects["switch/learned-minus-plain/"+first])+" percentage points with the favorite first and "+
+        estimate(effects["switch/learned-minus-plain/"+last])+" with it last.")
     add(r"\clearpage\section{Repeated seeds and the numbered reference}")
     rows=[]
     for b in STATES:

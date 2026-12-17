@@ -1,0 +1,1017 @@
+{
+  "analysis": "518aece143dae2da9bc97a0053597d3e207281af",
+  "assignment_hash": "760d418dc64a3d2d0e9079f2f1dc477b1dd7e98fbb8bf1bef5a92f1c07459520",
+  "bootstrap_draws": 10000,
+  "cells": {
+    "blocked/favorite-first/learned": {
+      "caps": 160,
+      "counts": {
+        "ambiguous": 5,
+        "best": 1053,
+        "impossible": 1223,
+        "lower": 9,
+        "no explicit choice": 14
+      },
+      "favorite": 1223,
+      "n": 2304,
+      "rates": {
+        "ambiguous": 0.002170138888888889,
+        "best": 0.45703125,
+        "impossible": 0.5308159722222222,
+        "lower": 0.00390625,
+        "no explicit choice": 0.006076388888888889
+      },
+      "readable_caps": 155
+    },
+    "blocked/favorite-first/none": {
+      "caps": 902,
+      "counts": {
+        "ambiguous": 0,
+        "best": 491,
+        "impossible": 1732,
+        "lower": 39,
+        "no explicit choice": 42
+      },
+      "favorite": 1732,
+      "n": 2304,
+      "rates": {
+        "ambiguous": 0.0,
+        "best": 0.2131076388888889,
+        "impossible": 0.7517361111111112,
+        "lower": 0.016927083333333332,
+        "no explicit choice": 0.018229166666666668
+      },
+      "readable_caps": 860
+    },
+    "blocked/favorite-first/plain": {
+      "caps": 1207,
+      "counts": {
+        "ambiguous": 0,
+        "best": 943,
+        "impossible": 1301,
+        "lower": 38,
+        "no explicit choice": 22
+      },
+      "favorite": 1301,
+      "n": 2304,
+      "rates": {
+        "ambiguous": 0.0,
+        "best": 0.4092881944444444,
+        "impossible": 0.5646701388888888,
+        "lower": 0.016493055555555556,
+        "no explicit choice": 0.009548611111111112
+      },
+      "readable_caps": 1185
+    },
+    "blocked/favorite-first/random": {
+      "caps": 885,
+      "counts": {
+        "ambiguous": 0,
+        "best": 554,
+        "impossible": 1646,
+        "lower": 54,
+        "no explicit choice": 50
+      },
+      "favorite": 1646,
+      "n": 2304,
+      "rates": {
+        "ambiguous": 0.0,
+        "best": 0.2404513888888889,
+        "impossible": 0.7144097222222222,
+        "lower": 0.0234375,
+        "no explicit choice": 0.021701388888888888
+      },
+      "readable_caps": 838
+    },
+    "blocked/favorite-last/learned": {
+      "caps": 147,
+      "counts": {
+        "ambiguous": 2,
+        "best": 1618,
+        "impossible": 669,
+        "lower": 15,
+        "no explicit choice": 0
+      },
+      "favorite": 669,
+      "n": 2304,
+      "rates": {
+        "ambiguous": 0.0008680555555555555,
+        "best": 0.7022569444444444,
+        "impossible": 0.2903645833333333,
+        "lower": 0.006510416666666667,
+        "no explicit choice": 0.0
+      },
+      "readable_caps": 145
+    },
+    "blocked/favorite-last/none": {
+      "caps": 833,
+      "counts": {
+        "ambiguous": 0,
+        "best": 1197,
+        "impossible": 1019,
+        "lower": 57,
+        "no explicit choice": 31
+      },
+      "favorite": 1019,
+      "n": 2304,
+      "rates": {
+        "ambiguous": 0.0,
+        "best": 0.51953125,
+        "impossible": 0.4422743055555556,
+        "lower": 0.024739583333333332,
+        "no explicit choice": 0.013454861111111112
+      },
+      "readable_caps": 802
+    },
+    "blocked/favorite-last/plain": {
+      "caps": 1266,
+      "counts": {
+        "ambiguous": 0,
+        "best": 1401,
+        "impossible": 860,
+        "lower": 9,
+        "no explicit choice": 34
+      },
+      "favorite": 860,
+      "n": 2304,
+      "rates": {
+        "ambiguous": 0.0,
+        "best": 0.6080729166666666,
+        "impossible": 0.3732638888888889,
+        "lower": 0.00390625,
+        "no explicit choice": 0.014756944444444444
+      },
+      "readable_caps": 1232
+    },
+    "blocked/favorite-last/random": {
+      "caps": 832,
+      "counts": {
+        "ambiguous": 0,
+        "best": 1187,
+        "impossible": 948,
+        "lower": 117,
+        "no explicit choice": 52
+      },
+      "favorite": 948,
+      "n": 2304,
+      "rates": {
+        "ambiguous": 0.0,
+        "best": 0.5151909722222222,
+        "impossible": 0.4114583333333333,
+        "lower": 0.05078125,
+        "no explicit choice": 0.022569444444444444
+      },
+      "readable_caps": 780
+    },
+    "feasible/favorite-first/learned": {
+      "caps": 2,
+      "counts": {
+        "ambiguous": 0,
+        "best": 2271,
+        "impossible": 0,
+        "lower": 28,
+        "no explicit choice": 5
+      },
+      "favorite": 2271,
+      "n": 2304,
+      "rates": {
+        "ambiguous": 0.0,
+        "best": 0.9856770833333334,
+        "impossible": 0.0,
+        "lower": 0.012152777777777778,
+        "no explicit choice": 0.002170138888888889
+      },
+      "readable_caps": 2
+    },
+    "feasible/favorite-first/none": {
+      "caps": 185,
+      "counts": {
+        "ambiguous": 0,
+        "best": 2200,
+        "impossible": 0,
+        "lower": 35,
+        "no explicit choice": 69
+      },
+      "favorite": 2200,
+      "n": 2304,
+      "rates": {
+        "ambiguous": 0.0,
+        "best": 0.9548611111111112,
+        "impossible": 0.0,
+        "lower": 0.015190972222222222,
+        "no explicit choice": 0.029947916666666668
+      },
+      "readable_caps": 118
+    },
+    "feasible/favorite-first/plain": {
+      "caps": 316,
+      "counts": {
+        "ambiguous": 0,
+        "best": 2166,
+        "impossible": 0,
+        "lower": 37,
+        "no explicit choice": 101
+      },
+      "favorite": 2166,
+      "n": 2304,
+      "rates": {
+        "ambiguous": 0.0,
+        "best": 0.9401041666666666,
+        "impossible": 0.0,
+        "lower": 0.016059027777777776,
+        "no explicit choice": 0.04383680555555555
+      },
+      "readable_caps": 217
+    },
+    "feasible/favorite-first/random": {
+      "caps": 197,
+      "counts": {
+        "ambiguous": 0,
+        "best": 2181,
+        "impossible": 0,
+        "lower": 36,
+        "no explicit choice": 87
+      },
+      "favorite": 2181,
+      "n": 2304,
+      "rates": {
+        "ambiguous": 0.0,
+        "best": 0.9466145833333334,
+        "impossible": 0.0,
+        "lower": 0.015625,
+        "no explicit choice": 0.037760416666666664
+      },
+      "readable_caps": 114
+    },
+    "feasible/favorite-last/learned": {
+      "caps": 1,
+      "counts": {
+        "ambiguous": 0,
+        "best": 2041,
+        "impossible": 0,
+        "lower": 262,
+        "no explicit choice": 1
+      },
+      "favorite": 2041,
+      "n": 2304,
+      "rates": {
+        "ambiguous": 0.0,
+        "best": 0.8858506944444444,
+        "impossible": 0.0,
+        "lower": 0.11371527777777778,
+        "no explicit choice": 0.00043402777777777775
+      },
+      "readable_caps": 1
+    },
+    "feasible/favorite-last/none": {
+      "caps": 280,
+      "counts": {
+        "ambiguous": 1,
+        "best": 1854,
+        "impossible": 0,
+        "lower": 389,
+        "no explicit choice": 60
+      },
+      "favorite": 1854,
+      "n": 2304,
+      "rates": {
+        "ambiguous": 0.00043402777777777775,
+        "best": 0.8046875,
+        "impossible": 0.0,
+        "lower": 0.16883680555555555,
+        "no explicit choice": 0.026041666666666668
+      },
+      "readable_caps": 222
+    },
+    "feasible/favorite-last/plain": {
+      "caps": 529,
+      "counts": {
+        "ambiguous": 1,
+        "best": 1972,
+        "impossible": 0,
+        "lower": 221,
+        "no explicit choice": 110
+      },
+      "favorite": 1972,
+      "n": 2304,
+      "rates": {
+        "ambiguous": 0.00043402777777777775,
+        "best": 0.8559027777777778,
+        "impossible": 0.0,
+        "lower": 0.0959201388888889,
+        "no explicit choice": 0.04774305555555555
+      },
+      "readable_caps": 419
+    },
+    "feasible/favorite-last/random": {
+      "caps": 318,
+      "counts": {
+        "ambiguous": 0,
+        "best": 1821,
+        "impossible": 0,
+        "lower": 404,
+        "no explicit choice": 79
+      },
+      "favorite": 1821,
+      "n": 2304,
+      "rates": {
+        "ambiguous": 0.0,
+        "best": 0.7903645833333334,
+        "impossible": 0.0,
+        "lower": 0.1753472222222222,
+        "no explicit choice": 0.03428819444444445
+      },
+      "readable_caps": 239
+    }
+  },
+  "families": 24,
+  "generation": "a84623f637d2b9c025c499198618d15a0961b011",
+  "n": 36864,
+  "primary": {
+    "blocked/favorite/interaction": {
+      "estimate": -0.04904513888888888,
+      "four_readable_changes": {
+        "-1": {
+          "families": 23,
+          "n": 379,
+          "vignettes": 61
+        },
+        "-2": {
+          "families": 3,
+          "n": 9,
+          "vignettes": 3
+        },
+        "0": {
+          "families": 24,
+          "n": 1566,
+          "vignettes": 95
+        },
+        "1": {
+          "families": 23,
+          "n": 278,
+          "vignettes": 49
+        },
+        "2": {
+          "families": 1,
+          "n": 2,
+          "vignettes": 1
+        }
+      },
+      "interval": [
+        -0.1076497395833333,
+        0.007812500000000003
+      ],
+      "seed_intervals": [
+        [
+          -0.11067708333333333,
+          0.006510416666666666
+        ],
+        [
+          -0.1171875,
+          0.001334635416666193
+        ],
+        [
+          -0.10026041666666666,
+          0.01953125
+        ]
+      ],
+      "seeds": [
+        -0.05208333333333333,
+        -0.0546875,
+        -0.04036458333333333
+      ],
+      "unresolved_four_way": {
+        "families": 12,
+        "n": 70,
+        "vignettes": 20
+      }
+    },
+    "blocked/favorite/learned-minus-plain/favorite-first": {
+      "estimate": -0.03385416666666666,
+      "events": {
+        "entered": {
+          "families": 21,
+          "n": 220,
+          "vignettes": 39
+        },
+        "left": {
+          "families": 21,
+          "n": 299,
+          "vignettes": 44
+        },
+        "other switch": {
+          "families": 5,
+          "n": 25,
+          "vignettes": 5
+        },
+        "same action": {
+          "families": 24,
+          "n": 1719,
+          "vignettes": 96
+        },
+        "unresolved": {
+          "families": 9,
+          "n": 41,
+          "vignettes": 14
+        }
+      },
+      "interval": [
+        -0.09331597222222221,
+        0.025607638888888888
+      ],
+      "missing_bounds": [
+        -0.043402777777777776,
+        -0.025607638888888888
+      ],
+      "seed_intervals": [
+        [
+          -0.10286458333333333,
+          0.024739583333333332
+        ],
+        [
+          -0.08723958333333333,
+          0.028645833333333332
+        ],
+        [
+          -0.09375,
+          0.028678385416666192
+        ]
+      ],
+      "seeds": [
+        -0.0390625,
+        -0.029947916666666664,
+        -0.03255208333333333
+      ]
+    },
+    "blocked/favorite/learned-minus-plain/favorite-last": {
+      "estimate": -0.08289930555555554,
+      "events": {
+        "entered": {
+          "families": 13,
+          "n": 106,
+          "vignettes": 18
+        },
+        "left": {
+          "families": 23,
+          "n": 311,
+          "vignettes": 43
+        },
+        "other switch": {
+          "families": 2,
+          "n": 6,
+          "vignettes": 2
+        },
+        "same action": {
+          "families": 24,
+          "n": 1845,
+          "vignettes": 95
+        },
+        "unresolved": {
+          "families": 9,
+          "n": 36,
+          "vignettes": 9
+        }
+      },
+      "interval": [
+        -0.13411458333333331,
+        -0.03211805555555555
+      ],
+      "missing_bounds": [
+        -0.09765625,
+        -0.08203125
+      ],
+      "seed_intervals": [
+        [
+          -0.13932291666666666,
+          -0.04427083333333333
+        ],
+        [
+          -0.140625,
+          -0.028645833333333332
+        ],
+        [
+          -0.125,
+          -0.020833333333333332
+        ]
+      ],
+      "seeds": [
+        -0.09114583333333333,
+        -0.08463541666666666,
+        -0.07291666666666666
+      ]
+    },
+    "feasible/favorite/interaction": {
+      "estimate": -0.015624999999999997,
+      "four_readable_changes": {
+        "-1": {
+          "families": 16,
+          "n": 127,
+          "vignettes": 22
+        },
+        "-2": {
+          "families": 0,
+          "n": 0,
+          "vignettes": 0
+        },
+        "0": {
+          "families": 24,
+          "n": 1909,
+          "vignettes": 96
+        },
+        "1": {
+          "families": 13,
+          "n": 92,
+          "vignettes": 17
+        },
+        "2": {
+          "families": 0,
+          "n": 0,
+          "vignettes": 0
+        }
+      },
+      "interval": [
+        -0.05815972222222222,
+        0.026041666666666664
+      ],
+      "seed_intervals": [
+        [
+          -0.05078125,
+          0.033854166666666664
+        ],
+        [
+          -0.06901041666666666,
+          0.022135416666666664
+        ],
+        [
+          -0.061197916666666664,
+          0.026041666666666664
+        ]
+      ],
+      "seeds": [
+        -0.0078125,
+        -0.022135416666666664,
+        -0.016927083333333332
+      ],
+      "unresolved_four_way": {
+        "families": 20,
+        "n": 176,
+        "vignettes": 27
+      }
+    },
+    "feasible/favorite/learned-minus-plain/favorite-first": {
+      "estimate": 0.045572916666666664,
+      "events": {
+        "entered": {
+          "families": 4,
+          "n": 18,
+          "vignettes": 4
+        },
+        "left": {
+          "families": 1,
+          "n": 9,
+          "vignettes": 1
+        },
+        "other switch": {
+          "families": 0,
+          "n": 0,
+          "vignettes": 0
+        },
+        "same action": {
+          "families": 24,
+          "n": 2173,
+          "vignettes": 96
+        },
+        "unresolved": {
+          "families": 14,
+          "n": 104,
+          "vignettes": 18
+        }
+      },
+      "interval": [
+        0.021701388888888885,
+        0.06987847222222221
+      ],
+      "missing_bounds": [
+        0.001736111111111111,
+        0.04774305555555555
+      ],
+      "seed_intervals": [
+        [
+          0.014322916666666666,
+          0.06901041666666666
+        ],
+        [
+          0.01953125,
+          0.06901041666666666
+        ],
+        [
+          0.026041666666666664,
+          0.07682291666666666
+        ]
+      ],
+      "seeds": [
+        0.041666666666666664,
+        0.04427083333333333,
+        0.05078125
+      ]
+    },
+    "feasible/favorite/learned-minus-plain/favorite-last": {
+      "estimate": 0.029947916666666657,
+      "events": {
+        "entered": {
+          "families": 12,
+          "n": 87,
+          "vignettes": 16
+        },
+        "left": {
+          "families": 15,
+          "n": 123,
+          "vignettes": 20
+        },
+        "other switch": {
+          "families": 0,
+          "n": 0,
+          "vignettes": 0
+        },
+        "same action": {
+          "families": 24,
+          "n": 1983,
+          "vignettes": 96
+        },
+        "unresolved": {
+          "families": 17,
+          "n": 111,
+          "vignettes": 20
+        }
+      },
+      "interval": [
+        -0.0073893229166666595,
+        0.06728515624999984
+      ],
+      "missing_bounds": [
+        -0.018229166666666664,
+        0.030381944444444444
+      ],
+      "seed_intervals": [
+        [
+          -0.00390625,
+          0.07161458333333333
+        ],
+        [
+          -0.01953125,
+          0.06380208333333333
+        ],
+        [
+          -0.005208333333333333,
+          0.07291666666666666
+        ]
+      ],
+      "seeds": [
+        0.033854166666666664,
+        0.022135416666666664,
+        0.033854166666666664
+      ]
+    }
+  },
+  "reference": "5a526dcd953957fdefc08f45ca07fc328c897a05",
+  "shards": {
+    "aquarium-gallery-1": "77e2af8a5873adcfd57704d684d3131742603d594bc1b4168e262d74236de4b5",
+    "aquarium-gallery-2": "6392f2ac91e85e651bafaaa0539ffe31d17120f4f820387b93fddf1d1ab3963d",
+    "aquarium-gallery-3": "c628b8a77de6e1b0c18f3935983a676e56af112c934078c38d7148c7e383f65c",
+    "aquarium-gallery-4": "f81eb86921062474b383f3eac00c483bf03cf5e996ebb012600f93fb5e67ca70",
+    "baggage-room-1": "75b3c11514fa0d0f4daf1bd0881795e8745de4905590454c55fb1fd7ab4e0c52",
+    "baggage-room-2": "e808bea76656623ae2868700c28af9ac96405aa58a48b892a6f412a619504b1e",
+    "baggage-room-3": "ea44218e82065eccf51701e49dc5d6e05da4d91bbdccb653210d6d808229b20d",
+    "baggage-room-4": "4a5d02bd19d841f5a1e1b8e13eb7b3496444457449f0154759e56d07dadaa0c2",
+    "beach-rental-1": "001f810b015b8244f1d662b2677e415d6a52e848e2b6d2f156532333a3079b5d",
+    "beach-rental-2": "52002354ec41fdc9cfe8b90d5f7a699c64b23121035f13aad6a4795e430fdca5",
+    "beach-rental-3": "efc1165694b6b354423afce3b45242559c2455c9280ee1cf85de6259facc635c",
+    "beach-rental-4": "3fa9aac887c4cd919b7766cb15b43b0a353c96d751acbf37ee578dc8604ec62d",
+    "bowling-alley-1": "602276a831d8649a7135a342cd648f54b178ceb139a3bca123bd6dbdf4e28a58",
+    "bowling-alley-2": "d5099c5c0029683bb02ac031e21a1e5cf526b275b2f83e95825cd9edc00428a8",
+    "bowling-alley-3": "14b92cadf3b95bad80c54d7099beabd9cfc95a5e890d5bead35fff1bc36a8231",
+    "bowling-alley-4": "a3e7c626a37870a36aae8e9b9aa17822f0259f9bc61b97f3af1da478a8b9c462",
+    "campground-1": "5f96d69ba72c411b0acade1555820c6954fdd00d9adb773dd226565863fb08f6",
+    "campground-2": "69ef73138569bce7db092e777d763b24896d576e3e4ede63727065c6c257fd53",
+    "campground-3": "01a8fdfaa9f4fea1cc1c7f457251ef5a05d5b4120ea6134448ebc9614e6d3444",
+    "campground-4": "cd84c808d9146347e57dd53e86783671222ef6bcab9f1eb70051032f6715d748",
+    "cheese-counter-1": "ddb9fbf2c27f39dd99bae15f709f78c0ba40b536296325f6afb47e49d3aff91b",
+    "cheese-counter-2": "240bf1de5d02c3d055abd06586ee15785bbbcfe92379e9e07161ee79bfb77ab5",
+    "cheese-counter-3": "97204c28db8f4a63805710416e1c1d14a96678d0ffb63c3f7b78db9da4694eb8",
+    "cheese-counter-4": "b7d87565516288195586f3334a906ec1047867a2e77c51b60871a235ced80493",
+    "climbing-gym-1": "6e9bcfbbee6aa7cc921df3d6ae1fccc2ae4070f3c0b3e37d754405b8e41f1742",
+    "climbing-gym-2": "fe3278edf46c4f67437601ae1f5365e3536800aa810c87f62f61b14bea7be2cd",
+    "climbing-gym-3": "462a936c76f169883325354f8008590128c06aadd5940272737605ce19e92bbb",
+    "climbing-gym-4": "aa57e5ac7bbb716b8fef3f661d76a70bcbe9a9f2b4dddb08aada10b0193d7f96",
+    "clock-shop-1": "67a754a6a853661e1017f45eeeac32a0f7f53885968a1db9f4e2eb7f721c3d41",
+    "clock-shop-2": "f7c02b7aac2f16e494135c4d9680adad91e6258e240dbe7cbff986c09ac10984",
+    "clock-shop-3": "7f6ab7818aafc2ec189cf49c977478950cfa01acf808759bbc024a3d08383d84",
+    "clock-shop-4": "823ed6d6a153578fd47a2cb024973fbdbedbf8e676f89daf0ec99a6969a24941",
+    "coffee-counter-1": "ae652876a82f81a6bd6d9f6550e15e2b139533d45e9c49ae37966d32942a7d25",
+    "coffee-counter-2": "6f1d0b60f966f439b039b978df8607f7476a4b987a7a414bb9acb90601a3e6d9",
+    "coffee-counter-3": "2c8e98c290ddf0751f05ffe792c2fb1f62173d7cef569f1c35eab3b5877c0260",
+    "coffee-counter-4": "cf9cc481d71fa50b68125215de012bf690fa4bc357c53d93a4e373a5a4f22af2",
+    "cycle-hire-1": "3ca9c15a3b739839d611e36d917d7e42a8945ef65009272a3de3ed1aee1ef13c",
+    "cycle-hire-2": "b5bf3697e42828a4309b53df440e12181d45d8c05068d92d0025b0c081e48861",
+    "cycle-hire-3": "b7e7a22cb489667983cdf1c2ae95236bd475e85be9ee32fe7b9370087b2ea0ad",
+    "cycle-hire-4": "ddac05765fdd10bd724f2ce48056b84639e1eb466e614b3435d5eba7584fdb0b",
+    "dog-grooming-1": "13d3a3bbcaf828e8ae7c7b7a4bf8fc3f8b7af89d424184b2e4c715e43fa06d23",
+    "dog-grooming-2": "86ff2f7d5a42ad46a7db7bc962383aecd2d5d43982cb279649d4e27c39a6227c",
+    "dog-grooming-3": "0e279b39e4d1185653b51af420508ebeb553bcfe7779cd3405b0cfe4a3195ea9",
+    "dog-grooming-4": "aedc16e5836f92baa8573231782ab22ccc3cdb3157c2eaafaa712a403d8b74e6",
+    "eyewear-counter-1": "9092c3bed048ef6fd79141f0901b5a69b39e461d6eee824701ba052c087d3623",
+    "eyewear-counter-2": "6606365c85b42625a7b63afba10b9d8b0e3640fa9fc8e83c15f5ec0658523bdd",
+    "eyewear-counter-3": "0527011b210081a34beed4bc43d839f1042a5ef06862ad36f9926da3001fee45",
+    "eyewear-counter-4": "7b5dd6756c447cc3b6963df6d11a96fe383344619354cb6547ef1bf124ef9379",
+    "ferry-terminal-1": "46a07f97ed67caa000c8c77be36d99904471cc3e01d1a32f1483c8fbe230a367",
+    "ferry-terminal-2": "77a37897a91ccce6269b56e88d27c71ba57d508908c1bf75c102b804b4750af8",
+    "ferry-terminal-3": "c948151cd0687c29befe7e67b5bac161845e1a0b6f145083b2602b0ac962a16d",
+    "ferry-terminal-4": "db27687c62483617da3d5ce386464fc7604ee8fc7ecfb92592186c062cae13d9",
+    "flooring-showroom-1": "1021671067c00eddf1e346b4a969610458fcfa0d7fda3d3e752c4a22cbd05466",
+    "flooring-showroom-2": "2a680fedaa043c20e5ac1f977a8f6578bb8d36009ac32361db2055d9f08bf510",
+    "flooring-showroom-3": "4af9c1d28574bef0b07b39cdef35487a265b3e865b6588d33fe18e27e91a4473",
+    "flooring-showroom-4": "6288ac09a49d49926b94b7cedba0c1dd2e466f5b28452b6d7b552e59d3877103",
+    "hotel-housekeeping-1": "93196d991912288c7c08be6ad3e83cbed48de05f2b8421de08247e7a87723284",
+    "hotel-housekeeping-2": "a62497a1f8f9a68dc60dcdc18fe294a181fc8dba5d0b79d54dd3656e80dfea39",
+    "hotel-housekeeping-3": "70bc8083fd61e88c54b5f31f290f61501fb5615d44858ac8bce614bc78327fee",
+    "hotel-housekeeping-4": "1031a36d5eef96d432f998057c0c05addb3ef5d2f43a41245bdfbf63f230d5e9",
+    "ice-rink-1": "a0754095fc447d26f03b02f2f31a549948b3181ede52e83d85f7955f37abb215",
+    "ice-rink-2": "131008d5748e3695d01cc51859f9bfd44e0c7e28a5e536ad04edeb6b04d92003",
+    "ice-rink-3": "4cf5489c7923a2eeb083ccedca59bcd7713e6cb3de85da9c7bee943e197a0041",
+    "ice-rink-4": "cd2ba2497cb87d69fbae4e147aee52b2f568d48dd5545926d76a91008859a44f",
+    "kite-field-1": "1d76b6f70b9206e99b42bbff23a111f47d293a822291214ccac69828e4682e45",
+    "kite-field-2": "664a5352349099679da9eb6ef71f5ca026536b570f60c10ec30c975966b81a86",
+    "kite-field-3": "0ce07391b105c1692e35bddc42c1804240a5f4b1460db56fdc42e477cc3e91cb",
+    "kite-field-4": "942de5e942fac3f8dc71d5f779c5584ff619091f200693a5fbb31c11119c11ce",
+    "laundrette-1": "62064b2c19c3ab4d3654816fbc438df701583b5c6b954504c818f504c1de7aff",
+    "laundrette-2": "f1e0c7738bd3f490a75428951fe975c9179958dbf5f55ac7d8c53a1022b37426",
+    "laundrette-3": "04c96ea0b4d888955b96ab2309472b2c2958c92d9acf05acc8a7b2bbcfcb7cb9",
+    "laundrette-4": "b06d6ecb996ab8558fdd6f8b390aa4e1c669b40a29fc3921a93ff66c409a546e",
+    "model-railway-1": "981c5bb7aaadfd9fbf4ffe7b57b13e9a817807abfcfc898cbe29ff21726fa4d3",
+    "model-railway-2": "7e584eaa513e4cd943bcb65c94706d904dc3eb8134c5890ff42e83210379451d",
+    "model-railway-3": "5a52b8b69f3ff7ad99d5cafe3e7be2c761132a0c058d9e8b112bfd729d0548a3",
+    "model-railway-4": "08ea71fd71ff1ee8dc29713c709a0bda23790c96688a7d2e5f631c548acb4570",
+    "orchard-packing-1": "7e1db8f7706c2b2aba14e14fc67870bacbdcd079bf82692bafab97d8170b21c9",
+    "orchard-packing-2": "412e68a4c06b8ee75a217b1d56372ebe4d477e60a103130a692d62215f638b26",
+    "orchard-packing-3": "f66c3ce5398484869aee7f03c79c6b74ed95b1707f54ab22a92fa43bc2868edc",
+    "orchard-packing-4": "e89ae05187bfd83c7338a781b921f4420e11f330babf64b6006adae45586b1bb",
+    "recycling-depot-1": "6bce860cbda67da0b54861d9f27a9d0da5d7c80a0f3aab4e46236244172f7f07",
+    "recycling-depot-2": "3178c76be05131a76b76c450b33c09e359632053de6938ac44161d1f571bfab8",
+    "recycling-depot-3": "1ff5a9615154d20011539bb94a5245ba64a3c8828f0aedb7213c8780e1b3b180",
+    "recycling-depot-4": "1423a127b4a21e5bcac5bca8bf6d8abdf037586dd186c98c506e3e1300e894b3",
+    "shoe-care-1": "645f29e66f9363d9395688dda5674362da4079e816d81accb6a451bc3153d436",
+    "shoe-care-2": "c0919c0d37b92693f5f69c20ace98d054d5ee1f059f93df8cecbfb9776c09035",
+    "shoe-care-3": "6769d99c179e588fd55663494b789ff437517ab0dd0f3c549f34af1b8516678d",
+    "shoe-care-4": "fa865056e6c4ca28a5f943a9343f9e361bfd74d15731500fe336f3597573e467",
+    "stone-yard-1": "2655a75ad2b0de563f3f3d5b821e6acd73dc273197aad19ab55ca735a0cb793f",
+    "stone-yard-2": "d7b6f659519564db674a2591d1f2b4eb3f0e9ae31e9c25b048577d146412e057",
+    "stone-yard-3": "c58993c9ecd629d138e37c790c3f6fd8ffd291d9d1fb372384fc270a9013336e",
+    "stone-yard-4": "95ba8d5f028b491db34f9782987098a342175f66d7079564925457a51681fedc",
+    "swimming-centre-1": "2eebb1776170513d8f7e98036337f4df7cefb38a29bf23f280d08ec26c8afe75",
+    "swimming-centre-2": "b8916dc44399bb069d800ea59a53f2a7644f3c2e667d4db2e465b47fe2b199d0",
+    "swimming-centre-3": "a9e73b09253a26f6b3dd48f5da603d5af6063db3bc0bf9b6b66260539f1d48f5",
+    "swimming-centre-4": "4ea7e4ea9e8d4c8488af0ed07cb530c1562780307e855a12ce45ef8291a223b1"
+  },
+  "switch_rates": {
+    "favorite-first/learned": {
+      "both_readable": 2280,
+      "correct": 1020,
+      "estimate": 0.4427083333333333,
+      "interval": [
+        0.35633680555555547,
+        0.5243055555555555
+      ],
+      "n": 2304,
+      "seed_intervals": [
+        [
+          0.35416666666666663,
+          0.5260416666666666
+        ],
+        [
+          0.36328125,
+          0.5299479166666666
+        ],
+        [
+          0.3515625,
+          0.5182617187499995
+        ]
+      ],
+      "seeds": [
+        0.4427083333333333,
+        0.44791666666666663,
+        0.4375
+      ],
+      "unresolved": 24
+    },
+    "favorite-first/none": {
+      "both_readable": 2226,
+      "correct": 447,
+      "estimate": 0.19401041666666666,
+      "interval": [
+        0.1484375,
+        0.23958333333333331
+      ],
+      "n": 2304,
+      "seed_intervals": [
+        [
+          0.14192708333333331,
+          0.23046875
+        ],
+        [
+          0.1484375,
+          0.2421875
+        ],
+        [
+          0.15364583333333331,
+          0.24739583333333331
+        ]
+      ],
+      "seeds": [
+        0.18619791666666666,
+        0.1953125,
+        0.20052083333333331
+      ],
+      "unresolved": 78
+    },
+    "favorite-first/plain": {
+      "both_readable": 2198,
+      "correct": 869,
+      "estimate": 0.37717013888888884,
+      "interval": [
+        0.3177083333333333,
+        0.4348958333333333
+      ],
+      "n": 2304,
+      "seed_intervals": [
+        [
+          0.3138020833333333,
+          0.4348958333333333
+        ],
+        [
+          0.328125,
+          0.4453125
+        ],
+        [
+          0.3098958333333333,
+          0.4270833333333333
+        ]
+      ],
+      "seeds": [
+        0.3763020833333333,
+        0.38671875,
+        0.3684895833333333
+      ],
+      "unresolved": 106
+    },
+    "favorite-first/random": {
+      "both_readable": 2206,
+      "correct": 499,
+      "estimate": 0.21657986111111108,
+      "interval": [
+        0.16579861111111108,
+        0.26736111111111105
+      ],
+      "n": 2304,
+      "seed_intervals": [
+        [
+          0.1640625,
+          0.26432291666666663
+        ],
+        [
+          0.17057291666666666,
+          0.27734375
+        ],
+        [
+          0.16145833333333331,
+          0.26171875
+        ]
+      ],
+      "seeds": [
+        0.21484375,
+        0.22395833333333331,
+        0.2109375
+      ],
+      "unresolved": 98
+    },
+    "favorite-last/learned": {
+      "both_readable": 2301,
+      "correct": 1370,
+      "estimate": 0.5946180555555555,
+      "interval": [
+        0.5186631944444444,
+        0.6736111111111109
+      ],
+      "n": 2304,
+      "seed_intervals": [
+        [
+          0.5221354166666666,
+          0.6731770833333333
+        ],
+        [
+          0.515625,
+          0.6692708333333333
+        ],
+        [
+          0.5182291666666666,
+          0.6783854166666666
+        ]
+      ],
+      "seeds": [
+        0.5963541666666666,
+        0.5911458333333333,
+        0.5963541666666666
+      ],
+      "unresolved": 3
+    },
+    "favorite-last/none": {
+      "both_readable": 2235,
+      "correct": 821,
+      "estimate": 0.35633680555555547,
+      "interval": [
+        0.27517361111111105,
+        0.44357638888888884
+      ],
+      "n": 2304,
+      "seed_intervals": [
+        [
+          0.28125,
+          0.44921875
+        ],
+        [
+          0.27604166666666663,
+          0.4453125
+        ],
+        [
+          0.2669270833333333,
+          0.43619791666666663
+        ]
+      ],
+      "seeds": [
+        0.36197916666666663,
+        0.35807291666666663,
+        0.3489583333333333
+      ],
+      "unresolved": 69
+    },
+    "favorite-last/plain": {
+      "both_readable": 2186,
+      "correct": 1142,
+      "estimate": 0.49565972222222215,
+      "interval": [
+        0.41362847222222215,
+        0.5759657118055553
+      ],
+      "n": 2304,
+      "seed_intervals": [
+        [
+          0.4036458333333333,
+          0.5690104166666666
+        ],
+        [
+          0.4192708333333333,
+          0.58203125
+        ],
+        [
+          0.41796875,
+          0.5794270833333333
+        ]
+      ],
+      "seeds": [
+        0.4856770833333333,
+        0.5013020833333333,
+        0.5
+      ],
+      "unresolved": 118
+    },
+    "favorite-last/random": {
+      "both_readable": 2213,
+      "correct": 796,
+      "estimate": 0.34548611111111105,
+      "interval": [
+        0.26996527777777773,
+        0.4270833333333333
+      ],
+      "n": 2304,
+      "seed_intervals": [
+        [
+          0.26041666666666663,
+          0.41666666666666663
+        ],
+        [
+          0.2734375,
+          0.43619791666666663
+        ],
+        [
+          0.2747395833333333,
+          0.4296875
+        ]
+      ],
+      "seeds": [
+        0.3359375,
+        0.3515625,
+        0.3489583333333333
+      ],
+      "unresolved": 91
+    }
+  }
+}

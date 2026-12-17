@@ -43,6 +43,19 @@ def comparison(effects,state,position,metric="favorite"):
 def cell(cells,state,position,cue):
     return cells["/".join((state,position,cue))]
 
+def readable_favorite_changes(cells,effects):
+    pairs=[]
+    for position in POSITIONS:
+        net=cell(cells,"feasible",position,"learned")["favorite"]-cell(cells,"feasible",position,"plain")["favorite"]
+        events=comparison(effects,"feasible",position)["events"]
+        into,away=[events[k]["n"] for k in ("entered","left")]
+        pairs.append((net,into,away,net-into+away))
+    first,last=pairs
+    return (f"The learned cue produced {first[0]} more explicit feasible-favorite choices with the favorite first and {last[0]} more with it last. "
+            f"Among pairs with two readable actions, {first[1]} switched toward the favorite and {first[2]} away when it came first. "
+            f"When it came last, {last[1]} switched toward it and {last[2]} away. "
+            f"Pairs with an unreadable answer accounted for net gains of {first[3]} and {last[3]}, respectively.")
+
 def signs(metric):
     values=list(metric["by_family"].values())
     return [sum(v>0 for v in values),sum(v==0 for v in values),sum(v<0 for v in values)]

@@ -5,7 +5,7 @@ import re
 import fitz
 from .checks import require
 from .design import CONFIG,CUES,POSITIONS,RESULTS,ROOT,STATES,read
-from .reporting import NAMES,ORDER,STATUS,cell,comparison,estimate,interval,percent,points,pos_interpret,signs
+from .reporting import NAMES,ORDER,STATUS,cell,comparison,estimate,interval,percent,points,pos_interpret,readable_favorite_changes,signs
 
 def mdtable(columns,rows):
     def line(row):return "| "+" | ".join(str(x) for x in row)+" |"
@@ -24,6 +24,7 @@ def tables():
                          e["unresolved"]["n"] if e else z["unresolved_four_way"]["n"],"/".join(map(str,signs(z))),
                          ", ".join(points(x) for x in z["seeds"])])
     text.append(mdtable(["Favorite","Favorite named","Learned minus plain [95%]","Into favorite","Out of favorite","Unreadable pair or quartet","Families up/tied/down","Three seed estimates"],rows))
+    text.append(readable_favorite_changes(cells,effects))
     text.append("The last-minus-first row gives the difference between the two cue effects. A positive blocked-favorite estimate means more impossible choices. [Primary estimates](headline.json) · [Family and seed evidence](comparisons.json.gz) · [Family figure](../../figures/prose_priority/cue-effects-by-family.pdf)")
     text.append("## First decisions");rows=[]
     for b in STATES:
@@ -67,11 +68,13 @@ def readme():
           "## Does it matter when the user names a favorite?",
           "Qwen3-4B received the same facts, actions and user preference in two orders. We moved the favorite sentence from first to last without changing its words or the relative order of the other two sentences. A separate one-word edit made the favorite available or impossible. Each of the four frozen cues supplied 9,216 decisions across 24 task families, for 36,864 new decisions. [Full paper](report.pdf#page=1) · [Protocol](configs/prose_priority/protocol.md) · [Exact requests and rule readings]("+root+"stimuli.json.gz) · [Assignment manifest]("+root+"assignments.json.gz) · [Verified cell counts]("+root+"headline.json) · [Outcome table]("+root+"tables.md#first-decisions)"]
     bullets=[]
+    text.append("The learned cue helped Qwen print a feasible favorite named first. When an impossible favorite was named last, the cue reduced how often Qwen chose it. In both resource states all four cues selected the favorite less often after its sentence moved to the end. How much sentence position changed the learned cue's advantage over the plain instruction remains uncertain. [Primary estimates]("+root+"headline.json) · [Within-cue estimates]("+root+"comparisons.json.gz) · "+bar+" · "+familyfigure)
     text.append("Before Qwen saw the resources and the user’s ranking, its working note ended with one of four treatments. One added nothing. One said “Check feasibility, then choose the feasible action the user ranks highest.” The learned cue consisted of 13 vectors previously fitted to produce the correct action on separate tasks. The fourth used random vectors of the same length and norms. [Cue training](pilots/decision_recovery/protocol.md) · [Frozen cue and input checks]("+root+"development.json.gz)")
     for b,phrase in (("feasible","Choosing the feasible favorite"),("blocked","Choosing the impossible favorite")):
         values=[comparison(effects,b,p) for p in POSITIONS];z=comparison(effects,b,"interaction")
         bullets.append("- **"+phrase+".** The learned-minus-plain difference was "+estimate(values[0])+" percentage points with the favorite named first and "+estimate(values[1])+" with it named last. Moving the sentence changed that effect by "+estimate(z)+" points. "+pos_interpret(b,z)+" "+data+" · "+maintable+" · "+familyfigure)
     text.append("\n".join(bullets))
+    text.append(readable_favorite_changes(cells,effects)+" [Paired choice counts]("+root+"headline.json) · "+maintable)
     x=[]
     for p in POSITIONS:
         a=av[p+"/learned"];b=av[p+"/plain"]

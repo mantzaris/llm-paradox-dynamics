@@ -1,0 +1,18 @@
+{
+  "figures/prose_priority/cue-effects-by-family.pdf": {
+    "inputs": {
+      "configs/recovery_confirmation/families.json": "3591cd64a596b6ee46d5438b0e4df15b6d262266885bcb10304e63859d9aec97",
+      "results/prose_priority/comparisons.json.gz": "e321d5866ec892381090828460f6917cb551a7d1694e194761685683921020fa",
+      "src/prose_priority/figures.py": "fdbe989eefdf1c3a607931ddf639d610fc7dc926a75467b5d83607d4a1510d88"
+    },
+    "sha256": "1fb5932a5c96bc45dcea788824ffdff1fff84441ed9336ce9f2b98e216fb3ab0"
+  },
+  "figures/prose_priority/first-decisions.pdf": {
+    "inputs": {
+      "configs/recovery_confirmation/families.json": "3591cd64a596b6ee46d5438b0e4df15b6d262266885bcb10304e63859d9aec97",
+      "results/prose_priority/headline.json": "9b00c49faf717743b6370dd8b4ee5ae7506358df7a091533b3f7ae152d07abf8",
+      "src/prose_priority/figures.py": "fdbe989eefdf1c3a607931ddf639d610fc7dc926a75467b5d83607d4a1510d88"
+    },
+    "sha256": "63c30331dc842c3e2ddbe6d1d2b401c67a47286ff170f337e62b3ca981914ca7"
+  }
+}
