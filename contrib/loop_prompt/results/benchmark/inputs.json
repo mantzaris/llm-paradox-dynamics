@@ -1,0 +1,43 @@
+{
+ "data": {
+  "arc": {
+   "dataset": "allenai/ai2_arc",
+   "revision": "210d026faf9955653af8916fad021475a3f00453",
+   "file": "ARC-Challenge/test-00000-of-00001.parquet",
+   "sha256": "62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9",
+   "items": 1172
+  },
+  "winogrande": {
+   "dataset": "allenai/winogrande",
+   "revision": "01e74176c63542e6b0bcb004dcdea22d94fb67b5",
+   "file": "winogrande_xl/validation-00000-of-00001.parquet",
+   "sha256": "f9d914d1818c0aba98cabdf8af2bc4bd943c462b9c5e7062647e05c2ce3315d1",
+   "items": 1267
+  },
+  "logiqa": {
+   "dataset": "lucasmccabe/logiqa",
+   "revision": "fa9f9918fa81eca088805c1395d7f592f7755ae0",
+   "file": "default/test/0000.parquet",
+   "sha256": "e00d4ad32537433c8c90071d5e639e628f0b6f50c1fd7cb20cb6483bcd2ecf85",
+   "items": 651
+  }
+ },
+ "items": {
+  "arc.jsonl": "60a187fe957530c90ec2a1f3446464f0929f881b91850c2f5ee46d8f5b504ae0",
+  "winogrande.jsonl": "a3f373149d4e94a496b74b7c9bf81fb4f5e47f3b46d0abb42b6ff91db400f029",
+  "logiqa.jsonl": "5aad6ea484fe93ae3c854e631094fc9f1848788d921e072198295256b0e3f0c0"
+ },
+ "rows": {
+  "run/rows.jsonl": "e003f3a7066a274b2578e717762f01e9a23c021eb4ae7e65dbd06305583cf16f",
+  "run-noise/rows.jsonl": "1ad52fdb0bc09c541cf169412b64e5a3407d9219dd27da68188ce5d2e919d6bf",
+  "run4096/rows.jsonl": "3ff46d225dad6b98a3e858f0b3135105af99340a630a6701f5e168ce6ca0daf0",
+  "run4096-noise/rows.jsonl": "33fabe5025002855fc4f1bb4ba6beeddfe641356edc68bf274672b9b44cc3495"
+ },
+ "code_as_run": {
+  "scripts/loop_benchmark_run.py": "cf903a3f0e7626c58a1b167f981f47c6228ca1e4b562cfc4b0d2d658ab4169e4",
+  "scripts/loop_adversarial_run.py": "57bd20fab89510bb044e38c28ef7ca916469aedd6fecf08dd290a03e5c619138",
+  "src/loop_prompt/adversarial.py": "5dd02d67bcbc41c5a09fd1da1c542aa7b3f42ee5cfdca0418291aa3841b0d7eb",
+  "src/loop_prompt/defend.py": "ccfa93b2c5510ad918e4c073af8477713e4c6d3593d847c7e4d694bdace19321",
+  "configs/loop_prompt/adversarial.json": "a80e93fa51558668d553e89155a755b44d1a3bcea80f638264fb2b64d1df05ec"
+ }
+}

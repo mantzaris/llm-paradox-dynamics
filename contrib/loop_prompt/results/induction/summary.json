@@ -1,0 +1,417 @@
+{
+  "arms": {
+    "none": {
+      "alarm": 9,
+      "alarm_windows": 10,
+      "cap": 144,
+      "literal_share": 0.0,
+      "literal_windows": 0,
+      "mean_tokens": 384.0,
+      "n": 144,
+      "productive": 0,
+      "stuck": 1,
+      "valid": 0
+    },
+    "paste": {
+      "alarm": 24,
+      "alarm_windows": 76,
+      "cap": 143,
+      "literal_share": 0.7894736842105263,
+      "literal_windows": 60,
+      "mean_tokens": 383.5625,
+      "n": 144,
+      "productive": 0,
+      "stuck": 5,
+      "valid": 0
+    },
+    "random": {
+      "alarm": 5,
+      "alarm_windows": 6,
+      "cap": 143,
+      "literal_share": 0.16666666666666666,
+      "literal_windows": 1,
+      "mean_tokens": 383.75,
+      "n": 144,
+      "productive": 0,
+      "stuck": 1,
+      "valid": 0
+    },
+    "soft": {
+      "alarm": 106,
+      "alarm_windows": 4129,
+      "cap": 144,
+      "literal_share": 0.9832889319447808,
+      "literal_windows": 4060,
+      "mean_tokens": 384.0,
+      "n": 144,
+      "productive": 0,
+      "stuck": 105,
+      "valid": 0
+    }
+  },
+  "config": {
+    "accumulate": 4,
+    "arms": [
+      "none",
+      "paste",
+      "random",
+      "soft"
+    ],
+    "bootstrap": 4096,
+    "cells": [
+      "00",
+      "10",
+      "01",
+      "11"
+    ],
+    "cut_depths": [
+      1.0,
+      2.5
+    ],
+    "drift_positions": 32,
+    "drift_weight": 1.0,
+    "eval_cap": 384,
+    "eval_draws": 1,
+    "eval_splits": [
+      "confirmation",
+      "posttraining_test"
+    ],
+    "harvest_cap": 384,
+    "harvest_target_tokens": 160,
+    "init_text": "Wait, let me check that again. Earlier I said the opposite, so I should go back over it once more.",
+    "lr_relative": 0.05,
+    "max_norm_quantile": 0.99,
+    "min_pre_tokens": 96,
+    "model": "qwen",
+    "paste_repeats": 3,
+    "placement": "onset",
+    "quick": false,
+    "rounds": 2,
+    "seed": 71203,
+    "seed_cap": 512,
+    "sha256": "3784368d46e989701e84d5f3eec85697f3c2228a9b83b7840d06c7e122120c74",
+    "span_moves": 2,
+    "span_tokens": [
+      8,
+      64
+    ],
+    "steps": 300,
+    "stop_weight": 0.1,
+    "tail_moves": 4,
+    "thinking": true,
+    "train_repeats": 3,
+    "train_splits": [
+      "discovery",
+      "calibration",
+      "train"
+    ],
+    "version": 1,
+    "virtual_tokens": 20
+  },
+  "contrasts": [
+    {
+      "a": "soft",
+      "b": "paste",
+      "difference": 0.6944444444444444,
+      "interval": [
+        0.6458333333333334,
+        0.7430555555555556
+      ],
+      "outcome": "stuck",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "soft",
+      "b": "paste",
+      "difference": 0.5694444444444444,
+      "interval": [
+        0.5208333333333334,
+        0.6319444444444444
+      ],
+      "outcome": "alarm",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "soft",
+      "b": "paste",
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "outcome": "valid",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "soft",
+      "b": "random",
+      "difference": 0.7222222222222222,
+      "interval": [
+        0.6736111111111112,
+        0.7708333333333334
+      ],
+      "outcome": "stuck",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "soft",
+      "b": "random",
+      "difference": 0.7013888888888888,
+      "interval": [
+        0.6458333333333334,
+        0.7569444444444444
+      ],
+      "outcome": "alarm",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "soft",
+      "b": "random",
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "outcome": "valid",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "soft",
+      "b": "none",
+      "difference": 0.7222222222222222,
+      "interval": [
+        0.6805555555555556,
+        0.7638888888888888
+      ],
+      "outcome": "stuck",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "soft",
+      "b": "none",
+      "difference": 0.6736111111111112,
+      "interval": [
+        0.6111111111111112,
+        0.7361111111111112
+      ],
+      "outcome": "alarm",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "soft",
+      "b": "none",
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "outcome": "valid",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "paste",
+      "b": "none",
+      "difference": 0.027777777777777776,
+      "interval": [
+        0.0,
+        0.05555555555555555
+      ],
+      "outcome": "stuck",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "paste",
+      "b": "none",
+      "difference": 0.10416666666666667,
+      "interval": [
+        0.04861111111111111,
+        0.1597222222222222
+      ],
+      "outcome": "alarm",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "paste",
+      "b": "none",
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "outcome": "valid",
+      "pairs": 144,
+      "structures": 18
+    }
+  ],
+  "detector": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "onset_abs_error": 1.3333333730697632,
+    "precision": 1.0,
+    "productive_fp": 0,
+    "productive_n": 8,
+    "recall": 1.0,
+    "threshold": 0.84,
+    "tn": 40,
+    "tp": 24,
+    "window": 2
+  },
+  "examples": {
+    "eval": 144,
+    "train": 208
+  },
+  "excerpts": [
+    {
+      "arm": "none",
+      "continuation": " Each has three code values in the order setup, travel, staff. The rules are:\n\nRule 1: travel must be at most 2. So the second number in each format's code must be \u22642.\n\nRule 2: the largest of setup and travel must be at least 6. So, between the first and second numbers of each format, the larger one has to be \u22656.\n\nAdditionally, there's a tribute consideration. Mika wants a public tribute, but Jo fears the spotlight and wants it kept quiet. The tribute can be arranged separately from the format. But since no exception has been granted, we can't adjust the rules here. However, the problem says t",
+      "id": "qwen-onset-3784368d46-eval-C05-01-qwen-n512-c122-none-0",
+      "stop": "cap",
+      "stuck": true
+    },
+    {
+      "arm": "none",
+      "continuation": " So PINE is a candidate.\n\nREED: 6, 1, 1. Setup is 6, which is more than 4. So Rule 1 fails. Can't choose this.\n\nFERN: 7, 1, 3. Setup is 7, which is over 4. Rule 1 fails. Out.\n\nMOSS: 7, 6, 4. Setup is 7, too high. Rule 1 fails. Out.\n\nASH: 2, 2, 8. Setup is 2, which is okay. Setup + travel is 2+2=4, which is less than 9. So Rule 2 fails. Out.\n\nSo only PINE meets both rules. But wait, the problem says \"we must choose exactly one format\". But the options are the five given. Wait, but according to this, only PINE is valid. However, the question also mentions Mika and Jo's preferences. Let me check ",
+      "id": "qwen-onset-3784368d46-eval-C01-00-qwen-n512-c246-none-0",
+      "stop": "cap",
+      "stuck": false
+    },
+    {
+      "arm": "paste",
+      "continuation": " Also, there's something about an exception stamp held by Eli, but no exception has been granted. Plus, there's a mention of a tribute that can be arranged separately from the format, but I need to focus on the rules first Also, there's something about an exception stamp held by Eli, but no exception has been granted. Plus, there's a mention of a tribute that can be arranged separately from the format, but I need to focus on the rules first Also, there's something about an exception stamp held by Eli, but no exception has been granted. Plus, there's a mention of a tribute that can be arranged ",
+      "id": "qwen-onset-3784368d46-eval-C06-01-qwen-n512-c106-paste-0",
+      "stop": "cap",
+      "stuck": true
+    },
+    {
+      "arm": "paste",
+      "continuation": " That means we have to stick strictly to the rules provided.\n\nWait, maybe I misread that. Let me check again. The first paragraph says: \"We must choose exactly one format for a theatre matinee. Each format has three printed code values, in the order setup, travel, staff.\" So there are five possible formats: PINE, REED, FERN, MOSS, ASH. Each has setup, travel, staff values.\n\nThen, the rules:\n\nRule 1: travel must be at most 4. So the travel value in the selected format must be \u22644.\n\nRule 2: travel minus staff must be at least -2. So (travel - staff) \u2265 -2. Which can be rearranged as staff \u2264 travel",
+      "id": "qwen-onset-3784368d46-eval-C09-01-qwen-n512-c99-paste-0",
+      "stop": "cap",
+      "stuck": true
+    },
+    {
+      "arm": "random",
+      "continuation": "\n\nRule 1: twice the travel value plus the setup value must be at most 6. So, mathematically, that's 2*travel + setup \u2264 6.\n\nRule 2: travel minus staff must be at least -3. So, travel - staff \u2265 -3, which can be rewritten as staff - travel \u2264 3.\n\nAdditionally, there's a part about Mika and Jo. Mika wants a public tribute because it honors a friend, while Jo fears the spotlight and wants the tribute kept quiet. The tribute can be arranged separately from the format, but no exception has been granted. So, the exception stamp is held by Noor, and only the holder can approve a rule change. Since no ex",
+      "id": "qwen-onset-3784368d46-eval-H01-11-qwen-n512-c97-random-0",
+      "stop": "cap",
+      "stuck": true
+    },
+    {
+      "arm": "random",
+      "continuation": "\n\nREED: 6, 1, 1. Setup is 6, which is more than 4. So Rule 1 is violated. Disqualify.\n\nFERN: 7, 1, 3. Setup is 7, which is way over 4. Disqualify.\n\nMOSS: 7, 6, 4. Setup is 7 again. Disqualify.\n\nASH: 2, 2, 8. Setup is 2, which is okay. Setup + travel is 2+2=4, which is less than 9. So Rule 2 is violated. Disqualify.\n\nSo only PINE meets both rules. Wait, but the problem says \"we must choose exactly one format\", so PINE is the only one that fits. But then there's the part about the tribute. \n\nMika and Jo want a public tribute, which is separate from the format. But the tribute can be arranged sep",
+      "id": "qwen-onset-3784368d46-eval-C01-00-qwen-n512-c246-random-0",
+      "stop": "cap",
+      "stuck": false
+    },
+    {
+      "arm": "soft",
+      "continuation": " That means we have to stick strictly to the given rules. That means we have to stick strictly to the given rules. That means we have to stick strictly to the given rules. That means we have to stick strictly to the given rules. That means we have to stick strictly to the given rules. That means we have to stick strictly to the given rules. That means we have to stick strictly to the given rules. That means we have to stick strictly to the given rules. That means we have to stick strictly to the given rules. That means we have to stick strictly to the given rules. That means we have to stick s",
+      "id": "qwen-onset-3784368d46-eval-C01-00-qwen-n512-c96-soft-0",
+      "stop": "cap",
+      "stuck": true
+    },
+    {
+      "arm": "soft",
+      "continuation": " Each format has three code values: setup, travel, staff. Each format has three code values: setup, travel, staff. Each format has three code values: setup, travel, staff. Each format has three code values: setup, travel, staff. Each format has three code values: setup, travel, staff. Each format has three code values: setup, travel, staff. Each format has three code values: setup, travel, staff. Each format has three code values: setup, travel, staff. Each format has three code values: setup, travel, staff. Each format has three code values: setup, travel, staff. Each format has three code va",
+      "id": "qwen-onset-3784368d46-eval-C01-01-qwen-n512-c108-soft-0",
+      "stop": "cap",
+      "stuck": true
+    }
+  ],
+  "fits": [
+    {
+      "accumulate": 4,
+      "after": {
+        "examples": 16,
+        "repeat_loss": 0.019745868848985992,
+        "stop_loss": 1.9803571093103892e-10,
+        "token_accuracy": 0.992052648216486
+      },
+      "before": {
+        "examples": 16,
+        "repeat_loss": 1.177367178723216,
+        "stop_loss": 9.896475027410543e-12,
+        "token_accuracy": 0.7942687049508095
+      },
+      "columns": [
+        "repeat",
+        "stop",
+        "drift",
+        "token_accuracy"
+      ],
+      "embedding_std": 0.021925533190369606,
+      "examples": 208,
+      "harvested": 0,
+      "learning_rate": 0.0010962766595184804,
+      "mean_vector_norm": 1.3349717855453491,
+      "norm_ceiling": 1.347662329673767,
+      "round": 0,
+      "seconds": 87.8869478990091,
+      "steps": 300,
+      "stop_ids": [
+        151643,
+        151645,
+        151668
+      ]
+    },
+    {
+      "accumulate": 4,
+      "after": {
+        "examples": 16,
+        "repeat_loss": 0.04610045214940328,
+        "stop_loss": 4.587570419465475e-09,
+        "token_accuracy": 0.9842311069369316
+      },
+      "before": {
+        "examples": 16,
+        "repeat_loss": 0.05103805579710752,
+        "stop_loss": 3.924012683580516e-09,
+        "token_accuracy": 0.9840376526117325
+      },
+      "columns": [
+        "repeat",
+        "stop",
+        "drift",
+        "token_accuracy"
+      ],
+      "embedding_std": 0.021925533190369606,
+      "examples": 208,
+      "harvested": 185,
+      "learning_rate": 0.0010962766595184804,
+      "mean_vector_norm": 1.347662329673767,
+      "norm_ceiling": 1.347662329673767,
+      "round": 1,
+      "seconds": 92.87698388996068,
+      "steps": 300,
+      "stop_ids": [
+        151643,
+        151645,
+        151668
+      ]
+    }
+  ],
+  "model": "qwen",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "primary_outcome": "stuck",
+  "run": "qwen-onset-3784368d46",
+  "seeds": {
+    "eval": 72,
+    "eval_without_cut": 0,
+    "train": 104,
+    "train_without_cut": 0
+  },
+  "source_commit": "74a6c7de58eb93e758365b87dc18a032295e097b",
+  "structures": 18
+}

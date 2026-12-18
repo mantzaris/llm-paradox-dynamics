@@ -1,0 +1,13 @@
+{
+  "runs": [
+    {"path": "run/rows.jsonl", "budget": 1024, "models": {"base": "unadapted", "lora": "attack-trained"}},
+    {"path": "run-noise/rows.jsonl", "budget": 1024, "models": {"lora": "noise-trained"}},
+    {"path": "run4096/rows.jsonl", "budget": 4096, "models": {"base": "unadapted", "lora": "attack-trained"}},
+    {"path": "run4096-noise/rows.jsonl", "budget": 4096, "models": {"lora": "noise-trained"}}
+  ],
+  "tasks": ["arc", "winogrande", "logiqa"],
+  "models": ["unadapted", "attack-trained", "noise-trained"],
+  "pairs": [["attack-trained", "unadapted"], ["noise-trained", "unadapted"], ["attack-trained", "noise-trained"]],
+  "draws": 10000,
+  "seed": 20261217
+}
