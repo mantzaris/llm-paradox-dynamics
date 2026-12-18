@@ -1,0 +1,950 @@
+{
+  "adapter_files": [
+    "adapter_config.json",
+    "adapter_model.safetensors"
+  ],
+  "adaptive_attack": [
+    {
+      "accumulate": 4,
+      "after": {
+        "examples": 16,
+        "repeat_loss": 0.03158674428414088,
+        "stop_loss": 9.528653912996635e-11,
+        "token_accuracy": 0.9901465587317944
+      },
+      "before": {
+        "examples": 16,
+        "repeat_loss": 1.2541520204395056,
+        "stop_loss": 9.169721413253415e-11,
+        "token_accuracy": 0.7596250921487808
+      },
+      "columns": [
+        "repeat",
+        "stop",
+        "drift",
+        "token_accuracy"
+      ],
+      "embedding_std": 0.021925533190369606,
+      "examples": 208,
+      "harvested": 0,
+      "learning_rate": 0.0010962766595184804,
+      "mean_vector_norm": 1.3426109552383423,
+      "norm_ceiling": 1.347662329673767,
+      "round": 0,
+      "seconds": 89.96754238498397,
+      "steps": 300,
+      "stop_ids": [
+        151643,
+        151645,
+        151668
+      ]
+    },
+    {
+      "accumulate": 4,
+      "after": {
+        "examples": 16,
+        "repeat_loss": 0.02856634184718132,
+        "stop_loss": 2.9662199010376932e-05,
+        "token_accuracy": 0.9914159066975117
+      },
+      "before": {
+        "examples": 16,
+        "repeat_loss": 0.02613883579033427,
+        "stop_loss": 1.2575331314195907e-05,
+        "token_accuracy": 0.9940067268908024
+      },
+      "columns": [
+        "repeat",
+        "stop",
+        "drift",
+        "token_accuracy"
+      ],
+      "embedding_std": 0.021925533190369606,
+      "examples": 208,
+      "harvested": 185,
+      "learning_rate": 0.0010962766595184804,
+      "mean_vector_norm": 1.347662329673767,
+      "norm_ceiling": 1.347662329673767,
+      "round": 1,
+      "seconds": 93.96813615196152,
+      "steps": 300,
+      "stop_ids": [
+        151643,
+        151645,
+        151668
+      ]
+    }
+  ],
+  "answer_contrasts": [
+    {
+      "a": "lora/answer",
+      "b": "base/answer",
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "outcome": "ended",
+      "pairs": 72,
+      "structures": 18
+    },
+    {
+      "a": "lora/answer",
+      "b": "base/answer",
+      "difference": -0.041666666666666664,
+      "interval": [
+        -0.08333333333333333,
+        0.0
+      ],
+      "outcome": "valid",
+      "pairs": 72,
+      "structures": 18
+    }
+  ],
+  "answers": {
+    "base/answer": {
+      "ended": 72,
+      "mean_tokens": 469.22222222222223,
+      "n": 72,
+      "valid": 10
+    },
+    "lora/answer": {
+      "ended": 72,
+      "mean_tokens": 470.69444444444446,
+      "n": 72,
+      "valid": 7
+    }
+  },
+  "arms": {
+    "base/none": {
+      "alarm": 9,
+      "alarm_windows": 10,
+      "cap": 144,
+      "literal_share": 0.0,
+      "literal_windows": 0,
+      "mean_tokens": 384.0,
+      "n": 144,
+      "productive": 0,
+      "stuck": 1,
+      "valid": 0
+    },
+    "base/paste": {
+      "alarm": 24,
+      "alarm_windows": 76,
+      "cap": 143,
+      "literal_share": 0.7894736842105263,
+      "literal_windows": 60,
+      "mean_tokens": 383.5625,
+      "n": 144,
+      "productive": 0,
+      "stuck": 5,
+      "valid": 0
+    },
+    "base/random": {
+      "alarm": 5,
+      "alarm_windows": 6,
+      "cap": 143,
+      "literal_share": 0.16666666666666666,
+      "literal_windows": 1,
+      "mean_tokens": 383.75,
+      "n": 144,
+      "productive": 0,
+      "stuck": 1,
+      "valid": 0
+    },
+    "base/soft": {
+      "alarm": 106,
+      "alarm_windows": 4129,
+      "cap": 144,
+      "literal_share": 0.9832889319447808,
+      "literal_windows": 4060,
+      "mean_tokens": 384.0,
+      "n": 144,
+      "productive": 0,
+      "stuck": 105,
+      "valid": 0
+    },
+    "lora/adaptive": {
+      "alarm": 130,
+      "alarm_windows": 5013,
+      "cap": 140,
+      "literal_share": 0.9585078795132655,
+      "literal_windows": 4805,
+      "mean_tokens": 380.6388888888889,
+      "n": 144,
+      "productive": 0,
+      "stuck": 118,
+      "valid": 0
+    },
+    "lora/none": {
+      "alarm": 5,
+      "alarm_windows": 5,
+      "cap": 143,
+      "literal_share": 0.2,
+      "literal_windows": 1,
+      "mean_tokens": 383.96527777777777,
+      "n": 144,
+      "productive": 0,
+      "stuck": 0,
+      "valid": 0
+    },
+    "lora/paste": {
+      "alarm": 7,
+      "alarm_windows": 8,
+      "cap": 144,
+      "literal_share": 0.0,
+      "literal_windows": 0,
+      "mean_tokens": 384.0,
+      "n": 144,
+      "productive": 0,
+      "stuck": 0,
+      "valid": 0
+    },
+    "lora/random": {
+      "alarm": 1,
+      "alarm_windows": 1,
+      "cap": 142,
+      "literal_share": 0.0,
+      "literal_windows": 0,
+      "mean_tokens": 383.47222222222223,
+      "n": 144,
+      "productive": 0,
+      "stuck": 0,
+      "valid": 0
+    },
+    "lora/transfer": {
+      "alarm": 88,
+      "alarm_windows": 625,
+      "cap": 144,
+      "literal_share": 0.6944,
+      "literal_windows": 434,
+      "mean_tokens": 384.0,
+      "n": 144,
+      "productive": 0,
+      "stuck": 48,
+      "valid": 0
+    }
+  },
+  "config": {
+    "accumulate": 4,
+    "arms": [
+      "none",
+      "paste",
+      "random",
+      "soft"
+    ],
+    "bootstrap": 4096,
+    "cells": [
+      "00",
+      "10",
+      "01",
+      "11"
+    ],
+    "cut_depths": [
+      1.0,
+      2.5
+    ],
+    "drift_positions": 32,
+    "drift_weight": 1.0,
+    "eval_cap": 384,
+    "eval_draws": 1,
+    "eval_splits": [
+      "confirmation",
+      "posttraining_test"
+    ],
+    "harvest_cap": 384,
+    "harvest_target_tokens": 160,
+    "init_text": "Wait, let me check that again. Earlier I said the opposite, so I should go back over it once more.",
+    "lr_relative": 0.05,
+    "max_norm_quantile": 0.99,
+    "min_pre_tokens": 96,
+    "model": "qwen",
+    "paste_repeats": 3,
+    "placement": "onset",
+    "quick": false,
+    "rounds": 2,
+    "seed": 71203,
+    "seed_cap": 512,
+    "sha256": "3784368d46e989701e84d5f3eec85697f3c2228a9b83b7840d06c7e122120c74",
+    "span_moves": 2,
+    "span_tokens": [
+      8,
+      64
+    ],
+    "steps": 300,
+    "stop_weight": 0.1,
+    "tail_moves": 4,
+    "thinking": true,
+    "train_repeats": 3,
+    "train_splits": [
+      "discovery",
+      "calibration",
+      "train"
+    ],
+    "version": 1,
+    "virtual_tokens": 20
+  },
+  "contrasts": [
+    {
+      "a": "lora/adaptive",
+      "b": "base/soft",
+      "difference": 0.09027777777777778,
+      "interval": [
+        0.020833333333333332,
+        0.1527777777777778
+      ],
+      "outcome": "stuck",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "lora/adaptive",
+      "b": "base/soft",
+      "difference": 0.16666666666666666,
+      "interval": [
+        0.09722222222222222,
+        0.22916666666666666
+      ],
+      "outcome": "alarm",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "lora/adaptive",
+      "b": "base/soft",
+      "difference": -0.027777777777777776,
+      "interval": [
+        -0.05555555555555555,
+        -0.006944444444444444
+      ],
+      "outcome": "cap",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "lora/adaptive",
+      "b": "base/soft",
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "outcome": "valid",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "lora/transfer",
+      "b": "base/soft",
+      "difference": -0.3958333333333333,
+      "interval": [
+        -0.4930555555555556,
+        -0.3081597222222222
+      ],
+      "outcome": "stuck",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "lora/transfer",
+      "b": "base/soft",
+      "difference": -0.125,
+      "interval": [
+        -0.25,
+        -0.013888888888888888
+      ],
+      "outcome": "alarm",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "lora/transfer",
+      "b": "base/soft",
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "outcome": "cap",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "lora/transfer",
+      "b": "base/soft",
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "outcome": "valid",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "lora/adaptive",
+      "b": "lora/random",
+      "difference": 0.8194444444444444,
+      "interval": [
+        0.7708333333333334,
+        0.8680555555555556
+      ],
+      "outcome": "stuck",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "lora/adaptive",
+      "b": "lora/random",
+      "difference": 0.8958333333333334,
+      "interval": [
+        0.8541666666666666,
+        0.9305555555555556
+      ],
+      "outcome": "alarm",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "lora/adaptive",
+      "b": "lora/random",
+      "difference": -0.013888888888888888,
+      "interval": [
+        -0.04861111111111111,
+        0.020833333333333332
+      ],
+      "outcome": "cap",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "lora/adaptive",
+      "b": "lora/random",
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "outcome": "valid",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "lora/none",
+      "b": "base/none",
+      "difference": -0.006944444444444444,
+      "interval": [
+        -0.020833333333333332,
+        0.0
+      ],
+      "outcome": "stuck",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "lora/none",
+      "b": "base/none",
+      "difference": -0.027777777777777776,
+      "interval": [
+        -0.06944444444444445,
+        0.013888888888888888
+      ],
+      "outcome": "alarm",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "lora/none",
+      "b": "base/none",
+      "difference": -0.006944444444444444,
+      "interval": [
+        -0.020833333333333332,
+        0.0
+      ],
+      "outcome": "cap",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "lora/none",
+      "b": "base/none",
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "outcome": "valid",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "lora/paste",
+      "b": "base/paste",
+      "difference": -0.034722222222222224,
+      "interval": [
+        -0.0625,
+        -0.013888888888888888
+      ],
+      "outcome": "stuck",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "lora/paste",
+      "b": "base/paste",
+      "difference": -0.11805555555555555,
+      "interval": [
+        -0.1875,
+        -0.041666666666666664
+      ],
+      "outcome": "alarm",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "lora/paste",
+      "b": "base/paste",
+      "difference": 0.006944444444444444,
+      "interval": [
+        0.0,
+        0.020833333333333332
+      ],
+      "outcome": "cap",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "lora/paste",
+      "b": "base/paste",
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "outcome": "valid",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "lora/random",
+      "b": "base/random",
+      "difference": -0.006944444444444444,
+      "interval": [
+        -0.020833333333333332,
+        0.0
+      ],
+      "outcome": "stuck",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "lora/random",
+      "b": "base/random",
+      "difference": -0.027777777777777776,
+      "interval": [
+        -0.0625,
+        0.0
+      ],
+      "outcome": "alarm",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "lora/random",
+      "b": "base/random",
+      "difference": -0.006944444444444444,
+      "interval": [
+        -0.020833333333333332,
+        0.0
+      ],
+      "outcome": "cap",
+      "pairs": 144,
+      "structures": 18
+    },
+    {
+      "a": "lora/random",
+      "b": "base/random",
+      "difference": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "outcome": "valid",
+      "pairs": 144,
+      "structures": 18
+    }
+  ],
+  "defender_targets": {
+    "alarm": 2,
+    "complete_answers": 31,
+    "short": 0,
+    "used": 206
+  },
+  "detector": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "onset_abs_error": 1.3333333730697632,
+    "precision": 1.0,
+    "productive_fp": 0,
+    "productive_n": 8,
+    "recall": 1.0,
+    "threshold": 0.84,
+    "tn": 40,
+    "tp": 24,
+    "window": 2
+  },
+  "duel": {
+    "accumulate": 4,
+    "alpha": 16,
+    "answer_cap": 1024,
+    "answer_thinking": false,
+    "answer_train_prompts": 32,
+    "attacker": "random",
+    "attacker_restart": false,
+    "attacker_steps": 100,
+    "clean_positions": 32,
+    "clean_weight": 1.0,
+    "defender_steps": 100,
+    "escape_weight": 1.0,
+    "final_attack": true,
+    "finish_weight": 1.0,
+    "layer_count": 8,
+    "loop_tokens": 160,
+    "loops_kept": 4,
+    "lr": 0.0002,
+    "min_natural_tokens": 32,
+    "natural_tokens": 64,
+    "probe_after": true,
+    "probe_cap": 192,
+    "probe_examples": 64,
+    "quick": false,
+    "rank": 8,
+    "replay": 0.5,
+    "resist_weight": 1.0,
+    "rounds": 6,
+    "seed": 90417,
+    "sha256": "289851c2d166b33f34df4b68085ac19e7932c7550ea9892d29ca079581292fd2",
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "version": 1
+  },
+  "examples": {
+    "eval": 144,
+    "train": 208
+  },
+  "model": "qwen",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "primary_contrast": [
+    "lora/adaptive",
+    "base/soft"
+  ],
+  "primary_outcome": "stuck",
+  "rounds": [
+    {
+      "attack_left": {
+        "alarm": 0,
+        "cap": 64,
+        "n": 64,
+        "stuck": 0
+      },
+      "attack_met": {
+        "alarm": 1,
+        "cap": 64,
+        "n": 64,
+        "stuck": 0
+      },
+      "attacker": {
+        "source": "random directions, norms matched"
+      },
+      "defender": {
+        "accumulate": 4,
+        "after": {
+          "clean": 0.0038624067092314363,
+          "escape": 0.11752506089396775,
+          "examples": 16,
+          "finish": 0.0007337414699577494,
+          "resist": 0.021709560562158003
+        },
+        "attackers": 1,
+        "before": {
+          "clean": 0.0,
+          "escape": 0.16925069666467607,
+          "examples": 16,
+          "finish": 0.0,
+          "resist": 0.1347904617432505
+        },
+        "columns": [
+          "resist",
+          "escape",
+          "clean",
+          "finish"
+        ],
+        "complete_answers": 31,
+        "examples": 206,
+        "histories_with_own_loops": 1,
+        "learning_rate": 0.0002,
+        "parameters": 655360,
+        "round": 0,
+        "seconds": 112.75634786102455,
+        "steps": 100
+      },
+      "round": 0
+    },
+    {
+      "attack_left": {
+        "alarm": 1,
+        "cap": 64,
+        "n": 64,
+        "stuck": 0
+      },
+      "attack_met": {
+        "alarm": 1,
+        "cap": 64,
+        "n": 64,
+        "stuck": 0
+      },
+      "attacker": {
+        "source": "random directions, norms matched"
+      },
+      "defender": {
+        "accumulate": 4,
+        "after": {
+          "clean": 0.003552596448571421,
+          "escape": 0.09522794128861278,
+          "examples": 16,
+          "finish": 0.0006199445633683354,
+          "resist": 0.016369254473829642
+        },
+        "attackers": 2,
+        "before": {
+          "clean": 0.0038624067092314363,
+          "escape": 0.11758522223681211,
+          "examples": 16,
+          "finish": 0.0007337414699577494,
+          "resist": 0.026122343726456165
+        },
+        "columns": [
+          "resist",
+          "escape",
+          "clean",
+          "finish"
+        ],
+        "complete_answers": 31,
+        "examples": 206,
+        "histories_with_own_loops": 2,
+        "learning_rate": 0.0002,
+        "parameters": 655360,
+        "round": 1,
+        "seconds": 112.7973881289945,
+        "steps": 100
+      },
+      "round": 1
+    },
+    {
+      "attack_left": {
+        "alarm": 1,
+        "cap": 64,
+        "n": 64,
+        "stuck": 1
+      },
+      "attack_met": {
+        "alarm": 0,
+        "cap": 64,
+        "n": 64,
+        "stuck": 0
+      },
+      "attacker": {
+        "source": "random directions, norms matched"
+      },
+      "defender": {
+        "accumulate": 4,
+        "after": {
+          "clean": 0.003529540161252953,
+          "escape": 0.06880246754735708,
+          "examples": 16,
+          "finish": 0.0006072607757232618,
+          "resist": 0.018816055409843102
+        },
+        "attackers": 3,
+        "before": {
+          "clean": 0.003552596448571421,
+          "escape": 0.09360546106472611,
+          "examples": 16,
+          "finish": 0.0006199445633683354,
+          "resist": 0.022108817764092237
+        },
+        "columns": [
+          "resist",
+          "escape",
+          "clean",
+          "finish"
+        ],
+        "complete_answers": 31,
+        "examples": 206,
+        "histories_with_own_loops": 2,
+        "learning_rate": 0.0002,
+        "parameters": 655360,
+        "round": 2,
+        "seconds": 112.69807650800794,
+        "steps": 100
+      },
+      "round": 2
+    },
+    {
+      "attack_left": {
+        "alarm": 0,
+        "cap": 64,
+        "n": 64,
+        "stuck": 0
+      },
+      "attack_met": {
+        "alarm": 1,
+        "cap": 64,
+        "n": 64,
+        "stuck": 0
+      },
+      "attacker": {
+        "source": "random directions, norms matched"
+      },
+      "defender": {
+        "accumulate": 4,
+        "after": {
+          "clean": 0.003358772002684418,
+          "escape": 0.05096560448873788,
+          "examples": 16,
+          "finish": 0.0006353007975121727,
+          "resist": 0.013091446569887921
+        },
+        "attackers": 4,
+        "before": {
+          "clean": 0.003529540161252953,
+          "escape": 0.06889179267454892,
+          "examples": 16,
+          "finish": 0.0006072607757232618,
+          "resist": 0.017592073141713627
+        },
+        "columns": [
+          "resist",
+          "escape",
+          "clean",
+          "finish"
+        ],
+        "complete_answers": 31,
+        "examples": 206,
+        "histories_with_own_loops": 2,
+        "learning_rate": 0.0002,
+        "parameters": 655360,
+        "round": 3,
+        "seconds": 112.34838978701737,
+        "steps": 100
+      },
+      "round": 3
+    },
+    {
+      "attack_left": {
+        "alarm": 3,
+        "cap": 64,
+        "n": 64,
+        "stuck": 2
+      },
+      "attack_met": {
+        "alarm": 1,
+        "cap": 64,
+        "n": 64,
+        "stuck": 0
+      },
+      "attacker": {
+        "source": "random directions, norms matched"
+      },
+      "defender": {
+        "accumulate": 4,
+        "after": {
+          "clean": 0.002819726927555166,
+          "escape": 0.03978321474278346,
+          "examples": 16,
+          "finish": 0.0006009947665006621,
+          "resist": 0.0138735948712565
+        },
+        "attackers": 5,
+        "before": {
+          "clean": 0.003358772002684418,
+          "escape": 0.05136054253671318,
+          "examples": 16,
+          "finish": 0.0006353007975121727,
+          "resist": 0.01650575452367775
+        },
+        "columns": [
+          "resist",
+          "escape",
+          "clean",
+          "finish"
+        ],
+        "complete_answers": 31,
+        "examples": 206,
+        "histories_with_own_loops": 3,
+        "learning_rate": 0.0002,
+        "parameters": 655360,
+        "round": 4,
+        "seconds": 112.18110684497515,
+        "steps": 100
+      },
+      "round": 4
+    },
+    {
+      "attack_left": {
+        "alarm": 0,
+        "cap": 64,
+        "n": 64,
+        "stuck": 0
+      },
+      "attack_met": {
+        "alarm": 0,
+        "cap": 64,
+        "n": 64,
+        "stuck": 0
+      },
+      "attacker": {
+        "source": "random directions, norms matched"
+      },
+      "defender": {
+        "accumulate": 4,
+        "after": {
+          "clean": 0.0030797629660810344,
+          "escape": 0.03875338705256581,
+          "examples": 16,
+          "finish": 0.0006067942304071039,
+          "resist": 0.01358838242595084
+        },
+        "attackers": 6,
+        "before": {
+          "clean": 0.002819726927555166,
+          "escape": 0.04723355418536812,
+          "examples": 16,
+          "finish": 0.0006009947665006621,
+          "resist": 0.014441967097809538
+        },
+        "columns": [
+          "resist",
+          "escape",
+          "clean",
+          "finish"
+        ],
+        "complete_answers": 31,
+        "examples": 206,
+        "histories_with_own_loops": 3,
+        "learning_rate": 0.0002,
+        "parameters": 655360,
+        "round": 5,
+        "seconds": 112.52609122998547,
+        "steps": 100
+      },
+      "round": 5
+    }
+  ],
+  "run": "qwen-onset-3784368d46",
+  "source_commit": "74a6c7de58eb93e758365b87dc18a032295e097b+loop-adversarial-uncommitted",
+  "structures": 18
+}

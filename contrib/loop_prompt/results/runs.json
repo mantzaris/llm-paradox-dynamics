@@ -1,0 +1,81 @@
+{
+ "machine": {
+  "gpu": "NVIDIA GeForce RTX 5090, 32 GB",
+  "driver": "580.178.04",
+  "system": "Ubuntu 24.04.5 LTS"
+ },
+ "software": {
+  "python": "3.11.15",
+  "torch": "2.13.0+cu130",
+  "transformers": "5.27.1",
+  "peft": "0.22.0",
+  "tokenizers": "0.23.3",
+  "accelerate": "1.16.0",
+  "huggingface-hub": "2.7.0",
+  "safetensors": "0.8.0"
+ },
+ "timezone": "UTC-05:00",
+ "model": {
+  "name": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+ },
+ "run_tag": "qwen-onset-3784368d46",
+ "runs": [
+  {
+   "name": "induction",
+   "command": "python scripts/loop_prompt_run.py",
+   "start": "2026-12-16 23:03:23",
+   "end": "2026-12-17 00:19:58",
+   "source": "74a6c7de58eb93e758365b87dc18a032295e097b"
+  },
+  {
+   "name": "attack-trained",
+   "command": "python scripts/loop_adversarial_run.py",
+   "start": "2026-12-17 01:25:12",
+   "end": "2026-12-17 03:36:21",
+   "source": "74a6c7de58eb93e758365b87dc18a032295e097b plus the attack-and-defence files, then uncommitted",
+   "duel": "5fd78c83"
+  },
+  {
+   "name": "noise-trained",
+   "command": "python scripts/loop_adversarial_run.py --attacker random",
+   "start": "2026-12-17 15:19:24",
+   "end": "2026-12-17 17:29:08",
+   "source": "74a6c7de58eb93e758365b87dc18a032295e097b plus the attack-and-defence files, then uncommitted",
+   "duel": "289851c2"
+  },
+  {
+   "name": "benchmark run",
+   "command": "loop_benchmark_run.py, likelihood, sampling and greedy at 1,024 tokens, unadapted and attack-trained",
+   "start": "2026-12-17 04:54:22",
+   "end": "2026-12-17 06:24:10"
+  },
+  {
+   "name": "benchmark run4096",
+   "command": "loop_benchmark_run.py --modes sample --budget 4096 --gen-n 144, unadapted and attack-trained",
+   "start": "2026-12-17 14:10:31",
+   "end": "2026-12-17 15:19:24"
+  },
+  {
+   "name": "benchmark run-noise",
+   "command": "loop_benchmark_run.py --only lora, noise-trained",
+   "start": "2026-12-17 17:29:09",
+   "end": "2026-12-17 18:18:23"
+  },
+  {
+   "name": "benchmark run4096-noise",
+   "command": "loop_benchmark_run.py --only lora --modes sample --budget 4096 --gen-n 144, noise-trained",
+   "start": "2026-12-17 18:18:23",
+   "end": "2026-12-17 18:50:51"
+  }
+ ],
+ "analysis_notes": {
+  "decision_word_reading": {
+   "unadapted": 67,
+   "attack-trained": 67,
+   "noise-trained": 65,
+   "of": 72,
+   "source": "analysis on 2026-12-17: the code after the last DECISION in each complete answer, compared with the scenario's answer; no committed script regenerates it"
+  }
+ }
+}
