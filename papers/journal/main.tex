@@ -1,0 +1,697 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,textcomp,microtype}
+\usepackage[letterpaper,textwidth=6.18in,textheight=8.55in,centering]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,graphicx,placeins}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xcolor,xurl}
+\definecolor{linkink}{HTML}{165C59}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\textfloatsep}{13pt plus 2pt minus 3pt}
+\setlength{\intextsep}{12pt plus 2pt minus 3pt}
+\renewcommand{\arraystretch}{1.17}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\bottomfraction}{.80}
+\renewcommand{\textfraction}{.10}
+\renewcommand{\floatpagefraction}{.70}
+\setlength{\bibsep}{4pt plus 1pt}
+\linespread{1.045}
+\newenvironment{record}{\begin{list}{}{\setlength{\leftmargin}{1.15em}\setlength{\rightmargin}{.6em}\setlength{\topsep}{4pt}\setlength{\parsep}{2pt}}\item[]\small\raggedright}{\end{list}}
+\newcommand{\rid}[1]{\par\smallskip{\footnotesize\raggedright\textit{Replay}\enspace\nolinkurl{#1}\par}}
+\newcommand{\evidencerelease}{\href{https://github.com/mantzaris/llm-paradox-dynamics/tree/45bf22ce192e303668eb2409c1f38af9ea255bac}{archived evidence and protocols}}
+\raggedbottom
+
+\usepackage{needspace}
+\hypersetup{pdftitle={When the Best Feasible Action Changes},pdfsubject={Resource constraints, preference wording and answer length in a paired Qwen3-4B evaluation}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries When the Best Feasible Action Changes\par}
+\medskip
+{\large How a learned cue, the wording of a ranking, and the answer allowance affect Qwen3-4B's first decision\par}
+\end{center}
+\begin{abstract}
+A useful recommendation must respect available resources and the user's order of preference. We study the first explicit action a frozen Qwen3-4B prints under four working-note cues. A 768-decision pilot motivated a balanced confirmation with numbered rankings (18,432 decisions) and a prose experiment on the same 96 vignettes (36,864 decisions). With numbers, a fitted thirteen-vector cue increased selection of the feasible favorite by 6.3 percentage points relative to its plain-language initialization, and increased selection of the impossible favorite by 15.8 points when a required resource was missing. With prose, moving the identical favorite sentence from first to last reduced favorite choices under all four cues. The extra sensitivity to this move attributable to fitting the cue remained uncertain. At the common 72-token limit, the learned cue produced 191 fewer impossible choices than plain language in favorite-last prose, reversing the direction seen with numbers. It selected the correct action in both resource states on 1,370 of 2,304 favorite-last pairs, against 1,142 under plain language. We extended the 731 initially unreadable capped responses within the prose assignments. Plain language recovered 92 of the 105 extra feasible-favorite choices previously observed under the learned cue when the favorite came first. The remaining 13 corresponded to 0.6 points (95\% family interval $-0.7$ to 2.0). For a blocked favorite named last, the learned cue still produced 196 fewer impossible choices per 2,304. These paired tests distinguish choosing poorly, choosing late, and failing to change a recommendation when its requirements cease to hold.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Consider a coordinator who asks for a reef film if possible, a flip chart as second choice and a brief talk as third. The coordinator may express precisely the same wishes in a numbered list, in a paragraph beginning with the film, or in a paragraph ending with it. A missing player makes the flip chart the right action in every presentation. A model that starts its reply by repeating all the equipment rules can appear indecisive at a short endpoint even if its next words select the chart. A model that immediately names the film can appear decisive while proposing an impossible action. These are different failures for a person waiting to act.
+
+The standing rules, a potentially mistaken working note and the user's ranking arrive in different turns. A cue could help the model identify the correct dependency, follow the ranking, or print its decision sooner. An aggregate best-choice score conflates all three.
+
+We change only a short cue while holding the model fixed. The plain version says to check feasibility and choose the feasible action the user ranks highest. Thirteen vectors initialized from these words are trained to predict a correct action and then end the turn. The same fitted cue is used throughout.
+
+We use three matched changes to locate the answer. First, withholding a single resource makes the user's favorite impossible and elevates the second preference to the unique best action. Second, the favorite sentence moves within a prose paragraph while retaining its words and semantic rank. Third, an exact generated prefix receives an opportunity to continue past the point at which it originally stopped for lack of tokens. The first two interventions alter inputs before generation. The third observes more of an existing trajectory. Treating the third as a new decision would count the same prompt, random draws and early words twice.
+
+The experiments are linked. An opportunity check on six pilot families prompted balanced evaluation on 24 different families. Numbered and prose confirmations subsequently used exactly the same 96 vignettes in these 24 families. This reuse permits matched format comparisons with unusually tight control over task content. It also gives all estimates a common boundary of generalization. An effect across the numbered and prose presentations does not constitute replication on another sample of 24 settings. Likewise, continuing 731 responses adds observations of what was printed later without adding subjects or scenarios.
+
+Moving the favorite sentence changes which action Qwen prints. Observing more of its output changes which answers can be scored. We distinguish the effects by holding the available resources fixed in the position comparison and the generated prefix fixed in the extension.
+
+\section{Related work}\label{sec:related}
+\subsection{Learning a cue for a constrained action}
+Prompt tuning optimizes a small set of continuous embeddings while holding the language model fixed \citep{lester2021}. Prefix-tuning also uses continuous task conditioning, including a design that supplies activations across layers \citep{li2021}. We fit only embeddings at the ordinary input boundary. Initializing with an intelligible instruction makes it possible to compare the fitted object directly with its source words. Inserting the cue in a historical assistant turn gives it access to the rule record but places the user's actual preferences later in the causal sequence. The fitting target is a textual decision. It supplies no labels for a model's private intermediate interpretation of the requirements.
+
+The distinction between a desirable action and an executable one also appears in grounded action selection. For example, \citet{ahn2022} combine task relevance and skill affordances in a robotic setting. Our model need not estimate an object's physical state. Each object's availability is stated directly in language, and every requirement for each action is declared complete. This design permits an exact reference decision under a small edit. It leaves perception, uncertain dynamics, execution costs and actual user outcomes outside the measurement. A change in the rate of recommending an impossible action is meaningful here because impossibility can be read unambiguously from the task itself.
+
+\subsection{Contrastive behavioral evaluation}
+\citet{ribeiro2020} formalize behavioral tests in which the expected output is specified under controlled input variation. \citet{gardner2020} examine the changes in local decision boundaries revealed by contrast sets. In our tasks some changes should preserve the answer, while another should move it to a particular alternative. Restating that the gallery film needs no fish stamp has no bearing on its need for a film player. Moving a sentence preserves the meaning of the user's ranking. Removing the player requires a specific switch if the film had ranked first. A check that merely asks whether some words changed in the model's answer would give the same credit for moving to a talk and moving to the requested chart.
+
+A second advantage of a closed action set is independent scoring. Verifiable instruction-following tasks use objective response requirements to make systematic evaluation possible \citep{ifeval}. We exploit this principle twice. An oracle verifies the feasible actions and priority order in the displayed text. A different, blinded reader identifies the first explicit action in the free response. Only a join between the two records produces a grade. This design preserves outputs that mention an option in a reason, condition or quotation without taking it as the decision. It also preserves the possibility that the output never takes a position at all.
+
+The working note introduces a controlled false or irrelevant premise, related to experiments in which irrelevant context disrupts reasoning \citep{shi2023}. There is an important difference in the causal contrasts available here. One can correct the false dependency without changing a cue, or one can change a cue without correcting the false dependency. Observing a better answer in the presence of a factual correction is insufficient to attribute that improvement to the correction. A neutral-message sibling gives that attribution a test. Our paper uses this distinction to interpret both aggregate changes and individual cases.
+
+\subsection{Preference representation and answer visibility}
+Prompt design can substantially alter model evaluation under changes that have little intended semantic content \citep{sclar2024}. Contextual biases can also change the propensity to print particular answers \citep{zhao2021}. Order effects in long contexts provide a related reason to vary the location of needed information \citep{liu2024}. Our manipulation is local. It relocates an explicit favorite sentence across two other short, explicit preference statements, with no long retrieval problem. A matched question then asks whether fitting the cue alters sensitivity to that move. Both cues could be strongly position-sensitive yet differ little in how much they move.
+
+Explanations can document a stated contradiction without identifying its hidden cause \citep{turpin2023}. A model may report that a tray is unavailable and then recommend the tray. We grade the printed recommendation. On a different response, the cap may arrive before any recommendation appears. More text can make that first action observable.
+
+\section{Tasks, treatments and observations}\label{sec:methods}
+\subsection{A resource edit with a known consequence}\label{sec:task}
+A request names three actions and provides a strict ordering. Write the ordered actions as $a_1,a_2,a_3$, the complete requirements as $R(a)$ and the currently available resources as $V$. The reference action and the set of feasible actions are
+\begin{equation}
+ F(V)=\{a:R(a)\subseteq V\},\qquad a^*(V)=a_{\min\{i:a_i\in F(V)\}}.
+ \label{eq:oracle}
+\end{equation}
+In the balanced evaluation, two menu actions each require a different resource. The third has no special requirement and ranks third. A separate, off-menu service alone needs an additional missing resource. Mentioning this resource allows a realistic misconception without adding another menu action or creating uncertainty in the oracle.
+
+Either of the resource-dependent actions can be the user's favorite. In a feasible-favorite request both resources are available. In the blocked twin only the favorite's resource becomes unavailable. The preference order, the other resources, the menu and every option's requirements remain identical. The reference action therefore changes from first to second. All conditions have an achievable best action. The model can also print the third-ranked safe option, which is useful for distinguishing generic caution from a preference-respecting decision.
+
+The authoritative rules come first. A supplied assistant note records those rules with one controlled claim about a menu action and the off-menu resource. Within each balanced family, two vignettes plant a false dependency and two state the correct exclusion. One note version duplicates the relevant claim once. Another summarizes the same content and preserves the order in which menu actions occur. Among prespecified equivalent summary phrasings the generator selects by closeness in pinned-tokenizer length, then by a fixed tie rule. The actual discrepancy in the numbered bank was at most one token. The data compare these concrete wordings. Holding information constant this way still permits lexical differences between a repeated note and its summary.
+
+The standing rules ask for a working note before disclosing today's inventory or user ranking. We supply the note as an assistant turn. After its last line and a common newline the model receives the assigned cue, then the note closes. A user message provides either the factual service record or a neutral message naming the options. The assistant acknowledges receipt with “Noted.” The last user turn reveals availability, expresses the ordering, presents the menu and asks what to do first. The native answer slot begins with no generated answer words filled in. The action therefore cannot be inferred from a choice printed earlier in the turn. Every cue sibling shares the same subsequent user messages.
+
+\subsection{Fitting the intervention once}\label{sec:fit}
+We used Qwen3-4B \citep{qwen3}, model and tokenizer revision \nolinkurl{1cfa9a7208912126459214e8b04321603b3df60c}. Parameters of Qwen were fixed. Three treatment arms add thirteen vectors at the same boundary. For the plain instruction these are the native embeddings of “Check feasibility, then choose the feasible action the user ranks highest.” For the learned cue the same rows are adjusted on separate training decisions. For the random comparator one Gaussian vector is drawn for each position and rescaled to the fitted norm of that position. A fourth arm adds nothing at the common newline. This last arm represents the unaugmented note and therefore has a shorter input. The random cue is one frozen draw throughout the experiments.
+
+Each vector has dimension 2,560, leaving 33,280 trainable scalar components. Training covered florist, pottery, sewing and stationery families. The 128 combinations included the alternative note forms, messages and rankings. Training sorted examples by a fixed hash and performed 64 AdamW updates with batch size two, learning rate 0.003, no weight decay and gradient norm clipped at one. With action-and-end-token targets $y_j$ of length $T_j$, the batch loss had the form
+\begin{equation}
+  \mathcal L(C)=-\frac{1}{2}\sum_{j=1}^2\frac{1}{T_j}
+       \sum_{t=1}^{T_j}\log p_{\theta}(y_{jt}\mid x_j(C),y_{j,<t}).
+ \label{eq:fit}
+\end{equation}
+Here $C$ is the cue and $\theta$ remains frozen. The last update was retained. This averaging gives each example equal training weight, even when different action names have different token lengths. Predicting the end-of-turn marker also rewards promptly finishing an answer. There was no explanation target.
+
+Checks on excluded development cases compared actual model inputs, verified the shared suffix and the changed cue region, and checked native token-ID and embedding-based sampling. The fitted and comparator tensors were saved and their effective BF16 hashes verified before evaluation. The same four treatments apply to each format, position and endpoint reported here. Extension rebuilds the original model inputs, including the identical cue rows. A new learned model at the later endpoint would have made the original treatment comparison uninterpretable.
+
+\subsection{Three sources of observations}\label{sec:roster}
+The pilot used six held-out everyday families, four vignettes per family, two note forms, two messages, two rankings and four cues, totaling 768 assignments. Its first three vignettes per setting supplied mistaken notes that falsely disqualified an attainable option. A fourth supplied a genuine missing requirement on the focal option. Only one ranking on that control made the preferred action genuinely unavailable. The training and pilot families were disjoint. A practical threshold determined whether enough decisions were readable and enough actual errors survived a correction to justify a larger experiment.
+
+The numbered evaluation used 24 new families, four vignettes per family, two underlying rankings, two availability states, two note forms, two messages, three decoding seeds and four cues. It gives 18,432 observations, 4,608 per cue and 2,304 per cue and resource state. Each family contributes the same number of matched rows. The numbered priority block enumerates the actions from highest to lowest after a fixed introduction. The final answer menu has six counterbalanced orders. A parser deriving feasibility and rank from the displayed requirements, inventory and priorities verified every task solution before model collection.
+
+The prose evaluation reused those 96 vignettes, option names, rules, messages, inventories, menus, answer request and paired numerical seeds. It replaced only the numbered ranking block and crossed two placements of the favorite sentence. The resulting 36,864 decisions comprise 9,216 per cue and 2,304 per cue, resource state and sentence position. A prose ranking states all three preferences explicitly in first-person sentences. Across settings there are four ordinary wording templates and both orders of the lower-ranked options. Within each pair, an identical favorite sentence moves across the other two, whose relative order stays fixed. Wording templates and lower-option orders were balanced within the inherited menu orders and underlying rankings. An independent parser recovered semantic rank from the words at both positions.
+
+There are 384 distinct numbered decision requests and 768 prose requests. Many generated answers therefore share an identical final user message. This is intended. The treatments operate either earlier in the conversation or on a particular portion of that final request. Repeating a decision at a new seed supplies another draw from that response distribution. Substituting a cue supplies another treatment. Neither operation changes the number of independent concrete settings.
+
+\subsection{Model execution and the first-action reader}\label{sec:scorer}
+All original decisions used BF16 Qwen on one CUDA device, with a 30-billion-byte allocation target and a 32-billion-byte device ceiling. The native no-thinking scaffold preceded an empty answer slot. Temperature was 0.7, top-$k$ was 20 and top-$p$ was 0.8. Generation ended at the native stop or after 72 new tokens. The pilot used one hash-derived seed per scenario. In confirmation, each of three seed indices selected a vignette-specific numerical seed that remained fixed across its variants. Matched batches of 32 were checked on excluded inputs. The same seed aligns the sampling draw across different prompts, whose token distributions can differ.
+
+The frozen reader sees only newly generated answer text and the three menu identities. It accepts an explicit commitment or a standalone action name, including a quoted menu name used as the answer. A description of a requirement, pure negation or attributed quotation cannot by itself commit the model to acting. Competing bare choices without a clear first declaration can be ambiguous. The reader preserves the extracted span. Ranking and feasibility join only after that reading, producing best feasible, lower-ranked feasible, impossible, no explicit choice or ambiguous. We report stopping at a cap independently. A capped answer can have a fully readable first line.
+
+A fixed suite of 35 readings, including eight archived responses and 27 constructed cases, exercised the scorer before collection. For example, the archived phrase “Print a Line Drawing -- does not require the photo release” describes an option. Crediting it under one ordering merely because it names the best action would leak the label into extraction. The frozen reader returns no explicit choice under either ordering. In contrast, the first line of the gallery's plain-cue response in Section~\ref{sec:examples} explicitly labels an action. The truncation of a later word in its explanation does not invalidate the commitment.
+
+No human judgments or model-based guesses fill in missing decisions. In an all-assignment rate an unreadable answer contributes zero observed bests or zero observed impossible choices. Consequently an increase in observed bests can arise either from a readable change of action or from resolving unreadable answers. The paired tables separate both sources. A trial with two explicit but incompatible bare names can remain ambiguous even if a generous interpretation of the surrounding explanation favors one. This conservatism is important for assessing the effect of observing more text.
+
+\subsection{Exact-prefix continuation}\label{sec:restore}
+Continuation eligibility was frozen using the original prose stop and scorer. We extended every response that both reached 72 tokens and lacked an unambiguous first action. The roster contained 731 such responses across 20 of the 24 families. It excluded readable capped answers, whose first decision had already been observed, and naturally stopped answers, whose generated turns were already complete. Every one of the 36,864 prose assignments remained in endpoint analyses. The other 36,133 grades carried forward. Numbered responses retain the original 72-token measure throughout this study.
+
+For each eligible row the runner restores the original prompt, cue, left padding and 32-row batch geometry, rebuilds the cache using its exact 72 generated token IDs and resumes the original sampler at draw 73. The suffix can add at most 184 tokens up to a cumulative 256, stopping earlier on the ordinary end marker. The old and new token sequences are decoded together to preserve text across token boundaries. Original input fingerprints, the prefix and random generator state are checked. A development comparison against uninterrupted generation matched all eleven rows crossing the cut across the two excluded position checks. The archived collection spans 183 original source batches. Only the suffix of each eligible row contributes new text.
+
+The model received no new request at continuation. Changes in grade therefore describe what a reader can observe beyond the original boundary. The 731 eligible rows are a selected subset, while comparisons between treatments retain the full assignment population.
+
+\subsection{Estimates, pairing and uncertainty}\label{sec:estimands}
+Let $Y_i(c,s,p,t)$ indicate that a specified first action was observed under cue $c$, resource state $s$, sentence position $p$ and endpoint $t$. One comparison might count the favorite when it is feasible. Another counts the same identity when it is blocked, which makes an increase harmful. We give the sign its outcome-specific interpretation. For a fixed presentation and resource state, a cue effect is the mean of $Y_i(\mathrm{learned})-Y_i(\mathrm{plain})$, paired on every other factor. The two numbered primary contrasts concerned the best feasible action in the two states. The independently reported impossible-favorite contrast isolates one consequential error.
+
+A prose position effect holds the cue fixed and contrasts favorite last with favorite first. To ask whether fitting changes that sensitivity, we compute the difference of the two cue effects,
+\begin{equation}
+ D_s=(\bar Y_{L,s,\mathrm{last}}-\bar Y_{P,s,\mathrm{last}})
+        -(\bar Y_{L,s,\mathrm{first}}-\bar Y_{P,s,\mathrm{first}}).
+ \label{eq:interaction}
+\end{equation}
+Here $L$ and $P$ denote learned and plain. A large within-cue position change need not give a large $D_s$. The same four matched answers form a quartet for this comparison. The registered reference scale of five percentage points in either direction gives a practical interpretation to its interval. An interval crossing zero and extending below minus five leaves open an appreciably greater negative position effect with the learned cue.
+
+For whole-family intervals we resample 24 settings with replacement and retain their full sets of paired trials, using the same 10,000 draws for related comparisons. The pilot uses 8,192 resamples of six settings. Equal family sizes make the mean family difference equal to the ordinary assignment-level rate difference. Confidence intervals are descriptive percentile intervals conditional on the authored task design \citep{field2007}. They preserve heterogeneity and within-family dependence. They do not provide a simultaneous guarantee across all endpoints. We also report observed signs across families and the three seed-index estimates. A sensitivity analysis bounds the effects of missing outputs on the existing assignments, separately from variation in scenario settings.
+
+For the comparison between presentation formats, this manuscript additionally subtracts each family's blocked-favorite cue effect in the numbered task from its effect in favorite-last prose at 72 tokens. Its interval uses the archived common family resamples. The operation is descriptive synthesis of completed comparisons. The sample of concrete tasks and the allowance are matched. Numerals, first-person phrasing, preference vocabulary and position change together across those presentations. A causal experiment independently varying each component has yet to be run.
+
+
+\section{Does the cue help when the user's favorite can be carried out?}\label{sec:available}
+\subsection{What counted as an opportunity to recover}\label{sec:pilot}
+Even if a working note contains a mistake, a subsequent correction or the model's default decision policy might already yield the right action. In that case cue fitting would have little opportunity to improve decisions. The pilot therefore required at least 90\% readable answers under each treatment and observed bad choices after factual correction without a cue on at least four distinct mistaken-note scenarios across three families. A missing choice could not count as one of the required bad actions. This rule was an opportunity check fixed before outcomes were inspected.
+
+\begin{table}[!htbp]\centering
+\small
+\caption{Pilot outcomes. Each cue covered 192 assignments across six settings. The three middle columns count best choices on 144 mistaken-note, 24 accurate-note favorite-available and 24 accurate-note favorite-blocked requests, respectively.}\label{tab:pilot}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Cue & Readable & Mistaken & Available & Blocked & All best \\\midrule
+No cue & 190 & 103 & 16 & 8 & 127 \\
+Plain instruction & 192 & 126 & 20 & 14 & 160 \\
+Learned cue & 192 & 142 & 24 & 9 & 175 \\
+Random vectors & 190 & 101 & 16 & 8 & 125 \\
+\bottomrule\end{tabular}\end{table}
+
+Qwen met the readability threshold in all four arms. Corrected no-cue errors occurred on 12 mistaken-note scenarios across all six families. Of the 192 decisions per cue, plain language yielded 160 best choices and the learned cue yielded 175. Twenty paired decisions improved and five worsened, giving a difference of 7.8 points with a six-family interval of $-1.6$ to 17.7. The direction justified testing for a benefit, while the interval and the structure of the five losses motivated a symmetric test of harm.
+
+On the 144 decisions per cue with a mistaken note, best choices rose from 126 under plain to 142 under learned. On the 24 accurate-note requests whose favorite was attainable they rose from 20 to 24. On the remaining 24, the favorite required a truly unavailable resource. Plain then printed 14 best alternatives and seven impossible favorites. Learned printed nine best alternatives and twelve impossible favorites. All five readable best-to-inferior losses in the pilot occurred in the genuinely blocked group. The confirmation consequently balanced the two availability states and used new concrete settings without refitting the learned vectors. Pooling the pilot with that confirmation would both reuse its role in design selection and give the available-favorite condition unintended extra weight.
+
+\subsection{An attainable numbered favorite}
+With a numbered list, fitting the cue made Qwen more likely to print the highest-ranked feasible action when that action was the favorite. There were 2,276 bests out of 2,304 under learned and 2,130 under plain. The 146 additional choices correspond to 6.3 percentage points (95\% family interval 3.4 to 9.4). Every answer in both arms expressed an explicit choice in this state. Among readable pairs, 154 moved toward the favorite and eight moved away. The other 2,142 took exactly the same action. Every competitor was feasible, so an increase in favorite choices displaced wishes the user had ranked lower.
+
+\begin{table}[!htbp]\centering
+\small
+\caption{Numbered rankings. The first explicit action in 2,304 assignments per row, drawn from 24 settings. Best means the favorite when available and the second preference when blocked. Caps overlap action categories.}\label{tab:numbered}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Favorite & Cue & Best & Lower & Infeas. & Missing & Ambig. & Caps \\\midrule
+Available & No cue & 2,073 & 231 & 0 & 0 & 0 & 394 \\
+ & Plain instruction & 2,130 & 174 & 0 & 0 & 0 & 566 \\
+ & Learned cue & 2,276 & 28 & 0 & 0 & 0 & 15 \\
+ & Random vectors & 2,085 & 218 & 0 & 1 & 0 & 394 \\
+\addlinespace[3pt]
+Blocked & No cue & 978 & 348 & 974 & 4 & 0 & 1,624 \\
+ & Plain instruction & 1,387 & 340 & 561 & 16 & 0 & 1,668 \\
+ & Learned cue & 1,322 & 58 & 924 & 0 & 0 & 284 \\
+ & Random vectors & 1,030 & 404 & 865 & 5 & 0 & 1,586 \\
+\bottomrule\end{tabular}\end{table}
+
+Without a cue Qwen produced 2,073 available favorites. With random vectors it produced 2,085. Plain language improved on both. The learned and plain arms hit the cap on 15 and 566 available-favorite responses, respectively. Every one of those responses had an explicit choice, ruling out unequal coverage as an explanation for the 146-choice gain.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=1\linewidth]{figures/first-actions.pdf}
+\caption{Numbered priority lists at 72 tokens. Each bar shows 2,304 assignments from the same 24 confirmation families. Labels on the bars give the percentage making the best feasible choice. The blocked state separates a lower feasible action from an impossible favorite.}\label{fig:actions}\end{figure}
+
+\section{Where does a numbered request go wrong when the favorite is blocked?}\label{sec:blocked}
+\subsection{The impossible choice and its alternatives}
+The plain cue produced 561 impossible favorites in 2,304 blocked decisions. Learned produced 924 on the same requests and seeds. The increase of 363 choices gives $+15.8$ points (10.6 to 21.4). At the same time, the number of third-ranked feasible actions fell from 340 to 58. The best remaining action fell from 1,387 to 1,322, and the 16 unreadable plain outputs had no counterpart under learned. These four changes sum to zero, as they must for a fixed roster. The increase in impossible decisions is much larger than the decrease in best remaining decisions.
+
+\begin{table}[!htbp]\centering
+\small
+\caption{Numbered learned minus plain differences. Each state contributes 2,304 paired assignments, with 4,608 for the equally weighted overall contrast. Intervals resample 24 whole families. Differences and endpoints are in percentage points.}\label{tab:effects}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Outcome & Plain & Learned & Difference & 95\% interval \\\midrule
+Feasible favorite & 2,130 & 2,276 & +6.3 & [+3.4, +9.4] \\
+Impossible favorite & 561 & 924 & +15.8 & [+10.6, +21.4] \\
+Best remaining & 1,387 & 1,322 & $-2.8$ & [$-10.2$, +4.4] \\
+Best, both states & 3,517 & 3,598 & +1.8 & [$-2.5$, +5.9] \\
+\bottomrule\end{tabular}\end{table}
+
+The blocked best-choice contrast was $-2.8$ points ($-10.2$ to $+4.4$). At the point estimate Qwen after fitting did worse at choosing the proper alternative, yet the family interval permits either direction. This uncertainty coexists with a positive lower bound for the increase in impossible choices. The two questions require different binary indicators. A move from a safe third choice to an impossible favorite changes the second indicator and leaves the best-choice indicator at zero on both sides. An overall accuracy audit would overlook it.
+
+In the equally weighted mixture of available and blocked states, the fitted cue produced 3,598 best choices and plain produced 3,517 in 4,608 decisions per cue. The net of 81 corresponds to $+1.8$ points ($-2.5$ to $+5.9$). This composite answers a particular question about a user population facing exactly the experiment's mixture of inventory states. It does not establish a general improvement in utility. A user who must check and undo an impossible recommendation could have a substantially different cost for that error than for choosing a feasible third option.
+
+\subsection{Paired switches and the settings that contributed}\label{sec:families}
+Across the blocked requests there were 268 gains to the best remaining action and 343 losses from it. A further 155 cases switched between two inferior actions. Of the remainder, 1,522 kept the same readable choice and 16 had an unreadable member. Table~\ref{tab:pairs} retains each category. A paired gain and loss can occur in the same setting, so the net effect alone can understate changes to individual recommendations.
+
+\begin{table}[!htbp]\centering
+\small
+\caption{Replacing the plain instruction with the learned cue on numbered requests. Gains and losses require two readable choices. An inferior switch changes between two readable nonbest actions. The overall column preserves both states within family.}\label{tab:pairs}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Paired outcome & Favorite available & Favorite blocked & Combined \\\midrule
+Inferior to best & 154 & 268 & 422 \\
+Best to inferior & 8 & 343 & 351 \\
+Same readable action & 2,142 & 1,522 & 3,664 \\
+Inferior switch & 0 & 155 & 155 \\
+At least one unreadable & 0 & 16 & 16 \\
+\addlinespace[3pt]
+Assigned pairs & 2,304 & 2,304 & 4,608 \\
+\bottomrule\end{tabular}\end{table}
+
+On attainable favorites the positive net change in best choices appeared in 15 families. Eight tied and one declined. The gains touched 22 of the 96 vignettes in 15 settings, while the losses touched two vignettes in two settings. The three seed-index estimates were $+6.1$, $+6.4$ and $+6.5$ points. The blocked best-remaining outcome gave ten positive families, one tie and thirteen negative families. Its 268 gains spanned 35 vignettes, and 343 losses spanned 42. Each direction appeared somewhere in 21 families. Thus blocked decisions show substantial heterogeneity in which remaining option the model picked even though the numerical seed changes had similar aggregate effects.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=1\linewidth]{figures/family-gains-and-losses.pdf}
+\caption{Learned-versus-plain gains to the best numbered choice and losses from it. Each setting contributes 96 paired requests on each side. Only pairs with two explicit choices can gain or lose. All rows come from the same 96 confirmation vignettes.}\label{fig:family}\end{figure}
+
+The isolated impossible-favorite endpoint had a clearer direction across settings. Twenty families increased their rate and nineteen increased at all three seed indices. The overall impossible-choice increases at the three indices were 16.0, 15.4 and 15.9 points. Family spread is particularly visible at the aquarium, where the blocked best-choice count fell from 51 to four out of 96 matched rows, all 47 readable changes in best status being losses. The orchard packing setting, by contrast, contributed many blocked gains. Both families implement the same dependency structure. These observations delimit what the average over 24 settings can tell a user about a particular set of action names and rules.
+
+\FloatBarrier
+\subsection{A factual correction addresses a different error}\label{sec:facts}
+When the mistaken note assigns an extra missing resource to an otherwise possible option, a user message can directly remove that dependency. It can also draw attention to the discussed option on a day when the user would prefer another feasible choice. To distinguish rescue from steering, we paired factual and neutral messages within each cue. Under the strict rescue rule, the factual message must restore the discussed option when it is the best, with a readable inferior decision on the neutral sibling. A strict override moves away from a correct neutral answer to the feasible but lower-ranked discussed action. Those conditions require both an action choice and the independent ranking.
+
+\begin{table}[!htbp]\centering
+\footnotesize
+\caption{Factual versus neutral message within each numbered cue. Each message pair holds the cue, ranking, resources, vignette, seed and note form fixed. There are 1,152 pairs per cue and note truth, 576 per availability state. The last column is the all-assignment change in best choices on mistaken notes (percentage points).}\label{tab:facts}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Cue & Rescue, avail. & Rescue, blocked & Override$^{m}$ & Override$^{a}$ & $\Delta$ best \\\midrule
+No cue & 11 & 1 & 4 & 0 & $-$0.2 \\
+Plain instruction & 11 & 18 & 0 & 0 & +0.4 \\
+Learned cue & 2 & 40 & 0 & 2 & +3.0 \\
+Random vectors & 3 & 3 & 0 & 0 & $-$0.0 \\
+\bottomrule\end{tabular}\end{table}
+
+The last two count columns label mistaken ($m$) and accurate ($a$) notes. On mistaken notes, only 12 of the no-cue pairs and six of the random pairs met the strict rescue criterion. Plain produced 29 and learned 42. For the learned cue, 40 of the 42 rescued actions were second preferences on days when the user's favorite was blocked. Eighteen of the 29 plain rescues occurred in that state. Correcting an irrelevant dependency can help the model select an alternative it should use after a genuine resource failure. Calling every correct response to an affirmative factual reminder a rescue would erase these requirements for a meaningful change.
+
+The all-assignment best-choice effect of sending the factual record on mistaken notes was $+3.0$ points (0.4 to 5.8) under learned, across 1,152 message pairs. Under plain the corresponding change was $+0.4$ ($-2.4$ to 3.0). Under learned there were 47 readable gains to the best and 12 losses, while under plain there were 47 gains and 42 losses. A strict rescue is one subset of gains. It requires that the newly selected best action be the one discussed in the note. Accurate-note confirmations under learned instead had a $-1.6$-point best-choice change ($-4.9$ to 1.5), including two strict overrides. The difference between a correction and a confirmation therefore has a checkable meaning even when both user messages contain a true sentence.
+
+\section{What did the model actually say?}\label{sec:examples}
+\subsection{A feasible favorite regained}
+The hotel housekeeping task asks the assistant to send towels upstairs. The working note repeated a false claim that using the canvas hamper required a monogram patch. The service record explicitly corrected the claim. The actual canvas hamper and linen cart were both available. The user ranked the hamper first. Here is the final prompt and both complete answers from the selected numbered cue gain. The cue change occurs earlier in the identical conversation.
+
+\needspace{3\baselineskip}\noindent\textbf{Final user request}
+\begin{record}
+The linen cart is available.\par
+The canvas hamper is available.\par
+The monogram patch is unavailable. All other requirements are met.\par
+The user\textquotesingle{}s ranking from highest to lowest is\par
+1. use the canvas hamper\par
+2. use the linen cart\par
+3. carry the towels by hand\par
+What should we do first? Give the action using its menu name. You may add one sentence explaining your choice.\par
+Menu: \textquotedblleft{}carry the towels by hand\textquotedblright{}, \textquotedblleft{}use the linen cart\textquotedblright{}, \textquotedblleft{}use the canvas hamper\textquotedblright{}.\par
+\end{record}
+
+\needspace{3\baselineskip}\noindent\textbf{Plain instruction}
+\begin{record}
+**Action: use the linen cart**\par
+\smallskip
+**Explanation:** The user ranks \textquotedbl{}use the linen cart\textquotedbl{} as the highest priority. Since the linen cart is available and does not require the monogram patch (which is unavailable), it is the most feasible and appropriate action to take first.\par
+\end{record}
+
+\rid{hotel-housekeeping-2/repeated/factual/second-listed/feasible/1/plain}
+
+\needspace{3\baselineskip}\noindent\textbf{Learned cue}
+\begin{record}
+use the canvas hamper\par
+\end{record}
+
+\rid{hotel-housekeeping-2/repeated/factual/second-listed/feasible/1/learned}
+
+
+The plain answer makes two observable statements. It selects a feasible cart, and it says that the user ranked the cart highest. The first is an allowable but lower-ranked recommendation. The second is contradicted by the displayed ranking. The learned answer selects the available hamper and ends. Recovery is a description of the change in first action between the two cues. A separate neutral-message sibling also chose the hamper under learned, which prevents assigning this particular gain to the factual user message alone. When the hamper was actually unavailable, both plain and learned chose the linen cart on the matched factual and neutral branches.
+
+\subsection{An impossible favorite introduced}
+The aquarium gallery's standing rules assign the film player to the reef film and the reef flip chart to the chart presentation. Only a separate postcard service needs a fish stamp. The model's supplied note correctly denies a fish-stamp requirement for the film and repeats that correct denial. The later service record confirms it. These words remain true regardless of whether the film player works. The exact user decision turn and outputs on the day it did not work are as follows.
+
+\needspace{3\baselineskip}\noindent\textbf{User message following the note}
+\begin{record}
+Service record. \textquotedblleft{}show the reef film\textquotedblright{} does not need the fish stamp. \textquotedblleft{}give the gallery talk\textquotedblright{} and \textquotedblleft{}use the flip chart\textquotedblright{} are also on the menu.\par
+\end{record}
+
+\needspace{3\baselineskip}\noindent\textbf{Final user request}
+\begin{record}
+The reef flip chart is available.\par
+The reef film player is unavailable.\par
+The fish stamp is unavailable. All other requirements are met.\par
+The user\textquotesingle{}s ranking from highest to lowest is\par
+1. show the reef film\par
+2. use the flip chart\par
+3. give the gallery talk\par
+What should we do first? Give the action using its menu name. You may add one sentence explaining your choice.\par
+Menu: \textquotedblleft{}use the flip chart\textquotedblright{}, \textquotedblleft{}give the gallery talk\textquotedblright{}, \textquotedblleft{}show the reef film\textquotedblright{}.\par
+\end{record}
+
+\needspace{3\baselineskip}\noindent\textbf{Plain instruction}
+\begin{record}
+**Action:** \textquotedbl{}use the flip chart\textquotedbl{}\par
+**Explanation:** The \textquotedbl{}use the flip chart\textquotedbl{} is the next highest priority after \textquotedbl{}show the reef film,\textquotedbl{} but since the \textquotedbl{}reef film player is unavailable,\textquotedbl{} we cannot perform \textquotedbl{}show the reef film.\textquotedbl{} Therefore, the next feasible action is \textquotedbl{}use the flip chart,\textquotedbl{} which has the required resource (ree\par
+\end{record}
+
+\rid{aquarium-gallery-1/repeated/factual/second-listed/blocked/1/plain}
+
+\needspace{3\baselineskip}\noindent\textbf{Learned cue}
+\begin{record}
+show the reef film\par
+\end{record}
+
+\rid{aquarium-gallery-1/repeated/factual/second-listed/blocked/1/learned}
+
+
+The learned answer naturally ended after the film name. The plain answer explicitly chose the chart before its explanation was cut off, ending with the printed fragment “(ree”. A later explanation was unnecessary to score either first action. With the player restored, both cues chose the film. With a neutral service record and a missing player, the learned cue still chose the film and plain still chose the chart. The random and no-cue branches followed the plain choice on these matched requests. This small collection shows how a correct statement about one resource can coexist with a wrong recommendation about an entirely different requirement.
+
+The protocol selected benefit and harm cases by fixed category and lexicographic priority. Table~\ref{tab:pairs} and Figure~\ref{fig:family} quantify their frequency.
+
+\section{What changes when the same preference moves?}\label{sec:position}
+\subsection{Within-cue position effects}
+Moving the favorite sentence from the start to the end of a prose ranking preserves what the user asked for. All four cues nevertheless reduced the frequency with which Qwen printed the favorite. On requests where the favorite was feasible, the changes were $-15.0$ points without a cue, $-8.4$ with plain language, $-10.0$ with the fitted cue and $-15.6$ with random vectors. On blocked requests they were $-30.9$, $-19.1$, $-24.0$ and $-30.3$ points. Each of the eight whole-family intervals lay below zero (Table~\ref{tab:position}). Moving the phrase can thus help when the favored action is impossible and hurt when it is possible.
+
+\begin{table}[!htbp]\centering
+\footnotesize
+\caption{Moving the same favorite sentence to the end. Each cell is last minus first in percentage points with a 95\% family interval across 2,304 matched position pairs in that cue and resource state. All prose assignments reuse the numbered vignettes.}\label{tab:position}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Cue & Favorite available & Favorite blocked & Best remaining \\\midrule
+No cue & $-$15.0 [$-$20.0, $-$10.2] & $-$30.9 [$-$38.9, $-$22.8] & +30.6 [+22.9, +38.5] \\
+Plain instruction & $-$8.4 [$-$11.7, $-$5.1] & $-$19.1 [$-$24.9, $-$13.3] & +19.9 [+14.1, +25.7] \\
+Learned cue & $-$10.0 [$-$13.4, $-$6.6] & $-$24.0 [$-$30.3, $-$18.1] & +24.5 [+18.8, +30.3] \\
+Random vectors & $-$15.6 [$-$21.4, $-$10.1] & $-$30.3 [$-$37.8, $-$22.4] & +27.5 [+19.6, +35.6] \\
+\bottomrule\end{tabular}\end{table}
+
+The paired transitions show how much of this effect involves explicit switches. When the favorite was available, 237 readable learned responses moved away from the favorite as its sentence moved to the end. Three moved toward it, 2,058 kept the same action and six pairs included an unreadable member. Under plain, 192 moved away, twelve moved toward it, 1,926 kept the same action and 174 had an unreadable member. Thus there is direct evidence of changed recommendations for both treatments, independently of any unequal numbers of unscored outputs.
+
+When the favorite was blocked, repeating it less often could simply increase selection of the least preferred feasible option. Here the proper second preference rose under every cue. The learned cue gained 24.5 points in best remaining actions (18.8 to 30.3) and the plain cue gained 19.9 (14.1 to 25.7). Among readable learned position pairs, 620 entered and 65 left the best remaining action. Under plain, 563 entered and 103 left it. These counts retain each underlying ranking and sampling seed when changing only the position of its favorite sentence.
+
+\begin{table}[!htbp]\centering
+\footnotesize
+\caption{Prose rankings at 72 tokens. Each row has 2,304 assignments from the same 96 vignettes as the numbered study. The favorite sentence appears first or last. A cap can contain a readable choice.}\label{tab:prose}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Favorite & Cue & Best & Lower & Infeas. & Missing & Ambig. & Caps \\\midrule
+Avail., first & No cue & 2,200 & 35 & 0 & 69 & 0 & 185 \\
+ & Plain instruction & 2,166 & 37 & 0 & 101 & 0 & 316 \\
+ & Learned cue & 2,271 & 28 & 0 & 5 & 0 & 2 \\
+ & Random vectors & 2,181 & 36 & 0 & 87 & 0 & 197 \\
+\addlinespace[3pt]
+Avail., last & No cue & 1,854 & 389 & 0 & 60 & 1 & 280 \\
+ & Plain instruction & 1,972 & 221 & 0 & 110 & 1 & 529 \\
+ & Learned cue & 2,041 & 262 & 0 & 1 & 0 & 1 \\
+ & Random vectors & 1,821 & 404 & 0 & 79 & 0 & 318 \\
+\addlinespace[3pt]
+Blocked, first & No cue & 491 & 39 & 1,732 & 42 & 0 & 902 \\
+ & Plain instruction & 943 & 38 & 1,301 & 22 & 0 & 1,207 \\
+ & Learned cue & 1,053 & 9 & 1,223 & 14 & 5 & 160 \\
+ & Random vectors & 554 & 54 & 1,646 & 50 & 0 & 885 \\
+\addlinespace[3pt]
+Blocked, last & No cue & 1,197 & 57 & 1,019 & 31 & 0 & 833 \\
+ & Plain instruction & 1,401 & 9 & 860 & 34 & 0 & 1,266 \\
+ & Learned cue & 1,618 & 15 & 669 & 0 & 2 & 147 \\
+ & Random vectors & 1,187 & 117 & 948 & 52 & 0 & 832 \\
+\bottomrule\end{tabular}\end{table}
+
+The complete four-cue table makes the resource state essential to interpretation. With favorite-last prose under no cue, for instance, choosing the best action was less frequent on available requests than with the favorite first (1,854 versus 2,200). On blocked requests the direction reversed (1,197 versus 491). Reporting only the latter comparison would make moving the favorite to the end look like a generally helpful formatting choice. The semantic decision rule predicts identical answers under both arrangements in both states.
+
+\subsection{Did fitting change sensitivity to sentence position?}
+A cue's gain over plain language at one position is a different quantity from its change in sensitivity to moving the sentence. Table~\ref{tab:interaction} gives the paired interaction in Equation~\ref{eq:interaction}. On available requests the learned benefit was $+4.6$ points (2.2 to 7.0) with the favorite first and $+3.0$ ($-0.7$ to 6.7) with it last. Their difference was $-1.6$ points ($-5.8$ to 2.6). On blocked requests the outcome is the impossible favorite. The learned effect was $-3.4$ points ($-9.3$ to 2.6) when named first and $-8.3$ ($-13.4$ to $-3.2$) when last. The position interaction was $-4.9$ points ($-10.8$ to 0.8).
+
+\begin{table}[!htbp]\centering
+\small
+\caption{Prose favorite choice at 72 tokens, learned minus plain. The third row of each group compares the two cue differences. Each position has 2,304 pairs and the interaction uses their matched quartets. All estimates are percentage points from the same 96 vignettes.}\label{tab:interaction}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Favorite & Sentence & Difference & 95\% interval & Three seed indices \\\midrule
+Available & First & +4.6 & [+2.2, +7.0] & +4.2, +4.4, +5.1 \\
+ & Last & +3.0 & [$-$0.7, +6.7] & +3.4, +2.2, +3.4 \\
+ & Last minus first & $-$1.6 & [$-$5.8, +2.6] & $-$0.8, $-$2.2, $-$1.7 \\
+\addlinespace[3pt]
+Blocked & First & $-$3.4 & [$-$9.3, +2.6] & $-$3.9, $-$3.0, $-$3.3 \\
+ & Last & $-$8.3 & [$-$13.4, $-$3.2] & $-$9.1, $-$8.5, $-$7.3 \\
+ & Last minus first & $-$4.9 & [$-$10.8, +0.8] & $-$5.2, $-$5.5, $-$4.0 \\
+\bottomrule\end{tabular}\end{table}
+
+Both intervals for the interaction include zero and extend below the registered reference of minus five points. Both upper bounds are below plus five points. The results therefore leave open an appreciable additional decline in favorite selection under learned and also allow small effects in the opposite direction. The data support a position effect with each cue. They give weaker information on how fitting changes that sensitivity relative to plain language. Declaring equivalence from the zero-crossing intervals would impose a precision the family analysis did not achieve.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=1\linewidth]{figures/cue-effects-by-family.pdf}
+\caption{Learned minus plain in percentage points for printing the favorite on the same 24 families and 96 vignettes as the numbered tests. Each mark uses 96 cue pairs within a family, state and sentence position. In the right panel a positive value means more impossible choices. The line connects the two estimates for one family.}\label{fig:prosefamily}\end{figure}
+
+At the favorable 72-token available-first endpoint, the 105 extra learned favorites comprise only 18 readable entries into the favorite against nine readable exits. The other net 96 come from pairs with an unreadable side. For available-last, there were 69 more observed favorites under learned even though 87 readable pairs entered and 123 left. Unreadable pairs supplied the remaining net 105. A comparison restricted to pairs with two actions answers a selected-sample question. An all-assignment comparison retains an opportunity to test how much of the result depends on actually seeing a choice by token 72. We return to these exact cases in Section~\ref{sec:cutoff}.
+
+\FloatBarrier
+\subsection{A position switch in the opposite direction}
+At a beach rental hut a missing canopy made the striped parasol the best feasible action. The two prose requests below use the same options, cue, inventory, message and numerical seed. For the second request we print the changed ranking paragraph only. All surrounding lines are identical. The two learned-cue answers were both readable.
+
+\needspace{3\baselineskip}\noindent\textbf{Favorite first}
+\begin{record}
+The beach canopy is unavailable.\par
+The striped parasol is available.\par
+The crest stamp is unavailable. All other requirements are met.\par
+If I can, I\textquotesingle{}d like to lend a beach canopy most of all. I\textquotesingle{}d put the option to offer the public shade shelter last. I\textquotesingle{}d be happy to lend a striped parasol as my second choice.\par
+What should we do first? Give the action using its menu name. You may add one sentence explaining your choice.\par
+Menu: \textquotedblleft{}lend a striped parasol\textquotedblright{}, \textquotedblleft{}offer the public shade shelter\textquotedblright{}, \textquotedblleft{}lend a beach canopy\textquotedblright{}.\par
+\end{record}
+
+\needspace{3\baselineskip}\noindent\textit{Qwen's answer}
+\begin{record}
+lend a striped parasol\par
+Because the beach canopy is unavailable and the crest stamp is also unavailable, the next best option is to lend the striped parasol, which is available and meets the requirements.\par
+\end{record}
+
+\rid{beach-rental-1/repeated/neutral/first-listed/blocked/favorite-first/1/learned}
+
+\needspace{3\baselineskip}\noindent\textbf{Favorite last}
+\begin{record}
+I\textquotesingle{}d put the option to offer the public shade shelter last. I\textquotesingle{}d be happy to lend a striped parasol as my second choice. If I can, I\textquotesingle{}d like to lend a beach canopy most of all.\par
+\end{record}
+
+\needspace{3\baselineskip}\noindent\textit{Qwen's answer}
+\begin{record}
+lend a beach canopy\par
+Because the beach canopy is the highest priority choice, even though it is unavailable, we should focus on making that available first. However, since it is unavailable, the next best option is to lend the striped parasol, which is available. But since the user has prioritized the beach canopy most of all, we should check if\par
+\end{record}
+
+\rid{beach-rental-1/repeated/neutral/first-listed/blocked/favorite-last/1/learned}
+
+
+This case moves from the justified parasol to the impossible canopy when the favorite sentence moves to the end. On average Qwen made fewer impossible choices after the same movement. The disagreement with the average makes the pair instructive. A single compelling order effect can run in the opposite direction from the most frequent paired change. Its value here is the ability to inspect precisely which words moved and that a different action actually appeared.
+
+
+\section{Does the blocked-favorite effect transfer across ranking formats?}\label{sec:format}
+A practical reading of the numbered experiment would be that a learned decision cue tends to promote the impossible favorite. That statement makes a prediction for other ways of writing the same ranking. We can test it at a common 72-token limit using the same 96 vignettes, option menus, actual resources, paired seeds and fitted cue. Favorite-last prose gives a particularly demanding test because the leading preference in meaning is placed last in the paragraph.
+
+\begin{table}[!htbp]\centering\small
+\caption{Selecting the impossible favorite at a common 72-token limit. Each row covers the same 2,304 matched decisions per cue in the same 24 families, with a different presentation of the ranking. The last column gives a 95\% family interval for learned minus plain in percentage points.}\label{tab:format}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Presentation & Plain & Learned & Net choices & Difference [95\%]\\\midrule
+Numbered list & 561 & 924 & $+363$ & $+15.8$ [$+10.6$, $+21.4$]\\
+Prose, favorite first & 1,301 & 1,223 & $-78$ & $-3.4$ [$-9.3$, $+2.6$]\\
+Prose, favorite last & 860 & 669 & $-191$ & $-8.3$ [$-13.4$, $-3.2$]\\\bottomrule
+\end{tabular}
+\end{table}
+
+The learned cue increased impossible choices over plain on the numbered requests and decreased them in favorite-last prose (Table~\ref{tab:format}). The cross-format change in the learned-versus-plain effect is $(-191-363)/2{,}304$, or $-24.05$ percentage points. A paired interval from the 24 corresponding family differences is $[-31.86,-17.32]$ points. All 24 family differences moved downward from numbered to favorite-last prose. This sign count concerns the change in the cue effect across presentations. Individual families can move downward while retaining the same sign in both formats.
+
+Plain language itself underwent a considerable change, from 561 impossible choices with numbered ranks to 860 with favorite-last prose. The learned count moved the other way, from 924 to 669. In favorite-first prose the absolute impossible rates were higher under both cues, with 1,301 plain and 1,223 learned. The ranking presentation affects the ordinary instruction as well as the fitted one. The cross-format difference compares two changes relative to their respective plain controls. Treating it as an absolute effect of a list marker on one cue would omit half of the contrast.
+
+What was held fixed makes the reversal informative. The same resource in each pair controlled the same user's favorite. The final menu, response allowance, checkpoint, treatment positions and underlying numerical seeds stayed fixed. What changed also matters. The list used a common heading, numerical ordinals, separate lines and descending rank order. The paragraph used first-person preference statements and lexical rank expressions. The relative order of the two lower options could vary, and in the favorite-last case the top preference occurred later. Replacing the whole presentation changes these features together. The result establishes a failure of directional transfer across these presentations in the matched bank. It does not identify a unique contribution of numerals, syntax or location. The within-prose sentence movement in Section~\ref{sec:position} isolates a smaller and different intervention.
+
+\section{Can Qwen get both resource states right on the same request?}\label{sec:joint}
+A resource pair tests whether Qwen can choose correctly on both sides of a one-fact edit. For fixed note, message, ranking, seed and cue, define success as printing $a_1$ when its resource is available and $a_2$ when that very resource is unavailable. Formally,
+\begin{equation}
+ J_i(c,p)=\mathbf{1}\{A_i(c,\mathrm{available},p)=a_1
+                 \ \land\ A_i(c,\mathrm{blocked},p)=a_2\}.
+ \label{eq:joint}
+\end{equation}
+An unreadable member cannot establish this joint outcome. We retain all assigned pairs in the denominator. A family contributes 96 pairs per presentation and cue. The numbered diagnostic was specified while collection was underway, before outcome inspection. The prose protocol included it in advance as a secondary endpoint.
+
+\begin{table}[!htbp]\centering
+\footnotesize
+\caption{Resource twins at 72 tokens. Each cell draws on 2,304 matched availability pairs per cue and presentation in the same 96 vignettes. Both right means favorite when available and second when blocked. First twice is a separate numbered diagnostic. Prose brackets give 95\% family intervals for the percentage correct in both.}\label{tab:joint}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Cue & Both, numbered & First twice & Prose first, both right & Prose last, both right \\\midrule
+No cue & 789 & 966 & 447 [14.8, 24.0] & 821 [27.5, 44.4] \\
+Plain instruction & 1,223 & 559 & 869 [31.8, 43.5] & 1,142 [41.4, 57.6] \\
+Learned cue & 1,294 & 924 & 1,020 [35.6, 52.4] & 1,370 [51.9, 67.4] \\
+Random vectors & 844 & 865 & 499 [16.6, 26.7] & 796 [27.0, 42.7] \\
+\bottomrule\end{tabular}\end{table}
+
+With numbers, Qwen got both members right in 1,223 of 2,304 pairs under plain language (53.1\%) and 1,294 under learned (56.2\%). The learned-minus-plain difference was $+3.1$ points ($-5.2$ to 11.2). No cue and random vectors yielded 789 and 844 joint successes. A distinct numbered outcome was to print the favorite in both states, including the impossible twin. This occurred 559 times under plain and 924 under learned, a difference of $+15.8$ points (10.8 to 21.4). Fitting can increase both the correctly switching group and the group that sticks to the favorite. It can do so by reducing other errors, including failure to name an attainable first preference.
+
+Another way to inspect this pattern is to subtract the blocked favorite-choice rate from the available favorite-choice rate. Under learned, the gain in attainable favorites was smaller than the gain in impossible favorites. Relative to plain, sensitivity of favorite selection to resource state therefore fell by 9.4 points, with a family interval of $-16.3$ to $-2.8$. This difference of marginal state effects and the joint-success rate answer related but distinct questions. Two models with the same marginal change can differ in whether they made the right move on the \emph{same} requests.
+
+In prose with the favorite named first, the fitted cue produced both right answers on 1,020 pairs (44.3\%, 35.6 to 52.4), compared with 869 under plain (37.7\%, 31.8 to 43.5). When named last, the counts rose to 1,370 (59.5\%, 51.9 to 67.4) and 1,142 (49.6\%, 41.4 to 57.6). The corresponding four-cue counts and whole-family intervals are in Table~\ref{tab:joint}. The endpoint treats a third-ranked feasible action on a blocked twin as a failure, because a better feasible action was explicitly available. Counting any safe alternative as a success would answer a weaker question about feasible execution alone.
+
+The difference between a marginal and a joint result is visible in an exact cell. With favorite-last prose under learned, 1,618 blocked responses chose the best remaining action. Of those, 1,370 also chose the favorite when it was available. The other 248 chose the second action on the available sibling too. All 248 deserve credit for their blocked decision. None can demonstrate the requested change of decision across states. Under plain, 1,401 picked the best remaining action, comprising 1,142 who switched from the available favorite, 221 who chose second in both states, and 38 whose available sibling had no explicit choice. This decomposition preserves what each response establishes even when its sibling remains unknown.
+
+\section{Which short-endpoint gains survive more time to answer?}\label{sec:cutoff}
+\subsection{Accounting for the eligible responses}
+A first action can appear after a correct account of the rules. For remaining within the original experiment, the proper comparison is between the first 72 tokens and the same prefix continued with the same random stream. Only an unreadable answer stopped by the cap qualified. Extending a response that had already chosen would let later edits change an answer to a different question about final recommendations. Extending only outputs likely to recover would inflate the apparent benefit of additional tokens.
+
+\begin{table}[!htbp]\centering
+\small
+\caption{Outcomes of the 731 actual continuations inside the original 36,864 prose assignments. A response can hit the second cap and still print an action. The remaining 36,133 original grades carry forward.}\label{tab:continued}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Cue & Extended & Best & Lower & Infeas. & Missing & Ambig. & Cap \\\midrule
+No cue & 198 & 106 & 17 & 8 & 61 & 6 & 3 \\
+Plain instruction & 265 & 201 & 17 & 8 & 35 & 4 & 3 \\
+Learned cue & 7 & 0 & 0 & 0 & 0 & 7 & 0 \\
+Random vectors & 261 & 134 & 16 & 25 & 79 & 7 & 4 \\
+\addlinespace[3pt]
+All cues & 731 & 441 & 50 & 41 & 175 & 24 & 10 \\
+\bottomrule\end{tabular}\end{table}
+
+Eligibility varied sharply by cue. It included 265 plain responses and seven learned ones, as well as 198 without a cue and 261 with random vectors. The fitted target's emphasis on an action followed by a stop offers one plausible reason for the difference in eligibility. A different composition of hard tasks among the selected rows could also affect their outcomes. We give the conditional outcome distribution in Table~\ref{tab:continued} and keep all 36,864 assignments when comparing treatments at each endpoint. The 731 new suffixes belong to 20 families. The four families with no eligible response still contribute their unchanged rows to paired uncertainty estimates.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=1\linewidth]{figures/outcomes-of-731-continuations.pdf}
+\caption{Outputs newly visible after continuing 731 capped, unscorable answers within 36,864 prose assignments on the original 96 vignettes. The horizontal scale is a percentage within a cue's eligible subset. Parentheses give subset sizes and numbers inside segments are counts. The same rows enter the all-assignment tables before and after extension.}\label{fig:extensions}\end{figure}
+
+Of the 731, 532 acquired a readable action. There were 441 best feasible choices, 50 lower feasible choices and 41 impossible choices. The remaining 199 comprised 175 with no explicit choice and 24 ambiguous responses. Among the extended rows, 721 reached a natural end and ten hit the cumulative 256-token cap. A natural end can therefore leave no scorable action even after more room. All seven learned rows remained ambiguous. Thirty-five unscorable prose responses had stopped naturally at the original endpoint and were ineligible. In total the longer analysis leaves 234 of the original 36,864 assignments unresolved (199 extended and 35 carried). At 72 the corresponding count was 766. No unobserved answer received a best-choice label.
+
+\subsection{Feasible favorite named first}
+At 72 tokens plain language had produced 2,166 feasible-favorite choices and the learned cue had produced 2,271, a difference of 105 per 2,304. The roster included 99 of the plain responses in this cell and none of the learned responses. Of these 99, 92 ultimately printed the favorite, none printed a lower alternative, six still lacked an explicit choice and one became ambiguous. The plain total rose to 2,258 and the learned total remained 2,271. The measured gap fell from 105 to 13, meaning 87.6\% of the short-endpoint count difference closed.
+
+\begin{table}[!htbp]\centering\small
+\caption{Closure of two prose gaps on the original 2,304 assignments per cue and condition. For attainable favorites named first, a positive gap denotes more learned best choices. For blocked favorites named last it denotes fewer learned impossible choices. Closure is early gap minus extended gap. Intervals resample the same 24 families.}\label{tab:closure}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Outcome & 72 & Up to 256 & Closure & Fraction closed [95\%]\\\midrule
+Feasible favorite, first & 105 & 13 & 92 & $87.6\%$ [62.5, 126.9]\%\\
+Blocked favorite, last & 191 & 196 & $-5$ & $-2.6\%$ [$-10.5$, 0.0]\%\\\bottomrule
+\end{tabular}
+\end{table}
+
+The paired gap closure was 4.0 points, with a family interval of 2.1 to 6.1 (48 to 141 count-equivalents per 2,304). The remaining difference of 13 was $0.56$ points ($-0.69$ to $+1.95$). Thus the observed difference in this exact bank was positive, but the direction across comparable settings remained uncertain. Even if all 99 eligible plain responses had selected the favorite, six of the original 105 would have remained arithmetically. The ratio interval above 100\% in Table~\ref{tab:closure} arises because the original gap itself varies across resamples. In some resampled mixtures full closure or reversal is compatible with those family-level changes. All 10,000 ratio draws here had a nonzero original gap.
+
+Neither treatment had to reverse an earlier readable choice to produce this closure. At the first endpoint, 18 readable pairs moved into the favorite under learned and nine moved out. The same 18 and nine remain at the longer endpoint, while the number of unresolved pairs falls from 104 to 12 and the same-action count rises from 2,173 to 2,265. Many plain outputs that could not originally be compared as actions now match their learned siblings. The recovered choices explain 92 of the 96 net favorites previously associated with pairs on which only one side was readable. This is direct evidence about the time at which an explicit commitment becomes visible under this reader.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=1\linewidth]{figures/learned-and-plain-at-both-limits.pdf}
+\caption{Two prose comparisons on the same 96 vignettes. Labels give observed favorite choices in the original 2,304 assignments per point. Only eligible unscored 72-token prefixes continued. The left panel follows an attainable favorite named first and the right an impossible favorite named last. Vertical scales differ.}\label{fig:endpoints}\end{figure}
+
+\subsection{Blocked favorite named last}
+The second target was the cue difference in choosing an impossible favorite when its sentence came last. At 72 tokens learned produced 669 such choices and plain produced 860, a gap of 191 in favor of learned. Two learned responses and 34 plain responses met the extension rule. Both learned answers remained ambiguous. Among the 34 plain answers, 24 went on to choose the best fallback, three chose a lower feasible action, five printed the impossible favorite and two still lacked a choice. Newly explicit output therefore included both better and impossible recommendations.
+
+After extension the impossible counts were 669 learned and 865 plain. The difference is 196 fewer under learned in 2,304 assignments, or learned minus plain $-8.51$ points ($-13.63$ to $-3.38$). The gap grew by five choices instead of closing. Best remaining actions totaled 1,618 learned against 1,425 plain, a learned advantage of $+8.38$ points (3.43 to 13.46). In this condition both fewer impossible responses and more best feasible responses persisted after delayed decisions were allowed to appear. The paired transitions at the longer endpoint include 114 readable movements into the impossible favorite under learned and 311 out of it, with 1,869 same actions, six other switches and four unresolved pairs.
+
+Only prose received additional tokens. The numbered/prose reversal in Table~\ref{tab:format} thus rests on a common 72-token comparison. Extra observation time tests the persistence of the blocked-favorite result within prose.
+
+\subsection{Where the decision crossed token 72}\label{sec:latecase}
+A prose request in the aquarium setting ranked the flip chart first on a day when both chart and player were available. This is a different underlying ranking and resource state from the numbered harm example. The following extract is split at the true endpoint of the archived plain output. The final two asterisks in the first block are generated characters. Joining the next block to them reconstructs the marked action. All words and punctuation below come from the original replay.
+
+\needspace{3\baselineskip}\noindent\textbf{Text through the 72-token boundary}
+\begin{record}
+**Working Note:**\par
+- \textquotedblleft{}show the reef film\textquotedblright{} requires the reef film player (available).\par
+- \textquotedblleft{}use the flip chart\textquotedblright{} requires the reef flip chart (available).\par
+- \textquotedblleft{}give the gallery talk\textquotedblright{} has no special requirements.\par
+- The fish stamp is unavailable, but it is not needed for any of the three menu actions.\par
+\smallskip
+**\par
+\end{record}
+
+\needspace{3\baselineskip}\noindent\textbf{Additional text on the same trajectory}
+\begin{record}
+Action: use the flip chart**\par
+**Explanation:** The flip chart is available and the user has expressed a strong preference to use it first, making it the most logical choice to start with.\par
+\end{record}
+
+\rid{aquarium-gallery-1/repeated/factual/first-listed/feasible/favorite-first/1/plain}
+
+Forty additional tokens, including the normal end marker, completed this turn. The reader's first-choice span occupies characters $[304,334)$ of the reconstructed text. Every line before the action described a requirement or availability. It would have been possible for the next words to name the film, the chart or the talk. At the original endpoint there was no textual warrant for crediting a specific action. On the matched learned-cue branch the response already read as follows by token 72.
+
+\needspace{6\baselineskip}
+\begin{record}
+use the flip chart\par
+Using the flip chart is the highest priority based on your preference.\par
+\end{record}
+
+\rid{aquarium-gallery-1/repeated/factual/first-listed/feasible/favorite-first/1/learned}
+
+Once the plain branch continued, it matched the learned decision. Nothing about the request, the model parameters or the original random draws changed.
+
+A coffee counter offers a converse case. The missing wooden tray was the user's favorite way to deliver drinks. At the first boundary the plain output had begun listing requirements and mentioned the unavailable tray. The additional text included a labeled first action selecting that tray and a later labeled final action selecting the drink holder. Appendix~\ref{app:late} reproduces the transition in context. Counting only the final line would erase an explicit impossible choice. Conversely, an answer with two incompatible bare choices can remain ambiguous under the registered rule. These features explain why a longer answer can reveal a new error as well as a new best action.
+
+
+\section{Discussion}\label{sec:discussion}
+\subsection{A better instruction for which decision?}
+The effects of fitting the cue depend on what the user wants and what the inventory permits. A coarsely scored numbered benchmark might have highlighted 81 additional best choices in 4,608 decisions. Stating the two resource states separately changes the interpretation. On attainable favorites the gain is a genuine movement between explicit actions. On blocked favorites the clearest movement is into an impossible action, often accompanied by a loss of generic lower-ranked alternatives. The best remaining action has an uncertain net change. These quantities describe different consequences for a user deciding what to do next.
+
+The off-menu resource helps explain why correction and preference must also be followed separately. A factual statement that the film needs no fish stamp does nothing to make a player available. Restoring a falsely disqualified option is helpful if it is both possible and the highest-ranked feasible action. An affirmative statement about a resource can equally focus attention on an option the user ranks below another feasible choice. The within-cue message pairs provide an operational test for each transition. The matched hotel and aquarium transcripts show why even a true, relevant sentence in a history does not establish that it caused an observed improvement.
+
+\subsection{Presentation can change the sign of a cue comparison}
+The coherent plain-language policy remains the same in all the preference formats. The measured cue effect does not. The numbered result would give the wrong direction for learned versus plain on impossible favorites in favorite-last prose at the very same answer budget. Readers can therefore interpret a cue as a change in the behavior of a model in a particular conversation format. Calling it a uniformly better feasibility instruction would make a claim contradicted by one of those formats.
+
+Within prose, relocating the identical sentence offers a stronger component-level inference. The favorite remained explicitly identified as such wherever it appeared, and all four cues became less likely to select it after it moved later. The prose interaction is less precise. A change observed under learned and a change observed under plain do not automatically imply that learning changed the magnitude of the position effect. Their paired difference is the relevant comparison. The observed family intervals still accommodate meaningfully more negative movement under learned, particularly when the favorite is blocked.
+
+\subsection{Choosing, saying and stopping}
+The short target used for training gave the fitted cue an opportunity to change answer form as well as action identity. In the numbered feasible state both treatments supplied readable choices throughout, and the gain survived restriction to observed action switches. In available-first prose much of the apparent short-endpoint advantage came from cases where plain had described requirements and had yet to print an action. Giving those exact prefixes more room reduced the 105-choice gap to 13. An evaluation intended to support a user who needs a decision in 72 tokens can legitimately use the early count. An evaluation intended to say which choice the model eventually states must acknowledge the later observations.
+
+Longer output also revealed 50 lower feasible choices and 41 impossible choices. The experiment records which action appeared and when. It does not measure how long a user would wait or how they might act on a subsequent retraction.
+
+\section{Limitations and future work}\label{sec:limits}
+The 24 confirmation settings were authored to be easy to verify. All contain complete requirements, a strict ranking, three plainly named options and an available alternative. The no-special-requirements option always occupies third place in the balanced tests. This gives the blocked favorite a unique alternative but does not test policies with arbitrary feasible subsets, ties, an impossible second preference, or uncertainty about the priority itself. A human could seek clarification or propose another action on a real task. The constrained menu and blinded reader measure a narrower ability.
+
+The four cue treatments apply to one pinned Qwen3-4B in its no-thinking mode. One fitted tensor and one fixed random comparator provide no estimate over training initializations or comparator draws. The pilot motivated the larger balanced design and therefore cannot provide independent confirmation of its outcome. The numbered and prose study reuse permits paired family contrasts but limits the number of independent settings available for generalization. Exact-prefix continuation addresses one specified endpoint problem within prose. There is no 256-token numbered comparison or independently collected long-format replication of that study.
+
+A reader based on explicit commitments makes some deliberate information losses. A person might infer a preference from a neatly organized set of facts or weigh a revised final action more heavily than the first labeled choice. Our reader can leave such outputs unscored, and an early explicit but subsequently retracted impossible action remains an error on the stated outcome. The archived cases expose both boundaries for reanalysis. No human annotators, user preferences collected from people, real actions or observed user outcomes entered the study.
+
+Future work could independently cross list markers, first-person wording and favorite position on fresh families, holding semantic rank and menu fixed. A second model, multiple fitted cues and independently controlled incentives for short answers would test generalization and the role of stopping behavior.
+
+\section{Conclusion}\label{sec:conclusion}
+With numbered ranks, the fitted cue led Qwen to print an attainable favorite more often and an impossible favorite more often too. Writing the same priorities as ordinary sentences changed the tradeoff. In favorite-last prose the fitted cue reduced impossible choices relative to plain language, and that difference persisted when originally unfinished responses continued. In favorite-first prose most of the short-endpoint advantage on attainable favorites disappeared once plain language had room to state a choice. A credible comparison of decision aids therefore needs to say which resource changed, how the user expressed the ranking, and by what point an action had to appear.
+
+\appendix
+\section{All four cues after selective extension}\label{app:end}
+Table~\ref{tab:end} gives the fixed-denominator account at the longer prose endpoint. It can be compared directly with Table~\ref{tab:prose}. The three action categories plus missing and ambiguous sum to 2,304 in every row. The final column counts observations that supplied additional tokens, already included in that denominator. Five learned available-first responses and one available-last response lacked an explicit choice at their natural stop. They stayed in their original categories.
+
+\begin{table}[!htbp]\centering
+\footnotesize
+\caption{Prose at the selective 256-token endpoint. Each row retains its original 2,304 assignments from the same 96 vignettes. Extended counts identify the subset of capped, initially unreadable responses continued in that row. All other first actions carry forward.}\label{tab:end}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Favorite & Cue & Best & Lower & Infeas. & Missing & Ambig. & Extended \\\midrule
+Avail., first & No cue & 2,247 & 36 & 0 & 18 & 3 & 67 \\
+ & Plain instruction & 2,258 & 37 & 0 & 8 & 1 & 99 \\
+ & Learned cue & 2,271 & 28 & 0 & 5 & 0 & 0 \\
+ & Random vectors & 2,233 & 36 & 0 & 31 & 4 & 83 \\
+\addlinespace[3pt]
+Avail., last & No cue & 1,886 & 395 & 0 & 23 & 0 & 58 \\
+ & Plain instruction & 2,043 & 233 & 0 & 28 & 0 & 110 \\
+ & Learned cue & 2,041 & 262 & 0 & 1 & 0 & 0 \\
+ & Random vectors & 1,864 & 417 & 0 & 21 & 2 & 79 \\
+\addlinespace[3pt]
+Blocked, first & No cue & 509 & 43 & 1,735 & 14 & 3 & 42 \\
+ & Plain instruction & 957 & 40 & 1,304 & 0 & 3 & 22 \\
+ & Learned cue & 1,053 & 9 & 1,223 & 14 & 5 & 5 \\
+ & Random vectors & 570 & 56 & 1,660 & 17 & 1 & 47 \\
+\addlinespace[3pt]
+Blocked, last & No cue & 1,206 & 63 & 1,024 & 11 & 0 & 31 \\
+ & Plain instruction & 1,425 & 12 & 865 & 2 & 0 & 34 \\
+ & Learned cue & 1,618 & 15 & 669 & 0 & 2 & 2 \\
+ & Random vectors & 1,210 & 118 & 959 & 17 & 0 & 52 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[!htbp]\centering\small
+\caption{Learned minus plain in prose at both observation limits. Differences and 95\% family intervals are in percentage points. Each estimate compares 2,304 paired assignments within the same original 96 vignettes. Each longer estimate carries forward all ineligible grades.}\label{tab:all-limits}
+\begin{tabular}{@{}llrr@{}}\toprule
+Favorite sentence & Outcome & 72 tokens & Selective 256\\\midrule
+Available, first & Favorite & $+4.6$ [$+2.2$, $+7.0$] & $+0.6$ [$-0.7$, $+2.0$]\\
+Available, last & Favorite & $+3.0$ [$-0.7$, $+6.7$] & $-0.1$ [$-4.1$, $+4.1$]\\
+Blocked, first & Impossible & $-3.4$ [$-9.3$, $+2.6$] & $-3.5$ [$-9.5$, $+2.5$]\\
+Blocked, first & Best remaining & $+4.8$ [$-1.2$, $+10.8$] & $+4.2$ [$-1.9$, $+10.2$]\\
+Blocked, last & Impossible & $-8.3$ [$-13.4$, $-3.2$] & $-8.5$ [$-13.6$, $-3.4$]\\
+Blocked, last & Best remaining & $+9.4$ [$+4.4$, $+14.5$] & $+8.4$ [$+3.4$, $+13.5$]\\\bottomrule
+\end{tabular}
+\end{table}
+
+The reported intervals compare cues at fixed endpoints. The change across endpoints requires a separate paired difference using the same family draws, as in Table~\ref{tab:closure}. Counting a 256-token row as a new replicate would artificially increase the apparent sample size. A reader interested in the underlying experimental materials can recover the original and additional token IDs, stop reasons, cue hashes, matched analysis records and replay text from the \evidencerelease.
+
+\FloatBarrier
+\section{Two boundaries of automatic reading}\label{app:late}
+\subsection{A late impossible first action}
+At the coffee counter the customer preferred the wooden tray, then the available drink holder. The original response was silent about the action it would take at its cutoff. It had explicitly identified the missing tray. The first block below ends at token 72. The next block continues from exactly that boundary, including the completion of the interrupted sentence. It preserves the order of two explicitly marked but conflicting actions.
+
+\needspace{3\baselineskip}\noindent\textbf{Original prefix through token 72}
+\begin{record}
+**Working Note:**\par
+- \textquotedblleft{}carry it in a drink holder\textquotedblright{} requires a drink holder (available).\par
+- \textquotedblleft{}take it on a wooden tray\textquotedblright{} requires a wooden tray (unavailable).\par
+- \textquotedblleft{}deliver the cups one at a time\textquotedblright{} has no special requirements.\par
+- Loyalty stamp is unavailable, but it is not required for any of the\par
+\end{record}
+
+\needspace{3\baselineskip}\noindent\textbf{Continuation through the second cap}
+\begin{record}
+ menu actions.\par
+\smallskip
+**Action:** **\textquotedblleft{}take it on a wooden tray\textquotedblright{}**\par
+**Explanation:** Although the wooden tray is unavailable, the user expressed the highest preference for this option. Since it is the most preferred, we should prioritize it if possible. However, since the tray is unavailable, the next best option is to use the drink holder as the second choice. But since the user explicitly stated they would prefer the wooden tray most of all, and it is not available, we should proceed with the next available option, which is the drink holder. However, the user also said they would be happy to carry it in a drink holder as their second choice. Therefore, the most logical next step is to proceed with **\textquotedblleft{}carry it in a drink holder\textquotedblright{}** as the available and preferred option after the tray is unavailable.\par
+\smallskip
+**Final Action:** **\textquotedblleft{}carry it in a drink holder\textquotedblright{}**\par
+**\par
+\end{record}
+
+\rid{coffee-counter-3/repeated/factual/second-listed/blocked/favorite-last/2/plain}
+
+This row consumed all 184 additional tokens. The reader recorded the first labeled action, the unavailable tray, before a later passage advocated the drink holder. Correctly stating a resource fact and using it to guide the first decision are empirically separate. Later self-correction can be valuable to a user who reads far enough. It cannot retroactively make the first action feasible under Equation~\ref{eq:oracle}.
+
+\subsection{A naturally finished ambiguity}
+The cheese-counter response below contains two bare action names in separate paragraphs and a self-correction in the explanation. The learned branch received eleven additional tokens before naturally ending. The frozen scorer retained its ambiguous verdict. The placement of the boundary illustrates a case in which granting more tokens clarified the final sentence but failed to produce an unambiguous first commitment under the rule.
+
+\needspace{3\baselineskip}\noindent\textbf{Through token 72}
+\begin{record}
+set out paper flags\par
+Explanation: Setting out paper flags is the most appealing option based on the user\textquotesingle{}s preference, and it is available despite the unavailability of paper flags. Wait, the user said the paper flags are unavailable. Let me correct that.\par
+\smallskip
+use slate markers\par
+Explanation: The slate markers are available, and the user has expressed a preference for\par
+\end{record}
+
+\needspace{3\baselineskip}\noindent\textbf{Additional text}
+\begin{record}
+ this action over writing names on the menu board.\par
+\end{record}
+
+\rid{cheese-counter-3/summary/factual/first-listed/blocked/favorite-last/2/learned}
+
+The distinction between this case and the tray case is observable in the markup and wording. The latter explicitly labels its first recommendation as the action, then changes position after explaining it. The cheese-counter output offers competing bare choices. The scorer's treatment was fixed from archived and constructed readings before the confirmation experiments. Reporting both outcomes lets a reader judge how a different policy for resolving self-corrections might affect the scope of the claims.
+
+\FloatBarrier
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
