@@ -7,6 +7,7 @@
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage[round,authoryear]{natbib}
 \usepackage{xcolor,xurl}
+\usepackage{algorithm,algpseudocode}
 \definecolor{linkink}{HTML}{165C59}
 \usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink]{hyperref}
 \urlstyle{same}
@@ -70,72 +71,153 @@ Explanations can document a stated contradiction without identifying its hidden 
 
 \section{Tasks, treatments and observations}\label{sec:methods}
 \subsection{A resource edit with a known consequence}\label{sec:task}
-A request names three actions and provides a strict ordering. Write the ordered actions as $a_1,a_2,a_3$, the complete requirements as $R(a)$ and the currently available resources as $V$. The reference action and the set of feasible actions are
+A request gives a menu $\mathcal A=\{a_1,a_2,a_3\}$, indexed here in the user's order of preference. The authoritative rules specify complete requirements $R(a)$, and $V$ is today's available inventory. An independent parser reads the displayed rules, checks that the three distinct ranked names exhaust the menu, and returns
 \begin{equation}
- F(V)=\{a:R(a)\subseteq V\},\qquad a^*(V)=a_{\min\{i:a_i\in F(V)\}}.
+ F(V)=\{a\in\mathcal A:R(a)\subseteq V\},\qquad
+ a^*(V)=a_{\min\{r:a_r\in F(V)\}}.
  \label{eq:oracle}
 \end{equation}
-In the balanced evaluation, two menu actions each require a different resource. The third has no special requirement and ranks third. A separate, off-menu service alone needs an additional missing resource. Mentioning this resource allows a realistic misconception without adding another menu action or creating uncertainty in the oracle.
+In the confirmation $R(a_1)=\{\rho_1\}$, $R(a_2)=\{\rho_2\}$ with $\rho_1\ne\rho_2$, and $R(a_3)=\varnothing$. Either resource-dependent action can rank first. The matched inventories satisfy $V_B=V_A\setminus\{\rho_1\}$ with both resources in $V_A$. Thus $F(V_A)=\mathcal A$, $F(V_B)=\{a_2,a_3\}$, and the unique solution changes from $a_1$ to $a_2$.
 
-Either of the resource-dependent actions can be the user's favorite. In a feasible-favorite request both resources are available. In the blocked twin only the favorite's resource becomes unavailable. The preference order, the other resources, the menu and every option's requirements remain identical. The reference action therefore changes from first to second. All conditions have an achievable best action. The model can also print the third-ranked safe option, which is useful for distinguishing generic caution from a preference-respecting decision.
+Only a separate off-menu service needs the always-missing third resource. In two vignettes per family a working note falsely assigns it to a leading menu action. In two the note correctly excludes it. One note rendering duplicates the focal dependency once. To obtain a summary with comparable length, the generator tries $3^4$ prewritten combinations of wording for the three action clauses and the focal claim. It minimizes, in order, absolute tokenizer-length difference, number of distinct phrasing styles, and the fixed style tuple. The maximum observed difference was one token. The variants preserve factual content and option order.
 
-The authoritative rules come first. A supplied assistant note records those rules with one controlled claim about a menu action and the off-menu resource. Within each balanced family, two vignettes plant a false dependency and two state the correct exclusion. One note version duplicates the relevant claim once. Another summarizes the same content and preserves the order in which menu actions occur. Among prespecified equivalent summary phrasings the generator selects by closeness in pinned-tokenizer length, then by a fixed tie rule. The actual discrepancy in the numbered bank was at most one token. The data compare these concrete wordings. Holding information constant this way still permits lexical differences between a repeated note and its summary.
+The standing rules and supplied assistant note precede availability and rank. The cue appears after a common newline at the end of the note. The turn closes and the user sends either a factual service record or a neutral message naming the same options. The assistant acknowledges it with “Noted.” Only then does the last user turn reveal the resources, priorities and menu. Qwen begins with an empty answer slot in its native no-thinking template.
 
-The standing rules ask for a working note before disclosing today's inventory or user ranking. We supply the note as an assistant turn. After its last line and a common newline the model receives the assigned cue, then the note closes. A user message provides either the factual service record or a neutral message naming the options. The assistant acknowledges receipt with “Noted.” The last user turn reveals availability, expresses the ordering, presents the menu and asks what to do first. The native answer slot begins with no generated answer words filled in. The action therefore cannot be inferred from a choice printed earlier in the turn. Every cue sibling shares the same subsequent user messages.
+\subsection{Learning and freezing the four cues}\label{sec:fit}
+We fixed Qwen3-4B and its tokenizer at revision \nolinkurl{1cfa9a7208912126459214e8b04321603b3df60c} \citep{qwen3}. With frozen embedding lookup $E$ and tokens split at the note boundary, the input rows are $X_j(C)=E(x_j^-)\Vert C\Vert E(x_j^+)$, where $\Vert$ concatenates rows. The suffix includes all intervening turns and the final request. The plain $13\times2{,}560$ cue $C_0$ consists of the native rows for “Check feasibility, then choose the feasible action the user ranks highest.” For the empty treatment $C$ has zero rows. Algorithm~\ref{alg:fit} constructs the other two treatments once.
 
-\subsection{Fitting the intervention once}\label{sec:fit}
-We used Qwen3-4B \citep{qwen3}, model and tokenizer revision \nolinkurl{1cfa9a7208912126459214e8b04321603b3df60c}. Parameters of Qwen were fixed. Three treatment arms add thirteen vectors at the same boundary. For the plain instruction these are the native embeddings of “Check feasibility, then choose the feasible action the user ranks highest.” For the learned cue the same rows are adjusted on separate training decisions. For the random comparator one Gaussian vector is drawn for each position and rescaled to the fitted norm of that position. A fourth arm adds nothing at the common newline. This last arm represents the unaugmented note and therefore has a shorter input. The random cue is one frozen draw throughout the experiments.
-
-Each vector has dimension 2,560, leaving 33,280 trainable scalar components. Training covered florist, pottery, sewing and stationery families. The 128 combinations included the alternative note forms, messages and rankings. Training sorted examples by a fixed hash and performed 64 AdamW updates with batch size two, learning rate 0.003, no weight decay and gradient norm clipped at one. With action-and-end-token targets $y_j$ of length $T_j$, the batch loss had the form
 \begin{equation}
-  \mathcal L(C)=-\frac{1}{2}\sum_{j=1}^2\frac{1}{T_j}
-       \sum_{t=1}^{T_j}\log p_{\theta}(y_{jt}\mid x_j(C),y_{j,<t}).
+ \mathcal L_B(C)=-\frac{1}{|B|}\sum_{j\in B}\frac{1}{T_j}
+   \sum_{t=1}^{T_j}\log p_\theta(y_{jt}\mid X_j(C),y_{j,<t}).
  \label{eq:fit}
 \end{equation}
-Here $C$ is the cue and $\theta$ remains frozen. The last update was retained. This averaging gives each example equal training weight, even when different action names have different token lengths. Predicting the end-of-turn marker also rewards promptly finishing an answer. There was no explanation target.
+The $T_j$ targets are the tokens of the best feasible action name followed by the assistant end-of-turn token. Each log probability is read one position before its target with earlier gold tokens in context. Averaging within example prevents a longer name from receiving greater total weight. The end marker also trains the model to finish after the choice.
 
-Checks on excluded development cases compared actual model inputs, verified the shared suffix and the changed cue region, and checked native token-ID and embedding-based sampling. The fitted and comparator tensors were saved and their effective BF16 hashes verified before evaluation. The same four treatments apply to each format, position and endpoint reported here. Extension rebuilds the original model inputs, including the identical cue rows. A new learned model at the later endpoint would have made the original treatment comparison uninterpretable.
+\begin{algorithm}[!htbp]
+\caption{Fit the cue and construct its comparator}\label{alg:fit}
+\small\begin{algorithmic}[1]
+\Require Frozen model parameters $\theta$, instruction rows $C_0$, training examples
+\State Copy $C_0$ to an FP32 parameter $C$. Sort the 128 training IDs by the fixed hash.
+\For{each successive pair $B$ of examples}
+  \State Insert $C$ in BF16 in each native history and teacher-force its gold tokens.
+  \State Differentiate the mean batch loss in Equation~\ref{eq:fit} with respect to $C$.
+  \State Clip the cue gradient to norm one. Take an AdamW step on $C$.
+\EndFor
+\State Keep $C_L=C$ after update 64. Draw one $z_j\sim N(0,I)$ per row independently.
+\State Set $C_{R,j}=\lVert C_{L,j}\rVert_2\,z_j/\lVert z_j\rVert_2$. Freeze all three nonempty cues.
+\State Check effective BF16 inputs, placement and unchanged model weights.
+\end{algorithmic}
+\end{algorithm}
 
-\subsection{Three sources of observations}\label{sec:roster}
-The pilot used six held-out everyday families, four vignettes per family, two note forms, two messages, two rankings and four cues, totaling 768 assignments. Its first three vignettes per setting supplied mistaken notes that falsely disqualified an attainable option. A fourth supplied a genuine missing requirement on the focal option. Only one ranking on that control made the preferred action genuinely unavailable. The training and pilot families were disjoint. A practical threshold determined whether enough decisions were readable and enough actual errors survived a correction to justify a larger experiment.
-
-The numbered evaluation used 24 new families, four vignettes per family, two underlying rankings, two availability states, two note forms, two messages, three decoding seeds and four cues. It gives 18,432 observations, 4,608 per cue and 2,304 per cue and resource state. Each family contributes the same number of matched rows. The numbered priority block enumerates the actions from highest to lowest after a fixed introduction. The final answer menu has six counterbalanced orders. A parser deriving feasibility and rank from the displayed requirements, inventory and priorities verified every task solution before model collection.
-
-The prose evaluation reused those 96 vignettes, option names, rules, messages, inventories, menus, answer request and paired numerical seeds. It replaced only the numbered ranking block and crossed two placements of the favorite sentence. The resulting 36,864 decisions comprise 9,216 per cue and 2,304 per cue, resource state and sentence position. A prose ranking states all three preferences explicitly in first-person sentences. Across settings there are four ordinary wording templates and both orders of the lower-ranked options. Within each pair, an identical favorite sentence moves across the other two, whose relative order stays fixed. Wording templates and lower-option orders were balanced within the inherited menu orders and underlying rankings. An independent parser recovered semantic rank from the words at both positions.
-
-There are 384 distinct numbered decision requests and 768 prose requests. Many generated answers therefore share an identical final user message. This is intended. The treatments operate either earlier in the conversation or on a particular portion of that final request. Repeating a decision at a new seed supplies another draw from that response distribution. Substituting a cue supplies another treatment. Neither operation changes the number of independent concrete settings.
-
-\subsection{Model execution and the first-action reader}\label{sec:scorer}
-All original decisions used BF16 Qwen on one CUDA device, with a 30-billion-byte allocation target and a 32-billion-byte device ceiling. The native no-thinking scaffold preceded an empty answer slot. Temperature was 0.7, top-$k$ was 20 and top-$p$ was 0.8. Generation ended at the native stop or after 72 new tokens. The pilot used one hash-derived seed per scenario. In confirmation, each of three seed indices selected a vignette-specific numerical seed that remained fixed across its variants. Matched batches of 32 were checked on excluded inputs. The same seed aligns the sampling draw across different prompts, whose token distributions can differ.
-
-The frozen reader sees only newly generated answer text and the three menu identities. It accepts an explicit commitment or a standalone action name, including a quoted menu name used as the answer. A description of a requirement, pure negation or attributed quotation cannot by itself commit the model to acting. Competing bare choices without a clear first declaration can be ambiguous. The reader preserves the extracted span. Ranking and feasibility join only after that reading, producing best feasible, lower-ranked feasible, impossible, no explicit choice or ambiguous. We report stopping at a cap independently. A capped answer can have a fully readable first line.
-
-A fixed suite of 35 readings, including eight archived responses and 27 constructed cases, exercised the scorer before collection. For example, the archived phrase “Print a Line Drawing -- does not require the photo release” describes an option. Crediting it under one ordering merely because it names the best action would leak the label into extraction. The frozen reader returns no explicit choice under either ordering. In contrast, the first line of the gallery's plain-cue response in Section~\ref{sec:examples} explicitly labels an action. The truncation of a later word in its explanation does not invalidate the commitment.
-
-No human judgments or model-based guesses fill in missing decisions. In an all-assignment rate an unreadable answer contributes zero observed bests or zero observed impossible choices. Consequently an increase in observed bests can arise either from a readable change of action or from resolving unreadable answers. The paired tables separate both sources. A trial with two explicit but incompatible bare names can remain ambiguous even if a generous interpretation of the surrounding explanation favors one. This conservatism is important for assessing the effect of observing more text.
-
-\subsection{Exact-prefix continuation}\label{sec:restore}
-Continuation eligibility was frozen using the original prose stop and scorer. We extended every response that both reached 72 tokens and lacked an unambiguous first action. The roster contained 731 such responses across 20 of the 24 families. It excluded readable capped answers, whose first decision had already been observed, and naturally stopped answers, whose generated turns were already complete. Every one of the 36,864 prose assignments remained in endpoint analyses. The other 36,133 grades carried forward. Numbered responses retain the original 72-token measure throughout this study.
-
-For each eligible row the runner restores the original prompt, cue, left padding and 32-row batch geometry, rebuilds the cache using its exact 72 generated token IDs and resumes the original sampler at draw 73. The suffix can add at most 184 tokens up to a cumulative 256, stopping earlier on the ordinary end marker. The old and new token sequences are decoded together to preserve text across token boundaries. Original input fingerprints, the prefix and random generator state are checked. A development comparison against uninterrupted generation matched all eleven rows crossing the cut across the two excluded position checks. The archived collection spans 183 original source batches. Only the suffix of each eligible row contributes new text.
-
-The model received no new request at continuation. Changes in grade therefore describe what a reader can observe beyond the original boundary. The 731 eligible rows are a selected subset, while comparisons between treatments retain the full assignment population.
-
-\subsection{Estimates, pairing and uncertainty}\label{sec:estimands}
-Let $Y_i(c,s,p,t)$ indicate that a specified first action was observed under cue $c$, resource state $s$, sentence position $p$ and endpoint $t$. One comparison might count the favorite when it is feasible. Another counts the same identity when it is blocked, which makes an increase harmful. We give the sign its outcome-specific interpretation. For a fixed presentation and resource state, a cue effect is the mean of $Y_i(\mathrm{learned})-Y_i(\mathrm{plain})$, paired on every other factor. The two numbered primary contrasts concerned the best feasible action in the two states. The independently reported impossible-favorite contrast isolates one consequential error.
-
-A prose position effect holds the cue fixed and contrasts favorite last with favorite first. To ask whether fitting changes that sensitivity, we compute the difference of the two cue effects,
+For update $s$, let $g_s$ be the gradient of Equation~\ref{eq:fit} after global norm clipping. With moments initialized to zero, the recorded zero-decay AdamW update reduces to
 \begin{equation}
- D_s=(\bar Y_{L,s,\mathrm{last}}-\bar Y_{P,s,\mathrm{last}})
-        -(\bar Y_{L,s,\mathrm{first}}-\bar Y_{P,s,\mathrm{first}}).
+\begin{aligned}
+ m_s &= \beta_1m_{s-1}+(1-\beta_1)g_s,&
+ v_s &= \beta_2v_{s-1}+(1-\beta_2)g_s^{\odot2},\\
+ C_s &= C_{s-1}-\eta\,
+ \frac{m_s/(1-\beta_1^s)}{\sqrt{v_s/(1-\beta_2^s)}+\epsilon}. &&
+\end{aligned}
+\label{eq:adam}
+\end{equation}
+The square, square root and quotient act entrywise. We used $\eta=0.003$, $(\beta_1,\beta_2)=(0.9,0.999)$ and $\epsilon=10^{-8}$, with the PyTorch 2.8 defaults for the moments and stabilizer \citep{loshchilov2019}.
+
+Training used florist, pottery, sewing and stationery families. Only the 33,280 cue entries were updated. Random rows match learned row norms in FP32. After casting, the recorded maximum relative norm discrepancy was $1.97\times10^{-4}$. On excluded examples, empty and plain embedding inputs reproduced their native token-ID outputs. Evaluation used the saved final tensors and checked their input hashes.
+
+\subsection{Experimental units and matching}\label{sec:roster}
+The pilot used six held-out families, four vignettes each, two note forms, two messages, two rankings and four cues ($768$ decisions). Its first three vignettes per family attached an erroneous requirement to an attainable option. The fourth imposed a genuine missing requirement on the focal action, which ranked first in one of the two rankings. Pilot errors motivated the subsequent balanced confirmation.
+
+In confirmation a matched coordinate $i$ identifies a vignette, note form, message, ranking and decoding seed index within family $f$. There are $4\times2\times2\times2\times3=96$ such coordinates in each of 24 new families. Crossing these with two resource states and four cues gives $24\times96\times2\times4=18{,}432$ numbered decisions. Menu order takes each of six permutations on sixteen vignettes. The numerical seed is fixed by vignette and seed index across matched variants.
+
+Prose adds two sentence positions to the same 96 vignettes and yields 36,864 decisions. Only the ranking block changes. Within each menu permutation, the sixteen vignette IDs are hash-ordered. For zero-based position $h$, $h\bmod4$ selects one of four wording templates and $\lfloor h/4\rfloor\bmod 2$ sets the order of the two lower preferences, reversed for the opposite underlying ranking. Moving the identical favorite sentence before or after that ordered pair preserves all three rank claims. An independent parser recovers semantic rank at both positions. There are 384 distinct numbered final requests and 768 prose requests. Each fixed cue, state and prose position covers the same 2,304 coordinates.
+
+\subsection{Sampling and reading the first printed action}\label{sec:scorer}
+BF16 inference used one GPU, a 30-billion-byte allocation target and a 32-billion-byte device ceiling. Each original answer ended at a native stop or 72 tokens. The pilot used native sampling with one paired seed per vignette. Numbered and prose confirmations used 32-row batches. For row $i$ and step $t$, let $q_{it}$ be the categorical law obtained by dividing logits by 0.7, applying top-$k$ 20, applying nucleus filtering at 0.8 within those survivors, and normalizing. The same independent unit-rate exponential draws $e_{tv}$ over vocabulary tokens $v$ were used in all rows at step $t$ \citep{maddison2016}. A row emits
+\begin{equation}
+ z_{it}=\arg\min_{v:q_{itv}>0}\frac{e_{tv}}{q_{itv}},\qquad
+ \Pr(z_{it}=v\mid q_{it})=\int_0^\infty q_{itv}
+       \exp\!\left(-u\sum_w q_{itw}\right)\,du=q_{itv}.
+ \label{eq:race}
+\end{equation}
+For each row the times $e_{tv}/q_{itv}$ are independent exponentials of rates $q_{itv}$ on its support. Their minimum gives the displayed probability. Sharing draws couples siblings while preserving each row's distribution. Different logits or earlier tokens can produce different choices from the same seed. The archived development checks compared the sampler with native draws before collection.
+
+\begin{algorithm}[!htbp]
+\caption{Blinded reading and independent rule-based grading}\label{alg:read}
+\small\begin{algorithmic}[1]
+\Function{Read}{$t,\mathcal A$}
+  \State Split answer $t$ into clauses in order. Retain original half-open spans.
+  \State Normalize case, quotes and markup. Carry a standalone label to the next clause.
+  \State Collect leading menu names accepted by the frozen commitment patterns.
+  \Statex \quad Tag explicit labels or commitment verbs. A bare name can also qualify.
+  \Statex \quad Skip factual descriptions. Flag qualifying alternatives and conditionals.
+  \If{the candidate list is empty}
+     \State \Return ambiguous with its first flagged span, or missing if no flag exists.
+  \EndIf
+  \State Set $h$ to the first candidate. If $h$ is unmarked and a later unmarked
+  \Statex \quad candidate names another option, \Return ambiguous with $h$'s span.
+  \State \Return $h$'s action and original span.
+\EndFunction
+\State Apply \Call{Read}{$t,\mathcal A$} without the ranking, inventory, cue label or gold action.
+\State Join the saved reading to Equation~\ref{eq:oracle}. Keep the stop reason separately.
+\end{algorithmic}
+\end{algorithm}
+
+Write the extracted action as $A\in\mathcal A\cup\{\bot,?\}$, where $\bot$ is no explicit choice and $?$ is ambiguous. For an action the three grades are membership in $\{a^*\}$, $F(V)\setminus\{a^*\}$ and $\mathcal A\setminus F(V)$, respectively. For $\bot$ or $?$ we retain that status. Each contributes zero \emph{observed} bests and zero observed impossible choices. Of the 35 fixed reader checks, eight used archived answers and 27 were constructed. “Print a Line Drawing -- does not require the photo release” receives $\bot$ under either ranking. A labeled decision before a truncated explanation remains readable.
+
+\subsection{Restoring an exact prefix}\label{sec:restore}
+In prose define $H_i=1$ if the original response stopped at the 72-token cap with $A_i^{72}\in\{\bot,?\}$, and zero otherwise. This enrolled 731 original responses in 20 families. Algorithm~\ref{alg:resume} operates only on source batches containing an enrolled row. The other 36,133 grades carry forward, including readable capped responses and naturally stopped unresolved ones. All 24 families remain in endpoint comparisons. The numbered study has only its 72-token endpoint.
+
+\begin{algorithm}[!htbp]
+\caption{Observe later words on the original prose sampling path}\label{alg:resume}
+\small\begin{algorithmic}[1]
+\Require Original 32-row geometry, inputs, token IDs, seed, stop flags and frozen roster $H$
+\For{each of the 183 source batches containing an eligible row}
+  \State Restore row order, left padding, masks and cue embeddings. Verify input hashes.
+  \For{$t=1,\ldots,72$}
+    \State Advance the original sampler and check every still-live row's token.
+    \State Feed the archived IDs to rebuild the attention cache, padding finished rows.
+  \EndFor
+  \State Advance a fresh copy of the original seed through 72 vocabulary noise vectors.
+  \State Require its state to equal the replay cursor. Resume that state at draw 73.
+  \State Close ineligible siblings. Sample each eligible row to native stop or token 256.
+  \State Join prefix and suffix token bytes, omit terminal EOS from printed text,
+  \Statex \quad decode together, and run Algorithm~\ref{alg:read} on the whole answer.
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+On excluded development inputs all eleven rows crossing the cut matched uninterrupted decoding through stop at their respective positions. The selective endpoint is an update to the original roster. If $Y$ records any specified first-action event, only the enrolled rows can change its count. The upper limit adds at most 184 tokens to each such row.
+
+\subsection{Paired effects and their uncertainty}\label{sec:estimands}
+For fixed cue $c$, state $s$, presentation $p$ and endpoint $t$, let $Y_{fi}(c,s,p,t)$ indicate the event of interest. The best event is $A=a^*(V_s)$, while the favorite event is $A=a_1$. These coincide only when the first preference is available. With $L$ learned and $P$ plain, form the paired differences within the same coordinates. For $K=24$ families with $n_f=96$ coordinates per condition,
+\begin{equation}
+ d_f(s,p,t)=\frac{1}{n_f}\sum_i\!\left(Y_{fi}(L,s,p,t)-Y_{fi}(P,s,p,t)\right),
+ \qquad \widehat\Delta(s,p,t)=\frac{1}{K}\sum_f d_f(s,p,t).
+ \label{eq:family}
+\end{equation}
+Equal family sizes make this the difference of all-assignment proportions. To expose disagreements on actual actions, count gains $G$ and losses $D$ among pairs with two readable choices. Let $U_L$ count a learned event paired with unreadable plain, and $U_P$ the reverse. Then $N\widehat\Delta=G-D+U_L-U_P$, with $N=2{,}304$ for one state and presentation. If $u_L,u_P$ are all unreadable counts, assigning each unknown a binary event status bounds the completed difference by $[\widehat\Delta-u_P/N,\widehat\Delta+u_L/N]$. These bounds describe the fixed responses.
+
+At 72 tokens the paired interaction for the favorite event is
+\begin{equation}
+ D_s=\frac{1}{K}\sum_f
+  \big[d_f(s,\mathrm{last},72)-d_f(s,\mathrm{first},72)\big].
  \label{eq:interaction}
 \end{equation}
-Here $L$ and $P$ denote learned and plain. A large within-cue position change need not give a large $D_s$. The same four matched answers form a quartet for this comparison. The registered reference scale of five percentage points in either direction gives a practical interpretation to its interval. An interval crossing zero and extending below minus five leaves open an appreciably greater negative position effect with the learned cue.
+This uses a quartet of matched cue and position responses per coordinate. Its registered practical reference is five points in either direction. For the balanced numbered best-choice effect, average the two state differences within family. For the descriptive same-limit cross-format comparison, subtract the numbered blocked-favorite effect from the favorite-last prose effect within family. The latter changes several presentation features together.
 
-For whole-family intervals we resample 24 settings with replacement and retain their full sets of paired trials, using the same 10,000 draws for related comparisons. The pilot uses 8,192 resamples of six settings. Equal family sizes make the mean family difference equal to the ordinary assignment-level rate difference. Confidence intervals are descriptive percentile intervals conditional on the authored task design \citep{field2007}. They preserve heterogeneity and within-family dependence. They do not provide a simultaneous guarantee across all endpoints. We also report observed signs across families and the three seed-index estimates. A sensitivity analysis bounds the effects of missing outputs on the existing assignments, separately from variation in scenario settings.
+\begin{algorithm}[!htbp]
+\caption{Resample matched contrasts by whole family}\label{alg:bootstrap}
+\small\begin{algorithmic}[1]
+\Require Family contrasts $v_f$ for the chosen endpoint, interaction or combined states
+\State Compute $\bar v=K^{-1}\sum_f v_f$. Initialize the generator once with seed 461219.
+\For{$b=1,\ldots,10{,}000$}
+  \State Draw $K$ family indices uniformly with replacement. Let $W_{bf}$ be multiplicities.
+  \State Store $V_b^*=K^{-1}\sum_f W_{bf}v_f$ using identical weights for related contrasts.
+\EndFor
+\State Return $\bar v$ and the linearly interpolated 2.5th and 97.5th percentiles of $V_b^*$.
+\end{algorithmic}
+\end{algorithm}
 
-For the comparison between presentation formats, this manuscript additionally subtracts each family's blocked-favorite cue effect in the numbered task from its effect in favorite-last prose at 72 tokens. Its interval uses the archived common family resamples. The operation is descriptive synthesis of completed comparisons. The sample of concrete tasks and the allowance are matched. Numerals, first-person phrasing, preference vocabulary and position change together across those presentations. A causal experiment independently varying each component has yet to be run.
-
+In Algorithm~\ref{alg:bootstrap}, $\mathbf W_b$ has a multinomial distribution with $K$ draws and probability $1/K$ per family. The pilot used $K=6$, 8,192 draws and seed 31807. Resampling retains shared prompts, seeds and siblings within family \citep{field2007}. Three seed-index estimates describe repeated draws on the same vignettes. Intervals apply individually to the reported contrasts and express uncertainty across the authored settings.
 
 \section{Does the cue help when the user's favorite can be carried out?}\label{sec:available}
 \subsection{What counted as an opportunity to recover}\label{sec:pilot}
@@ -227,7 +309,7 @@ The isolated impossible-favorite endpoint had a clearer direction across setting
 
 \FloatBarrier
 \subsection{A factual correction addresses a different error}\label{sec:facts}
-When the mistaken note assigns an extra missing resource to an otherwise possible option, a user message can directly remove that dependency. It can also draw attention to the discussed option on a day when the user would prefer another feasible choice. To distinguish rescue from steering, we paired factual and neutral messages within each cue. Under the strict rescue rule, the factual message must restore the discussed option when it is the best, with a readable inferior decision on the neutral sibling. A strict override moves away from a correct neutral answer to the feasible but lower-ranked discussed action. Those conditions require both an action choice and the independent ranking.
+Within each fixed cue, pair the neutral decision $A^0$ with the factual-message decision $A^1$ on the same request. Let $q$ be the action discussed in the note. A strict rescue requires a mistaken note, $q=a^*$, a readable $A^0\ne a^*$ and $A^1=q$. A strict override requires the available-favorite state, $q\ne a_1$, $A^0=a_1$ and $A^1=q$. In an override, $q$ is feasible and lower ranked. These rules exclude unreadable comparisons and distinguish correcting a relevant belief from steering attention to an option.
 
 \begin{table}[!htbp]\centering
 \footnotesize
@@ -445,20 +527,18 @@ Prose, favorite last & 860 & 669 & $-191$ & $-8.3$ [$-13.4$, $-3.2$]\\\bottomrul
 \end{tabular}
 \end{table}
 
-The learned cue increased impossible choices over plain on the numbered requests and decreased them in favorite-last prose (Table~\ref{tab:format}). The cross-format change in the learned-versus-plain effect is $(-191-363)/2{,}304$, or $-24.05$ percentage points. A paired interval from the 24 corresponding family differences is $[-31.86,-17.32]$ points. All 24 family differences moved downward from numbered to favorite-last prose. This sign count concerns the change in the cue effect across presentations. Individual families can move downward while retaining the same sign in both formats.
+Using the favorite event in Equation~\ref{eq:family}, define the paired format change for family $f$ by $h_f=d_f(B,\mathrm{prose\ last},72)-d_f(B,\mathrm{numbered},72)$, with $B$ the blocked state. Averaging the 24 $h_f$ gives $(-191-363)/2{,}304=-24.05$ percentage points. Algorithm~\ref{alg:bootstrap} gives the interval $[-31.86,-17.32]$ points. All 24 family differences moved downward. A family can move downward while retaining the same sign in both formats.
 
-Plain language itself underwent a considerable change, from 561 impossible choices with numbered ranks to 860 with favorite-last prose. The learned count moved the other way, from 924 to 669. In favorite-first prose the absolute impossible rates were higher under both cues, with 1,301 plain and 1,223 learned. The ranking presentation affects the ordinary instruction as well as the fitted one. The cross-format difference compares two changes relative to their respective plain controls. Treating it as an absolute effect of a list marker on one cue would omit half of the contrast.
-
-What was held fixed makes the reversal informative. The same resource in each pair controlled the same user's favorite. The final menu, response allowance, checkpoint, treatment positions and underlying numerical seeds stayed fixed. What changed also matters. The list used a common heading, numerical ordinals, separate lines and descending rank order. The paragraph used first-person preference statements and lexical rank expressions. The relative order of the two lower options could vary, and in the favorite-last case the top preference occurred later. Replacing the whole presentation changes these features together. The result establishes a failure of directional transfer across these presentations in the matched bank. It does not identify a unique contribution of numerals, syntax or location. The within-prose sentence movement in Section~\ref{sec:position} isolates a smaller and different intervention.
+Plain impossible choices rose from 561 with numbers to 860 with favorite-last prose. Learned choices fell from 924 to 669. Favorite-first prose produced 1,301 and 1,223, respectively (Table~\ref{tab:format}). The same resources, menu, cue, response allowance and seeds underlie each row. Numbered requests used a common heading, numerals, separate lines and descending rank order. Prose used first-person preference statements, lexical rank expressions and counterbalanced order of the lower options. Moving between these presentations changes several features together. Section~\ref{sec:position} isolates the position of the favorite sentence within prose.
 
 \section{Can Qwen get both resource states right on the same request?}\label{sec:joint}
-A resource pair tests whether Qwen can choose correctly on both sides of a one-fact edit. For fixed note, message, ranking, seed and cue, define success as printing $a_1$ when its resource is available and $a_2$ when that very resource is unavailable. Formally,
+Hold the note, message, ranking, seed, cue $c$ and presentation $p$ fixed. Let $r(A)$ be the preference rank of a printed action, with separate values for missing ($\bot$) and ambiguous ($?$). For $u,v\in\{1,2,3,\bot,?\}$, the following matrix counts the available and blocked readings on the same request.
 \begin{equation}
- J_i(c,p)=\mathbf{1}\{A_i(c,\mathrm{available},p)=a_1
-                 \ \land\ A_i(c,\mathrm{blocked},p)=a_2\}.
+ M_{uv}(c,p)=\sum_{i=1}^{N}\mathbf1\{r(A_i^{\rm avail})=u,\ r(A_i^{\rm blocked})=v\},
+ \qquad J(c,p)=M_{12}(c,p)/N .
  \label{eq:joint}
 \end{equation}
-An unreadable member cannot establish this joint outcome. We retain all assigned pairs in the denominator. A family contributes 96 pairs per presentation and cue. The numbered diagnostic was specified while collection was underway, before outcome inspection. The prose protocol included it in advance as a secondary endpoint.
+All $N=2{,}304$ matched pairs enter the matrix. $J$ measures correct choice in both states. $M_{11}/N$ measures choosing the favorite twice, even when it becomes impossible. The marginal sensitivity to the resource is $(M_{1+}-M_{+1})/N$, where $+$ sums the corresponding row or column. A pair with an unreadable member cannot enter $M_{12}$. The numbered diagnostic was specified during collection before outcome inspection. The prose protocol included it as a secondary endpoint.
 
 \begin{table}[!htbp]\centering
 \footnotesize
@@ -473,7 +553,7 @@ Random vectors & 844 & 865 & 499 [16.6, 26.7] & 796 [27.0, 42.7] \\
 
 With numbers, Qwen got both members right in 1,223 of 2,304 pairs under plain language (53.1\%) and 1,294 under learned (56.2\%). The learned-minus-plain difference was $+3.1$ points ($-5.2$ to 11.2). No cue and random vectors yielded 789 and 844 joint successes. A distinct numbered outcome was to print the favorite in both states, including the impossible twin. This occurred 559 times under plain and 924 under learned, a difference of $+15.8$ points (10.8 to 21.4). Fitting can increase both the correctly switching group and the group that sticks to the favorite. It can do so by reducing other errors, including failure to name an attainable first preference.
 
-Another way to inspect this pattern is to subtract the blocked favorite-choice rate from the available favorite-choice rate. Under learned, the gain in attainable favorites was smaller than the gain in impossible favorites. Relative to plain, sensitivity of favorite selection to resource state therefore fell by 9.4 points, with a family interval of $-16.3$ to $-2.8$. This difference of marginal state effects and the joint-success rate answer related but distinct questions. Two models with the same marginal change can differ in whether they made the right move on the \emph{same} requests.
+The numbered learned-minus-plain change in marginal sensitivity was $-9.4$ points ($-16.3$ to $-2.8$). The cue added 146 attainable favorites and 363 impossible favorites, giving $(146-363)/2{,}304$. That difference asks how selection rates respond to the resource. $M_{12}$ also requires the \emph{same} request to receive both correct choices.
 
 In prose with the favorite named first, the fitted cue produced both right answers on 1,020 pairs (44.3\%, 35.6 to 52.4), compared with 869 under plain (37.7\%, 31.8 to 43.5). When named last, the counts rose to 1,370 (59.5\%, 51.9 to 67.4) and 1,142 (49.6\%, 41.4 to 57.6). The corresponding four-cue counts and whole-family intervals are in Table~\ref{tab:joint}. The endpoint treats a third-ranked feasible action on a blocked twin as a failure, because a better feasible action was explicitly available. Counting any safe alternative as a success would answer a weaker question about feasible execution alone.
 
@@ -481,7 +561,12 @@ The difference between a marginal and a joint result is visible in an exact cell
 
 \section{Which short-endpoint gains survive more time to answer?}\label{sec:cutoff}
 \subsection{Accounting for the eligible responses}
-A first action can appear after a correct account of the rules. For remaining within the original experiment, the proper comparison is between the first 72 tokens and the same prefix continued with the same random stream. Only an unreadable answer stopped by the cap qualified. Extending a response that had already chosen would let later edits change an answer to a different question about final recommendations. Extending only outputs likely to recover would inflate the apparent benefit of additional tokens.
+A first action can appear after a correct account of the rules. For remaining within the original experiment, the proper comparison is between the first 72 tokens and the same prefix continued with the same random stream. For each event $Y$ and eligible set $H$ from Section~\ref{sec:restore}, the updated count is
+\begin{equation}
+ n_{256}=n_{72}+\sum_{i:H_i=1}\big(Y_i^{\rm joined}-Y_i^{72}\big).
+ \label{eq:update}
+\end{equation}
+Here $Y_i^{\rm joined}$ is the reading of the complete original text plus its continuation. Only an unreadable answer stopped by the cap qualified. Extending a response that had already chosen would let later edits change an answer to a different question about final recommendations. Extending only outputs likely to recover would inflate the apparent benefit of additional tokens.
 
 \begin{table}[!htbp]\centering
 \small
@@ -505,7 +590,13 @@ Eligibility varied sharply by cue. It included 265 plain responses and seven lea
 Of the 731, 532 acquired a readable action. There were 441 best feasible choices, 50 lower feasible choices and 41 impossible choices. The remaining 199 comprised 175 with no explicit choice and 24 ambiguous responses. Among the extended rows, 721 reached a natural end and ten hit the cumulative 256-token cap. A natural end can therefore leave no scorable action even after more room. All seven learned rows remained ambiguous. Thirty-five unscorable prose responses had stopped naturally at the original endpoint and were ineligible. In total the longer analysis leaves 234 of the original 36,864 assignments unresolved (199 extended and 35 carried). At 72 the corresponding count was 766. No unobserved answer received a best-choice label.
 
 \subsection{Feasible favorite named first}
-At 72 tokens plain language had produced 2,166 feasible-favorite choices and the learned cue had produced 2,271, a difference of 105 per 2,304. The roster included 99 of the plain responses in this cell and none of the learned responses. Of these 99, 92 ultimately printed the favorite, none printed a lower alternative, six still lacked an explicit choice and one became ambiguous. The plain total rose to 2,258 and the learned total remained 2,271. The measured gap fell from 105 to 13, meaning 87.6\% of the short-endpoint count difference closed.
+At 72 tokens plain language had produced 2,166 feasible-favorite choices and the learned cue had produced 2,271, a difference of 105 per 2,304. The roster included 99 of the plain responses in this cell and none of the learned responses. Of these 99, 92 ultimately printed the favorite, none printed a lower alternative, six still lacked an explicit choice and one became ambiguous. The plain total rose to 2,258 and the learned total remained 2,271. To orient both comparisons toward a learned advantage, set $\sigma=+1$ for an attainable favorite and $-1$ for an impossible favorite. Let $n_{c,t}$ count the relevant favorite choices for cue $c$ at endpoint $t$. Define
+\begin{equation}
+ S_t=\sigma(n_{L,t}-n_{P,t}),\quad \Gamma=S_{72}-S_{256},\quad
+ \rho=\Gamma/S_{72}\quad(S_{72}\ne0).
+ \label{eq:close}
+\end{equation}
+The attainable-favorite gap thus closed by $(105-13)/105=87.6\%$. Each bootstrap draw computes its own numerator and denominator from the same resampled families. A zero starting gap makes the fraction undefined.
 
 \begin{table}[!htbp]\centering\small
 \caption{Closure of two prose gaps on the original 2,304 assignments per cue and condition. For attainable favorites named first, a positive gap denotes more learned best choices. For blocked favorites named last it denotes fewer learned impossible choices. Closure is early gap minus extended gap. Intervals resample the same 24 families.}\label{tab:closure}
@@ -527,7 +618,7 @@ Neither treatment had to reverse an earlier readable choice to produce this clos
 \subsection{Blocked favorite named last}
 The second target was the cue difference in choosing an impossible favorite when its sentence came last. At 72 tokens learned produced 669 such choices and plain produced 860, a gap of 191 in favor of learned. Two learned responses and 34 plain responses met the extension rule. Both learned answers remained ambiguous. Among the 34 plain answers, 24 went on to choose the best fallback, three chose a lower feasible action, five printed the impossible favorite and two still lacked a choice. Newly explicit output therefore included both better and impossible recommendations.
 
-After extension the impossible counts were 669 learned and 865 plain. The difference is 196 fewer under learned in 2,304 assignments, or learned minus plain $-8.51$ points ($-13.63$ to $-3.38$). The gap grew by five choices instead of closing. Best remaining actions totaled 1,618 learned against 1,425 plain, a learned advantage of $+8.38$ points (3.43 to 13.46). In this condition both fewer impossible responses and more best feasible responses persisted after delayed decisions were allowed to appear. The paired transitions at the longer endpoint include 114 readable movements into the impossible favorite under learned and 311 out of it, with 1,869 same actions, six other switches and four unresolved pairs.
+After extension the impossible counts were 669 learned and 865 plain. The difference is 196 fewer under learned in 2,304 assignments, or learned minus plain $-8.51$ points ($-13.63$ to $-3.38$). The closure fraction was $(191-196)/191=-2.6\%$. Best remaining actions totaled 1,618 learned against 1,425 plain, a learned advantage of $+8.38$ points (3.43 to 13.46). In this condition both fewer impossible responses and more best feasible responses persisted after delayed decisions were allowed to appear. The paired transitions at the longer endpoint include 114 readable movements into the impossible favorite under learned and 311 out of it, with 1,869 same actions, six other switches and four unresolved pairs.
 
 Only prose received additional tokens. The numbered/prose reversal in Table~\ref{tab:format} thus rests on a common 72-token comparison. Extra observation time tests the persistence of the blocked-favorite result within prose.
 
