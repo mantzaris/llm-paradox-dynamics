@@ -1,0 +1,14 @@
+{
+  "baseline": "ae3aa4cfd5300cbe94c324224db73ede190d6ed9",
+  "directories": {
+    "figures": 68,
+    "results": 617
+  },
+  "files": 685,
+  "previous_paper": {
+    "references.bib": "1ad8cbef586627f96e590cdbb3f37628171cb9918a4cb676453eb090d74609e5",
+    "report.pdf": "0fa9074bcfb4ced841890502acd4a7cb8980f8b0ab47bb31b3b94b0ef570152d",
+    "report.tex": "12b58ce8c356423b0a3ddb66924dd54a6bf3f9839a85ab4321c8c358aaf10677"
+  },
+  "tree_sha256": "8e010c1c52ca0b0ae9f2123e48cc800009f19d74e1b395e89b1e384d2afa300a"
+}

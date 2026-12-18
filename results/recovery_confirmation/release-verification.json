@@ -1,0 +1,43 @@
+{
+  "artifact_sha256": {
+    "figures/recovery_confirmation/family-gains-and-losses.pdf": "021b6afdc28924a4350c73604304ce564cd52a10ff9c47afd7966b1c9cb5473c",
+    "figures/recovery_confirmation/first-actions.pdf": "cf33aa638e77ab23c6a0afac67035ad120ff9bafb88d2d5d3ca1ec62439edd9e",
+    "pilots/decision_recovery/paired-outcomes.pdf": "ea0e959701c7e125cc446acff92224d1a821194af2295232871d989609733ebe",
+    "pilots/decision_recovery/report.pdf": "a42956358496d291bd8f16691e9b53eb00a183545ff5331b5812a2dd6e681efa",
+    "pilots/decision_recovery/report.tex": "8d3ec607045f261349af9f4592a18556602e6ade5110681dd70beeb7504ffe36",
+    "references.bib": "1ad8cbef586627f96e590cdbb3f37628171cb9918a4cb676453eb090d74609e5",
+    "report.pdf": "ee68ed1a29a1ec214fa1aa18e66433eb09f05ae02456377b8b87ce1b179eb9ea",
+    "report.tex": "ae76d22b8fc43ae31482178e6bffa7b8c2c60004ec47b229f8bd131704c4038a",
+    "results/recovery_confirmation/assignments.json.gz": "3c9730fea58391b06fa6c70405d12f92f3732534ca1be5929c45c4361b30030d",
+    "results/recovery_confirmation/preservation.json": "0b25a417139f778357eef4a5074aa5a820ef4f5957b9408a7cb50cfe964f33ac",
+    "results/recovery_confirmation/scores.json.gz": "29e0bab6feacb0d892d20094185837efc219a998cee91743731c234c2a435732",
+    "results/recovery_confirmation/selected-transcripts.json.gz": "2288b97f7385b689563b2d18ae91b6044f7cd7b8ea5e8063f325c6481880f358",
+    "results/recovery_confirmation/summary.json": "245ab5c90256cfd619a2238c61b997a41296f5add8c2529f92a832e99ec4df7b",
+    "results/recovery_confirmation/token-audit.json.gz": "43976d58a6800d0d7a5cfbd04946b6a7297b9223855c5ee72aee72a7b6d34eb2"
+  },
+  "clean_build": "Fresh Git archive with generated files removed, Linux network namespace disabled, make paper verify.",
+  "clean_combined_pdf_sha256": "ee68ed1a29a1ec214fa1aa18e66433eb09f05ae02456377b8b87ce1b179eb9ea",
+  "combined_pdf_bytes_equal": true,
+  "comparisons": "Exact regenerated TeX, figure PDFs, selected transcripts and lineage records. Identical extracted text and pixels for each combined manuscript page. Separate exact-byte rebuild of the original pilot manuscript and paired figure.",
+  "confirmed_decisions": 18432,
+  "families": 24,
+  "frozen_pilot": "bc3e57f2d63f387d91495f1c69c5d2e492dc19ba",
+  "pages_compared": 135,
+  "paper_commit": "d09599ccd1a5d0f57a5689c2fc366510cc3d12f2",
+  "prior_tree_groups": {
+    "earlier figures": {
+      "files": 72,
+      "git_tree_entries_sha256": "5b4f8f03c889185b37ffe9dc83b8aad0ae289ca028e633ac5a9e43ede3c86697"
+    },
+    "earlier results": {
+      "files": 640,
+      "git_tree_entries_sha256": "eb0a1bad29ddadf51ee7dbd1b8ab5d67c5a216b6d0a9227c26ff87d958ce7e7b"
+    },
+    "pilot": {
+      "files": 37,
+      "git_tree_entries_sha256": "eb5b74d8517297043c3b4cb5fd399d824545f1a9276df9fda1d607464d600371"
+    }
+  },
+  "seeds_per_vignette": 3,
+  "vignettes": 96
+}

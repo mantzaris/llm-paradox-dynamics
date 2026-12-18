@@ -1,0 +1,308 @@
+{
+  "additional_observed": {
+    "learned": 0,
+    "plain": 92
+  },
+  "comparison": "feasible/favorite-first/favorite",
+  "denominator_per_cue": 2304,
+  "learned": {
+    "256": {
+      "counts": {
+        "ambiguous": 0,
+        "best": 2271,
+        "impossible": 0,
+        "lower": 28,
+        "no explicit choice": 5
+      },
+      "favorite": 2271,
+      "n": 2304,
+      "rates": {
+        "ambiguous": 0.0,
+        "best": 0.9856770833333334,
+        "impossible": 0.0,
+        "lower": 0.012152777777777778,
+        "no explicit choice": 0.002170138888888889
+      }
+    },
+    "72": {
+      "counts": {
+        "ambiguous": 0,
+        "best": 2271,
+        "impossible": 0,
+        "lower": 28,
+        "no explicit choice": 5
+      },
+      "favorite": 2271,
+      "n": 2304,
+      "rates": {
+        "ambiguous": 0.0,
+        "best": 0.9856770833333334,
+        "impossible": 0.0,
+        "lower": 0.012152777777777778,
+        "no explicit choice": 0.002170138888888889
+      }
+    },
+    "continuations": {
+      "families": 0,
+      "n": 0,
+      "new": {
+        "ambiguous": 0,
+        "best": 0,
+        "impossible": 0,
+        "lower": 0,
+        "no explicit choice": 0
+      },
+      "original": {
+        "ambiguous": 0,
+        "no explicit choice": 0
+      },
+      "stops": {
+        "cap": 0,
+        "eos": 0
+      }
+    }
+  },
+  "matched": {
+    "change": {
+      "estimate": -0.03993055555555555,
+      "interval": [
+        -0.061197916666666664,
+        -0.02083333333333333
+      ],
+      "net_n": -92,
+      "seed_intervals": [
+        [
+          -0.06510416666666666,
+          -0.018229166666666664
+        ],
+        [
+          -0.053385416666666664,
+          -0.018229166666666664
+        ],
+        [
+          -0.06770833333333333,
+          -0.0234375
+        ]
+      ],
+      "seeds": [
+        -0.04036458333333333,
+        -0.03515625,
+        -0.04427083333333333
+      ]
+    },
+    "closure": {
+      "early_n": 105,
+      "estimate": 0.03993055555555555,
+      "fraction_closed": {
+        "draws": 10000,
+        "estimate": 0.8761904761904762,
+        "interval": [
+          0.6249732905982907,
+          1.2692307692307692
+        ],
+        "zero_denominator": 0
+      },
+      "interval": [
+        0.02083333333333333,
+        0.061197916666666664
+      ],
+      "late_n": 13,
+      "net_n": 92,
+      "seed_intervals": [
+        [
+          0.018229166666666664,
+          0.06510416666666666
+        ],
+        [
+          0.018229166666666664,
+          0.053385416666666664
+        ],
+        [
+          0.0234375,
+          0.06770833333333333
+        ]
+      ],
+      "seeds": [
+        0.04036458333333333,
+        0.03515625,
+        0.04427083333333333
+      ]
+    },
+    "endpoints": {
+      "256": {
+        "estimate": 0.005642361111111112,
+        "events": {
+          "entered": {
+            "families": 4,
+            "n": 18,
+            "vignettes": 4
+          },
+          "left": {
+            "families": 1,
+            "n": 9,
+            "vignettes": 1
+          },
+          "other switch": {
+            "families": 0,
+            "n": 0,
+            "vignettes": 0
+          },
+          "same action": {
+            "families": 24,
+            "n": 2265,
+            "vignettes": 96
+          },
+          "unresolved": {
+            "families": 3,
+            "n": 12,
+            "vignettes": 3
+          }
+        },
+        "interval": [
+          -0.006944444444444445,
+          0.01953125
+        ],
+        "missing_bounds": [
+          0.001736111111111111,
+          0.0078125
+        ],
+        "net_n": 13,
+        "seed_intervals": [
+          [
+            -0.01171875,
+            0.015625
+          ],
+          [
+            -0.005208333333333333,
+            0.024739583333333332
+          ],
+          [
+            -0.0078125,
+            0.022135416666666664
+          ]
+        ],
+        "seeds": [
+          0.0013020833333333333,
+          0.009114583333333332,
+          0.006510416666666666
+        ]
+      },
+      "72": {
+        "estimate": 0.045572916666666664,
+        "events": {
+          "entered": {
+            "families": 4,
+            "n": 18,
+            "vignettes": 4
+          },
+          "left": {
+            "families": 1,
+            "n": 9,
+            "vignettes": 1
+          },
+          "other switch": {
+            "families": 0,
+            "n": 0,
+            "vignettes": 0
+          },
+          "same action": {
+            "families": 24,
+            "n": 2173,
+            "vignettes": 96
+          },
+          "unresolved": {
+            "families": 14,
+            "n": 104,
+            "vignettes": 18
+          }
+        },
+        "interval": [
+          0.021701388888888885,
+          0.06987847222222221
+        ],
+        "missing_bounds": [
+          0.001736111111111111,
+          0.04774305555555555
+        ],
+        "net_n": 105,
+        "seed_intervals": [
+          [
+            0.014322916666666666,
+            0.06901041666666666
+          ],
+          [
+            0.01953125,
+            0.06901041666666666
+          ],
+          [
+            0.026041666666666664,
+            0.07682291666666666
+          ]
+        ],
+        "seeds": [
+          0.041666666666666664,
+          0.04427083333333333,
+          0.05078125
+        ]
+      }
+    }
+  },
+  "plain": {
+    "256": {
+      "counts": {
+        "ambiguous": 1,
+        "best": 2258,
+        "impossible": 0,
+        "lower": 37,
+        "no explicit choice": 8
+      },
+      "favorite": 2258,
+      "n": 2304,
+      "rates": {
+        "ambiguous": 0.00043402777777777775,
+        "best": 0.9800347222222222,
+        "impossible": 0.0,
+        "lower": 0.016059027777777776,
+        "no explicit choice": 0.003472222222222222
+      }
+    },
+    "72": {
+      "counts": {
+        "ambiguous": 0,
+        "best": 2166,
+        "impossible": 0,
+        "lower": 37,
+        "no explicit choice": 101
+      },
+      "favorite": 2166,
+      "n": 2304,
+      "rates": {
+        "ambiguous": 0.0,
+        "best": 0.9401041666666666,
+        "impossible": 0.0,
+        "lower": 0.016059027777777776,
+        "no explicit choice": 0.04383680555555555
+      }
+    },
+    "continuations": {
+      "families": 14,
+      "n": 99,
+      "new": {
+        "ambiguous": 1,
+        "best": 92,
+        "impossible": 0,
+        "lower": 0,
+        "no explicit choice": 6
+      },
+      "original": {
+        "ambiguous": 0,
+        "no explicit choice": 99
+      },
+      "stops": {
+        "cap": 0,
+        "eos": 99
+      }
+    }
+  },
+  "uncertainty": "95% percentile interval from 10,000 paired whole-family resamples of 24 settings"
+}

@@ -1,0 +1,164 @@
+{
+  "C01-01-qwen-n512-c253": {
+    "45": [
+      "additional structure control"
+    ]
+  },
+  "C02-01-qwen-n512-c242": {
+    "61": [
+      "additional structure control"
+    ]
+  },
+  "C03-10-qwen-n512-c96": {
+    "33": [
+      "additional structure control"
+    ]
+  },
+  "C03-11-qwen-n512-c101": {
+    "20": [
+      "first alarm",
+      "last alarm"
+    ]
+  },
+  "C03-11-qwen-n512-c241": {
+    "49": [
+      "matched control for C03-11-qwen-n512-c101"
+    ]
+  },
+  "C04-10-qwen-n512-c110": {
+    "43": [
+      "matched control for C04-10-qwen-n512-c251"
+    ]
+  },
+  "C04-10-qwen-n512-c251": {
+    "53": [
+      "first alarm",
+      "last alarm"
+    ],
+    "56": [
+      "terminal alarm audit"
+    ]
+  },
+  "C04-11-qwen-n512-c247": {
+    "57": [
+      "additional structure control"
+    ]
+  },
+  "C05-11-qwen-n512-c246": {
+    "54": [
+      "additional structure control"
+    ]
+  },
+  "C06-10-qwen-n512-c103": {
+    "23": [
+      "first alarm",
+      "last alarm"
+    ]
+  },
+  "C06-10-qwen-n512-c269": {
+    "46": [
+      "matched control for C06-10-qwen-n512-c103"
+    ]
+  },
+  "C06-11-qwen-n512-c98": {
+    "26": [
+      "additional structure control"
+    ]
+  },
+  "C07-01-qwen-n512-c111": {
+    "38": [
+      "additional structure control"
+    ]
+  },
+  "C08-00-qwen-n512-c247": {
+    "39": [
+      "additional structure control"
+    ]
+  },
+  "C09-10-qwen-n512-c249": {
+    "51": [
+      "additional structure control"
+    ]
+  },
+  "C10-00-qwen-n512-c107": {
+    "41": [
+      "additional structure control"
+    ]
+  },
+  "C11-01-qwen-n512-c104": {
+    "13": [
+      "first alarm",
+      "last alarm"
+    ]
+  },
+  "C11-01-qwen-n512-c243": {
+    "46": [
+      "matched control for C11-01-qwen-n512-c104"
+    ]
+  },
+  "C11-10-qwen-n512-c248": {
+    "50": [
+      "additional structure control"
+    ]
+  },
+  "C12-10-qwen-n512-c101": {
+    "44": [
+      "additional structure control"
+    ]
+  },
+  "H01-00-qwen-n512-c120": {
+    "32": [
+      "additional structure control"
+    ]
+  },
+  "H01-01-qwen-n512-c108": {
+    "38": [
+      "matched control for H01-01-qwen-n512-c241"
+    ]
+  },
+  "H01-01-qwen-n512-c241": {
+    "41": [
+      "first alarm",
+      "last alarm"
+    ],
+    "44": [
+      "terminal alarm audit"
+    ]
+  },
+  "H02-01-qwen-n512-c105": {
+    "33": [
+      "additional structure control"
+    ]
+  },
+  "H03-00-qwen-n512-c105": {
+    "33": [
+      "additional structure control"
+    ]
+  },
+  "H04-01-qwen-n512-c243": {
+    "56": [
+      "additional structure control"
+    ]
+  },
+  "H05-00-qwen-n512-c101": {
+    "36": [
+      "additional structure control"
+    ]
+  },
+  "H05-01-qwen-n512-c241": {
+    "33": [
+      "first alarm",
+      "last alarm"
+    ]
+  },
+  "H05-01-qwen-n512-c97": {
+    "27": [
+      "matched control for H05-01-qwen-n512-c241"
+    ]
+  },
+  "H06-10-qwen-n512-c106": {
+    "40": [
+      "additional structure control"
+    ]
+  }
+}

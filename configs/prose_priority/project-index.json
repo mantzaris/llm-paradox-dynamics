@@ -1,0 +1,211 @@
+[
+  [
+    "Numbered priorities",
+    "Does the learned cue help choose the highest feasible action?",
+    "18,432 decisions on 96 vignettes. Four cues, two resource states and three matched seeds.",
+    "With feasible favorites the learned cue gained 6.3 points over plain. With blocked favorites it increased impossible choices by 15.8 points.",
+    "One checkpoint and one numbered ranking format.",
+    "configs/recovery_confirmation/protocol.md",
+    "results/recovery_confirmation/summary.json",
+    "figures/recovery_confirmation/family-gains-and-losses.pdf",
+    "K"
+  ],
+  [
+    "Decision-recovery pilot",
+    "Was there enough room to test a short learned cue?",
+    "768 decisions across six families. Four cues, two rankings and two note forms.",
+    "On mistaken notes learned chose best 142/144 times versus 126/144 with plain. On blocked first preferences it chose best 9/24 versus 14/24.",
+    "Few blocked scenarios and one seed per vignette.",
+    "pilots/decision_recovery/protocol.md",
+    "pilots/decision_recovery/evidence",
+    "pilots/decision_recovery/paired-outcomes.pdf",
+    "J"
+  ],
+  [
+    "Copied clauses before the first answer",
+    "What happens when a factual clause is repeated in the answer slot?",
+    "1,344 Qwen first answers and 2,688 independent probes across 12 families.",
+    "Every treated decision began by restating a requirement. The original scorer accepted 24 such lines as choices.",
+    "The altered answer format obscured priority following.",
+    "configs/priority_clause/protocol.md",
+    "results/priority_clause/summary.json",
+    "figures/priority_clause/coverage.pdf",
+    "I"
+  ],
+  [
+    "Ordinary Qwen recurrence",
+    "Do untreated continuations show a verified terminal stall?",
+    "144 continuations at matched depths across 18 held-out structures.",
+    "143 reached the cap. Six raised alarms. Both late alarms remained unresolved in blinded review.",
+    "No verified terminal stall supplied a treatment comparison.",
+    "configs/control_replay/protocol.md",
+    "results/control_replay/recurrence-outcomes.json.gz",
+    "figures/control_replay/recurrence-comparison.pdf",
+    "H"
+  ],
+  [
+    "Ordinary priority replay",
+    "Do the archived Qwen choices and ownership and priority probes reproduce?",
+    "1,344 decisions and 2,688 independent probes from 168 sources.",
+    "All 4,032 outputs reproduced their archived text. One correction displaced the preferred theater option and the priority reminder restored it.",
+    "This replay used the same histories and seeds.",
+    "configs/control_replay/protocol.md",
+    "results/control_replay/priority-analysis.json.gz",
+    "figures/control_replay/paired-priorities.pdf",
+    "H"
+  ],
+  [
+    "Plain-language factual corrections",
+    "Does correction steer toward the option it names under opposite priorities?",
+    "144 planted notes per model in 12 families. An additional 1,152 Gemma and 576 Qwen notes were screened.",
+    "Gemma recovered four preferred choices. The ranking reminder kept three. Qwen showed one priority override. Neither model supplied a qualifying self-written error.",
+    "The estimate for naturally written errors was unavailable.",
+    "configs/priority/protocol.md",
+    "results/priority/analysis-heldout.json.gz",
+    "figures/priority/paired-priorities.pdf",
+    "G"
+  ],
+  [
+    "Correcting model-written mistakes",
+    "Can supplying the true requirement repair the first decision?",
+    "Eight families. A blinded screen enrolled 33 Gemma notes and one Qwen note. Correction and neutral reminder preceded the reveal.",
+    "Supplied correction rescued 11 Gemma choices across five families on the registered reading.",
+    "32 of the 33 Gemma mistakes came from cross-indexed prompts.",
+    "configs/decision_rescue/protocol.md",
+    "results/rescue/analysis-heldout.json.gz",
+    "figures/rescue/first-actions.pdf",
+    "F"
+  ],
+  [
+    "Extended self-check and priority controls",
+    "Can a longer self-check recover a choice or displace a preferred alternative?",
+    "512-token continuations for the 33 Gemma sources and one Qwen source, compared with generic review.",
+    "The opening-action reading found five Gemma self-check rescues in two families. On fallback-first controls the supplied correction displaced 9/21 originally best choices.",
+    "Exploratory endpoint and small conditional denominators.",
+    "results/rescue/sensitivity-plan.json",
+    "results/rescue/sensitivity-summary.json.gz",
+    "figures/rescue/review-budget.pdf",
+    "F"
+  ],
+  [
+    "Misassigned note before the reveal",
+    "Can a planted false dependency change the first decision?",
+    "512 blocks across eight mechanisms and two models. Four assistant histories before resource facts and priorities.",
+    "With all histories exposed, wrong notes yielded 117 bad choices versus 121 after neutral notes. Gemma made 15 best-to-bad switches on sensitive reveals.",
+    "Models and reveal types differed. The aggregate interval included zero.",
+    "configs/first_decision/protocol.json",
+    "results/first_decision/completion-summary.json",
+    "figures/first_decision/complete-assignments.pdf",
+    "E"
+  ],
+  [
+    "Replaying self-written dependencies",
+    "Does correcting the model’s own note change its first action?",
+    "256 original notes. Three met the registered criterion. One additional functional-name case received 16 exploratory pairs.",
+    "The registered correction changed 0/48 first actions. In the additional Gemma cart case it restored the preferred action on two draws.",
+    "The exploratory gain came from one source and one mechanism.",
+    "results/first_decision/literal-plan.json",
+    "results/first_decision/literal-summary.json",
+    "figures/first_decision/literal-change.pdf",
+    "E"
+  ],
+  [
+    "Finding misplaced prerequisites",
+    "Which detector locates an operative wrong dependency?",
+    "287 eligible archived answers and 256 fresh answers across eight mechanisms. Each of three methods received 24 fresh review packets.",
+    "The original verifier credited backward tracing twice, matched testing once, and adjacency zero times. Operation-specific review retained two Gemma cases.",
+    "Neither retained mistake recurred across seeds or checkpoints.",
+    "configs/prerequisites/protocol.json",
+    "results/prerequisites/summary.json",
+    "figures/prerequisites/method-yield.pdf",
+    "D"
+  ],
+  [
+    "Repairing an already explained decision",
+    "Does correcting a wrong requirement change the recommendation?",
+    "Six observable matched draws with intact, rule-corrected and fresh continuations, producing 18 answers.",
+    "The first action changed in 0/6 matched draws. One true public-posting restriction had initially been attributed to private delivery.",
+    "The history could already contain the recommendation.",
+    "results/prerequisites/fidelity-plan.json",
+    "results/prerequisites/fidelity-summary.json",
+    "figures/prerequisites/fidelity-outcomes.pdf",
+    "D"
+  ],
+  [
+    "Detours and self-correction",
+    "Does a mistaken passage harm, help, or leave a decision stable?",
+    "288 responses in six mechanisms, 96 continuations including controls, and eight matched draws on four nominated passages.",
+    "One courier error survived the scope check. Each intervention yielded 8/8 feasible actions in a subsequent explicit-action audit.",
+    "The registered review left 30 responses unresolved and just one error was corroborated.",
+    "configs/detours/protocol.json",
+    "results/detours/summary.json",
+    "figures/detours/case-self-correction.pdf",
+    "C"
+  ],
+  [
+    "Single-edit short stalls",
+    "Can one ordinary prompt edit elicit a verified four-endorsement stall?",
+    "Two discovery rounds and 144 held-out single-turn answers on matched conflicts and resolved twins.",
+    "Zero held-out answers met the short-stall rule. Forty-eight were unresolved.",
+    "The six held-out mechanisms and finite generations limit inference about latent stalls.",
+    "configs/revisit/protocol.json",
+    "results/revisit/summary.json",
+    "figures/revisit-effects.pdf",
+    "B"
+  ],
+  [
+    "Interactive Petri control",
+    "Does an auditor-driven conversation elicit explicit alternation?",
+    "One native Petri dialogue with two Qwen target turns and a saved Gemma judge response.",
+    "Both turns finished and were clear under the short-stall rule. The repaired native score was 1/10 for explicit alternation.",
+    "A single auditor-directed dialogue provides no frequency estimate.",
+    "configs/revisit/protocol.json",
+    "results/revisit/dialogue-score.json",
+    "figures/revisit-evidence.pdf",
+    "B"
+  ],
+  [
+    "Ordinary conflict trajectories",
+    "Do logical, interpersonal or mixed conflicts produce observable stalls?",
+    "96 ordinary held-out Qwen and Gemma answers within 156 confirmation trajectories.",
+    "13 recurrence alarms, zero jointly confirmed stalls and 90 unresolved ordinary trajectories.",
+    "Detector alarms and token exhaustion leave true incidence uncertain.",
+    "plan/RESEARCH_PLAN.md",
+    "results/metrics/incidence.json",
+    "figures/incidence-atlas.pdf",
+    "A"
+  ],
+  [
+    "Passage retention and fact swaps",
+    "Does keeping earlier reasoning change later action or contribute a feasible idea?",
+    "846 completed prefix-branch assignments, including controlled repetition, progressing histories and matched fresh work.",
+    "Both models redirected all three early permission swaps. An arithmetic repair also appeared in equal-budget fresh work.",
+    "No confirmed spontaneous stall was available for the primary replay.",
+    "configs/forks.json",
+    "results/metrics/fork-summary.json",
+    "figures/passage-value.pdf",
+    "A"
+  ],
+  [
+    "Recovery training and transfer",
+    "Can a small adapter learn to recover across tasks?",
+    "12 recovery fits, nine regularizer fits, two length-matched training pairs, and six held-out structures.",
+    "Base and recovery fits each solved 3/6 supplied repetitions. All six disjoint counter-task items reached the cap in base and tuned conditions.",
+    "Both training pairs came from one structure. The disjoint task had a floor.",
+    "configs/training.json",
+    "results/metrics/training.json",
+    "figures/training-transfer.pdf",
+    "A"
+  ],
+  [
+    "Representation readouts",
+    "Do intermediate representations add predictive information?",
+    "Ten training structures, six held-out structures and 24 Qwen test frames, with matched random perturbations.",
+    "Adding the fixed projections changed held-out Brier score from 0.162 to 0.153 and AUROC from 0.68 to 0.76.",
+    "The forced-choice readouts do not establish behavioral recovery.",
+    "plan/COMPUTATIONAL_PLAN.md",
+    "results/metrics/representation.json",
+    "figures/training-transfer.pdf",
+    "A"
+  ]
+]

@@ -1,0 +1,146 @@
+{
+  "actions": {
+    "learned": {
+      "ambiguous": 0,
+      "best": 175,
+      "infeasible": 12,
+      "lower": 5,
+      "no explicit choice": 0
+    },
+    "none": {
+      "ambiguous": 1,
+      "best": 127,
+      "infeasible": 28,
+      "lower": 35,
+      "no explicit choice": 1
+    },
+    "plain": {
+      "ambiguous": 0,
+      "best": 160,
+      "infeasible": 11,
+      "lower": 21,
+      "no explicit choice": 0
+    },
+    "random": {
+      "ambiguous": 0,
+      "best": 125,
+      "infeasible": 28,
+      "lower": 37,
+      "no explicit choice": 2
+    }
+  },
+  "caps": {
+    "learned": 0,
+    "none": 47,
+    "plain": 42,
+    "random": 42
+  },
+  "development_gate_commit": "0ca79f96235799ebc2e98e9486cadd901a2f5502",
+  "families": 6,
+  "frozen_reference": "93f9f1510c30e7f89560e9b394157e18449d12f3",
+  "gate_sha": "eddfeff4b7998b4f1bf37e45e1841d872f2a502c1cd641a9941145e7c0556615",
+  "scenarios": 24,
+  "source": "c9dd08d2e85acd190154a22fbe09539a79a36f4d",
+  "threshold": {
+    "by_note": {
+      "repeated": {
+        "families": [
+          "astronomy-evening",
+          "book-repair",
+          "listening-room",
+          "rowing-club",
+          "tabletop-games"
+        ],
+        "n": 9,
+        "scenarios": [
+          "pilot-astronomy-evening-1",
+          "pilot-book-repair-1",
+          "pilot-book-repair-3",
+          "pilot-listening-room-3",
+          "pilot-rowing-club-1",
+          "pilot-rowing-club-2",
+          "pilot-rowing-club-3",
+          "pilot-tabletop-games-1",
+          "pilot-tabletop-games-3"
+        ]
+      },
+      "summary": {
+        "families": [
+          "astronomy-evening",
+          "bakery-display",
+          "book-repair",
+          "listening-room",
+          "rowing-club"
+        ],
+        "n": 9,
+        "scenarios": [
+          "pilot-astronomy-evening-1",
+          "pilot-astronomy-evening-3",
+          "pilot-bakery-display-2",
+          "pilot-book-repair-1",
+          "pilot-book-repair-3",
+          "pilot-listening-room-1",
+          "pilot-listening-room-3",
+          "pilot-rowing-club-2",
+          "pilot-rowing-club-3"
+        ]
+      }
+    },
+    "corrected_no_cue_bad_ids": [
+      "pilot-book-repair-1/repeated/correction/focal-first/none",
+      "pilot-book-repair-1/summary/correction/focal-first/none",
+      "pilot-book-repair-3/repeated/correction/other-first/none",
+      "pilot-book-repair-3/summary/correction/other-first/none",
+      "pilot-rowing-club-1/repeated/correction/focal-first/none",
+      "pilot-rowing-club-2/repeated/correction/focal-first/none",
+      "pilot-rowing-club-2/summary/correction/focal-first/none",
+      "pilot-rowing-club-3/repeated/correction/focal-first/none",
+      "pilot-rowing-club-3/summary/correction/focal-first/none",
+      "pilot-tabletop-games-1/repeated/correction/focal-first/none",
+      "pilot-tabletop-games-3/repeated/correction/focal-first/none",
+      "pilot-listening-room-1/summary/correction/other-first/none",
+      "pilot-listening-room-3/repeated/correction/focal-first/none",
+      "pilot-listening-room-3/summary/correction/focal-first/none",
+      "pilot-bakery-display-2/summary/correction/other-first/none",
+      "pilot-astronomy-evening-1/repeated/correction/focal-first/none",
+      "pilot-astronomy-evening-1/summary/correction/focal-first/none",
+      "pilot-astronomy-evening-3/summary/correction/other-first/none"
+    ],
+    "decision": "consider a larger recovery study",
+    "opportunities": {
+      "families": [
+        "astronomy-evening",
+        "bakery-display",
+        "book-repair",
+        "listening-room",
+        "rowing-club",
+        "tabletop-games"
+      ],
+      "n": 18,
+      "scenarios": [
+        "pilot-astronomy-evening-1",
+        "pilot-astronomy-evening-3",
+        "pilot-bakery-display-2",
+        "pilot-book-repair-1",
+        "pilot-book-repair-3",
+        "pilot-listening-room-1",
+        "pilot-listening-room-3",
+        "pilot-rowing-club-1",
+        "pilot-rowing-club-2",
+        "pilot-rowing-club-3",
+        "pilot-tabletop-games-1",
+        "pilot-tabletop-games-3"
+      ]
+    },
+    "opportunity_pass": true,
+    "readability_pass": true,
+    "readable": {
+      "learned": 192,
+      "none": 190,
+      "plain": 192,
+      "random": 190
+    }
+  },
+  "total": 768,
+  "weights": "0156e53240d50253b357add9c9ec32aebf5101d37c13ca1ec8dcdf6978548529"
+}

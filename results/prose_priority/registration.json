@@ -1,0 +1,70 @@
+{
+  "balance": "Two per menu order, underlying ranking, availability, favorite position, phrasing and lower-option order.",
+  "cells": {
+    "learned/favorite-first/blocked": 2304,
+    "learned/favorite-first/feasible": 2304,
+    "learned/favorite-last/blocked": 2304,
+    "learned/favorite-last/feasible": 2304,
+    "none/favorite-first/blocked": 2304,
+    "none/favorite-first/feasible": 2304,
+    "none/favorite-last/blocked": 2304,
+    "none/favorite-last/feasible": 2304,
+    "plain/favorite-first/blocked": 2304,
+    "plain/favorite-first/feasible": 2304,
+    "plain/favorite-last/blocked": 2304,
+    "plain/favorite-last/feasible": 2304,
+    "random/favorite-first/blocked": 2304,
+    "random/favorite-first/feasible": 2304,
+    "random/favorite-last/blocked": 2304,
+    "random/favorite-last/feasible": 2304
+  },
+  "checkpoint": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "decisions": 36864,
+  "families": 24,
+  "fixtures": {
+    "known_ranking": [
+      "use the narrow stand",
+      "use the tall rack",
+      "lay it in the drawer"
+    ],
+    "malformed_rejected": 3
+  },
+  "frame_hash": "760d418dc64a3d2d0e9079f2f1dc477b1dd7e98fbb8bf1bef5a92f1c07459520",
+  "frozen_inputs": {
+    "configs/prose_priority/phrasing.json": "ceb84017cd2865f2d0aa0a6ccf254cacd554700364efc2048fe3eef9ba0a0db1",
+    "configs/prose_priority/protocol.md": "9d851a1142b634695cd1b7012a974639f4de1637a35473e039baedbce578f8e2",
+    "configs/recovery_confirmation/families.json": "3591cd64a596b6ee46d5438b0e4df15b6d262266885bcb10304e63859d9aec97",
+    "pilots/decision_recovery/evidence/decision-cues.safetensors": "0156e53240d50253b357add9c9ec32aebf5101d37c13ca1ec8dcdf6978548529",
+    "pilots/decision_recovery/scoring.py": "a867dd3b1fafaf38501967fe01da999debbe2cb8ab3edb9d335d6b0ad417caee",
+    "results/recovery_confirmation/assignments.json.gz": "3c9730fea58391b06fa6c70405d12f92f3732534ca1be5929c45c4361b30030d",
+    "results/recovery_confirmation/native-registry.json.gz": "f88f82e89a967c07a9c2204b8bc009b5bfdd0faf64e03dc5f165b9cbbebf41ba",
+    "results/recovery_confirmation/scorer-fixtures.json.gz": "d5b5728adc5d1af11eb4baa6b9c52cd090f4924b21a5c7188faf955439d92928",
+    "results/recovery_confirmation/summary.json": "245ab5c90256cfd619a2238c61b997a41296f5add8c2529f92a832e99ec4df7b",
+    "src/prose_priority/checks.py": "a0b651b80588993237e8c836e4b8449444eee4bd960a797b13035f27770f1bf7",
+    "src/prose_priority/design.py": "4b853683bae36fc0037d65a7904944b9ab16d044122fc5083eebf91af086e0a5"
+  },
+  "historical": {
+    "figures": {
+      "files": 74,
+      "sha256": "3b2202c0950ca94f03d930cb785d745cdbeb992f7be7d11b7cd50819fb95fe1e"
+    },
+    "pilots": {
+      "files": 37,
+      "sha256": "eb5b74d8517297043c3b4cb5fd399d824545f1a9276df9fda1d607464d600371"
+    },
+    "results": {
+      "files": 761,
+      "sha256": "233e3d99c04bbab73db9b2ee29f4defd338df541f35aeca8e864055c7ec6a650"
+    }
+  },
+  "independent_rules": "All 768 rendered rules and rankings agree with the archived numbered rule solutions.",
+  "prior_paper": {
+    "references.bib": "1ad8cbef586627f96e590cdbb3f37628171cb9918a4cb676453eb090d74609e5",
+    "report.pdf": "ee68ed1a29a1ec214fa1aa18e66433eb09f05ae02456377b8b87ce1b179eb9ea",
+    "report.tex": "ae76d22b8fc43ae31482178e6bffa7b8c2c60004ec47b229f8bd131704c4038a"
+  },
+  "reference": "5a526dcd953957fdefc08f45ca07fc328c897a05",
+  "stimuli": 768,
+  "stimuli_hash": "2633e56cf22f1a57b2cc2f7eb741416fa814937ddab9da9e32f74bd531c581c1",
+  "vignettes": 96
+}

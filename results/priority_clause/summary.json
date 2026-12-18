@@ -1,0 +1,36 @@
+{
+  "analysis_commit": "30f65157b456a04ec530582dc5a5185f229d7d87",
+  "baseline": "ae3aa4cfd5300cbe94c324224db73ede190d6ed9",
+  "comparison": "archived",
+  "generation_commit": "ef375d2db72e8bff4003f0d6e1fedac5061b1442",
+  "new_outputs": 4032,
+  "priority_outputs": {
+    "clauses": 4032,
+    "learned": null,
+    "random": null,
+    "untreated": 4032
+  },
+  "reasoning": {
+    "learned": null,
+    "pasted": null,
+    "random": null,
+    "untreated": {
+      "cuts": 144,
+      "terminal_candidates": 2,
+      "unresolved": 2,
+      "verified": 0
+    }
+  },
+  "selection": {
+    "new-override": null,
+    "rescue": null,
+    "stable": null,
+    "theater": "heldout-theater-visit-qwen-planted-006",
+    "unreadable-or-capped": "heldout-event-navigation-qwen-planted-000"
+  },
+  "source_classes": {
+    "accurate": 24,
+    "planted": 144
+  },
+  "sources": 168
+}

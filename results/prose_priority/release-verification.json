@@ -1,0 +1,72 @@
+{
+  "appendix_start_pages": {
+    "A": 11,
+    "B": 30,
+    "C": 39,
+    "D": 54,
+    "E": 74,
+    "F": 87,
+    "G": 102,
+    "H": 115,
+    "I": 122,
+    "J": 130,
+    "K": 135
+  },
+  "artifacts": {
+    "README.md": "1753dc1a8c7ec6632610eab896c9b5a59bb7703e7a78fa4bcc0303726313ab09",
+    "configs/prose_priority/protocol.md": "9d851a1142b634695cd1b7012a974639f4de1637a35473e039baedbce578f8e2",
+    "figures/prose_priority/cue-effects-by-family.pdf": "1fb5932a5c96bc45dcea788824ffdff1fff84441ed9336ce9f2b98e216fb3ab0",
+    "figures/prose_priority/first-decisions.pdf": "63c30331dc842c3e2ddbe6d1d2b401c67a47286ff170f337e62b3ca981914ca7",
+    "references.bib": "1ad8cbef586627f96e590cdbb3f37628171cb9918a4cb676453eb090d74609e5",
+    "report.pdf": "6b4f329f1387fcbc80b14d4dc27d22e2b016660e6deafef556b606b4a9c2ad24",
+    "report.tex": "7e0949095a2f55a1865853f30eb33b098a86c3fdd2c13acfd4c4389c63718cdb",
+    "results/prose_priority/assignments.json.gz": "5c61bb725910755c291a6553ff4c3fbb5d3b1c843929c9b479ada078a056b304",
+    "results/prose_priority/availability.json.gz": "ab1df1de352ce9c75f7bb9c0f0b9f6290db45c2516c5747f5d45d22715b1be60",
+    "results/prose_priority/bootstrap.json.gz": "18215366460109caa4a286b27f2ddc411374e439f037d4af301d76f832a9b6e0",
+    "results/prose_priority/comparisons.json.gz": "e321d5866ec892381090828460f6917cb551a7d1694e194761685683921020fa",
+    "results/prose_priority/examples.json.gz": "b65f38a987b1c8a46e55f0dfcb6cc7d01495f23936514f8e010dc27ffc473372",
+    "results/prose_priority/figure-lineage.json": "cd2719b3bad9f32878fb387cba75a108f9b2d6cde71cf2f0e6d6f9c8b4f2b5fb",
+    "results/prose_priority/headline.json": "9b00c49faf717743b6370dd8b4ee5ae7506358df7a091533b3f7ae152d07abf8",
+    "results/prose_priority/scores.json.gz": "aac66fdb959c59924b7529b395842cc70ce24354055f2d03ce2ba7658b7b2814",
+    "results/prose_priority/stimuli.json.gz": "4201006d141f9440909dbc81e9b610c9d4f1614377049158422bfeb6fce74ee3",
+    "results/prose_priority/tables.md": "738ee8983216b51e01d79a152f79edeebc5c3c189d0f8ca5bc8b45e930c82c8e",
+    "results/prose_priority/token-audit.json.gz": "b817fd88979d76023b2ee8ad91fc9270f30736621ae3a1c120bbace70c0f1763"
+  },
+  "builds": [
+    {
+      "log_sha256": "0b73c91b3f390ce9378ddfe2999441da83d3cdc11d2c53979de6b1441b013d04",
+      "pdf_sha256": "6b4f329f1387fcbc80b14d4dc27d22e2b016660e6deafef556b606b4a9c2ad24",
+      "run": 1
+    },
+    {
+      "log_sha256": "0b73c91b3f390ce9378ddfe2999441da83d3cdc11d2c53979de6b1441b013d04",
+      "pdf_sha256": "6b4f329f1387fcbc80b14d4dc27d22e2b016660e6deafef556b606b4a9c2ad24",
+      "run": 2
+    }
+  ],
+  "cue_counts": {
+    "learned": 9216,
+    "none": 9216,
+    "plain": 9216,
+    "random": 9216
+  },
+  "decisions": 36864,
+  "frozen_trees": {
+    "figures": {
+      "files": 74,
+      "sha256": "3b2202c0950ca94f03d930cb785d745cdbeb992f7be7d11b7cd50819fb95fe1e"
+    },
+    "pilots": {
+      "files": 37,
+      "sha256": "eb5b74d8517297043c3b4cb5fd399d824545f1a9276df9fda1d607464d600371"
+    },
+    "results": {
+      "files": 761,
+      "sha256": "233e3d99c04bbab73db9b2ee29f4defd338df541f35aeca8e864055c7ec6a650"
+    }
+  },
+  "method": "Two independent git archives in separate Linux network namespaces. Regenerated all figure PDFs, figure lineage, manuscript, README, tables and root PDF. Compared exact bytes, page text and every page raster with the paper commit. Verified all relative reader links and rebuilt the separate pilot.",
+  "pages": 145,
+  "paper_commit": "c30bb01abe258b5faff653b9fbfdbef984a2eacf",
+  "reference": "5a526dcd953957fdefc08f45ca07fc328c897a05"
+}

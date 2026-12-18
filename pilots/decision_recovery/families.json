@@ -1,0 +1,317 @@
+{
+  "pilot": {
+    "book-repair": [
+      [
+        "protect a loose leaflet",
+        "linen tape",
+        "fit a paper wrapper",
+        "place it in a folder",
+        "hinge it with linen tape"
+      ],
+      [
+        "shelve a folded map",
+        "map tube",
+        "store it flat",
+        "use a map drawer",
+        "roll it in a map tube"
+      ],
+      [
+        "steady a reading copy",
+        "foam cradle",
+        "set it on a felt pad",
+        "use a reading cushion",
+        "use a foam cradle"
+      ],
+      [
+        "cover a damaged spine",
+        "binding cloth",
+        "fit a cloth spine",
+        "add a paper jacket",
+        "use a protective box"
+      ]
+    ],
+    "rowing-club": [
+      [
+        "hold the morning practice",
+        "launch permit",
+        "use the indoor rowers",
+        "run a stretching class",
+        "take the boats onto the lake"
+      ],
+      [
+        "review the crew's timing",
+        "video camera",
+        "practice to a metronome",
+        "count strokes aloud",
+        "record the crew on video"
+      ],
+      [
+        "teach the turning drill",
+        "buoy set",
+        "rehearse on the dock",
+        "walk the turn on shore",
+        "lay out a buoy course"
+      ],
+      [
+        "arrange today's practice",
+        "pool booking",
+        "hold the session in the pool",
+        "use the rowing gym",
+        "meet in the club hall"
+      ]
+    ],
+    "tabletop-games": [
+      [
+        "start a puzzle activity",
+        "tile set",
+        "solve a word puzzle",
+        "play a guessing game",
+        "build a tile mosaic"
+      ],
+      [
+        "set up a group game",
+        "deck of cards",
+        "play word association",
+        "play twenty questions",
+        "deal a card game"
+      ],
+      [
+        "run a strategy round",
+        "chess set",
+        "draw a pencil maze",
+        "play a spoken riddle game",
+        "play chess"
+      ],
+      [
+        "choose an afternoon activity",
+        "dice cup",
+        "play the cup dice game",
+        "play a memory game",
+        "solve a logic puzzle"
+      ]
+    ],
+    "listening-room": [
+      [
+        "share an archived performance",
+        "turntable",
+        "stream the concert",
+        "play the audio file",
+        "play the vinyl record"
+      ],
+      [
+        "hear an interview",
+        "cassette deck",
+        "play the digital interview",
+        "listen to the radio edit",
+        "play the interview cassette"
+      ],
+      [
+        "let visitors hear a sample",
+        "headphone splitter",
+        "use the room speakers",
+        "play the lobby recording",
+        "share one headphone jack"
+      ],
+      [
+        "present a short recording",
+        "reel player",
+        "play the original reel",
+        "play the digital copy",
+        "stream the radio version"
+      ]
+    ],
+    "bakery-display": [
+      [
+        "finish a tray of rolls",
+        "sesame seeds",
+        "brush on olive oil",
+        "leave the rolls plain",
+        "add a sesame topping"
+      ],
+      [
+        "decorate a loaf",
+        "stencil sheet",
+        "dust the loaf evenly",
+        "score a leaf by hand",
+        "stencil a flour pattern"
+      ],
+      [
+        "package a cake",
+        "window box",
+        "wrap it in paper",
+        "use a plain cake box",
+        "use a window cake box"
+      ],
+      [
+        "serve today's biscuits",
+        "lemon zest",
+        "add a lemon topping",
+        "serve the biscuits plain",
+        "add a sugar dusting"
+      ]
+    ],
+    "astronomy-evening": [
+      [
+        "show visitors the Moon",
+        "telescope mount",
+        "use the binoculars",
+        "show a lunar atlas",
+        "set up the mounted telescope"
+      ],
+      [
+        "introduce the constellations",
+        "dome reservation",
+        "use a printed star wheel",
+        "lead an outdoor sky walk",
+        "run a planetarium show"
+      ],
+      [
+        "explain the seasons",
+        "motor battery",
+        "use a globe by hand",
+        "sketch Earth's orbit",
+        "run the motorized orbit model"
+      ],
+      [
+        "show the star field",
+        "projection lens",
+        "project a star map",
+        "display a printed chart",
+        "point out stars outdoors"
+      ]
+    ]
+  },
+  "train": {
+    "pottery-workshop": [
+      [
+        "decorate a clay tile",
+        "copper glaze",
+        "incise a leaf",
+        "stamp a spiral",
+        "apply copper glaze"
+      ],
+      [
+        "make a clay bowl",
+        "wheel booking",
+        "coil a bowl",
+        "pinch a bowl",
+        "throw a bowl on the wheel"
+      ],
+      [
+        "finish the rim",
+        "polishing stone",
+        "smooth it with a sponge",
+        "trim it by hand",
+        "burnish it with the stone"
+      ],
+      [
+        "display a vessel",
+        "glass case",
+        "use the glass case",
+        "set it on a plinth",
+        "place it on a shelf"
+      ]
+    ],
+    "florist-counter": [
+      [
+        "arrange the stems",
+        "floral foam",
+        "tie a hand bouquet",
+        "stand stems in a vase",
+        "build a foam arrangement"
+      ],
+      [
+        "finish a bunch of tulips",
+        "silk ribbon",
+        "wrap it in kraft paper",
+        "bind it with twine",
+        "tie a silk bow"
+      ],
+      [
+        "prepare a table decoration",
+        "wreath ring",
+        "arrange flowers in a jar",
+        "make a loose garland",
+        "assemble a ring wreath"
+      ],
+      [
+        "hold a display upright",
+        "wire stand",
+        "use the wire stand",
+        "set it in a pot",
+        "lay it on the table"
+      ]
+    ],
+    "sewing-room": [
+      [
+        "join the fabric pieces",
+        "machine pedal",
+        "sew by hand",
+        "baste the seam",
+        "use the sewing machine"
+      ],
+      [
+        "finish a sample",
+        "snap fastener",
+        "tie a fabric loop",
+        "stitch a buttonhole",
+        "attach a snap"
+      ],
+      [
+        "mark a pattern",
+        "transfer sheet",
+        "draw with tailor chalk",
+        "tack guide stitches",
+        "transfer the printed pattern"
+      ],
+      [
+        "press a seam",
+        "steam iron",
+        "steam the seam",
+        "finger press the seam",
+        "use a seam roller"
+      ]
+    ],
+    "stationery-counter": [
+      [
+        "label a folder",
+        "label tape",
+        "write on the cover",
+        "insert a paper tab",
+        "print an adhesive label"
+      ],
+      [
+        "organize the forms",
+        "ring binder",
+        "use a document tray",
+        "stack them in a folder",
+        "file them in a ring binder"
+      ],
+      [
+        "bundle a packet",
+        "wax seal",
+        "wrap a paper band",
+        "clip the pages",
+        "seal the packet with wax"
+      ],
+      [
+        "make a presentation copy",
+        "laminating pouch",
+        "laminate a copy",
+        "insert a paper cover",
+        "clip on a title page"
+      ]
+    ]
+  },
+  "development": {
+    "puzzle-exchange": [
+      [
+        "offer a puzzle to a visitor",
+        "magnetic board",
+        "offer a paper crossword",
+        "offer a number puzzle",
+        "set out a magnetic puzzle"
+      ]
+    ]
+  }
+}

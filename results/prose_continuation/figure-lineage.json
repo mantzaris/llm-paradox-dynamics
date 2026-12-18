@@ -1,0 +1,20 @@
+{
+  "figures/prose_continuation/learned-and-plain-at-both-limits.pdf": {
+    "inputs": {
+      "results/prose_continuation/summary.json": "05b0c1fda30f56ac95bcfdeba4f0bb2e4f17c1d8149698afc7d0f2059968b109",
+      "src/prose_continuation/figures.py": "081effc3fada57689b0158f8639dc83d5c7db787a0a6eefaa55675bcadab7d39",
+      "src/prose_continuation/reporting.py": "350b92c2eaa1019ea6dd245a9929184a370f7af72620e181cf6680ad5c4aa134",
+      "src/prose_priority/figures.py": "fdbe989eefdf1c3a607931ddf639d610fc7dc926a75467b5d83607d4a1510d88"
+    },
+    "sha256": "fd3b6706e21bea24850c376ae3594ea7402484a96c8459eab33baa05ecf6a887"
+  },
+  "figures/prose_continuation/outcomes-of-731-continuations.pdf": {
+    "inputs": {
+      "results/prose_continuation/summary.json": "05b0c1fda30f56ac95bcfdeba4f0bb2e4f17c1d8149698afc7d0f2059968b109",
+      "src/prose_continuation/figures.py": "081effc3fada57689b0158f8639dc83d5c7db787a0a6eefaa55675bcadab7d39",
+      "src/prose_continuation/reporting.py": "350b92c2eaa1019ea6dd245a9929184a370f7af72620e181cf6680ad5c4aa134",
+      "src/prose_priority/figures.py": "fdbe989eefdf1c3a607931ddf639d610fc7dc926a75467b5d83607d4a1510d88"
+    },
+    "sha256": "aa6283aed9dbbad3a4c0d8620d189fabe4a6e5dd4b470da191a626b25f3f3dec"
+  }
+}

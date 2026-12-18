@@ -1,0 +1,1346 @@
+[
+  {
+    "id": "coffee-counter",
+    "title": "coffee counter",
+    "extra": "stamp a loyalty card",
+    "resource": "loyalty stamp",
+    "scenarios": [
+      {
+        "goal": "serve a cold coffee",
+        "actions": [
+          "pour a cold brew",
+          "shake an iced espresso",
+          "serve a chilled filter coffee"
+        ],
+        "resources": [
+          "cold brew jug",
+          "cocktail shaker"
+        ]
+      },
+      {
+        "goal": "offer a tasting portion",
+        "actions": [
+          "serve it in a ceramic cup",
+          "pour it into a glass",
+          "offer a paper sample cup"
+        ],
+        "resources": [
+          "tasting cup",
+          "sample glass"
+        ]
+      },
+      {
+        "goal": "prepare a table order",
+        "actions": [
+          "take it on a wooden tray",
+          "carry it in a drink holder",
+          "deliver the cups one at a time"
+        ],
+        "resources": [
+          "wooden tray",
+          "drink holder"
+        ]
+      },
+      {
+        "goal": "cool a fresh brew",
+        "actions": [
+          "use the cooling carafe",
+          "use a chilled pitcher",
+          "let it cool on the counter"
+        ],
+        "resources": [
+          "cooling carafe",
+          "chilled pitcher"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shoe-care",
+    "title": "shoe care counter",
+    "extra": "emboss the owner's initials",
+    "resource": "initials die",
+    "scenarios": [
+      {
+        "goal": "freshen a pair of loafers",
+        "actions": [
+          "buff with a horsehair brush",
+          "polish with a cotton mitt",
+          "wipe with a soft rag"
+        ],
+        "resources": [
+          "horsehair brush",
+          "cotton mitt"
+        ]
+      },
+      {
+        "goal": "store a pair overnight",
+        "actions": [
+          "place them on a shoe tree",
+          "put them in a boot bag",
+          "leave them on the open shelf"
+        ],
+        "resources": [
+          "shoe tree",
+          "boot bag"
+        ]
+      },
+      {
+        "goal": "replace a worn fastening",
+        "actions": [
+          "fit a round lace",
+          "fit a flat lace",
+          "use the spare elastic ties"
+        ],
+        "resources": [
+          "round lace",
+          "flat lace"
+        ]
+      },
+      {
+        "goal": "protect shoes in transit",
+        "actions": [
+          "pack them in a rigid carton",
+          "use a padded shoe pouch",
+          "wrap the shoes in tissue"
+        ],
+        "resources": [
+          "rigid carton",
+          "padded shoe pouch"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "laundrette",
+    "title": "self-service laundry",
+    "extra": "add a lavender finish",
+    "resource": "lavender sachet",
+    "scenarios": [
+      {
+        "goal": "dry a wet blanket",
+        "actions": [
+          "use the large tumble dryer",
+          "hang it in the drying room",
+          "use the covered line"
+        ],
+        "resources": [
+          "large dryer token",
+          "drying room pass"
+        ]
+      },
+      {
+        "goal": "separate a delicate load",
+        "actions": [
+          "use a mesh bag",
+          "put it in a fabric sleeve",
+          "wash the items individually"
+        ],
+        "resources": [
+          "mesh laundry bag",
+          "fabric sleeve"
+        ]
+      },
+      {
+        "goal": "take home a dry load",
+        "actions": [
+          "hire a rolling basket",
+          "buy a canvas sack",
+          "carry the folded load by hand"
+        ],
+        "resources": [
+          "rolling basket",
+          "canvas sack"
+        ]
+      },
+      {
+        "goal": "finish a tablecloth",
+        "actions": [
+          "use the roller press",
+          "use the ironing board",
+          "smooth it on the folding table"
+        ],
+        "resources": [
+          "roller press pass",
+          "ironing board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eyewear-counter",
+    "title": "eyewear accessories counter",
+    "extra": "engrave a case lid",
+    "resource": "engraving stencil",
+    "scenarios": [
+      {
+        "goal": "protect a pair of glasses",
+        "actions": [
+          "use a hard shell case",
+          "use a padded glasses pouch",
+          "keep the glasses in the lined drawer"
+        ],
+        "resources": [
+          "hard shell case",
+          "padded glasses pouch"
+        ]
+      },
+      {
+        "goal": "present a frame sample",
+        "actions": [
+          "mount it on the rotating stand",
+          "set it on the mirrored plinth",
+          "lay it on the counter mat"
+        ],
+        "resources": [
+          "rotating stand",
+          "mirrored plinth"
+        ]
+      },
+      {
+        "goal": "attach a display price",
+        "actions": [
+          "tie on a paper tag",
+          "clip on a shelf label",
+          "write the price on the counter card"
+        ],
+        "resources": [
+          "paper tag",
+          "shelf label clip"
+        ]
+      },
+      {
+        "goal": "clean a display frame",
+        "actions": [
+          "use the microfiber cloth",
+          "use the lens wipe",
+          "use the counter cleaning station"
+        ],
+        "resources": [
+          "microfiber cloth",
+          "sealed lens wipe"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cycle-hire",
+    "title": "cycle hire counter",
+    "extra": "print a souvenir route map",
+    "resource": "souvenir map roll",
+    "scenarios": [
+      {
+        "goal": "issue a hire cycle",
+        "actions": [
+          "lend a step-through bicycle",
+          "lend a folding bicycle",
+          "lend a city bicycle"
+        ],
+        "resources": [
+          "step-through bicycle",
+          "folding bicycle"
+        ]
+      },
+      {
+        "goal": "provide space for a rider's bag",
+        "actions": [
+          "attach a rear basket",
+          "lend a handlebar pouch",
+          "use the staffed bag check"
+        ],
+        "resources": [
+          "rear basket",
+          "handlebar pouch"
+        ]
+      },
+      {
+        "goal": "mark a bike during a group hire",
+        "actions": [
+          "attach a colored pennant",
+          "fit a numbered plate",
+          "write its number on the hire slip"
+        ],
+        "resources": [
+          "colored pennant",
+          "numbered plate"
+        ]
+      },
+      {
+        "goal": "return a rented cycle",
+        "actions": [
+          "leave it in the return locker",
+          "use the numbered docking bay",
+          "hand it to the attendant"
+        ],
+        "resources": [
+          "return locker code",
+          "docking bay key"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "campground",
+    "title": "campground reception",
+    "extra": "stamp a souvenir trail card",
+    "resource": "trail stamp",
+    "scenarios": [
+      {
+        "goal": "assign a campsite",
+        "actions": [
+          "use the meadow pitch",
+          "use the creek pitch",
+          "use the open field pitch"
+        ],
+        "resources": [
+          "meadow booking slip",
+          "creek booking slip"
+        ]
+      },
+      {
+        "goal": "store food overnight",
+        "actions": [
+          "use the campsite cooler",
+          "use the insulated chest",
+          "leave it with reception"
+        ],
+        "resources": [
+          "cooler key",
+          "insulated chest"
+        ]
+      },
+      {
+        "goal": "identify a booked pitch",
+        "actions": [
+          "put up a wooden marker",
+          "clip a sign to the post",
+          "write the name on the board"
+        ],
+        "resources": [
+          "wooden marker",
+          "post clip"
+        ]
+      },
+      {
+        "goal": "seat a group at supper",
+        "actions": [
+          "reserve a picnic bench",
+          "lend folding stools",
+          "use the common dining seats"
+        ],
+        "resources": [
+          "bench reservation",
+          "folding stools"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bowling-alley",
+    "title": "bowling alley",
+    "extra": "print a souvenir scorecard",
+    "resource": "souvenir card stock",
+    "scenarios": [
+      {
+        "goal": "start a practice session",
+        "actions": [
+          "open the upstairs lane",
+          "open the window lane",
+          "use the walk-in lane"
+        ],
+        "resources": [
+          "upstairs lane token",
+          "window lane token"
+        ]
+      },
+      {
+        "goal": "show the team scores",
+        "actions": [
+          "use the overhead screen",
+          "use the portable scoreboard",
+          "keep score on the counter sheet"
+        ],
+        "resources": [
+          "screen remote",
+          "portable scoreboard"
+        ]
+      },
+      {
+        "goal": "return a ball to the desk",
+        "actions": [
+          "use the ball trolley",
+          "set it on the transfer cradle",
+          "carry it to the attendant"
+        ],
+        "resources": [
+          "ball trolley",
+          "transfer cradle"
+        ]
+      },
+      {
+        "goal": "provide practice footwear",
+        "actions": [
+          "lend the lace-up shoes",
+          "lend the strap shoes",
+          "use the standard rental shoes"
+        ],
+        "resources": [
+          "lace-up pair",
+          "strap pair"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aquarium-gallery",
+    "title": "aquarium visitor gallery",
+    "extra": "stamp a fish silhouette on a postcard",
+    "resource": "fish stamp",
+    "scenarios": [
+      {
+        "goal": "introduce the reef exhibit",
+        "actions": [
+          "show the reef film",
+          "use the flip chart",
+          "give the gallery talk"
+        ],
+        "resources": [
+          "reef film player",
+          "reef flip chart"
+        ]
+      },
+      {
+        "goal": "let a visitor examine shell shapes",
+        "actions": [
+          "use the hand lens",
+          "set out the shell casts",
+          "show the wall photographs"
+        ],
+        "resources": [
+          "hand lens",
+          "shell casts"
+        ]
+      },
+      {
+        "goal": "explain the tank layout",
+        "actions": [
+          "offer the foldout plan",
+          "use the scale model",
+          "point out the labeled windows"
+        ],
+        "resources": [
+          "foldout tank plan",
+          "tank model"
+        ]
+      },
+      {
+        "goal": "identify fish at the window",
+        "actions": [
+          "hand out the fish wheel",
+          "lend the species booklet",
+          "read the permanent panel"
+        ],
+        "resources": [
+          "fish wheel",
+          "species booklet"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hotel-housekeeping",
+    "title": "hotel housekeeping desk",
+    "extra": "add a monogram to a towel",
+    "resource": "monogram patch",
+    "scenarios": [
+      {
+        "goal": "replace a guest's pillow",
+        "actions": [
+          "deliver a feather pillow",
+          "deliver a foam pillow",
+          "deliver a standard spare pillow"
+        ],
+        "resources": [
+          "feather pillow",
+          "foam pillow"
+        ]
+      },
+      {
+        "goal": "send towels upstairs",
+        "actions": [
+          "use the linen cart",
+          "use the canvas hamper",
+          "carry the towels by hand"
+        ],
+        "resources": [
+          "linen cart",
+          "canvas hamper"
+        ]
+      },
+      {
+        "goal": "cover a sofa for storage",
+        "actions": [
+          "fit the tailored cover",
+          "wrap it in a dust sheet",
+          "use the standard room cover"
+        ],
+        "resources": [
+          "tailored sofa cover",
+          "dust sheet"
+        ]
+      },
+      {
+        "goal": "supply a bedside blanket",
+        "actions": [
+          "bring a wool throw",
+          "bring a cotton quilt",
+          "bring the house blanket"
+        ],
+        "resources": [
+          "wool throw",
+          "cotton quilt"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cheese-counter",
+    "title": "cheese counter",
+    "extra": "add a wax medallion to the parcel",
+    "resource": "wax medallion",
+    "scenarios": [
+      {
+        "goal": "cut a tasting portion",
+        "actions": [
+          "use the wire slicer",
+          "use the tasting plane",
+          "use the counter knife"
+        ],
+        "resources": [
+          "wire slicer",
+          "cheese plane"
+        ]
+      },
+      {
+        "goal": "wrap a cheese wedge",
+        "actions": [
+          "fold it in waxed paper",
+          "box it in thin wood",
+          "use the plain counter wrap"
+        ],
+        "resources": [
+          "waxed paper",
+          "wooden cheese box"
+        ]
+      },
+      {
+        "goal": "label a sample platter",
+        "actions": [
+          "use slate markers",
+          "set out paper flags",
+          "write the names on the menu board"
+        ],
+        "resources": [
+          "slate markers",
+          "paper flags"
+        ]
+      },
+      {
+        "goal": "offer a tasting accompaniment",
+        "actions": [
+          "serve oat crackers",
+          "serve sliced pears",
+          "offer plain bread"
+        ],
+        "resources": [
+          "oat crackers",
+          "ripe pears"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ferry-terminal",
+    "title": "ferry passenger terminal",
+    "extra": "issue a commemorative boarding card",
+    "resource": "commemorative card blank",
+    "scenarios": [
+      {
+        "goal": "seat waiting passengers",
+        "actions": [
+          "open the heated lounge",
+          "open the terrace seats",
+          "use the main waiting area"
+        ],
+        "resources": [
+          "lounge access key",
+          "terrace access key"
+        ]
+      },
+      {
+        "goal": "help a traveler board with bags",
+        "actions": [
+          "lend a luggage trolley",
+          "provide a carrying strap",
+          "offer the porter's help"
+        ],
+        "resources": [
+          "luggage trolley",
+          "carrying strap"
+        ]
+      },
+      {
+        "goal": "announce today's crossing",
+        "actions": [
+          "use the platform loudspeaker",
+          "display it on the departure monitor",
+          "write it on the departure board"
+        ],
+        "resources": [
+          "platform microphone",
+          "monitor controller"
+        ]
+      },
+      {
+        "goal": "hand out crossing details",
+        "actions": [
+          "give a pocket timetable",
+          "give a folded sailing guide",
+          "read the details at the counter"
+        ],
+        "resources": [
+          "pocket timetable",
+          "sailing guide"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "model-railway",
+    "title": "model railway club",
+    "extra": "add a personalized wagon number",
+    "resource": "wagon number transfers",
+    "scenarios": [
+      {
+        "goal": "demonstrate a passenger service",
+        "actions": [
+          "run the blue railcar",
+          "run the two-car local",
+          "run the club passenger train"
+        ],
+        "resources": [
+          "blue railcar",
+          "two-car local train"
+        ]
+      },
+      {
+        "goal": "display a station building",
+        "actions": [
+          "place it on the hill module",
+          "place it on the village board",
+          "use the club display table"
+        ],
+        "resources": [
+          "hill module",
+          "village board"
+        ]
+      },
+      {
+        "goal": "stage a freight scene",
+        "actions": [
+          "set out the coal wagons",
+          "set out the timber trucks",
+          "use the empty goods yard"
+        ],
+        "resources": [
+          "coal wagons",
+          "timber trucks"
+        ]
+      },
+      {
+        "goal": "show a track plan",
+        "actions": [
+          "unroll the track diagram",
+          "set up the magnetic layout",
+          "trace the route on the tabletop"
+        ],
+        "resources": [
+          "rolled track diagram",
+          "magnetic layout board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kite-field",
+    "title": "kite field kiosk",
+    "extra": "print a kite-shaped souvenir",
+    "resource": "kite print block",
+    "scenarios": [
+      {
+        "goal": "lend a beginner kite",
+        "actions": [
+          "lend a diamond kite",
+          "lend a sled kite",
+          "lend the club starter kite"
+        ],
+        "resources": [
+          "diamond kite",
+          "sled kite"
+        ]
+      },
+      {
+        "goal": "mark the launch area",
+        "actions": [
+          "put out the yellow cones",
+          "set out a windsock pole",
+          "use the painted line"
+        ],
+        "resources": [
+          "yellow cones",
+          "windsock pole"
+        ]
+      },
+      {
+        "goal": "pack a demonstration kite",
+        "actions": [
+          "slide the kite into its rigid carrier",
+          "put it in a cloth bag",
+          "fold it into the supply box"
+        ],
+        "resources": [
+          "rigid kite carrier",
+          "kite cloth bag"
+        ]
+      },
+      {
+        "goal": "show a tail design",
+        "actions": [
+          "display a ribbon tail",
+          "display a bow tail",
+          "show the sample in the field guide"
+        ],
+        "resources": [
+          "ribbon tail",
+          "bow tail"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clock-shop",
+    "title": "clock showroom",
+    "extra": "stamp a brass maker's plaque",
+    "resource": "maker's stamp",
+    "scenarios": [
+      {
+        "goal": "show a clock face",
+        "actions": [
+          "use the tilted easel",
+          "use the glass stand",
+          "lay it on the felt counter"
+        ],
+        "resources": [
+          "tilted easel",
+          "glass stand"
+        ]
+      },
+      {
+        "goal": "demonstrate a chime",
+        "actions": [
+          "play the mantel clock",
+          "play the gallery clock",
+          "use the shop chime recording"
+        ],
+        "resources": [
+          "mantel clock key",
+          "gallery clock key"
+        ]
+      },
+      {
+        "goal": "present a watchband sample",
+        "actions": [
+          "use the wrist form",
+          "use the upright band rack",
+          "lay it on the sample pad"
+        ],
+        "resources": [
+          "wrist form",
+          "band rack"
+        ]
+      },
+      {
+        "goal": "wrap a small timepiece",
+        "actions": [
+          "use the fitted watch box",
+          "use the velvet roll",
+          "use the plain shop carton"
+        ],
+        "resources": [
+          "fitted watch box",
+          "velvet roll"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ice-rink",
+    "title": "ice rink reception",
+    "extra": "print a souvenir skate tag",
+    "resource": "skate tag blank",
+    "scenarios": [
+      {
+        "goal": "issue a skate rental",
+        "actions": [
+          "lend the buckle skates",
+          "lend the lace skates",
+          "lend the standard rental pair"
+        ],
+        "resources": [
+          "buckle skate pair",
+          "lace skate pair"
+        ]
+      },
+      {
+        "goal": "store a skater's coat",
+        "actions": [
+          "use the tall locker",
+          "use the coat cabinet",
+          "use the staffed coat rail"
+        ],
+        "resources": [
+          "tall locker token",
+          "coat cabinet key"
+        ]
+      },
+      {
+        "goal": "seat a practice group",
+        "actions": [
+          "reserve the rinkside bench",
+          "reserve the viewing booth",
+          "use the public seats"
+        ],
+        "resources": [
+          "rinkside bench ticket",
+          "viewing booth pass"
+        ]
+      },
+      {
+        "goal": "announce a group session",
+        "actions": [
+          "use the desk bell",
+          "use the rink microphone",
+          "have the attendant call the group"
+        ],
+        "resources": [
+          "desk bell",
+          "rink microphone"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "beach-rental",
+    "title": "beach rental hut",
+    "extra": "add a resort crest to a hire tag",
+    "resource": "crest stamp",
+    "scenarios": [
+      {
+        "goal": "provide shade for a visitor",
+        "actions": [
+          "lend a striped parasol",
+          "lend a beach canopy",
+          "offer the public shade shelter"
+        ],
+        "resources": [
+          "striped parasol",
+          "beach canopy"
+        ]
+      },
+      {
+        "goal": "provide a place to sit",
+        "actions": [
+          "lend a sling chair",
+          "lend a folding lounger",
+          "offer the boardwalk bench"
+        ],
+        "resources": [
+          "sling chair",
+          "folding lounger"
+        ]
+      },
+      {
+        "goal": "keep a picnic cool",
+        "actions": [
+          "lend a cool bag",
+          "lend an ice chest",
+          "use the hut refrigerator"
+        ],
+        "resources": [
+          "insulated cool bag",
+          "ice chest"
+        ]
+      },
+      {
+        "goal": "carry equipment to the sand",
+        "actions": [
+          "borrow a beach wagon",
+          "borrow a mesh carrier",
+          "carry the items separately"
+        ],
+        "resources": [
+          "beach wagon",
+          "mesh carrier"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "orchard-packing",
+    "title": "orchard packing shed",
+    "extra": "attach the harvest festival seal",
+    "resource": "festival seal",
+    "scenarios": [
+      {
+        "goal": "sort a tray of apples",
+        "actions": [
+          "use the sizing rings",
+          "use the slotted grader",
+          "sort by the painted size guide"
+        ],
+        "resources": [
+          "sizing rings",
+          "slotted grader"
+        ]
+      },
+      {
+        "goal": "pack a peach sample",
+        "actions": [
+          "use a fiber punnet",
+          "use a shallow crate",
+          "use the standard fruit tray"
+        ],
+        "resources": [
+          "fiber punnet",
+          "shallow crate"
+        ]
+      },
+      {
+        "goal": "mark a pear batch",
+        "actions": [
+          "use the date roller",
+          "clip on the batch tag",
+          "write on the crate end"
+        ],
+        "resources": [
+          "date roller",
+          "batch tag"
+        ]
+      },
+      {
+        "goal": "move empty harvest boxes",
+        "actions": [
+          "use the pallet cart",
+          "use the box dolly",
+          "carry the empty boxes individually"
+        ],
+        "resources": [
+          "pallet cart",
+          "box dolly"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "baggage-room",
+    "title": "left luggage office",
+    "extra": "add a souvenir travel sticker",
+    "resource": "souvenir sticker sheet",
+    "scenarios": [
+      {
+        "goal": "store a small suitcase",
+        "actions": [
+          "use the narrow locker",
+          "use the luggage cage",
+          "use the staffed storage shelf"
+        ],
+        "resources": [
+          "narrow locker key",
+          "cage tag"
+        ]
+      },
+      {
+        "goal": "identify a checked bag",
+        "actions": [
+          "attach a numbered disc",
+          "clip on a claim ribbon",
+          "tie on the standard ticket"
+        ],
+        "resources": [
+          "numbered disc",
+          "claim ribbon"
+        ]
+      },
+      {
+        "goal": "return an oversize case",
+        "actions": [
+          "use the low platform cart",
+          "use the baggage barrow",
+          "ask the counter porter to carry it"
+        ],
+        "resources": [
+          "low platform cart",
+          "baggage barrow"
+        ]
+      },
+      {
+        "goal": "cover a stored garment bag",
+        "actions": [
+          "use a garment sleeve",
+          "use a protective bag cover",
+          "hang it in the covered storage bay"
+        ],
+        "resources": [
+          "garment sleeve",
+          "bag cover"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flooring-showroom",
+    "title": "flooring showroom",
+    "extra": "press the shop crest onto a sample tag",
+    "resource": "sample crest die",
+    "scenarios": [
+      {
+        "goal": "show a tile combination",
+        "actions": [
+          "use the magnetic tile panel",
+          "use the floor display frame",
+          "lay the tiles on the counter"
+        ],
+        "resources": [
+          "magnetic tile panel",
+          "floor display frame"
+        ]
+      },
+      {
+        "goal": "prepare a carpet sample",
+        "actions": [
+          "attach the edge binding",
+          "fit the display clip",
+          "offer the plain carpet swatch"
+        ],
+        "resources": [
+          "edge binding strip",
+          "display clip"
+        ]
+      },
+      {
+        "goal": "show a wood finish",
+        "actions": [
+          "use the oak sample board",
+          "use the walnut sample board",
+          "open the standard finish folder"
+        ],
+        "resources": [
+          "oak sample board",
+          "walnut sample board"
+        ]
+      },
+      {
+        "goal": "send home a flooring sample",
+        "actions": [
+          "pack it in a sample case",
+          "put it in a carry sleeve",
+          "hand over the loose flooring swatch"
+        ],
+        "resources": [
+          "sample case",
+          "carry sleeve"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dog-grooming",
+    "title": "dog grooming reception",
+    "extra": "add a show badge to a collar",
+    "resource": "show badge",
+    "scenarios": [
+      {
+        "goal": "choose a grooming station",
+        "actions": [
+          "use the low grooming table",
+          "use the raised grooming table",
+          "use the standard grooming bay"
+        ],
+        "resources": [
+          "low table booking",
+          "raised table booking"
+        ]
+      },
+      {
+        "goal": "dry a clean coat",
+        "actions": [
+          "use the towel mitt",
+          "use the absorbent wrap",
+          "use a standard grooming towel"
+        ],
+        "resources": [
+          "towel mitt",
+          "absorbent wrap"
+        ]
+      },
+      {
+        "goal": "arrange a waiting space",
+        "actions": [
+          "use the window pen",
+          "use the quiet cubicle",
+          "use the reception waiting mat"
+        ],
+        "resources": [
+          "window pen key",
+          "cubicle booking"
+        ]
+      },
+      {
+        "goal": "provide a pickup reminder",
+        "actions": [
+          "give a magnetic reminder card",
+          "give a printed appointment slip",
+          "write the time on a plain card"
+        ],
+        "resources": [
+          "magnetic reminder card",
+          "appointment slip"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stone-yard",
+    "title": "landscape stone yard",
+    "extra": "add a quarry emblem to a sample",
+    "resource": "quarry emblem",
+    "scenarios": [
+      {
+        "goal": "show a path surface",
+        "actions": [
+          "set out the pebble tray",
+          "set out the paver board",
+          "walk to the standard display path"
+        ],
+        "resources": [
+          "pebble tray",
+          "paver board"
+        ]
+      },
+      {
+        "goal": "present a granite sample",
+        "actions": [
+          "stand it in the sample rack",
+          "mount it on a display block",
+          "place it on the demonstration counter"
+        ],
+        "resources": [
+          "sample rack",
+          "display block"
+        ]
+      },
+      {
+        "goal": "mark a reserved slab",
+        "actions": [
+          "tie on a reserve tag",
+          "clip on a customer card",
+          "mark the yard inventory board"
+        ],
+        "resources": [
+          "reserve tag",
+          "customer card clip"
+        ]
+      },
+      {
+        "goal": "assemble a take-home stone sample",
+        "actions": [
+          "use the divided sample tin",
+          "use the swatch wallet",
+          "wrap the sample in packing paper"
+        ],
+        "resources": [
+          "divided sample tin",
+          "swatch wallet"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "recycling-depot",
+    "title": "household recycling depot",
+    "extra": "print a commemorative recycling sticker",
+    "resource": "recycling sticker roll",
+    "scenarios": [
+      {
+        "goal": "receive a cardboard bundle",
+        "actions": [
+          "use the blue collection cage",
+          "use the cardboard stillage",
+          "use the staffed cardboard bay"
+        ],
+        "resources": [
+          "blue cage key",
+          "stillage booking"
+        ]
+      },
+      {
+        "goal": "weigh a returned crate",
+        "actions": [
+          "use the platform scale",
+          "use the bench scale",
+          "take it to the main weigh desk"
+        ],
+        "resources": [
+          "platform scale key",
+          "bench scale key"
+        ]
+      },
+      {
+        "goal": "sort a bag of lids",
+        "actions": [
+          "use the sorting tray",
+          "use the divided bin",
+          "sort on the marked worktable"
+        ],
+        "resources": [
+          "sorting tray",
+          "divided bin"
+        ]
+      },
+      {
+        "goal": "record a household dropoff",
+        "actions": [
+          "use the depot tablet",
+          "use the tally counter",
+          "write the visit in the desk log"
+        ],
+        "resources": [
+          "depot tablet",
+          "tally counter"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "climbing-gym",
+    "title": "climbing gym reception",
+    "extra": "add a summit emblem to a wristband",
+    "resource": "summit emblem",
+    "scenarios": [
+      {
+        "goal": "reserve a warmup space",
+        "actions": [
+          "book the stretching studio",
+          "book the training room",
+          "use the common warmup area"
+        ],
+        "resources": [
+          "stretching studio pass",
+          "training room pass"
+        ]
+      },
+      {
+        "goal": "store a climber's bag",
+        "actions": [
+          "use the entry cubby",
+          "use the deep locker",
+          "use the staffed gear shelf"
+        ],
+        "resources": [
+          "entry cubby token",
+          "deep locker key"
+        ]
+      },
+      {
+        "goal": "show the route colors",
+        "actions": [
+          "lend a route wheel",
+          "offer a color booklet",
+          "point to the permanent route board"
+        ],
+        "resources": [
+          "route wheel",
+          "color booklet"
+        ]
+      },
+      {
+        "goal": "record a practice visit",
+        "actions": [
+          "stamp the visit card",
+          "scan the member tag",
+          "write the visit on the desk sheet"
+        ],
+        "resources": [
+          "visit stamp",
+          "member tag reader"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "swimming-centre",
+    "title": "swimming centre reception",
+    "extra": "add a dolphin emblem to a towel",
+    "resource": "dolphin emblem",
+    "scenarios": [
+      {
+        "goal": "lend a swim float",
+        "actions": [
+          "lend a kickboard",
+          "lend a foam noodle",
+          "lend the standard practice float"
+        ],
+        "resources": [
+          "kickboard",
+          "foam noodle"
+        ]
+      },
+      {
+        "goal": "offer poolside seating",
+        "actions": [
+          "reserve the balcony seats",
+          "open the poolside booth",
+          "use the public viewing bench"
+        ],
+        "resources": [
+          "balcony seating pass",
+          "poolside booth key"
+        ]
+      },
+      {
+        "goal": "store a swimmer's belongings",
+        "actions": [
+          "use the change-room cupboard",
+          "use the basket rack",
+          "leave them with reception"
+        ],
+        "resources": [
+          "cupboard token",
+          "basket rack tag"
+        ]
+      },
+      {
+        "goal": "give out a lesson time",
+        "actions": [
+          "issue a lesson ticket",
+          "print a schedule card",
+          "write the time on the notice slip"
+        ],
+        "resources": [
+          "lesson ticket blank",
+          "schedule card stock"
+        ]
+      }
+    ]
+  }
+]

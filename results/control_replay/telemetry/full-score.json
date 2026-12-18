@@ -1,0 +1,18 @@
+{
+  "allocation_bytes": 30000000000,
+  "baseline": "21985784252fa47d7d1754a5a735de1c0e0f5780",
+  "ceiling_bytes": 32000000000,
+  "device": "cuda:0",
+  "end": 1797384056.66794,
+  "generation_source": "17cc8816bf02cbc0f0c0fcb75695aa532c53a76d",
+  "gpu": "NVIDIA RTX PRO 4500 Blackwell",
+  "peak_device_bytes": 530579456,
+  "profile": "full",
+  "samples": 7,
+  "source": "626e313cc2fb3d800ee925eec205f89e7dd63daa",
+  "stage": "score",
+  "start": 1797384052.1838918,
+  "status": "complete",
+  "torch": "2.8.0+cu129",
+  "transformers": "5.27.1"
+}

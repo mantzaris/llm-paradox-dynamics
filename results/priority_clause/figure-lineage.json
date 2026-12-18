@@ -1,0 +1,16 @@
+{
+  "figures/priority_clause/choice-rate-changes.pdf": {
+    "results/priority_clause/estimates.json.gz": "e56cbd8702354d364d9ee70b75ceaae36fffe4aa7ccfeb3b6580ab9d3831d861",
+    "results/priority_clause/reading-summary.json": "5404b7aabf3dc8fc204e24813614c2687b85b478c2fae0c0223877671a0f7ab1"
+  },
+  "figures/priority_clause/coverage.pdf": {
+    "results/priority_clause/summary.json": "a479cefb0bf76af22b38e1b85d5a2feb0f49c5b45006cadd3acf9010d83fcbfd"
+  },
+  "figures/priority_clause/paired-choices.pdf": {
+    "results/priority_clause/estimates.json.gz": "e56cbd8702354d364d9ee70b75ceaae36fffe4aa7ccfeb3b6580ab9d3831d861"
+  },
+  "figures/priority_clause/theater.pdf": {
+    "results/priority_clause/cases.json.gz": "00ccf936fa474079dedcbd7d7504e1ced48712f696837bcf7447ead7b5bb57a5",
+    "results/priority_clause/summary.json": "a479cefb0bf76af22b38e1b85d5a2feb0f49c5b45006cadd3acf9010d83fcbfd"
+  }
+}

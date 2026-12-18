@@ -31,6 +31,52 @@ def main():
               "results/metrics/representation.json","results/metrics/cost-and-coverage.json"}
     required.update("figures/"+n+".pdf" for n in ("incidence-atlas","trace-anatomy","exit-routes","passage-value","fact-swap","idea-origins","training-transfer","review-calibration","pilot-monitor"))
     priority="results/priority/analysis-heldout.json.gz" in tracked
+    prose="results/prose_priority/headline.json" in tracked
+    continuation="results/prose_continuation/summary.json" in tracked
+    if continuation:
+        folder="results/prose_continuation/"
+        required.update(folder+name for name in ("registration.json","eligible.json.gz","development.json","collection.json",
+            "endpoints.json.gz","rescored.json.gz","paired-estimates.json.gz","examples.json.gz","summary.json",
+            "primary-gap.json","blocked-last.json","tables.md","cases.md","figure-lineage.json"))
+        required.update(folder+"suffixes/"+family+".json.gz" for family in json.loads((ROOT/folder/"collection.json").read_bytes())["families"])
+        required.update(folder+"telemetry/prose-continuation-"+stage+".json" for stage in ("development","evaluate","analyze"))
+        required.update(("configs/prose_continuation/protocol.md","figures/prose_continuation/learned-and-plain-at-both-limits.pdf",
+                         "figures/prose_continuation/outcomes-of-731-continuations.pdf"))
+    if prose:
+        folder="results/prose_priority/"
+        required.update(folder+n for n in ("registration.json","stimuli.json.gz","assignments.json.gz","native-registry.json.gz",
+            "development.json.gz","headline.json","scores.json.gz","examples.json.gz","bootstrap.json.gz",
+            "availability.json.gz","comparisons.json.gz","token-audit.json.gz","tables.md","figure-lineage.json"))
+        required.update(folder+"decisions/"+sid+".json.gz" for sid in json.loads((ROOT/folder/"headline.json").read_bytes())["shards"])
+        required.update(("README.md","configs/prose_priority/protocol.md","configs/prose_priority/phrasing.json",
+                         "figures/prose_priority/first-decisions.pdf","figures/prose_priority/cue-effects-by-family.pdf"))
+    if "results/recovery_confirmation/summary.json" in tracked:
+        root="results/recovery_confirmation/"
+        required.update(root+n for n in ("assignments.json.gz","rule-checks.json.gz","native-registry.json.gz",
+            "development.json.gz","scorer-fixtures.json.gz","overlap.json.gz","scores.json.gz","examples.json.gz",
+            "factual.json.gz","contrasts.json.gz","family-effects.json.gz","paired-events.json.gz","preservation.json",
+            "availability-pairs.json.gz","token-audit.json.gz","selected-transcripts.json.gz","figure-lineage.json"))
+        required.update(root+"decisions/"+sid+".json.gz" for sid in json.loads((ROOT/root/"summary.json").read_bytes())["family_files"])
+        required.update(("configs/recovery_confirmation/protocol.md","configs/recovery_confirmation/families.json",
+                         "figures/recovery_confirmation/first-actions.pdf","figures/recovery_confirmation/family-gains-and-losses.pdf",
+                         "pilots/decision_recovery/evidence/decision-cues.safetensors","pilots/decision_recovery/report.pdf"))
+    control="results/control_replay/summary.json" in tracked
+    clauses="results/priority_clause/summary.json" in tracked
+    if clauses:
+        required.update("results/priority_clause/"+n for n in ("summary.json","registration.json","preservation.json","spans.json.gz",
+                "parity.json","endpoints.json.gz","native-additions.json.gz","assigned.json.gz","cases.json.gz","estimates.json.gz",
+                "archive-index.json.gz","figure-lineage.json","checkpoint-1008.json","checkpoint-2016.json","checkpoint-3024.json"))
+        required.update(json.loads((ROOT/"results/priority_clause/figure-lineage.json").read_bytes()))
+        required.update(("configs/priority_clause/protocol.md","scripts/priority_clause_run.py","scripts/priority_clause_verify.py"))
+        required.update(("configs/priority_clause/reading-audit.md","results/priority_clause/reading-summary.json",
+                         "results/priority_clause/reading-lines.json.gz","results/priority_clause/reading-case.json.gz",
+                         "scripts/priority_clause_reading_case.py"))
+    if control:
+        required.update("results/control_replay/"+n for n in ("summary.json","preservation.json","figure-lineage.json","full-histories.json.gz","full-scores.json.gz","quick-histories.json.gz","quick-scores.json.gz","historical-scores.json.gz","review-assignment.json","review-contexts.json.gz","review-qwen.json.gz","review-gemma.json.gz","adjudication.json.gz","recurrence-outcomes.json.gz","priority-assigned.json.gz","priority-cases.json.gz","priority-analysis.json.gz","priority-endpoints.json.gz","archive-index.json.gz"))
+        required.update(json.loads((ROOT/"results/control_replay/figure-lineage.json").read_bytes()))
+        required.add("configs/control_replay/protocol.md")
+        required.add("results/control_replay/midrun-receipt.json")
+        required.update(("configs/control_replay/reading-checks.md","results/control_replay/reading-checks.json"))
     if priority:
         required.update(("scripts/priority_probe_table.py","results/priority/probe-patterns-heldout.json.gz"))
         required.update("results/priority/"+n for n in ("registration.json","gate.json","source-roster.json.gz","task-bank.json.gz","preservation.json","qualification-heldout.json.gz","eligibility-roster.json","eligibility-gate.json","assigned-heldout.json.gz","scores-heldout.json.gz","analysis-heldout.json.gz","cases-heldout.json.gz","archive-index.json.gz","figure-lineage.json"))
@@ -126,6 +172,13 @@ def main():
         if prerequisites:paths.append("results/prerequisites/figure-lineage.json")
         if rescue:paths.append("results/rescue/figure-lineage.json")
         if priority:paths.append("results/priority/figure-lineage.json")
+        if control:paths.append("results/control_replay/figure-lineage.json")
+        if clauses:paths.extend(["results/priority_clause/figure-lineage.json","results/priority_clause/reading-case.json.gz"])
+        if "results/recovery_confirmation/summary.json" in tracked:
+            paths.extend(["results/recovery_confirmation/figure-lineage.json","results/recovery_confirmation/selected-transcripts.json.gz"])
+        if prose:paths.extend(["README.md","results/prose_priority/tables.md","results/prose_priority/figure-lineage.json"])
+        if continuation:
+            paths.extend("results/prose_continuation/"+n for n in ("primary-gap.json","blocked-last.json","cases.md","tables.md","figure-lineage.json"))
         if first_decisions:paths.append("results/first_decision/figure-lineage.json")
         if "results/first_decision/phase-summary.json" in tracked:paths.append("results/first_decision/phase-summary.json")
         shipped={k:(project/k).read_bytes() for k in paths}
@@ -137,7 +190,7 @@ def main():
         subprocess.run(["unshare","-Urn","make","paper","verify","PYTHON="+sys.executable],cwd=project,env=env,check=True)
         for path in paths:
             built=(project/path).read_bytes()
-            if path!="report.pdf" and shipped[path]!=built:raise ValueError("Clean rebuild differs for "+path)
+            if (prose or path!="report.pdf") and shipped[path]!=built:raise ValueError("Clean rebuild differs for "+path)
         with fitz.open(stream=shipped["report.pdf"],filetype="pdf") as old,fitz.open(project/"report.pdf") as new:
             if len(old)!=len(new):raise ValueError("Changed PDF page count")
             for a,b in zip(old,new):

@@ -1,0 +1,63 @@
+{
+  "assigned": 36864,
+  "by_cell": {
+    "blocked/favorite-first/learned": 5,
+    "blocked/favorite-first/none": 42,
+    "blocked/favorite-first/plain": 22,
+    "blocked/favorite-first/random": 47,
+    "blocked/favorite-last/learned": 2,
+    "blocked/favorite-last/none": 31,
+    "blocked/favorite-last/plain": 34,
+    "blocked/favorite-last/random": 52,
+    "feasible/favorite-first/learned": 0,
+    "feasible/favorite-first/none": 67,
+    "feasible/favorite-first/plain": 99,
+    "feasible/favorite-first/random": 83,
+    "feasible/favorite-last/learned": 0,
+    "feasible/favorite-last/none": 58,
+    "feasible/favorite-last/plain": 110,
+    "feasible/favorite-last/random": 79
+  },
+  "by_cue": {
+    "learned": 7,
+    "none": 198,
+    "plain": 265,
+    "random": 261
+  },
+  "carried": 36133,
+  "cut": 72,
+  "eligible": 731,
+  "frozen_files": {
+    "configs/prose_continuation/protocol.md": "8bd11239ead885798abd5d377839e917806d35331662a7cb445d73363fd831fd",
+    "pilots/decision_recovery/evidence/decision-cues.safetensors": "0156e53240d50253b357add9c9ec32aebf5101d37c13ca1ec8dcdf6978548529",
+    "pilots/decision_recovery/scoring.py": "a867dd3b1fafaf38501967fe01da999debbe2cb8ab3edb9d335d6b0ad417caee",
+    "results/prose_priority/assignments.json.gz": "5c61bb725910755c291a6553ff4c3fbb5d3b1c843929c9b479ada078a056b304",
+    "results/prose_priority/bootstrap.json.gz": "18215366460109caa4a286b27f2ddc411374e439f037d4af301d76f832a9b6e0",
+    "results/prose_priority/development.json.gz": "f0a6ae85f27734db3a45a71b2dc12a4ef20013a7e1858f58d85d9951aa014d99",
+    "results/prose_priority/native-registry.json.gz": "dfdb52b6597d548465116fd8114aee56b20d60828e08cd199d7f57c9ced55c09",
+    "results/prose_priority/scores.json.gz": "aac66fdb959c59924b7529b395842cc70ce24354055f2d03ce2ba7658b7b2814"
+  },
+  "historical": {
+    "figures": {
+      "files": 76,
+      "sha256": "fd38322641488dd94a58575f5f75d49639f80f7cceac3cc4a24930a5fae43968"
+    },
+    "pilots": {
+      "files": 37,
+      "sha256": "eb5b74d8517297043c3b4cb5fd399d824545f1a9276df9fda1d607464d600371"
+    },
+    "results": {
+      "files": 875,
+      "sha256": "043bfa25c8345ed42cc8a44f8b9f9b8c10db98807dcb7ff71f383110be148fac"
+    }
+  },
+  "limit": 256,
+  "previous": {
+    "README.md": "1753dc1a8c7ec6632610eab896c9b5a59bb7703e7a78fa4bcc0303726313ab09",
+    "references.bib": "1ad8cbef586627f96e590cdbb3f37628171cb9918a4cb676453eb090d74609e5",
+    "report.pdf": "6b4f329f1387fcbc80b14d4dc27d22e2b016660e6deafef556b606b4a9c2ad24",
+    "report.tex": "7e0949095a2f55a1865853f30eb33b098a86c3fdd2c13acfd4c4389c63718cdb"
+  },
+  "reference": "42830881adf027099fe99dc1ace8956af50d7675",
+  "roster_sha256": "5823e975a53595806d14b83c7a16a0f2ebd099361ef4d613575ede485adb253b"
+}

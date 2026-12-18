@@ -1,0 +1,5 @@
+# Descriptive paired-availability table
+
+This supporting table uses the same registered assignments, frozen scorer and 24-family uncertainty calculation. The two primary comparisons remain the learned-minus-plain best-choice differences within each availability state. This table was specified during collection, before inspecting any confirmation answers or estimates.
+
+For each cue, join its feasible-first and blocked-first decisions by vignette, seed, ranking, note form and message. Report the full transition matrix for first-, second- and third-ranked choices and both unreadable categories. A first-to-second transition is correct on both versions. First-to-first retains the blocked choice. Second-to-second skips a feasible first preference in one version. Retain all 2,304 pairs per cue. The supporting comparisons are learned minus plain in best on both versions, first choice on both versions, and the drop in first-choice selection when the first preference becomes blocked. Resample whole families with the primary bootstrap settings.
