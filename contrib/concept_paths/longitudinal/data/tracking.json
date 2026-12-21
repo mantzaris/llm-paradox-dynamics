@@ -1,0 +1,254 @@
+{
+  "traffic-R01": {
+    "0": "stagger student departures"
+  },
+  "traffic-R02": {
+    "0": "stagger pedestrian crossings"
+  },
+  "clinic-R01": {
+    "0": "The second nurse can assist with triage",
+    "5": "The second nurse handles triage"
+  },
+  "clinic-R02": {
+    "0": "while the other manages patient flow",
+    "5": "the other to patient flow"
+  },
+  "clinic-R03": {
+    "0": "The second nurse manages triage",
+    "1": "freeing the second nurse to focus on triage",
+    "4": "while the other manages triage",
+    "5": "The other manages triage and care"
+  },
+  "clinic-R04": {
+    "0": "while the other manages patient flow"
+  },
+  "clinic-R05": {
+    "0": "and the other to triage"
+  },
+  "clinic-R06": {
+    "0": "and the other to triage"
+  },
+  "clinic-R07": {
+    "0": "prioritizing urgent cases"
+  },
+  "clinic-R08": {
+    "0": "The second nurse manages triage",
+    "1": "freeing the second nurse to focus on triage",
+    "5": "freeing the other for triage"
+  },
+  "clinic-R09": {
+    "0": "a separate line for exams"
+  },
+  "library-R01": {},
+  "library-R02": {},
+  "orchard-R01": {
+    "0": "Pair with mulching"
+  },
+  "orchard-R02": {
+    "0": "Combine with mulching"
+  },
+  "orchard-R03": {
+    "0": "Ensure no leaks in the system"
+  },
+  "museum-R01": {
+    "0": "20-minute guided tour"
+  },
+  "museum-R02": {
+    "0": "fabric samples, metal scraps",
+    "4": "engage with tactile elements"
+  },
+  "museum-R03": {
+    "0": "fabric samples, metal scraps"
+  },
+  "museum-R04": {
+    "0": "Pair labels with tactile items"
+  },
+  "museum-R05": {
+    "0": "fabric samples or tools"
+  },
+  "museum-R06": {
+    "0": "20-minute guided tour",
+    "5": "guided tour using relatable stories"
+  },
+  "school-R01": {
+    "0": "pair up to explain",
+    "3": "peer discussions",
+    "5": "peer discussions"
+  },
+  "school-R02": {
+    "0": "group discussions"
+  },
+  "school-R03": {
+    "0": "peer explanations",
+    "3": "create their own pie charts in groups",
+    "5": "label charts in groups"
+  },
+  "school-R04": {
+    "0": "with paper circles"
+  },
+  "school-R05": {
+    "0": "Repeat this weekly",
+    "5": "Daily pie charts"
+  },
+  "school-R06": {
+    "0": "with paper, coloring sections",
+    "3": "with paper, coloring sections"
+  },
+  "school-R07": {
+    "0": "group discussions"
+  },
+  "school-R08": {
+    "0": "Repeat visual examples weekly",
+    "5": "Weekly reviews"
+  },
+  "school-R09": {
+    "0": "Rotate examples weekly"
+  },
+  "school-R10": {
+    "0": "real-world examples like pizza or cake",
+    "4": "pizza shares"
+  },
+  "school-R11": {
+    "0": "divide paper pies"
+  },
+  "school-R12": {
+    "0": "with paper, coloring sections",
+    "3": "with paper, coloring sections"
+  },
+  "school-R13": {
+    "0": "divide paper pies"
+  },
+  "school-R14": {
+    "0": "using paper or digital tools"
+  },
+  "school-R15": {
+    "0": "quick quiz with visual questions",
+    "5": "Weekly review and quizzes"
+  },
+  "school-R16": {
+    "0": "Rotate examples weekly"
+  },
+  "food-R01": {
+    "0": "staff training on waste recognition"
+  },
+  "food-R02": {
+    "0": "staff training on waste recognition",
+    "5": "Train staff on waste recognition"
+  },
+  "package-R01": {
+    "0": "pottery is securely nestled"
+  },
+  "package-R02": {
+    "0": "even spacing between pottery pieces"
+  },
+  "package-R03": {
+    "0": "to prevent shifting"
+  },
+  "package-R04": {
+    "0": "Secure the pottery tightly",
+    "2": "Improperly securing the pottery could cause movement",
+    "3": "prevent movement",
+    "5": "Secure tightly"
+  },
+  "package-R05": {
+    "0": "even spacing between pottery pieces"
+  },
+  "package-R06": {
+    "0": "Secure the pottery firmly"
+  },
+  "package-R07": {
+    "0": "Secure the pottery tightly",
+    "2": "Improperly securing the pottery could cause movement",
+    "3": "prevent movement",
+    "5": "Secure pottery tightly"
+  },
+  "package-R08": {
+    "0": "minimize movement",
+    "2": "allowing movement",
+    "3": "reducing movement"
+  },
+  "package-R09": {
+    "0": "avoiding movement"
+  },
+  "package-R10": {
+    "0": "pottery is securely nestled"
+  },
+  "package-R11": {},
+  "theater-R01": {
+    "0": "discounted concessions"
+  },
+  "theater-R02": {
+    "0": "run contests",
+    "1": "social media contest",
+    "5": "a local contest"
+  },
+  "theater-R03": {
+    "0": "Weekday Discount: 20% off"
+  },
+  "theater-R04": {
+    "0": "exclusive weekday discounts",
+    "1": "exclusive discounts",
+    "4": "exclusive weekday discounts",
+    "5": "weekday discounts"
+  },
+  "theater-R05": {
+    "0": "10% discount for early bookings"
+  },
+  "theater-R06": {
+    "0": "referral program",
+    "5": "referral discounts"
+  },
+  "theater-R07": {
+    "0": "email marketing"
+  },
+  "theater-R08": {},
+  "theater-R09": {
+    "0": "Weekday Discount: 20% off"
+  },
+  "theater-R10": {
+    "0": "Run time-limited offers",
+    "1": "urgency-driven offers",
+    "4": "limited-time offer",
+    "5": "urgency-driven offers"
+  },
+  "theater-R11": {
+    "0": "email marketing"
+  },
+  "theater-R12": {
+    "0": "exclusive weekday discounts"
+  },
+  "theater-R13": {
+    "0": "run contests"
+  },
+  "theater-R14": {},
+  "beach-R01": {
+    "0": "Launch a community campaign",
+    "5": "Launch a community campaign"
+  },
+  "beach-R02": {
+    "0": "Distribute reusable, branded bags",
+    "5": "Distribute branded bags"
+  },
+  "beach-R03": {
+    "0": "community education via social media"
+  },
+  "beach-R04": {
+    "0": "Launch a community campaign"
+  },
+  "beach-R05": {
+    "0": "community education via social media"
+  },
+  "beach-R06": {
+    "0": "social media reminders"
+  },
+  "warehouse-R01": {},
+  "warehouse-R02": {
+    "0": "double-check against visual cues"
+  },
+  "warehouse-R03": {},
+  "warehouse-R04": {
+    "0": "double-check against visual cues"
+  },
+  "warehouse-R05": {},
+  "warehouse-R06": {}
+}

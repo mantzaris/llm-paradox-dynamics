@@ -1,0 +1,320 @@
+{
+  "fresh": {
+    "flagged": 34,
+    "edges": 18,
+    "totals": {
+      "plain": {
+        "late": 29,
+        "unflagged": 29,
+        "unflagged_path": 28,
+        "breadth": 73
+      },
+      "p_all": {
+        "late": 18,
+        "unflagged": 18,
+        "unflagged_path": 18,
+        "before": 99,
+        "breadth": 65
+      },
+      "p_stop": {
+        "late": 38,
+        "unflagged": 38,
+        "unflagged_path": 38,
+        "breadth": 69,
+        "absent": 2
+      },
+      "p_resume": {
+        "late": 39,
+        "unflagged": 39,
+        "unflagged_path": 39,
+        "breadth": 70
+      },
+      "p_skip": {
+        "late": 33,
+        "unflagged": 33,
+        "unflagged_path": 33,
+        "breadth": 73
+      },
+      "r_all": {
+        "late": 25,
+        "unflagged": 25,
+        "unflagged_path": 22,
+        "before": 111,
+        "breadth": 68
+      },
+      "r_stop": {
+        "late": 24,
+        "unflagged": 23,
+        "unflagged_path": 18,
+        "breadth": 68,
+        "absent": 2
+      },
+      "r_resume": {
+        "late": 22,
+        "unflagged": 21,
+        "unflagged_path": 18,
+        "breadth": 65
+      },
+      "r_skip": {
+        "breadth": 67,
+        "late": 24,
+        "unflagged": 23,
+        "unflagged_path": 21
+      },
+      "t_all": {
+        "before": 117,
+        "late": 29,
+        "unflagged": 28,
+        "unflagged_path": 21,
+        "breadth": 71
+      },
+      "t_stop": {
+        "late": 30,
+        "unflagged": 27,
+        "unflagged_path": 21,
+        "breadth": 69,
+        "absent": 3
+      },
+      "t_resume": {
+        "late": 22,
+        "unflagged": 20,
+        "unflagged_path": 17,
+        "breadth": 63
+      },
+      "t_skip": {
+        "late": 26,
+        "unflagged": 24,
+        "unflagged_path": 20,
+        "breadth": 65
+      }
+    },
+    "matched": {
+      "r": {
+        "n": 13,
+        "p_all": 4,
+        "p_stop": 5,
+        "r_all": 5,
+        "r_stop": 5
+      },
+      "t": {
+        "n": 12,
+        "p_all": 0,
+        "p_stop": 7,
+        "t_all": 7,
+        "t_stop": 7
+      }
+    }
+  },
+  "prior": {
+    "flagged": 28,
+    "edges": 16,
+    "totals": {
+      "plain": {
+        "late": 19,
+        "unflagged": 19,
+        "unflagged_path": 19,
+        "breadth": 60
+      },
+      "p_all": {
+        "late": 22,
+        "unflagged": 21,
+        "unflagged_path": 20,
+        "before": 90,
+        "breadth": 64
+      },
+      "p_stop": {
+        "breadth": 73,
+        "absent": 9,
+        "late": 38,
+        "unflagged": 38,
+        "unflagged_path": 34
+      },
+      "p_resume": {
+        "late": 39,
+        "unflagged": 39,
+        "unflagged_path": 32,
+        "breadth": 73
+      },
+      "p_skip": {
+        "late": 31,
+        "unflagged": 31,
+        "unflagged_path": 27,
+        "breadth": 67
+      },
+      "r_all": {
+        "before": 96,
+        "late": 26,
+        "unflagged": 26,
+        "unflagged_path": 23,
+        "breadth": 69
+      },
+      "r_stop": {
+        "breadth": 66,
+        "absent": 6,
+        "late": 19,
+        "unflagged": 18,
+        "unflagged_path": 17
+      },
+      "r_resume": {
+        "late": 28,
+        "unflagged": 27,
+        "unflagged_path": 26,
+        "breadth": 70
+      },
+      "r_skip": {
+        "late": 25,
+        "unflagged": 24,
+        "unflagged_path": 23,
+        "breadth": 65
+      },
+      "t_all": {
+        "before": 111,
+        "breadth": 73,
+        "late": 27,
+        "unflagged": 27,
+        "unflagged_path": 25
+      },
+      "t_stop": {
+        "late": 28,
+        "unflagged": 28,
+        "unflagged_path": 25,
+        "breadth": 71,
+        "absent": 6
+      },
+      "t_resume": {
+        "late": 29,
+        "unflagged": 29,
+        "unflagged_path": 26,
+        "breadth": 76
+      },
+      "t_skip": {
+        "late": 30,
+        "unflagged": 30,
+        "unflagged_path": 27,
+        "breadth": 76
+      }
+    },
+    "matched": {
+      "r": {
+        "n": 10,
+        "p_all": 4,
+        "p_stop": 7,
+        "r_all": 2,
+        "r_stop": 1
+      },
+      "t": {
+        "n": 8,
+        "p_all": 1,
+        "p_stop": 3,
+        "t_all": 5,
+        "t_stop": 8
+      }
+    }
+  },
+  "pooled": {
+    "edges": 34,
+    "flagged": 62,
+    "totals": {
+      "plain": {
+        "late": 48,
+        "unflagged": 48,
+        "unflagged_path": 47,
+        "breadth": 133
+      },
+      "p_all": {
+        "late": 40,
+        "unflagged": 39,
+        "unflagged_path": 38,
+        "before": 189,
+        "breadth": 129
+      },
+      "p_stop": {
+        "late": 76,
+        "unflagged": 76,
+        "unflagged_path": 72,
+        "breadth": 142,
+        "absent": 11
+      },
+      "p_resume": {
+        "late": 78,
+        "unflagged": 78,
+        "unflagged_path": 71,
+        "breadth": 143
+      },
+      "p_skip": {
+        "late": 64,
+        "unflagged": 64,
+        "unflagged_path": 60,
+        "breadth": 140
+      },
+      "r_all": {
+        "late": 51,
+        "unflagged": 51,
+        "unflagged_path": 45,
+        "before": 207,
+        "breadth": 137
+      },
+      "r_stop": {
+        "late": 43,
+        "unflagged": 41,
+        "unflagged_path": 35,
+        "breadth": 134,
+        "absent": 8
+      },
+      "r_resume": {
+        "late": 50,
+        "unflagged": 48,
+        "unflagged_path": 44,
+        "breadth": 135
+      },
+      "r_skip": {
+        "breadth": 132,
+        "late": 49,
+        "unflagged": 47,
+        "unflagged_path": 44
+      },
+      "t_all": {
+        "before": 228,
+        "late": 56,
+        "unflagged": 55,
+        "unflagged_path": 46,
+        "breadth": 144
+      },
+      "t_stop": {
+        "late": 58,
+        "unflagged": 55,
+        "unflagged_path": 46,
+        "breadth": 140,
+        "absent": 9
+      },
+      "t_resume": {
+        "late": 51,
+        "unflagged": 49,
+        "unflagged_path": 43,
+        "breadth": 139
+      },
+      "t_skip": {
+        "late": 56,
+        "unflagged": 54,
+        "unflagged_path": 47,
+        "breadth": 141
+      }
+    },
+    "matched": {
+      "r": {
+        "n": 23,
+        "p_all": 8,
+        "p_stop": 12,
+        "r_all": 7,
+        "r_stop": 6
+      },
+      "t": {
+        "n": 20,
+        "p_all": 1,
+        "p_stop": 10,
+        "t_all": 12,
+        "t_stop": 15
+      }
+    }
+  }
+}

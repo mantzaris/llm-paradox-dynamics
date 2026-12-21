@@ -1,0 +1,122 @@
+{
+  "lights": {
+    "sha256": "b7e5334304b3f2a310f65f8b2405b74a9b8dba36a462137e253ab7537c51d6a4",
+    "train": 1051,
+    "codes": "l d l? d h? e e e e e g? j k? j d e j j j j j e? j? e i i k? g? i i e e e e h j e i k? e? d d d e g? i i e i l d i k? d d i j e? i i e e? e? e? e? k? k? e c d i d d d d d d d d d d d d i i e? d d e g? c? d d d i d j? i j i i d d d c? e e? e c d d d d d e e e i g? g e e e i e i e d d d d e e d d?"
+  },
+  "returns": {
+    "sha256": "c6cc6f179fd33cba3f1c1867803b51f14dd2d2e87dcf5b8da23ee62c5553a165",
+    "train": 1316,
+    "codes": "i? c c k k k k l l k o c k m n? i? c i? g k k k k o k i? m e n? l l l l l l l l? l? o k? l k k k k o b? h? k s m n? k k k i? i? k i? n? i? i? i? i? i? g? i? l l k k k k i? k i? k g? i? i? i? i? i? i? c k k k i? k l k k k k i? l i? i? i? k k k o i k k l l i l k i k k k k i i? i? k i? c i? i? n o c i? i? k i? k i? i? i? i? k k k o g? g? k k i? x i? k? i? i? l l i? i? i? l l l l l i? i? o l k k l k k k c k k c i? i? l i? i?"
+  },
+  "faq": {
+    "sha256": "2b19aa28fd1f6cdd9bffd71b5939b1915e819fe3bfa82d74ca90f2bc5f4b604e",
+    "train": 1311,
+    "codes": "h i p d? d d d d d d f d d a d d d a f? d? f? d d n n? i? i? f? x x l d k d a l d h c e? h a h a e d h c h m m m m f? f i? p h m m m m m m q q m e f h q h h h h h h m l h h h h h h h h h h h h h h h h h h a a p p a a d a n d h f a d? k k d k d d? m a a a d? i? i n f n? a a a a a a a a a a a d i f f f f d? x d d d p p x x x x d d d m h e f e e d d"
+  },
+  "flowers": {
+    "sha256": "b9d6b812113c5f996f07c8da2b5ea07ad77260d1a55dd6dcf265bac7e9f5160c",
+    "train": 1226,
+    "codes": "a? m? x h? m? m? m? m? m? m? m? m? h? h? h? h? h? k? h? h? m? h? g? k? h? h? h? h? h? h? a? h? h? h? h? h? i? i? i? i? i? b h? i? h? i? a h m? h? i? x i? x x f? f? f? h? h? m? f? m? h? h? m? f? a? e e x e e? m? h? h? a c c c? b c h i? i? i? a i? i? i? i? i? i? i l l h h? h h h h h a a a a a a h? h? h? k h k k x b e h b e m? k h i? a i?"
+  },
+  "renew": {
+    "sha256": "38bead5561452f8a95586ee3be4714046a1ce3a7b176343bce4a41196515ee74",
+    "train": 1239,
+    "codes": "j? a? f j? j? d j? j? j? j? a? j? j? a? e? c? b d? d? c? a? a f a? a e? e? e? e? e? a e? a? a e? e? e? a e? a? a? a? b b e? d? a? d b b a e? j? a? a? d b j? a? a? d? d d? d? d? a? e? a a d? j? j? j? j? a? f f f? a? a? d d d j? j? d? j? a? h? a? e? j? d? d? d? d? d? d? d? d? d? j? f a a a a a a a a a? j? a b j? c? c? c? b b b b j? b i? d? a d? a i? i? a? d? a? d? c? j? a a j a d? j? a d? d? j?"
+  },
+  "backup": {
+    "sha256": "8a38a93dfca0bb0533542fb5690ea4d9471a75b1b54ab09ead10af90dbc749e8",
+    "train": 1117,
+    "codes": "d e e e k e e j j j e d c c g e e e f k e e e e g e e h j j j c j g g e e j e f e e j d e e h h h d? e j h e h d h e? k? d h d h k f h h e e e e e e e e e e d h c f c c c c c c c c c c d d h h c c e e c c j h h e f? f j j d c d j h e e e i? i d i? i? i? i? f e e a d f? l d c e e e?"
+  },
+  "commute": {
+    "sha256": "3c8a611bc2474480bb4772f03e2e017cdf9a3b333769396c85aa560d5dc506f2",
+    "train": 1129,
+    "codes": "h? e? e e? e e? e? e e e e e e e c e? h? h? e? h? j? b? h? h? h? h? h? c e? e? e? e e e e e? e e? h? h? h? h? h? h? e? e? e? e h? e? j? j? j? e? h? h? h? h? h? e? e e? e e? h? e e j? e c? c? h? c? c e? c? c? c c e c e? e? c? e c c? c? c c e? c e j? e"
+  },
+  "alerts": {
+    "sha256": "c91556195da02886d512056f80661822c16348ea62a3cb456e10028100390506",
+    "train": 1196,
+    "codes": "e d d c c c f k k e a a c g e e e e e e a? d e a a a a d d a a a a c a c c c k a a a a d e k k c c c e e e e e? e e a d e a a e e a a a a e e c e a d d d d e e e e e e e e h h e h g c c c c e e e e e e e e k e e e e e g e h e c h a e e e e e e i e a i e e e c a a f f f f f e c c c c e e a d c e a"
+  },
+  "repair": {
+    "sha256": "99239678e22ed2d7be6fd591bd642bbdef2db02d42d2b339ec14d74844e7f87a",
+    "train": 1213,
+    "codes": "a a c c c c c c c m d c c d d a? a? a? a a? a? a h a c a a d a? a a a c a c c c l a j l l h d d c a? a j j d a a a m a a a a a a a a a c l l a a? a? a a a a? a? h c a a b a a a c? a h a a a a c c a c c c a l a a c a a a c a a d d a a a? m c j j c d c d c d c c a a a a? a? a? b a a a a"
+  },
+  "barrels": {
+    "sha256": "758215d82535d5db68d22f8dc4c120057df141ef640a26e23b2214e946729428",
+    "train": 1273,
+    "codes": "i? i c? c? i j? j? j? j? j? j? j? j? j? j? j? j? j? a j? j? j? j? j? j? j? j? j? j? j? j? j? j? j? j? e c? j? j? j? j? h? f j? e? j? j? j? j? j? e c? c? i j? d i? d e e? e? d e? e? e? e? d e? e? j? j? f? f? j? j? j? j? j? j? h? j? j? j? j? j? j? j? j? j? j? j? j? j? j? f? j? j? j? j? j? j? j? j? j? j? j? j? j? j?"
+  },
+  "express": {
+    "sha256": "0715be0f8d91b97e79e2e6fcc565aa16004ddee538b26e00190db4c247b60ea3",
+    "train": 1326,
+    "codes": "a f d d f k k f e f g g e g g g g d d f e d b g f f a f g g g e g a a a a a d a a a a a d f g g d g a a g a a a f f g f f f f f f f f a a a a a f e b c d d d d d d d d d d d d d d d d d d d d d d f d d f a d d f a a a a a f f g f f f a f f b b b a b b e e b e d a a a g g? b e? a a a c b b d e c a g a a a a c c c g g a a a a a a a a a e e a f d d a a c c c c c"
+  },
+  "practice": {
+    "sha256": "8969b2d58ec23929b7614b288e95434f280a51debacd510b23eb7feabde9e472",
+    "train": 1307,
+    "codes": "a a b b j a a a a a a a d e e e j e a a a a a a e e a j a a a a a a j j a a a a a a a a j d? a a a a a a a g g g a a d? a a a a d a g a a a a d a a j a a a a a a a j a a a j a a a a a j a j a a a a j a a j a a a j a a a a a a a a a a a a a a a a a g j a a a d? d? d? a a a a a a a j a a a a a a a j a a j a a a a a a j g g d a j a a a d j"
+  },
+  "buffet": {
+    "sha256": "f92f395d0cb84fdc14e29db2c1e3d8d5968635cb1c82024adb9e87c5b44bb760",
+    "train": 1593,
+    "codes": "c? e e e e d? d d? c? j? e c? e e d d? h c? c? e a n? a a p? e e? f h h h h f f f f h f h c? d? e e e e e f e e f d c? c? e? d e? c? f e e? p? p? c? e q? h c? d? c? e c? n? a p? a p? p? c? d? d? e e c? e e f f d? p? p? f f a a a a a a p? p? d? d? f f e e? n? e e e e e e e f f f c? e d? d? d? e f d? e? e? c? c? e"
+  },
+  "gym": {
+    "sha256": "2828f861269c528cd14e61d375fa585c02855ac1c21b5cf5c1140c65ced835a4",
+    "train": 1251,
+    "codes": "c e e? e c? e e d? c? e e e e? d e? c? e e e? d e g g c? e e e e d? e e g d e? c? e c c? e e e e e e e e b e e g d d d g? g? g? g? d? c? e? c? c? c? g? g? e e? e h c c? d d c c c e e c d d d a c? c? c? d c? e e e e c? c? c? g g g g e g? g? e e c? c c? c e e e d"
+  },
+  "bus": {
+    "sha256": "82aac190688913faac2c93946695383e244e58d27dd41a22f84c7d4417024c7a",
+    "train": 1598,
+    "codes": "i b a l a? l? l l m? m? i? g? x c g? g? a a g? a b a g? h? j? g? e? m? e? g? a? g? g? i i j? j f? f? f? j h? h? g? g? b b? b? b b f? f? f? f? f? f? i? i? i? c c c c e? h? h? i? b? i? i i i i? i? i? i g? g? g? f? b? h? g? a h? j? l? l? l? b? a? h? a g? g? g? g? g? g? b a? g? g? a? j? j? b b? a g? m? e? h? h? h? h? h? h? m? m? g? m? c c c c m? g? g? g? g? m? h? m? e? j? j? a? h? h? h? h? b? g? f? l h? a a? j? b x x b? g? i? i? i? i? i? x g? b? b? b? j? b? b? b? b? a? c b? b? b? b? j? b? b b b? b a?"
+  },
+  "solar": {
+    "sha256": "598f3a45c74e1aa8fa9ec38bb1d15d343cd6f275e5be0fbd155ed884ee3ae58b",
+    "train": 1264,
+    "codes": "e e e e i c? d i? e d? e k? d? e h a i i e c? e i d e d c? i d? i? i? h a c? h h i i e e e e c? e c? d? e i i? d? i? c? d d e i? i? i d d i c? l? e e b e e e g g e d i i i i h h c? l l? i? i? c? e f? i? d e l l? l? e e e l? i? f? f? f? g a f? d i? d? d? e d? e d e i? i? i? d i? d c? h a d i? i? i? d? c? g i e c? f? d? d? i? i? i? i? i? i? e a h? a i i? i i c? l e i i? i? i? i? e i? i? i? d e"
+  },
+  "quiet": {
+    "sha256": "ae59fe8926469ca54739388fd197112030ae56cd5fa80afe0286e54024947fc6",
+    "train": 1505,
+    "codes": "c? c? b b a c c? c e l l c? c? a? c? f? f? f? f? e? f? f? d e e? e? c? e? e c c? c? c? c e c c? e? e e? c c? e? c n c? c a a e a e c? a a l c? e c d c? j j d c c? a c? c? c? h h? c a c? c? a a d c? c c m c? c? j c h? e c? b c? c j c? j? j? c? c? h? a a h? c e? a a? c a? c c? p c? a b h? a c c c c? c e c? c? c? c? c? c? e c? c? c? d c? c? a c? c c c c c c c? c? c c? c? c? c? c? c? d d c? a c? c?"
+  },
+  "checkout": {
+    "sha256": "72f1951cf92e324f3d8d74b852a6f330ed4a47477c0929a9fd0f91c66f58bc7d",
+    "train": 1290,
+    "codes": "f f a g? f c c g a a a a f e e f n c d d d f a i i n c g e e b h g g g? g d a b d d e g? g e e h g k g g g g g g c a g d d d d d d d d d d a f f a e o g g g g g g g g g g g g g g g g g g g c g? d a d d f h g g? n n g k g f a g g? g g? g? m e b g? b g a e n e k a a a a f d d d g c b b b b a b b b b c c c e c e d"
+  },
+  "fast": {
+    "sha256": "e8695f468438e2041b08236521f637b1944b5b1d06de2603ad8af7528a5682d2",
+    "train": 1420,
+    "codes": "h h h h h h a a f h h h h h h h a h h h h h h h a h a a a a a h h h h h a a a a a a h h h l a f f h f f g f l a a a a a a a j j a a h b a a h a g h a d? b a a h h h h a a h a a a a b b b a b b a a a a a a a a d a j a a a h a a h b b b b b b h b b b a f a c f a a a a h a a a a a a a a a a a a a a a a a f a b f a? a a h h h h h"
+  },
+  "office": {
+    "sha256": "849a5a8635d3651deebc0835c29caafb6eb4b88ec4a4a6b41d9ec2cb794e53ec",
+    "train": 1258,
+    "codes": "a c g c c e e j j g c j a c d c c c c d g c c a f f d d c f k k a a a a a a a a a a a g g a a f d a i g f f f f c g c c j a g d c c c k c j d d c g e f f g f f f f g c c c g c j g g c g g j g g g c c c g c c c c c c c c c g c f g c c c a g c c c c d g g k c a c c c c a g c k j f f a d c a a c j g"
+  },
+  "trees": {
+    "sha256": "921bf3d2eaf8368210ca2663e39b031b06d130fbdf0d780c2f5541c4f6fb2e2a",
+    "train": 1418,
+    "codes": "c c f f f c c f f f f a d c f d c d d c c c c d d d f f c c c c c c c c c c c c f d d b b d c d c d c b d a d d f b b b d d f f d f f f d d m? a g b a a c c c c c c c c c c c a c c c d c c c c c c c c c c a m f f f f a a f b? g? g f a"
+  },
+  "refill": {
+    "sha256": "3a992d01e1d3b2a0ddc187c88418bdb3027fbb59c782130fa773d3e23fc76825",
+    "train": 1261,
+    "codes": "c k? k? e? k? c d x d d j j k? d j d b c c c d d h? k? d d j k? k? e c k? c l? i d d l? a c c c c c k? c c c a k? c k? c c c c c c c j j j j c k? j k? j c c c j n j? j? j? c j j d d d h k c n h? c c c j j a a a j j j j j c h? j c h? j h? i c h? c c a k? c j c c j d d h? c j k? c j h? c d d j j d d d d d d j j d d d"
+  },
+  "museum": {
+    "sha256": "ef84b74b19be24b681641d96559bc4c767f73909f2c510218a91b80e7e5fb148",
+    "train": 1433,
+    "codes": "a d? g? d? a d? c? c? c? c? d? c? c? c? c? c? h? g? b a d? d? d? d? d? d? d? d? d? g? g d? c? c? e b b b b b a a a a l h? c? c? h b d? d? d? a a? a d? c? g? e d? d? a? a e c? k? c? c? c? c? c? c? c? c? d? d? d? b b e b b b g? c? a g? a c? c? g? g? g? i i i g? g? g? g a? j h? d? i c? c? g c? c? j g d? h c? c? c? c? c? c? c? c? c? d? c? d? c? e a a a? j c?"
+  },
+  "delivery": {
+    "sha256": "a2e8989a484c77d6e5e99233f2339f436b28a133c8e3d57ec2f51c56495ae32f",
+    "train": 1216,
+    "codes": "a a h h a a b h h h h g g g g a h a e e h e h a e h l h h h e e e e e a e e e e h e e e i? e e e e e e l g a a a e g e e? e a e b? a a a a e e e a a a a a a a a a a g e e e a e e g e a j k? a? g e g? a a g g g g g g a a a a e e a c a e a e e e e e e e e a"
+  }
+}

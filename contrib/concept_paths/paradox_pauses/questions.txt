@@ -1,0 +1,12 @@
+lights|Streetlights|A town replaces streetlights with efficient LEDs to save electricity. How could the lights use more electricity per year?|the town installs more streetlights|lights stay on longer each night
+returns|Free returns|A clothing store introduces free returns to gain repeat customers. How could fewer customers come back?|refund delays frustrate buyers|higher prices drive customers away
+faq|Help desk|A company adds a self-service help center to reduce support calls. How could calls increase?|unclear articles cause confusion|more people discover the support phone number
+flowers|Wildflower strips|A farm plants strips of wildflowers to attract pollinators to its crop. How could the crop receive fewer visits?|pollinators prefer the wildflowers to the crop|the strips attract predators that scare pollinators away
+renew|Library renewals|A library automatically renews loans to get more books read. How could fewer books be read each year?|popular books stay unavailable to new readers|borrowers lose their deadline to finish reading
+backup|Photo backups|A photo app turns on automatic cloud backup to prevent lost pictures. How could users lose more photos?|deletions sync to every device|users stop making independent backups
+commute|Remote work|An employer allows remote work to cut commuting mileage. How could its staff drive more miles to work in total?|employees move farther from the office|people switch from carpooling to driving alone
+alerts|News alerts|A newsroom sends instant alerts to help readers stay informed. How could readers remember less of the news?|frequent interruptions disrupt attention|people read only headlines
+repair|Bicycle repairs|A city offers free bicycle tune-ups to reduce roadside breakdowns. How could the number of breakdowns increase?|people ride many more miles|rushed mechanics miss faults
+barrels|Rain barrels|A town gives away rain barrels to cut tap water use in gardens. How could garden tap water use increase?|residents expand their gardens|owners use tap water to clean the barrels
+express|Express trains|A railway adds express trains to shorten journeys. How could average door-to-door travel time rise?|local trains run less often|travelers must change trains more often
+practice|Music practice|A music school rewards students for logging more practice time. How could they learn fewer new pieces?|students repeat easy pieces to earn minutes|overpractice causes fatigue

@@ -1,0 +1,135 @@
+{
+  "buffet": {
+    "sha256": "5d8fc6af21d0883fb5da9d062d36c560735e9717e00b4e4cb4d2dc89de20061a",
+    "names": {
+      "n": "hurried eating",
+      "o": "taking food home",
+      "p": "serving inefficiency",
+      "q": "extra meal breaks"
+    },
+    "merge": "acdefgo bh jln",
+    "codes": "e? c? d? a n? e n? c? d? e f d? e f a? d? d? d? c? n? e d? d? o a e e e f d? d? o p? j? e e d? d? d? n? f g? e c? d? d? e d e d? c? f c? d? e? c? d? p? o o e? e? c? c? f d? f x x c? n? f q? d? f c?"
+  },
+  "gym": {
+    "sha256": "8c2267b335ffda0c8c3c44d543e34c550e016987069f90b68b065de6e27fda30",
+    "names": {
+      "g": "excess sessions from inflated demand",
+      "h": "scheduling conflicts",
+      "i": "unfair slot allocation",
+      "j": "last minute gaps"
+    },
+    "merge": "acdfj eghi",
+    "codes": "a? c f? c? d e? c? b? e e h e g? g e c? a? a b? d g d e? e e c i d? e? d? d e? d? e e b? d? g? a? g? e? f? d? d d c? x a? i? c? f? c? i? e? g? e? e e j? b? e? b?"
+  },
+  "bus": {
+    "sha256": "017e3cfe8fb98f7675f7ffe549ac693ba928e33624397d4aa300a27e907dee9e",
+    "names": {
+      "k": "other people gain access to idle cars"
+    },
+    "merge": "ag bf cd ik",
+    "codes": "i? f? a? h? i g? h? g f? a i? f? a i i? f? g? x c f? b? a? b a b b? e? b? j? b? i? c? k? f? a? d b x b? c? f? f? b c g j? g h? b i b? i? b? f i? d? f? i? c b h? e? c b? f? j? f? j? b c i?"
+  },
+  "solar": {
+    "sha256": "129b6d4618795746f79543462615428910aca4e10dcaf28590f8b08cdb1e2a5d",
+    "names": {
+      "f": "panel output decline or cloud cover",
+      "g": "installation and repair energy",
+      "h": "storage charging",
+      "i": "grid expansion and balancing",
+      "j": "irrigation"
+    },
+    "merge": "bcefh adj gi",
+    "codes": "d? h? e i? f? f? e b? c? g d? b f? f g? d? d d? c? e x d d i? d c? d? e d? e? g? c? d? d d i? c? j? a i? i? d? g f? b? d h? f? h? i? d d f? d? e e g? g? a h? d? i? d f? d f? h? d a b? a f?"
+  },
+  "quiet": {
+    "sha256": "6ec5ad73510091a864339428c99940791557d84744d188ce36430e2a0ec3b34e",
+    "names": {
+      "i": "venting stress",
+      "j": "loss of acoustic barriers",
+      "k": "masking music"
+    },
+    "merge": "ab cei fgj",
+    "codes": "c c? c? e c c? c e? c x c? c? i c? c a e? a? e? a a a a e? c? c c? c c? c c? c? c c? c? g? c c? c? c a? c d c? e? c? c? a c d c? c? c e a? h c? a? d c? a c j? h? a? a k? c? a c? a? e e? x"
+  },
+  "checkout": {
+    "sha256": "08527a6d1eb656a55efd1a4be4a3a871ec435e8061e25f9e275b84975c0b8f2b",
+    "names": {
+      "n": "patience and urgency"
+    },
+    "merge": "ade cfijkn bh gm",
+    "codes": "m? g? g f d g g g g? c g g g g g? g b f b e m g n? d e e g g? g n? a e g c g? a g g g g? d c g g m a i? g? d k g d g g g? f d d"
+  },
+  "fast": {
+    "sha256": "f40a9d4dd7128200a6606f1f4676343eeb5d016c6a79863cea2789da350f9334",
+    "names": {
+      "f": "fewer staff on shift",
+      "g": "training cuts",
+      "h": "technical faults and troubleshooting",
+      "i": "customer perceptions",
+      "j": "crowded counter",
+      "k": "seating shortage"
+    },
+    "merge": "afgh bce djk",
+    "codes": "k? a a a a f f? a a g f j? a f a a i? b a a a b h a b h j? a a a j b e a b j a a b a a b? h i? a a a a j? a h h a f f? f?"
+  },
+  "office": {
+    "sha256": "65da1f70b989e1005e4bcbc7e7740a3f5db52e08d8c04e8593730fb48151d42a",
+    "names": {
+      "i": "filling visible gaps",
+      "j": "impromptu gatherings"
+    },
+    "merge": "acefghij bd",
+    "codes": "g j a g f d? g i a c a c g a c g c? d j c f? c d e? a a? d? g d? d? c c c g f g f? j d c g a c a c a a h c c a c c c c? a f g g? g g c c c c c c"
+  },
+  "trees": {
+    "sha256": "8737188231700ca69426cddb5942403d74ea1af83519f3fa5e6efbb8e633903b",
+    "names": {
+      "i": "planting damage to roots",
+      "j": "excessive pruning",
+      "k": "deliberate vandalism",
+      "l": "early removal of defective saplings",
+      "m": "habitat degradation"
+    },
+    "merge": "de cf bgkl ahij",
+    "codes": "a a d d f e j a i f f? f f c f h d e d k? c l? d c b c a c b e c k? c m? f e f? i g? f c"
+  },
+  "refill": {
+    "sha256": "ba3b1638db1d4e13b22e0d9010018e474ee9c31cc24cb110aac6a54a279788eb",
+    "names": {
+      "h": "return capacity or stock shortage",
+      "i": "damage and breakage",
+      "j": "mislabeling and improper disposal",
+      "k": "promotional disposables",
+      "l": "staff or other internal uses",
+      "m": "litter at collection bins",
+      "n": "hygiene preference",
+      "o": "tracking targets"
+    },
+    "merge": "achin bd jmo kl",
+    "codes": "h? e? c d d? m? c h? c k? i k? h? i h? j k? k a o? k? i b a m? l? a? b k? j j? j? h c b l? d? h? k? k? l? j d b? i? h? j? c b d? d h? n e? i j h? c c k b c l? c n?"
+  },
+  "museum": {
+    "sha256": "c0afc2c1d1bf2027f4e7c26e4a5977a1ab5a97fb0e665930be946544914fe033",
+    "names": {
+      "h": "loss of perceived value or willingness to pay",
+      "i": "fewer memberships",
+      "j": "operating costs and ticket price",
+      "k": "calendar conflict"
+    },
+    "merge": "bej ack ghi",
+    "codes": "i? c? c? h i? i? d? c? d? a? c? h j? h h h a c? h d? c? d? d? e i? h? c? d? f? c? i? a c? d? x b e? d? e c? a? h? f? h h c? a? j k? c? e c? a? c? a d? c? h? e c? c? d? d? k? c?"
+  },
+  "delivery": {
+    "sha256": "cf9da8c45b6354c77941dfea74693794f224c7b2ce45f97ce1c1e75cb23749dc",
+    "names": {
+      "f": "reverse logistics for returns",
+      "g": "locker repairs and van servicing",
+      "h": "more parcel demand",
+      "i": "larger payload",
+      "j": "smaller loads",
+      "k": "idle fuel costs"
+    },
+    "merge": "ac befij",
+    "codes": "b a e a f a h i? h h? b a a a i? a a? e b g? a g i? a a a a a e e k? a k? i? k? i? a a a? e? a a e e a a a a? a e i? j b? h e a g a a g a a i? h? b"
+  }
+}

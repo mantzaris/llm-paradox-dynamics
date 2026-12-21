@@ -1,0 +1,45 @@
+{
+  "arms": [
+    "base",
+    "hot",
+    "pulse",
+    "ref",
+    "easy",
+    "p1",
+    "p4",
+    "p8",
+    "r4",
+    "r8",
+    "positive",
+    "ask",
+    "equal",
+    "init",
+    "soft"
+  ],
+  "draws": 10,
+  "batch": 10,
+  "eos": [
+    151643,
+    151645
+  ],
+  "exclude": [
+    151643,
+    151645,
+    151667,
+    151668
+  ],
+  "model": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "weights": "2431e8c37f0a5e25b340f1a8459c791c3a79db278a5648cd05070261fc6f6ca1",
+  "alpha": 0.4,
+  "torch": "2.10.0+cu128",
+  "transformers": "4.57.3",
+  "gpu": "NVIDIA RTX 5000 Ada Generation",
+  "sources": {
+    "trial.py": "b0ebcd2172af17b608160db15ab549db137144e7bbbe3cb1193bc3c3c0594920",
+    "generate.py": "c52855af7187b253913107bf8a57a191f25180fafe214a78701d9c70c3b62df6",
+    "PROTOCOL.md": "37010fbbf3f998074f5fd804003059699018a944fac1815773652fa20a70e704",
+    "../experiment.py": "30cfeae2727d2bed48c0d4af56d4ab5c3ec05c35281f3883d19087e1e44fe92b",
+    "../design.py": "adbcfda2c21d9f02b54bb59a5e945b67a77051dc670132d2aced587bb1b4a6c0",
+    "curated4.json": "5bcc164795e8058fae3db6f4b2a022b60de2fbb2f1a39cc4b9c58fe3aa33db69"
+  }
+}

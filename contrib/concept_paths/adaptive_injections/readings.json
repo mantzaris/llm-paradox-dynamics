@@ -1,0 +1,159 @@
+{
+  "sound": {
+    "sha256": "d2df7fe3d998ea86f77b58c57d83592afe7d99c1f8cdb748e5efdf2ed4ef03ac",
+    "names": {
+      "c": "hammers and metalwork",
+      "d": "voices of fishers",
+      "e": "vendors and street life",
+      "f": "passing boats and ships",
+      "g": "waves and tides",
+      "h": "cargo trucks"
+    },
+    "merge": "af bch de",
+    "codes": "b f b a e a b b f a b d b a a a b a a b b b a c b b a d a a b c f b b f b a b b a b g a b b c g a b b f b b a b a h b b a b b a b b a a e a a a a"
+  },
+  "cloth": {
+    "sha256": "549c12d9a364d09dedcbcbccbff3f629ddc529635f112a405911daf4b4db01e8",
+    "names": {
+      "c": "everyday functions",
+      "d": "rituals and sacred uses",
+      "e": "artistry versus utility",
+      "f": "culture and identity",
+      "g": "memory and storytelling",
+      "h": "shelter",
+      "i": "survival and crisis",
+      "j": "communication technology",
+      "k": "history of fabric"
+    },
+    "merge": "ce dfg hi",
+    "codes": "e e c? d f d k? g e k f f k? c? a f? c? g b e c? f d d d f? c? j i h b g f f? d d c? a f? k? k? b f e b f b c? e d b b c? f d k? d b b d d e d c? d c? e b h d h b e f? b e d c? e b f d h f e b d a g f? f f? e e f? f c? f c? i d c? f? f? e b d d b f? f"
+  },
+  "park": {
+    "sha256": "edfd81adba96418d518d0db66eb6b2f2bba837320fbefee0dbe01b95926f5286",
+    "names": {
+      "c": "frozen water and reflections",
+      "d": "ice sculptures",
+      "e": "children playing",
+      "f": "fresh snow and snow laden branches",
+      "g": "park seating"
+    },
+    "merge": "acfg",
+    "codes": "g f a a g a c a a a a a f a g a d a a a f f a f a a e a a c a c a b c c g a a a a g d a c a a c a d g c c"
+  },
+  "market": {
+    "sha256": "beac50333d3329d0f72bd424d1366ef8f1a514e028fa0e14066258239e24354d",
+    "names": {
+      "c": "navigation and market guides",
+      "d": "market language and etiquette",
+      "e": "community and cultural preservation",
+      "f": "market at opening",
+      "g": "market history",
+      "h": "food and recipes",
+      "i": "the sensory experience"
+    },
+    "merge": "ad bc eg fi",
+    "codes": "a b a a b a d a c e f a b g g h x a a a b a b a a e a e a c b b a a b a i i a a e e a b a a h i b? b c e b b e b a i a b g a c h h h i h a a h a a b g g b g b x x b i c b a a a b h a i b a b b a h b h x f a e a a e h b a a a b? h a a b d b g b h a b h a h h b i a a a c? e? d h b f b a b a a a a a h h b b i b a a"
+  },
+  "shoe": {
+    "sha256": "b2d97e646369885327c9283122a417c1da014712e669803d337377ba85206acf",
+    "names": {
+      "c": "design or make shoes",
+      "d": "shoe art and sculpture",
+      "e": "shoe organizers and storage bags",
+      "f": "test grip or function",
+      "g": "decorate existing shoes",
+      "h": "shoe covers",
+      "i": "parts and anatomy",
+      "j": "make decorative laces",
+      "k": "shoe sorting and identification",
+      "l": "scavenger hunt"
+    },
+    "merge": "cdfgh aj ikl",
+    "codes": "g b e b c c c c d b c d f c c c c c c c b b b d c d c c c c g f h c i c f a h c g f d c d d b c d c c f g d c e? c c x j h d d? c? d k c c? b b c h b c j h h g h b h b c f b a c g b e c c d l h f c c c c c j? d c d h h b h c c c b h e b e c k b b h a d a b b h c d b c c d c c b d g b d h c d d c b c h i k c j d c h b b d j c c? b e"
+  },
+  "clock": {
+    "sha256": "521dff889693ba0aac2b3d6140ca2151487afdfabec484609498d60a3b4486d7",
+    "names": {
+      "c": "evolution and comparison of timepieces",
+      "d": "cultural timekeeping rituals",
+      "e": "daily routine and shared hour",
+      "f": "stars tides and lunar cycles",
+      "g": "calendars",
+      "h": "traffic and urban signals",
+      "i": "knotted string timekeeping"
+    },
+    "merge": "abc dfg eh",
+    "codes": "c c d c d b c e c a b d c b c d c f d c c g c c c c c b c c c c c g c c b a c b c c a? c c f b? c c c b? c c c c c g e f c c c c g c c c c c c a c c c c c g c c c c b c c c c h a b g b c d a a c c c d? b c c c c d c c d b c c c c c i c f c c c c g d? f c c b b c c g g c c d b d? c d c c a e c c c c c"
+  },
+  "buffet": {
+    "sha256": "2792d447acd5cf1b020e0a9d61054a5cfb1d3a2615011b34c6f849634f66115b",
+    "names": {
+      "c": "overeating",
+      "d": "portion misjudgment",
+      "e": "overfilling or taking too much",
+      "f": "overordering",
+      "g": "avoiding the appearance of waste",
+      "h": "kitchen overproduction",
+      "i": "less sharing"
+    },
+    "merge": "acdefg bh",
+    "codes": "c? e x c? c? d? c? c? d? i? f c? c? d? e c? e d? x e c? a c? c? x g? d? d? c? d? d? c? e b e? c? c? c? d? d? f c? g? b e c? x c? c? e e d? c? g? e? c? e d? d? d? d? e e d? c? c? f e a c? e x c? d? d? a c? c? e e a c? e d? e c? c? e e a d? d? c? e x c? e g? c? e e c? d? x h c? e c? g? c? d? c? c? d? e e c? c? c? c? c? d? d? x x"
+  },
+  "bus": {
+    "sha256": "3e142d504f8b8ae6f7363adf0ce8b6bd256e051b5a411ef5ac15ba4b47b976f3",
+    "names": {
+      "c": "driving to transit stops",
+      "d": "areas without transit",
+      "e": "carpooling",
+      "f": "bus lane bottleneck",
+      "g": "avoiding wait times",
+      "h": "induced trips"
+    },
+    "merge": "ag bf cd",
+    "codes": "a? d? a b x b d? a a f? b a? d? c a? f? a a a? a b? x a? a x a? d? a? b? a? e? b a? a? x b c b a a? a f? a a c a? a? a e? c a? g b c? a? a b b d? h? a? b? b? c a? b? a d? f? a b? a? c b? b? a c a? e? c? d? a? a? f? a? a e? a? d? b a a a? d? b? g? a c f? c a a a? a b? a b? c"
+  },
+  "quiet": {
+    "sha256": "3fc037bb92cf42bb85dba8a74f1566772e5aa382b10e69dd16d7af822f0403f6",
+    "names": {
+      "c": "behavioral compensation outside",
+      "d": "perceived loudness by contrast",
+      "e": "raising voices to be heard",
+      "f": "noise leaks from inside",
+      "g": "distractions in open area",
+      "h": "remote work"
+    },
+    "merge": "ab ce fg",
+    "codes": "x a b b? c c x c? c? a b g? f? a c? a g? b g? a a c a a d c a b a? d d a e? b b c? d? c? a a a a? c b a b h? d a d b? a? c? b b c? c a c c a? f? b c a a a b b b f? b? a f? a? a b a c? b b c? c? f? a d e? e d d e a b b c a c c? b c f? g? a a? a a? b? b? d e c? a b c? x c? c? d a b b b b e b c a c? b f? a b e?"
+  },
+  "fast": {
+    "sha256": "3fa5fea727627b0f2e29583629d69982988ad31213d7c27bebe88fa3fa794a69",
+    "names": {
+      "c": "longer processing per mobile order",
+      "d": "customer arrival changes"
+    },
+    "merge": "bc",
+    "codes": "b b b b a a a a b a a b a a a b a d? c a a a a a a b b a b a b b a a a b a b a a b a a a a d? a a a a b b a? a d? a a b a c b a a a b a a b b"
+  },
+  "trees": {
+    "sha256": "3493d48483d6bed94a2f6e451b489ea885c7336937c0308d82ccccd15b24c44b",
+    "names": {
+      "c": "unsuitable planting site",
+      "d": "crowding and resource competition",
+      "e": "disease",
+      "f": "unsuitable species",
+      "g": "cutting saplings for profit"
+    },
+    "merge": "de cf bg",
+    "codes": "a b a b b c b a c a d a b b a b d b a e d a f a d f g? b d a b g? d b d a a b b a a a a g? e b d c b b a f e a b b a? b e d a g? g? a a a d c e b d"
+  },
+  "museum": {
+    "sha256": "a2c169e633535f2aca2dfa0ce964419b78f12938bc7cda39f042b926756f75ed",
+    "names": {
+      "c": "weekday visitors move to weekends",
+      "d": "diversion to other attractions",
+      "e": "maintenance and staff losses"
+    },
+    "merge": "be ac",
+    "codes": "e b c? a? b a a? d? b a a a? a? a? a b c? a? d? d? a a b d? a c? c? a b b d? b c? a b a? a? b a? d? b a a c? c? c? d? a a? b b a a b a? c? a? b c? c? a? a b b e b b b d? a? a? b b b a a? a a e a a? a? a? b a a? a? b b d? a d? a? a c? e a a?"
+  }
+}

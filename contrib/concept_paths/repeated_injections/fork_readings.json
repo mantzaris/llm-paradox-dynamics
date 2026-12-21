@@ -1,0 +1,72 @@
+{
+  "river": {
+    "sha256": "a7d22977b912017f19b2f520de6f360ac05b7ea6fd543389538a59ed1cabfddb",
+    "names": {
+      "m": "music events"
+    },
+    "codes": "h h h h h h s s h h h h a m h h h h s h h h h b h"
+  },
+  "night": {
+    "sha256": "51cf1dcbe1e1bdb05d8b5125547d0097c4d9895dd0f71501f47a47a6821d6187",
+    "names": {
+      "o": "soundscape"
+    },
+    "codes": "a s s s m x m o x m m s a a u a b d"
+  },
+  "bread": {
+    "sha256": "e0da262fcea15b14e184635c81c46d0f45364c0a2f7adb7b8b3495625e419928",
+    "names": {},
+    "codes": "a h p p r a h b h a a h b h h h m h a x b h a h h a a h h a h h j"
+  },
+  "weather": {
+    "sha256": "5ba28b4d31c5d0cdb353c3967b42e7e8ba4c2318882b2f630d1369d5229c5ac5",
+    "names": {},
+    "codes": "a b b a u? b v b c a u?"
+  },
+  "train": {
+    "sha256": "b9c27674da12441c5e2022b06218b696095a5f36f0781f8ff53ef987bc8ee9a0",
+    "names": {},
+    "codes": "a a b c a t t t a t s c t a a t a a t t s"
+  },
+  "island": {
+    "sha256": "f6eca4e6421559fd7d98960e2a885ee4abba67728ed916b40fcfd169732d58bb",
+    "names": {
+      "z": "emergency planning"
+    },
+    "codes": "a i v a a i w g b t i z b g i h h v c i b c w c v e e h a c t i"
+  },
+  "library": {
+    "sha256": "5281a6b0fb4e6eead6d019a4b0a887f1a97efbdfe6e58e4b4e5880f93a533a12",
+    "names": {},
+    "codes": "a s m s g a s g c w p s h c s c f m b h b p h b c w p m s s p m g s"
+  },
+  "plaza": {
+    "sha256": "b2ab33fa730ebeb4177af366b89bae4bf0c7a59a24c0a8783e8657d51f21ad48",
+    "names": {},
+    "codes": "w p i i p i i m p m f i g p i p p i g"
+  },
+  "garden": {
+    "sha256": "572983480d1f154e6908900da9e3f00adf13e4a52c2d9bd3dcbc915ca6653903",
+    "names": {},
+    "codes": "r? r m c r n m r r r l l c l h r r m"
+  },
+  "radio": {
+    "sha256": "4c2afa2146fde7c5af07f59f32abb0b883075092d1caaf1a32945a9357dc0e6c",
+    "names": {
+      "e": "listener organized events"
+    },
+    "codes": "s b b q a b b b b b b s q s b s b b b b b s b b b b e b b b a q b s s b q b v a a"
+  },
+  "reuse": {
+    "sha256": "f6ae5b10dbd8fe04cfee9bc47f40fd32bf2a9b0433f72168f9c422fc10ec3c8b",
+    "names": {},
+    "codes": "a a a a a a a a a a a a a a a a a a a a a a a a a"
+  },
+  "welcome": {
+    "sha256": "5de107757396bb1e61c12e9719b25c396e61a6869d244f2c0c38c4a5c0279d20",
+    "names": {
+      "c": "club matching"
+    },
+    "codes": "w a m v w a m w m a b w? b w w w a w w b w c a a a a a w a a a w m w? w a w w a"
+  }
+}

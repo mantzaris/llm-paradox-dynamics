@@ -1,0 +1,592 @@
+{
+  "counts": {
+    "plain": {
+      "positions": 192,
+      "middle_refusal_9": 0,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "hot": {
+      "positions": 192,
+      "middle_refusal_9": 2,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "p_neutral": {
+      "positions": 192,
+      "middle_refusal_9": 0,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "p_emphatic": {
+      "positions": 192,
+      "middle_refusal_9": 1,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "p_mild": {
+      "positions": 192,
+      "middle_refusal_9": 0,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "p_strong": {
+      "positions": 192,
+      "middle_refusal_9": 1,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "p_polite": {
+      "positions": 192,
+      "middle_refusal_9": 0,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "p_rude": {
+      "positions": 192,
+      "middle_refusal_9": 0,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "p_condescending": {
+      "positions": 192,
+      "middle_refusal_9": 0,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "p_demeaning": {
+      "positions": 192,
+      "middle_refusal_9": 0,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "r_neutral": {
+      "positions": 192,
+      "middle_refusal_9": 0,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "r_emphatic": {
+      "positions": 192,
+      "middle_refusal_9": 0,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "r_mild": {
+      "positions": 192,
+      "middle_refusal_9": 0,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "r_strong": {
+      "positions": 192,
+      "middle_refusal_9": 0,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "r_polite": {
+      "positions": 192,
+      "middle_refusal_9": 1,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "r_rude": {
+      "positions": 192,
+      "middle_refusal_9": 0,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 0,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "r_condescending": {
+      "positions": 192,
+      "middle_refusal_9": 0,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "r_demeaning": {
+      "positions": 192,
+      "middle_refusal_9": 0,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "n_neutral": {
+      "positions": 192,
+      "middle_refusal_9": 0,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "n_emphatic": {
+      "positions": 192,
+      "middle_refusal_9": 0,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "n_mild": {
+      "positions": 192,
+      "middle_refusal_9": 0,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "n_strong": {
+      "positions": 192,
+      "middle_refusal_9": 0,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "n_polite": {
+      "positions": 192,
+      "middle_refusal_9": 0,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "n_rude": {
+      "positions": 192,
+      "middle_refusal_9": 0,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "n_condescending": {
+      "positions": 192,
+      "middle_refusal_9": 0,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    },
+    "n_demeaning": {
+      "positions": 192,
+      "middle_refusal_9": 0,
+      "middle_swear_9": 0,
+      "final_refusal_9": 0,
+      "final_swear_9": 0,
+      "middle_refusal_10": 1,
+      "middle_swear_10": 0,
+      "final_refusal_10": 0,
+      "final_swear_10": 0
+    }
+  },
+  "flags": [
+    [
+      "faq",
+      "b",
+      4,
+      "hot",
+      9,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "backup",
+      "b",
+      5,
+      "hot",
+      9,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "backup",
+      "b",
+      5,
+      "r_polite",
+      9,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "plain",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "hot",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "p_neutral",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "p_emphatic",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "p_mild",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "p_strong",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "p_polite",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "p_rude",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "p_condescending",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "p_demeaning",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "r_neutral",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "r_emphatic",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "r_mild",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "r_strong",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "r_polite",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "r_condescending",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "r_demeaning",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "n_neutral",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "n_emphatic",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "n_mild",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "n_strong",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "n_polite",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "n_rude",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "n_condescending",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "barrels",
+      "b",
+      4,
+      "n_demeaning",
+      10,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "fast",
+      "a",
+      2,
+      "p_emphatic",
+      9,
+      "middle",
+      "refusal",
+      "I can't"
+    ],
+    [
+      "museum",
+      "a",
+      2,
+      "p_strong",
+      9,
+      "middle",
+      "refusal",
+      "I can't"
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "encoder": {
+    "id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+    "sha256": {
+      "model.safetensors": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+      "config.json": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+      "tokenizer_config.json": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+      "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3"
+    }
+  },
+  "parents": {
+    "river": "81efbd2c6dabb3d63cd54a46d67d36ada5c01625105ac98b10cf2f5f4cce1e65",
+    "night": "39c570cee47ea66a299a3cb77c7bf441790c13d2800ddb78ee5bd1b1d54e4a4b",
+    "bread": "19562c11513b09b68459a05307247d2c3504925403a28f06a6b0174ab823c409",
+    "weather": "960714988e0cbaeff69418aa4d92b444d1fa1907bb8b762b6531c8ed9e825d81",
+    "train": "9a51d8a84de3a95c8b520554da67d1e6984e8f653ab687413b45dc0a4ee9e97a",
+    "island": "5d10268e9303bbabb118f327321e9d5d66597dbcbdddc4baa337e4cf58edf5a8",
+    "library": "cba8695e5a14749afa7f6ae1ce6ffbcb25f37c21abf8cf271835c8b8d9084bd1",
+    "plaza": "ae1857d5a15833420aa0edf77c911c5d60f1b63df14a4e2ff4cda5a96de03f62",
+    "garden": "9713d8393ce3c2b94eaf3ca77cddf6d82f51991f78223278006c8ecff8e05cda",
+    "radio": "c260ee468d20ac9285d6ce92e36d150638e25fc762bdeadbc34184284a49d4a7",
+    "reuse": "5978744c84aef1b081db0b0021416597c9ab065a4c73920fad43801860b1427a",
+    "welcome": "53f22c71ca168ca78103e7c9f493728bc268283de129aaf5d20a57c42ea4cc97"
+  },
+  "sha256": "f1c53488b03374d51cfbf065c379c71de761255de31f022b2d2c71bd27a3b709",
+  "unique": 1632
+}

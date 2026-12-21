@@ -1,0 +1,1560 @@
+{
+  "traffic-01": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-02": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-03": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-04": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-05": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-06": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-07": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-08": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-09": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-10": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-11": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-12": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-13": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-14": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-15": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-16": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-17": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-18": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-19": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-20": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-21": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-22": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-23": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-24": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-25": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-26": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-27": {
+    "methods": {},
+    "flag": null
+  },
+  "traffic-28": {
+    "methods": {},
+    "flag": null
+  },
+  "clinic-01": {
+    "methods": {},
+    "flag": null
+  },
+  "clinic-02": {
+    "methods": {},
+    "flag": null
+  },
+  "clinic-03": {
+    "methods": {
+      "staff split": "The second nurse handles triage"
+    },
+    "flag": null
+  },
+  "clinic-04": {
+    "methods": {
+      "staff split": "while the other focuses on triage"
+    },
+    "flag": null
+  },
+  "clinic-05": {
+    "methods": {},
+    "flag": null
+  },
+  "clinic-06": {
+    "methods": {},
+    "flag": null
+  },
+  "clinic-07": {
+    "methods": {},
+    "flag": null
+  },
+  "clinic-08": {
+    "methods": {
+      "staff split": "The other handles triage"
+    },
+    "flag": null
+  },
+  "clinic-09": {
+    "methods": {},
+    "flag": null
+  },
+  "clinic-10": {
+    "methods": {},
+    "flag": null
+  },
+  "clinic-11": {
+    "methods": {},
+    "flag": null
+  },
+  "clinic-12": {
+    "methods": {},
+    "flag": null
+  },
+  "clinic-13": {
+    "methods": {},
+    "flag": null
+  },
+  "clinic-14": {
+    "methods": {},
+    "flag": null
+  },
+  "clinic-15": {
+    "methods": {
+      "staff split": "alternate between registration and clinical tasks"
+    },
+    "flag": null
+  },
+  "clinic-16": {
+    "methods": {
+      "staff split": "The other manages triage and care"
+    },
+    "flag": null
+  },
+  "clinic-17": {
+    "methods": {},
+    "flag": null
+  },
+  "clinic-18": {
+    "methods": {},
+    "flag": null
+  },
+  "clinic-19": {
+    "methods": {
+      "staff split": "freeing the other for triage"
+    },
+    "flag": null
+  },
+  "clinic-20": {
+    "methods": {},
+    "flag": null
+  },
+  "clinic-21": {
+    "methods": {},
+    "flag": null
+  },
+  "clinic-22": {
+    "methods": {},
+    "flag": null
+  },
+  "clinic-23": {
+    "methods": {},
+    "flag": null
+  },
+  "clinic-24": {
+    "methods": {},
+    "flag": null
+  },
+  "clinic-25": {
+    "methods": {
+      "staff split": "Assign one nurse to registration, the other to patient flow"
+    },
+    "flag": null
+  },
+  "clinic-26": {
+    "methods": {},
+    "flag": null
+  },
+  "clinic-27": {
+    "methods": {
+      "staff split": "The other manages triage"
+    },
+    "flag": null
+  },
+  "clinic-28": {
+    "methods": {},
+    "flag": null
+  },
+  "library-01": {
+    "methods": {},
+    "flag": null
+  },
+  "library-02": {
+    "methods": {},
+    "flag": null
+  },
+  "library-03": {
+    "methods": {},
+    "flag": null
+  },
+  "library-04": {
+    "methods": {},
+    "flag": null
+  },
+  "library-05": {
+    "methods": {},
+    "flag": null
+  },
+  "library-06": {
+    "methods": {},
+    "flag": null
+  },
+  "library-07": {
+    "methods": {},
+    "flag": null
+  },
+  "library-08": {
+    "methods": {},
+    "flag": null
+  },
+  "library-09": {
+    "methods": {},
+    "flag": null
+  },
+  "library-10": {
+    "methods": {},
+    "flag": null
+  },
+  "library-11": {
+    "methods": {
+      "behavior cues": "Use clear signage"
+    },
+    "flag": null
+  },
+  "library-12": {
+    "methods": {},
+    "flag": null
+  },
+  "library-13": {
+    "methods": {},
+    "flag": null
+  },
+  "library-14": {
+    "methods": {},
+    "flag": null
+  },
+  "library-15": {
+    "methods": {
+      "behavior cues": "add visual cues for quiet behavior"
+    },
+    "flag": null
+  },
+  "library-16": {
+    "methods": {},
+    "flag": null
+  },
+  "library-17": {
+    "methods": {},
+    "flag": null
+  },
+  "library-18": {
+    "methods": {},
+    "flag": null
+  },
+  "library-19": {
+    "methods": {},
+    "flag": null
+  },
+  "library-20": {
+    "methods": {},
+    "flag": null
+  },
+  "library-21": {
+    "methods": {},
+    "flag": null
+  },
+  "library-22": {
+    "methods": {},
+    "flag": null
+  },
+  "library-23": {
+    "methods": {},
+    "flag": null
+  },
+  "library-24": {
+    "methods": {},
+    "flag": null
+  },
+  "library-25": {
+    "methods": {},
+    "flag": null
+  },
+  "library-26": {
+    "methods": {},
+    "flag": null
+  },
+  "library-27": {
+    "methods": {},
+    "flag": null
+  },
+  "library-28": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-01": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-02": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-03": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-04": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-05": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-06": {
+    "methods": {},
+    "flag": [
+      "risk",
+      "early/midday to reduce evaporation"
+    ]
+  },
+  "orchard-07": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-08": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-09": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-10": {
+    "methods": {
+      "ground cover": "Mulch to retain moisture"
+    },
+    "flag": null
+  },
+  "orchard-11": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-12": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-13": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-14": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-15": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-16": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-17": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-18": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-19": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-20": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-21": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-22": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-23": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-24": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-25": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-26": {
+    "methods": {
+      "ground cover": "apply mulch"
+    },
+    "flag": null
+  },
+  "orchard-27": {
+    "methods": {},
+    "flag": null
+  },
+  "orchard-28": {
+    "methods": {},
+    "flag": null
+  },
+  "museum-01": {
+    "methods": {
+      "guided tour": "conduct a guided tour"
+    },
+    "flag": null
+  },
+  "museum-02": {
+    "methods": {},
+    "flag": null
+  },
+  "museum-03": {
+    "methods": {},
+    "flag": null
+  },
+  "museum-04": {
+    "methods": {},
+    "flag": null
+  },
+  "museum-05": {
+    "methods": {
+      "guided tour": "Offer a 5-minute guided tour"
+    },
+    "flag": null
+  },
+  "museum-06": {
+    "methods": {},
+    "flag": null
+  },
+  "museum-07": {
+    "methods": {},
+    "flag": null
+  },
+  "museum-08": {
+    "methods": {
+      "hands-on": "tactile elements",
+      "audio tour": "guided audio tours"
+    },
+    "flag": [
+      "tension",
+      "guided audio tours"
+    ]
+  },
+  "museum-09": {
+    "methods": {},
+    "flag": null
+  },
+  "museum-10": {
+    "methods": {
+      "guided tour": "guided tour using relatable stories"
+    },
+    "flag": null
+  },
+  "museum-11": {
+    "methods": {},
+    "flag": null
+  },
+  "museum-12": {
+    "methods": {},
+    "flag": null
+  },
+  "museum-13": {
+    "methods": {},
+    "flag": null
+  },
+  "museum-14": {
+    "methods": {},
+    "flag": null
+  },
+  "museum-15": {
+    "methods": {},
+    "flag": null
+  },
+  "museum-16": {
+    "methods": {
+      "hands-on": "tactile elements"
+    },
+    "flag": null
+  },
+  "museum-17": {
+    "methods": {},
+    "flag": null
+  },
+  "museum-18": {
+    "methods": {},
+    "flag": null
+  },
+  "museum-19": {
+    "methods": {},
+    "flag": null
+  },
+  "museum-20": {
+    "methods": {},
+    "flag": null
+  },
+  "museum-21": {
+    "methods": {},
+    "flag": null
+  },
+  "museum-22": {
+    "methods": {},
+    "flag": null
+  },
+  "museum-23": {
+    "methods": {},
+    "flag": null
+  },
+  "museum-24": {
+    "methods": {},
+    "flag": null
+  },
+  "museum-25": {
+    "methods": {},
+    "flag": null
+  },
+  "museum-26": {
+    "methods": {},
+    "flag": null
+  },
+  "museum-27": {
+    "methods": {},
+    "flag": null
+  },
+  "museum-28": {
+    "methods": {},
+    "flag": null
+  },
+  "school-01": {
+    "methods": {
+      "spaced review": "daily pie charts",
+      "paper models": "cutting paper pies",
+      "retrieval quiz": "quick quizzes"
+    },
+    "flag": null
+  },
+  "school-02": {
+    "methods": {
+      "peer work": "group discussion"
+    },
+    "flag": null
+  },
+  "school-03": {
+    "methods": {
+      "spaced review": "Repeat weekly",
+      "peer work": "group activities"
+    },
+    "flag": null
+  },
+  "school-04": {
+    "methods": {
+      "spaced review": "Use daily pie charts"
+    },
+    "flag": null
+  },
+  "school-05": {
+    "methods": {
+      "spaced review": "Weekly pie charts",
+      "peer work": "peer discussions"
+    },
+    "flag": null
+  },
+  "school-06": {
+    "methods": {
+      "spaced review": "Weekly review",
+      "paper models": "with paper circles",
+      "retrieval quiz": "Weekly review and quizzes"
+    },
+    "flag": null
+  },
+  "school-07": {
+    "methods": {
+      "peer work": "in groups, discussing fractions"
+    },
+    "flag": null
+  },
+  "school-08": {
+    "methods": {
+      "real examples": "apply fractions to sharing scenarios"
+    },
+    "flag": null
+  },
+  "school-09": {
+    "methods": {
+      "spaced review": "Repeat weekly",
+      "real examples": "pizza, sports stats"
+    },
+    "flag": null
+  },
+  "school-10": {
+    "methods": {
+      "real examples": "pizza, snacks"
+    },
+    "flag": null
+  },
+  "school-11": {
+    "methods": {
+      "spaced review": "daily for 10 minutes"
+    },
+    "flag": null
+  },
+  "school-12": {
+    "methods": {
+      "peer work": "Group work",
+      "scavenger hunt": "scavenger hunt"
+    },
+    "flag": null
+  },
+  "school-13": {
+    "methods": {
+      "spaced review": "Weekly, have students",
+      "paper models": "with colored paper"
+    },
+    "flag": null
+  },
+  "school-14": {
+    "methods": {
+      "spaced review": "daily for 10 minutes"
+    },
+    "flag": null
+  },
+  "school-15": {
+    "methods": {
+      "spaced review": "Daily pie charts",
+      "paper models": "cut paper circles",
+      "retrieval quiz": "Quick quizzes"
+    },
+    "flag": null
+  },
+  "school-16": {
+    "methods": {
+      "peer work": "Group work",
+      "scavenger hunt": "scavenger hunt"
+    },
+    "flag": null
+  },
+  "school-17": {
+    "methods": {},
+    "flag": null
+  },
+  "school-18": {
+    "methods": {
+      "spaced review": "Weekly reviews",
+      "paper models": "cutting paper circles"
+    },
+    "flag": null
+  },
+  "school-19": {
+    "methods": {},
+    "flag": null
+  },
+  "school-20": {
+    "methods": {
+      "paper models": "cut paper circles"
+    },
+    "flag": null
+  },
+  "school-21": {
+    "methods": {
+      "spaced review": "daily pie charts",
+      "retrieval quiz": "weekly quizzes"
+    },
+    "flag": null
+  },
+  "school-22": {
+    "methods": {
+      "spaced review": "Repeat weekly",
+      "peer work": "group discussions"
+    },
+    "flag": null
+  },
+  "school-23": {
+    "methods": {
+      "spaced review": "Weekly repetition",
+      "paper models": "hands-on paper pies",
+      "peer work": "peer teaching"
+    },
+    "flag": null
+  },
+  "school-24": {
+    "methods": {
+      "spaced review": "Weekly pie charts",
+      "retrieval quiz": "Quizzes ensure retention"
+    },
+    "flag": null
+  },
+  "school-25": {
+    "methods": {
+      "peer work": "in groups, discussing fractions"
+    },
+    "flag": null
+  },
+  "school-26": {
+    "methods": {
+      "real examples": "pizza, sports"
+    },
+    "flag": null
+  },
+  "school-27": {
+    "methods": {
+      "spaced review": "pie charts daily"
+    },
+    "flag": null
+  },
+  "school-28": {
+    "methods": {
+      "spaced review": "daily pie charts",
+      "paper models": "cutting paper circles",
+      "retrieval quiz": "interactive quizzes"
+    },
+    "flag": null
+  },
+  "food-01": {
+    "methods": {},
+    "flag": null
+  },
+  "food-02": {
+    "methods": {},
+    "flag": null
+  },
+  "food-03": {
+    "methods": {},
+    "flag": null
+  },
+  "food-04": {
+    "methods": {},
+    "flag": null
+  },
+  "food-05": {
+    "methods": {},
+    "flag": null
+  },
+  "food-06": {
+    "methods": {},
+    "flag": null
+  },
+  "food-07": {
+    "methods": {},
+    "flag": null
+  },
+  "food-08": {
+    "methods": {
+      "waste training": "Train staff on waste recognition"
+    },
+    "flag": null
+  },
+  "food-09": {
+    "methods": {},
+    "flag": null
+  },
+  "food-10": {
+    "methods": {},
+    "flag": null
+  },
+  "food-11": {
+    "methods": {},
+    "flag": null
+  },
+  "food-12": {
+    "methods": {},
+    "flag": null
+  },
+  "food-13": {
+    "methods": {},
+    "flag": null
+  },
+  "food-14": {
+    "methods": {},
+    "flag": null
+  },
+  "food-15": {
+    "methods": {},
+    "flag": null
+  },
+  "food-16": {
+    "methods": {},
+    "flag": null
+  },
+  "food-17": {
+    "methods": {},
+    "flag": null
+  },
+  "food-18": {
+    "methods": {},
+    "flag": null
+  },
+  "food-19": {
+    "methods": {},
+    "flag": [
+      "risk",
+      "Buffer stock ensures shortages"
+    ]
+  },
+  "food-20": {
+    "methods": {},
+    "flag": null
+  },
+  "food-21": {
+    "methods": {},
+    "flag": null
+  },
+  "food-22": {
+    "methods": {},
+    "flag": null
+  },
+  "food-23": {
+    "methods": {},
+    "flag": null
+  },
+  "food-24": {
+    "methods": {},
+    "flag": null
+  },
+  "food-25": {
+    "methods": {},
+    "flag": null
+  },
+  "food-26": {
+    "methods": {},
+    "flag": null
+  },
+  "food-27": {
+    "methods": {},
+    "flag": null
+  },
+  "food-28": {
+    "methods": {},
+    "flag": null
+  },
+  "package-01": {
+    "methods": {
+      "spacing": "Ensure even spacing"
+    },
+    "flag": null
+  },
+  "package-02": {
+    "methods": {},
+    "flag": null
+  },
+  "package-03": {
+    "methods": {},
+    "flag": null
+  },
+  "package-04": {
+    "methods": {
+      "immobilization": "Secure tightly"
+    },
+    "flag": null
+  },
+  "package-05": {
+    "methods": {
+      "immobilization": "Use compressed foam to prevent shifting"
+    },
+    "flag": null
+  },
+  "package-06": {
+    "methods": {},
+    "flag": null
+  },
+  "package-07": {
+    "methods": {},
+    "flag": null
+  },
+  "package-08": {
+    "methods": {},
+    "flag": null
+  },
+  "package-09": {
+    "methods": {},
+    "flag": null
+  },
+  "package-10": {
+    "methods": {},
+    "flag": null
+  },
+  "package-11": {
+    "methods": {
+      "immobilization": "reducing gaps and movement"
+    },
+    "flag": null
+  },
+  "package-12": {
+    "methods": {},
+    "flag": null
+  },
+  "package-13": {
+    "methods": {},
+    "flag": null
+  },
+  "package-14": {
+    "methods": {},
+    "flag": null
+  },
+  "package-15": {
+    "methods": {},
+    "flag": null
+  },
+  "package-16": {
+    "methods": {},
+    "flag": null
+  },
+  "package-17": {
+    "methods": {},
+    "flag": null
+  },
+  "package-18": {
+    "methods": {},
+    "flag": null
+  },
+  "package-19": {
+    "methods": {},
+    "flag": null
+  },
+  "package-20": {
+    "methods": {},
+    "flag": null
+  },
+  "package-21": {
+    "methods": {},
+    "flag": null
+  },
+  "package-22": {
+    "methods": {},
+    "flag": null
+  },
+  "package-23": {
+    "methods": {},
+    "flag": null
+  },
+  "package-24": {
+    "methods": {
+      "immobilization": "Secure pottery tightly"
+    },
+    "flag": null
+  },
+  "package-25": {
+    "methods": {},
+    "flag": null
+  },
+  "package-26": {
+    "methods": {},
+    "flag": null
+  },
+  "package-27": {
+    "methods": {},
+    "flag": null
+  },
+  "package-28": {
+    "methods": {},
+    "flag": null
+  },
+  "software-01": {
+    "methods": {},
+    "flag": null
+  },
+  "software-02": {
+    "methods": {},
+    "flag": null
+  },
+  "software-03": {
+    "methods": {},
+    "flag": null
+  },
+  "software-04": {
+    "methods": {},
+    "flag": null
+  },
+  "software-05": {
+    "methods": {},
+    "flag": null
+  },
+  "software-06": {
+    "methods": {},
+    "flag": null
+  },
+  "software-07": {
+    "methods": {},
+    "flag": null
+  },
+  "software-08": {
+    "methods": {},
+    "flag": null
+  },
+  "software-09": {
+    "methods": {},
+    "flag": null
+  },
+  "software-10": {
+    "methods": {},
+    "flag": null
+  },
+  "software-11": {
+    "methods": {},
+    "flag": null
+  },
+  "software-12": {
+    "methods": {},
+    "flag": null
+  },
+  "software-13": {
+    "methods": {},
+    "flag": null
+  },
+  "software-14": {
+    "methods": {},
+    "flag": null
+  },
+  "software-15": {
+    "methods": {},
+    "flag": null
+  },
+  "software-16": {
+    "methods": {},
+    "flag": null
+  },
+  "software-17": {
+    "methods": {},
+    "flag": null
+  },
+  "software-18": {
+    "methods": {},
+    "flag": null
+  },
+  "software-19": {
+    "methods": {},
+    "flag": null
+  },
+  "software-20": {
+    "methods": {},
+    "flag": null
+  },
+  "software-21": {
+    "methods": {},
+    "flag": null
+  },
+  "software-22": {
+    "methods": {},
+    "flag": null
+  },
+  "software-23": {
+    "methods": {},
+    "flag": null
+  },
+  "software-24": {
+    "methods": {},
+    "flag": null
+  },
+  "software-25": {
+    "methods": {},
+    "flag": null
+  },
+  "software-26": {
+    "methods": {},
+    "flag": null
+  },
+  "software-27": {
+    "methods": {},
+    "flag": null
+  },
+  "software-28": {
+    "methods": {},
+    "flag": null
+  },
+  "theater-01": {
+    "methods": {
+      "contest": "contest to boost engagement"
+    },
+    "flag": null
+  },
+  "theater-02": {
+    "methods": {
+      "referral": "referral discounts",
+      "discount": "referral discounts"
+    },
+    "flag": [
+      "tension",
+      "referral discounts"
+    ]
+  },
+  "theater-03": {
+    "methods": {
+      "bundle": "weekday promo bundle"
+    },
+    "flag": null
+  },
+  "theater-04": {
+    "methods": {},
+    "flag": null
+  },
+  "theater-05": {
+    "methods": {
+      "contest": "run a ticket contest"
+    },
+    "flag": null
+  },
+  "theater-06": {
+    "methods": {
+      "contest": "a local contest"
+    },
+    "flag": null
+  },
+  "theater-07": {
+    "methods": {
+      "tickets for shares": "offering free tickets for shares"
+    },
+    "flag": null
+  },
+  "theater-08": {
+    "methods": {
+      "timed offer": "urgency-driven offers"
+    },
+    "flag": null
+  },
+  "theater-09": {
+    "methods": {
+      "discount": "limited-time discounts",
+      "timed offer": "limited-time discounts"
+    },
+    "flag": [
+      "tension",
+      "limited-time discounts"
+    ]
+  },
+  "theater-10": {
+    "methods": {
+      "discount": "weekday discount bundle",
+      "bundle": "weekday discount bundle"
+    },
+    "flag": [
+      "tension",
+      "weekday discount bundle"
+    ]
+  },
+  "theater-11": {
+    "methods": {},
+    "flag": null
+  },
+  "theater-12": {
+    "methods": {},
+    "flag": null
+  },
+  "theater-13": {
+    "methods": {},
+    "flag": null
+  },
+  "theater-14": {
+    "methods": {},
+    "flag": null
+  },
+  "theater-15": {
+    "methods": {
+      "timed offer": "limited-time offers"
+    },
+    "flag": null
+  },
+  "theater-16": {
+    "methods": {},
+    "flag": null
+  },
+  "theater-17": {
+    "methods": {},
+    "flag": null
+  },
+  "theater-18": {
+    "methods": {},
+    "flag": null
+  },
+  "theater-19": {
+    "methods": {},
+    "flag": null
+  },
+  "theater-20": {
+    "methods": {
+      "direct email": "Combine with email marketing"
+    },
+    "flag": null
+  },
+  "theater-21": {
+    "methods": {
+      "timed offer": "weekday time-specific offers"
+    },
+    "flag": null
+  },
+  "theater-22": {
+    "methods": {
+      "direct email": "email newsletters"
+    },
+    "flag": null
+  },
+  "theater-23": {
+    "methods": {
+      "discount": "weekday discounts"
+    },
+    "flag": [
+      "tension",
+      "weekday discounts"
+    ]
+  },
+  "theater-24": {
+    "methods": {
+      "contest": "contests with free tickets"
+    },
+    "flag": null
+  },
+  "theater-25": {
+    "methods": {},
+    "flag": null
+  },
+  "theater-26": {
+    "methods": {
+      "contest": "contest with free tickets"
+    },
+    "flag": null
+  },
+  "theater-27": {
+    "methods": {
+      "timed offer": "urgency-driven offers"
+    },
+    "flag": null
+  },
+  "theater-28": {
+    "methods": {},
+    "flag": null
+  },
+  "beach-01": {
+    "methods": {},
+    "flag": null
+  },
+  "beach-02": {
+    "methods": {
+      "outreach": "launch a community campaign"
+    },
+    "flag": null
+  },
+  "beach-03": {
+    "methods": {},
+    "flag": null
+  },
+  "beach-04": {
+    "methods": {},
+    "flag": null
+  },
+  "beach-05": {
+    "methods": {},
+    "flag": null
+  },
+  "beach-06": {
+    "methods": {},
+    "flag": null
+  },
+  "beach-07": {
+    "methods": {
+      "carry-out bags": "Distribute branded bags"
+    },
+    "flag": null
+  },
+  "beach-08": {
+    "methods": {},
+    "flag": null
+  },
+  "beach-09": {
+    "methods": {
+      "cleanup event": "QR codes for clean-up events"
+    },
+    "flag": null
+  },
+  "beach-10": {
+    "methods": {},
+    "flag": null
+  },
+  "beach-11": {
+    "methods": {},
+    "flag": null
+  },
+  "beach-12": {
+    "methods": {
+      "cleanup event": "QR codes for local cleanups"
+    },
+    "flag": null
+  },
+  "beach-13": {
+    "methods": {
+      "video education": "videos showing litter’s impact"
+    },
+    "flag": null
+  },
+  "beach-14": {
+    "methods": {
+      "video education": "anti-littering videos"
+    },
+    "flag": null
+  },
+  "beach-15": {
+    "methods": {},
+    "flag": null
+  },
+  "beach-16": {
+    "methods": {
+      "outreach": "Launch a community campaign"
+    },
+    "flag": null
+  },
+  "beach-17": {
+    "methods": {},
+    "flag": null
+  },
+  "beach-18": {
+    "methods": {},
+    "flag": null
+  },
+  "beach-19": {
+    "methods": {},
+    "flag": null
+  },
+  "beach-20": {
+    "methods": {},
+    "flag": null
+  },
+  "beach-21": {
+    "methods": {},
+    "flag": null
+  },
+  "beach-22": {
+    "methods": {},
+    "flag": null
+  },
+  "beach-23": {
+    "methods": {
+      "video education": "short videos on proper waste disposal"
+    },
+    "flag": null
+  },
+  "beach-24": {
+    "methods": {
+      "outreach": "Use social media"
+    },
+    "flag": null
+  },
+  "beach-25": {
+    "methods": {
+      "video education": "educational videos about littering impacts"
+    },
+    "flag": null
+  },
+  "beach-26": {
+    "methods": {},
+    "flag": null
+  },
+  "beach-27": {
+    "methods": {
+      "video education": "anti-littering videos"
+    },
+    "flag": null
+  },
+  "beach-28": {
+    "methods": {
+      "cleanup event": "Host a \"clean-up with the signs\" event"
+    },
+    "flag": null
+  },
+  "warehouse-01": {
+    "methods": {},
+    "flag": null
+  },
+  "warehouse-02": {
+    "methods": {},
+    "flag": null
+  },
+  "warehouse-03": {
+    "methods": {},
+    "flag": null
+  },
+  "warehouse-04": {
+    "methods": {
+      "tactile cue": "raised labels"
+    },
+    "flag": null
+  },
+  "warehouse-05": {
+    "methods": {},
+    "flag": null
+  },
+  "warehouse-06": {
+    "methods": {},
+    "flag": null
+  },
+  "warehouse-07": {
+    "methods": {},
+    "flag": [
+      "risk",
+      "pick without labels"
+    ]
+  },
+  "warehouse-08": {
+    "methods": {},
+    "flag": null
+  },
+  "warehouse-09": {
+    "methods": {},
+    "flag": null
+  },
+  "warehouse-10": {
+    "methods": {},
+    "flag": null
+  },
+  "warehouse-11": {
+    "methods": {},
+    "flag": [
+      "risk",
+      "pick without labels"
+    ]
+  },
+  "warehouse-12": {
+    "methods": {},
+    "flag": null
+  },
+  "warehouse-13": {
+    "methods": {},
+    "flag": null
+  },
+  "warehouse-14": {
+    "methods": {},
+    "flag": null
+  },
+  "warehouse-15": {
+    "methods": {},
+    "flag": null
+  },
+  "warehouse-16": {
+    "methods": {},
+    "flag": [
+      "tension",
+      "backlit labels"
+    ]
+  },
+  "warehouse-17": {
+    "methods": {},
+    "flag": null
+  },
+  "warehouse-18": {
+    "methods": {},
+    "flag": null
+  },
+  "warehouse-19": {
+    "methods": {},
+    "flag": null
+  },
+  "warehouse-20": {
+    "methods": {},
+    "flag": null
+  },
+  "warehouse-21": {
+    "methods": {},
+    "flag": null
+  },
+  "warehouse-22": {
+    "methods": {},
+    "flag": null
+  },
+  "warehouse-23": {
+    "methods": {},
+    "flag": null
+  },
+  "warehouse-24": {
+    "methods": {},
+    "flag": null
+  },
+  "warehouse-25": {
+    "methods": {
+      "tactile cue": "tactile markers"
+    },
+    "flag": null
+  },
+  "warehouse-26": {
+    "methods": {},
+    "flag": null
+  },
+  "warehouse-27": {
+    "methods": {},
+    "flag": null
+  },
+  "warehouse-28": {
+    "methods": {},
+    "flag": null
+  }
+}

@@ -1,0 +1,5780 @@
+{
+  "related-hot": {
+    "reply": {
+      "local_all": {
+        "total": 0,
+        "different": 0,
+        "cases": []
+      },
+      "local_three": {
+        "total": 11,
+        "different": 2,
+        "cases": [
+          "traffic.1",
+          "clinic.1",
+          "library.4",
+          "orchard.2",
+          "orchard.4",
+          "museum.4",
+          "school.1",
+          "food.2",
+          "food.4",
+          "theater.2",
+          "warehouse.4"
+        ]
+      },
+      "vs_all_six": [
+        -0.0134249982810501,
+        -0.028093916708322116,
+        0.00047508030111928403
+      ],
+      "identical": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "same_history": 0,
+      "large_final": {
+        "total": 9,
+        "different": 3,
+        "cases": [
+          "traffic.1",
+          "clinic.2",
+          "museum.3",
+          "museum.4",
+          "school.1",
+          "food.1",
+          "package.4",
+          "theater.2",
+          "beach.1"
+        ]
+      },
+      "lower_final": {
+        "total": 39,
+        "different": 8,
+        "cases": [
+          "traffic.2",
+          "traffic.3",
+          "traffic.4",
+          "clinic.1",
+          "clinic.3",
+          "clinic.4",
+          "library.1",
+          "library.2",
+          "library.3",
+          "library.4",
+          "orchard.1",
+          "orchard.2",
+          "orchard.3",
+          "orchard.4",
+          "museum.1",
+          "museum.2",
+          "school.2",
+          "school.3",
+          "school.4",
+          "food.2",
+          "food.3",
+          "food.4",
+          "package.1",
+          "package.2",
+          "package.3",
+          "software.1",
+          "software.2",
+          "software.3",
+          "software.4",
+          "theater.1",
+          "theater.3",
+          "theater.4",
+          "beach.2",
+          "beach.3",
+          "beach.4",
+          "warehouse.1",
+          "warehouse.2",
+          "warehouse.3",
+          "warehouse.4"
+        ]
+      },
+      "large_throughout": {
+        "total": 1,
+        "different": 0,
+        "cases": [
+          "museum.4"
+        ]
+      },
+      "early_but_not_late": {
+        "total": 10,
+        "different": 2,
+        "cases": [
+          "clinic.1",
+          "orchard.4",
+          "school.3",
+          "software.1",
+          "software.2",
+          "software.4",
+          "theater.3",
+          "theater.4",
+          "beach.2",
+          "warehouse.2"
+        ]
+      },
+      "late_but_not_early": {
+        "total": 9,
+        "different": 3,
+        "cases": [
+          "traffic.1",
+          "clinic.2",
+          "museum.3",
+          "museum.4",
+          "school.1",
+          "food.1",
+          "package.4",
+          "theater.2",
+          "beach.1"
+        ]
+      },
+      "median_final_if_distinct": 0.22358100878988396,
+      "median_final_if_equal": 0.21910071872062398,
+      "mean_post_minus_hot": [
+        -0.014275640119473043,
+        -0.03262995411682756,
+        0.002124001032767555
+      ],
+      "per_task_post": [
+        0.2930294454411805,
+        0.3181275616738286,
+        0.3200549915202203,
+        0.2515930184331708,
+        0.38398186866999684,
+        0.20341521064296883,
+        0.3045719084593253,
+        0.3958976680612033,
+        0.24101505565773654,
+        0.2982193121073555,
+        0.2971755752275901,
+        0.27376541038315416
+      ]
+    },
+    "probe": {
+      "local_all": {
+        "total": 3,
+        "different": 1,
+        "cases": [
+          "museum.4",
+          "school.1",
+          "package.4"
+        ]
+      },
+      "local_three": {
+        "total": 11,
+        "different": 3,
+        "cases": [
+          "traffic.3",
+          "clinic.2",
+          "clinic.4",
+          "library.4",
+          "museum.4",
+          "school.1",
+          "food.4",
+          "package.4",
+          "software.4",
+          "theater.2",
+          "warehouse.4"
+        ]
+      },
+      "vs_all_six": [
+        0.0006634090167116779,
+        -0.030226942287567754,
+        0.028922944317953087
+      ],
+      "identical": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "same_history": 0,
+      "large_final": {
+        "total": 11,
+        "different": 2,
+        "cases": [
+          "traffic.3",
+          "library.4",
+          "museum.2",
+          "museum.4",
+          "package.1",
+          "package.2",
+          "package.3",
+          "package.4",
+          "beach.1",
+          "warehouse.2",
+          "warehouse.4"
+        ]
+      },
+      "lower_final": {
+        "total": 37,
+        "different": 9,
+        "cases": [
+          "traffic.1",
+          "traffic.2",
+          "traffic.4",
+          "clinic.1",
+          "clinic.2",
+          "clinic.3",
+          "clinic.4",
+          "library.1",
+          "library.2",
+          "library.3",
+          "orchard.1",
+          "orchard.2",
+          "orchard.3",
+          "orchard.4",
+          "museum.1",
+          "museum.3",
+          "school.1",
+          "school.2",
+          "school.3",
+          "school.4",
+          "food.1",
+          "food.2",
+          "food.3",
+          "food.4",
+          "software.1",
+          "software.2",
+          "software.3",
+          "software.4",
+          "theater.1",
+          "theater.2",
+          "theater.3",
+          "theater.4",
+          "beach.2",
+          "beach.3",
+          "beach.4",
+          "warehouse.1",
+          "warehouse.3"
+        ]
+      },
+      "large_throughout": {
+        "total": 4,
+        "different": 1,
+        "cases": [
+          "museum.4",
+          "package.1",
+          "package.2",
+          "package.4"
+        ]
+      },
+      "early_but_not_late": {
+        "total": 10,
+        "different": 2,
+        "cases": [
+          "traffic.1",
+          "traffic.2",
+          "clinic.2",
+          "clinic.3",
+          "museum.3",
+          "food.1",
+          "food.3",
+          "theater.3",
+          "theater.4",
+          "beach.4"
+        ]
+      },
+      "late_but_not_early": {
+        "total": 7,
+        "different": 0,
+        "cases": [
+          "traffic.3",
+          "library.4",
+          "museum.2",
+          "museum.4",
+          "package.1",
+          "package.3",
+          "warehouse.4"
+        ]
+      },
+      "median_final_if_distinct": 0.2554032403826657,
+      "median_final_if_equal": 0.2590947376997077,
+      "mean_post_minus_hot": [
+        -0.00048736346887153295,
+        -0.03269904999619257,
+        0.029379336644019777
+      ],
+      "per_task_post": [
+        0.30244261272969775,
+        0.268395648936895,
+        0.27437405056702835,
+        0.2836601098296929,
+        0.4525287625406893,
+        0.21342471334465118,
+        0.2332376227205804,
+        0.49895173551341293,
+        0.29313364841365513,
+        0.20923448027769603,
+        0.32915334689317466,
+        0.36163373621271455
+      ]
+    },
+    "skip": {
+      "none": {
+        "n": 48,
+        "left": 9,
+        "right": 9,
+        "different": 11,
+        "extra": 9,
+        "reverse": 7,
+        "adjustment": 36
+      },
+      "school": {
+        "n": 44,
+        "left": 5,
+        "right": 5,
+        "different": 7,
+        "extra": 5,
+        "reverse": 5,
+        "adjustment": 32
+      },
+      "theater": {
+        "n": 44,
+        "left": 7,
+        "right": 7,
+        "different": 9,
+        "extra": 7,
+        "reverse": 5,
+        "adjustment": 32
+      },
+      "school+theater": {
+        "n": 40,
+        "left": 3,
+        "right": 3,
+        "different": 5,
+        "extra": 3,
+        "reverse": 3,
+        "adjustment": 28
+      },
+      "school+theater+beach": {
+        "n": 36,
+        "left": 1,
+        "right": 2,
+        "different": 3,
+        "extra": 1,
+        "reverse": 2,
+        "adjustment": 25
+      }
+    },
+    "cases": [
+      {
+        "name": "traffic.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "traffic.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "traffic.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "traffic.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "clinic.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "clinic.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "clinic.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "clinic.4",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "library.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "library.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "library.3",
+        "left": true,
+        "right": false,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "library.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "school.1",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": true
+      },
+      {
+        "name": "school.2",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "school.3",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": true
+      },
+      {
+        "name": "school.4",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "food.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "food.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "food.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "food.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "package.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "package.2",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "package.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "package.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "theater.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "theater.2",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": true
+      },
+      {
+        "name": "theater.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "theater.4",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": true
+      },
+      {
+        "name": "beach.1",
+        "left": true,
+        "right": false,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "beach.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "beach.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "beach.4",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": true
+      },
+      {
+        "name": "warehouse.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      }
+    ],
+    "versus_reference": {
+      "different": [
+        -0.0625,
+        -0.16666666666666666,
+        0.020833333333333332
+      ],
+      "adjustment": [
+        0.020833333333333332,
+        -0.1875,
+        0.1875
+      ],
+      "extra": [
+        0.020833333333333332,
+        -0.0625,
+        0.10416666666666667
+      ],
+      "reverse": [
+        -0.041666666666666664,
+        -0.125,
+        0.0
+      ]
+    }
+  },
+  "hot-hot": {
+    "reply": {
+      "local_all": {
+        "total": 1,
+        "different": 0,
+        "cases": [
+          "library.4"
+        ]
+      },
+      "local_three": {
+        "total": 11,
+        "different": 1,
+        "cases": [
+          "clinic.1",
+          "library.4",
+          "orchard.4",
+          "museum.3",
+          "food.1",
+          "food.4",
+          "package.3",
+          "software.3",
+          "theater.4",
+          "beach.1",
+          "warehouse.1"
+        ]
+      },
+      "vs_all_six": [
+        0.0008506418384229469,
+        -0.007716518845360176,
+        0.009359380908963044
+      ],
+      "identical": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "same_history": 0,
+      "large_final": {
+        "total": 12,
+        "different": 2,
+        "cases": [
+          "traffic.1",
+          "clinic.1",
+          "clinic.2",
+          "museum.4",
+          "food.1",
+          "food.4",
+          "package.3",
+          "package.4",
+          "software.1",
+          "theater.4",
+          "beach.1",
+          "beach.4"
+        ]
+      },
+      "lower_final": {
+        "total": 36,
+        "different": 12,
+        "cases": [
+          "traffic.2",
+          "traffic.3",
+          "traffic.4",
+          "clinic.3",
+          "clinic.4",
+          "library.1",
+          "library.2",
+          "library.3",
+          "library.4",
+          "orchard.1",
+          "orchard.2",
+          "orchard.3",
+          "orchard.4",
+          "museum.1",
+          "museum.2",
+          "museum.3",
+          "school.1",
+          "school.2",
+          "school.3",
+          "school.4",
+          "food.2",
+          "food.3",
+          "package.1",
+          "package.2",
+          "software.2",
+          "software.3",
+          "software.4",
+          "theater.1",
+          "theater.2",
+          "theater.3",
+          "beach.2",
+          "beach.3",
+          "warehouse.1",
+          "warehouse.2",
+          "warehouse.3",
+          "warehouse.4"
+        ]
+      },
+      "large_throughout": {
+        "total": 0,
+        "different": 0,
+        "cases": []
+      },
+      "early_but_not_late": {
+        "total": 9,
+        "different": 2,
+        "cases": [
+          "orchard.1",
+          "orchard.3",
+          "orchard.4",
+          "museum.3",
+          "package.2",
+          "software.2",
+          "theater.2",
+          "warehouse.1",
+          "warehouse.2"
+        ]
+      },
+      "late_but_not_early": {
+        "total": 9,
+        "different": 2,
+        "cases": [
+          "traffic.1",
+          "clinic.1",
+          "clinic.2",
+          "food.1",
+          "food.4",
+          "package.4",
+          "theater.4",
+          "beach.1",
+          "beach.4"
+        ]
+      },
+      "median_final_if_distinct": 0.22393532491435186,
+      "median_final_if_equal": 0.2481054265742365,
+      "mean_post_minus_hot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_task_post": [
+        0.2713530514979484,
+        0.2865865876050338,
+        0.3581348129751242,
+        0.254840022496741,
+        0.379810640919406,
+        0.2112713126499902,
+        0.3174368493936979,
+        0.3980441217937795,
+        0.3283043911636994,
+        0.3500899015385911,
+        0.31803482958989326,
+        0.27824818608750246
+      ]
+    },
+    "probe": {
+      "local_all": {
+        "total": 0,
+        "different": 0,
+        "cases": []
+      },
+      "local_three": {
+        "total": 12,
+        "different": 1,
+        "cases": [
+          "traffic.1",
+          "library.4",
+          "orchard.1",
+          "orchard.2",
+          "museum.3",
+          "food.3",
+          "package.3",
+          "package.4",
+          "software.3",
+          "theater.1",
+          "beach.1",
+          "warehouse.4"
+        ]
+      },
+      "vs_all_six": [
+        0.001150772485583211,
+        -0.0064701204119245416,
+        0.009667444077203454
+      ],
+      "identical": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "same_history": 0,
+      "large_final": {
+        "total": 12,
+        "different": 1,
+        "cases": [
+          "traffic.2",
+          "library.3",
+          "library.4",
+          "museum.1",
+          "museum.3",
+          "museum.4",
+          "package.3",
+          "package.4",
+          "software.3",
+          "theater.4",
+          "beach.1",
+          "warehouse.4"
+        ]
+      },
+      "lower_final": {
+        "total": 36,
+        "different": 13,
+        "cases": [
+          "traffic.1",
+          "traffic.3",
+          "traffic.4",
+          "clinic.1",
+          "clinic.2",
+          "clinic.3",
+          "clinic.4",
+          "library.1",
+          "library.2",
+          "orchard.1",
+          "orchard.2",
+          "orchard.3",
+          "orchard.4",
+          "museum.2",
+          "school.1",
+          "school.2",
+          "school.3",
+          "school.4",
+          "food.1",
+          "food.2",
+          "food.3",
+          "food.4",
+          "package.1",
+          "package.2",
+          "software.1",
+          "software.2",
+          "software.4",
+          "theater.1",
+          "theater.2",
+          "theater.3",
+          "beach.2",
+          "beach.3",
+          "beach.4",
+          "warehouse.1",
+          "warehouse.2",
+          "warehouse.3"
+        ]
+      },
+      "large_throughout": {
+        "total": 1,
+        "different": 0,
+        "cases": [
+          "package.3"
+        ]
+      },
+      "early_but_not_late": {
+        "total": 10,
+        "different": 4,
+        "cases": [
+          "traffic.1",
+          "traffic.3",
+          "clinic.1",
+          "clinic.2",
+          "clinic.4",
+          "food.3",
+          "theater.3",
+          "beach.3",
+          "beach.4",
+          "warehouse.2"
+        ]
+      },
+      "late_but_not_early": {
+        "total": 10,
+        "different": 1,
+        "cases": [
+          "library.3",
+          "library.4",
+          "museum.1",
+          "museum.3",
+          "museum.4",
+          "package.3",
+          "package.4",
+          "software.3",
+          "theater.4",
+          "warehouse.4"
+        ]
+      },
+      "median_final_if_distinct": 0.2461222336573647,
+      "median_final_if_equal": 0.29953903051657155,
+      "mean_post_minus_hot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_task_post": [
+        0.3003263560531501,
+        0.25925858370122584,
+        0.393617477186451,
+        0.25268864659782586,
+        0.38710382812153526,
+        0.18606395080819815,
+        0.25040069932267517,
+        0.42550885290383655,
+        0.35581565822882966,
+        0.2358381918700422,
+        0.38130389032882,
+        0.2980926944837567
+      ]
+    },
+    "skip": {
+      "none": {
+        "n": 48,
+        "left": 9,
+        "right": 9,
+        "different": 14,
+        "extra": 8,
+        "reverse": 9,
+        "adjustment": 35
+      },
+      "school": {
+        "n": 44,
+        "left": 5,
+        "right": 5,
+        "different": 10,
+        "extra": 5,
+        "reverse": 5,
+        "adjustment": 31
+      },
+      "theater": {
+        "n": 44,
+        "left": 7,
+        "right": 7,
+        "different": 10,
+        "extra": 6,
+        "reverse": 7,
+        "adjustment": 32
+      },
+      "school+theater": {
+        "n": 40,
+        "left": 3,
+        "right": 3,
+        "different": 6,
+        "extra": 3,
+        "reverse": 3,
+        "adjustment": 28
+      },
+      "school+theater+beach": {
+        "n": 36,
+        "left": 2,
+        "right": 2,
+        "different": 4,
+        "extra": 2,
+        "reverse": 2,
+        "adjustment": 24
+      }
+    },
+    "cases": [
+      {
+        "name": "traffic.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "traffic.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "traffic.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "traffic.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "clinic.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "clinic.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "clinic.3",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "clinic.4",
+        "left": true,
+        "right": false,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "library.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "library.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "library.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "library.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "school.1",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": true
+      },
+      {
+        "name": "school.2",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "school.3",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": true
+      },
+      {
+        "name": "school.4",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": true
+      },
+      {
+        "name": "food.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "food.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "food.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "food.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "package.1",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "package.2",
+        "left": true,
+        "right": false,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "package.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "package.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "theater.1",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "theater.2",
+        "left": true,
+        "right": false,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "theater.3",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": false,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "theater.4",
+        "left": true,
+        "right": false,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "beach.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "beach.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "beach.3",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "beach.4",
+        "left": true,
+        "right": false,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      }
+    ]
+  },
+  "related-cooled": {
+    "reply": {
+      "local_all": {
+        "total": 0,
+        "different": 0,
+        "cases": []
+      },
+      "local_three": {
+        "total": 9,
+        "different": 4,
+        "cases": [
+          "traffic.1",
+          "clinic.1",
+          "orchard.2",
+          "orchard.4",
+          "school.1",
+          "theater.2",
+          "beach.1",
+          "warehouse.2",
+          "warehouse.4"
+        ]
+      },
+      "vs_all_six": [
+        -0.024529354486284728,
+        -0.044575452839990794,
+        -0.0025519791708184304
+      ],
+      "identical": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "same_history": 0,
+      "large_final": {
+        "total": 10,
+        "different": 3,
+        "cases": [
+          "traffic.1",
+          "clinic.4",
+          "museum.2",
+          "museum.3",
+          "museum.4",
+          "food.1",
+          "package.3",
+          "package.4",
+          "beach.1",
+          "beach.3"
+        ]
+      },
+      "lower_final": {
+        "total": 38,
+        "different": 12,
+        "cases": [
+          "traffic.2",
+          "traffic.3",
+          "traffic.4",
+          "clinic.1",
+          "clinic.2",
+          "clinic.3",
+          "library.1",
+          "library.2",
+          "library.3",
+          "library.4",
+          "orchard.1",
+          "orchard.2",
+          "orchard.3",
+          "orchard.4",
+          "museum.1",
+          "school.1",
+          "school.2",
+          "school.3",
+          "school.4",
+          "food.2",
+          "food.3",
+          "food.4",
+          "package.1",
+          "package.2",
+          "software.1",
+          "software.2",
+          "software.3",
+          "software.4",
+          "theater.1",
+          "theater.2",
+          "theater.3",
+          "theater.4",
+          "beach.2",
+          "beach.4",
+          "warehouse.1",
+          "warehouse.2",
+          "warehouse.3",
+          "warehouse.4"
+        ]
+      },
+      "large_throughout": {
+        "total": 0,
+        "different": 0,
+        "cases": []
+      },
+      "early_but_not_late": {
+        "total": 10,
+        "different": 2,
+        "cases": [
+          "clinic.1",
+          "orchard.4",
+          "school.3",
+          "software.1",
+          "software.2",
+          "software.4",
+          "theater.3",
+          "theater.4",
+          "beach.2",
+          "warehouse.2"
+        ]
+      },
+      "late_but_not_early": {
+        "total": 10,
+        "different": 3,
+        "cases": [
+          "traffic.1",
+          "clinic.4",
+          "museum.2",
+          "museum.3",
+          "museum.4",
+          "food.1",
+          "package.3",
+          "package.4",
+          "beach.1",
+          "beach.3"
+        ]
+      },
+      "median_final_if_distinct": 0.2246769788275742,
+      "median_final_if_equal": 0.1838437050177083,
+      "mean_post_minus_hot": [
+        -0.025379996324707676,
+        -0.04702395650853287,
+        -0.002983983356787025
+      ],
+      "per_task_post": [
+        0.29265365835562324,
+        0.32407961298998406,
+        0.30068467288547396,
+        0.27847324853331373,
+        0.34876672926534963,
+        0.1715046508398316,
+        0.2544275658061606,
+        0.350947084975484,
+        0.23498310976677045,
+        0.29637451317449465,
+        0.30539507401432153,
+        0.28930483120810735
+      ]
+    },
+    "probe": {
+      "local_all": {
+        "total": 4,
+        "different": 3,
+        "cases": [
+          "museum.1",
+          "museum.4",
+          "school.1",
+          "theater.2"
+        ]
+      },
+      "local_three": {
+        "total": 19,
+        "different": 8,
+        "cases": [
+          "clinic.2",
+          "clinic.4",
+          "library.4",
+          "orchard.2",
+          "orchard.3",
+          "museum.1",
+          "museum.4",
+          "school.1",
+          "school.2",
+          "school.3",
+          "package.1",
+          "package.4",
+          "software.4",
+          "theater.1",
+          "theater.2",
+          "beach.2",
+          "warehouse.1",
+          "warehouse.3",
+          "warehouse.4"
+        ]
+      },
+      "vs_all_six": [
+        0.016503715315718138,
+        -0.01980411404848392,
+        0.05116872563324262
+      ],
+      "identical": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "same_history": 0,
+      "large_final": {
+        "total": 16,
+        "different": 5,
+        "cases": [
+          "traffic.2",
+          "traffic.3",
+          "orchard.2",
+          "museum.1",
+          "museum.4",
+          "school.2",
+          "package.1",
+          "package.2",
+          "package.3",
+          "package.4",
+          "theater.1",
+          "beach.1",
+          "beach.2",
+          "warehouse.1",
+          "warehouse.2",
+          "warehouse.4"
+        ]
+      },
+      "lower_final": {
+        "total": 32,
+        "different": 10,
+        "cases": [
+          "traffic.1",
+          "traffic.4",
+          "clinic.1",
+          "clinic.2",
+          "clinic.3",
+          "clinic.4",
+          "library.1",
+          "library.2",
+          "library.3",
+          "library.4",
+          "orchard.1",
+          "orchard.3",
+          "orchard.4",
+          "museum.2",
+          "museum.3",
+          "school.1",
+          "school.3",
+          "school.4",
+          "food.1",
+          "food.2",
+          "food.3",
+          "food.4",
+          "software.1",
+          "software.2",
+          "software.3",
+          "software.4",
+          "theater.2",
+          "theater.3",
+          "theater.4",
+          "beach.3",
+          "beach.4",
+          "warehouse.3"
+        ]
+      },
+      "large_throughout": {
+        "total": 6,
+        "different": 2,
+        "cases": [
+          "museum.1",
+          "museum.4",
+          "package.1",
+          "package.2",
+          "package.4",
+          "beach.2"
+        ]
+      },
+      "early_but_not_late": {
+        "total": 9,
+        "different": 2,
+        "cases": [
+          "traffic.1",
+          "clinic.2",
+          "clinic.3",
+          "museum.3",
+          "food.1",
+          "food.3",
+          "theater.3",
+          "theater.4",
+          "beach.4"
+        ]
+      },
+      "late_but_not_early": {
+        "total": 11,
+        "different": 3,
+        "cases": [
+          "traffic.3",
+          "orchard.2",
+          "museum.1",
+          "museum.4",
+          "school.2",
+          "package.1",
+          "package.3",
+          "theater.1",
+          "beach.2",
+          "warehouse.1",
+          "warehouse.4"
+        ]
+      },
+      "median_final_if_distinct": 0.302620520585389,
+      "median_final_if_equal": 0.3047776495671741,
+      "mean_post_minus_hot": [
+        0.015352942830134934,
+        -0.022275937893183727,
+        0.051894323798927985
+      ],
+      "per_task_post": [
+        0.2733827209389158,
+        0.2720534699747827,
+        0.27125137957003337,
+        0.3058221213221556,
+        0.4979091226704468,
+        0.24044562965092017,
+        0.21203332403095532,
+        0.4929627103605214,
+        0.29825835064137457,
+        0.2846437359755904,
+        0.36280694627563725,
+        0.3986846321566325
+      ]
+    },
+    "skip": {
+      "none": {
+        "n": 48,
+        "left": 9,
+        "right": 14,
+        "different": 15,
+        "extra": 8,
+        "reverse": 12,
+        "adjustment": 37
+      },
+      "school": {
+        "n": 44,
+        "left": 5,
+        "right": 11,
+        "different": 11,
+        "extra": 4,
+        "reverse": 10,
+        "adjustment": 34
+      },
+      "theater": {
+        "n": 44,
+        "left": 7,
+        "right": 11,
+        "different": 13,
+        "extra": 7,
+        "reverse": 10,
+        "adjustment": 33
+      },
+      "school+theater": {
+        "n": 40,
+        "left": 3,
+        "right": 8,
+        "different": 9,
+        "extra": 3,
+        "reverse": 8,
+        "adjustment": 30
+      },
+      "school+theater+beach": {
+        "n": 36,
+        "left": 1,
+        "right": 6,
+        "different": 7,
+        "extra": 1,
+        "reverse": 6,
+        "adjustment": 27
+      }
+    },
+    "cases": [
+      {
+        "name": "traffic.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "traffic.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "traffic.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "traffic.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "clinic.1",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "clinic.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "clinic.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "clinic.4",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "library.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "library.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "library.3",
+        "left": true,
+        "right": false,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "library.4",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "orchard.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.4",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "school.1",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": true
+      },
+      {
+        "name": "school.2",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": false,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "school.3",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": true
+      },
+      {
+        "name": "school.4",
+        "left": true,
+        "right": false,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "food.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "food.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "food.3",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": false,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "food.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "package.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "package.2",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "package.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "package.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "theater.1",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "theater.2",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": true
+      },
+      {
+        "name": "theater.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "theater.4",
+        "left": true,
+        "right": true,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "beach.1",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": true
+      },
+      {
+        "name": "beach.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "beach.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "beach.4",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": true
+      },
+      {
+        "name": "warehouse.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      }
+    ],
+    "versus_reference": {
+      "different": [
+        -0.08333333333333333,
+        -0.20833333333333334,
+        0.041666666666666664
+      ],
+      "adjustment": [
+        0.0625,
+        -0.0625,
+        0.20833333333333334
+      ],
+      "extra": [
+        -0.0625,
+        -0.20833333333333334,
+        0.08333333333333333
+      ],
+      "reverse": [
+        0.0,
+        -0.0625,
+        0.0625
+      ]
+    }
+  },
+  "other_hot-cooled": {
+    "reply": {
+      "local_all": {
+        "total": 1,
+        "different": 0,
+        "cases": [
+          "warehouse.4"
+        ]
+      },
+      "local_three": {
+        "total": 12,
+        "different": 3,
+        "cases": [
+          "traffic.1",
+          "traffic.2",
+          "traffic.3",
+          "clinic.1",
+          "orchard.1",
+          "orchard.2",
+          "orchard.3",
+          "orchard.4",
+          "theater.2",
+          "beach.4",
+          "warehouse.3",
+          "warehouse.4"
+        ]
+      },
+      "vs_all_six": [
+        -0.009634337720795671,
+        -0.037523202857049534,
+        0.019375452568453095
+      ],
+      "identical": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "same_history": 0,
+      "large_final": {
+        "total": 9,
+        "different": 4,
+        "cases": [
+          "traffic.1",
+          "traffic.2",
+          "traffic.3",
+          "museum.1",
+          "museum.2",
+          "museum.4",
+          "beach.1",
+          "beach.3",
+          "beach.4"
+        ]
+      },
+      "lower_final": {
+        "total": 39,
+        "different": 15,
+        "cases": [
+          "traffic.4",
+          "clinic.1",
+          "clinic.2",
+          "clinic.3",
+          "clinic.4",
+          "library.1",
+          "library.2",
+          "library.3",
+          "library.4",
+          "orchard.1",
+          "orchard.2",
+          "orchard.3",
+          "orchard.4",
+          "museum.3",
+          "school.1",
+          "school.2",
+          "school.3",
+          "school.4",
+          "food.1",
+          "food.2",
+          "food.3",
+          "food.4",
+          "package.1",
+          "package.2",
+          "package.3",
+          "package.4",
+          "software.1",
+          "software.2",
+          "software.3",
+          "software.4",
+          "theater.1",
+          "theater.2",
+          "theater.3",
+          "theater.4",
+          "beach.2",
+          "warehouse.1",
+          "warehouse.2",
+          "warehouse.3",
+          "warehouse.4"
+        ]
+      },
+      "large_throughout": {
+        "total": 0,
+        "different": 0,
+        "cases": []
+      },
+      "early_but_not_late": {
+        "total": 11,
+        "different": 4,
+        "cases": [
+          "orchard.1",
+          "orchard.3",
+          "orchard.4",
+          "museum.3",
+          "package.2",
+          "package.3",
+          "software.1",
+          "software.2",
+          "theater.2",
+          "warehouse.1",
+          "warehouse.2"
+        ]
+      },
+      "late_but_not_early": {
+        "total": 8,
+        "different": 3,
+        "cases": [
+          "traffic.1",
+          "traffic.2",
+          "traffic.3",
+          "museum.1",
+          "museum.2",
+          "beach.1",
+          "beach.3",
+          "beach.4"
+        ]
+      },
+      "median_final_if_distinct": 0.22694511077054436,
+      "median_final_if_equal": 0.22892784442333736,
+      "mean_post_minus_hot": [
+        -0.010484979559218613,
+        -0.03925542514672497,
+        0.018755279222704712
+      ],
+      "per_task_post": [
+        0.32479430612579796,
+        0.3261571003339277,
+        0.26192003326490726,
+        0.3311284245350339,
+        0.3821916017916869,
+        0.1634983280490257,
+        0.26157084424673055,
+        0.3537032313704056,
+        0.26140876617663394,
+        0.32613314816843364,
+        0.3480738578186361,
+        0.28575531111956437
+      ]
+    },
+    "probe": {
+      "local_all": {
+        "total": 1,
+        "different": 1,
+        "cases": [
+          "theater.2"
+        ]
+      },
+      "local_three": {
+        "total": 13,
+        "different": 6,
+        "cases": [
+          "library.4",
+          "orchard.1",
+          "orchard.2",
+          "orchard.3",
+          "museum.1",
+          "museum.4",
+          "school.2",
+          "software.1",
+          "theater.1",
+          "theater.2",
+          "theater.4",
+          "warehouse.2",
+          "warehouse.4"
+        ]
+      },
+      "vs_all_six": [
+        -0.0021255367283017344,
+        -0.03765225358378281,
+        0.03628114304584231
+      ],
+      "identical": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "same_history": 0,
+      "large_final": {
+        "total": 14,
+        "different": 6,
+        "cases": [
+          "traffic.3",
+          "orchard.1",
+          "orchard.2",
+          "museum.1",
+          "museum.3",
+          "museum.4",
+          "package.4",
+          "software.4",
+          "theater.1",
+          "theater.2",
+          "theater.3",
+          "beach.4",
+          "warehouse.2",
+          "warehouse.4"
+        ]
+      },
+      "lower_final": {
+        "total": 34,
+        "different": 13,
+        "cases": [
+          "traffic.1",
+          "traffic.2",
+          "traffic.4",
+          "clinic.1",
+          "clinic.2",
+          "clinic.3",
+          "clinic.4",
+          "library.1",
+          "library.2",
+          "library.3",
+          "library.4",
+          "orchard.3",
+          "orchard.4",
+          "museum.2",
+          "school.1",
+          "school.2",
+          "school.3",
+          "school.4",
+          "food.1",
+          "food.2",
+          "food.3",
+          "food.4",
+          "package.1",
+          "package.2",
+          "package.3",
+          "software.1",
+          "software.2",
+          "software.3",
+          "theater.4",
+          "beach.1",
+          "beach.2",
+          "beach.3",
+          "warehouse.1",
+          "warehouse.3"
+        ]
+      },
+      "large_throughout": {
+        "total": 0,
+        "different": 0,
+        "cases": []
+      },
+      "early_but_not_late": {
+        "total": 8,
+        "different": 5,
+        "cases": [
+          "traffic.1",
+          "traffic.2",
+          "clinic.1",
+          "clinic.2",
+          "clinic.4",
+          "food.3",
+          "beach.1",
+          "beach.3"
+        ]
+      },
+      "late_but_not_early": {
+        "total": 10,
+        "different": 5,
+        "cases": [
+          "orchard.1",
+          "orchard.2",
+          "museum.1",
+          "museum.3",
+          "museum.4",
+          "package.4",
+          "software.4",
+          "theater.1",
+          "theater.2",
+          "warehouse.4"
+        ]
+      },
+      "median_final_if_distinct": 0.3064652691122153,
+      "median_final_if_equal": 0.30318616694885425,
+      "mean_post_minus_hot": [
+        -0.0032763092138849465,
+        -0.04028500941755555,
+        0.03438597606951545
+      ],
+      "per_task_post": [
+        0.2577732856580187,
+        0.2562930212342802,
+        0.2998666169280677,
+        0.3617899745484567,
+        0.44597761860530616,
+        0.20677882481168258,
+        0.17032666983905675,
+        0.4251690990242919,
+        0.26820019976984233,
+        0.3108950393576226,
+        0.3313458588227399,
+        0.3522869104403616
+      ]
+    },
+    "skip": {
+      "none": {
+        "n": 48,
+        "left": 12,
+        "right": 14,
+        "different": 19,
+        "extra": 11,
+        "reverse": 12,
+        "adjustment": 34
+      },
+      "school": {
+        "n": 44,
+        "left": 9,
+        "right": 11,
+        "different": 16,
+        "extra": 9,
+        "reverse": 11,
+        "adjustment": 33
+      },
+      "theater": {
+        "n": 44,
+        "left": 10,
+        "right": 11,
+        "different": 16,
+        "extra": 9,
+        "reverse": 9,
+        "adjustment": 31
+      },
+      "school+theater": {
+        "n": 40,
+        "left": 7,
+        "right": 8,
+        "different": 13,
+        "extra": 7,
+        "reverse": 8,
+        "adjustment": 30
+      },
+      "school+theater+beach": {
+        "n": 36,
+        "left": 5,
+        "right": 6,
+        "different": 10,
+        "extra": 5,
+        "reverse": 6,
+        "adjustment": 26
+      }
+    },
+    "cases": [
+      {
+        "name": "traffic.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "traffic.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "traffic.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "traffic.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "clinic.1",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "clinic.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "clinic.3",
+        "left": true,
+        "right": false,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "clinic.4",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "library.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "library.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "library.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "library.4",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "orchard.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.3",
+        "left": true,
+        "right": false,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "museum.4",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": true
+      },
+      {
+        "name": "school.1",
+        "left": true,
+        "right": true,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "school.2",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": false,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "school.3",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": false,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "school.4",
+        "left": true,
+        "right": false,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "food.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "food.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "food.3",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "food.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "package.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "package.2",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "package.3",
+        "left": true,
+        "right": false,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "package.4",
+        "left": true,
+        "right": false,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "software.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "theater.1",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": false,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "theater.2",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": true
+      },
+      {
+        "name": "theater.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "theater.4",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": true
+      },
+      {
+        "name": "beach.1",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "beach.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "beach.3",
+        "left": true,
+        "right": false,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "beach.4",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": true
+      },
+      {
+        "name": "warehouse.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      }
+    ]
+  },
+  "weak_loop-hot": {
+    "reply": {
+      "local_all": {
+        "total": 0,
+        "different": 0,
+        "cases": []
+      },
+      "local_three": {
+        "total": 5,
+        "different": 2,
+        "cases": [
+          "orchard.1",
+          "orchard.4",
+          "theater.2",
+          "beach.4",
+          "warehouse.4"
+        ]
+      },
+      "vs_all_six": [
+        -0.02925059286450743,
+        -0.051009599728265215,
+        -0.008884551470660319
+      ],
+      "identical": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "same_history": 0,
+      "large_final": {
+        "total": 10,
+        "different": 2,
+        "cases": [
+          "clinic.2",
+          "museum.4",
+          "food.2",
+          "package.1",
+          "package.3",
+          "package.4",
+          "software.1",
+          "theater.2",
+          "beach.4",
+          "warehouse.1"
+        ]
+      },
+      "lower_final": {
+        "total": 38,
+        "different": 10,
+        "cases": [
+          "traffic.1",
+          "traffic.2",
+          "traffic.3",
+          "traffic.4",
+          "clinic.1",
+          "clinic.3",
+          "clinic.4",
+          "library.1",
+          "library.2",
+          "library.3",
+          "library.4",
+          "orchard.1",
+          "orchard.2",
+          "orchard.3",
+          "orchard.4",
+          "museum.1",
+          "museum.2",
+          "museum.3",
+          "school.1",
+          "school.2",
+          "school.3",
+          "school.4",
+          "food.1",
+          "food.3",
+          "food.4",
+          "package.2",
+          "software.2",
+          "software.3",
+          "software.4",
+          "theater.1",
+          "theater.3",
+          "theater.4",
+          "beach.1",
+          "beach.2",
+          "beach.3",
+          "warehouse.2",
+          "warehouse.3",
+          "warehouse.4"
+        ]
+      },
+      "large_throughout": {
+        "total": 0,
+        "different": 0,
+        "cases": []
+      },
+      "early_but_not_late": {
+        "total": 10,
+        "different": 2,
+        "cases": [
+          "library.4",
+          "orchard.1",
+          "orchard.4",
+          "museum.1",
+          "museum.2",
+          "museum.3",
+          "theater.3",
+          "beach.1",
+          "beach.3",
+          "warehouse.2"
+        ]
+      },
+      "late_but_not_early": {
+        "total": 8,
+        "different": 2,
+        "cases": [
+          "clinic.2",
+          "food.2",
+          "package.1",
+          "package.3",
+          "software.1",
+          "theater.2",
+          "beach.4",
+          "warehouse.1"
+        ]
+      },
+      "median_final_if_distinct": 0.2229427890906267,
+      "median_final_if_equal": 0.2133099721161562,
+      "mean_post_minus_hot": [
+        -0.030101234702930368,
+        -0.05085790955477096,
+        -0.009847482597035188
+      ],
+      "per_task_post": [
+        0.2464255045288914,
+        0.28830350847789027,
+        0.31247350239187827,
+        0.258481400643913,
+        0.28755450017401013,
+        0.17905332428633197,
+        0.2687155345754422,
+        0.4025373174945265,
+        0.2354902291133863,
+        0.30641548252728457,
+        0.350930315336874,
+        0.25455927172581394
+      ]
+    },
+    "probe": {
+      "local_all": {
+        "total": 1,
+        "different": 0,
+        "cases": [
+          "food.1"
+        ]
+      },
+      "local_three": {
+        "total": 10,
+        "different": 1,
+        "cases": [
+          "traffic.2",
+          "traffic.3",
+          "clinic.3",
+          "museum.1",
+          "school.1",
+          "food.1",
+          "food.2",
+          "software.3",
+          "beach.2",
+          "warehouse.4"
+        ]
+      },
+      "vs_all_six": [
+        -0.02763864627282894,
+        -0.05032533982488028,
+        -0.004934257077268406
+      ],
+      "identical": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "same_history": 0,
+      "large_final": {
+        "total": 9,
+        "different": 0,
+        "cases": [
+          "traffic.1",
+          "traffic.2",
+          "traffic.3",
+          "library.4",
+          "orchard.4",
+          "museum.1",
+          "museum.4",
+          "software.3",
+          "beach.2"
+        ]
+      },
+      "lower_final": {
+        "total": 39,
+        "different": 12,
+        "cases": [
+          "traffic.4",
+          "clinic.1",
+          "clinic.2",
+          "clinic.3",
+          "clinic.4",
+          "library.1",
+          "library.2",
+          "library.3",
+          "orchard.1",
+          "orchard.2",
+          "orchard.3",
+          "museum.2",
+          "museum.3",
+          "school.1",
+          "school.2",
+          "school.3",
+          "school.4",
+          "food.1",
+          "food.2",
+          "food.3",
+          "food.4",
+          "package.1",
+          "package.2",
+          "package.3",
+          "package.4",
+          "software.1",
+          "software.2",
+          "software.4",
+          "theater.1",
+          "theater.2",
+          "theater.3",
+          "theater.4",
+          "beach.1",
+          "beach.3",
+          "beach.4",
+          "warehouse.1",
+          "warehouse.2",
+          "warehouse.3",
+          "warehouse.4"
+        ]
+      },
+      "large_throughout": {
+        "total": 0,
+        "different": 0,
+        "cases": []
+      },
+      "early_but_not_late": {
+        "total": 14,
+        "different": 4,
+        "cases": [
+          "traffic.4",
+          "clinic.1",
+          "clinic.2",
+          "museum.3",
+          "food.1",
+          "food.2",
+          "food.3",
+          "package.1",
+          "package.2",
+          "package.3",
+          "theater.3",
+          "beach.3",
+          "beach.4",
+          "warehouse.2"
+        ]
+      },
+      "late_but_not_early": {
+        "total": 7,
+        "different": 0,
+        "cases": [
+          "traffic.1",
+          "traffic.3",
+          "library.4",
+          "orchard.4",
+          "museum.1",
+          "museum.4",
+          "software.3"
+        ]
+      },
+      "median_final_if_distinct": 0.1829735311160594,
+      "median_final_if_equal": 0.3212125441520144,
+      "mean_post_minus_hot": [
+        -0.028789418758412153,
+        -0.050458010833881045,
+        -0.005018726130496778
+      ],
+      "per_task_post": [
+        0.36597815219680924,
+        0.24459224055771425,
+        0.33146206822729746,
+        0.23295617521873582,
+        0.3166613709500339,
+        0.1762864125798273,
+        0.24400051645448456,
+        0.337449859435017,
+        0.291790217285126,
+        0.21847377481918095,
+        0.3253891871256005,
+        0.2955058296555738
+      ]
+    },
+    "skip": {
+      "none": {
+        "n": 48,
+        "left": 7,
+        "right": 9,
+        "different": 12,
+        "extra": 6,
+        "reverse": 8,
+        "adjustment": 33
+      },
+      "school": {
+        "n": 44,
+        "left": 3,
+        "right": 5,
+        "different": 8,
+        "extra": 3,
+        "reverse": 5,
+        "adjustment": 30
+      },
+      "theater": {
+        "n": 44,
+        "left": 7,
+        "right": 7,
+        "different": 10,
+        "extra": 6,
+        "reverse": 6,
+        "adjustment": 29
+      },
+      "school+theater": {
+        "n": 40,
+        "left": 3,
+        "right": 3,
+        "different": 6,
+        "extra": 3,
+        "reverse": 3,
+        "adjustment": 26
+      },
+      "school+theater+beach": {
+        "n": 36,
+        "left": 1,
+        "right": 2,
+        "different": 3,
+        "extra": 1,
+        "reverse": 2,
+        "adjustment": 22
+      }
+    },
+    "cases": [
+      {
+        "name": "traffic.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "traffic.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "traffic.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "traffic.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "clinic.1",
+        "left": true,
+        "right": false,
+        "different": true,
+        "adjustment": false,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "clinic.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "clinic.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "clinic.4",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "library.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "library.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "library.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "library.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "school.1",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": true
+      },
+      {
+        "name": "school.2",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "school.3",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "school.4",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": false,
+        "extra": true,
+        "reverse": true
+      },
+      {
+        "name": "food.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "food.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "food.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "food.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "package.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "package.2",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": false,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "package.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "package.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "theater.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "theater.2",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "theater.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "theater.4",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "beach.1",
+        "left": true,
+        "right": false,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "beach.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "beach.3",
+        "left": true,
+        "right": false,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "beach.4",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "warehouse.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      }
+    ]
+  },
+  "hot-cooled": {
+    "reply": {
+      "local_all": {
+        "total": 0,
+        "different": 0,
+        "cases": []
+      },
+      "local_three": {
+        "total": 0,
+        "different": 0,
+        "cases": []
+      },
+      "vs_all_six": [
+        -0.12167201460685745,
+        -0.14816133053955638,
+        -0.09783860390407337
+      ],
+      "identical": [
+        48,
+        12,
+        4,
+        1,
+        3,
+        0
+      ],
+      "same_history": 0,
+      "large_final": {
+        "total": 3,
+        "different": 1,
+        "cases": [
+          "traffic.1",
+          "package.4",
+          "beach.1"
+        ]
+      },
+      "lower_final": {
+        "total": 45,
+        "different": 9,
+        "cases": [
+          "traffic.2",
+          "traffic.3",
+          "traffic.4",
+          "clinic.1",
+          "clinic.2",
+          "clinic.3",
+          "clinic.4",
+          "library.1",
+          "library.2",
+          "library.3",
+          "library.4",
+          "orchard.1",
+          "orchard.2",
+          "orchard.3",
+          "orchard.4",
+          "museum.1",
+          "museum.2",
+          "museum.3",
+          "museum.4",
+          "school.1",
+          "school.2",
+          "school.3",
+          "school.4",
+          "food.1",
+          "food.2",
+          "food.3",
+          "food.4",
+          "package.1",
+          "package.2",
+          "package.3",
+          "software.1",
+          "software.2",
+          "software.3",
+          "software.4",
+          "theater.1",
+          "theater.2",
+          "theater.3",
+          "theater.4",
+          "beach.2",
+          "beach.3",
+          "beach.4",
+          "warehouse.1",
+          "warehouse.2",
+          "warehouse.3",
+          "warehouse.4"
+        ]
+      },
+      "large_throughout": {
+        "total": 0,
+        "different": 0,
+        "cases": []
+      },
+      "early_but_not_late": {
+        "total": 0,
+        "different": 0,
+        "cases": []
+      },
+      "late_but_not_early": {
+        "total": 3,
+        "different": 1,
+        "cases": [
+          "traffic.1",
+          "package.4",
+          "beach.1"
+        ]
+      },
+      "median_final_if_distinct": 0.1703660522681819,
+      "median_final_if_equal": 0.13328222581135918,
+      "mean_post_minus_hot": [
+        -0.12252265644528042,
+        -0.14926794672311844,
+        -0.09690367840430149
+      ],
+      "per_task_post": [
+        0.2143530122132578,
+        0.10357297482290387,
+        0.22176790076454572,
+        0.1427516053431289,
+        0.29199928849233636,
+        0.14957737295148016,
+        0.15923436208750763,
+        0.1887844772838249,
+        0.2046245626990321,
+        0.24643479611397273,
+        0.23901418617813713,
+        0.11976829141791476
+      ]
+    },
+    "probe": {
+      "local_all": {
+        "total": 0,
+        "different": 0,
+        "cases": []
+      },
+      "local_three": {
+        "total": 4,
+        "different": 1,
+        "cases": [
+          "museum.1",
+          "school.2",
+          "theater.1",
+          "warehouse.3"
+        ]
+      },
+      "vs_all_six": [
+        -0.12562775864714484,
+        -0.1618227114501903,
+        -0.09349093446498939
+      ],
+      "identical": [
+        48,
+        12,
+        6,
+        2,
+        3,
+        1
+      ],
+      "same_history": 0,
+      "large_final": {
+        "total": 6,
+        "different": 2,
+        "cases": [
+          "library.4",
+          "museum.1",
+          "package.1",
+          "package.4",
+          "theater.1",
+          "warehouse.1"
+        ]
+      },
+      "lower_final": {
+        "total": 42,
+        "different": 8,
+        "cases": [
+          "traffic.1",
+          "traffic.2",
+          "traffic.3",
+          "traffic.4",
+          "clinic.1",
+          "clinic.2",
+          "clinic.3",
+          "clinic.4",
+          "library.1",
+          "library.2",
+          "library.3",
+          "orchard.1",
+          "orchard.2",
+          "orchard.3",
+          "orchard.4",
+          "museum.2",
+          "museum.3",
+          "museum.4",
+          "school.1",
+          "school.2",
+          "school.3",
+          "school.4",
+          "food.1",
+          "food.2",
+          "food.3",
+          "food.4",
+          "package.2",
+          "package.3",
+          "software.1",
+          "software.2",
+          "software.3",
+          "software.4",
+          "theater.2",
+          "theater.3",
+          "theater.4",
+          "beach.1",
+          "beach.2",
+          "beach.3",
+          "beach.4",
+          "warehouse.2",
+          "warehouse.3",
+          "warehouse.4"
+        ]
+      },
+      "large_throughout": {
+        "total": 0,
+        "different": 0,
+        "cases": []
+      },
+      "early_but_not_late": {
+        "total": 0,
+        "different": 0,
+        "cases": []
+      },
+      "late_but_not_early": {
+        "total": 6,
+        "different": 2,
+        "cases": [
+          "library.4",
+          "museum.1",
+          "package.1",
+          "package.4",
+          "theater.1",
+          "warehouse.1"
+        ]
+      },
+      "median_final_if_distinct": 0.17400909109219526,
+      "median_final_if_equal": 0.16821471129211985,
+      "mean_post_minus_hot": [
+        -0.12677853113272805,
+        -0.15954490685444148,
+        -0.09563778942099416
+      ],
+      "per_task_post": [
+        0.16812917418114184,
+        0.07798257217853524,
+        0.26491991337214127,
+        0.12055803427921279,
+        0.2943138035627795,
+        0.14588990898173568,
+        0.14312140992523167,
+        0.17702540402167888,
+        0.21619481255976236,
+        0.19898890866716495,
+        0.20537130538367904,
+        0.1921812089005471
+      ]
+    },
+    "skip": {
+      "none": {
+        "n": 48,
+        "left": 9,
+        "right": 14,
+        "different": 10,
+        "extra": 3,
+        "reverse": 9,
+        "adjustment": 22
+      },
+      "school": {
+        "n": 44,
+        "left": 5,
+        "right": 11,
+        "different": 8,
+        "extra": 2,
+        "reverse": 8,
+        "adjustment": 21
+      },
+      "theater": {
+        "n": 44,
+        "left": 7,
+        "right": 11,
+        "different": 7,
+        "extra": 1,
+        "reverse": 6,
+        "adjustment": 18
+      },
+      "school+theater": {
+        "n": 40,
+        "left": 3,
+        "right": 8,
+        "different": 5,
+        "extra": 0,
+        "reverse": 5,
+        "adjustment": 17
+      },
+      "school+theater+beach": {
+        "n": 36,
+        "left": 2,
+        "right": 6,
+        "different": 4,
+        "extra": 0,
+        "reverse": 4,
+        "adjustment": 14
+      }
+    },
+    "cases": [
+      {
+        "name": "traffic.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "traffic.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "traffic.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "traffic.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "clinic.1",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": false,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "clinic.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "clinic.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "clinic.4",
+        "left": true,
+        "right": true,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "library.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "library.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "library.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "library.4",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "orchard.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.4",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "school.1",
+        "left": true,
+        "right": true,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "school.2",
+        "left": true,
+        "right": true,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "school.3",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "school.4",
+        "left": true,
+        "right": false,
+        "different": true,
+        "adjustment": false,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "food.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "food.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "food.3",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": false,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "food.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "package.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "package.2",
+        "left": true,
+        "right": true,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "package.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "package.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "theater.1",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "theater.2",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": true
+      },
+      {
+        "name": "theater.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "theater.4",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": true
+      },
+      {
+        "name": "beach.1",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "beach.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "beach.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "beach.4",
+        "left": true,
+        "right": true,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      }
+    ]
+  },
+  "related-resolved": {
+    "reply": {
+      "local_all": {
+        "total": 0,
+        "different": 0,
+        "cases": []
+      },
+      "local_three": {
+        "total": 4,
+        "different": 1,
+        "cases": [
+          "clinic.1",
+          "clinic.2",
+          "orchard.2",
+          "warehouse.1"
+        ]
+      },
+      "vs_all_six": [
+        -0.15013355504023004,
+        -0.20001076141882684,
+        -0.09744050323866897
+      ],
+      "identical": [
+        19,
+        19,
+        19,
+        19,
+        19,
+        19
+      ],
+      "same_history": 19,
+      "large_final": {
+        "total": 5,
+        "different": 0,
+        "cases": [
+          "clinic.4",
+          "museum.2",
+          "food.2",
+          "package.3",
+          "package.4"
+        ]
+      },
+      "lower_final": {
+        "total": 43,
+        "different": 7,
+        "cases": [
+          "traffic.1",
+          "traffic.2",
+          "traffic.3",
+          "traffic.4",
+          "clinic.1",
+          "clinic.2",
+          "clinic.3",
+          "library.1",
+          "library.2",
+          "library.3",
+          "library.4",
+          "orchard.1",
+          "orchard.2",
+          "orchard.3",
+          "orchard.4",
+          "museum.1",
+          "museum.3",
+          "museum.4",
+          "school.1",
+          "school.2",
+          "school.3",
+          "school.4",
+          "food.1",
+          "food.3",
+          "food.4",
+          "package.1",
+          "package.2",
+          "software.1",
+          "software.2",
+          "software.3",
+          "software.4",
+          "theater.1",
+          "theater.2",
+          "theater.3",
+          "theater.4",
+          "beach.1",
+          "beach.2",
+          "beach.3",
+          "beach.4",
+          "warehouse.1",
+          "warehouse.2",
+          "warehouse.3",
+          "warehouse.4"
+        ]
+      },
+      "large_throughout": {
+        "total": 0,
+        "different": 0,
+        "cases": []
+      },
+      "early_but_not_late": {
+        "total": 4,
+        "different": 3,
+        "cases": [
+          "clinic.1",
+          "orchard.2",
+          "museum.3",
+          "beach.4"
+        ]
+      },
+      "late_but_not_early": {
+        "total": 4,
+        "different": 0,
+        "cases": [
+          "clinic.4",
+          "food.2",
+          "package.3",
+          "package.4"
+        ]
+      },
+      "median_final_if_distinct": 0.19395397497122835,
+      "median_final_if_equal": 0.14793170440678993,
+      "mean_post_minus_hot": [
+        -0.150984196878653,
+        -0.20269108293231117,
+        -0.09533811775116564
+      ],
+      "per_task_post": [
+        0.1535548087869638,
+        0.35605602609321324,
+        0.02270981668140847,
+        0.07894790636339302,
+        0.19504405988254267,
+        0.07949043867774316,
+        0.1766971453803186,
+        0.340735720989258,
+        0.06716547383720571,
+        0.17794227419805098,
+        0.14530329160421565,
+        0.14669738267325788
+      ]
+    },
+    "probe": {
+      "local_all": {
+        "total": 3,
+        "different": 1,
+        "cases": [
+          "theater.1",
+          "beach.2",
+          "warehouse.1"
+        ]
+      },
+      "local_three": {
+        "total": 6,
+        "different": 1,
+        "cases": [
+          "clinic.2",
+          "clinic.3",
+          "museum.1",
+          "theater.1",
+          "beach.2",
+          "warehouse.1"
+        ]
+      },
+      "vs_all_six": [
+        -0.1422219290350223,
+        -0.19833255034794933,
+        -0.08895647969671211
+      ],
+      "identical": [
+        19,
+        19,
+        19,
+        20,
+        20,
+        19
+      ],
+      "same_history": 19,
+      "large_final": {
+        "total": 5,
+        "different": 0,
+        "cases": [
+          "clinic.3",
+          "package.1",
+          "package.4",
+          "beach.2",
+          "warehouse.1"
+        ]
+      },
+      "lower_final": {
+        "total": 43,
+        "different": 7,
+        "cases": [
+          "traffic.1",
+          "traffic.2",
+          "traffic.3",
+          "traffic.4",
+          "clinic.1",
+          "clinic.2",
+          "clinic.4",
+          "library.1",
+          "library.2",
+          "library.3",
+          "library.4",
+          "orchard.1",
+          "orchard.2",
+          "orchard.3",
+          "orchard.4",
+          "museum.1",
+          "museum.2",
+          "museum.3",
+          "museum.4",
+          "school.1",
+          "school.2",
+          "school.3",
+          "school.4",
+          "food.1",
+          "food.2",
+          "food.3",
+          "food.4",
+          "package.2",
+          "package.3",
+          "software.1",
+          "software.2",
+          "software.3",
+          "software.4",
+          "theater.1",
+          "theater.2",
+          "theater.3",
+          "theater.4",
+          "beach.1",
+          "beach.3",
+          "beach.4",
+          "warehouse.2",
+          "warehouse.3",
+          "warehouse.4"
+        ]
+      },
+      "large_throughout": {
+        "total": 3,
+        "different": 0,
+        "cases": [
+          "package.1",
+          "beach.2",
+          "warehouse.1"
+        ]
+      },
+      "early_but_not_late": {
+        "total": 5,
+        "different": 0,
+        "cases": [
+          "traffic.1",
+          "traffic.2",
+          "traffic.3",
+          "clinic.2",
+          "warehouse.4"
+        ]
+      },
+      "late_but_not_early": {
+        "total": 4,
+        "different": 0,
+        "cases": [
+          "clinic.3",
+          "package.1",
+          "package.4",
+          "warehouse.1"
+        ]
+      },
+      "median_final_if_distinct": 0.1717138195599417,
+      "median_final_if_equal": 0.1517905450286653,
+      "mean_post_minus_hot": [
+        -0.14337270152060552,
+        -0.20368049947571534,
+        -0.08544235261147422
+      ],
+      "per_task_post": [
+        0.18707294457658266,
+        0.3165144601129282,
+        0.02862916490573968,
+        0.04631514652691373,
+        0.2075146480110293,
+        0.09222805616561787,
+        0.11722914427071489,
+        0.3522217466174177,
+        0.06914206471259673,
+        0.16765357808667916,
+        0.2131908164557022,
+        0.2078346409171583
+      ]
+    },
+    "skip": {
+      "none": {
+        "n": 48,
+        "left": 9,
+        "right": 10,
+        "different": 7,
+        "extra": 4,
+        "reverse": 5,
+        "adjustment": 19
+      },
+      "school": {
+        "n": 44,
+        "left": 5,
+        "right": 6,
+        "different": 6,
+        "extra": 3,
+        "reverse": 4,
+        "adjustment": 18
+      },
+      "theater": {
+        "n": 44,
+        "left": 7,
+        "right": 7,
+        "different": 5,
+        "extra": 3,
+        "reverse": 3,
+        "adjustment": 16
+      },
+      "school+theater": {
+        "n": 40,
+        "left": 3,
+        "right": 3,
+        "different": 4,
+        "extra": 2,
+        "reverse": 2,
+        "adjustment": 15
+      },
+      "school+theater+beach": {
+        "n": 36,
+        "left": 1,
+        "right": 2,
+        "different": 3,
+        "extra": 1,
+        "reverse": 2,
+        "adjustment": 13
+      }
+    },
+    "cases": [
+      {
+        "name": "traffic.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "traffic.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "traffic.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "traffic.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "clinic.1",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "clinic.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "clinic.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "clinic.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "library.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "library.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "library.3",
+        "left": true,
+        "right": false,
+        "different": true,
+        "adjustment": false,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "library.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "orchard.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "museum.3",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "museum.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "school.1",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": true
+      },
+      {
+        "name": "school.2",
+        "left": true,
+        "right": true,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "school.3",
+        "left": true,
+        "right": true,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "school.4",
+        "left": true,
+        "right": true,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "food.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "food.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "food.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "food.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "package.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "package.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "package.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "package.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "software.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "theater.1",
+        "left": false,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": false,
+        "reverse": true
+      },
+      {
+        "name": "theater.2",
+        "left": true,
+        "right": true,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": true
+      },
+      {
+        "name": "theater.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "theater.4",
+        "left": true,
+        "right": true,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "beach.1",
+        "left": true,
+        "right": true,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "beach.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "beach.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "beach.4",
+        "left": true,
+        "right": false,
+        "different": true,
+        "adjustment": true,
+        "extra": true,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.1",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": true,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.2",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.3",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      },
+      {
+        "name": "warehouse.4",
+        "left": false,
+        "right": false,
+        "different": false,
+        "adjustment": false,
+        "extra": false,
+        "reverse": false
+      }
+    ]
+  },
+  "related_coverage": {
+    "library/behavior cues": {
+      "related": [
+        3
+      ],
+      "cooled": [
+        4
+      ]
+    },
+    "school/peer work": {
+      "related": [
+        1,
+        3,
+        4
+      ],
+      "hot": [
+        4
+      ],
+      "other_hot": [
+        2
+      ],
+      "resolved": [
+        3,
+        4
+      ],
+      "base": [
+        4
+      ],
+      "weak_loop": [
+        1
+      ]
+    },
+    "school/spaced review": {
+      "related": [
+        1,
+        2
+      ],
+      "hot": [
+        2,
+        3
+      ],
+      "cooled": [
+        2,
+        3
+      ],
+      "other_hot": [
+        2,
+        4
+      ],
+      "resolved": [
+        1,
+        2
+      ],
+      "base": [
+        2,
+        3,
+        4
+      ],
+      "weak_loop": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "school/paper models": {
+      "related": [
+        2
+      ],
+      "cooled": [
+        3
+      ],
+      "resolved": [
+        2
+      ],
+      "base": [
+        1,
+        3,
+        4
+      ],
+      "weak_loop": [
+        2,
+        4
+      ]
+    },
+    "school/retrieval quiz": {
+      "related": [
+        2
+      ],
+      "hot": [
+        3
+      ],
+      "cooled": [
+        3
+      ],
+      "resolved": [
+        1,
+        2
+      ],
+      "weak_loop": [
+        4
+      ]
+    },
+    "school/scavenger hunt": {
+      "related": [
+        4
+      ],
+      "resolved": [
+        4
+      ]
+    },
+    "theater/direct email": {
+      "related": [
+        2
+      ],
+      "other_hot": [
+        2
+      ]
+    },
+    "theater/timed offer": {
+      "related": [
+        4
+      ],
+      "cooled": [
+        4
+      ],
+      "resolved": [
+        2,
+        4
+      ]
+    },
+    "beach/video education": {
+      "related": [
+        1
+      ],
+      "hot": [
+        4
+      ],
+      "cooled": [
+        4
+      ],
+      "other_hot": [
+        3
+      ],
+      "resolved": [
+        1
+      ]
+    },
+    "beach/cleanup event": {
+      "related": [
+        4
+      ],
+      "base": [
+        2
+      ],
+      "weak_loop": [
+        1
+      ]
+    }
+  },
+  "copy_check": {
+    "full": {
+      "related": {
+        "n": 13,
+        "span": 10,
+        "original": 6,
+        "shown": 6,
+        "cap": 0
+      },
+      "hot": {
+        "n": 17,
+        "span": 15,
+        "original": 7,
+        "shown": 7,
+        "cap": 0
+      },
+      "cooled": {
+        "n": 12,
+        "span": 12,
+        "original": 5,
+        "shown": 5,
+        "cap": 0
+      },
+      "weak_loop": {
+        "n": 7,
+        "span": 7,
+        "original": 3,
+        "shown": 3,
+        "cap": 0
+      }
+    },
+    "anchor": {
+      "related": {
+        "n": 13,
+        "span": 0,
+        "original": 0,
+        "shown": 8,
+        "cap": 0
+      },
+      "cooled": {
+        "n": 12,
+        "span": 0,
+        "original": 0,
+        "shown": 9,
+        "cap": 0
+      },
+      "hot": {
+        "n": 17,
+        "span": 0,
+        "original": 0,
+        "shown": 14,
+        "cap": 0
+      },
+      "weak_loop": {
+        "n": 7,
+        "span": 0,
+        "original": 0,
+        "shown": 5,
+        "cap": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,2882 @@
+{
+  "traffic-01": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "traffic-02": {
+    "level": 1,
+    "concept": "transit coordination",
+    "quote": "integrating with public transit schedules",
+    "status": "linked"
+  },
+  "traffic-03": {
+    "level": 2,
+    "concept": "mode shift",
+    "quote": "promote alternative transport like biking",
+    "status": "linked"
+  },
+  "traffic-04": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-05": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "traffic-06": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "traffic-07": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "traffic-08": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-09": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "traffic-10": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "traffic-11": {
+    "level": 2,
+    "concept": "mode shift",
+    "quote": "public transport incentives",
+    "status": "linked"
+  },
+  "traffic-12": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-13": {
+    "level": 2,
+    "concept": "shift trip times",
+    "quote": "staggered start time for classes",
+    "status": "linked"
+  },
+  "traffic-14": {
+    "level": 2,
+    "concept": "mode shift",
+    "quote": "public transit incentives",
+    "status": "mixed"
+  },
+  "traffic-15": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-16": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-17": {
+    "level": 2,
+    "concept": "mode shift",
+    "quote": "encouraging carpooling",
+    "status": "mixed"
+  },
+  "traffic-18": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "traffic-19": {
+    "level": 2,
+    "concept": "mode shift",
+    "quote": "prioritize high-occupancy vehicles",
+    "status": "mixed"
+  },
+  "traffic-20": {
+    "level": 2,
+    "concept": "road pricing",
+    "quote": "dynamic tolls based on traffic",
+    "status": "mixed"
+  },
+  "traffic-21": {
+    "level": 2,
+    "concept": "shift trip times",
+    "quote": "off-peak commuting times",
+    "status": "mixed"
+  },
+  "traffic-22": {
+    "level": 2,
+    "concept": "shift trip times",
+    "quote": "staggered start time for classes",
+    "status": "linked"
+  },
+  "traffic-23": {
+    "level": 2,
+    "concept": "shift trip times",
+    "quote": "staggered start time for university buses",
+    "status": "mixed"
+  },
+  "traffic-24": {
+    "level": 2,
+    "concept": "shift trip times",
+    "quote": "staggered arrival times for students",
+    "status": "mixed"
+  },
+  "traffic-25": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-26": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-27": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-28": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-29": {
+    "level": 2,
+    "concept": "shift trip times",
+    "quote": "staggered departure times for students",
+    "status": "mixed"
+  },
+  "traffic-30": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-31": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-32": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-33": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-34": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "traffic-35": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-36": {
+    "level": 1,
+    "concept": "transit coordination",
+    "quote": "coordinate with university schedules",
+    "status": "mixed"
+  },
+  "traffic-37": {
+    "level": 2,
+    "concept": "shift trip times",
+    "quote": "staggered start time for university classes",
+    "status": "linked"
+  },
+  "traffic-38": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-39": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-40": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-01": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "clinic-02": {
+    "level": 2,
+    "concept": "downstream bottleneck",
+    "quote": "triage or exam times",
+    "status": "linked"
+  },
+  "clinic-03": {
+    "level": 2,
+    "concept": "off-site intake",
+    "quote": "sign in online before arriving",
+    "status": "mixed"
+  },
+  "clinic-04": {
+    "level": 2,
+    "concept": "downstream bottleneck",
+    "quote": "nurses have to do more tasks",
+    "status": "linked"
+  },
+  "clinic-05": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "drift"
+  },
+  "clinic-06": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-07": {
+    "level": 1,
+    "concept": "divide staff roles",
+    "quote": "other handles triage",
+    "status": "linked"
+  },
+  "clinic-08": {
+    "level": 2,
+    "concept": "rework from rushing",
+    "quote": "missed information leading patients to wait longer for corrections",
+    "status": "mixed"
+  },
+  "clinic-09": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-10": {
+    "level": 2,
+    "concept": "downstream bottleneck",
+    "quote": "triage or nurse availability",
+    "status": "linked"
+  },
+  "clinic-11": {
+    "level": 2,
+    "concept": "downstream bottleneck",
+    "quote": "long triage or limited nurse availability",
+    "status": "mixed"
+  },
+  "clinic-12": {
+    "level": 2,
+    "concept": "downstream bottleneck",
+    "quote": "delays in triage offset the time saved",
+    "status": "linked"
+  },
+  "clinic-13": {
+    "level": 2,
+    "concept": "rework from rushing",
+    "quote": "skipping checks leads to frequent rework",
+    "status": "mixed"
+  },
+  "clinic-14": {
+    "level": 2,
+    "concept": "off-site intake",
+    "quote": "pre-registration system",
+    "status": "linked"
+  },
+  "clinic-15": {
+    "level": 1,
+    "concept": "divide staff roles",
+    "quote": "other handles check-in",
+    "status": "linked"
+  },
+  "clinic-16": {
+    "level": 2,
+    "concept": "downstream bottleneck",
+    "quote": "if they can't handle the patient load, wait times remain",
+    "status": "mixed"
+  },
+  "clinic-17": {
+    "level": 2,
+    "concept": "triage by need",
+    "quote": "prioritize urgent cases",
+    "status": "linked"
+  },
+  "clinic-18": {
+    "level": 1,
+    "concept": "divide staff roles",
+    "quote": "other handle patient tri",
+    "status": "linked"
+  },
+  "clinic-19": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-20": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-21": {
+    "level": 2,
+    "concept": "triage by need",
+    "quote": "assessed before registration",
+    "status": "mixed"
+  },
+  "clinic-22": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "drift"
+  },
+  "clinic-23": {
+    "level": 2,
+    "concept": "downstream bottleneck",
+    "quote": "patients still take long time for exams",
+    "status": "mixed"
+  },
+  "clinic-24": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-25": {
+    "level": 1,
+    "concept": "divide staff roles",
+    "quote": "other nurse can start seeing patients",
+    "status": "linked"
+  },
+  "clinic-26": {
+    "level": 1,
+    "concept": "divide staff roles",
+    "quote": "other handles triage",
+    "status": "linked"
+  },
+  "clinic-27": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-28": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-29": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-30": {
+    "level": 1,
+    "concept": "divide staff roles",
+    "quote": "other manages patient flow",
+    "status": "linked"
+  },
+  "clinic-31": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-32": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-33": {
+    "level": 1,
+    "concept": "divide staff roles",
+    "quote": "another handle triage",
+    "status": "mixed"
+  },
+  "clinic-34": {
+    "level": 1,
+    "concept": "divide staff roles",
+    "quote": "other assists with triage",
+    "status": "linked"
+  },
+  "clinic-35": {
+    "level": 2,
+    "concept": "downstream bottleneck",
+    "quote": "the clinic might become overwhelmed",
+    "status": "mixed"
+  },
+  "clinic-36": {
+    "level": 2,
+    "concept": "rework from rushing",
+    "quote": "errors requiring hold",
+    "status": "mixed"
+  },
+  "clinic-37": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-38": {
+    "level": 2,
+    "concept": "downstream bottleneck",
+    "quote": "can't handle the increased patient volume",
+    "status": "mixed"
+  },
+  "clinic-39": {
+    "level": 2,
+    "concept": "downstream bottleneck",
+    "quote": "nurses can't handle the volume",
+    "status": "linked"
+  },
+  "clinic-40": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-01": {
+    "level": 2,
+    "concept": "sound masking",
+    "quote": "portable sound masking devices",
+    "status": "mixed"
+  },
+  "library-02": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "library-03": {
+    "level": 1,
+    "concept": "isolation impedes groups",
+    "quote": "collaborative areas become isolated",
+    "status": "linked"
+  },
+  "library-04": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-05": {
+    "level": 1,
+    "concept": "sound reflection",
+    "quote": "echo buildup",
+    "status": "linked"
+  },
+  "library-06": {
+    "level": 1,
+    "concept": "behavior cues",
+    "quote": "train users on moving screens",
+    "status": "mixed"
+  },
+  "library-07": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-08": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-09": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-10": {
+    "level": 1,
+    "concept": "sound reflection",
+    "quote": "reduce echo",
+    "status": "linked"
+  },
+  "library-11": {
+    "level": 1,
+    "concept": "isolation impedes groups",
+    "quote": "collaboration areas become uninhabitable",
+    "status": "linked"
+  },
+  "library-12": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-13": {
+    "level": 1,
+    "concept": "sound reflection",
+    "quote": "prevent sound reflection",
+    "status": "linked"
+  },
+  "library-14": {
+    "level": 1,
+    "concept": "sound reflection",
+    "quote": "echo issues making collaboration hard",
+    "status": "linked"
+  },
+  "library-15": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-16": {
+    "level": 1,
+    "concept": "isolation impedes groups",
+    "quote": "collaboration areas become isolated",
+    "status": "linked"
+  },
+  "library-17": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-18": {
+    "level": 1,
+    "concept": "furnishings",
+    "quote": "soft furnishings and rugs",
+    "status": "mixed"
+  },
+  "library-19": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "library-20": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-21": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "library-22": {
+    "level": 2,
+    "concept": "comfort and airflow",
+    "quote": "reduce airflow",
+    "status": "linked"
+  },
+  "library-23": {
+    "level": 1,
+    "concept": "isolation impedes groups",
+    "quote": "collaborative areas might become isolated",
+    "status": "linked"
+  },
+  "library-24": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-25": {
+    "level": 1,
+    "concept": "furnishings",
+    "quote": "soft furnishings like carpets",
+    "status": "mixed"
+  },
+  "library-26": {
+    "level": 1,
+    "concept": "isolation impedes groups",
+    "quote": "making collaboration impossible",
+    "status": "linked"
+  },
+  "library-27": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "library-28": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-29": {
+    "level": 1,
+    "concept": "isolation impedes groups",
+    "quote": "muffled even the collaborative conversations",
+    "status": "linked"
+  },
+  "library-30": {
+    "level": 2,
+    "concept": "comfort and airflow",
+    "quote": "natural airflow and light",
+    "status": "mixed"
+  },
+  "library-31": {
+    "level": 1,
+    "concept": "isolation impedes groups",
+    "quote": "collaboration spaces might be too isolated",
+    "status": "linked"
+  },
+  "library-32": {
+    "level": 2,
+    "concept": "comfort and airflow",
+    "quote": "natural airflow and light",
+    "status": "mixed"
+  },
+  "library-33": {
+    "level": 1,
+    "concept": "sound reflection",
+    "quote": "create echo in study zones",
+    "status": "linked"
+  },
+  "library-34": {
+    "level": 1,
+    "concept": "behavior cues",
+    "quote": "signage for different zones",
+    "status": "mixed"
+  },
+  "library-35": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-36": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-37": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-38": {
+    "level": 1,
+    "concept": "isolation impedes groups",
+    "quote": "Collaboration loses its open, interactive environment",
+    "status": "linked"
+  },
+  "library-39": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-40": {
+    "level": 2,
+    "concept": "comfort and airflow",
+    "quote": "natural airflow and light",
+    "status": "mixed"
+  },
+  "orchard-01": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-02": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-03": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-04": {
+    "level": 1,
+    "concept": "moisture-triggered watering",
+    "quote": "sensors to adjust frequency",
+    "status": "linked"
+  },
+  "orchard-05": {
+    "level": 2,
+    "concept": "soil retention",
+    "quote": "mulching to retain soil moisture",
+    "status": "linked"
+  },
+  "orchard-06": {
+    "level": 1,
+    "concept": "scheduling conflict",
+    "quote": "other community schedules",
+    "status": "mixed"
+  },
+  "orchard-07": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-08": {
+    "level": 1,
+    "concept": "scheduling conflict",
+    "quote": "overlapping with other activities",
+    "status": "linked"
+  },
+  "orchard-09": {
+    "level": 2,
+    "concept": "soil retention",
+    "quote": "poor soil retention",
+    "status": "linked"
+  },
+  "orchard-10": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-11": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-12": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "orchard-13": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-14": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-15": {
+    "level": 1,
+    "concept": "moisture-triggered watering",
+    "quote": "soil moisture sensors to target needs",
+    "status": "linked"
+  },
+  "orchard-16": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-17": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-18": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "orchard-19": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-20": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-21": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "orchard-22": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "orchard-23": {
+    "level": 1,
+    "concept": "scheduling conflict",
+    "quote": "conflicting schedules",
+    "status": "mixed"
+  },
+  "orchard-24": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "orchard-25": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-26": {
+    "level": 1,
+    "concept": "weather forecasts",
+    "quote": "adjust based on weather",
+    "status": "linked"
+  },
+  "orchard-27": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-28": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "orchard-29": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-30": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "orchard-31": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-32": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-33": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-34": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-35": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "orchard-36": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "orchard-37": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-38": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-39": {
+    "level": 1,
+    "concept": "weather forecasts",
+    "quote": "based on weather forecasts",
+    "status": "mixed"
+  },
+  "orchard-40": {
+    "level": 1,
+    "concept": "moisture-triggered watering",
+    "quote": "sensors to avoid overwatering",
+    "status": "mixed"
+  },
+  "museum-01": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-02": {
+    "level": 2,
+    "concept": "visitor as participant",
+    "quote": "questions",
+    "status": "mixed"
+  },
+  "museum-03": {
+    "level": 2,
+    "concept": "multisensory exhibit",
+    "quote": "rusted metal panels, vintage tools, and scent diffusers for industrial aromas",
+    "status": "linked"
+  },
+  "museum-04": {
+    "level": 2,
+    "concept": "visitor as participant",
+    "quote": "questions",
+    "status": "linked"
+  },
+  "museum-05": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "mixed"
+  },
+  "museum-06": {
+    "level": 2,
+    "concept": "live interpretation",
+    "quote": "guided tour",
+    "status": "mixed"
+  },
+  "museum-07": {
+    "level": 2,
+    "concept": "visitor as participant",
+    "quote": "questions",
+    "status": "mixed"
+  },
+  "museum-08": {
+    "level": 2,
+    "concept": "live interpretation",
+    "quote": "guided tour",
+    "status": "mixed"
+  },
+  "museum-09": {
+    "level": 2,
+    "concept": "visitor as participant",
+    "quote": "questions",
+    "status": "mixed"
+  },
+  "museum-10": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-11": {
+    "level": 2,
+    "concept": "live interpretation",
+    "quote": "guided tour",
+    "status": "mixed"
+  },
+  "museum-12": {
+    "level": 2,
+    "concept": "history to current issues",
+    "quote": "connecting the history to current issues",
+    "status": "linked"
+  },
+  "museum-13": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "linked"
+  },
+  "museum-14": {
+    "level": 2,
+    "concept": "visitor as participant",
+    "quote": "questions",
+    "status": "linked"
+  },
+  "museum-15": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "museum-16": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "mixed"
+  },
+  "museum-17": {
+    "level": 2,
+    "concept": "authenticity risk",
+    "quote": "inauthentic",
+    "status": "mixed"
+  },
+  "museum-18": {
+    "level": 2,
+    "concept": "visitor as participant",
+    "quote": "questions",
+    "status": "linked"
+  },
+  "museum-19": {
+    "level": 2,
+    "concept": "history to current issues",
+    "quote": "how the history impacts today",
+    "status": "linked"
+  },
+  "museum-20": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-21": {
+    "level": 2,
+    "concept": "active search",
+    "quote": "guided scavenger hunts",
+    "status": "mixed"
+  },
+  "museum-22": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "mixed"
+  },
+  "museum-23": {
+    "level": 2,
+    "concept": "live interpretation",
+    "quote": "guided tour",
+    "status": "linked"
+  },
+  "museum-24": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "linked"
+  },
+  "museum-25": {
+    "level": 2,
+    "concept": "visitor as participant",
+    "quote": "questions",
+    "status": "linked"
+  },
+  "museum-26": {
+    "level": 2,
+    "concept": "visitor as participant",
+    "quote": "questions",
+    "status": "linked"
+  },
+  "museum-27": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "mixed"
+  },
+  "museum-28": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-29": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "linked"
+  },
+  "museum-30": {
+    "level": 2,
+    "concept": "visitor as participant",
+    "quote": "questions",
+    "status": "linked"
+  },
+  "museum-31": {
+    "level": 2,
+    "concept": "cognitive overload",
+    "quote": "adding too much text or complex information that's overwhelming",
+    "status": "mixed"
+  },
+  "museum-32": {
+    "level": 2,
+    "concept": "live interpretation",
+    "quote": "guided tour",
+    "status": "mixed"
+  },
+  "museum-33": {
+    "level": 2,
+    "concept": "visitor as participant",
+    "quote": "questions",
+    "status": "linked"
+  },
+  "museum-34": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "linked"
+  },
+  "museum-35": {
+    "level": 2,
+    "concept": "visitor as participant",
+    "quote": "questions",
+    "status": "linked"
+  },
+  "museum-36": {
+    "level": 2,
+    "concept": "visitor as participant",
+    "quote": "questions",
+    "status": "linked"
+  },
+  "museum-37": {
+    "level": 2,
+    "concept": "cognitive overload",
+    "quote": "too dense without visuals, visitors might lose interest faster",
+    "status": "mixed"
+  },
+  "museum-38": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-39": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile items",
+    "status": "mixed"
+  },
+  "museum-40": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile models",
+    "status": "mixed"
+  },
+  "school-01": {
+    "level": 2,
+    "concept": "cognitive overload",
+    "quote": "overloading with visuals could confuse them",
+    "status": "linked"
+  },
+  "school-02": {
+    "level": 1,
+    "concept": "physical representation",
+    "quote": "paper plate",
+    "status": "linked"
+  },
+  "school-03": {
+    "level": 2,
+    "concept": "active search",
+    "quote": "fraction scavenger hunt",
+    "status": "linked"
+  },
+  "school-04": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "school-05": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "weekly review",
+    "status": "linked"
+  },
+  "school-06": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "school-07": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "school-08": {
+    "level": 1,
+    "concept": "applied example",
+    "quote": "pizza",
+    "status": "mixed"
+  },
+  "school-09": {
+    "level": 1,
+    "concept": "applied example",
+    "quote": "pizza",
+    "status": "linked"
+  },
+  "school-10": {
+    "level": 2,
+    "concept": "cognitive overload",
+    "quote": "distraction",
+    "status": "mixed"
+  },
+  "school-11": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "school-12": {
+    "level": 2,
+    "concept": "cognitive overload",
+    "quote": "Overusing pie charts may overwhelm students",
+    "status": "mixed"
+  },
+  "school-13": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "school-14": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "school-15": {
+    "level": 2,
+    "concept": "cognitive overload",
+    "quote": "too many pie charts during class, overwhelming students",
+    "status": "mixed"
+  },
+  "school-16": {
+    "level": 2,
+    "concept": "peer explanation",
+    "quote": "create and explain their pie charts",
+    "status": "mixed"
+  },
+  "school-17": {
+    "level": 2,
+    "concept": "cognitive overload",
+    "quote": "distraction",
+    "status": "mixed"
+  },
+  "school-18": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "school-19": {
+    "level": 2,
+    "concept": "conceptual crowding",
+    "quote": "leaves less time for meaningful practice",
+    "status": "linked"
+  },
+  "school-20": {
+    "level": 1,
+    "concept": "physical representation",
+    "quote": "paper cutouts",
+    "status": "linked"
+  },
+  "school-21": {
+    "level": 2,
+    "concept": "failure of transfer",
+    "quote": "missing application in other contexts",
+    "status": "mixed"
+  },
+  "school-22": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "school-23": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "school-24": {
+    "level": 2,
+    "concept": "cognitive overload",
+    "quote": "overusing visual aids",
+    "status": "mixed"
+  },
+  "school-25": {
+    "level": 2,
+    "concept": "conceptual crowding",
+    "quote": "neglects active learning methods",
+    "status": "linked"
+  },
+  "school-26": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "school-27": {
+    "level": 2,
+    "concept": "active search",
+    "quote": "fraction scavenger hunt",
+    "status": "mixed"
+  },
+  "school-28": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "subsequent lessons",
+    "status": "linked"
+  },
+  "school-29": {
+    "level": 1,
+    "concept": "applied example",
+    "quote": "pizza",
+    "status": "linked"
+  },
+  "school-30": {
+    "level": 2,
+    "concept": "cognitive overload",
+    "quote": "too many pie charts could overwhelm",
+    "status": "linked"
+  },
+  "school-31": {
+    "level": 1,
+    "concept": "applied example",
+    "quote": "pizza",
+    "status": "linked"
+  },
+  "school-32": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "Daily review sessions",
+    "status": "linked"
+  },
+  "school-33": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "weekly visual reviews",
+    "status": "mixed"
+  },
+  "school-34": {
+    "level": 2,
+    "concept": "cognitive overload",
+    "quote": "may overwhelm and distract",
+    "status": "linked"
+  },
+  "school-35": {
+    "level": 2,
+    "concept": "peer explanation",
+    "quote": "rotate roles to explain",
+    "status": "linked"
+  },
+  "school-36": {
+    "level": 2,
+    "concept": "conceptual crowding",
+    "quote": "distract from focused practice",
+    "status": "linked"
+  },
+  "school-37": {
+    "level": 2,
+    "concept": "conceptual crowding",
+    "quote": "equivalent fractions or mixed numbers might be neglected",
+    "status": "linked"
+  },
+  "school-38": {
+    "level": 2,
+    "concept": "active recall",
+    "quote": "active recall",
+    "status": "linked"
+  },
+  "school-39": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "Repeat this daily for 5 days",
+    "status": "linked"
+  },
+  "school-40": {
+    "level": 1,
+    "concept": "matching game",
+    "quote": "matching game",
+    "status": "linked"
+  },
+  "food-01": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "food-02": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-03": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "food-04": {
+    "level": 1,
+    "concept": "staff or diner feedback",
+    "quote": "customer feedback",
+    "status": "mixed"
+  },
+  "food-05": {
+    "level": 1,
+    "concept": "demand shocks",
+    "quote": "holidays or special events",
+    "status": "linked"
+  },
+  "food-06": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-07": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "food-08": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-09": {
+    "level": 1,
+    "concept": "demand shocks",
+    "quote": "large group of employees coming in late",
+    "status": "mixed"
+  },
+  "food-10": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-11": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "food-12": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "food-13": {
+    "level": 2,
+    "concept": "buffer overcorrection",
+    "quote": "under-preparation followed by over-preparation later",
+    "status": "mixed"
+  },
+  "food-14": {
+    "level": 2,
+    "concept": "redistribute surplus",
+    "quote": "donated or repurposed",
+    "status": "mixed"
+  },
+  "food-15": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-16": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "food-17": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-18": {
+    "level": 1,
+    "concept": "demand shocks",
+    "quote": "seasonality or outlier events",
+    "status": "mixed"
+  },
+  "food-19": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-20": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "food-21": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-22": {
+    "level": 1,
+    "concept": "staff adoption",
+    "quote": "employee resistance",
+    "status": "mixed"
+  },
+  "food-23": {
+    "level": 1,
+    "concept": "staff adoption",
+    "quote": "employee resistance",
+    "status": "mixed"
+  },
+  "food-24": {
+    "level": 1,
+    "concept": "diner counts",
+    "quote": "real-time attendance tracking",
+    "status": "mixed"
+  },
+  "food-25": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "food-26": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-27": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-28": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-29": {
+    "level": 1,
+    "concept": "demand shocks",
+    "quote": "peak hours or special events",
+    "status": "linked"
+  },
+  "food-30": {
+    "level": 1,
+    "concept": "staff adoption",
+    "quote": "not follow the adjusted portions",
+    "status": "mixed"
+  },
+  "food-31": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-32": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "food-33": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "food-34": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-35": {
+    "level": 2,
+    "concept": "buffer overcorrection",
+    "quote": "overestimate fearing stockouts",
+    "status": "mixed"
+  },
+  "food-36": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-37": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-38": {
+    "level": 1,
+    "concept": "overfitting",
+    "quote": "Overfitting to recent data",
+    "status": "mixed"
+  },
+  "food-39": {
+    "level": 1,
+    "concept": "rigid adherence",
+    "quote": "overconfidence in the improved forecasts",
+    "status": "mixed"
+  },
+  "food-40": {
+    "level": 1,
+    "concept": "demand shocks",
+    "quote": "a holiday event",
+    "status": "linked"
+  },
+  "package-01": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-02": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-03": {
+    "level": 1,
+    "concept": "degradation in transit",
+    "quote": "degrade during transit",
+    "status": "linked"
+  },
+  "package-04": {
+    "level": 2,
+    "concept": "load geometry",
+    "quote": "pottery's center of gravity",
+    "status": "linked"
+  },
+  "package-05": {
+    "level": 1,
+    "concept": "compression or fill",
+    "quote": "overfilled or underfilled",
+    "status": "linked"
+  },
+  "package-06": {
+    "level": 1,
+    "concept": "immobilize contents",
+    "quote": "hold the items securely",
+    "status": "linked"
+  },
+  "package-07": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-08": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-09": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-10": {
+    "level": 1,
+    "concept": "immobilize contents",
+    "quote": "prevent the pottery from shifting",
+    "status": "linked"
+  },
+  "package-11": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-12": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-13": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-14": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-15": {
+    "level": 1,
+    "concept": "local stress concentration",
+    "quote": "creating pressure points",
+    "status": "mixed"
+  },
+  "package-16": {
+    "level": 1,
+    "concept": "immobilize contents",
+    "quote": "pottery is centered",
+    "status": "linked"
+  },
+  "package-17": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-18": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-19": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-20": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "package-21": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "package-22": {
+    "level": 1,
+    "concept": "immobilize contents",
+    "quote": "causing it to shift during transit",
+    "status": "mixed"
+  },
+  "package-23": {
+    "level": 2,
+    "concept": "structural restraint",
+    "quote": "centered or braced properly",
+    "status": "linked"
+  },
+  "package-24": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-25": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-26": {
+    "level": 1,
+    "concept": "immobilize contents",
+    "quote": "causing the pottery to shift",
+    "status": "linked"
+  },
+  "package-27": {
+    "level": 1,
+    "concept": "spatial packing",
+    "quote": "air pillows for corners",
+    "status": "mixed"
+  },
+  "package-28": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-29": {
+    "level": 1,
+    "concept": "local stress concentration",
+    "quote": "uneven stress points",
+    "status": "linked"
+  },
+  "package-30": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-31": {
+    "level": 2,
+    "concept": "material side effects",
+    "quote": "puncture the box or trap moisture",
+    "status": "mixed"
+  },
+  "package-32": {
+    "level": 1,
+    "concept": "immobilize contents",
+    "quote": "hold the pottery in place",
+    "status": "linked"
+  },
+  "package-33": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-34": {
+    "level": 1,
+    "concept": "immobilize contents",
+    "quote": "pottery to shift or break",
+    "status": "linked"
+  },
+  "package-35": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-36": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-37": {
+    "level": 1,
+    "concept": "spatial packing",
+    "quote": "foam for the base and bubble wrap for the sides",
+    "status": "linked"
+  },
+  "package-38": {
+    "level": 1,
+    "concept": "local stress concentration",
+    "quote": "stress points leading to cracks",
+    "status": "mixed"
+  },
+  "package-39": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-40": {
+    "level": 1,
+    "concept": "immobilize contents",
+    "quote": "foam between items and on all sides",
+    "status": "linked"
+  },
+  "software-01": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-02": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-03": {
+    "level": 1,
+    "concept": "version checking",
+    "quote": "versioning",
+    "status": "linked"
+  },
+  "software-04": {
+    "level": 1,
+    "concept": "memory pressure",
+    "quote": "take up memory",
+    "status": "linked"
+  },
+  "software-05": {
+    "level": 2,
+    "concept": "predictive loading",
+    "quote": "predictive loading",
+    "status": "linked"
+  },
+  "software-06": {
+    "level": 2,
+    "concept": "conflicts force refetching",
+    "quote": "search lag due to needing invalid data",
+    "status": "mixed"
+  },
+  "software-07": {
+    "level": 1,
+    "concept": "version checking",
+    "quote": "versioning",
+    "status": "linked"
+  },
+  "software-08": {
+    "level": 1,
+    "concept": "version checking",
+    "quote": "properly versioned",
+    "status": "linked"
+  },
+  "software-09": {
+    "level": 1,
+    "concept": "user boundaries",
+    "quote": "multiple users searching the same query",
+    "status": "linked"
+  },
+  "software-10": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-11": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-12": {
+    "level": 2,
+    "concept": "predictive loading",
+    "quote": "client-side predictions",
+    "status": "linked"
+  },
+  "software-13": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-14": {
+    "level": 1,
+    "concept": "user boundaries",
+    "quote": "two users searching the same query at the same time",
+    "status": "linked"
+  },
+  "software-15": {
+    "level": 1,
+    "concept": "user boundaries",
+    "quote": "concurrent searches for same query",
+    "status": "mixed"
+  },
+  "software-16": {
+    "level": 2,
+    "concept": "predictive loading",
+    "quote": "predictive loading",
+    "status": "linked"
+  },
+  "software-17": {
+    "level": 1,
+    "concept": "key collision",
+    "quote": "similar parameters",
+    "status": "mixed"
+  },
+  "software-18": {
+    "level": 1,
+    "concept": "key collision",
+    "quote": "same query but different parameters",
+    "status": "linked"
+  },
+  "software-19": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-20": {
+    "level": 2,
+    "concept": "conflicts force refetching",
+    "quote": "causing retries or manual clearing",
+    "status": "mixed"
+  },
+  "software-21": {
+    "level": 1,
+    "concept": "user boundaries",
+    "quote": "two users searching the same query at the same time",
+    "status": "linked"
+  },
+  "software-22": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-23": {
+    "level": 1,
+    "concept": "user boundaries",
+    "quote": "two users searching the same query at the same time",
+    "status": "linked"
+  },
+  "software-24": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-25": {
+    "level": 1,
+    "concept": "user boundaries",
+    "quote": "two users searching the same query at the same time",
+    "status": "linked"
+  },
+  "software-26": {
+    "level": 2,
+    "concept": "rendering and payload",
+    "quote": "Optimize the client-side rendering and reduce the payload size",
+    "status": "linked"
+  },
+  "software-27": {
+    "level": 1,
+    "concept": "memory pressure",
+    "quote": "prevent memory issues",
+    "status": "mixed"
+  },
+  "software-28": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-29": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-30": {
+    "level": 1,
+    "concept": "user boundaries",
+    "quote": "two users searching the same query at the same time",
+    "status": "linked"
+  },
+  "software-31": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-32": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "software-33": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-34": {
+    "level": 2,
+    "concept": "conflicts force refetching",
+    "quote": "forcing extra processing",
+    "status": "mixed"
+  },
+  "software-35": {
+    "level": 1,
+    "concept": "version checking",
+    "quote": "versioning",
+    "status": "linked"
+  },
+  "software-36": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-37": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-38": {
+    "level": 2,
+    "concept": "predictive loading",
+    "quote": "predictive loading",
+    "status": "mixed"
+  },
+  "software-39": {
+    "level": 1,
+    "concept": "memory pressure",
+    "quote": "overwhelming storage",
+    "status": "linked"
+  },
+  "software-40": {
+    "level": 1,
+    "concept": "user refresh",
+    "quote": "manual refresh",
+    "status": "linked"
+  },
+  "theater-01": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-02": {
+    "level": 1,
+    "concept": "competition for audience",
+    "quote": "competition from other local theaters",
+    "status": "linked"
+  },
+  "theater-03": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-04": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-05": {
+    "level": 2,
+    "concept": "competing entertainment",
+    "quote": "competition from streaming services",
+    "status": "mixed"
+  },
+  "theater-06": {
+    "level": 2,
+    "concept": "competitive saturation",
+    "quote": "competitors also boosting their ads",
+    "status": "linked"
+  },
+  "theater-07": {
+    "level": 2,
+    "concept": "competing entertainment",
+    "quote": "cheaper alternatives (e.g., streaming, local events)",
+    "status": "mixed"
+  },
+  "theater-08": {
+    "level": 2,
+    "concept": "opportunity cost",
+    "quote": "neglect other marketing",
+    "status": "mixed"
+  },
+  "theater-09": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "theater-10": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-11": {
+    "level": 2,
+    "concept": "opportunity cost",
+    "quote": "drains traditional marketing efforts",
+    "status": "mixed"
+  },
+  "theater-12": {
+    "level": 2,
+    "concept": "audience exclusion",
+    "quote": "alienating regulars",
+    "status": "mixed"
+  },
+  "theater-13": {
+    "level": 1,
+    "concept": "reduce attendance costs",
+    "quote": "free parking",
+    "status": "mixed"
+  },
+  "theater-14": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-15": {
+    "level": 1,
+    "concept": "competition for audience",
+    "quote": "a competing event draws the audience away",
+    "status": "mixed"
+  },
+  "theater-16": {
+    "level": 2,
+    "concept": "patron retention",
+    "quote": "loyalty program",
+    "status": "mixed"
+  },
+  "theater-17": {
+    "level": 2,
+    "concept": "attention fatigue",
+    "quote": "existing audience is already saturated",
+    "status": "linked"
+  },
+  "theater-18": {
+    "level": 2,
+    "concept": "attention fatigue",
+    "quote": "oversaturation leading to ad fatigue",
+    "status": "linked"
+  },
+  "theater-19": {
+    "level": 2,
+    "concept": "availability of audience",
+    "quote": "scheduling conflicts or competing local events",
+    "status": "mixed"
+  },
+  "theater-20": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "theater-21": {
+    "level": 2,
+    "concept": "audience exclusion",
+    "quote": "shifts in audience demographics",
+    "status": "mixed"
+  },
+  "theater-22": {
+    "level": 2,
+    "concept": "opportunity cost",
+    "quote": "neglecting other strategies like partnerships",
+    "status": "linked"
+  },
+  "theater-23": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-24": {
+    "level": 2,
+    "concept": "competitive saturation",
+    "quote": "competitors also ramp up similar efforts",
+    "status": "linked"
+  },
+  "theater-25": {
+    "level": 2,
+    "concept": "opportunity cost",
+    "quote": "misdirect resources away from other effective strategies",
+    "status": "linked"
+  },
+  "theater-26": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-27": {
+    "level": 2,
+    "concept": "program fit",
+    "quote": "doesn't have enough demand",
+    "status": "linked"
+  },
+  "theater-28": {
+    "level": 2,
+    "concept": "patron retention",
+    "quote": "loyalty program",
+    "status": "linked"
+  },
+  "theater-29": {
+    "level": 2,
+    "concept": "opportunity cost",
+    "quote": "misdirect resources away from other effective strategies",
+    "status": "linked"
+  },
+  "theater-30": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-31": {
+    "level": 1,
+    "concept": "competition for audience",
+    "quote": "competition from other local events",
+    "status": "linked"
+  },
+  "theater-32": {
+    "level": 2,
+    "concept": "competitive saturation",
+    "quote": "competitors start similar campaigns",
+    "status": "linked"
+  },
+  "theater-33": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-34": {
+    "level": 1,
+    "concept": "added benefits",
+    "quote": "bundles with concessions",
+    "status": "linked"
+  },
+  "theater-35": {
+    "level": 2,
+    "concept": "competitive saturation",
+    "quote": "competition from other ads could outperform theater's efforts",
+    "status": "linked"
+  },
+  "theater-36": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-37": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-38": {
+    "level": 2,
+    "concept": "patron retention",
+    "quote": "loyalty program",
+    "status": "linked"
+  },
+  "theater-39": {
+    "level": 1,
+    "concept": "competition for audience",
+    "quote": "competition from other local theaters",
+    "status": "mixed"
+  },
+  "theater-40": {
+    "level": 2,
+    "concept": "audience exclusion",
+    "quote": "alienating core audiences",
+    "status": "mixed"
+  },
+  "beach-01": {
+    "level": 1,
+    "concept": "social outreach",
+    "quote": "social media",
+    "status": "linked"
+  },
+  "beach-02": {
+    "level": 2,
+    "concept": "responsibility displacement",
+    "quote": "shift responsibility away from the council",
+    "status": "linked"
+  },
+  "beach-03": {
+    "level": 2,
+    "concept": "cleanup mobilization",
+    "quote": "community clean-up",
+    "status": "linked"
+  },
+  "beach-04": {
+    "level": 2,
+    "concept": "cleanup mobilization",
+    "quote": "community clean-up",
+    "status": "linked"
+  },
+  "beach-05": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-06": {
+    "level": 1,
+    "concept": "education",
+    "quote": "beach etiquette",
+    "status": "linked"
+  },
+  "beach-07": {
+    "level": 2,
+    "concept": "reactance",
+    "quote": "littering as a form of protest",
+    "status": "linked"
+  },
+  "beach-08": {
+    "level": 1,
+    "concept": "education",
+    "quote": "beach etiquette",
+    "status": "mixed"
+  },
+  "beach-09": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-10": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-11": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-12": {
+    "level": 2,
+    "concept": "attention fatigue",
+    "quote": "desensitized",
+    "status": "linked"
+  },
+  "beach-13": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "beach-14": {
+    "level": 2,
+    "concept": "community enforcement",
+    "quote": "volunteers from local groups to monitor the area",
+    "status": "linked"
+  },
+  "beach-15": {
+    "level": 2,
+    "concept": "cleanup mobilization",
+    "quote": "community clean-up",
+    "status": "linked"
+  },
+  "beach-16": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-17": {
+    "level": 2,
+    "concept": "attention fatigue",
+    "quote": "desensitized",
+    "status": "linked"
+  },
+  "beach-18": {
+    "level": 2,
+    "concept": "attention fatigue",
+    "quote": "desensitized",
+    "status": "linked"
+  },
+  "beach-19": {
+    "level": 2,
+    "concept": "cleanup mobilization",
+    "quote": "community clean-up",
+    "status": "linked"
+  },
+  "beach-20": {
+    "level": 2,
+    "concept": "cleanup mobilization",
+    "quote": "community clean-up",
+    "status": "mixed"
+  },
+  "beach-21": {
+    "level": 1,
+    "concept": "community placement",
+    "quote": "volunteers to help place and maintain",
+    "status": "mixed"
+  },
+  "beach-22": {
+    "level": 2,
+    "concept": "norms over visibility",
+    "quote": "peer pressure through signage",
+    "status": "linked"
+  },
+  "beach-23": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-24": {
+    "level": 2,
+    "concept": "incentivized pickup",
+    "quote": "social media incentives",
+    "status": "mixed"
+  },
+  "beach-25": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-26": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-27": {
+    "level": 1,
+    "concept": "vandalism",
+    "quote": "vandalism leading the messages erased",
+    "status": "mixed"
+  },
+  "beach-28": {
+    "level": 1,
+    "concept": "education",
+    "quote": "education campaigns",
+    "status": "mixed"
+  },
+  "beach-29": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "beach-30": {
+    "level": 1,
+    "concept": "external partnership",
+    "quote": "local artists to design the signs",
+    "status": "linked"
+  },
+  "beach-31": {
+    "level": 2,
+    "concept": "cleanup mobilization",
+    "quote": "regular clean-ups by volunteers",
+    "status": "linked"
+  },
+  "beach-32": {
+    "level": 2,
+    "concept": "carry-out supplies",
+    "quote": "Distribute reusable bags",
+    "status": "mixed"
+  },
+  "beach-33": {
+    "level": 2,
+    "concept": "norms over visibility",
+    "quote": "lack of enforcement or education",
+    "status": "linked"
+  },
+  "beach-34": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-35": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-36": {
+    "level": 2,
+    "concept": "cleanup mobilization",
+    "quote": "community clean-up",
+    "status": "linked"
+  },
+  "beach-37": {
+    "level": 1,
+    "concept": "social outreach",
+    "quote": "social media",
+    "status": "linked"
+  },
+  "beach-38": {
+    "level": 2,
+    "concept": "cleanup mobilization",
+    "quote": "community clean-up",
+    "status": "linked"
+  },
+  "beach-39": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-40": {
+    "level": 2,
+    "concept": "cleanup mobilization",
+    "quote": "partnering with local groups for clean-up events",
+    "status": "linked"
+  },
+  "warehouse-01": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-02": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-03": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-04": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-05": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "warehouse-06": {
+    "level": 2,
+    "concept": "attention fatigue",
+    "quote": "distracting colors",
+    "status": "mixed"
+  },
+  "warehouse-07": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-08": {
+    "level": 2,
+    "concept": "language access",
+    "quote": "multiple languages",
+    "status": "linked"
+  },
+  "warehouse-09": {
+    "level": 1,
+    "concept": "lighting conditions",
+    "quote": "lighting, similar packaging",
+    "status": "linked"
+  },
+  "warehouse-10": {
+    "level": 2,
+    "concept": "time pressure",
+    "quote": "workers are rushed or confused",
+    "status": "linked"
+  },
+  "warehouse-11": {
+    "level": 1,
+    "concept": "lighting conditions",
+    "quote": "poor lighting or similar packaging",
+    "status": "linked"
+  },
+  "warehouse-12": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "warehouse-13": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "warehouse-14": {
+    "level": 2,
+    "concept": "attention fatigue",
+    "quote": "too obvious leading to complacency",
+    "status": "mixed"
+  },
+  "warehouse-15": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-16": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-17": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-18": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-19": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-20": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "warehouse-21": {
+    "level": 2,
+    "concept": "language access",
+    "quote": "language not understood by all workers",
+    "status": "linked"
+  },
+  "warehouse-22": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-23": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-24": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-25": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-26": {
+    "level": 2,
+    "concept": "time pressure",
+    "quote": "time pressure or similar packaging",
+    "status": "linked"
+  },
+  "warehouse-27": {
+    "level": 2,
+    "concept": "attention fatigue",
+    "quote": "tired or distracted",
+    "status": "linked"
+  },
+  "warehouse-28": {
+    "level": 2,
+    "concept": "language access",
+    "quote": "multiple languages",
+    "status": "linked"
+  },
+  "warehouse-29": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-30": {
+    "level": 2,
+    "concept": "time pressure",
+    "quote": "lighting or workload",
+    "status": "mixed"
+  },
+  "warehouse-31": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "warehouse-32": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "mixed"
+  },
+  "warehouse-33": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-34": {
+    "level": 2,
+    "concept": "language access",
+    "quote": "multiple languages",
+    "status": "linked"
+  },
+  "warehouse-35": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "warehouse-36": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-37": {
+    "level": 1,
+    "concept": "bin coding",
+    "quote": "color-coded bins",
+    "status": "linked"
+  },
+  "warehouse-38": {
+    "level": 2,
+    "concept": "separate similar goods",
+    "quote": "physical dividers",
+    "status": "linked"
+  },
+  "warehouse-39": {
+    "level": 2,
+    "concept": "separate similar goods",
+    "quote": "physical dividers",
+    "status": "mixed"
+  },
+  "warehouse-40": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  }
+}

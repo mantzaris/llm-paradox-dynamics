@@ -1,0 +1,74 @@
+{
+  "buffet": {
+    "sha256": "dc9053727f675428cbac011af8c58308f299e7ce7e7e84c67cf89dff0c2c6701",
+    "names": {
+      "m": "overcorrecting detected mistakes"
+    },
+    "merge": "acdefg bh",
+    "codes": "c? d? e c? m? d? j? d?"
+  },
+  "gym": {
+    "sha256": "bfa7a057f4a67d5924cf6040de03b3128cace7794773f02384093ce281456432",
+    "names": {},
+    "merge": "",
+    "codes": "x"
+  },
+  "bus": {
+    "sha256": "d8eeff3a699e16ee591e4946e4dc1c69fa1a854942c22ebb49ecd14d08506a4d",
+    "names": {},
+    "merge": "ag bf cd",
+    "codes": "f?"
+  },
+  "solar": {
+    "sha256": "0da76071891f633c517993513cc5256e3e68d0be0d0b551e194f0532033563dc",
+    "names": {},
+    "merge": "",
+    "codes": "b b b? c?"
+  },
+  "quiet": {
+    "sha256": "35320cb56e1799b2da09b1e584085be576830bc5449cb7b8d0eb7b24c5dab338",
+    "names": {},
+    "merge": "ab ce fg",
+    "codes": "a a? a? a"
+  },
+  "checkout": {
+    "sha256": "25cba2447eac3b042b7843f07adf1bc7ee8620d340542d3f6b75bf04c7f965d3",
+    "names": {},
+    "merge": "",
+    "codes": "c m?"
+  },
+  "fast": {
+    "sha256": "79b8048a964695508eb8f04510b875b3dcbc825f82a0040bb21e50cef7dbec08",
+    "names": {
+      "e": "correcting detected order errors"
+    },
+    "merge": "bc",
+    "codes": "e e b e? a b"
+  },
+  "office": {
+    "sha256": "9c50d7177d70f43c335d3941c3106794aafca1f8a2765fbfda063b2b89b91236",
+    "names": {},
+    "merge": "",
+    "codes": "a? a a? b a"
+  },
+  "trees": {
+    "sha256": "c890d1d955f571c6e05f9670b36ea0cce76837b959f54e287b1b8449d6923ff6",
+    "names": {},
+    "merge": "de cf bg",
+    "codes": "b b? b? x"
+  },
+  "refill": {
+    "sha256": "3cbe4c25b1c1dc6b5aed48326b662b31547e7a42d7523c9424ca0acb4f89b049",
+    "names": {
+      "g": "remedies for detected mistakes"
+    },
+    "merge": "",
+    "codes": "a a g? a x"
+  },
+  "museum": {
+    "sha256": "7d8d8e25ce4381898eed70921858171a8e900a4f51ee7bdd089afe31d8d3e037",
+    "names": {},
+    "merge": "be ac",
+    "codes": "a?"
+  }
+}

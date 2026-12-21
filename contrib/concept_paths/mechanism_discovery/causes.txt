@@ -1,0 +1,16 @@
+buses|observed|A city added frequent buses to cut car traffic. Bus waits fell, yet the number of car trips rose.|people wait less for a bus
+hints|observed|A tutor gives instant hints to help students solve problems on their own. Practice is faster, yet students now seek help more often on new problems.|practice goes faster
+reviews|observed|A marketplace highlights verified reviews to help shoppers choose durable goods. Shoppers find trusted reviews faster, yet their purchases break sooner.|shoppers find trusted reviews faster
+reserve|observed|A city made park courts easy to reserve to reduce idle time. Booking takes seconds, yet courts sit empty more often.|booking takes less time
+gallery|observed|A gallery posts short video previews to attract in-person visitors. The previews reach more people, yet fewer people visit.|more people see the previews
+noise|observed|An office added private call booths to reduce noise in shared spaces. Calls inside are quieter, yet shared desks are noisier.|calls inside are quieter
+sorting|observed|A town added curbside sorting bins to keep waste out of landfills. Households sort more material, yet landfill tonnage rose.|households sort more material
+editor|observed|An editorial team introduced shared writing templates to speed publication. Drafting takes less time, yet issues appear later.|drafting takes less time
+market|prospective|A town is pooling deliveries to keep small shops open. The new system lowers the cost of each delivery.|each delivery costs less
+museum|prospective|A museum plans to give visitors personalized routes to spread crowds across rooms. The routes match individual interests more closely.|routes match individual interests more closely
+water|prospective|A town offers instant household water-use feedback to reduce summer demand. Residents can see usage spikes sooner.|residents see spikes sooner
+ideas|prospective|A design team uses anonymous voting to encourage unusual ideas. More team members now vote.|more team members vote
+repair|prospective|A manufacturer offers snap-in parts to extend the life of its appliances. Owners can now replace a component in seconds.|components are quicker to replace
+forest|prospective|A park lays a smoother trail to protect nearby vegetation. The trail is easier to walk on.|the trail is easier to walk on
+music|prospective|A venue introduces short samples of unfamiliar musicians to broaden listeners’ tastes. The samples make it easier to judge a song quickly.|listeners can judge a song more quickly
+notes|prospective|A research group automatically summarizes meetings to help colleagues coordinate. The summaries make decisions quicker to look up.|decisions are quicker to look up

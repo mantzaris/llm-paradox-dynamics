@@ -1,0 +1,98 @@
+{
+  "ferry": {
+    "sha256": "39b90df92f91c091cc98a223f9bac526df8b155955a3e31266a2e1a82454de15",
+    "codes": "V0 C1 U1 X0 X0 U1 V0 X0 U1 C0 X0 X0"
+  },
+  "returns": {
+    "sha256": "fe2d6a43eeec40079a31872f3c78ed11e36c3a066aff454d0e00857076afdf81",
+    "codes": "U1 U1 C0 X0 U0 X0 V0 U1 U0 U1 C1 U1 U0"
+  },
+  "wash": {
+    "sha256": "c36e2f594a96d2ba2f57ed677d6f16bb7298ea7b36d58f8ae3ef164409103769",
+    "codes": "C0 C0 V1 V1 V1 X0 C0 V0 C0 V0 V0 V0 C1"
+  },
+  "concert": {
+    "sha256": "fa5151d8841079b890a319e068a34b069134df98ba0a0ad739c5637cf0d3540b",
+    "codes": "U1 R0 U1 C0 U1 U1 U1 U1 U1 U1 R0"
+  },
+  "photos": {
+    "sha256": "6a212f4b28d9c1243c7a434b10988bc1a2998d77ad53a31b8f1de201d9647d5c",
+    "codes": "X0 U1 U0 U1 U1 U1 U1 U1 U1 U1 U0 U1 U1"
+  },
+  "trucks": {
+    "sha256": "c44122208c2338f67a8d6b16e1ba83254f9623120604102cbdccf9ddafa82831",
+    "codes": "V0 U1 U1 U0 U0 U1 U1 U1 V1 U1 V0 V0 V0"
+  },
+  "video": {
+    "sha256": "162a359802b6b0c11e5622d857cb5b2c1c6e2faa7140a273c37495559f33e506",
+    "codes": "U1 V0 V0 U1 U0 U0 U1 U1 U1 U1 U1 U0 U1"
+  },
+  "packing": {
+    "sha256": "d8812bde6cd6e90869c3b50da2cee9d2b3435c8800259a0695f1d95a2455be7d",
+    "codes": "R1 R1 U1 U1 U1 R0 U1 U1 R1 U0 U1 U1"
+  },
+  "proofs": {
+    "sha256": "8953fe0bb749faa2c95c22242f6e958048683bb1c7a5d437511f303cb88fe699",
+    "codes": "X0 R0 R1 U1 R1 R0 R1 R1 U0 R1 R0 R0 R0"
+  },
+  "grants": {
+    "sha256": "b9e58593cb4ff7cb9a7c91dfb72049483d29f550da95e69b246bd1d0a0bc6343",
+    "codes": "U1 V1 V1 V1 U1 R1 U0 U1 V0 V1 U1 U1 V1"
+  },
+  "repairs": {
+    "sha256": "ecb04f4a9bba8bfb6d7464c4cdc17ef7b7a68d38494c546a12702d83c461e7ad",
+    "codes": "U1 U1 V0 U1 C1 V0 U1 U1 V0 C1 R1 U1 V0"
+  },
+  "captions": {
+    "sha256": "c0c43da5ee959523bed78c9b648eb3af10b279fe5da2f71249e9db06b9d35893",
+    "codes": "R1 R1 U1 R1 U1 R1 U1 U0 R0 R1 R1 U1"
+  },
+  "locker": {
+    "sha256": "7056e8e0b448909d27d9f3139b6e1c06df5c2a26d1fc1a268d6484086aa0b3c6",
+    "codes": "U1 C1 U1 U1 U1 U1 C0 C0 U1 U1 R1"
+  },
+  "badge": {
+    "sha256": "f5ebdb6c423b2b1173f231a4a12b43e21a9917483293b4d4035a37985302eaff",
+    "codes": "R1 C0 U1 U1 X0 R1 C0 U1 U0 R0 R0 U0 C1"
+  },
+  "lunch": {
+    "sha256": "a2f93177f4d2e5eccddc90cd9d8c056982986148419e443b47c01d544aab38e3",
+    "codes": "V0 C1 U1 C0 C1 U0 V0 X0 V1 U1 V0 U1 V1"
+  },
+  "skates": {
+    "sha256": "d513fe52e1dac93f4199de58b2a1594b39d6db35cd27ebfcde7edd0534c46370",
+    "codes": "X0 U1 U1 U1 U0 C1 C1 U0 U1 X0 C1 U1 U1"
+  },
+  "fabric": {
+    "sha256": "ab17ea0c6992442c2e5187887767ae43c1c06dbd7415082e5a6c714f9958ff7a",
+    "codes": "U1 U1 R1 U0 U1 U0 U1 U1 U1 V0 U1"
+  },
+  "maps": {
+    "sha256": "63027e49423b73f8e9400ada8bf44a73729a9cf430ec3eb072858950319127e1",
+    "codes": "V0 U1 U1 U1 U1 V1 U1 U1 U0 U1 V1 U1 U1"
+  },
+  "pottery": {
+    "sha256": "1e452d2571a82190ed66dc2162906acc68e5126d169d1980028ade4e4b5017cd",
+    "codes": "V0 U0 V1 V0 U0 V1 V1 V1 V1 V1 V1 V1 V1"
+  },
+  "models": {
+    "sha256": "0a0850ac1c1d02c1619ae806b31d0d16f8590ae5bec562d784e24db5cb051807",
+    "codes": "V0 U1 R1 V0 U1 R1 U1 U0 U1 R1 V1 R1 X0"
+  },
+  "posters": {
+    "sha256": "d08df3818161166b02b653a3cac30026a76dbb238076edd0804e6b2a797e62b6",
+    "codes": "R1 U1 V1 U1 U1 U1 C1 U1 R1 U1"
+  },
+  "permits": {
+    "sha256": "caf2a14e7a6f29c74346fd2495b30fffeb05972b85b0a2785080c08f2ea89477",
+    "codes": "U1 R1 U1 X0 U1 R1 R0 U1 U0 X0 C1 U1 U1"
+  },
+  "costumes": {
+    "sha256": "d3bb1989baf2b5086e2868165548c18d072e55d6687150f594444894175c16db",
+    "codes": "U0 U1 C0 U0 R1 C1 U1 U1 C1 C1 U1 C0 V0"
+  },
+  "catalog": {
+    "sha256": "15cf99a64a0aa8b7176db6b7fd8bc949ef82a45adaa3571bb0844420d5691d77",
+    "codes": "V1 X0 C1 C0 X0 V0 V0 V0 R1 U1 X0 U1 R1"
+  }
+}

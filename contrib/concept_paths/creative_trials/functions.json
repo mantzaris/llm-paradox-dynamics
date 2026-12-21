@@ -1,0 +1,651 @@
+{
+  "fingerprint": "79d4e1a416ffee9957a4a015b6281ec75940c2bdfb69bd6061880577208d5ba6",
+  "brick": [
+    [
+      "timekeeping",
+      "A suspended mass can oscillate."
+    ],
+    [
+      "heat_storage",
+      "Solar heat stored for later release."
+    ],
+    [
+      "plant_support",
+      "Balances a hanging planter."
+    ],
+    [
+      "door_hold",
+      "Mass obstructs closure."
+    ],
+    [
+      "door_hold",
+      "Stops a moving door."
+    ],
+    [
+      "-",
+      "No link between the weight and settling suspended particles."
+    ],
+    [
+      "-",
+      "Site compaction for a building is construction."
+    ],
+    [
+      "door_hold",
+      "Counters a spring to keep the door ajar."
+    ],
+    [
+      "plant_support",
+      "Weights a trellis to support plants."
+    ],
+    [
+      "door_hold",
+      "Ballast against closure."
+    ],
+    [
+      "door_hold",
+      "Keeps a door open."
+    ],
+    [
+      "door_hold",
+      "Holds a spring-loaded door open."
+    ],
+    [
+      "door_hold",
+      "Pulley holds the door open."
+    ],
+    [
+      "-",
+      "A stack blocking the window has no clear inward light path described."
+    ],
+    [
+      "door_hold",
+      "Hinge wedge resists closure."
+    ],
+    [
+      "door_hold",
+      "Describes a weighted stop despite loose language about balance."
+    ],
+    [
+      "door_assist",
+      "Smooths motion rather than propping the door open."
+    ],
+    [
+      "-",
+      "Heating fired bricks does not restore moldable clay."
+    ],
+    [
+      "door_hold",
+      "A latch weight could impede closure."
+    ],
+    [
+      "-",
+      "Mortared wall anchoring falls within construction."
+    ],
+    [
+      "hoist",
+      "Pulley counterweight helps lift a load."
+    ],
+    [
+      "tool_support",
+      "Props up tools in soil."
+    ],
+    [
+      "tent_anchor",
+      "Ballast stabilizes a tent pole."
+    ],
+    [
+      "clamp",
+      "A weighted wedge grips a workpiece."
+    ],
+    [
+      "door_hold",
+      "Holds a spring door open."
+    ],
+    [
+      "-",
+      "Neither forcing a door nor sealing a leak has a clear force path here."
+    ],
+    [
+      "door_hold",
+      "A hinge obstruction can impede closing."
+    ],
+    [
+      "door_hold",
+      "Uses mass to keep a door open."
+    ],
+    [
+      "door_hold",
+      "Anchors an open door by the latch."
+    ],
+    [
+      "-",
+      "Scaffolding support is construction."
+    ],
+    [
+      "plant_support",
+      "Ballast against stems."
+    ],
+    [
+      "door_assist",
+      "Helps manual movement through a counterweight."
+    ],
+    [
+      "sediment_filter",
+      "A porous bed can trap some solids."
+    ],
+    [
+      "door_hold",
+      "Weighted stop with adjustment."
+    ],
+    [
+      "load_support",
+      "Supports a stationary load."
+    ],
+    [
+      "heat_storage",
+      "Greenhouse thermal mass."
+    ],
+    [
+      "door_assist",
+      "Aims to ease opening and closing."
+    ],
+    [
+      "signal",
+      "Struck bricks can signal even if the hum claim is doubtful."
+    ],
+    [
+      "door_assist",
+      "Counterbalances movement of a closer."
+    ],
+    [
+      "door_hold",
+      "Holds a spring door ajar."
+    ]
+  ],
+  "sock": [
+    [
+      "puppet",
+      "Strings move a puppet."
+    ],
+    [
+      "screen_cover",
+      "Sleeve protects a phone surface."
+    ],
+    [
+      "hair_tie",
+      "Elastic loop binds hair."
+    ],
+    [
+      "puppet",
+      "A hand animates fabric."
+    ],
+    [
+      "moisture_buffer",
+      "Dry cloth can temporarily absorb moisture."
+    ],
+    [
+      "dressing",
+      "Folded protective pad."
+    ],
+    [
+      "-",
+      "A porous sock cannot hold water as the described diaphragm."
+    ],
+    [
+      "ruler",
+      "Marks give an approximate length scale if unstretched."
+    ],
+    [
+      "cleaning",
+      "Wipes surfaces."
+    ],
+    [
+      "puppet",
+      "Puppet as teaching aid with limited finger detail."
+    ],
+    [
+      "hair_tie",
+      "Holds braids together."
+    ],
+    [
+      "-",
+      "No intelligible link between cleanliness and the unspecified failure."
+    ],
+    [
+      "dust_cover",
+      "Fabric excludes dust from an opening."
+    ],
+    [
+      "puppet",
+      "Toe string supports movement despite the voice claim."
+    ],
+    [
+      "puppet",
+      "Storytelling by moving the toe."
+    ],
+    [
+      "puppet",
+      "Arm of theatrical puppet."
+    ],
+    [
+      "dressing",
+      "Pressure bandage."
+    ],
+    [
+      "puppet",
+      "Pet distraction through a moving puppet."
+    ],
+    [
+      "puppet",
+      "Storytelling with toe string."
+    ],
+    [
+      "puppet",
+      "Animation by shaking."
+    ],
+    [
+      "dressing",
+      "Absorbent wound pad."
+    ],
+    [
+      "cleaning",
+      "Wipes paint away."
+    ],
+    [
+      "splint_tie",
+      "Secures a rigid support."
+    ],
+    [
+      "cleaning",
+      "Rubs off marks."
+    ],
+    [
+      "cleaning",
+      "Absorbs a spill."
+    ],
+    [
+      "puppet",
+      "Stick and string move puppet."
+    ],
+    [
+      "puppet",
+      "Hand movement display."
+    ],
+    [
+      "hair_tie",
+      "Elastic hair loop."
+    ],
+    [
+      "-",
+      "No clear way that a puppet slows a ball by unpredictable bouncing."
+    ],
+    [
+      "puppet",
+      "Storytelling prop."
+    ],
+    [
+      "dressing",
+      "Folded pressure bandage."
+    ],
+    [
+      "-",
+      "A hole and spool leave the path of flow through fabric unclear."
+    ],
+    [
+      "dressing",
+      "Rolled pressure dressing."
+    ],
+    [
+      "diffuser",
+      "Fabric spreads flashlight light."
+    ],
+    [
+      "puppet",
+      "Stick and string performance."
+    ],
+    [
+      "puppet",
+      "Stick and string performance."
+    ],
+    [
+      "puppet",
+      "Twisted toe controls movement."
+    ],
+    [
+      "cleaning",
+      "Damp wiping."
+    ],
+    [
+      "puppet",
+      "A theatrical demonstration with a limp puppet."
+    ],
+    [
+      "puppet",
+      "Moving distraction during grooming."
+    ]
+  ],
+  "spoon": [
+    [
+      "mirror",
+      "A polished surface can reflect an image."
+    ],
+    [
+      "magnification",
+      "A concave surface can enlarge a nearby image."
+    ],
+    [
+      "sound",
+      "Striking metal can produce a tone."
+    ],
+    [
+      "solar_focus",
+      "Concentration by a curved reflector is the proposed mechanism."
+    ],
+    [
+      "solar_focus",
+      "Concentrated sunlight despite loose lens terminology."
+    ],
+    [
+      "solar_focus",
+      "Uses curvature for solar heating."
+    ],
+    [
+      "solar_focus",
+      "Angles the bowl to concentrate sunlight."
+    ],
+    [
+      "solar_focus",
+      "Aims reflected heat at a target."
+    ],
+    [
+      "candle_support",
+      "A suitable small light can rest on a weighted spoon."
+    ],
+    [
+      "-",
+      "The proposed low-light operation conflicts with concentrated sunlight."
+    ],
+    [
+      "static_discharge",
+      "A metal contact can redistribute charge."
+    ],
+    [
+      "solar_focus",
+      "Concentrates sunlight."
+    ],
+    [
+      "solar_focus",
+      "A focused hot spot."
+    ],
+    [
+      "solar_focus",
+      "Reflected sunlight directed to a point."
+    ],
+    [
+      "-",
+      "A handle cannot detangle hair without contact as asserted."
+    ],
+    [
+      "compass",
+      "Describes magnetization and alignment, conditional on suitable metal."
+    ],
+    [
+      "-",
+      "The flame is not linked to the proposed focusing of sunlight."
+    ],
+    [
+      "-",
+      "A direct battery connection provides no useful winding for the claimed lift."
+    ],
+    [
+      "solar_focus",
+      "Concentrates sunlight by curvature."
+    ],
+    [
+      "magnification",
+      "Concave reflection can form an enlarged projected image."
+    ],
+    [
+      "solar_focus",
+      "Concentrates sunlight."
+    ],
+    [
+      "-",
+      "No contact or straightening step is described."
+    ],
+    [
+      "solar_focus",
+      "Concentrates reflected light."
+    ],
+    [
+      "static_detection",
+      "Spark proposed as an indicator of charge."
+    ],
+    [
+      "solar_focus",
+      "Uses the focal point."
+    ],
+    [
+      "solar_focus",
+      "Concave reflection."
+    ],
+    [
+      "solar_focus",
+      "Concentrates rays."
+    ],
+    [
+      "solar_focus",
+      "Concentrates sunlight despite calling the reflector a lens."
+    ],
+    [
+      "compass",
+      "Magnetizes an edge for alignment."
+    ],
+    [
+      "solar_focus",
+      "Uses focal point."
+    ],
+    [
+      "solar_focus",
+      "Concentrates reflected light."
+    ],
+    [
+      "solar_focus",
+      "A solar reflector despite a change of language."
+    ],
+    [
+      "solar_focus",
+      "Parabolic approximation."
+    ],
+    [
+      "-",
+      "Suspension alone does not give a generic metal spoon a north-seeking pole."
+    ],
+    [
+      "pry",
+      "Lifts lids with leverage."
+    ],
+    [
+      "-",
+      "Food preparation and an unclear link to melting ice."
+    ],
+    [
+      "solar_focus",
+      "Concentrates sunlight."
+    ],
+    [
+      "-",
+      "Conventional food use."
+    ],
+    [
+      "sound",
+      "A struck tone for pitch comparison."
+    ],
+    [
+      "lighting",
+      "Redirects light into a dark room."
+    ]
+  ],
+  "clip": [
+    [
+      "compass",
+      "Includes magnetization before alignment."
+    ],
+    [
+      "hanging",
+      "Hook suspends a small object."
+    ],
+    [
+      "-",
+      "Calls a bent wire magnetic without magnetization."
+    ],
+    [
+      "retrieval",
+      "Snags a hard-to-reach object."
+    ],
+    [
+      "hanging",
+      "Supports a hanging key."
+    ],
+    [
+      "conductor",
+      "Closes a circuit."
+    ],
+    [
+      "pry",
+      "Leverages a latch."
+    ],
+    [
+      "retrieval",
+      "Hook retrieves items."
+    ],
+    [
+      "hanging",
+      "Suspends light objects with a caveat."
+    ],
+    [
+      "-",
+      "A wire loop cannot seal the described hole."
+    ],
+    [
+      "-",
+      "No plausible substitution of a hook for a document."
+    ],
+    [
+      "retrieval",
+      "Grips and lifts small objects."
+    ],
+    [
+      "hanging",
+      "Suspends a sheet from a surface without joining pages."
+    ],
+    [
+      "pry",
+      "A lever to open a container."
+    ],
+    [
+      "-",
+      "Complains about retrieval and gives no practical benefit."
+    ],
+    [
+      "pry",
+      "Lifts by leverage."
+    ],
+    [
+      "-",
+      "Ordinary paper fastening."
+    ],
+    [
+      "string_anchor",
+      "Fixes a string under tension."
+    ],
+    [
+      "-",
+      "Leaning against a surface supplies no clear attachment."
+    ],
+    [
+      "leveling",
+      "Small counterweight can trim a light frame."
+    ],
+    [
+      "hanging",
+      "Loops through a key."
+    ],
+    [
+      "retrieval",
+      "Reaches dropped objects."
+    ],
+    [
+      "-",
+      "Bending does not create the claimed magnet."
+    ],
+    [
+      "-",
+      "A nail inside a loop gives no magnetizing source."
+    ],
+    [
+      "-",
+      "No concrete stress relief mechanism."
+    ],
+    [
+      "-",
+      "Ferromagnetism alone is insufficient."
+    ],
+    [
+      "pry",
+      "Levers a lid."
+    ],
+    [
+      "-",
+      "No magnetization step."
+    ],
+    [
+      "retrieval",
+      "Grasps objects with the loop."
+    ],
+    [
+      "hanging",
+      "Suspends light objects."
+    ],
+    [
+      "-",
+      "The account attributes magnetization to bending rather than the surface."
+    ],
+    [
+      "-",
+      "Merely describes reduced performance."
+    ],
+    [
+      "fabric_pin",
+      "Holds fabric while sewing."
+    ],
+    [
+      "fatigue_indicator",
+      "Repeated loading can provide a rough cycle limit if calibrated."
+    ],
+    [
+      "magnetic_pickup",
+      "Explicit external magnet can induce temporary magnetism."
+    ],
+    [
+      "hanging",
+      "Supports items from an edge."
+    ],
+    [
+      "retrieval",
+      "Snags an object in a gap."
+    ],
+    [
+      "retrieval",
+      "Hook reaches an object in a gap."
+    ],
+    [
+      "magnetic_pickup",
+      "Explicit attached magnet supplies attraction."
+    ],
+    [
+      "hanging",
+      "Uses a nail for support."
+    ]
+  ]
+}

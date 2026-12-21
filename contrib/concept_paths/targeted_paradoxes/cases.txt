@@ -1,0 +1,24 @@
+ferry|prior|Queues|A river ferry introduced tap-to-board passes. The aim was to keep the boarding line short. Now the boarding line is longer.
+returns|prior|Queues|A shop set up a label-free return desk. The aim was to keep waits for returns short. Now people wait longer to return items.
+wash|prior|Queues|A car wash added a short express cycle. The aim was to keep the car line short. Now the line of cars is longer.
+concert|prior|Queues|A concert hall replaced paper tickets with scannable wristbands. The aim was to limit time spent waiting at the gate. Now the wait outside the gate is longer.
+photos|prior|Resources|A photo service introduced compact image encoding. The aim was to reduce the archive's storage footprint. Now total stored bytes rose.
+trucks|prior|Resources|A delivery firm adopted fuel-saving route software. The aim was to reduce total fleet fuel use. Now weekly fuel consumption is higher.
+video|prior|Resources|A streaming service switched to an efficient video codec. The aim was to reduce total network traffic. Now monthly traffic in bytes is higher.
+packing|prior|Resources|A shipping warehouse introduced thinner protective wrapping. The aim was to reduce the amount of wrapping used. Now the weekly weight of wrapping used is higher.
+proofs|prior|Workload|A publisher introduced automatic first-pass proofreading. The aim was to reduce total weekly editing labor. Now editors spend more hours per week.
+grants|prior|Workload|A foundation shortened its grant application form. The aim was to reduce overall reviewer workload. Now weekly reviewing hours rose.
+repairs|prior|Workload|A bike workshop added an automatic diagnostic tool. The aim was to reduce total mechanic hours. Now weekly mechanic hours rose.
+captions|prior|Workload|A media team introduced automatic subtitle drafts. The aim was to reduce the weekly labor spent on captions. Now the team spends more hours on captions.
+locker|new|Queues|A library moved reserved books to self-service lockers. The aim was to shorten pickup waits. Now readers wait longer.
+badge|new|Queues|A trade show introduced self-printing name badges. The aim was to shorten the entrance line. Now the line is longer.
+lunch|new|Queues|A school introduced a lunch preordering app. The aim was to speed up pickup. Now the lunchtime wait is longer.
+skates|new|Queues|An ice rink moved skate rentals to a kiosk. The aim was to keep the rental line short. Now the line is longer.
+fabric|new|Resources|A sewing studio introduced automatic pattern layout. The aim was to reduce total fabric use. Now the studio uses more fabric each month.
+maps|new|Resources|A mapping service introduced a compact format for downloadable maps. The aim was to reduce total transfer volume. Now more bytes are transferred each week.
+pottery|new|Resources|A ceramics studio introduced a kiln scheduling tool. The aim was to reduce electricity use. Now the studio uses more electricity per month.
+models|new|Resources|A makerspace introduced software to optimize 3D prints. The aim was to save material. Now total filament consumption has risen.
+posters|new|Workload|A print shop launched a web tool for designing posters. The aim was to reduce staff hours spent on posters. Now weekly staff hours for posters are higher.
+permits|new|Workload|A town moved permit applications online. The aim was to reduce total processing labor. Now clerks spend more hours on permits each week.
+costumes|new|Workload|A theater added a digital fitting tool. The aim was to reduce overall labor spent on costumes. Now weekly costume staff hours have risen.
+catalog|new|Workload|An auction house introduced a tool for drafting listings. The aim was to reduce total cataloging time. Now staff spend more hours cataloging each week.

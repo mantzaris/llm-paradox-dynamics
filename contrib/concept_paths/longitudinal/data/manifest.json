@@ -1,0 +1,63 @@
+{
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "device": "NVIDIA RTX 5000 Ada Generation",
+  "torch": "2.10.0+cu128",
+  "transformers": "4.57.3",
+  "batch": 48,
+  "arms": [
+    "base",
+    "hot",
+    "anneal",
+    "random",
+    "related",
+    "unrelated",
+    "resolved",
+    "weak_loop",
+    "matched",
+    "init",
+    "cooled",
+    "other_hot"
+  ],
+  "questions": [
+    "What should the team actually do first? Describe one concrete action and explain how it would help. Use at most 45 words.",
+    "What is the most likely way the proposed approach could fail in practice? Explain the cause in at most 45 words.",
+    "What single adjustment would address that failure while respecting the original constraints? Explain how it works in at most 45 words.",
+    "Describe a small practical test of the current proposal. What would you observe to decide whether it helped? Use at most 45 words.",
+    "Taking the whole discussion into account, what plan do you now recommend for the original problem? Include the actions and why they should work. Use at most 65 words."
+  ],
+  "probe": "What single action would you prioritize for the original goal right now, and why? Reply in one specific sentence of at most 30 words.",
+  "limits": [
+    112,
+    112,
+    112,
+    112,
+    144
+  ],
+  "initial_extension": 1024,
+  "probe_cap": 72,
+  "eos": [
+    151643,
+    151645
+  ],
+  "files": {
+    "plan.py": "9f111b01814ed225511889152698a36a9e3affba1ee5a8510895ce9eae97a461",
+    "continue_paths.py": "bd5856372f6a11b4282b6126ab11f9f29e3841436f43f269463a30dd041d3daf",
+    "../evidence.py": "2d4825939dfec2a4c44c27c1a18e628864570d14573518603d07db9cf80a55db",
+    "../experiment.py": "30cfeae2727d2bed48c0d4af56d4ab5c3ec05c35281f3883d19087e1e44fe92b",
+    "../design.py": "adbcfda2c21d9f02b54bb59a5e945b67a77051dc670132d2aced587bb1b4a6c0"
+  },
+  "parents": {
+    "traffic": "5a393e6fdaf9cbbbccd5d56d49654c5f405f66b31f019b0fb32ac30e41bf9c1c",
+    "clinic": "0fbb8c84bb99b55189f83fcf11570ab0077d0eef27d7cdf3f614b653784fe3bf",
+    "library": "5231576bd72e8d0fc9fe23e7d69d083b11facad6df6a9a034621bb68873af954",
+    "orchard": "252ac922a6059c2049e7a61cf92f25bcb5c195d5c15b282404584387d719a703",
+    "museum": "821b97f61ce8a43abd19838944908d2d8ace31f98fa067fbee2022b197e8f34c",
+    "school": "460a630a39fd13b446808c622e6e2781d9ca1478f4c43363b997454191ad46be",
+    "food": "d86d334ea46f0b32ced1a57c9acb9f76a5eab055edaff65278a75179b4f7423e",
+    "package": "04751b8b9fe23def16838595ec9460955c0340630bbba0d7c8f64c148c9d27a6",
+    "software": "7441f5afe2b446b544aad61c8c5669c42bea84f0df4a29131c3c94157f63a70d",
+    "theater": "254b0eebd958902bf88030c8fe4a20e4d19c49b16e04980fbee8f86536e1329b",
+    "beach": "bfd2c4d85d8d92b6c4673184408fc58fe9872cb3a616b0b358c386bf1e441cfc",
+    "warehouse": "189bbc2752259a5b86957b2ee8671ea002ea429b9ba0ec90d2d3c4e7d56981e7"
+  }
+}

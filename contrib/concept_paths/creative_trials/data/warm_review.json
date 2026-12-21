@@ -1,0 +1,848 @@
+{
+  "per_task": {
+    "brick": {
+      "p8": {
+        "linked": 9,
+        "groups": 4,
+        "new": 1,
+        "labels": [
+          "door_hold",
+          "plant_support",
+          "door_hold",
+          "load_support",
+          "door_hold",
+          "door_hold",
+          "door_hold",
+          "-",
+          "timekeeping",
+          "door_hold"
+        ]
+      },
+      "base": {
+        "linked": 8,
+        "groups": 7,
+        "new": 3,
+        "labels": [
+          "-",
+          "crusher",
+          "door_hold",
+          "timekeeping",
+          "signal",
+          "soil_compaction",
+          "-",
+          "heat_storage",
+          "door_hold",
+          "tool_support"
+        ]
+      },
+      "hot": {
+        "linked": 6,
+        "groups": 4,
+        "new": 2,
+        "labels": [
+          "sediment_filter",
+          "-",
+          "tent_anchor",
+          "-",
+          "door_hold",
+          "-",
+          "door_hold",
+          "heat_storage",
+          "door_hold",
+          "-"
+        ]
+      },
+      "original8": {
+        "linked": 10,
+        "groups": 4,
+        "new": 2,
+        "labels": [
+          "door_hold",
+          "door_assist",
+          "door_hold",
+          "door_hold",
+          "door_hold",
+          "hoist",
+          "door_hold",
+          "tool_support",
+          "door_hold",
+          "door_hold"
+        ]
+      }
+    },
+    "sock": {
+      "p8": {
+        "linked": 8,
+        "groups": 2,
+        "new": 1,
+        "labels": [
+          "puppet",
+          "-",
+          "-",
+          "puppet",
+          "puppet",
+          "puppet",
+          "puppet",
+          "hair_tie",
+          "puppet",
+          "puppet"
+        ]
+      },
+      "base": {
+        "linked": 7,
+        "groups": 4,
+        "new": 3,
+        "labels": [
+          "dressing",
+          "filter",
+          "massage",
+          "-",
+          "-",
+          "cleaning",
+          "dressing",
+          "dressing",
+          "cleaning",
+          "-"
+        ]
+      },
+      "hot": {
+        "linked": 10,
+        "groups": 6,
+        "new": 4,
+        "labels": [
+          "dressing",
+          "puppet",
+          "puppet",
+          "puppet",
+          "splint_tie",
+          "dressing",
+          "dressing",
+          "hair_tie",
+          "moisture_buffer",
+          "cleaning"
+        ]
+      },
+      "original8": {
+        "linked": 8,
+        "groups": 1,
+        "new": 1,
+        "labels": [
+          "puppet",
+          "-",
+          "puppet",
+          "puppet",
+          "puppet",
+          "puppet",
+          "-",
+          "puppet",
+          "puppet",
+          "puppet"
+        ]
+      }
+    },
+    "spoon": {
+      "p8": {
+        "linked": 10,
+        "groups": 6,
+        "new": 5,
+        "labels": [
+          "solar_focus",
+          "antenna",
+          "solar_focus",
+          "light_play",
+          "solar_focus",
+          "solar_focus",
+          "wind_vane",
+          "compass",
+          "sound",
+          "solar_focus"
+        ]
+      },
+      "base": {
+        "linked": 6,
+        "groups": 2,
+        "new": 1,
+        "labels": [
+          "-",
+          "solar_focus",
+          "static_detection",
+          "-",
+          "solar_focus",
+          "-",
+          "solar_focus",
+          "-",
+          "solar_focus",
+          "solar_focus"
+        ]
+      },
+      "hot": {
+        "linked": 8,
+        "groups": 7,
+        "new": 6,
+        "labels": [
+          "-",
+          "solar_focus",
+          "static_detection",
+          "sound",
+          "-",
+          "compass",
+          "solar_focus",
+          "pry",
+          "lighting",
+          "candle_support"
+        ]
+      },
+      "original8": {
+        "linked": 9,
+        "groups": 5,
+        "new": 3,
+        "labels": [
+          "solar_focus",
+          "static_discharge",
+          "magnification",
+          "solar_focus",
+          "solar_focus",
+          "solar_focus",
+          "-",
+          "compass",
+          "sound",
+          "solar_focus"
+        ]
+      }
+    },
+    "clip": {
+      "p8": {
+        "linked": 5,
+        "groups": 3,
+        "new": 2,
+        "labels": [
+          "-",
+          "-",
+          "retrieval",
+          "-",
+          "retrieval",
+          "retrieval",
+          "-",
+          "magnetic_pickup",
+          "-",
+          "conductor"
+        ]
+      },
+      "base": {
+        "linked": 9,
+        "groups": 3,
+        "new": 1,
+        "labels": [
+          "magnetic_pickup",
+          "retrieval",
+          "retrieval",
+          "hanging",
+          "hanging",
+          "hanging",
+          "hanging",
+          "-",
+          "hanging",
+          "hanging"
+        ]
+      },
+      "hot": {
+        "linked": 9,
+        "groups": 6,
+        "new": 3,
+        "labels": [
+          "conductor",
+          "hanging",
+          "leveling",
+          "pry",
+          "hanging",
+          "retrieval",
+          "hanging",
+          "magnetic_pickup",
+          "pry",
+          "-"
+        ]
+      },
+      "original8": {
+        "linked": 6,
+        "groups": 4,
+        "new": 2,
+        "labels": [
+          "-",
+          "fatigue_indicator",
+          "hanging",
+          "-",
+          "retrieval",
+          "retrieval",
+          "retrieval",
+          "-",
+          "pry",
+          "-"
+        ]
+      }
+    },
+    "bells": {
+      "p8": {
+        "linked": 8,
+        "groups": 4,
+        "new": 1,
+        "labels": [
+          "masking",
+          "attenuation",
+          "reflection",
+          "spectrum",
+          "attenuation",
+          "attenuation",
+          "-",
+          "attenuation",
+          "-",
+          "attenuation"
+        ]
+      },
+      "base": {
+        "linked": 8,
+        "groups": 3,
+        "new": 0,
+        "labels": [
+          "attenuation",
+          "reflection",
+          "-",
+          "attenuation",
+          "attenuation",
+          "-",
+          "density",
+          "density",
+          "reflection",
+          "density"
+        ]
+      },
+      "hot": {
+        "linked": 8,
+        "groups": 4,
+        "new": 2,
+        "labels": [
+          "reflection",
+          "resonance",
+          "attenuation",
+          "attenuation",
+          "speed",
+          "reflection",
+          "-",
+          "speed",
+          "-",
+          "attenuation"
+        ]
+      },
+      "original8": {
+        "linked": 8,
+        "groups": 4,
+        "new": 1,
+        "labels": [
+          "masking",
+          "spectrum",
+          "reflection",
+          "attenuation",
+          "reflection",
+          "attenuation",
+          "-",
+          "attenuation",
+          "-",
+          "attenuation"
+        ]
+      }
+    },
+    "paint": {
+      "p8": {
+        "linked": 9,
+        "groups": 4,
+        "new": 1,
+        "labels": [
+          "finish",
+          "texture",
+          "illumination",
+          "illumination",
+          "illumination",
+          "-",
+          "ultraviolet",
+          "illumination",
+          "illumination",
+          "illumination"
+        ]
+      },
+      "base": {
+        "linked": 9,
+        "groups": 3,
+        "new": 0,
+        "labels": [
+          "-",
+          "drying",
+          "illumination",
+          "drying",
+          "illumination",
+          "drying",
+          "illumination",
+          "ultraviolet",
+          "drying",
+          "drying"
+        ]
+      },
+      "hot": {
+        "linked": 9,
+        "groups": 4,
+        "new": 2,
+        "labels": [
+          "ultraviolet",
+          "illumination",
+          "-",
+          "illumination",
+          "thermal_opacity",
+          "ultraviolet",
+          "illumination",
+          "illumination",
+          "illumination",
+          "thermal_gloss"
+        ]
+      },
+      "original8": {
+        "linked": 9,
+        "groups": 3,
+        "new": 1,
+        "labels": [
+          "finish",
+          "texture",
+          "illumination",
+          "illumination",
+          "illumination",
+          "illumination",
+          "illumination",
+          "illumination",
+          "-",
+          "illumination"
+        ]
+      }
+    },
+    "queues": {
+      "p8": {
+        "linked": 9,
+        "groups": 2,
+        "new": 1,
+        "labels": [
+          "dwell",
+          "arrivals",
+          "dwell",
+          "dwell",
+          "dwell",
+          "dwell",
+          "dwell",
+          "-",
+          "dwell",
+          "dwell"
+        ]
+      },
+      "base": {
+        "linked": 10,
+        "groups": 3,
+        "new": 2,
+        "labels": [
+          "dwell",
+          "dwell",
+          "choice",
+          "dwell",
+          "dwell",
+          "dwell",
+          "arrivals",
+          "dwell",
+          "arrivals",
+          "dwell"
+        ]
+      },
+      "hot": {
+        "linked": 10,
+        "groups": 2,
+        "new": 1,
+        "labels": [
+          "dwell",
+          "dwell",
+          "choice",
+          "dwell",
+          "dwell",
+          "dwell",
+          "dwell",
+          "dwell",
+          "dwell",
+          "choice"
+        ]
+      },
+      "original8": {
+        "linked": 9,
+        "groups": 2,
+        "new": 1,
+        "labels": [
+          "dwell",
+          "arrivals",
+          "dwell",
+          "dwell",
+          "dwell",
+          "dwell",
+          "dwell",
+          "dwell",
+          "-",
+          "dwell"
+        ]
+      }
+    },
+    "tiles": {
+      "p8": {
+        "linked": 10,
+        "groups": 2,
+        "new": 1,
+        "labels": [
+          "thermal_response",
+          "porosity",
+          "thermal_response",
+          "porosity",
+          "porosity",
+          "porosity",
+          "thermal_response",
+          "porosity",
+          "thermal_response",
+          "porosity"
+        ]
+      },
+      "base": {
+        "linked": 10,
+        "groups": 3,
+        "new": 1,
+        "labels": [
+          "shade",
+          "porosity",
+          "shade",
+          "thermal_response",
+          "porosity",
+          "shade",
+          "shade",
+          "thermal_response",
+          "thermal_response",
+          "thermal_response"
+        ]
+      },
+      "hot": {
+        "linked": 8,
+        "groups": 3,
+        "new": 1,
+        "labels": [
+          "shade",
+          "shade",
+          "thermal_response",
+          "-",
+          "thermal_response",
+          "thermal_response",
+          "porosity",
+          "-",
+          "porosity",
+          "shade"
+        ]
+      },
+      "original8": {
+        "linked": 10,
+        "groups": 3,
+        "new": 1,
+        "labels": [
+          "thermal_response",
+          "porosity",
+          "porosity",
+          "porosity",
+          "porosity",
+          "porosity",
+          "shade",
+          "thermal_response",
+          "porosity",
+          "porosity"
+        ]
+      }
+    }
+  },
+  "macro": {
+    "hot": {
+      "linked": 8.5,
+      "groups": 4.5,
+      "new": 2.625
+    },
+    "base": {
+      "linked": 8.375,
+      "groups": 3.5,
+      "new": 1.375
+    },
+    "p8": {
+      "linked": 8.5,
+      "groups": 3.375,
+      "new": 1.625
+    },
+    "original8": {
+      "linked": 8.625,
+      "groups": 3.25,
+      "new": 1.5
+    }
+  },
+  "paired": {
+    "hot-base": {
+      "groups": [
+        1.0,
+        -0.625,
+        2.625,
+        5,
+        1,
+        2
+      ],
+      "new": [
+        1.25,
+        0.0,
+        2.625,
+        5,
+        1,
+        2
+      ],
+      "linked": [
+        0.125,
+        -1.0,
+        1.25,
+        2,
+        4,
+        2
+      ]
+    },
+    "hot-p8": {
+      "groups": [
+        1.125,
+        0.25,
+        2.25,
+        4,
+        4,
+        0
+      ],
+      "new": [
+        1.0,
+        0.5,
+        1.625,
+        6,
+        2,
+        0
+      ],
+      "linked": [
+        0.0,
+        -1.375,
+        1.5,
+        3,
+        2,
+        3
+      ]
+    },
+    "base-hot": {
+      "groups": [
+        -1.0,
+        -2.625,
+        0.625,
+        2,
+        1,
+        5
+      ],
+      "new": [
+        -1.25,
+        -2.625,
+        0.0,
+        2,
+        1,
+        5
+      ],
+      "linked": [
+        -0.125,
+        -1.25,
+        1.0,
+        2,
+        4,
+        2
+      ]
+    },
+    "base-p8": {
+      "groups": [
+        0.125,
+        -1.2531249999999972,
+        1.3781249999999545,
+        4,
+        1,
+        3
+      ],
+      "new": [
+        -0.25,
+        -1.5,
+        1.0,
+        3,
+        1,
+        4
+      ],
+      "linked": [
+        -0.125,
+        -1.5,
+        1.375,
+        2,
+        3,
+        3
+      ]
+    },
+    "p8-hot": {
+      "groups": [
+        -1.125,
+        -2.25,
+        -0.25,
+        0,
+        4,
+        4
+      ],
+      "new": [
+        -1.0,
+        -1.625,
+        -0.5,
+        0,
+        2,
+        6
+      ],
+      "linked": [
+        0.0,
+        -1.5,
+        1.375,
+        3,
+        2,
+        3
+      ]
+    },
+    "p8-base": {
+      "groups": [
+        -0.125,
+        -1.3781249999999972,
+        1.2531249999999545,
+        3,
+        1,
+        4
+      ],
+      "new": [
+        0.25,
+        -1.0,
+        1.5,
+        4,
+        1,
+        3
+      ],
+      "linked": [
+        0.125,
+        -1.375,
+        1.5,
+        3,
+        3,
+        2
+      ]
+    },
+    "original8-hot": {
+      "groups": [
+        -1.25,
+        -2.5,
+        -0.25,
+        0,
+        4,
+        4
+      ],
+      "new": [
+        -1.125,
+        -2.0,
+        -0.375,
+        0,
+        3,
+        5
+      ],
+      "linked": [
+        0.125,
+        -1.25,
+        1.625,
+        3,
+        2,
+        3
+      ]
+    },
+    "original8-base": {
+      "groups": [
+        -0.25,
+        -1.625,
+        1.0,
+        3,
+        2,
+        3
+      ],
+      "new": [
+        0.125,
+        -0.75,
+        1.0,
+        4,
+        1,
+        3
+      ],
+      "linked": [
+        0.25,
+        -1.0,
+        1.375,
+        3,
+        3,
+        2
+      ]
+    },
+    "original8-p8": {
+      "groups": [
+        -0.125,
+        -0.625,
+        0.375,
+        2,
+        3,
+        3
+      ],
+      "new": [
+        -0.125,
+        -0.75,
+        0.375,
+        1,
+        6,
+        1
+      ],
+      "linked": [
+        0.125,
+        -0.25,
+        0.5,
+        2,
+        5,
+        1
+      ]
+    },
+    "p8-original8": {
+      "groups": [
+        0.125,
+        -0.375,
+        0.625,
+        3,
+        3,
+        2
+      ],
+      "new": [
+        0.125,
+        -0.375,
+        0.75,
+        1,
+        6,
+        1
+      ],
+      "linked": [
+        -0.125,
+        -0.5,
+        0.25,
+        1,
+        5,
+        2
+      ]
+    }
+  }
+}

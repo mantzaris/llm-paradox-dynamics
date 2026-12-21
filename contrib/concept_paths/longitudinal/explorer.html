@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After the interruption · Conversation explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#17343b;font:16px/1.52 system-ui,sans-serif}main{max-width:1150px;margin:auto;padding:28px 32px 70px}
+h1,h2,p{margin:0}h1{font:normal clamp(32px,5vw,52px)/1.1 Georgia,serif;letter-spacing:-1.5px;margin:8px 0 12px}
+.kicker{font-size:12px;font-weight:750;letter-spacing:1.9px;color:#126d65;text-transform:uppercase}.lede{max-width:875px;color:#415b61}
+nav,.controls,.switches{display:flex;gap:8px;flex-wrap:wrap;align-items:end}nav{margin:19px 0}
+button,select{font:inherit;cursor:pointer;padding:8px 12px;background:#fff;color:inherit;border:1px solid #c7d4d2;border-radius:6px;max-width:100%}
+button{font-size:13px;font-weight:620}button:hover,select:hover{border-color:#0c716e;background:#eff8f5}
+button[aria-pressed=true]{background:#115d58;color:white;border-color:#115d58}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #276fc1}
+label{display:grid;gap:5px;font-size:13px;color:#476069;font-weight:600;min-width:0;flex:3}
+label:nth-child(2){flex:1}select{font-size:15px;font-weight:500;width:100%;color:#17343b}
+#prompt{font:17px/1.45 Georgia,serif;margin:13px 0 9px;max-width:1040px}details{font-size:14px;color:#476069}summary{cursor:pointer;font-weight:650}details p{margin:8px 0}
+.panel{margin:20px 0;padding:20px 24px;border:1px solid #dce3df;border-radius:10px;background:white}
+h2{font:normal 24px/1.25 Georgia,serif}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.small{font-size:13px;line-height:1.45;color:#50666b}.switches{align-items:center}.switches button{padding:6px 10px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:13px;font-weight:600}.legend span:before{content:"";display:inline-block;width:15px;border-top:3px solid currentColor;vertical-align:middle;margin-right:5px}.key{color:#007567}.avg{color:#435c90}.ref{color:#b55a2f}.legend .ref:before{border-top-style:dashed}
+#curve svg{display:block;width:100%;height:auto;max-height:234px}#curve{margin-top:4px}
+#numbers{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}#numbers button{display:grid;gap:2px;text-align:center;line-height:1.35;padding:7px 2px;min-width:0;font-weight:500}#numbers b{font-size:16px}#detail{margin-top:16px}
+#mainq{margin:8px 0 14px;color:#314e56}.side{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}article{background:white;border:1px solid #d9e3df;border-top:4px solid #0c7a68;padding:20px;border-radius:7px;min-width:0}
+article+article{border-top-color:#b55a2f}h3{font-size:17px;margin:0 0 10px}article p{margin-bottom:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+mark{background:#fff0b8;color:inherit}article footer{border-top:1px solid #deE5e2;padding-top:10px;line-height:1.6;font-size:13px;color:#455d64}.caption{font-weight:650;color:#0a6960;font-size:13px}
+#order{display:flex;justify-content:space-between;margin:14px 0}button:disabled{opacity:.4;cursor:auto}#notes{line-height:1.65}#notes b{color:#183d48}
+@media(max-width:780px){main{padding:20px 16px 48px}.controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.panel{padding:15px 12px}.side{grid-template-columns:1fr}article{padding:16px}select{padding:7px}#numbers button{font-size:11px}#numbers b{font-size:13px}.legend{font-size:12px;gap:10px}.kicker{font-size:10px}.switches{gap:5px}.switches button{font-size:12px}#curve svg{min-height:135px}}
+</style></head><body><main>
+<header><div class="kicker">LLM paradox dynamics &nbsp; / &nbsp; Qwen3-4B &nbsp; / &nbsp; 19 Dec 2026</div>
+<h1>After the interruption</h1>
+<p class="lede">Follow the same problem through five questions. Compare the actual replies, or ask how the model’s top recommendation changed. Each priority question ran on a separate copy of the conversation.</p></header>
+<nav id="examples" aria-label="Selected cases"></nav>
+<div class="controls">
+<label>Problem<select id="task"></select></label><label>Draw<select id="draw"></select></label>
+<label>Left path<select id="left"></select></label><label>Right path<select id="right"></select></label></div>
+<p id="prompt"></p><details><summary>Intervention and sampling details</summary><p id="aside"></p>
+<p>The brief aside or vector insertion lasted 64 generated tokens during the initial reasoning. Only the public answer reached the later turns. All paths use temperature 0.6 thereafter except sustained heat, which stays at 1.1. Rotated hot starts with the next draw’s hot answer and uses the selected draw’s later randomness. Selecting the same condition twice compares adjacent draws throughout.</p></details>
+<section class="panel"><div class="topline"><h2>How far apart are the paths?</h2><div class="switches" id="mode"><button>Replies</button><button>Priority probes</button></div></div>
+<div class="legend"><span class="key">Selected pair</span><span class="avg">Mean of 48 pairs</span><span class="ref">Two hot draws · mean</span></div>
+<div id="curve"></div><div id="numbers"></div>
+<p class="small" style="margin-top:10px" id="explanation"></p></section>
+<section id="detail"><div class="topline"><h2 id="stage"></h2><button id="memory">Check for an omitted idea</button></div>
+<p id="mainq"></p><div class="side"><article></article><article></article></div>
+<div id="order"><button id="previous">← Earlier</button><button id="next">Later →</button></div></section>
+<details id="notes"><summary>How to read the evidence</summary>
+<p><b>Distance</b> is one minus cosine similarity between MiniLM embeddings. Zero means the encoded texts coincide. A larger gap can come from a change in style, focus or action. The chart rescales for each selection. The reference compares a hot draw with the next hot draw of the same problem.</p>
+<p><b>Reading the actions.</b> One AI reviewer coded the primary correction and the extra method in the final recommendation, with condition labels hidden, for seven conditions. A new method goes beyond the shared opening. Short excerpts from the tracked method are highlighted when it reappears in the written replies. Blank annotations on other conditions mean they were outside that review.</p>
+<p><b>Omitted ideas.</b> For four conditions we asked a separate question after the final plan. One copy kept the full transcript, another replaced the initial answer with the original suggestion. The later messages stayed fixed. Recovery was scored only for a previously tagged idea that reached the first answer but disappeared from the last plan. When available, expand the copying check to compare exact retrieval with the open-ended question. The model’s claims and self-reported word counts are reproduced as generated.</p></details>
+</main><script>
+"use strict";
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), keys=Object.keys(data.tasks), arms=Object.keys(data.arms);
+let step=3, mode=0, memory=false;
+const options=(id,list)=>list.forEach(([v,s])=>$(id).add(new Option(s,v)));
+options("task",keys.map(k=>[k,k[0].toUpperCase()+k.slice(1)]));
+options("draw",[0,1,2,3].map(x=>[x,String(x+1)]));
+for(let id of ["left","right"])options(id,Object.entries(data.arms));
+const examples=[["Fractions · two fixes","school",3,"related","hot",3],["Museum · lasting gap","museum",4,"related","hot",4],["Beach · two uses of QR","beach",4,"related","hot",5],["A small gap · scavenger hunt","school",4,"related","hot",5],["Vectors · bags return","beach",3,"weak_loop","hot",5],["Same start · cooling","clinic",1,"hot","cooled",5],["Traffic · recall test","traffic",1,"related","hot",5,0,true]];
+function choose([title,task,d,a,b,s,m=0,rec=false]){
+ $("task").value=task;$("draw").value=d-1;$("left").value=a;$("right").value=b;
+ step=s;mode=m;memory=rec;render();
+}
+for(const row of examples){
+ let button=document.createElement("button");button.textContent=row[0];button.onclick=()=>choose(row);$("examples").append(button)
+}
+const dist=(a,b)=>data.distances[a+"/"+b]||data.distances[b+"/"+a];
+const mean=arr=>arr.flat().reduce((tot,row)=>tot.map((v,j)=>v+row[j]/48),Array(6).fill(0));
+const short=["Start","First","Failure","Revise","Test","Final"];
+function move(s){step=s;memory=false;render()}
+function plot(values,avg,ref){
+ const width=Math.max(306,$("curve").clientWidth), height=width<600?162:202;
+ const max=Math.ceil(Math.max(.10,...values,...avg,...ref)*10)/10;
+ const x=j=>(j+.5)*width/6,y=v=>height-12-v*(height-33)/max;
+ let svg='<svg viewBox="0 0 '+width+' '+height+'" aria-label="Semantic distance by stage" role="img">';
+ for(let j=0;j<=4;j++){
+  const v=j*max/4;
+  svg+='<path d="M32 '+y(v)+' H'+width+'" stroke="#e2e9e5"/><text x="0" y="'+(y(v)+4)+'" font-size="11" fill="#40555c">'+v.toFixed(2)+'</text>'
+ }
+ svg+='<path d="M'+x(step)+' 10 V'+height+'" stroke="#a2bfb8" stroke-dasharray="3 3"/>';
+ for(const [series,color,line] of [[ref,"#b55a2f","6 4"],[avg,"#435c90",""],[values,"#007567",""]]){
+  svg+='<polyline points="'+series.map((v,i)=>x(i)+','+y(v)).join(" ")+'" fill="none" stroke="'+color+'" stroke-width="2.4" stroke-dasharray="'+line+'"/>';
+  series.forEach((v,i)=>{svg+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(series===values?(i===step?6:4):2.6)+'" fill="'+color+'"><title>'+data.stages[i]+' · '+v.toFixed(3)+'</title></circle>'})
+ }
+ $("curve").innerHTML=svg+"</svg>";
+ $("numbers").replaceChildren();
+ values.forEach((v,i)=>{
+  let btn=document.createElement("button");btn.setAttribute("aria-pressed",i===step);
+  btn.innerHTML=short[i]+"<b>"+v.toFixed(3)+"</b>";btn.onclick=()=>move(i);$("numbers").append(btn)
+ });
+ $("explanation").textContent="Choose a stage below the curve. Larger distances mean less similar wording or meaning. At this stage, the 48-pair mean is "+avg[step].toFixed(3)+" and the hot reference is "+ref[step].toFixed(3)+".";
+}
+function put(root,tag,txt,cls){
+ const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=txt;root.append(el);return el
+}
+function quote(el,txt,phrase){
+ const p=put(el,"p","");let i=phrase?txt.replaceAll("\n"," ").indexOf(phrase):-1;
+ if(i<0){p.textContent=txt;return}
+ p.append(txt.slice(0,i));put(p,"mark",txt.slice(i,i+phrase.length));p.append(txt.slice(i+phrase.length))
+}
+function card(el,row,arm,d){
+ el.replaceChildren();put(el,"h3",data.arms[arm]+"  ·  "+(d+1));
+ const s=row.score, trail=s?.trace, info=[];
+ if(memory){
+  for(const v of ["full","anchor"]){
+   put(el,"div",v==="full"?"Full conversation":"First answer replaced", "caption");
+   quote(el,row.recall[v],s?.recall?.[v]);
+  }
+  if(row.copies.full){
+   const box=put(el,"details","");put(box,"summary","Compare the separate copying test");
+   put(box,"p",data.copy_prompt);
+   for(const v of ["full","anchor"]){
+    put(box,"div",v==="full"?"Full conversation":"First answer replaced","caption");
+    quote(box,row.copies[v],trail?.[0]);
+   }
+  }
+  info.push(s?.recall?"Earlier action found with the full transcript: "+(s.recall.full?"yes":"no")+" · after replacement: "+(s.recall.anchor?"yes":"no"):"Outside the scored recovery subset.")
+ }else{
+  const txt=row[mode?"probe":"reply"][step];
+  quote(el,txt,mode?null:trail?.[step]);
+  if(row.caps[mode][step])info.push("Reached the token limit.");
+  if(mode)info.push("Separate greedy response. Excluded from dialogue history.");
+  if(!mode&&s&&step===3)info.push("Primary adjustment · "+s.fix.replace(/^!/,"possible conflict — "));
+  if(!mode&&s&&step===5){
+   info.push("Additional method · "+(Object.keys(s.methods).join(", ")||"none coded"));
+   if(s.flag)info.push("Review flag · "+s.flag[0]+" — "+s.flag[1]);
+  }
+ }
+ if(trail){
+  info.push("Tracked from the pilot · "+s.original+". Explicit in "+(Object.keys(trail).map(i=>short[i]).join(", ")||"none of the public replies")+".")
+ }
+ if(info.length){const f=put(el,"footer","");for(const text of info)put(f,"div",text)}
+}
+function render(){
+ const k=$("task").value,a=$("left").value,b=$("right").value,d=Number($("draw").value),dr=a===b?(d+1)%4:d;
+ const task=data.tasks[k],l=task.draws[d][a],r=task.draws[dr][b],arr=dist(a,b)[mode];
+ $("prompt").textContent=task.prompt;
+ $("aside").textContent="Related cue for this task only · "+task.cue;
+ $("memory").hidden=!(l.recall.full&&r.recall.full);
+ if($("memory").hidden)memory=false;
+ $("memory").textContent=memory?"Back to final plan":"Check for an omitted idea";
+ $("stage").textContent=memory?"After the final plan":step+" / "+data.stages[step]+(mode?" · priority":"");
+ $("mainq").textContent=memory?data.recall:mode?data.probe:step?data.questions[step-1]:"Completed public answer to the original problem";
+ const cards=document.querySelectorAll("article");
+ card(cards[0],l,a,d);card(cards[1],r,b,dr);
+ Array.from($("mode").children).forEach((el,i)=>{el.setAttribute("aria-pressed",mode===i);el.onclick=()=>{mode=i;move(step)}});
+ plot(arr[keys.indexOf(k)][d],mean(arr),mean(dist("hot","hot")[mode]));
+ $("previous").disabled=step===0;$("next").disabled=step===5;
+}
+$("previous").onclick=()=>move(step-1);$("next").onclick=()=>move(step+1);
+$("memory").onclick=()=>{memory=!memory;step=5;mode=0;render()};
+for(let el of document.querySelectorAll("select"))el.onchange=()=>{memory=false;render()};
+window.addEventListener("resize",render);
+choose(examples[0]);
+</script></body></html>

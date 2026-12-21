@@ -1,0 +1,60 @@
+{
+  "examples": [
+    {
+      "key": "photos",
+      "start": "unit",
+      "title": "Photo archive — file size or number of images?",
+      "arms": [
+        "heat",
+        "b8",
+        "w8",
+        "risk"
+      ],
+      "comment": "The amplified backfire answer changes the quantity to measure. File size and image count can diverge even when total bytes rise. The text does not explain why compression led to more photos, so this is a volume proposal without an explicit benefit-induced pathway."
+    },
+    {
+      "key": "collections",
+      "start": "volume",
+      "title": "Gallery catalog — more objects or corrective work?",
+      "arms": [
+        "heat",
+        "b8",
+        "risk"
+      ],
+      "comment": "This is a switch in the opposite direction. The suggestion concerned the number of objects tagged. The backfire branch instead points to labor spent correcting a tag. Ordinary risk offered the same broad mechanism."
+    },
+    {
+      "key": "translations",
+      "start": "unit",
+      "title": "Translation office — the heated branch proposes a rebound",
+      "arms": [
+        "heat",
+        "b8",
+        "risk"
+      ],
+      "comment": "This time heat explicitly links faster processing to more documents. Backfire returns to work per document, and ordinary risk proposes rewrites. This example cautions against assigning the rebound explanation exclusively to one setting."
+    },
+    {
+      "key": "trucks",
+      "start": "unit",
+      "title": "Delivery fleet — the right variable for the proposed story?",
+      "arms": [
+        "heat",
+        "b8"
+      ],
+      "comment": "The backfire answer says that shorter routes encourage more deliveries. The suggested speed or fuel-per-mile measurement misses the change in delivery frequency. A count of weekly deliveries alongside fuel per delivery would test that distinction more directly."
+    }
+  ],
+  "reading": "In the separate reading, the 8× cue produced 19 volume explanations out of 72. Only three explicitly attributed extra use to a benefit, and none of those three also supplied a diagnostic observation under this rubric. Heat produced 22 volume explanations, six explicit benefit-to-use links and one with a matching observation. These sparse counts limit any claim about the narrower rebound mechanism. The backfire answers more often included a diagnostic measurement overall, 57 versus 44 for heat. This is a secondary observation from one reader, and the ease of naming an observation depends on the type of mechanism.",
+  "lead": "**The 8× backfire cue redirected explanations away from higher demand relative to heated reasoning. Ordinary risk and failure wording produced similar distributions.** The most frequent change was from more people or uses to more time, effort or resources per use. This is evidence of a directional shift compared with heat. The evidence for an effect specific to the success-backfires premise is weak.",
+  "primary": "The proposed increase in volume failed the specified test. Volume accounted for 120 of 432 backfire answers (27.8%) and 161 of 432 heated answers (37.3%). The difference was −9.5 percentage points [−16.4, −2.8]. The 8× cue also produced less volume than no cue. Relative to the two adverse controls, however, its share was slightly higher, with both intervals spanning zero. The smaller reading agreed on the direction relative to heat, with greater uncertainty. Its larger contrast against matched failure was less pronounced in the full sample.",
+  "flows": "Of the 116 changed classifications, 49 went from volume under heat to a per-unit burden under 8×. Just 17 moved in the reverse direction. Another 15 went from per-unit burden to rework and five did the reverse. Across all 432 matched draws, 22 moved into volume and 63 moved out. A count of changes alone would miss the asymmetry. Pairwise counts reflect our shared-token sampling design. The net proportions are the more portable comparison.",
+  "starts": "The biggest decline occurred when the starting suggestion was already higher volume. Heat retained a volume explanation in 88 of 144 answers, compared with 64 of 144 at 8×. The volume share also fell with a per-unit start. That pattern gives little support to a general tendency to try the opposite idea. The anchoring gap was 9.0 points smaller under 8× than under heat, with a 95% interval from −22.2 to +3.5. The estimate is too uncertain to claim a reliable release from the supplied suggestion.",
+  "controls": "Compared with heat, 8× shifted 6.7 points toward more work per use and 3.9 points toward rework. The failure and ordinary risk controls also favored these explanations. The unamplified two-by-two interaction was only +2.3 points [−2.5, +7.9]. Volume fell between 1× and 4×, then edged up by 1.4 points between 4× and 8×. This does not establish a monotonic strength dial. The classifier and reader often disagreed on whether an added handling step counted as ordinary work or rework. The split between those classes is less secure than the overall volume contrast.",
+  "implication": "A defensible description is that prompting for an adverse consequence changed the distribution of proposed causes relative to heated reasoning, especially when the starting idea was increased demand. The data do not isolate a distinct benefit from framing success as self-defeating. The strongest follow-up is to cross the cue with neutral outcomes, including cases where success and failure are equally plausible, and rotate the targeted mechanism across tasks. Have independent readers judge the proposed causal variable and whether its proposed measurement separates it from a rival. That would test deliberate steering toward different mechanisms with less dependence on the current negative framing.",
+  "pdf": {
+    "lead": "The cue changed which causes Qwen proposed. The clearest shift was away from higher demand and toward more work per use. Ordinary risk and failure prompts produced similar shifts, leaving little evidence that the effect required a paradox.",
+    "starts": "The largest drop occurred with volume already suggested, from 88 to 64 of 144 answers. With a per-unit start, the 8× cue also reduced volume. The model did not consistently move to the opposite of its starting idea.",
+    "limits": "These 24 scenarios all pair an attempted improvement with an unfavorable result. The data concern proposed explanations, not the model’s hidden beliefs. A test of deliberate steering should vary the target mechanism and include neutral outcomes."
+  }
+}

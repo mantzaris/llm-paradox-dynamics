@@ -1,0 +1,7 @@
+# What still works at a late alarm?
+
+Supplementary design written while the twelve-round run was in progress, after reviewing the six shuffled theme packets and before inspecting any outcomes by condition. Use the adaptive paradox histories exactly as visited. For each path, take its first actual pulse in rounds 9–12, if any. Selection uses only the online decision from the preceding answer. No reader judgment enters selection. Exclude paths with no late alarm and report how many these are.
+
+Freeze that prefix, take two fresh paired draws, and compare 8× paradox, 8× risk with while, 8× risk with because, temperature 1.5 and no intervention at 0.6. Use the same 40-token phase and final sampling as the main run. Use a different seed namespace from the original draws. No branch enters a later round. A first visit is scored against all actual prior answers and the supplied start. Reuse exact previous readings, then shuffle and read new answers with setting, starting idea and round hidden. Keep prior topic definitions and record any additions. Use all eligible paths and both draws per path. Report raw counts, paired differences in discovery probability, sensible share and intermediate entropy, with 10,000 resamples of whole questions.
+
+These additional draws address a local question about late repeated contexts. They cannot estimate the effect of following any one policy for another twelve rounds. Interpret comparisons with the first alarm cautiously because histories and eligibility differ.

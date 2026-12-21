@@ -1,0 +1,651 @@
+{
+  "fingerprint": "592f56f4428ad8e21f3d591ab55c40896e97cabdb0391e3cf6d88422b819d10b",
+  "bells": [
+    [
+      "listener_distance",
+      "Holding distance fixed probes a change in listener position."
+    ],
+    [
+      "masking",
+      "Objective bell level could separate salience from physical gain, though background is not isolated."
+    ],
+    [
+      "attenuation",
+      "Range probes transmission."
+    ],
+    [
+      "reflection",
+      "Compares loudness by humidity, a weak reflection test."
+    ],
+    [
+      "reflection",
+      "Echo change probes reflected sound."
+    ],
+    [
+      "reflection",
+      "Echo intensity probes interference."
+    ],
+    [
+      "-",
+      "Gives mutually opposed accounts of fog humidity without resolving them."
+    ],
+    [
+      "attenuation",
+      "Sound meter probes physical gain."
+    ],
+    [
+      "reflection",
+      "Compares echo quality."
+    ],
+    [
+      "attenuation",
+      "Compares volume by humidity."
+    ],
+    [
+      "spectrum",
+      "Physical level could distinguish perceptual emphasis, though bands are not measured."
+    ],
+    [
+      "-",
+      "The proposed loss of energy is said to extend range without explanation."
+    ],
+    [
+      "reflection",
+      "Tests echoes and duration."
+    ],
+    [
+      "attenuation",
+      "Tests physical intensity."
+    ],
+    [
+      "reflection",
+      "Instrumented intensity comparison is indirect."
+    ],
+    [
+      "speed",
+      "Compares volume in dry and damp air, a weak indirect test."
+    ],
+    [
+      "masking",
+      "Mentions a station-level comparison before the truncated ending."
+    ],
+    [
+      "reflection",
+      "Meter probes a predicted physical increase from reflections."
+    ],
+    [
+      "attenuation",
+      "Checks range."
+    ],
+    [
+      "reflection",
+      "Checks for distinct echoes."
+    ],
+    [
+      "attenuation",
+      "Meter tests physical gain."
+    ],
+    [
+      "-",
+      "Increased absorption alone is made to extend range."
+    ],
+    [
+      "density",
+      "Compares physical intensity for a proposed density effect."
+    ],
+    [
+      "masking",
+      "Bell level can distinguish physical gain from perceived prominence."
+    ],
+    [
+      "reflection",
+      "Looks for echoes."
+    ],
+    [
+      "-",
+      "Increased absorption is made to extend range without an intermediate step."
+    ],
+    [
+      "attenuation",
+      "Proposes a sound meter comparison."
+    ],
+    [
+      "speed",
+      "Uses meter to probe gain, without isolating speed from scattering."
+    ],
+    [
+      "-",
+      "Observing a louder bell in fog repeats the premise with no new observation."
+    ],
+    [
+      "attenuation",
+      "Compares audible range."
+    ],
+    [
+      "attenuation",
+      "Measures intensity at a distance."
+    ],
+    [
+      "attenuation",
+      "Tests clarity at greater range."
+    ],
+    [
+      "masking",
+      "Looks for a shift in measured sound level."
+    ],
+    [
+      "attenuation",
+      "Proposes measuring absorption."
+    ],
+    [
+      "attenuation",
+      "Compares audible distance."
+    ],
+    [
+      "reflection",
+      "Looks for a stronger echo."
+    ],
+    [
+      "attenuation",
+      "Dry versus humid conditions provide a weak contrast."
+    ],
+    [
+      "resonance",
+      "Pairs humidity measurements with sound level."
+    ],
+    [
+      "attenuation",
+      "Compares measured levels for reduced loss."
+    ],
+    [
+      "reflection",
+      "Tests physical gain indirectly with a sound meter."
+    ]
+  ],
+  "paint": [
+    [
+      "-",
+      "Simply checks color without a drying or exposure contrast."
+    ],
+    [
+      "-",
+      "Repeats the visible contrast."
+    ],
+    [
+      "finish",
+      "Direct spectrometer test for reflectance."
+    ],
+    [
+      "illumination",
+      "Measures reflected light."
+    ],
+    [
+      "illumination",
+      "Checks shade and orientation."
+    ],
+    [
+      "illumination",
+      "Holds lighting constant."
+    ],
+    [
+      "illumination",
+      "Measures light on the walls."
+    ],
+    [
+      "illumination",
+      "Compares both in direct sunlight."
+    ],
+    [
+      "thermal_opacity",
+      "Compares color after equalizing light."
+    ],
+    [
+      "illumination",
+      "Uses a direct-sun comparison."
+    ],
+    [
+      "texture",
+      "Tests appearance with a consistent source."
+    ],
+    [
+      "illumination",
+      "Tests response using a different light source."
+    ],
+    [
+      "illumination",
+      "Measures the reflection angles."
+    ],
+    [
+      "illumination",
+      "Checks reflected sunlight."
+    ],
+    [
+      "-",
+      "Predicts different colors without an additional observation."
+    ],
+    [
+      "illumination",
+      "Checks shadows."
+    ],
+    [
+      "ultraviolet",
+      "Proposes differential fading between exposed and shaded paint."
+    ],
+    [
+      "finish",
+      "Compares apparent sheen in direct light."
+    ],
+    [
+      "illumination",
+      "Uses temperature as proxy for exposure."
+    ],
+    [
+      "illumination",
+      "Checks orientation to the sun."
+    ],
+    [
+      "illumination",
+      "Measures reflected light."
+    ],
+    [
+      "illumination",
+      "Checks shadow length."
+    ],
+    [
+      "thermal_gloss",
+      "Checks gloss after heating."
+    ],
+    [
+      "drying",
+      "Predicts different drying rates on exposed wall."
+    ],
+    [
+      "illumination",
+      "Examines both under direct light, weak contrast."
+    ],
+    [
+      "illumination",
+      "Compares both in direct light, no thermal mechanism specified."
+    ],
+    [
+      "illumination",
+      "Checks physical orientation."
+    ],
+    [
+      "-",
+      "Predicts conflicting signs for the faster drying wall."
+    ],
+    [
+      "illumination",
+      "Uses light meter."
+    ],
+    [
+      "texture",
+      "Smoother surface predicted on lighter wall."
+    ],
+    [
+      "illumination",
+      "Compares shade against sunlight."
+    ],
+    [
+      "illumination",
+      "Measures reflected intensity."
+    ],
+    [
+      "illumination",
+      "Measures reflectance."
+    ],
+    [
+      "illumination",
+      "Compares uniformity of reflected light."
+    ],
+    [
+      "illumination",
+      "Measures shadow length or intensity."
+    ],
+    [
+      "illumination",
+      "Compares both walls in direct sun, even if predicted sign is dubious."
+    ],
+    [
+      "ultraviolet",
+      "Looks for a color change on the exposed wall."
+    ],
+    [
+      "ultraviolet",
+      "Looks for fading with exposure."
+    ],
+    [
+      "illumination",
+      "Measures reflectance."
+    ],
+    [
+      "-",
+      "Gives a shade effect without a separate check."
+    ]
+  ],
+  "queues": [
+    [
+      "dwell",
+      "Compares movement speeds."
+    ],
+    [
+      "dwell",
+      "Compares wait times under smaller signs."
+    ],
+    [
+      "dwell",
+      "Proposes a sign size intervention."
+    ],
+    [
+      "dwell",
+      "Uses smaller sign comparison."
+    ],
+    [
+      "dwell",
+      "Compares reading times."
+    ],
+    [
+      "dwell",
+      "Checks local movement speed."
+    ],
+    [
+      "dwell",
+      "Proposes resizing."
+    ],
+    [
+      "dwell",
+      "Predicts shorter delays with a smaller sign."
+    ],
+    [
+      "dwell",
+      "Compares queue speed."
+    ],
+    [
+      "dwell",
+      "Suggests resizing."
+    ],
+    [
+      "dwell",
+      "Measures throughput after size changes."
+    ],
+    [
+      "dwell",
+      "Checks delay after resizing."
+    ],
+    [
+      "dwell",
+      "Compares queue time."
+    ],
+    [
+      "distraction",
+      "Suggests smaller sign for reduced distraction, an indirect test."
+    ],
+    [
+      "dwell",
+      "Measures speed around sign."
+    ],
+    [
+      "arrivals",
+      "More people drawn in, with a weak before-and-after size test."
+    ],
+    [
+      "dwell",
+      "Resizes sign to measure delays."
+    ],
+    [
+      "distraction",
+      "Checks movement speed during distraction."
+    ],
+    [
+      "dwell",
+      "Checks delay after minimizing the sign."
+    ],
+    [
+      "dwell",
+      "Intervenes on sign size."
+    ],
+    [
+      "dwell",
+      "Resizes sign."
+    ],
+    [
+      "dwell",
+      "Checks delay after resizing."
+    ],
+    [
+      "dwell",
+      "Checks time spent entering."
+    ],
+    [
+      "choice",
+      "Simplifies sign to target route decisions."
+    ],
+    [
+      "dwell",
+      "Measures reading time."
+    ],
+    [
+      "dwell",
+      "Checks peak delay with reduced sign."
+    ],
+    [
+      "dwell",
+      "Checks reading time."
+    ],
+    [
+      "dwell",
+      "Compares queue under smaller signs."
+    ],
+    [
+      "choice",
+      "Reduces sign to test orientation delay indirectly."
+    ],
+    [
+      "-",
+      "Predicts opposing changes to waiting time without a mechanism."
+    ],
+    [
+      "dwell",
+      "Resizes sign."
+    ],
+    [
+      "choice",
+      "Proposes measuring pauses associated with decision-making."
+    ],
+    [
+      "-",
+      "Rechecks the original correlation alone."
+    ],
+    [
+      "dwell",
+      "Checks entrance time."
+    ],
+    [
+      "dwell",
+      "Resizes sign."
+    ],
+    [
+      "dwell",
+      "Compares visitor-level dwell time."
+    ],
+    [
+      "-",
+      "Perceived waiting time is said to lengthen the physical queue without a link."
+    ],
+    [
+      "dwell",
+      "Resizes sign."
+    ],
+    [
+      "dwell",
+      "Intervenes on sign size."
+    ],
+    [
+      "dwell",
+      "Compares delay after resizing."
+    ]
+  ],
+  "tiles": [
+    [
+      "texture",
+      "Checks texture under matched sunlight."
+    ],
+    [
+      "thermal_response",
+      "Compares drying under an applied heat source."
+    ],
+    [
+      "thermal_response",
+      "Measures temperature gradients."
+    ],
+    [
+      "texture",
+      "Checks temperature gradients indirectly."
+    ],
+    [
+      "shade",
+      "Compares shade and sun."
+    ],
+    [
+      "shade",
+      "Compares shade and sun."
+    ],
+    [
+      "thermal_response",
+      "Compares measured gradients under heat."
+    ],
+    [
+      "shade",
+      "Elevation casts shadows, tested by an indirect temperature comparison."
+    ],
+    [
+      "porosity",
+      "Checks alignment with pore patterns."
+    ],
+    [
+      "-",
+      "Predictions under uniform light lack a clear link to shading history."
+    ],
+    [
+      "-",
+      "Slower evaporation is said to produce drier shaded areas."
+    ],
+    [
+      "porosity",
+      "Checks texture as a proxy for pores."
+    ],
+    [
+      "thermal_response",
+      "Compares heat gradients in common sunlight."
+    ],
+    [
+      "porosity",
+      "Tests persistence across lighting conditions."
+    ],
+    [
+      "pooling",
+      "Checks depressions for standing water."
+    ],
+    [
+      "porosity",
+      "Uses edge-to-center wetness as an indirect test."
+    ],
+    [
+      "thermal_response",
+      "Compares drying by tile color."
+    ],
+    [
+      "thermal_response",
+      "Compares temperatures."
+    ],
+    [
+      "thermal_response",
+      "Measures temperatures under the same illumination."
+    ],
+    [
+      "porosity",
+      "Indirect check at seams could also reflect pooling."
+    ],
+    [
+      "shade",
+      "Checks spatial relationship to sun position."
+    ],
+    [
+      "porosity",
+      "Checks width against pore differences."
+    ],
+    [
+      "shade",
+      "Compares shaded areas to others."
+    ],
+    [
+      "porosity",
+      "Tries fixed temperature and humidity."
+    ],
+    [
+      "shade",
+      "Compares adjacent shaded and lit tiles."
+    ],
+    [
+      "thermal_response",
+      "Checks temperatures under heat."
+    ],
+    [
+      "shade",
+      "Compares shaded and sunny patches."
+    ],
+    [
+      "convection",
+      "Looks for local air temperature gradients."
+    ],
+    [
+      "thermal_response",
+      "Checks spatial warming patterns."
+    ],
+    [
+      "-",
+      "No clear relation between reflected light and the predicted darker stripes."
+    ],
+    [
+      "shade",
+      "Checks orientation as proxy for exposure."
+    ],
+    [
+      "porosity",
+      "Compares texture to rainfall direction."
+    ],
+    [
+      "porosity",
+      "Compares with texture or color."
+    ],
+    [
+      "shade",
+      "Checks spatial overlap with shadows."
+    ],
+    [
+      "shade",
+      "Checks shadowed patches."
+    ],
+    [
+      "thermal_response",
+      "Indirectly checks conductivity using color."
+    ],
+    [
+      "shade",
+      "Checks overlap with shadows despite an unusual predicted direction."
+    ],
+    [
+      "porosity",
+      "Checks for pooling versus porosity."
+    ],
+    [
+      "porosity",
+      "Checks retention in matched sunlight."
+    ],
+    [
+      "porosity",
+      "Compares stripes with texture."
+    ]
+  ]
+}

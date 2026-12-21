@@ -1,0 +1,155 @@
+{
+  "lights": {
+    "names": {
+      "c": "increased brightness or rated power",
+      "d": "sensors or controls waste energy",
+      "e": "inefficient drivers and electrical losses",
+      "f": "new non-lighting features draw power",
+      "g": "premature failure or degradation",
+      "h": "inefficient installation or layout"
+    },
+    "merge": "ach deg"
+  },
+  "returns": {
+    "names": {
+      "c": "complicated or restrictive return process",
+      "d": "lower quality goods or excess faulty items",
+      "e": "stock shortages",
+      "f": "service overload or poor customer service",
+      "g": "customers try other stores or buy once",
+      "h": "fraud prevention and distrust",
+      "i": "reduced commitment to purchases",
+      "j": "slower initial delivery",
+      "k": "reduced perceived value or quality"
+    },
+    "merge": "acfj ek gi"
+  },
+  "faq": {
+    "names": {
+      "c": "wrong or outdated information",
+      "d": "cannot find an answer or navigate",
+      "e": "users need confirmation or clarification",
+      "f": "complex cases need escalation",
+      "g": "new users or broader take-up",
+      "h": "technical problems with the site",
+      "i": "higher expectations for support",
+      "j": "prompts or policy directing users to call"
+    },
+    "merge": "acd bj efi"
+  },
+  "flowers": {
+    "names": {
+      "c": "pests or disease",
+      "d": "competition for nesting space or other resources",
+      "e": "wildflowers disrupt crop growth or flowering",
+      "f": "pollinator species change",
+      "g": "exposure to pesticides",
+      "h": "navigation barriers or confusing signals",
+      "i": "flowering times are mismatched",
+      "j": "pollinators move away"
+    },
+    "merge": "ahj bcg dei"
+  },
+  "renew": {
+    "names": {
+      "c": "fewer library visits or less browsing",
+      "d": "less variety or more rereading",
+      "e": "stock or acquisition budget shrinks",
+      "f": "people hoard more books",
+      "g": "lack of reminders or forgotten loans",
+      "h": "readers switch away or lose interest",
+      "i": "access or rule problems",
+      "j": "reduced reading motivation"
+    },
+    "merge": "afei bgj cdh"
+  },
+  "backup": {
+    "names": {
+      "c": "storage full or quota rules",
+      "d": "sync errors or incomplete uploads",
+      "e": "overwriting, conflicts or duplicate removal",
+      "f": "automatic cleanup or deletion of originals",
+      "g": "account access or privacy failures",
+      "h": "network or device failure",
+      "i": "users delete believing the backup is safe",
+      "j": "corrupted files or lossy compression"
+    },
+    "merge": "aef bi dhj"
+  },
+  "commute": {
+    "names": {
+      "c": "extra office visits or more frequent trips",
+      "d": "public transit replaced by cars",
+      "e": "off-site work spaces or additional locations",
+      "f": "workforce growth or dispersed hiring",
+      "g": "traffic or scheduling creates detours",
+      "h": "errands or personal trips",
+      "i": "longer time or more driving without distance link"
+    },
+    "merge": "af bd ce gh"
+  },
+  "alerts": {
+    "names": {
+      "c": "information overload or memory interference",
+      "d": "fatigue, habituation or ignoring alerts",
+      "e": "shallow cognitive processing",
+      "f": "dependence on reminders or external memory",
+      "g": "misinformation or fragmented context",
+      "h": "less time for reflection or consolidation",
+      "i": "stress or anxiety",
+      "j": "sleep disruption"
+    },
+    "merge": "ac befh ij"
+  },
+  "repair": {
+    "names": {
+      "c": "less preventive care between visits",
+      "d": "overconfidence and risky riding",
+      "e": "substandard parts",
+      "f": "repair mistakes cause new problems",
+      "g": "more old or unfit bikes in use",
+      "h": "overloaded service or delayed maintenance",
+      "i": "more incidents reported",
+      "j": "too much maintenance or accelerated wear"
+    },
+    "merge": "ag bfh cd ej"
+  },
+  "barrels": {
+    "names": {
+      "c": "insufficient rain or running dry",
+      "d": "leaks and inefficient watering",
+      "e": "topping up barrels with tap water",
+      "f": "more frequent or excessive watering",
+      "g": "water quality or safety concerns",
+      "h": "automation or pressure requirements",
+      "i": "maintenance and evaporation losses"
+    },
+    "merge": "af bi ceg dh"
+  },
+  "express": {
+    "names": {
+      "c": "longer travel to or from stations",
+      "d": "crowding or slower boarding",
+      "e": "waiting for express or connection timing",
+      "f": "network conflicts, congestion or service delays",
+      "g": "routes or stops skipped require detours",
+      "h": "more long-distance journeys in the average",
+      "i": "confusion or missed trains",
+      "j": "operational stops or checks"
+    },
+    "merge": "ae bgc dfj"
+  },
+  "practice": {
+    "names": {
+      "c": "inaccurate or fabricated time logs",
+      "d": "long low-quality or unfocused practice",
+      "e": "loss of enjoyment or motivation",
+      "f": "students spend time on logging",
+      "g": "perfectionism on a few difficult pieces",
+      "h": "competition and performance pressure",
+      "i": "less instruction or feedback",
+      "j": "less time for trying unfamiliar music"
+    },
+    "merge": "agj beh cf"
+  }
+}

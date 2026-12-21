@@ -1,0 +1,43 @@
+{
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "prompt_sha": "2431e8c37f0a5e25b340f1a8459c791c3a79db278a5648cd05070261fc6f6ca1",
+  "profile": "pilot",
+  "arms": [
+    "base",
+    "hot",
+    "anneal",
+    "random",
+    "related",
+    "unrelated",
+    "resolved",
+    "weak_loop",
+    "matched",
+    "init"
+  ],
+  "tasks": 12,
+  "draws": 4,
+  "cap": 288,
+  "pulse": 64,
+  "k": 20,
+  "base": 0.6,
+  "hot": 1.1,
+  "alpha": 0.4,
+  "seed": 191226,
+  "hashes": {
+    "contrib/concept_paths/experiment.py": "30cfeae2727d2bed48c0d4af56d4ab5c3ec05c35281f3883d19087e1e44fe92b",
+    "contrib/concept_paths/design.py": "adbcfda2c21d9f02b54bb59a5e945b67a77051dc670132d2aced587bb1b4a6c0",
+    "contrib/concept_paths/tasks.txt": "adc5a254e0856841f36f59e0d71cbc455a243a331b18ea5604195dc8eac05a77",
+    "src/loop_prompt/runtime.py": "14df6a84236ea2991f9513fa1b65ab63d0b53677fd78a8c8a4e4f34bc21aa4df",
+    "src/loop_prompt/design.py": "9c2cb09842ee1a0791dc1a5425e38548c9bd2df6315279f39b65b94c5db5c209",
+    "src/loop_prompt/train.py": "c65eec5f4769f5cc9ec5b4c1766cbe1c317aefc1414fa87c765517a2132db1dc",
+    "src/paradox_study/detect.py": "3d90bb201945343107018b62134dcb8f283097ab5ccaba8eb4026fdcf98abc63",
+    "src/paradox_study/scenarios.py": "18bff430bfd81f6820c345fccbdb2ec96245bc1cd9a7ac2d082af05306916282",
+    "src/paradox_study/core.py": "d34f7d36a5fa425546c041066128597cf2440dc0f0319e993e63e69a6b732c13"
+  },
+  "torch": "2.10.0+cu128",
+  "transformers": "4.57.3",
+  "python": "3.12.3",
+  "cuda": "12.8",
+  "gpu": "NVIDIA RTX 5000 Ada Generation",
+  "gpu_count": 1
+}

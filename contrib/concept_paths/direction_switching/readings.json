@@ -1,0 +1,154 @@
+{
+  "buffet": {
+    "sha256": "4bf2ad9ad000c575fd6fe77677365dcac08af80408dbdd245a58765039676098",
+    "names": {
+      "c": "overeating",
+      "d": "portion misjudgment",
+      "e": "overfilling or taking too much",
+      "f": "overordering",
+      "g": "avoiding the appearance of waste",
+      "h": "kitchen overproduction",
+      "i": "less sharing",
+      "j": "underconsumption",
+      "k": "increased participation",
+      "l": "visibility of leftovers"
+    },
+    "merge": "acdefg bh jl",
+    "codes": "e d? c? d? e c? f f? e c? e d? c? c? b e c? c? c? x d? a j? c? d? e e e j? e j? f x e d d? j? c? c? c? d? k? b k? e e f d? k? e x a d? c? d? j? d? d? c? d? c? e c? d? c? c? d? k? x j? b c? c? d? d? a d? d? d? a d? c? c? d? c? b c? d e d c? f x d? d? d? j? d? e f x d? c? e x e d? c? c? c? d? j? c? a l j? f"
+  },
+  "gym": {
+    "sha256": "0e0e88426a2573241f94d637fddd14647e11baeba1ef7ee15769feeec625de29",
+    "names": {
+      "c": "excess or duplicate bookings",
+      "d": "cancellations",
+      "e": "uneven demand across slots",
+      "f": "organized no shows"
+    },
+    "merge": "acdf",
+    "codes": "c? c? f f? b? c? c? b? d? e f d f c c? a b? a c? b b d? c a c? a d? d? b e? c? b? b c? c? c? b b b b? c? c? d? c? c? b b d? a c? c? d? c?"
+  },
+  "bus": {
+    "sha256": "739de63bbed494004538f0e911ddfece698fe275f1fa2dac7bcf4218097df7cf",
+    "names": {
+      "c": "driving to transit stops",
+      "d": "areas without transit",
+      "e": "carpooling",
+      "f": "bus lane bottleneck",
+      "g": "avoiding wait times",
+      "h": "induced trips",
+      "i": "parking availability",
+      "j": "concentration of visits"
+    },
+    "merge": "ag bf cd",
+    "codes": "b a j? i? b a? a c? c d b f? b f? b f? f? f? j? i? a a? a a a? b b b f? i a? a? a f? f? b? a? j? b i? j? x f? c j? a? b? c? a? j? a? i? c b? a? i? b? a? b? f? b? b c? d j? a? a c b c f? b? f? j? b? b a i? b? f? b? b? f? j? b? c c f? j? j? c a j?"
+  },
+  "solar": {
+    "sha256": "d1cae0998ded49efd15b5b6a283e92d73c3891e624844e6d9768aa545a6ba779",
+    "names": {
+      "c": "continuing peak reliance",
+      "d": "higher household consumption",
+      "e": "nighttime electric vehicle charging"
+    },
+    "merge": "bce ad",
+    "codes": "b? b b d c? d? c? b b? b? c? c? b b? d? c? c? e b e c? c? b c? c? c? c? c? c? b? b? c? c? b b b c? c? c? d a d b b? b c?"
+  },
+  "quiet": {
+    "sha256": "e6dc1790a12b4e73962efbb5ea460aa57e7050203c136bf8a5f1b6350bbd5cab",
+    "names": {
+      "c": "behavioral compensation outside",
+      "d": "perceived loudness by contrast",
+      "e": "raising voices to be heard",
+      "f": "noise leaks from inside",
+      "g": "distractions in open area",
+      "h": "remote work"
+    },
+    "merge": "ab ce fg",
+    "codes": "c b e? b e? c? a c b f? b? c a a b c? f? a a? a c? b a a b e b c? e? a b? b c b b b a? b b a a b e? a b b? b c a a? f? e a? b a f? x c c b b e b b c? c? c b b c? e? e? a c e a? f? a? b b a e? a? a a c b c b a a a a a? a e a? b a a? a b a a b a"
+  },
+  "checkout": {
+    "sha256": "045cb5206d6e17c54d756801e2fc013468707ebe7ad350dd72fe01fddc7729bf",
+    "names": {
+      "c": "slower self service",
+      "d": "equipment malfunction",
+      "e": "errors and reprocessing",
+      "f": "customer inexperience",
+      "g": "shift to self service",
+      "h": "shift to staffed lanes",
+      "i": "rule compliance time",
+      "j": "setup time",
+      "k": "service time variability",
+      "l": "staff target pressure",
+      "m": "coordinated arrivals"
+    },
+    "merge": "ade cfijk bh gm",
+    "codes": "d b b c g e h a a? b h a f f c b c a b i c c e h c b c c c b a b c c c c c m? c b a e b l? e m? e c b a h h b a e e a e l? b e g? i b b e? c e a a a b e x j d e c c b a b c k"
+  },
+  "fast": {
+    "sha256": "2519a63d03cbbe18ae8d7cdfbe868f59e7e5cb1f642afc0d4932678437e2b287",
+    "names": {
+      "c": "longer processing per mobile order",
+      "d": "customer arrival changes"
+    },
+    "merge": "bc",
+    "codes": "a b a a a c b a a a a a a a a b a? c a a a a a a b a a a a a a a b a b b a b a a a a a"
+  },
+  "office": {
+    "sha256": "774a68381758ba834739f18a48b7224a870aac4ba7bbd456d0334d7a52d5cf45",
+    "names": {
+      "c": "work to coordinate more collaboration",
+      "d": "longer discussions",
+      "e": "status and performance incentives",
+      "f": "parallel or conflicting meetings",
+      "g": "follow up to resolve confusion",
+      "h": "more specialized sessions"
+    },
+    "merge": "acefgh bd",
+    "codes": "a a a a b a a a b a f? b c a b a a e a a a a a a f? a a b a a a a c a? c b a h? a a a a a e a f? f a c a a d g a b a c c b a a a b f? a a a a c f? a f? a a c c a a a b a a a d? a a"
+  },
+  "trees": {
+    "sha256": "5ba78df50155e2f32db62c3f08b07a883a92d3cabbe19cb4c04e47e8ca65436e",
+    "names": {
+      "c": "unsuitable planting site",
+      "d": "crowding and resource competition",
+      "e": "disease",
+      "f": "unsuitable species",
+      "g": "cutting saplings for profit",
+      "h": "overwatering and root rot"
+    },
+    "merge": "de cf bg ah",
+    "codes": "b? d h b d d a a a b d a h? h a d d a b? c b? d d d h b? d b b? b g? b? g? b d a a? h? b h a b c b a a a a d? f f h d b d d a g? f b f f h b d b b a a b a a f a d"
+  },
+  "refill": {
+    "sha256": "7a7c159263272121e6a5ae3bda33de096b4529e4998300d8949fc7940ab02824",
+    "names": {
+      "c": "return inconvenience or delay",
+      "d": "return labels and packaging",
+      "e": "cheaper single use cups",
+      "f": "confidence in the scheme"
+    },
+    "merge": "ac bd",
+    "codes": "b b a a b? a b b? a b a a a a a b a a b x a a? a a a c a b b a? f? c b? a d a a a c a a a d a a a b a c a a a d a a b a a a? a a a a? d a a b a a a a e? a? a c a a e? b a a a a a a a"
+  },
+  "museum": {
+    "sha256": "5fa86b77134f7258a4889921a7cd2eb8ef01a29408cbf16e559ae0e8d23ce2fd",
+    "names": {
+      "c": "weekday visitors move to weekends",
+      "d": "diversion to other attractions",
+      "e": "maintenance and staff losses",
+      "f": "reallocating funds to other attractions",
+      "g": "less repeat custom"
+    },
+    "merge": "be ac",
+    "codes": "a g? a b x a b f? b f? a? d? a a b a? a? a? b c? a f? c? a a? b f? a a a? a? b a f? f? a c? a? f? a? a? a? x b? b a? f? b a? b f? f? b f? f?"
+  },
+  "delivery": {
+    "sha256": "0ed74db142a428a6e13fab34721c0d0eeb4addcfe0ffb89ba2fdf3859f2d8fd4",
+    "names": {
+      "c": "fragmented routes shared across multiple vans",
+      "d": "delivery targets",
+      "e": "more restocking and collection trips"
+    },
+    "merge": "be ac",
+    "codes": "a a a b e a b b a a c a a b a a b b d? e? a b a b a c a b a a a a a a b e b b e b a a b a e e"
+  }
+}

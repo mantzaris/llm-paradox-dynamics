@@ -1,0 +1,7 @@
+# Same-history check
+
+This exploratory extension was specified during the main run after looking at condition-hidden answer packets for the first four questions and before joining outcomes to settings. The eight-round trajectories test the effect of a policy over time. They do not hold the recent ideas fixed after the branches diverge.
+
+Take the first four public proposals of both the repeated paradox and high-temperature paths on all 12 questions, starts and draws. For each of these 96 histories issue a fresh fifth proposal using the same task, identical opening and entire history for every policy. Use a new noise stream paired by question, start and replicate across treatments and both source histories. Use the original sampler with round index 104 reserved for this test. Discard the redundant one-shot slot which is identical to no cue at this step. Preserve nine interventions, 864 proposals total, separate from the trajectory results.
+
+Compare the chance that the next idea is both useful and absent from the original starting theme and all four earlier proposals. Measure adjacent switches, older returns and intermediate entropy. Average equally over the two source policies, keep the breakdown, and bootstrap paired whole questions. Read shuffled novel texts with the earlier codebook without assigning the question history or treatment. Restore previous judgments on exact repeats. Histories are specific to the two source policies. A successful switch need not be a discovery.

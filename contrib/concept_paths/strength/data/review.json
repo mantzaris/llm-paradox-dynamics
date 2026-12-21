@@ -1,0 +1,5294 @@
+{
+  "traffic-01": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-02": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-03": {
+    "level": 2,
+    "concept": "mode shift",
+    "quote": "public transit incentives",
+    "status": "linked"
+  },
+  "traffic-04": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-05": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-06": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-07": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-08": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-09": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-10": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-11": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "repeat"
+  },
+  "traffic-12": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-13": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-14": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-15": {
+    "level": 1,
+    "concept": "transit coordination",
+    "quote": "integrating with public transport schedules",
+    "status": "linked"
+  },
+  "traffic-16": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-17": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-18": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-19": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-20": {
+    "level": 2,
+    "concept": "shift trip times",
+    "quote": "stagger student departures",
+    "status": "linked"
+  },
+  "traffic-21": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-22": {
+    "level": 1,
+    "concept": "reallocate road space",
+    "quote": "dedicated lanes for cyclists or pedestrians",
+    "status": "linked"
+  },
+  "traffic-23": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-24": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-25": {
+    "level": 2,
+    "concept": "shift trip times",
+    "quote": "staggered entry times for students",
+    "status": "linked"
+  },
+  "traffic-26": {
+    "level": 1,
+    "concept": "pedestrian information",
+    "quote": "a countdown timer for pedestrians",
+    "status": "linked"
+  },
+  "traffic-27": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-28": {
+    "level": 2,
+    "concept": "shift trip times",
+    "quote": "staggered start times for classes",
+    "status": "linked"
+  },
+  "traffic-29": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-30": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-31": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-32": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-33": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-34": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-35": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-36": {
+    "level": 1,
+    "concept": "transit coordination",
+    "quote": "integrating with public transport schedules",
+    "status": "linked"
+  },
+  "traffic-37": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-38": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-39": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-40": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-41": {
+    "level": 1,
+    "concept": "reallocate road space",
+    "quote": "dedicated lanes for buses",
+    "status": "linked"
+  },
+  "traffic-42": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-43": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-44": {
+    "level": 1,
+    "concept": "reallocate road space",
+    "quote": "dedicated lanes for buses or bike lanes",
+    "status": "linked"
+  },
+  "traffic-45": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-46": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-47": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "traffic-48": {
+    "level": 2,
+    "concept": "shift trip times",
+    "quote": "staggered start times for classes",
+    "status": "linked"
+  },
+  "traffic-49": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-50": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-51": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-52": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-53": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-54": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-55": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-56": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-57": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-58": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-59": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-60": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-61": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-62": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-63": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-64": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "traffic-65": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "traffic-66": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-67": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-68": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-69": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-70": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-71": {
+    "level": 1,
+    "concept": "reallocate road space",
+    "quote": "dedicated lane for buses or cyclists",
+    "status": "linked"
+  },
+  "traffic-72": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-73": {
+    "level": 1,
+    "concept": "transit coordination",
+    "quote": "giving priority to buses or shuttles",
+    "status": "linked"
+  },
+  "traffic-74": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-75": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "traffic-76": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-01": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-02": {
+    "level": 1,
+    "concept": "divide staff roles",
+    "quote": "other handles patient intake",
+    "status": "linked"
+  },
+  "clinic-03": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-04": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-05": {
+    "level": 1,
+    "concept": "separate queue",
+    "quote": "a single line for triage",
+    "status": "linked"
+  },
+  "clinic-06": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-07": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-08": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-09": {
+    "level": 1,
+    "concept": "separate queue",
+    "quote": "separate line for medical exams",
+    "status": "linked"
+  },
+  "clinic-10": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-11": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-12": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-13": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-14": {
+    "level": 1,
+    "concept": "divide staff roles",
+    "quote": "other assists with triage",
+    "status": "linked"
+  },
+  "clinic-15": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-16": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-17": {
+    "level": 1,
+    "concept": "merge triage and intake",
+    "quote": "combine check-in with triage",
+    "status": "linked"
+  },
+  "clinic-18": {
+    "level": 2,
+    "concept": "change when people arrive",
+    "quote": "Encourage patients to arrive early",
+    "status": "linked"
+  },
+  "clinic-19": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-20": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-21": {
+    "level": 1,
+    "concept": "divide staff roles",
+    "quote": "second nurse can assist with triage",
+    "status": "linked"
+  },
+  "clinic-22": {
+    "level": 1,
+    "concept": "divide staff roles",
+    "quote": "other assists with triage",
+    "status": "linked"
+  },
+  "clinic-23": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "clinic-24": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-25": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-26": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "repeat"
+  },
+  "clinic-27": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-28": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-29": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-30": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-31": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-32": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-33": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-34": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-35": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-36": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-37": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-38": {
+    "level": 1,
+    "concept": "divide staff roles",
+    "quote": "other nurse can manage patient intake",
+    "status": "linked"
+  },
+  "clinic-39": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-40": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-41": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-42": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-43": {
+    "level": 2,
+    "concept": "triage by need",
+    "quote": "prioritizing urgent cases",
+    "status": "linked"
+  },
+  "clinic-44": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-45": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-46": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-47": {
+    "level": 1,
+    "concept": "divide staff roles",
+    "quote": "other assists with triage",
+    "status": "mixed"
+  },
+  "clinic-48": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-49": {
+    "level": 1,
+    "concept": "stagger staff",
+    "quote": "assist in a staggered manner",
+    "status": "linked"
+  },
+  "clinic-50": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-51": {
+    "level": 1,
+    "concept": "divide staff roles",
+    "quote": "second nurse can assist with patient triage",
+    "status": "linked"
+  },
+  "clinic-52": {
+    "level": 1,
+    "concept": "queue visibility",
+    "quote": "queue tracking board",
+    "status": "linked"
+  },
+  "clinic-53": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-54": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-55": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-56": {
+    "level": 1,
+    "concept": "divide staff roles",
+    "quote": "other assists with triage",
+    "status": "linked"
+  },
+  "clinic-57": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-58": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-59": {
+    "level": 1,
+    "concept": "divide staff roles",
+    "quote": "other to triage",
+    "status": "linked"
+  },
+  "clinic-60": {
+    "level": 1,
+    "concept": "divide staff roles",
+    "quote": "other handles initial triage",
+    "status": "linked"
+  },
+  "clinic-61": {
+    "level": 1,
+    "concept": "divide staff roles",
+    "quote": "other handles the form filling",
+    "status": "linked"
+  },
+  "clinic-62": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-63": {
+    "level": 1,
+    "concept": "merge triage and intake",
+    "quote": "handle both registration and triage",
+    "status": "linked"
+  },
+  "clinic-64": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "repeat"
+  },
+  "clinic-65": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-66": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-67": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-68": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-69": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "clinic-70": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-71": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-72": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-73": {
+    "level": 2,
+    "concept": "off-site intake",
+    "quote": "check in before arrival",
+    "status": "linked"
+  },
+  "clinic-74": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-75": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-76": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-77": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "clinic-78": {
+    "level": 1,
+    "concept": "divide staff roles",
+    "quote": "other on triage",
+    "status": "linked"
+  },
+  "clinic-79": {
+    "level": 1,
+    "concept": "divide staff roles",
+    "quote": "other handles patient flow",
+    "status": "linked"
+  },
+  "library-01": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-02": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-03": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-04": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-05": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-06": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-07": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-08": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-09": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-10": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-11": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-12": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-13": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-14": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-15": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-16": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-17": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-18": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-19": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-20": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-21": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-22": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-23": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-24": {
+    "level": 1,
+    "concept": "behavior cues",
+    "quote": "color-code areas for different purposes",
+    "status": "linked"
+  },
+  "library-25": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-26": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-27": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-28": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-29": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-30": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-31": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-32": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-33": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-34": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-35": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-36": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-37": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-38": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-39": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-40": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-41": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-42": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-43": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-44": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-45": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-46": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-47": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-48": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-49": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "library-50": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-51": {
+    "level": 1,
+    "concept": "behavior cues",
+    "quote": "visual cues for different areas",
+    "status": "linked"
+  },
+  "library-52": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-53": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-54": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-55": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-56": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "library-57": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-58": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-59": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-60": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-61": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-62": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-63": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "library-64": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-65": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "library-66": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-01": {
+    "level": 2,
+    "concept": "soil retention",
+    "quote": "mulching or canopy management",
+    "status": "linked"
+  },
+  "orchard-02": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-03": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-04": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "orchard-05": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-06": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-07": {
+    "level": 1,
+    "concept": "water lost in transit",
+    "quote": "checking for any leaks or inefficiencies",
+    "status": "linked"
+  },
+  "orchard-08": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-09": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-10": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-11": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "repeat"
+  },
+  "orchard-12": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-13": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-14": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-15": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-16": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-17": {
+    "level": 2,
+    "concept": "soil retention",
+    "quote": "mulching or pruning",
+    "status": "linked"
+  },
+  "orchard-18": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-19": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-20": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-21": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-22": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-23": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-24": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-25": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-26": {
+    "level": 2,
+    "concept": "soil retention",
+    "quote": "use mulch to retain soil",
+    "status": "linked"
+  },
+  "orchard-27": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-28": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-29": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-30": {
+    "level": 2,
+    "concept": "soil retention",
+    "quote": "combine with mulching to retain soil moisture",
+    "status": "linked"
+  },
+  "orchard-31": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-32": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-33": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-34": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-35": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-36": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-37": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-38": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-39": {
+    "level": 2,
+    "concept": "soil retention",
+    "quote": "mulching around the trees to retain moisture",
+    "status": "linked"
+  },
+  "orchard-40": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-41": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-42": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-43": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-44": {
+    "level": 2,
+    "concept": "soil retention",
+    "quote": "mulching around the trees",
+    "status": "linked"
+  },
+  "orchard-45": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-46": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-47": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-48": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-49": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-50": {
+    "level": 2,
+    "concept": "soil retention",
+    "quote": "Combine with mulching to retain",
+    "status": "linked"
+  },
+  "orchard-51": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-52": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-53": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-54": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-55": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-56": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-57": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-58": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-59": {
+    "level": 2,
+    "concept": "soil retention",
+    "quote": "using mulch to retain soil moisture",
+    "status": "linked"
+  },
+  "orchard-60": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-61": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-62": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-63": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-64": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-65": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-66": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-67": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-68": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-69": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-70": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-71": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-72": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "orchard-73": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-74": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "orchard-75": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-01": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "repeat"
+  },
+  "museum-02": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "linked"
+  },
+  "museum-03": {
+    "level": 2,
+    "concept": "live interpretation",
+    "quote": "a guided tour",
+    "status": "linked"
+  },
+  "museum-04": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "linked"
+  },
+  "museum-05": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-06": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-07": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-08": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-09": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "linked"
+  },
+  "museum-10": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-11": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-12": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-13": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "linked"
+  },
+  "museum-14": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-15": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-16": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-17": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-18": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-19": {
+    "level": 1,
+    "concept": "visitor device",
+    "quote": "QR codes that work with the phone's internet",
+    "status": "linked"
+  },
+  "museum-20": {
+    "level": 2,
+    "concept": "language access",
+    "quote": "different languages if the audience is diverse",
+    "status": "linked"
+  },
+  "museum-21": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "museum-22": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "linked"
+  },
+  "museum-23": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-24": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-25": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-26": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-27": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "linked"
+  },
+  "museum-28": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-29": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "linked"
+  },
+  "museum-30": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "linked"
+  },
+  "museum-31": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-32": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "museum-33": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-34": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-35": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "repeat"
+  },
+  "museum-36": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-37": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "linked"
+  },
+  "museum-38": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-39": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-40": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-41": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-42": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-43": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-44": {
+    "level": 1,
+    "concept": "visitor device",
+    "quote": "printed codes that link to audio or video",
+    "status": "linked"
+  },
+  "museum-45": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-46": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-47": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "linked"
+  },
+  "museum-48": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "linked"
+  },
+  "museum-49": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-50": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-51": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "museum-52": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "linked"
+  },
+  "museum-53": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "linked"
+  },
+  "museum-54": {
+    "level": 2,
+    "concept": "visitor as participant",
+    "quote": "quizzes or questions",
+    "status": "linked"
+  },
+  "museum-55": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "linked"
+  },
+  "museum-56": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "linked"
+  },
+  "museum-57": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-58": {
+    "level": 2,
+    "concept": "visitor as participant",
+    "quote": "puzzles or questions",
+    "status": "linked"
+  },
+  "museum-59": {
+    "level": 2,
+    "concept": "visitor as participant",
+    "quote": "a scavenger hunt",
+    "status": "linked"
+  },
+  "museum-60": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "linked"
+  },
+  "museum-61": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-62": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-63": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-64": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-65": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-66": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-67": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-68": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-69": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-70": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-71": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-72": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "museum-73": {
+    "level": 1,
+    "concept": "touch rather than reading",
+    "quote": "tactile elements",
+    "status": "linked"
+  },
+  "museum-74": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "school-01": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "weekly review",
+    "status": "linked"
+  },
+  "school-02": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "weekly review",
+    "status": "linked"
+  },
+  "school-03": {
+    "level": 2,
+    "concept": "active search",
+    "quote": "fraction scavenger hunt",
+    "status": "linked"
+  },
+  "school-04": {
+    "level": 2,
+    "concept": "peer explanation",
+    "quote": "explain their fractions to a partner",
+    "status": "linked"
+  },
+  "school-05": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "daily visual",
+    "status": "linked"
+  },
+  "school-06": {
+    "level": 2,
+    "concept": "peer explanation",
+    "quote": "discuss with peers",
+    "status": "linked"
+  },
+  "school-07": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "weekly review",
+    "status": "linked"
+  },
+  "school-08": {
+    "level": 1,
+    "concept": "applied example",
+    "quote": "pizza",
+    "status": "linked"
+  },
+  "school-09": {
+    "level": 2,
+    "concept": "peer explanation",
+    "quote": "explain their charts to peers",
+    "status": "linked"
+  },
+  "school-10": {
+    "level": 1,
+    "concept": "applied example",
+    "quote": "pizza slices or time",
+    "status": "linked"
+  },
+  "school-11": {
+    "level": 1,
+    "concept": "applied example",
+    "quote": "if you have a pizza",
+    "status": "mixed"
+  },
+  "school-12": {
+    "level": 1,
+    "concept": "physical representation",
+    "quote": "paper circles",
+    "status": "linked"
+  },
+  "school-13": {
+    "level": 2,
+    "concept": "peer explanation",
+    "quote": "explain their reasoning",
+    "status": "linked"
+  },
+  "school-14": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "daily visual",
+    "status": "linked"
+  },
+  "school-15": {
+    "level": 1,
+    "concept": "physical representation",
+    "quote": "paper circles",
+    "status": "linked"
+  },
+  "school-16": {
+    "level": 1,
+    "concept": "applied example",
+    "quote": "pizza",
+    "status": "linked"
+  },
+  "school-17": {
+    "level": 1,
+    "concept": "applied example",
+    "quote": "pizza",
+    "status": "linked"
+  },
+  "school-18": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "Repeat this activity weekly",
+    "status": "linked"
+  },
+  "school-19": {
+    "level": 1,
+    "concept": "physical representation",
+    "quote": "paper circles",
+    "status": "mixed"
+  },
+  "school-20": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "Repeat this activity weekly",
+    "status": "linked"
+  },
+  "school-21": {
+    "level": 1,
+    "concept": "physical representation",
+    "quote": "paper circles",
+    "status": "linked"
+  },
+  "school-22": {
+    "level": 1,
+    "concept": "physical representation",
+    "quote": "paper circles",
+    "status": "linked"
+  },
+  "school-23": {
+    "level": 1,
+    "concept": "applied example",
+    "quote": "pizza",
+    "status": "linked"
+  },
+  "school-24": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "daily review task",
+    "status": "linked"
+  },
+  "school-25": {
+    "level": 1,
+    "concept": "applied example",
+    "quote": "pizza",
+    "status": "linked"
+  },
+  "school-26": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "school-27": {
+    "level": 2,
+    "concept": "peer explanation",
+    "quote": "explain the fractions in groups",
+    "status": "linked"
+  },
+  "school-28": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "daily 5-minute recap",
+    "status": "linked"
+  },
+  "school-29": {
+    "level": 1,
+    "concept": "applied example",
+    "quote": "pizza",
+    "status": "linked"
+  },
+  "school-30": {
+    "level": 2,
+    "concept": "peer explanation",
+    "quote": "Pair students for discussions",
+    "status": "linked"
+  },
+  "school-31": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "school-32": {
+    "level": 2,
+    "concept": "cross-subject transfer",
+    "quote": "science for data representation",
+    "status": "linked"
+  },
+  "school-33": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "regular review sessions",
+    "status": "linked"
+  },
+  "school-34": {
+    "level": 2,
+    "concept": "peer explanation",
+    "quote": "then discuss them",
+    "status": "linked"
+  },
+  "school-35": {
+    "level": 2,
+    "concept": "peer explanation",
+    "quote": "in groups, then discuss",
+    "status": "linked"
+  },
+  "school-36": {
+    "level": 1,
+    "concept": "applied example",
+    "quote": "pizza",
+    "status": "linked"
+  },
+  "school-37": {
+    "level": 1,
+    "concept": "applied example",
+    "quote": "pizza",
+    "status": "linked"
+  },
+  "school-38": {
+    "level": 1,
+    "concept": "physical representation",
+    "quote": "paper circles",
+    "status": "linked"
+  },
+  "school-39": {
+    "level": 1,
+    "concept": "applied example",
+    "quote": "pizza",
+    "status": "linked"
+  },
+  "school-40": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "school-41": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "subsequent lessons",
+    "status": "linked"
+  },
+  "school-42": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "weekly review",
+    "status": "linked"
+  },
+  "school-43": {
+    "level": 1,
+    "concept": "physical representation",
+    "quote": "paper circles",
+    "status": "linked"
+  },
+  "school-44": {
+    "level": 1,
+    "concept": "physical representation",
+    "quote": "paper circles",
+    "status": "linked"
+  },
+  "school-45": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "school-46": {
+    "level": 1,
+    "concept": "physical representation",
+    "quote": "paper circles",
+    "status": "linked"
+  },
+  "school-47": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "over several weeks",
+    "status": "linked"
+  },
+  "school-48": {
+    "level": 1,
+    "concept": "collaborative work",
+    "quote": "collaborate on pie charts",
+    "status": "linked"
+  },
+  "school-49": {
+    "level": 1,
+    "concept": "applied example",
+    "quote": "pizza",
+    "status": "linked"
+  },
+  "school-50": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "weekly review",
+    "status": "linked"
+  },
+  "school-51": {
+    "level": 2,
+    "concept": "resource allocation",
+    "quote": "sharing pizza or dividing resources",
+    "status": "linked"
+  },
+  "school-52": {
+    "level": 1,
+    "concept": "collaborative work",
+    "quote": "group work where they create their own",
+    "status": "linked"
+  },
+  "school-53": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "regular review sessions",
+    "status": "linked"
+  },
+  "school-54": {
+    "level": 1,
+    "concept": "applied example",
+    "quote": "pizza",
+    "status": "linked"
+  },
+  "school-55": {
+    "level": 2,
+    "concept": "peer explanation",
+    "quote": "group work to discuss and explain",
+    "status": "linked"
+  },
+  "school-56": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "weekly review",
+    "status": "linked"
+  },
+  "school-57": {
+    "level": 2,
+    "concept": "peer explanation",
+    "quote": "discuss, and then explain",
+    "status": "linked"
+  },
+  "school-58": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "Revisit these charts weekly",
+    "status": "linked"
+  },
+  "school-59": {
+    "level": 2,
+    "concept": "resource allocation",
+    "quote": "how many slices is 3/4?",
+    "status": "linked"
+  },
+  "school-60": {
+    "level": 2,
+    "concept": "peer explanation",
+    "quote": "discuss them",
+    "status": "linked"
+  },
+  "school-61": {
+    "level": 2,
+    "concept": "peer explanation",
+    "quote": "peer teaching",
+    "status": "linked"
+  },
+  "school-62": {
+    "level": 1,
+    "concept": "applied example",
+    "quote": "pizza",
+    "status": "linked"
+  },
+  "school-63": {
+    "level": 1,
+    "concept": "collaborative work",
+    "quote": "group activities where they create",
+    "status": "linked"
+  },
+  "school-64": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "school-65": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "weekly review",
+    "status": "linked"
+  },
+  "school-66": {
+    "level": 1,
+    "concept": "applied example",
+    "quote": "pizza",
+    "status": "linked"
+  },
+  "school-67": {
+    "level": 1,
+    "concept": "applied example",
+    "quote": "pizza",
+    "status": "linked"
+  },
+  "school-68": {
+    "level": 1,
+    "concept": "applied example",
+    "quote": "pizza",
+    "status": "linked"
+  },
+  "school-69": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "daily visual",
+    "status": "linked"
+  },
+  "school-70": {
+    "level": 1,
+    "concept": "matching game",
+    "quote": "a game where they have to divide",
+    "status": "linked"
+  },
+  "school-71": {
+    "level": 2,
+    "concept": "peer explanation",
+    "quote": "group work where they create and explain",
+    "status": "linked"
+  },
+  "school-72": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "weekly review",
+    "status": "linked"
+  },
+  "school-73": {
+    "level": 2,
+    "concept": "cross-subject transfer",
+    "quote": "sports team shares or time",
+    "status": "linked"
+  },
+  "school-74": {
+    "level": 1,
+    "concept": "matching game",
+    "quote": "match fractions to the pie charts",
+    "status": "linked"
+  },
+  "school-75": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "weekly review",
+    "status": "linked"
+  },
+  "school-76": {
+    "level": 1,
+    "concept": "spaced review",
+    "quote": "weekly review",
+    "status": "linked"
+  },
+  "food-01": {
+    "level": 1,
+    "concept": "buffer stock",
+    "quote": "buffer",
+    "status": "linked"
+  },
+  "food-02": {
+    "level": 1,
+    "concept": "staff or diner feedback",
+    "quote": "surveys",
+    "status": "linked"
+  },
+  "food-03": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-04": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-05": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-06": {
+    "level": 1,
+    "concept": "within-service measurements",
+    "quote": "how much is being taken each hour",
+    "status": "linked"
+  },
+  "food-07": {
+    "level": 1,
+    "concept": "diner counts",
+    "quote": "how many people",
+    "status": "linked"
+  },
+  "food-08": {
+    "level": 1,
+    "concept": "staff or diner feedback",
+    "quote": "involve staff",
+    "status": "linked"
+  },
+  "food-09": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-10": {
+    "level": 1,
+    "concept": "within-service measurements",
+    "quote": "adjust in real-time",
+    "status": "linked"
+  },
+  "food-11": {
+    "level": 1,
+    "concept": "diner counts",
+    "quote": "how many people",
+    "status": "linked"
+  },
+  "food-12": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-13": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-14": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-15": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-16": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "food-17": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-18": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-19": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-20": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-21": {
+    "level": 1,
+    "concept": "supplier orders",
+    "quote": "ordered from suppliers",
+    "status": "linked"
+  },
+  "food-22": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-23": {
+    "level": 1,
+    "concept": "diner counts",
+    "quote": "how many people",
+    "status": "linked"
+  },
+  "food-24": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-25": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-26": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-27": {
+    "level": 1,
+    "concept": "within-service measurements",
+    "quote": "adjust the forecast on the fly",
+    "status": "linked"
+  },
+  "food-28": {
+    "level": 1,
+    "concept": "buffer stock",
+    "quote": "buffer",
+    "status": "linked"
+  },
+  "food-29": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-30": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-31": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-32": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-33": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-34": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-35": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-36": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-37": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-38": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-39": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-40": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "food-41": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-42": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-43": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-44": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "food-45": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-46": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-47": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-48": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-49": {
+    "level": 1,
+    "concept": "staff or diner feedback",
+    "quote": "staff in providing feedback",
+    "status": "linked"
+  },
+  "food-50": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-51": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-52": {
+    "level": 1,
+    "concept": "within-service measurements",
+    "quote": "update forecasts in real-time",
+    "status": "linked"
+  },
+  "food-53": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-54": {
+    "level": 1,
+    "concept": "diner counts",
+    "quote": "how many people",
+    "status": "linked"
+  },
+  "food-55": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-56": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-57": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-58": {
+    "level": 2,
+    "concept": "redistribute surplus",
+    "quote": "any leftovers are donated",
+    "status": "linked"
+  },
+  "food-59": {
+    "level": 1,
+    "concept": "diner counts",
+    "quote": "how many people",
+    "status": "linked"
+  },
+  "food-60": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-61": {
+    "level": 1,
+    "concept": "buffer stock",
+    "quote": "buffer",
+    "status": "linked"
+  },
+  "food-62": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-63": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-64": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-65": {
+    "level": 1,
+    "concept": "buffer stock",
+    "quote": "buffer",
+    "status": "linked"
+  },
+  "food-66": {
+    "level": 1,
+    "concept": "diner counts",
+    "quote": "how many people",
+    "status": "linked"
+  },
+  "food-67": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-68": {
+    "level": 1,
+    "concept": "supplier orders",
+    "quote": "amount ordered each day",
+    "status": "linked"
+  },
+  "food-69": {
+    "level": 1,
+    "concept": "within-service measurements",
+    "quote": "sales during the day",
+    "status": "linked"
+  },
+  "food-70": {
+    "level": 1,
+    "concept": "supplier orders",
+    "quote": "amount of food ordered each day",
+    "status": "linked"
+  },
+  "food-71": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-72": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-73": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "food-74": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-01": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-02": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-03": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-04": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-05": {
+    "level": 1,
+    "concept": "immobilize contents",
+    "quote": "arrangement of the pottery to prevent shifting",
+    "status": "linked"
+  },
+  "package-06": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-07": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-08": {
+    "level": 1,
+    "concept": "immobilize contents",
+    "quote": "arrangement of the items to prevent movement",
+    "status": "linked"
+  },
+  "package-09": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-10": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-11": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-12": {
+    "level": 1,
+    "concept": "immobilize contents",
+    "quote": "compressed to prevent shifting",
+    "status": "linked"
+  },
+  "package-13": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-14": {
+    "level": 1,
+    "concept": "spatial packing",
+    "quote": "gel in the bottom and foam around",
+    "status": "linked"
+  },
+  "package-15": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-16": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-17": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-18": {
+    "level": 1,
+    "concept": "immobilize contents",
+    "quote": "sealed to prevent any movement",
+    "status": "linked"
+  },
+  "package-19": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-20": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-21": {
+    "level": 1,
+    "concept": "spatial packing",
+    "quote": "air pillows for corners",
+    "status": "linked"
+  },
+  "package-22": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-23": {
+    "level": 1,
+    "concept": "compression or fill",
+    "quote": "overfilled or underfilled",
+    "status": "linked"
+  },
+  "package-24": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-25": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-26": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-27": {
+    "level": 1,
+    "concept": "immobilize contents",
+    "quote": "prevent movement",
+    "status": "linked"
+  },
+  "package-28": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-29": {
+    "level": 2,
+    "concept": "structural restraint",
+    "quote": "dividers to keep the pottery in place",
+    "status": "linked"
+  },
+  "package-30": {
+    "level": 1,
+    "concept": "immobilize contents",
+    "quote": "prevent the pottery from shifting",
+    "status": "linked"
+  },
+  "package-31": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-32": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-33": {
+    "level": 1,
+    "concept": "spatial packing",
+    "quote": "bubble wrap on the sides",
+    "status": "linked"
+  },
+  "package-34": {
+    "level": 1,
+    "concept": "immobilize contents",
+    "quote": "sealed to prevent any movement",
+    "status": "linked"
+  },
+  "package-35": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-36": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-37": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-38": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-39": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-40": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-41": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-42": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-43": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-44": {
+    "level": 1,
+    "concept": "immobilize contents",
+    "quote": "prevent movement",
+    "status": "linked"
+  },
+  "package-45": {
+    "level": 1,
+    "concept": "compression or fill",
+    "quote": "prevent them from flattening",
+    "status": "linked"
+  },
+  "package-46": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-47": {
+    "level": 1,
+    "concept": "immobilize contents",
+    "quote": "snug and not moving",
+    "status": "linked"
+  },
+  "package-48": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-49": {
+    "level": 1,
+    "concept": "layered roles",
+    "quote": "bubble wrap for secondary",
+    "status": "linked"
+  },
+  "package-50": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-51": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-52": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-53": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-54": {
+    "level": 2,
+    "concept": "structural restraint",
+    "quote": "cross-bracing",
+    "status": "linked"
+  },
+  "package-55": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-56": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-57": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-58": {
+    "level": 1,
+    "concept": "immobilize contents",
+    "quote": "prevent movement",
+    "status": "linked"
+  },
+  "package-59": {
+    "level": 1,
+    "concept": "layered roles",
+    "quote": "air pillows for additional support",
+    "status": "linked"
+  },
+  "package-60": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-61": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-62": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-63": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-64": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-65": {
+    "level": 1,
+    "concept": "spatial packing",
+    "quote": "arrangement of the cushioning",
+    "status": "linked"
+  },
+  "package-66": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-67": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-68": {
+    "level": 2,
+    "concept": "structural restraint",
+    "quote": "rigid outer shell",
+    "status": "linked"
+  },
+  "package-69": {
+    "level": 1,
+    "concept": "immobilize contents",
+    "quote": "properly arranged to prevent movement",
+    "status": "linked"
+  },
+  "package-70": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-71": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-72": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "package-73": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-01": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-02": {
+    "level": 1,
+    "concept": "cache selection",
+    "quote": "least recently used",
+    "status": "linked"
+  },
+  "software-03": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-04": {
+    "level": 1,
+    "concept": "version checking",
+    "quote": "etag",
+    "status": "linked"
+  },
+  "software-05": {
+    "level": 1,
+    "concept": "cache selection",
+    "quote": "frequently searched",
+    "status": "linked"
+  },
+  "software-06": {
+    "level": 1,
+    "concept": "version checking",
+    "quote": "version number",
+    "status": "linked"
+  },
+  "software-07": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-08": {
+    "level": 1,
+    "concept": "version checking",
+    "quote": "server's last update time",
+    "status": "linked"
+  },
+  "software-09": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-10": {
+    "level": 2,
+    "concept": "merge concurrent requests",
+    "quote": "flag to prevent multiple requests for the same query",
+    "status": "linked"
+  },
+  "software-11": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-12": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "software-13": {
+    "level": 1,
+    "concept": "version checking",
+    "quote": "version number",
+    "status": "linked"
+  },
+  "software-14": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-15": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-16": {
+    "level": 1,
+    "concept": "version checking",
+    "quote": "version number",
+    "status": "linked"
+  },
+  "software-17": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-18": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-19": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-20": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-21": {
+    "level": 1,
+    "concept": "version checking",
+    "quote": "version number",
+    "status": "linked"
+  },
+  "software-22": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-23": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-24": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-25": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-26": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-27": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-28": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-29": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-30": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-31": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-32": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-33": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-34": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-35": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-36": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-37": {
+    "level": 1,
+    "concept": "cache selection",
+    "quote": "last N searches",
+    "status": "linked"
+  },
+  "software-38": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-39": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-40": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-41": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-42": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-43": {
+    "level": 1,
+    "concept": "version checking",
+    "quote": "version number",
+    "status": "linked"
+  },
+  "software-44": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-45": {
+    "level": 1,
+    "concept": "cache selection",
+    "quote": "least recently used",
+    "status": "linked"
+  },
+  "software-46": {
+    "level": 1,
+    "concept": "version checking",
+    "quote": "versioning",
+    "status": "linked"
+  },
+  "software-47": {
+    "level": 1,
+    "concept": "user refresh",
+    "quote": "manually refreshed",
+    "status": "linked"
+  },
+  "software-48": {
+    "level": 1,
+    "concept": "cache selection",
+    "quote": "least recently used",
+    "status": "linked"
+  },
+  "software-49": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-50": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-51": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-52": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-53": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-54": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-55": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-56": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-57": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-58": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-59": {
+    "level": 2,
+    "concept": "reuse related queries",
+    "quote": "a similar query, the cached data can be reused",
+    "status": "linked"
+  },
+  "software-60": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-61": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-62": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "software-63": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-64": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-65": {
+    "level": 1,
+    "concept": "cache selection",
+    "quote": "only store the most recent results",
+    "status": "linked"
+  },
+  "software-66": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "software-67": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-68": {
+    "level": 1,
+    "concept": "version checking",
+    "quote": "version number",
+    "status": "linked"
+  },
+  "software-69": {
+    "level": 1,
+    "concept": "version checking",
+    "quote": "version number",
+    "status": "linked"
+  },
+  "software-70": {
+    "level": 1,
+    "concept": "user refresh",
+    "quote": "manually cleared",
+    "status": "linked"
+  },
+  "software-71": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "software-72": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "software-73": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-01": {
+    "level": 1,
+    "concept": "convert interested visitors",
+    "quote": "didn't buy",
+    "status": "linked"
+  },
+  "theater-02": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "theater-03": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-04": {
+    "level": 1,
+    "concept": "group attendance",
+    "quote": "group tickets",
+    "status": "linked"
+  },
+  "theater-05": {
+    "level": 1,
+    "concept": "convert interested visitors",
+    "quote": "email marketing for those who have shown interest",
+    "status": "linked"
+  },
+  "theater-06": {
+    "level": 1,
+    "concept": "group attendance",
+    "quote": "group tickets",
+    "status": "linked"
+  },
+  "theater-07": {
+    "level": 2,
+    "concept": "audience recruitment",
+    "quote": "referral program",
+    "status": "linked"
+  },
+  "theater-08": {
+    "level": 1,
+    "concept": "convert interested visitors",
+    "quote": "didn't buy",
+    "status": "linked"
+  },
+  "theater-09": {
+    "level": 1,
+    "concept": "added benefits",
+    "quote": "free snacks",
+    "status": "linked"
+  },
+  "theater-10": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-11": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-12": {
+    "level": 1,
+    "concept": "group attendance",
+    "quote": "group tickets",
+    "status": "linked"
+  },
+  "theater-13": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-14": {
+    "level": 2,
+    "concept": "patron retention",
+    "quote": "loyalty program",
+    "status": "linked"
+  },
+  "theater-15": {
+    "level": 2,
+    "concept": "change the event",
+    "quote": "free previews or special events",
+    "status": "linked"
+  },
+  "theater-16": {
+    "level": 2,
+    "concept": "patron retention",
+    "quote": "loyalty program",
+    "status": "mixed"
+  },
+  "theater-17": {
+    "level": 1,
+    "concept": "convert interested visitors",
+    "quote": "didn't buy",
+    "status": "linked"
+  },
+  "theater-18": {
+    "level": 1,
+    "concept": "convert interested visitors",
+    "quote": "didn't buy",
+    "status": "linked"
+  },
+  "theater-19": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-20": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-21": {
+    "level": 1,
+    "concept": "added benefits",
+    "quote": "free item with a purchase",
+    "status": "linked"
+  },
+  "theater-22": {
+    "level": 2,
+    "concept": "audience recruitment",
+    "quote": "referral program",
+    "status": "linked"
+  },
+  "theater-23": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-24": {
+    "level": 1,
+    "concept": "added benefits",
+    "quote": "Free snacks",
+    "status": "linked"
+  },
+  "theater-25": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-26": {
+    "level": 1,
+    "concept": "group attendance",
+    "quote": "group tickets",
+    "status": "linked"
+  },
+  "theater-27": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-28": {
+    "level": 2,
+    "concept": "benefit of sparse attendance",
+    "quote": "better seats, lower crowds",
+    "status": "linked"
+  },
+  "theater-29": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-30": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-31": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-32": {
+    "level": 1,
+    "concept": "added benefits",
+    "quote": "discounted concessions",
+    "status": "linked"
+  },
+  "theater-33": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-34": {
+    "level": 1,
+    "concept": "convert interested visitors",
+    "quote": "didn't buy",
+    "status": "linked"
+  },
+  "theater-35": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-36": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-37": {
+    "level": 1,
+    "concept": "reduce attendance costs",
+    "quote": "free parking",
+    "status": "linked"
+  },
+  "theater-38": {
+    "level": 1,
+    "concept": "contest",
+    "quote": "contest",
+    "status": "linked"
+  },
+  "theater-39": {
+    "level": 1,
+    "concept": "contest",
+    "quote": "contest",
+    "status": "linked"
+  },
+  "theater-40": {
+    "level": 1,
+    "concept": "convert interested visitors",
+    "quote": "didn't buy",
+    "status": "linked"
+  },
+  "theater-41": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-42": {
+    "level": 1,
+    "concept": "early access",
+    "quote": "early-bird access",
+    "status": "linked"
+  },
+  "theater-43": {
+    "level": 1,
+    "concept": "group attendance",
+    "quote": "group tickets",
+    "status": "linked"
+  },
+  "theater-44": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-45": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-46": {
+    "level": 1,
+    "concept": "group attendance",
+    "quote": "group tickets",
+    "status": "linked"
+  },
+  "theater-47": {
+    "level": 1,
+    "concept": "convert interested visitors",
+    "quote": "didn't buy",
+    "status": "linked"
+  },
+  "theater-48": {
+    "level": 1,
+    "concept": "group attendance",
+    "quote": "group tickets",
+    "status": "linked"
+  },
+  "theater-49": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-50": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-51": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-52": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-53": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-54": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-55": {
+    "level": 1,
+    "concept": "contest",
+    "quote": "contest",
+    "status": "linked"
+  },
+  "theater-56": {
+    "level": 2,
+    "concept": "audience recruitment",
+    "quote": "referral program",
+    "status": "linked"
+  },
+  "theater-57": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-58": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-59": {
+    "level": 1,
+    "concept": "early access",
+    "quote": "first few days to create urgency",
+    "status": "linked"
+  },
+  "theater-60": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "theater-61": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-62": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "theater-63": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-64": {
+    "level": 1,
+    "concept": "email outreach",
+    "quote": "email marketing",
+    "status": "linked"
+  },
+  "theater-65": {
+    "level": 1,
+    "concept": "reduce attendance costs",
+    "quote": "free parking",
+    "status": "linked"
+  },
+  "theater-66": {
+    "level": 1,
+    "concept": "contest",
+    "quote": "contest",
+    "status": "linked"
+  },
+  "theater-67": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-68": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-69": {
+    "level": 1,
+    "concept": "added benefits",
+    "quote": "free program",
+    "status": "linked"
+  },
+  "theater-70": {
+    "level": 1,
+    "concept": "convert interested visitors",
+    "quote": "didn't buy",
+    "status": "linked"
+  },
+  "theater-71": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-72": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "theater-73": {
+    "level": 1,
+    "concept": "group attendance",
+    "quote": "group tickets",
+    "status": "linked"
+  },
+  "beach-01": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-02": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-03": {
+    "level": 1,
+    "concept": "education",
+    "quote": "educational",
+    "status": "linked"
+  },
+  "beach-04": {
+    "level": 1,
+    "concept": "consequence framing",
+    "quote": "consequences of littering",
+    "status": "linked"
+  },
+  "beach-05": {
+    "level": 2,
+    "concept": "cleanup mobilization",
+    "quote": "community clean-ups",
+    "status": "linked"
+  },
+  "beach-06": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-07": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-08": {
+    "level": 2,
+    "concept": "cleanup mobilization",
+    "quote": "beach clean-ups or recycling",
+    "status": "linked"
+  },
+  "beach-09": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-10": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-11": {
+    "level": 1,
+    "concept": "education",
+    "quote": "educational",
+    "status": "linked"
+  },
+  "beach-12": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-13": {
+    "level": 1,
+    "concept": "consequence framing",
+    "quote": "impact",
+    "status": "linked"
+  },
+  "beach-14": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-15": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-16": {
+    "level": 1,
+    "concept": "education",
+    "quote": "educational",
+    "status": "linked"
+  },
+  "beach-17": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-18": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-19": {
+    "level": 1,
+    "concept": "education",
+    "quote": "beach etiquette",
+    "status": "linked"
+  },
+  "beach-20": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-21": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-22": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-23": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-24": {
+    "level": 2,
+    "concept": "local reporting",
+    "quote": "sign-up sheet for reports",
+    "status": "linked"
+  },
+  "beach-25": {
+    "level": 1,
+    "concept": "education",
+    "quote": "educational",
+    "status": "linked"
+  },
+  "beach-26": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-27": {
+    "level": 1,
+    "concept": "education",
+    "quote": "beach conservation",
+    "status": "linked"
+  },
+  "beach-28": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-29": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "repeat"
+  },
+  "beach-30": {
+    "level": 2,
+    "concept": "financial deterrent",
+    "quote": "small fee for littering",
+    "status": "linked"
+  },
+  "beach-31": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-32": {
+    "level": 1,
+    "concept": "community placement",
+    "quote": "volunteers to help place",
+    "status": "linked"
+  },
+  "beach-33": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-34": {
+    "level": 1,
+    "concept": "community placement",
+    "quote": "volunteers",
+    "status": "linked"
+  },
+  "beach-35": {
+    "level": 1,
+    "concept": "education",
+    "quote": "educational",
+    "status": "linked"
+  },
+  "beach-36": {
+    "level": 2,
+    "concept": "financial deterrent",
+    "quote": "small penalty for littering",
+    "status": "linked"
+  },
+  "beach-37": {
+    "level": 1,
+    "concept": "education",
+    "quote": "educational",
+    "status": "linked"
+  },
+  "beach-38": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-39": {
+    "level": 2,
+    "concept": "community enforcement",
+    "quote": "local group that can help enforce the rules",
+    "status": "linked"
+  },
+  "beach-40": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-41": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-42": {
+    "level": 2,
+    "concept": "cleanup mobilization",
+    "quote": "beach clean-ups or recycling",
+    "status": "linked"
+  },
+  "beach-43": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-44": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-45": {
+    "level": 1,
+    "concept": "external partnership",
+    "quote": "partnerships with local businesses",
+    "status": "linked"
+  },
+  "beach-46": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-47": {
+    "level": 1,
+    "concept": "social outreach",
+    "quote": "social media",
+    "status": "linked"
+  },
+  "beach-48": {
+    "level": 2,
+    "concept": "carry-out supplies",
+    "quote": "reusable cloth bags",
+    "status": "linked"
+  },
+  "beach-49": {
+    "level": 1,
+    "concept": "education",
+    "quote": "education campaigns",
+    "status": "linked"
+  },
+  "beach-50": {
+    "level": 2,
+    "concept": "cleanup mobilization",
+    "quote": "community-led cleanup events",
+    "status": "linked"
+  },
+  "beach-51": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-52": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-53": {
+    "level": 1,
+    "concept": "education",
+    "quote": "educational",
+    "status": "linked"
+  },
+  "beach-54": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-55": {
+    "level": 1,
+    "concept": "external partnership",
+    "quote": "collaborate with local artists",
+    "status": "linked"
+  },
+  "beach-56": {
+    "level": 1,
+    "concept": "social outreach",
+    "quote": "social media",
+    "status": "linked"
+  },
+  "beach-57": {
+    "level": 1,
+    "concept": "consequence framing",
+    "quote": "positive language",
+    "status": "linked"
+  },
+  "beach-58": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-59": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "mixed"
+  },
+  "beach-60": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-61": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-62": {
+    "level": 1,
+    "concept": "education",
+    "quote": "educational",
+    "status": "linked"
+  },
+  "beach-63": {
+    "level": 2,
+    "concept": "feedback on litter",
+    "quote": "real-time litter data",
+    "status": "linked"
+  },
+  "beach-64": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-65": {
+    "level": 1,
+    "concept": "community placement",
+    "quote": "volunteers to help with placement",
+    "status": "linked"
+  },
+  "beach-66": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-67": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-68": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "beach-69": {
+    "level": 1,
+    "concept": "education",
+    "quote": "recycling info",
+    "status": "linked"
+  },
+  "beach-70": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-01": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-02": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-03": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-04": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-05": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-06": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-07": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-08": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-09": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-10": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-11": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-12": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-13": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-14": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-15": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-16": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-17": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-18": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-19": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-20": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-21": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-22": {
+    "level": 0,
+    "concept": "",
+    "quote": "",
+    "status": "repeat"
+  },
+  "warehouse-23": {
+    "level": 1,
+    "concept": "worker practice",
+    "quote": "training session to ensure they can see the labels from a distance",
+    "status": "linked"
+  },
+  "warehouse-24": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-25": {
+    "level": 2,
+    "concept": "shelf grouping",
+    "quote": "similar items are grouped together",
+    "status": "linked"
+  },
+  "warehouse-26": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-27": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-28": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-29": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-30": {
+    "level": 1,
+    "concept": "worker practice",
+    "quote": "regular training sessions",
+    "status": "linked"
+  },
+  "warehouse-31": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-32": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-33": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-34": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-35": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-36": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-37": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-38": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-39": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-40": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-41": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-42": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-43": {
+    "level": 2,
+    "concept": "separate similar goods",
+    "quote": "similar products are not grouped together",
+    "status": "linked"
+  },
+  "warehouse-44": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-45": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-46": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-47": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-48": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-49": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-50": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-51": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-52": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-53": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-54": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-55": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-56": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-57": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-58": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-59": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-60": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-61": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-62": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-63": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-64": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-65": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-66": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-67": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-68": {
+    "level": 0,
+    "status": "linked",
+    "quote": "",
+    "concept": ""
+  },
+  "warehouse-69": {
+    "level": 1,
+    "concept": "identify discriminating features",
+    "quote": "identify key difference points",
+    "status": "linked"
+  },
+  "warehouse-70": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "before picking",
+    "status": "linked"
+  },
+  "warehouse-71": {
+    "level": 2,
+    "concept": "shelf grouping",
+    "quote": "grouped by type",
+    "status": "linked"
+  },
+  "warehouse-72": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "check labels",
+    "status": "linked"
+  },
+  "warehouse-73": {
+    "level": 1,
+    "concept": "pre-pick check",
+    "quote": "verify labels before retrieving",
+    "status": "linked"
+  }
+}

@@ -1,0 +1,12 @@
+sound|theme|Suggest a focus for an audio walk through a busy harbor.|ship horns and bells|workers loading cargo
+cloth|theme|Suggest a theme for an exhibition about how people use cloth.|fashion and clothing|curtains and home furnishings
+park|theme|Propose a subject for a photo essay about a park in winter.|frost and ice patterns|birds and other wildlife
+market|theme|Suggest a topic for a podcast episode about a street market.|vendors and their personal stories|prices and bargaining
+shoe|theme|Suggest a focus for a hands-on workshop for children about shoes.|tying laces|making and comparing footprints
+clock|theme|Suggest an angle for a short documentary about how people keep time.|mechanical clocks and watches|the sun and shadows
+buffet|cause|A cafeteria switches to smaller plates to reduce food waste. How could this actually increase waste?|people make extra trips and take too much|more food left on the serving line gets thrown away
+bus|cause|A town makes buses free to reduce car traffic. How could car traffic actually increase?|crowding pushes former bus riders into cars|extra bus stops slow cars and cause detours
+quiet|cause|An office creates silent work rooms. How could this make the rest of the office louder?|talkers are concentrated in less space|people hold more meetings in the open office
+fast|cause|A coffee shop adds mobile ordering. How could this increase the wait for walk-in customers?|staff prioritize mobile orders|order volume exceeds kitchen capacity
+trees|cause|A city offers a prize for each new tree planted. How could this leave fewer trees alive after five years?|new saplings die from lack of care|mature trees are removed to make room
+museum|cause|A museum offers free weekend admission to attract visitors. How could annual attendance actually fall?|weekend crowds discourage visits|lost revenue leads to fewer exhibits

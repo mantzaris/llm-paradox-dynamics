@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where did the explanation move? • Qwen3-4B</title>
+<style>
+:root{--ink:#14343b;--blue:#34577b;--teal:#07685f;--coral:#a34115;--muted:#455e64;--hair:#ceded9;--wash:#edf4f1;--cream:#fbfcf9}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.52 system-ui,sans-serif}main{max-width:1150px;margin:0 auto;padding:26px 38px 70px}
+h1,h2,h3,p{margin:0}h1,h2{font:normal 43px/1.14 Georgia,serif;letter-spacing:-.02em}h1{margin:18px 0 9px}h2{font-size:28px;margin-bottom:6px}h3{font-size:16px}
+header,.tag,label{font-size:11px;text-transform:uppercase;letter-spacing:.105em;color:var(--teal);font-weight:750}header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--hair)}
+.intro{color:var(--muted);max-width:890px;font-size:16px}label,select{display:block;min-width:0}button,select{font:600 14px system-ui;color:var(--ink);background:white;border:1px solid #a5bdb5;border-radius:6px;min-height:40px;padding:8px 11px;cursor:pointer}
+select{width:100%;margin-top:5px;text-overflow:ellipsis}button:hover,button.active{border-color:var(--teal);background:var(--teal);color:white}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.flex{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.form{display:grid;grid-template-columns:1.18fr 1.1fr 1fr 1fr 1fr;gap:14px;padding:20px 0 21px}
+#overview{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hair);border-block:1px solid var(--hair)}
+.metric{background:white;padding:13px 19px;color:var(--muted);font-size:13px}
+.metric strong{color:var(--ink);display:block;font-size:28px;line-height:1.15;font-weight:700;margin:2px 0 4px}
+#overview .metric:last-child strong{color:var(--teal)}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:34px;margin:27px 0 20px}.small,small,details{font-size:13px;color:var(--muted)}
+#matrix{display:grid;grid-template-columns:1.35fr repeat(5,1fr);gap:4px;margin:15px 0 12px;align-items:stretch}
+.col,.axis{display:flex;justify-content:center;align-items:center;text-align:center;font-size:12px;font-weight:650;line-height:1.2;color:var(--muted);overflow-wrap:anywhere}
+.axis{text-align:left;justify-content:flex-start}
+.cell{position:relative;min-height:43px;padding:5px 0;border:1px solid transparent;font-size:16px;color:var(--ink);border-radius:4px;background:var(--paint)}
+.cell.active,.cell:hover{color:var(--ink);background:var(--paint);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.cell:disabled{opacity:.54;cursor:default;background:#f1f4f2;box-shadow:none;border-color:transparent}
+#legend{gap:12px;font-size:12px;color:var(--muted)}.swatch{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:middle;border-radius:2px}
+#bars{margin:16px 0 10px}.barrow{margin-bottom:9px}.barline{display:flex;align-items:center;gap:8px;height:17px}.track{width:calc(100% - 57px);height:8px;background:#e8eeeb}.fill{height:100%}.percent{width:48px;font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+.barlabel{font-size:13px;font-weight:600}.controls{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid var(--hair);padding:18px 0 12px}
+#filters button,.nav button{font-size:13px;padding:6px 10px;min-height:35px}
+#question{font-size:21px;margin:6px 0 10px;max-width:980px;line-height:1.34}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:16px 0}
+article{border:1px solid var(--hair);border-top:3px solid var(--blue);padding:17px;background:white;overflow-wrap:anywhere}
+article+article{border-top-color:var(--coral)}article .tag{color:var(--blue)}article+article .tag{color:var(--coral)}
+article .answer{font-size:16px;white-space:pre-wrap;margin:13px 0;min-height:70px}
+article .type{font-size:17px;font-weight:650;margin-top:4px}article small{display:block}
+#position{font-size:13px;min-width:65px;text-align:center}
+#items{margin-top:10px}#items select{max-width:100%;margin:6px 0 14px;font-weight:500}
+details{margin-top:25px;border-top:1px solid var(--hair);padding-top:13px}summary{cursor:pointer;color:var(--teal);font-weight:700}
+details p{max-width:930px;margin:9px 0}.empty{padding:20px;background:var(--wash)}
+@media(max-width:860px){.form{grid-template-columns:1fr 1fr 1fr}.grid{grid-template-columns:1fr;gap:24px}.metric{padding:10px 13px}#overview{grid-template-columns:1fr 1fr}}
+@media(max-width:570px){main{padding:18px 14px 50px}h1{font-size:33px}.form{grid-template-columns:1fr 1fr;gap:10px}label,header,.tag{font-size:10px}.form label:first-child{grid-column:1/-1}select{font-size:13px;padding:7px}.grid{margin-top:20px}.cards{grid-template-columns:1fr}h2{font-size:24px}.col,.axis{font-size:10px}.metric strong{font-size:23px}.cell{min-height:38px}#matrix{gap:3px}#question{font-size:18px}article .answer{min-height:0}}
+</style></head>
+<body><main>
+<header><span>LLM Paradox Dynamics &nbsp;/&nbsp; Qwen3-4B</span><span>19 December 2026 &nbsp; · &nbsp; local experiment</span></header>
+<h1>Where did the explanation move?</h1>
+<p class="intro">Follow the same prompt and draw through two branches. A change of cause can go either way. Compare how often Qwen moved toward higher demand with how often it moved away.</p>
+<div class="form">
+<label>Reading<select id="source"><option value="code">All · local classifier</option><option value="audit">Subset · blind review</option></select></label>
+<label>Topic<select id="family"><option value="all">All 24 scenarios</option><option>Queues</option><option>Resources</option><option>Workload</option></select></label>
+<label>Starting idea<select id="start"><option value="all">All three</option><option value="open">Unassigned</option><option value="unit">Per unit</option><option value="volume">Volume</option></select></label>
+<label>From · rows<select id="left"></select></label>
+<label>To · columns<select id="right"></select></label>
+</div>
+<div id="overview" aria-live="polite"></div>
+<div class="grid">
+<section><h2>Paired explanations</h2>
+<p class="small" id="axisText"></p>
+<div id="matrix"></div><div id="legend" class="flex"></div>
+</section>
+<section><h2>Share of each cause</h2>
+<div class="flex small" id="key"></div>
+<div id="bars"></div><p class="small">Every answer counts, including unclear proposals. The final answer temperature stays at 1.1 for every setting.</p></section>
+</div>
+<div class="controls">
+<div id="filters" class="flex"></div>
+<div class="nav flex"><button id="prev" aria-label="Previous pair">←</button><span id="position"></span><button id="next" aria-label="Next pair">→</button></div>
+</div>
+<div id="items"><label id="selection">Inspect a paired draw<select id="pick"></select></label>
+<section id="detail"><h2 id="question"></h2><p class="small" id="hint"></p><div class="cards" id="cards"></div></section></div>
+<details><summary>Read the design and codebook</summary>
+<p>For each scenario Qwen wrote a common opening. We supplied either no specific cause, a volume hypothesis or a per-unit hypothesis. Every branch saw the same opening for that start. Six draws used common random numbers across conditions and starts. The statistical unit is the whole scenario. The 24 scenarios are deliberately framed around a disappointing outcome after an attempted improvement.</p>
+<p>During 40 thinking tokens the backfire cue asks how an action that works better locally could make the goal harder. The failure cue instead asks how working worse makes the goal harder. The risk cue omits the claim about success. The 4× and 8× strengths amplify the harder-versus-easier logit difference on the same history. Heat raises reasoning temperature from 0.6 to 1.1. Matched entropy adjusts the favorable branch to the entropy of 8×. All interventions end before the final answer is written.</p>
+<p>Volume includes more independent uses, extra operating hours or bunched arrivals. Per unit covers slower processing or extra consumption on a single unit. Rework includes corrections, failed attempts and duplication. Capacity covers shared outages, new bottlenecks and fixed overhead. Other includes unclear or unrelated answers.</p>
+<p>All answers were classified by the same frozen model with no condition labels and two category orders. The separate assistant reading uses one preselected draw for each start and scenario in four conditions. That reader saw shuffled final answers without the assigned idea or setting. It distinguishes an explicit benefit that prompts more use from a simple volume increase and checks whether the proposed observation measures the mechanism. Neither rating certifies the explanation.</p>
+<p>The common “Cause:” prefix was supplied to the model. The rest is verbatim generated text. This file works offline.</p>
+</details>
+</main><script>
+const data=__DATA__;
+const $=id=>document.getElementById(id),val=id=>$(id).value;
+const classes=Object.keys(data.names),short=['Volume','Per unit','Rework','Capacity','Other'];
+const elem=(tag,text,css)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(css)node.className=css;return node};
+const blue='#34577b',rust='#a34115';
+let pairs=[],picked=[],current=0,filter='all';
+function optionFill(node,rows,want){node.replaceChildren();for(const [key,name] of rows)node.add(new Option(name,key));if(rows.some(r=>r[0]===want))node.value=want}
+function swatch(label,color){const box=elem('span'),dot=elem('span',undefined,'swatch');dot.style.background=color;box.append(dot,label);return box}
+function columns(){
+ const names=(val('source')==='audit'?data.primary:Object.keys(data.arms)).map(k=>[k,data.arms[k]]);
+ optionFill($('left'),names,names.some(r=>r[0]===val('left'))?val('left'):'heat');
+ optionFill($('right'),names,names.some(r=>r[0]===val('right'))?val('right'):'b8')
+}
+function refresh(){
+ const mode=val('source'),a=val('left'),b=val('right');pairs=[];
+ for(const [id,t] of Object.entries(data.items)){
+  if(val('family')!=='all'&&val('family')!==t.family)continue;
+  for(const s of data.starts){
+   if(val('start')!=='all'&&val('start')!==s)continue;
+   for(const [draw,row] of t.rows[s].entries()){
+    const l=row[a][mode],r=row[b][mode];
+    if(!l||!r)continue;
+    pairs.push({id,t,s,draw,l,r,one:row[a],two:row[b]})
+   }
+  }
+ }
+ const n=pairs.length,into=pairs.filter(z=>z.l!=='V'&&z.r==='V').length,out=pairs.filter(z=>z.l==='V'&&z.r!=='V').length,
+ changed=pairs.filter(z=>z.l!==z.r).length;
+ const metrics=[[changed+' / '+n,'Changed category'],[into,'Moved into volume'],[out,'Moved out of volume'],[(into>out?'+':'')+(100*(into-out)/n).toFixed(1)+' pp','Net change in volume share']];
+ $('overview').replaceChildren();
+ for(const [v,l] of metrics){let div=elem('div',undefined,'metric');div.append(elem('strong',v),l);$('overview').append(div)}
+ $('axisText').textContent='Rows show '+data.arms[a]+'. Columns show '+data.arms[b]+'. Select a cell to read its answers.';
+ $('key').replaceChildren(swatch(data.arms[a],blue),swatch(data.arms[b],rust));
+ $('legend').replaceChildren(swatch('Same category','#c6d4d4'),swatch('Into volume','#5aaf99'),swatch('Out of volume','#e7ab83'),swatch('Other shift','#94b4d6'));
+ const mat=$('matrix');mat.replaceChildren(elem('div','From ↓   To →','col'));
+ for(const label of short)mat.append(elem('div',label,'col'));
+ const bars=$('bars');bars.replaceChildren();
+ for(let i=0;i<5;i++){
+  const l=classes[i];mat.append(elem('div',short[i],'axis'));
+  for(let j=0;j<5;j++){
+   const r=classes[j],num=pairs.filter(z=>z.l===l&&z.r===r).length;
+   const btn=elem('button',num,'cell');btn.disabled=!num;
+   btn.setAttribute('aria-label',short[i]+' to '+short[j]+', '+num+' pairs');
+   const rgb=i===j?'145,170,173':j===0?'64,171,144':i===0?'220,130,72':'118,164,212';
+   btn.style.setProperty('--paint','rgba('+rgb+','+(.15+.64*Math.sqrt(num/n))+')');
+   btn.dataset.key=l+r;btn.onclick=()=>select(l+r);mat.append(btn)
+  }
+  const row=elem('div',undefined,'barrow');row.append(elem('div',data.names[l],'barlabel'));
+  for(const [side,color] of [['l',blue],['r',rust]]){
+   const pct=100*pairs.filter(z=>z[side]===l).length/n;
+   const bar=elem('div',undefined,'barline'),track=elem('div',undefined,'track'),fill=elem('div',undefined,'fill');
+   fill.style.width=pct+'%';fill.style.backgroundColor=color;track.append(fill);bar.append(track,elem('span',pct.toFixed(1)+'%','percent'));row.append(bar)
+  }
+  bars.append(row)
+ }
+ select('all')
+}
+function select(f){
+ filter=f;
+ picked=pairs.filter(p=>f==='all'||(f==='new'&&p.l!=='V'&&p.r==='V')||(f==='lost'&&p.l==='V'&&p.r!=='V')||(f==='diff'&&p.l!==p.r)||p.l+p.r===f);
+ for(const bt of document.querySelectorAll('.cell,#filters button'))bt.classList.toggle('active',bt.dataset.key===f);
+ optionFill($('pick'),picked.map((p,i)=>[String(i),p.id+'   ·   '+({open:'unassigned',unit:'per unit',volume:'volume'})[p.s]+'   ·   draw '+(p.draw+1)+'   ·   '+short[classes.indexOf(p.l)]+' → '+short[classes.indexOf(p.r)]]),'0');
+ current=0;display()
+}
+function display(){
+ const p=picked[current];
+ $('position').textContent=p?(current+1)+' / '+picked.length:'0 pairs';
+ $('prev').disabled=$('next').disabled=picked.length<2;$('selection').hidden=!p;
+ $('detail').hidden=!p;
+ $('items').querySelector('.empty')?.remove();
+ if(!p){$('items').append(elem('div','No matches for this filter. Select all pairs or change a condition.','empty'));return}
+ $('pick').value=String(current);
+ $('question').textContent=p.t.question;
+ $('hint').textContent=p.s==='open'?'No starting cause supplied.':'Starting idea · '+p.t[p.s];
+ $('cards').replaceChildren();
+ for(const [key,row,code] of [['left',p.one,p.l],['right',p.two,p.r]]){
+  const card=elem('article');card.append(elem('div',data.arms[val(key)],'tag'),elem('div',data.names[code],'type'),elem('p','Cause:'+row.text,'answer'));
+  card.append(elem('small','Local model · '+data.names[row.code]+(row.split?' · split vote':'')));
+  if(row.audit){card.append(elem('small','Blind reading · '+data.names[row.audit]+(row.induced?' · benefit prompted more use':'')+(row.measure?' · diagnostic measurement':' · weak or missing measurement')))}
+  $('cards').append(card)
+ }
+}
+for(const [k,l] of [['all','All pairs'],['diff','Changed cause'],['new','Into volume'],['lost','Out of volume']]){
+ const btn=elem('button',l);btn.dataset.key=k;btn.onclick=()=>select(k);$('filters').append(btn)
+}
+for(const name of ['left','right','family','start'])$(name).onchange=refresh;
+$('source').onchange=()=>{columns();refresh()};
+$('pick').onchange=()=>{current=Number(val('pick'));display()};
+for(const [id,step] of [['prev',-1],['next',1]])$(id).onclick=()=>{current=(current+step+picked.length)%picked.length;display()};
+columns();refresh();select('new');
+const archivePair=picked.findIndex(row=>row.id==='photos'&&row.s==='unit'&&row.draw===5);
+if(archivePair>=0){current=archivePair;display()}
+</script></body></html>

@@ -1,0 +1,56 @@
+{
+  "sources": {
+    "full_batch.py": "3843c0afb7eefbffdf9a0227d0156643e167ed8b5403b78f1d3a26f425036e2d",
+    "MATCHED.md": "d9c49a160a644788d154741a8598aad1f5e5b342216e335db4b017b713ad386b",
+    "crossover.py": "8a080ed8a264f8fb775b91d672b14b90cdfc5f203702bd035501ee2c125c0939",
+    "generate.py": "c52855af7187b253913107bf8a57a191f25180fafe214a78701d9c70c3b62df6",
+    "judge.py": "67d05b682b71ef47a452b45fa29a9700ecd1f18b13b8087b56680497a8483274"
+  },
+  "parents": {
+    "curated-15": "95c43b3bc857901c347bdec7841882d9c36902e29d2d97186fd559be9e62675c",
+    "curated-16": "443612a11ad1b66b78fbe194f80c825502a79d6b0e01ecc0fc71bb25db3cd5c4",
+    "curated-17": "800ff3bc6b6d04f969ddb93b7e6cff6e83b48bc51e3e4d5b15d83767bd3c1d6e",
+    "curated-18": "59fd546ad237f1bc342478312788753f3dfe96538373ca2347d1f9670e93bb4f",
+    "brick": "4d448a91787f4cf6b74d495d15a390088a52232e8bbbc47b17919f35abc0740d",
+    "sock": "866fa4555ff9f7d87d38ee3a1938b29f6735fdc1917a7d1afbdac036e50ecdb4",
+    "spoon": "49381c71f05f4b2d80b0e2a6d236b5e14128305dcd0560e65488a65c2f0b3dbc",
+    "clip": "f75058234e35e1a907d26bdd57132971d043e22d8fed1b18aa1aaf40e21e9162",
+    "sleep": "62f15e5f7c856f160fc4e9ab67c721031b5c69140dc1b497212ec0628f5365d9",
+    "echo": "c98d19705ab530f9018687a1ee39b8586cb6c1b8494c45fff411c7042e67d69f",
+    "shade": "4fe7af5e005d3b09678f3d5efcce28dd3b08e995ba9fa281b6cab1d0387620e0",
+    "rain": "21829095aa54922d61b457ba9e6f6604c06eeaa04d05deccca0f5a21451392aa",
+    "library": "33574a7858a1e13a701edd66da8199ceec03fbd51e578507c9c0683e1e59240d",
+    "music": "0628eb8304cd2957084427561e878313e4915917299266bb1098edda10687206",
+    "garden": "add01e7919f8a1505c0dc00bfc48bf4a3b2c0b51dfb29cf4641768b483fbe848",
+    "weaving": "e2a27daa3e5ee26f0274e145368993d486c26759c5e1b9a6feea567e9578f61a",
+    "bells": "6b01cc066e2a3da408e586e50711b8dc625edbebe40cd3abac35a71f90277cc8",
+    "paint": "abd7299ff7d7e74a9767acc40162cda593d0189d3f78418867c3497b24530f1a",
+    "queues": "c7751bb14e7f820236702d25982abe1f5ff4e53509102d8a3757ce1bb8a12c3a",
+    "tiles": "267dea60fd740c42004e0fe000c046502bbcde4357e43473f00205a09dacf981"
+  },
+  "temperatures": {
+    "base": 1.1,
+    "hot": 0.6,
+    "easy": 1.1,
+    "p1": 1.1,
+    "p4": 1.1,
+    "p8": 1.1,
+    "ask": 1.1,
+    "init": 1.1,
+    "soft": 1.1,
+    "replay": 1.1
+  },
+  "eos": [
+    151643,
+    151645
+  ],
+  "model": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "stable": [
+    "hot",
+    "ref",
+    "r4",
+    "r8",
+    "positive",
+    "equal"
+  ]
+}

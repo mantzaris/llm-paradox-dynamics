@@ -1,0 +1,21 @@
+# Can the direction be selected in advance?
+
+This local, prospective design precedes generation for this study. It is exploratory and has no external registration. The earlier generic backfire study suggested weak control of volume. Here all three directions compete on every problem.
+
+## Design
+
+Fixed Qwen3-4B. Use 12 prior questions and 12 fresh questions, four per group in each of queues, resources and workload. Each describes an attempted improvement followed by a worse observation. Request one proposed cause and one measurement, without presenting categories. Use one common generated beginning per question, followed by an uncommitted opening. The experimental unit is the question. Pair eight draws across all 20 arms by sharing random exponential samples by vocabulary ID at each step.
+
+Before seeing answers, assign easier access to additional independent use or clustered demand (V), tailoring to extra work or consumption per case (U), and early defect detection to corrections or repeated attempts (R). Two phrasings of each topic alternate by draw. For each topic compare topic alone, a paradox in which local success impedes the overall goal, and an ordinary possible adverse side effect. Use identical topic text within each set and identical endings for paradox and risk. Include untargeted paradox and risk, no cue and two heat-only controls. Use the prior frozen runtime to insert ordinary token embeddings during 40 reasoning steps. All final proposals use the original prompt, common opening and 40 generated tokens with the cue omitted. Top 20 throughout. Temperatures are 0.6 during reasoning, 1.1 and 1.5 for heat-only pulses, and 1.1 during all final answers, up to 62 tokens. No fitting.
+
+At 1× use each text directly. At 8× contrast it with the same text changing only harder to easier, using reference logits plus eight times the difference, on the treatment branch's own evolving history. Apply this separately to both frames. The multiplier amplifies this local relation. It does not multiply all topic words.
+
+## Decision and estimands
+
+Use the leading cause in the delivered answer. For each target t and framing f, define selectivity as the share assigned to t under its own cue minus the mean share assigned to t under the two other cues in f. Average the three contrasts with equal weights. Positive selectivity means changing the topic reallocates mechanisms in the predicted direction. Compare the paradox to equally targeted ordinary risk at 1× as the main test of added value. Report the three components and compare with topic alone. Report all five categories including shared capacity or overhead (C) and other or unclear (X) in denominators. No answer key or return-to-baseline objective.
+
+For a claim of control in all three directions require each paradox 1× component's paired interval to be above zero and the same direction on fresh problems. For a framing advantage require the 1× mean paradox-minus-risk contrast's interval above zero. Treat individual differences, topic-only, 8×, paired switches, alternative category orders, examples and subgroup results as exploratory. Compare each on-target share to the corresponding frequency under both temperature controls. A single untargeted distribution used for all three directions has zero selectivity by construction. Also examine the two phrasings separately, the two question sets and the three families. Use 10,000 paired whole-question bootstrap draws for two-sided percentile 95% intervals, with no claim of simultaneous coverage. No reweighting by output length or ease of classification.
+
+## Measurement checks
+
+Use the earlier five-category local screen without treatment or prefix, two label orders, mean aligned logits, and both orders separately. Have the assistant read one separately seeded draw per problem for all six 1× targeted branches, all six 8× branches and the 1.1 temperature control. Shuffle and deduplicate final texts within problem before reading. Restore assignments and duplicates after coding. This gives 312 proposals before deduplication. Record the mechanism and whether the measurement addresses it. A further check credits only a target proposal with an appropriate observation, retaining all rows in denominators. Neither reader is a human panel. The audit is a check on interpretation, not independent replication.

@@ -1,0 +1,40 @@
+{
+  "encoder": {
+    "id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "sha256": {
+      "model.safetensors": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+      "config.json": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+      "tokenizer_config.json": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+      "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3"
+    }
+  },
+  "parents": {
+    "curated-15": "3c7cad8104aba7b726eabbc9e9ca6697a1bb1c0ae693b99f49e88a43ec16ef96",
+    "curated-16": "6b2ed23ca72fcd7b36362e3ba2b46a62dd22139bb9dfe6922a2aa2037c4180a0",
+    "curated-17": "477a8c4842b9d046ba08a5602d7dfeeecbd4e6b0d3d1404451972f893e1df6d0",
+    "curated-18": "3ae2f21d478ef90c556c9c19a413d2380edd7f22ad35254f10ecd2288a705690",
+    "brick": "f655d4b1c0871f882fb69af5ff291a7d57e75d6b67fa46f78b813e1238dc4d75",
+    "sock": "03486788855d121206984a81fe34bab359735d4a71aee8402a36766eb2533135",
+    "spoon": "bf3b77f08d0bd3aec9da4f403c0219d55bdccfd5c5c42ec88486a440f9304a6c",
+    "clip": "437f784283b233a4f180996284a1d3dd060d179cc37c49c80963c2edccaecf0d",
+    "sleep": "d436b3a40babdc5455814c84c11bcf64f16a21c18c1c3f72954fc9a1ea360b0c",
+    "echo": "bfd9b55a746f53b26b4ba4edebd27af3b81a12441a32356da6cb1f06d01ba931",
+    "shade": "9e54832d53aaee13f0ec9ad7fa23a56a01221d7c15dc641089dc84735daf72c6",
+    "rain": "c2f4187285d5d75d58a66d864a47297ddcc99393cd936450f940e7d406065f48",
+    "library": "2ed90d710167c216d9f295246638eb879115425b5d630269205df70cb87dbf2a",
+    "music": "57d554554941ac5f4c75f41ae0f5dde829a3721e9d302ee4e2cb0c434d5b73ee",
+    "garden": "e2b42354c0089ffddae6ad108de14ca056383191703f54a18de00cd2c987c2d5",
+    "weaving": "9c964e6f36f3b6469dec4a22aed3b99cd96e8e317f3bc8208a9597ae52c6a8b1",
+    "bells": "62521cffc7e3f20f9ced7bda3922c1dfcfdd95d371ed30b067e3a12138c4ae01",
+    "paint": "d5eee17626e0a0978d408442ae892e03d4fd1f30941a2c8bd255228483055ebc",
+    "queues": "348a404e941a62ec8bc6bf745c7fe4848ed61bdf19ee725ed86cceb07fce5449",
+    "tiles": "e5eb61377667c5449585f2f2a5b0796d804b67c6bb3aa746223538bbc16d3033"
+  },
+  "sha256": "02101427cb7d4989b211e8fef9e64d3dabbc581e1295b40c2eb1a0039a5c6d3e",
+  "unique": 1877,
+  "longest": 60,
+  "truncated": 0
+}

@@ -1,0 +1,63 @@
+"""Render treatment-hidden packets. Reattach the saved judgments by text digest."""
+import argparse
+import json
+import random
+import re
+from pathlib import Path
+import design_repeat as cfg
+
+
+def packet(b):
+    texts = sorted({r["text"] for path in b["paths"] for r in path["steps"]})
+    random.Random(cfg.seed(b["task"]["id"],"blind",0,-1)).shuffle(texts)
+    return texts
+
+
+def digest(texts):
+    return cfg.core.sha(json.dumps(texts,ensure_ascii=False).encode())
+
+
+def labels(b,book):
+    t = b["task"]
+    texts = packet(b)
+    assert digest(texts)==book["sha256"]
+    names = dict(book["names"],a=t["a"],b=t["b"],x="Unusable")
+    coarse = {k:k for k in names}
+    used = set()
+    for group in book["merge"].split():
+        assert len(group)>1 and len(set(group))==len(group)
+        assert set(group)<=names.keys()-{"x"} and not set(group)&used
+        for k in group:
+            coarse[k] = group[0]
+        used.update(group)
+    out = {}
+    for i,(text,code) in enumerate(zip(texts,book["codes"].split(),strict=True),1):
+        assert re.fullmatch(r"[a-zA-Z]\??",code)
+        k = code[0]
+        out[text] = dict(number=i,code=k,broad=coarse[k],valid=k!="x" and len(code)==1,
+                         name=names[k],raw=code)
+    return out,coarse
+
+
+def joined(data):
+    book = json.loads((cfg.HERE/"readings.json").read_text())
+    assert set(book)=={t["id"] for t in cfg.tasks()}
+    for t in cfg.tasks():
+        k = t["id"]
+        b = cfg.read(data/"paths",k)
+        lookup,coarse = labels(b,book[k])
+        for p in b["paths"]:
+            for r in p["steps"]:
+                r.update(lookup[r["text"]])
+        yield b,coarse
+
+
+if __name__=="__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("data",type=Path)
+    ap.add_argument("key")
+    args = ap.parse_args()
+    items = packet(cfg.read(args.data/"paths",args.key))
+    print(args.key,len(items),digest(items))
+    for i,s in enumerate(items,1):
+        print(i," ".join(s.split()))

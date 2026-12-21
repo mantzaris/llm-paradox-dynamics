@@ -1,0 +1,12 @@
+buffet|prior|A cafeteria switches to smaller plates to reduce food waste. How could this actually increase waste?|people make extra trips and take too much|more food left on the serving line gets thrown away
+gym|fresh|A gym adds online reservations to cut the number of empty exercise classes. How could more places go unused?|people reserve spots and fail to attend|technical glitches block bookings
+bus|prior|A town makes buses free to reduce car traffic. How could car traffic actually increase?|crowding pushes former bus riders into cars|extra bus stops slow cars and cause detours
+solar|fresh|A town subsidizes rooftop solar panels to cut electricity use from the grid. How could grid use rise?|households buy more appliances|evening demand rises after sunset
+quiet|prior|An office creates silent work rooms. How could this make the rest of the office louder?|talkers are concentrated in less space|people hold more meetings in the open office
+checkout|fresh|A grocer installs self-checkouts to shorten queues. How could the average wait get longer?|staff must approve frequent exceptions|fewer staffed checkouts remain
+fast|prior|A coffee shop adds mobile ordering. How could this increase the wait for walk-in customers?|staff prioritize mobile orders|order volume exceeds kitchen capacity
+office|fresh|A firm introduces a shared calendar to cut time spent in meetings. How could total meeting hours grow?|people schedule more meetings|organizers invite more people to each meeting
+trees|prior|A city offers a prize for each new tree planted. How could this leave fewer trees alive after five years?|new saplings die from lack of care|mature trees are removed to make room
+refill|fresh|A cafe starts a reusable cup return scheme to reduce waste. How could it produce more waste?|customers keep losing the reusable cups|washing creates more disposable waste
+museum|prior|A museum offers free weekend admission to attract visitors. How could annual attendance actually fall?|weekend crowds discourage visits|lost revenue leads to fewer exhibits
+delivery|fresh|A city creates shared delivery lockers to reduce van travel. How could total van mileage increase?|vans detour to reach the lockers|full lockers force repeat visits

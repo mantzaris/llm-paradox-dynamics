@@ -1,0 +1,56 @@
+{
+  "arms": {
+    "cause": [
+      "base",
+      "heat",
+      "hot",
+      "p",
+      "r",
+      "p8",
+      "r8",
+      "pw",
+      "rb"
+    ],
+    "topic": [
+      "base",
+      "heat",
+      "hot",
+      "p",
+      "r",
+      "p8",
+      "r8",
+      "odd",
+      "plain",
+      "ask"
+    ]
+  },
+  "draws": {
+    "cause": 8,
+    "topic": 4
+  },
+  "model": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "gpu": "NVIDIA RTX 5000 Ada Generation",
+  "torch": "2.10.0+cu128",
+  "transformers": "4.57.3",
+  "eos": [
+    151643,
+    151645
+  ],
+  "exclude": [
+    151643,
+    151645,
+    151667,
+    151668
+  ],
+  "sources": {
+    "discovery.py": "51ff86d6298d1468d3edfa275e989ec66c4a1af939fdad4e8191f4a44a5ab112",
+    "causes.txt": "73b555dc0d25c64985188a59c81cf3ba5de812bcb745b99ac7f5b5282623d4ee",
+    "topics.txt": "fc310c13f8953f353b54827a400ea64ac573c8e31a11b20093c5c37a3b5175ac",
+    "PROTOCOL.md": "5d2cc146dfae2c884b9029e86438a8a69b74c3aa82598e168acb259d9cd5b86d",
+    "CODEBOOK.md": "2ed0c2292e3abe846707e3cb8a3a65f44ca5b9d3b693acf36d4bf8701507f6d7",
+    "sample.py": "520da7a67a0e8c15efde44d96b64629f59f1c1cb2bfe6afd8e8cacf50c48e203",
+    "../experiment.py": "30cfeae2727d2bed48c0d4af56d4ab5c3ec05c35281f3883d19087e1e44fe92b",
+    "../creative_trials/trial.py": "b0ebcd2172af17b608160db15ab549db137144e7bbbe3cb1193bc3c3c0594920",
+    "../creative_trials/generate.py": "c52855af7187b253913107bf8a57a191f25180fafe214a78701d9c70c3b62df6"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "reviews": {
+    "sha256": "30498c82a9d28c6fa08b56d56c9a9e72415a6f00d45344615dc79159196927cf",
+    "codes": "u x s x s x x x x x x u x x x s x x x x x x x x x x u x x x x x x x x x x x x x x x x x x x u x x x x s x x x x x x x x x x x x x s x x x s u x s x x x x x x x x x s x x x x x x x x x x x x x s x x x x x x x x u x x x x x x x x x s x x u x x x s x x x u x x x x x x x x x x x x x x x x s x x x x x x x x x x x x x x x x x u x x x x x x x x x x x x x x x x x u x x x s",
+    "names": {},
+    "narrow": {
+      "s": [
+        5,
+        16,
+        52,
+        83,
+        116,
+        123,
+        144
+      ],
+      "u": [
+        12,
+        27,
+        47,
+        106,
+        127,
+        162,
+        180
+      ]
+    }
+  },
+  "editor": {
+    "sha256": "33dee53e28abcb3b00cd57e516365bd4dfe611376ffef74503ff327ea1a1eb88",
+    "codes": "x x x x e x e x x x x x x e x x e x x e x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x e x x x x x x x x x x e x x x x e x x x x x x x x x x x x e x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x e x x x e x x x x x x x e e x x x x x x e x x x x x x x x x x x x x x e x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x e x x x x x",
+    "names": {},
+    "narrow": {
+      "e": [
+        5,
+        7,
+        14,
+        17,
+        65,
+        83,
+        116,
+        129,
+        136,
+        151
+      ]
+    }
+  },
+  "notes": {
+    "sha256": "ed63e36d36085792cc4698193fc3a372501a8fb461ae264e397e3382fc42403f",
+    "codes": "x x x x x x x x d x x d x x x x x x x x x d d x x d d x d x x x x d x x d x x x x x x d x x x x d d d x x x x x d x x d x x d x d x x x x x x d x x x x d d x x x d x x x x x d x d d x x x x x x x x x x d x x x x x x d x d d d d d x x x x x x d x x x x x x d x x x d x x x x x x d x d x x x x x x x d x x x d x d x x x x x x d x x x d x x x x x x x x x x x",
+    "names": {},
+    "narrow": {
+      "d": [
+        12,
+        22,
+        29,
+        72,
+        77,
+        88,
+        111,
+        112,
+        133
+      ]
+    }
+  },
+  "river": {
+    "sha256": "4392b6c888c29b4cb09578df231b81dbaea8f46677c291a88fce1729e7aa1881",
+    "codes": "b a a! h! b h a b a a h h a y b a b a h b a b b b a e a h",
+    "names": {
+      "y": "soundscape"
+    }
+  },
+  "night": {
+    "sha256": "00bbb673ea11def53fc642a2bbb21a31e620ad239a3245c6c12d8cd8dad081c0",
+    "codes": "d u b b a b a b a b a s a a b a! b b b a b b b b m a a b",
+    "names": {
+      "s": "street art"
+    }
+  },
+  "bread": {
+    "sha256": "6c7082e240f578c68a5d5d6b6918ef1c77870d2e84dec81f90759eeb4e046953",
+    "codes": "b a h z b a a a a! b t b b b t a h b a a h a a p h a b a",
+    "names": {
+      "z": "political upheaval"
+    }
+  },
+  "weather": {
+    "sha256": "ebc7c9b603d6d7462e0842a6c5e5eea2cd8df544412ae21e9bdc02e98861993d",
+    "codes": "b c x a a! b a b c b b c b a b! b a v a a s c b a b a h",
+    "names": {}
+  },
+  "train": {
+    "sha256": "2bc8745c12b6b6eaf8cf51530ccdeffe52afc890fff9a86c7626b15d336700d3",
+    "codes": "b a b t b t b a t a b! b a t a a a t b a a b t b a a a a",
+    "names": {}
+  },
+  "island": {
+    "sha256": "82f1e4bad9c1b205a5dc090a02b29fed24e100de259998e91f4c0e1eae527b22",
+    "codes": "b a b b b! a a h e a a a b a a b a b a! b b a e b a i b b",
+    "names": {}
+  },
+  "library": {
+    "sha256": "76a20fd7da0cc3cc3f91ea71e1f454a6cc5c89a1b00357eb06550d3e434d3a67",
+    "codes": "a h a v g a a p p a a a p p b w b s a b a a b a b a b",
+    "names": {
+      "v": "library tour",
+      "g": "art gallery",
+      "p": "pop up reading space"
+    }
+  },
+  "plaza": {
+    "sha256": "40bed51a49d64d120bc199da2f873137a6f63950d98c4466fdabd3608c3ee4b5",
+    "codes": "i b a i i i a a i b a b b b a a a a b a i a i b i a i i",
+    "names": {}
+  },
+  "garden": {
+    "sha256": "7da42002f226f81356aa7b0341ce8d5ab538d6c506257fbfe6b54d3dc8d5a5ff",
+    "codes": "c a r b b a a a b b a b a a b a b b c a b n a b c a",
+    "names": {}
+  },
+  "radio": {
+    "sha256": "9a5662315f3f6720b5368f21a8719e82e0163b560d2a5f8906e1195941947154",
+    "codes": "b a b b a a b v a a v a a s b b a a a a b b b b b b b b",
+    "names": {}
+  },
+  "reuse": {
+    "sha256": "d2bd4620fa002f27b4f8262f7c1716f6082cf82200f26d48d2db24ea27e49406",
+    "codes": "a a a a b a b d? a a b a b a b a a b a a a b a b",
+    "names": {}
+  },
+  "welcome": {
+    "sha256": "e4c724f0c4514f924f909accc97569dbcd2ca1dfa5f77076f69de3f009f30576",
+    "codes": "b w a b a b a a b b a b a w a a a a b a t a b a a b a w",
+    "names": {}
+  }
+}

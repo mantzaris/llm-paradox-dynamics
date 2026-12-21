@@ -1,0 +1,29 @@
+{
+  "parents": {
+    "river": "92ce69b125a0b0b50361c18a2e5185290b27d6c16ab00c51f28acd848fd6db85",
+    "night": "318aed09680b366e2ee514521286edd56e7ffe9b4ab24dfb9f78a8123a5654b2",
+    "bread": "33a527eedae8e7a8a2a7082f56ba804b2bcc2f6e559b43212c24691e10bcbc2d",
+    "weather": "d2192c721e01e719419d4cb139ff335d1bc2f05a6bbd13bd449efc310c72932e",
+    "train": "9b9b2928795767c272bbfc48b5ef9d12645872e4450a255c0468413761999380",
+    "island": "bf4b74f9652af801dde1243b6f23367b934031e6e5ec8f3555c412a9d19e4007",
+    "library": "d33d6dcbc0ffda74511537e1243e514b2024b35048d976fea46c074a3b8061e8",
+    "plaza": "b3acf4e35bd092d38b38014ff46eb395935f73fd2a675bcc878626b0f44ab0a9",
+    "garden": "8e607586e9a496aeb5cc3a357c9c447c3c74bb28da48ecfb7309e885e08253a8",
+    "radio": "47d41d5a794f1cbee57b883b94bd432ae58ff1154b9099acfaa0c79fc64169da",
+    "reuse": "adef3c680e800805815790ff94749d7cec4c924b80aa764818717b0dc2b6a052",
+    "welcome": "4b79b7a873690f49a0bb65d316b424f3c22520781a1d200e4209761efdbedd66"
+  },
+  "sources": {
+    "readout.py": "0f2fc0c4e85ab5edd1cb57bfbc7f58ee6a743c467f697c77450611f5f1338bd8",
+    "READOUT.md": "dc95014c1d12c250c7ed021b46853ac853368ea1899bf56c2dffca83e6e4defc"
+  },
+  "arms": [
+    "p",
+    "r",
+    "hot",
+    "match",
+    "cue",
+    "sustain"
+  ],
+  "model": "1cfa9a7208912126459214e8b04321603b3df60c"
+}

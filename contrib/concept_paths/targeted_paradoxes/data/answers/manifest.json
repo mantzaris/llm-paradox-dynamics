@@ -1,0 +1,49 @@
+{
+  "arms": [
+    "base",
+    "heat",
+    "hot",
+    "pg",
+    "rg",
+    "lensV",
+    "lensU",
+    "lensR",
+    "p1V",
+    "p1U",
+    "p1R",
+    "r1V",
+    "r1U",
+    "r1R",
+    "p8V",
+    "p8U",
+    "p8R",
+    "r8V",
+    "r8U",
+    "r8R"
+  ],
+  "draws": 8,
+  "model": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "gpu": "NVIDIA RTX 5000 Ada Generation",
+  "torch": "2.10.0+cu128",
+  "transformers": "4.57.3",
+  "eos": [
+    151643,
+    151645
+  ],
+  "exclude": [
+    151643,
+    151645,
+    151667,
+    151668
+  ],
+  "sources": {
+    "target_design.py": "81a9be305ae11b6ccae8fa21a2d523797302b3d6354a1c2fdd946bac34582883",
+    "cases.txt": "ea7409e843619e557ee95fcfbf52103a9e92adee15a4d043c0a61cf39b939613",
+    "PROTOCOL.md": "dbdd9e51eefa6b0d9313240bb15b6f1228d9be2d6088ec163f757fb2c8072b49",
+    "sample_targets.py": "a825f68b235b6a7a45ad34bf84601ecde0913892ddc3ee9eef8a94a028463cfc",
+    "../experiment.py": "30cfeae2727d2bed48c0d4af56d4ab5c3ec05c35281f3883d19087e1e44fe92b",
+    "../causal_redirect/design_redirect.py": "b0e2abf776e09d4c19f7336d5ef390a85692f9abf2eb7f6984308b0f2ec61b99",
+    "../creative_trials/trial.py": "b0ebcd2172af17b608160db15ab549db137144e7bbbe3cb1193bc3c3c0594920",
+    "../creative_trials/generate.py": "c52855af7187b253913107bf8a57a191f25180fafe214a78701d9c70c3b62df6"
+  }
+}

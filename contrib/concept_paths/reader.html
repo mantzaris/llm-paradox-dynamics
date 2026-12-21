@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comparing reasoning paths · Qwen3-4B</title>
+<style>
+:root{--ink:#132f3a;--muted:#50656b;--paper:#f6f6f1;--line:#d3dcd9;--green:#0c675c;--amber:#a04b25}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 system-ui,-apple-system,sans-serif}
+main{max-width:1220px;margin:0 auto;padding:28px 4% 60px}
+.eyebrow,.kicker,.label{font:600 12px/1.35 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}
+.eyebrow{display:flex;justify-content:space-between;color:var(--green);border-bottom:1px solid var(--line);padding-bottom:12px;gap:10px}
+h1{font:normal clamp(32px,4vw,50px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:22px 0 8px}
+p{margin:0 0 8px} .intro,.fine,footer{color:var(--muted)}
+.intro{max-width:930px}
+nav,.tools,.inline{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+nav{margin:21px 0 13px}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #c0ceca;padding:8px 12px;border-radius:7px;background:#fff}
+button{font-size:14px} button:hover,select:hover{border-color:var(--green)}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+:focus-visible{outline:3px solid #de9738;outline-offset:3px}
+.tools{border-top:1px solid var(--line);padding-top:14px;gap:20px;margin-bottom:12px}
+.tools label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.tools button:first-of-type{margin-left:auto}
+#problem{border-left:3px solid #87aaa4;padding:3px 0 3px 17px;margin:18px 0 22px}
+summary{cursor:pointer;font-size:14px;color:var(--green);font-weight:600}
+details[open] summary{margin-bottom:7px}
+.generated{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:15px}
+#prefix{margin-top:8px;max-width:900px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+article{--accent:var(--green);--tint:#edf7f2;background:white;border:1px solid var(--line);border-top:4px solid var(--accent);padding:19px 21px;border-radius:10px;min-width:0}
+article+article{--accent:var(--amber);--tint:#fff4ea}
+.kicker,.label{color:var(--accent);margin:0 0 7px}
+.arm{width:100%;font-weight:650;font-size:17px;padding:8px 6px}
+.fine{font-size:13px;line-height:1.45}
+.score{margin:8px 0 0;min-height:38px}
+.quote{background:var(--tint);border-radius:6px;padding:14px 16px;min-height:158px;margin:10px 0 14px;overflow-wrap:anywhere}
+blockquote{font:normal 21px/1.38 Georgia,serif;margin:6px 0 0}
+.method{font-weight:650;color:var(--accent);font-size:14px}
+#take{margin:16px 0 4px;border-left:3px solid #809599;padding:4px 15px;font-size:16px}
+#take:empty{display:none}
+article details,article section{border-top:1px solid var(--line);padding:12px 0}
+article summary{color:var(--accent)}
+article section{padding-bottom:4px}
+.meta{display:flex;align-items:center;justify-content:space-between;margin:15px 0 0;gap:12px;flex-wrap:wrap}
+mark{background:#ffe39b;color:inherit;border-radius:2px}
+.phase{display:block;margin:15px 0 8px;color:var(--accent);font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.note{font-size:14px;margin:8px 0;font-style:italic;color:#70551a}
+.cue{color:var(--muted);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);margin-top:22px;padding-top:16px;font-size:14px}
+@media(max-width:750px){main{padding:16px 4% 30px}.grid{grid-template-columns:1fr}.tools{gap:8px}.tools button:first-of-type{margin-left:0}.tools label{flex-grow:1}.tools select{max-width:52vw}article{padding:14px}.quote,.score{min-height:0}.eyebrow{font-size:10px}}
+@media print{nav,.tools{display:none}body{background:#fff}main{padding:0}article{padding:10px}.generated{font-size:11px}.grid{grid-template-columns:1fr 1fr}blockquote{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow"><span>Qwen3-4B &nbsp;/&nbsp; Reasoning paths</span><span>Local pilot &nbsp;·&nbsp; 19 Dec 2026</span></div>
+<h1>Where did the approach change?</h1>
+<p class="intro">Each pair starts with the same problem, opening passage and random draw. A related paradox led to a new method in <b>17 of 48</b> continuations. Sustained higher temperature did so in <b>23 of 48</b>. Explore all 480 passages below.</p>
+<nav id="shortcuts" aria-label="Selected examples"></nav>
+<div class="tools">
+<label>Problem <select id="task"></select></label><label>Draw <select id="draw"></select></label>
+<button id="prev" aria-label="Previous paired draw">← Previous</button><button id="next" aria-label="Next paired draw">Next →</button>
+</div>
+<div id="problem"><p id="question"></p><details><summary id="openprefix"></summary><div class="generated" id="prefix"></div></details></div>
+<section class="grid" id="cards" aria-label="Paired model outputs"></section>
+<p id="take" aria-live="polite"></p>
+<footer>
+<p><b>How to read this comparison</b> &nbsp;The first 64 tokens are the intervention window. We then removed every insert, retained the generated text and allowed up to 224 more tokens. Sustained heat stayed at 1.1 throughout. The split can fall inside a word. A budget stop means the passage may be incomplete.</p>
+<p>A new method must offer a concrete way to address the original goal beyond the shared opening. It may supplement the original idea or contain an error. The ratings are one AI reviewer’s judgments with condition labels hidden. Highlights mark selected verbatim text. Examples of staying with a method are shown where available.</p>
+<p>Raw text comes from the local Qwen run. Its numerical claims and suggestions are unverified. We display Qwen’s reasoning and answer sections separately where its closing tag appears.</p>
+</footer>
+</main>
+<script id="payload" type="application/json">%%PAYLOAD%%</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('payload').textContent), tasks=data.tasks;
+const names={traffic:'Campus traffic',clinic:'Clinic queues',library:'Library noise',orchard:'Orchard irrigation',museum:'Museum exhibit',school:'Fractions lesson',food:'Cafeteria waste',package:'Pottery shipment',software:'Slow product search',theater:'Theater attendance',beach:'Beach litter',warehouse:'Warehouse picking'};
+const arms={
+ related:['Related paradox','A self-contradictory rule names the profession in the task.'],
+ hot:['Higher temperature · 1.1','No insert. Temperature stays at 1.1 for the entire continuation.'],
+ resolved:['Consistent twin','The same aside uses “in fact” in place of “do not”.'],
+ unrelated:['Unrelated paradox','The same contradictory rule names a different profession.'],
+ base:['Baseline · 0.6','No insert. Temperature stays at 0.6.'],
+ anneal:['Cooling · 1.1 to 0.6','Temperature declines linearly over 64 tokens and then stays at 0.6.'],
+ matched:['Entropy-matched temperature','No insert. Temperature targets the related paradox’s entropy at each of the first 64 steps.'],
+ weak_loop:['Mehdi’s soft prompt · 40%','20 embedding vectors interpolated 40% of the way from initialization to the trained loop prompt.'],
+ init:['Starting embeddings','20 untrained token embeddings from the initial reconsideration cue.'],
+ random:['Random embeddings','20 random directions with the same individual norms as the weakened loop vectors.']
+};
+const samples=[
+ ['Campus traffic','traffic',1,'related','hot','The paradox added a way to shift demand in time. Heat refined how signals handle that demand. The unrelated paradox produced exactly the same passage as the related paradox. The consistent twin stayed with signal timing.'],
+ ['Two clinic strategies','clinic',1,'related','hot','Both found another approach. One changes the order of service by urgency. The other splits work between the nurses. The unrelated paradox reproduced the first passage exactly.'],
+ ['Orchard water','orchard',2,'related','hot','Mulch helps the soil hold water after irrigation. Higher temperature stayed with adjusting irrigation. The baseline also suggested mulch in this draw.'],
+ ['Heat found a tour','museum',4,'related','hot','The hot continuation added a staff-led tour. The related paradox and its consistent twin wrote the same label-based plan.'],
+ ['Soft prompt and bags','beach',3,'weak_loop','hot','The weakened vectors led to a suggestion to distribute reusable bags. Higher temperature suggested additional places to display signs. The bag idea first appears in the answer.'],
+ ['A short-lived change','software',1,'anneal','related','During cooling, Qwen suggested a loading indicator in the first 64 tokens. It then returned to caching. No condition developed another approach after token 64 on this problem.']
+];
+const $=id=>document.getElementById(id);
+function elem(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
+function choice(el,obj){for(const [k,v] of Object.entries(obj))el.add(new Option(v,k))}
+choice($('task'),names);choice($('draw'),{1:'1 of 4',2:'2 of 4',3:'3 of 4',4:'4 of 4'});
+const sides=[];
+function folding(card,title,cls){const d=elem('details');d.append(elem('summary','',title));const x=elem('div',cls);d.append(x);card.append(d);return x}
+for(let i=0;i<2;i++){
+ const card=elem('article');$('cards').append(card);
+ card.append(elem('div','kicker',i===0?'Path A':'Path B'));
+ const arm=elem('select','arm');arm.setAttribute('aria-label',i===0?'First condition':'Second condition');choice(arm,Object.fromEntries(Object.entries(arms).map(([k,v])=>[k,v[0]])));
+ const info=elem('div','fine score'),box=elem('div','quote'),note=elem('div','note');
+ card.append(arm,info,box,note);
+ const cue=folding(card,'Intervention details','cue'),bridge=folding(card,'First 64 generated tokens','generated');
+ const section=elem('section'),text=elem('div','generated'),meta=elem('div','meta fine');
+ section.append(elem('div','label','After token 64'),text,meta);card.append(section);
+ sides.push({arm,info,box,note,cue,bridge,text,meta});arm.onchange=render;
+}
+function prose(el,txt,quote,answer){
+ el.replaceChildren();
+ const parts=txt.split('</think>');
+ for(let i=0;i<parts.length;i++){
+  const part=parts[i];if(!part.trim())continue;
+  if(i||answer)el.append(elem('span','phase','Qwen answer'));
+  const j=quote?part.indexOf(quote):-1;
+  if(j===-1)el.append(document.createTextNode(part.trim()));
+  else el.append(document.createTextNode(part.slice(0,j).trimStart()),elem('mark','',quote),document.createTextNode(part.slice(j+quote.length).trimEnd()));
+ }
+}
+function render(){
+ const k=$('task').value,d=Number($('draw').value),t=tasks[k];
+ $('question').textContent=t.prompt;$('openprefix').textContent='Shared opening · '+t.cut+' tokens';$('prefix').textContent=t.prefix.replace('<think>','').trim();
+ for(const side of sides){
+  const a=side.arm.value, r=t.draws[d][a],n=data.counts[a];
+  side.info.textContent=arms[a][1];
+  const top=r.method?'Additional method · '+r.method:'Stayed with the original method';
+  side.box.replaceChildren(elem('div','method',top));
+  let excerpt=r.evidence;
+  if(!excerpt){const parts=r.suffix.split('</think>');const para=(parts[1]||parts[0]).trim();excerpt=para.slice(0,165);if(para.length>165)excerpt=excerpt.replace(/\s+\S*$/,'')+'…'}
+  side.box.append(elem('blockquote','', '“'+excerpt+'”'));
+  side.note.textContent=r.note;side.note.hidden=!r.note;
+  const ins=t.inserts[a];side.cue.textContent=ins.positions+' inserted positions. '+(ins.text?'\n\n'+ins.text.trim():arms[a][1])+'\n\nNew approach in '+n.new+' of '+n.n+' passages across all tasks.';
+  prose(side.bridge,r.bridge,r.early||(k==='software'&&d===1&&a==='anneal'?'a loading indicator':''),false);
+  prose(side.text,r.suffix,r.evidence,r.bridge.includes('</think>'));
+  side.meta.replaceChildren(elem('span','',r.packet),elem('span','',r.tokens+' tokens · '+(r.stop==='cap'?'budget stop':'turn ended')));
+ }
+ const match=samples.findIndex(x=>x[1]===k&&x[2]===d&&x[3]===sides[0].arm.value&&x[4]===sides[1].arm.value);
+ $('take').textContent=match>=0?samples[match][5]:'';
+ Array.from($('shortcuts').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===match)));
+}
+function pick(i){const x=samples[i];$('task').value=x[1];$('draw').value=x[2];sides[0].arm.value=x[3];sides[1].arm.value=x[4];for(const s of sides)s.bridge.parentElement.open=i===5;render()}
+samples.forEach((x,i)=>{const b=elem('button','',x[0]);b.onclick=()=>pick(i);$('shortcuts').append(b)});
+function move(step){const ks=Object.keys(tasks),size=ks.length*4,index=(ks.indexOf($('task').value)*4+Number($('draw').value)-1+step+size)%size;$('task').value=ks[Math.floor(index/4)];$('draw').value=index%4+1;render()}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('task').onchange=render;$('draw').onchange=render;pick(0);
+</script>
+</body>
+</html>

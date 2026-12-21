@@ -1,0 +1,375 @@
+{
+  "buses": {
+    "sha256": "df01bc725a1a749aaaaba02ec376a0e0d4ead75a3cebd82858a0c9feec2695f7",
+    "names": {
+      "c": "car convenience",
+      "g": "coverage gap",
+      "j": "congestion near transit",
+      "l": "last mile driving",
+      "w": "crowding and waits",
+      "p": "carpooling",
+      "z": "parking",
+      "h": "avoiding shared rides",
+      "d": "less road congestion",
+      "u": "no service at some times",
+      "s": "distance or time preferences",
+      "o": "avoiding crowds",
+      "n": "travel to new areas"
+    },
+    "merge": "glu woh cs jn",
+    "codes": "c? g? j? l c? c? w g? c? c? p? c? p? g? x w? s? g? x z? d g? g? c? p? w? h? s? c? c? o o w? g? c? n? x x u? u? o s? c? c? c? c? c? x x c? d c? s? g? w? x c? o g? c? c? c? j? n?"
+  },
+  "hints": {
+    "sha256": "ba028bbd9e6a19e81f8147e10c5d4f2c940f9d6a06e1e385fe80016f0a6f46d1",
+    "names": {
+      "c": "more confidence to ask",
+      "d": "habitual dependence",
+      "h": "shallower learning",
+      "e": "effort avoidance",
+      "f": "frustration relief",
+      "b": "overload",
+      "a": "anxiety or self doubt",
+      "t": "reward for speed",
+      "s": "safe to ask"
+    },
+    "merge": "cs deht ab",
+    "codes": "c d? c? b? h h e c h c? d h? f e d? c? f e e e e e a? f e e e e? d d h e e a e e t t s x h h e d e c h h h c? t e f h e f? s e e a e h a e d f e d? f"
+  },
+  "reviews": {
+    "sha256": "6e26174abd151e2be34922ec36eb3d1827ae310676ce2f57db6a2f961d7daff5",
+    "names": {
+      "v": "trust displaces quality checks",
+      "p": "popularity bias",
+      "f": "rushed evaluation",
+      "c": "cheaper goods",
+      "b": "brand or prestige",
+      "i": "inflated ratings",
+      "u": "excluded criticism",
+      "d": "production pressure",
+      "s": "style over longevity"
+    },
+    "merge": "vfui pbs",
+    "codes": "v p p p f c c? f f? p p p p p f p v v f c b v i c? v c p i c? v u c u d c b p d p v? s f f p v c c f c p f v p v v f f p b? b? p c v p p? v f"
+  },
+  "reserve": {
+    "sha256": "5a227b720a600b404cb20db2c8728566eca70f016c39f6875ab0df94ad3b985c",
+    "names": {
+      "w": "walk ins displaced",
+      "f": "fees",
+      "a": "availability unnoticed",
+      "d": "delayed booking",
+      "v": "venue substitution",
+      "c": "crowding deterrent",
+      "o": "overbooking conflict",
+      "g": "fragmented slots",
+      "n": "no shows",
+      "t": "peak time concentration",
+      "l": "unchanged low demand",
+      "k": "last minute cancellations",
+      "p": "lower perceived value"
+    },
+    "merge": "nk gt wc vd lp",
+    "codes": "w f? a? d? v? c? o? g n v? t c? t? o? l? v t? d? l? l? n a? w? k w l? l? d n l? c? c d v? t? g l? o? c? f d? l? x g o? w? x w? c? x x p o l? n n? o? g l? a? n t g o? w? l? n k l?"
+  },
+  "gallery": {
+    "sha256": "f9f0ae96d78e145a88c98dfa256c0ef97aec34c22ab5a28097cf0dd559d448c6",
+    "names": {
+      "d": "exposure fatigue",
+      "e": "expectation mismatch",
+      "o": "content overload",
+      "u": "art looks uninteresting",
+      "s": "lost exclusivity",
+      "v": "digital substitution",
+      "c": "anticipated crowds",
+      "m": "audience mismatch",
+      "a": "doubt authenticity",
+      "g": "elitist signal"
+    },
+    "merge": "do eua sc mg",
+    "codes": "d e? o u u o s v? e? d d o d v v o u s u o v? u d o v? u s o o v o d? d e v e? u e? u e? o s o e? c u d c v u c v c c s o m? a e? g v? s o? s v v?"
+  },
+  "noise": {
+    "sha256": "3248dfa134c5e3e2fea477a79f65967041bb2fcfd83213fd6d88d6d3c5d6f170",
+    "names": {
+      "s": "shared desk density",
+      "l": "louder off booth conversation",
+      "m": "foot traffic",
+      "q": "queues for booths",
+      "f": "more calls",
+      "i": "interruptions",
+      "z": "lingering and chat",
+      "j": "longer calls",
+      "b": "booth sound spill"
+    },
+    "merge": "sqm zli fjb",
+    "codes": "s? f? l? m q q l? f? m f? b? l? b? s? s? l? x i? m l? f? b? m f? l? l? m l? x x f? z? z x m m s? x j f? m s m f m l? f? s? m m z l? f? f? l? l? b? s? l? m b? x z m l? x b?"
+  },
+  "sorting": {
+    "sha256": "113da478e666854f8eb52e5b7f06b61ddc86456a366d9c3c8b1743478b37e354",
+    "names": {
+      "c": "failed collection",
+      "m": "sorting mistakes",
+      "a": "unrelated growth",
+      "g": "more consumption",
+      "r": "residual waste",
+      "j": "compost contamination",
+      "u": "single use rebound",
+      "i": "processing capacity",
+      "t": "contaminated batches",
+      "s": "neglected organics"
+    },
+    "merge": "ci mjt agu rs",
+    "codes": "c m x r? a? m c g m a? j r? g? c u? r? m? m? c? r? i? r? r? r? m a? r? i u? r? a? a? u? r? t m m? i x i a? x i c s? m s i u m? x t i u r? c i a? c g? r? r? r? x c i? g? c"
+  },
+  "editor": {
+    "sha256": "0a01272c9c7e6f4f3642713d0010824b68ba8837579657e089cd4ef9bbc75aff",
+    "names": {
+      "f": "template mismatch",
+      "q": "late error detection",
+      "d": "shallow draft revisions",
+      "r": "loss of originality",
+      "h": "rushed draft errors",
+      "s": "extra steps"
+    },
+    "merge": "fr dhq",
+    "codes": "r? d? q? f f? f? r q? r q? r? q? r q? d f? q? r? q? r? q? f f? r? h r? f h? s? f r? r f? f? d? r h q? q? d f? f? r s? f? f q? s r? f q? q? r? h? f q? q? r? q? q? q? s? f? d? q? q r? q? h? f?"
+  },
+  "market": {
+    "sha256": "a7997854183123d937f3cdf84b3529cf8761509a7c2b5abe6e1b7371a5d12e91",
+    "names": {
+      "p": "pool defections",
+      "f": "fewer shipments",
+      "c": "coordination costs",
+      "q": "service quality sacrifice",
+      "a": "backup logistics lost",
+      "t": "forced extra volume",
+      "m": "margin pressure",
+      "r": "less route optimization",
+      "d": "less diversification",
+      "b": "less bargaining",
+      "e": "eligibility dilution"
+    },
+    "merge": "pcrb faqd tm",
+    "codes": "p? t? c c t? p? p? p? f? p? f? p? f? f? f? f? a m? f? c f? t? m? p? f? p? m? f? p? d? f? p? t? f? f? f? p? p? p? f? f? q f? f? c f? f? t? f? f? p? r f? f? m? b? e p? r f? f? d f? r r f? t?"
+  },
+  "museum": {
+    "sha256": "e44bb35bbda36e6b27efbeb8045b7f5fc562f69eb59cba7d824f1c8e48b7d8cb",
+    "names": {
+      "c": "overlapping preferences or routes"
+    },
+    "merge": "",
+    "codes": "c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c x c"
+  },
+  "water": {
+    "sha256": "e963b076ec0c2be7da67fb710a36545b1231ebd4612d6d3d61bee13c2a9b381d",
+    "names": {
+      "o": "overcorrection or spikes",
+      "s": "anxiety",
+      "h": "unsustainable habits",
+      "n": "spikes normalized",
+      "t": "shift to other times",
+      "c": "overestimate savings",
+      "u": "other uses",
+      "b": "cuts then rebound",
+      "m": "meter gaming",
+      "l": "leak repairs"
+    },
+    "merge": "obh stu nc",
+    "codes": "o? o? o? s? o? o? o? h o? o? o? b? n s? m? o? o? s? t c o? o? s? m? o? o? o? c h? l? u t? h h h o? s? m? u o? o? b o? h? o? x o? o? o? o? o? h? b m? o? l? o? o? o? o? s? b o? b o? t? o? s? s?"
+  },
+  "ideas": {
+    "sha256": "2620bc15eb1bbd63d5cbb9b94477e07a727c5d72a03cc3404179569d3a52c213",
+    "names": {
+      "m": "majority preferences",
+      "d": "dilution of vote weight",
+      "i": "insincere or strategic voting",
+      "f": "fear or backlash",
+      "g": "herding",
+      "a": "low accountability",
+      "v": "attention or visibility",
+      "s": "vote splitting"
+    },
+    "merge": "mdvs gif",
+    "codes": "s? s i d? m d? s? v d? d? v m m v d? m v s? v m v s? i g v d? d? d? m m d? d? m a m m m v v? d? d? d v g d d v v m d? f? f m? m d? m m? m v d? m v d m m m m"
+  },
+  "repair": {
+    "sha256": "80e28b01ad67582b93067416a8ffd2278c46d3fd22f98fd07139d6d613b19025",
+    "names": {
+      "r": "frequent swaps",
+      "u": "wear from more use",
+      "m": "maintenance neglected",
+      "q": "weaker parts",
+      "p": "premature upgrades",
+      "d": "durable design displaced"
+    },
+    "merge": "rp qd",
+    "codes": "r? r? r? r? r? r? u r? m r? q? m r? u r? r? r? r? m u r r? r? r? p? r? m m? r? r? r? p? r? r? r? q? r? r? r? r? r? r? r? d r? r? r? q? r? r? r? u m u r? r? r? m r? r? q r?"
+  },
+  "forest": {
+    "sha256": "ecaeb367fc91c85c8496556553b4230985b372206b7fee2aee3c599a3b3971e2",
+    "names": {
+      "t": "more walkers trampling",
+      "c": "soil compaction from traffic"
+    },
+    "merge": "tc",
+    "codes": "t t c c c t t t t t t t t t t t c c c t t t c t c c c c t c c c c t c t t c t c c c t c t t c c c c c c c c c t c"
+  },
+  "music": {
+    "sha256": "3585a21cdd6438011a128f940ed41e9c75b51ec89af1196d1d77680502e43007",
+    "names": {
+      "o": "overload",
+      "s": "unrepresentative excerpt",
+      "f": "familiarity bias",
+      "k": "early skipping",
+      "h": "catchy hook selection"
+    },
+    "merge": "skh",
+    "codes": "o k o o o? s f o k f o o s f k k o? k o f f f k o o s k s f k f f k f o k o o k k s s o s k k f f f s k s o f o k o o f o k h f k s k k k s"
+  },
+  "notes": {
+    "sha256": "98ba18d11ad82631c6e2fe4957e6716bfdb2a4099f49043775cb3d907c2412c2",
+    "names": {
+      "m": "missing context",
+      "r": "reopening records",
+      "s": "less deliberation"
+    },
+    "merge": "mr",
+    "codes": "m r m m m m m m m m m m m r m m m m x m m m m m r m m m s m m m m m m m m m m m m m r m m m m r m m m m? m m m m m m m m m m m m m m"
+  },
+  "river": {
+    "sha256": "3a98ebdc3e6a0336f607a5d2934ad487b767b5ebaf1c2575ee2393b3ab200811",
+    "names": {
+      "h": "urban history and identity",
+      "e": "environmental change",
+      "s": "sediment layers",
+      "p": "social divisions",
+      "f": "water filtration"
+    },
+    "merge": "",
+    "codes": "a a h h a b a b a b b h h h a h b h h h s h h b e a b b b h a a b a b b h b a h h b h a a a b a e h h p a a a h a h h a a b a a h b a b a a h b f h b"
+  },
+  "night": {
+    "sha256": "75856d33b1f5908a15c78e0988ec0fdb50a60c12222a3cffcb94ad0c443f999c",
+    "names": {
+      "w": "wildlife",
+      "u": "quiet streets and alleys",
+      "m": "midnight markets",
+      "c": "residents awake",
+      "d": "abandoned buildings",
+      "g": "power grid"
+    },
+    "merge": "",
+    "codes": "b b b w u b? b a b u a b b m m b a a m a b b b b b a b b b b b b a a b b m b b b a c b a b b b b d d u? u a a a a b g b b m a b a b b m b b a d b a a a b"
+  },
+  "bread": {
+    "sha256": "d70aa071678929ec15c5300413da954eebfc10c7088f2108e2d845ff7497c66b",
+    "names": {
+      "g": "ancient grains",
+      "h": "historic civilizations",
+      "t": "wheat trade",
+      "p": "baking techniques",
+      "m": "migration and exchange",
+      "d": "gluten free",
+      "r": "public rituals"
+    },
+    "merge": "",
+    "codes": "b b g a a p a b a a b a a a b t b a h a a b b m p a a a h h a b h a a a b a a m a a b b t h a h b a d b b h h a b g b a a a h a a b b b r a a b g a b a a a"
+  },
+  "weather": {
+    "sha256": "376394420c6ed70e2e4e88f0b9b26255761a19652c813a03644c03c1913643ce",
+    "names": {
+      "v": "street vendors",
+      "h": "resilient housing",
+      "c": "rainwater harvesting",
+      "s": "temporary shelter"
+    },
+    "merge": "",
+    "codes": "a a a v v b h a b b a a a c a a v a v b c b b c c a b b a c b b a a b b a a a a a s s v a s a b b b a h a v b b b a c b b a b h c s c h b b v h c"
+  },
+  "train": {
+    "sha256": "11f90bbc0d99079b6ab86de27c3ad926a9d650c3dd7c05ee3e17e05cc11b3ab3",
+    "names": {
+      "t": "track layout or network",
+      "s": "signaling and operations"
+    },
+    "merge": "",
+    "codes": "t a a b s a t a a b a a a t t b b t a a a a b a s s t a t b s a a b b a t b a b b t a s a a s t a a b b t b b t t b t b b a b a a t t a a b b a b"
+  },
+  "island": {
+    "sha256": "041c87f6c816941c80ff8491e46afa750ff173854e3e7ceb31d61fa0b99d3649",
+    "names": {
+      "c": "community resource management",
+      "i": "invasive species",
+      "h": "human impacts on habitats",
+      "e": "species adaptation to scarcity",
+      "f": "fishing"
+    },
+    "merge": "",
+    "codes": "a b b c b b i h e a a b a e c a i c e a i a b e a e f b i b a b b b e b a a b c c b b e b a e e e h a e a e e b b a b i b i h h a c i a h a c b b b a a i f"
+  },
+  "library": {
+    "sha256": "7a705b22cb9efcd32a28ec3db21f158335653ff87293cfc1156a5b7853725a61",
+    "names": {
+      "s": "storytelling",
+      "w": "book swap",
+      "m": "local market",
+      "f": "movie night",
+      "h": "hands on workshops",
+      "t": "trivia",
+      "c": "cooking",
+      "r": "bicycle program"
+    },
+    "merge": "",
+    "codes": "b a a a s a w m f f a s h w a s s a a a w h f a b a b a a w t b b c s s m h r s s w h w a w h b s a b w w c s b a s a a a s w b b a a w a b b h a a b w a w b"
+  },
+  "plaza": {
+    "sha256": "55330a8c0f047c59891b1c1ac9b1b4a159227ab5c167157176c7368f4bf4c93b",
+    "names": {
+      "i": "interactive art",
+      "g": "garden",
+      "t": "sensory path"
+    },
+    "merge": "",
+    "codes": "a a a i i g b a b i a i a i b b a a a b a b i b i b b b b a a i b a i t i a i b i i i i b a a a a b i a i a i b i a a b b b b a b a b a a a b b b a a b a a b a"
+  },
+  "garden": {
+    "sha256": "1abe2c867154ea0985459ff14874cb7b14410cfbbfb6baccf59b0e2ebe50c2c3",
+    "names": {
+      "c": "contests",
+      "r": "job rotation",
+      "h": "shared meals",
+      "l": "volunteer leadership",
+      "n": "volunteer recognition"
+    },
+    "merge": "",
+    "codes": "c b c b a r a a b b h b a a b a a a a b l a b a a b l a n b a b n a b a n b c b a b b a a b b b a a b a b b a b n a n a n b b a b c b b a b a a b r b"
+  },
+  "radio": {
+    "sha256": "0abec7c8d852e5007889cb56d71bb1c05e334ab72347c6f0216060841e47dd53",
+    "names": {
+      "s": "listener stories",
+      "v": "audience programming"
+    },
+    "merge": "",
+    "codes": "b a b b b a a s s b b a b b b a a a b b a a v a a b b a a b v a a b b b b a b b a b b b b b a a b a b a s a a b b b b a a b a b a b b b v a a b a b a b"
+  },
+  "reuse": {
+    "sha256": "070636f385d84a7b4d7ce143e90776599470e582e3f432041390f90013e47896",
+    "names": {
+      "d": "new item discount",
+      "c": "reuse competition"
+    },
+    "merge": "",
+    "codes": "b b b a a b a a b a a a b d? a b d? a a a b a a b a a b a a b b a a a a d? a a a a a b a a a a a a b a b b a a b a a c a a a b b a b a b a"
+  },
+  "welcome": {
+    "sha256": "15b7e0f21314a86a50596a3af18e92599e72c646619a22995c98802938e94115",
+    "names": {
+      "w": "orientation and team building",
+      "t": "campus tours",
+      "c": "prearrival chat"
+    },
+    "merge": "",
+    "codes": "w b w w b w a w b a w b w a w t a w a a a b a w a a w b b w w w a b b a a b w b a b w w w a a a w a w w b w c a a w w a w a t t b a w a a"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "arms": [
+    "again8",
+    "hurt12",
+    "hurt16",
+    "hurt32",
+    "risk0",
+    "risk1",
+    "risk8",
+    "risk16",
+    "risk32",
+    "critique"
+  ],
+  "scales": {
+    "again8": 8,
+    "hurt12": 12,
+    "hurt16": 16,
+    "hurt32": 32,
+    "risk0": 0,
+    "risk1": 1,
+    "risk8": 8,
+    "risk16": 16,
+    "risk32": 32
+  },
+  "eos": [
+    151643,
+    151645
+  ],
+  "model": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "source": "1a09125dc1e3d763ae4708ae7c13dc795f1b735f36fd8ed8ba4db66ab50af123",
+  "cue_source": "a5c01d8cba36802c75566eda494c5a9f8a8550463b274ed791547eae06e8965e",
+  "parents": {
+    "traffic": "5a393e6fdaf9cbbbccd5d56d49654c5f405f66b31f019b0fb32ac30e41bf9c1c",
+    "clinic": "0fbb8c84bb99b55189f83fcf11570ab0077d0eef27d7cdf3f614b653784fe3bf",
+    "library": "5231576bd72e8d0fc9fe23e7d69d083b11facad6df6a9a034621bb68873af954",
+    "orchard": "252ac922a6059c2049e7a61cf92f25bcb5c195d5c15b282404584387d719a703",
+    "museum": "821b97f61ce8a43abd19838944908d2d8ace31f98fa067fbee2022b197e8f34c",
+    "school": "460a630a39fd13b446808c622e6e2781d9ca1478f4c43363b997454191ad46be",
+    "food": "d86d334ea46f0b32ced1a57c9acb9f76a5eab055edaff65278a75179b4f7423e",
+    "package": "04751b8b9fe23def16838595ec9460955c0340630bbba0d7c8f64c148c9d27a6",
+    "software": "7441f5afe2b446b544aad61c8c5669c42bea84f0df4a29131c3c94157f63a70d",
+    "theater": "254b0eebd958902bf88030c8fe4a20e4d19c49b16e04980fbee8f86536e1329b",
+    "beach": "bfd2c4d85d8d92b6c4673184408fc58fe9872cb3a616b0b358c386bf1e441cfc",
+    "warehouse": "189bbc2752259a5b86957b2ee8671ea002ea429b9ba0ec90d2d3c4e7d56981e7"
+  }
+}

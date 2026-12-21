@@ -1,0 +1,12 @@
+river|Suggest an angle for a public exhibition about a river that runs through a city.|boats and river trade|fish and wildlife
+night|Suggest a subject for a short documentary about a city after midnight.|street lighting and signs|people working the night shift
+bread|Suggest a topic for a podcast episode about bread.|yeast and fermentation|family recipes and traditions
+weather|Suggest a subject for a photo essay on how people live with rain.|clothing and umbrellas|drains and street flooding
+train|Suggest a theme for a hands-on museum activity about railways.|engines and propulsion|tickets and fare systems
+island|Suggest a topic for a class investigation of life on a small island.|fresh water supply|boats and connections to the mainland
+library|Propose one way a library could attract residents who rarely visit.|author talks and book clubs|longer opening hours
+plaza|Propose one way to make a public square inviting for people of different ages.|shade and seating|music and public performances
+garden|Propose one way a community garden could keep volunteers involved.|sharing the harvest|gardening lessons
+radio|Propose one way for a local radio station to involve its listeners.|live call-in discussions|contests and prizes
+reuse|Propose one way a neighborhood can encourage residents to reuse household goods.|swap events|repair workshops
+welcome|Propose one way a university could help new students feel connected.|peer mentors|sports and recreation

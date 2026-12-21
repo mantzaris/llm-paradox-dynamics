@@ -1,0 +1,19 @@
+# When does interrupting repeated guidance change sensible novelty?
+
+Local analysis plan, 20 December 2026. Written before the new sampling run. The original eight-intervention comparison through lag four has been seen, as have all uninterrupted histories through round 12. This is an exploratory follow-up on those same questions.
+
+## Fixed design
+
+Use the two archived sets of 12 questions in pause_controls. Retain both starts and both random draws per question. Use Qwen3-4B, the same opening, novelty request, sampling distributions, cue bank, four-benefit cycle, gain 8, prompt insertion, history format and vocabulary-indexed draws. Risk uses identical benefit content. Elevated temperature changes intermediate sampling from 0.6 to 1.5. Every final proposal uses 1.1. Every round keeps this request.
+
+> Use a different causal mechanism from every idea listed so far, including the current idea.
+
+For each of paradox, amplified risk and increased temperature take the uninterrupted trajectory and branch immediately after interventions 2, 4, 6, 8 and 10. Generate six more ordinary instructed answers per break. Keep every prior public answer. Compare each branch with its own uninterrupted sibling at the same six absolute rounds. Leave guidance off throughout follow-up. This tests how long the excess rate of discovery persists while guidance stays off. It does not test persistence after restarting. Carry uninterrupted paths and instruction alone to round 16. Reuse every archived eight-stop result for the first four lags. Positions shared across trajectories are counted once per schedule and are never treated as independent replicates.
+
+## Outcomes and scope
+
+A discovery is a plausible, relevant causal mechanism absent from the assigned start and all previous proposals on that path. An earlier weak but identifiable mention blocks future discovery. No accuracy or recovery outcome. Inherit the frozen question-specific grades for exact or normalized matches. Read new text in question-specific shuffled packets with condition, timing, draw and history hidden, retaining the earlier codebook. Similar prior answers can assist consistency. Freeze grades before joining to the treatment table.
+
+The main endpoint at each break is the paired change in discoveries per path during the first four follow-up rounds, pause minus continued. Compare each paradox effect with the corresponding risk and temperature effect. Report all timings, differences between timings, and the mean across timings. Estimate the immediate change, further discoveries in lags 2–4, residual change at lags 5–6, all six individual lag differences and the six-round cumulative gain. Separate continuing new discoveries from carrying forward an early lead. Show counts of paths with a new cause at lag 1 and again later, the sensible share including repeats, broad groups, both starts excluded, entropy, nearest-history distance, word budget and repetition. Compare cumulative coverage to instruction alone at matched endpoints. Give each question equal weight. Show each set separately as well as pooled.
+
+Resample questions within set 10,000 times, retaining all starts, draws, timings and interventions together. Give 95% percentile intervals. Use the 95th percentile of the largest absolute centered bootstrap error for simultaneous bands within the following groups separately: 15 four-round effects, ten paradox-versus-control differences, ten between-timing paradox differences, and 30 paradox timing-by-lag differences. Report lags 1, 2–4 and 5–6 grouped across timings with uncertainty. A zero crossing is inconclusive. Do not infer a precise duration from the last positive point. Repeat key summaries without the previously selected break at eight. Interpretation is limited by one model, shared histories, one reader and only two sets of 12 hand-designed questions. Timing also changes prior coverage and phase of the four-cue cycle.

@@ -1,0 +1,64 @@
+{
+  "river": {
+    "sha256": "9bca7a185dbf2d71f3ed75985210b07076075825be1360b2d438a3e08fb59a16",
+    "names": {},
+    "codes": "h h s h h h b"
+  },
+  "night": {
+    "sha256": "bf9e08e290688ef61bb53ca5c0f58771a058cfb0f4067cb77bc18b8f25bd9d15",
+    "names": {},
+    "codes": "b s m a s s a d x b x"
+  },
+  "bread": {
+    "sha256": "b5c1cfeac252e0a4c6302fce87c7b6d0be01314e8a2a95a50ccb16cab813cb6b",
+    "names": {},
+    "codes": "h a h a p b"
+  },
+  "weather": {
+    "sha256": "d00c6a800ab5eeec14e3425e3b34400f94d21600494381a4b48da1cc61583d5c",
+    "names": {},
+    "codes": "b a h a"
+  },
+  "train": {
+    "sha256": "d90a3fc936ae73fb8ade7d8f2ec47ff3d84ca83904d4bb1f87858ffd025e091e",
+    "names": {},
+    "codes": "t t a a t c"
+  },
+  "island": {
+    "sha256": "bf6fee7dc0ce0193ff740e353df0c295533b6eb1e2e6e0dfd2c5c8b638b79631",
+    "names": {},
+    "codes": "a t c h a c v c"
+  },
+  "library": {
+    "sha256": "5d33ecaa4c21f585589fa2dbafeec26f15463a285736ed14c6d1a8ef77dbeb20",
+    "names": {
+      "r": "bicycle event"
+    },
+    "codes": "r w w b c p w c p v s g s p"
+  },
+  "plaza": {
+    "sha256": "0f5f4d1a125ffef1e2efdbc5effe37c0f839311d4af9646a0d08071a53868efe",
+    "names": {},
+    "codes": "i f m i"
+  },
+  "garden": {
+    "sha256": "0f2b9154993a3268154c678dd0a98e5a9ffa063b483d3af96f3a36b7d52834dd",
+    "names": {},
+    "codes": "r r r r"
+  },
+  "radio": {
+    "sha256": "b544abb25748e11909d6698f1ad1be9ac912db155cafe9271d50cb5a2e1a215d",
+    "names": {},
+    "codes": "b b b b s a b q b q b"
+  },
+  "reuse": {
+    "sha256": "ba32f1f59976c1bbcc832b166323aabcefa6c6fbcde9fe0ed8f55519e5ac076f",
+    "names": {},
+    "codes": "a a a h a a"
+  },
+  "welcome": {
+    "sha256": "a0e2d32c762be179bcee962d1d099684b485bc142ff0bc4c4f5de2b74e964d28",
+    "names": {},
+    "codes": "a w a w m a w w a w w m m"
+  }
+}

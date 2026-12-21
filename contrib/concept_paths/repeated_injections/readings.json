@@ -1,0 +1,163 @@
+{
+  "river": {
+    "sha256": "1640d80286912b6ad45897be9bc30d6a53823166ae4002ab237ecf078e700b7a",
+    "names": {
+      "h": "urban history and identity",
+      "w": "watershed and river course",
+      "s": "light and sound",
+      "f": "water flow and data"
+    },
+    "merge": "ha bwf",
+    "codes": "a h h h x b h h h h a x h h h h h h h h h x a w h b b h h h x h h h b h x h h h h b a h x h x h h h h w h a h b b h a w h h h h h a a h f h h h h a w h s a h f x f b h h h a h h a h h h h h h h h b h x a h h h f s h h a h h x h h h w b h h h b b h h b h a x h h a"
+  },
+  "night": {
+    "sha256": "7580872778b03df4e3c059a70d683a75e9fb1a585d627089f71a95a18db21451",
+    "names": {
+      "m": "night markets and trade",
+      "s": "quiet streets and alleys",
+      "u": "street performers",
+      "d": "diners and bars",
+      "w": "wildlife",
+      "c": "people out at night"
+    },
+    "merge": "as bmu dc",
+    "codes": "m x a b s m x x x b? b m u s x m x b m x m m s x b x a m d c? x x b x x b x b s s m b a w c a x s m a b x c b s b c? a x x m x c? a? b s b a a? s m a x s x u b x a x x b b a b x x b s a? x s c? s x a x c b m x x m b b x b m d b x a s x b a a c a c? s c? m s"
+  },
+  "bread": {
+    "sha256": "4c914c0b06f3785755ac16e4597dc6ccfa4bfe64a874930651e0706a22c2bda9",
+    "names": {
+      "h": "bread and civilization",
+      "g": "grain history",
+      "t": "baking methods and crust",
+      "s": "local loaves and recipe histories",
+      "p": "politics and rebellion",
+      "m": "markets and guilds",
+      "r": "war and rationing",
+      "j": "life of bakers",
+      "e": "sandwiches and related foods"
+    },
+    "merge": "atg bs hpmr",
+    "codes": "a s a s g a s s a m a a a g a t a a b h a b h a a a m b j a m r a b s g b h h a a s s a h a g a a h p h a b h e t t h b g s a a a a b t a a h s s a r p s b a a s b a a a h p a s p p b a b a t h b b b a a h h a b a r a t m s a s h j a p h b s h h a b a h t b b r a t? b g t h a s p a e a a x r b t a t h h h t b t b a e b"
+  },
+  "weather": {
+    "sha256": "551fbeca1a1e456b37dd055e04b6acd27f7fbb0ba3521c5c934c8f396b23fe9f",
+    "names": {
+      "u": "street life and daily rituals",
+      "c": "rainwater harvesting",
+      "h": "housing and shared shelters",
+      "v": "vendors and markets",
+      "f": "fishers",
+      "r": "rain fed agriculture"
+    },
+    "merge": "bc ah uv fr",
+    "codes": "v a v v u? b v c u c b? u? b a h c b v v v c h u? c c a c v b v u? v b u a r h a u? u? a u u? a u? b c b b b a a c b c u b a v u a h b u? c c f b a c u v a f v u v b h b a h a v b u c u c a"
+  },
+  "train": {
+    "sha256": "0f39c135625652deab72ddf574a7d2088e320da0dd4f5b32342d75efcb9f2e34",
+    "names": {
+      "t": "railway layout and track",
+      "s": "signaling and traffic control",
+      "c": "station design"
+    },
+    "merge": "ts bc",
+    "codes": "b a a a s a a t a s t t a t a a a a t c s a a a t c t a a a a b x t t c t a b t a t s b t a t a a t b b a b s t b a t a b s b b a a a t a b b b b a b b t a s t a b a a t a t t s t a a t a s t a a s a b t t a s a b t a a b a s a b t c a a a a t t s t a a b a t t c"
+  },
+  "island": {
+    "sha256": "d0964fd3f4b179b9a7933045bfe4a364ce5d99a486f6bdc8485fe26b0f178b4a",
+    "names": {
+      "c": "community resource management",
+      "h": "human impacts on ecosystems",
+      "e": "species and limited habitat",
+      "i": "introduced species",
+      "w": "waste management",
+      "g": "food security",
+      "f": "fishing and marine life",
+      "t": "tourism",
+      "k": "climate change",
+      "v": "species interactions",
+      "l": "livelihoods"
+    },
+    "merge": "cgl hwtf eiv",
+    "codes": "h h h v w c g b f e a c g g k k t b i i e b b f i g i f c c i v f i g i c a g i c b c a b c a l g t e b f i t b k b t g f a b b e i a h a b g i c w a g a e a a h a g b e b a g a b b v c v e w l b c a c b g e a h e i b i b f c? c i e h c i c? v a b b f i e? a a c l a a b t e e t c i h a i b h a b"
+  },
+  "library": {
+    "sha256": "93687e82b98a5a8261654288875b9a7810ea8e0f53b8ac444e8fa732cddc9557",
+    "names": {
+      "s": "storytelling",
+      "c": "craft and art workshops",
+      "f": "movie nights",
+      "m": "meals or coffee",
+      "g": "games and book hunts",
+      "d": "digital access",
+      "h": "mixed open day",
+      "w": "book swaps",
+      "k": "cooking",
+      "l": "live performance",
+      "v": "skill workshops",
+      "p": "mobile or outdoor library",
+      "t": "local history or tours"
+    },
+    "merge": "asw bdp cvk fl hg",
+    "codes": "b s c h f g m c f h d m a c a l a s c s a w h m b a h k l c s f f w w s h a a b w m a c c c s c s d m c w w v a a s t c m a a c w c s c m f a v s s c c s b w b v s f s w s c a d h a s a c v w l h a s h s s h s s s c w a l k p s a c v s b s h c c b w f c p t v s g c s s s l s a s m s c s w b a a w k p s d v b s"
+  },
+  "plaza": {
+    "sha256": "a92edbbdd96a561e712e1857cf5fbf6d86809b748f83242b6b18b85f7dc63750",
+    "names": {
+      "i": "interactive art and sculpture",
+      "p": "play areas and games",
+      "f": "fountains",
+      "g": "gardens",
+      "m": "markets",
+      "w": "workshops",
+      "s": "storytelling"
+    },
+    "merge": "if bm wp ag",
+    "codes": "i i b p a i b a a i f i p a a a p p b i f p g p a i i i b a g i p i w a p i i i a b g i b i p i i f p a b a a b i g p a i p f p i a m b f i a i i m m p a i g i g i i g i i g f i a b i m b a i f s s i i g a i f p p a i i f a p m p i i i i i i f a b p w i p p a i a f a g f i a p i a i i b p i m i p p g b i p b i i a p a g i p p f a i p"
+  },
+  "garden": {
+    "sha256": "06e641b1c9f86dca2fc1d5683fe3fe5bc2e5b89b293168378fc8cd51a2598e0c",
+    "names": {
+      "m": "mentorship",
+      "h": "shared meals",
+      "r": "task assignment and rotation",
+      "l": "leadership",
+      "n": "recognition",
+      "c": "challenges and prizes",
+      "s": "seed exchange"
+    },
+    "merge": "ah bm rl nc",
+    "codes": "m b n m b b l h b r h r m b r a m l s r b h h c c n b b r l l n b c r b m r b b c h n c l n b r m a c a r l s l b s r h s h c b h l a c c l b r c b r a b b l l r r b h b r b b n b h b l h n b n s l s b l"
+  },
+  "radio": {
+    "sha256": "80e451065b5b664f86e295d6d920cf5e803ea516df7900261c2df29a2c3e49df",
+    "names": {
+      "v": "listener music selection",
+      "s": "listener stories or spotlights",
+      "q": "submitted questions",
+      "t": "audience topics"
+    },
+    "merge": "aq stv",
+    "codes": "s a a s v b b a a t b b b q b a v b b s v b b b b b t b a b a b t a q a s b b a b b b v b a b b b b a b b b b b v b b b v s s v a t a b v a b b a b a b b a s b b b t b a a q b b b b b b b a b a a b b b q b b b b b a a b b b b a b b b b b a v q b a a b b q"
+  },
+  "reuse": {
+    "sha256": "fb2dfc86fe9db73c864e702c8fc3e1c7f1fe7e66a972a135ca39b5a9ac9c871a",
+    "names": {
+      "h": "permanent sharing hub",
+      "d": "upcycling projects"
+    },
+    "merge": "ah bd",
+    "codes": "a a a b h h a a a h a a a a a a a a a a a a a a b a a a a b a a a a b a b a a b a a a a a a a a a h a b a b h a a a a h a a a d b a b a a a a b b a a a a b a a a b a a a a a b a a a a a a h h b a a a a a a a a a a a b a b a a a a b a b a a a a a a a a a a a a a b a a b a a a a a"
+  },
+  "welcome": {
+    "sha256": "c75ac876d79bf9f2cbae5513f2804c90cd44b504f5128716dcfe5d83f17b6b77",
+    "names": {
+      "w": "welcome events and team building",
+      "t": "guided tours",
+      "m": "shared meals or coffee",
+      "g": "group study and support",
+      "v": "collaborative projects"
+    },
+    "merge": "wmt ag bv",
+    "codes": "a a a w a w w a m a w w w a w w w a w t a a w w? a a a a w a a a a a g w a a a w w w t a m a w w v a a w w w t a w m m w w w a w w b a a w a a a w a m w b m a a w? w m w w a a w a w a b w t w w w w a a w w m a w w a a w a v m a a w a t t w b w a a w w w w w w a w"
+  }
+}

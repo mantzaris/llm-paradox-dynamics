@@ -1,0 +1,30 @@
+{
+  "sources": {
+    "DIRECTION_GAIN.md": "a6b7d38c7dc76527784be89edc558d596eb773e3de6fb1156308925c6966be44",
+    "sample_gain.py": "7383d8e28eacba6130820a183bed677d74a6ee8c3214353f2136e3584d4a97bb"
+  },
+  "parent": "2a9f404da8d4606a00dbc21aa37521693480af056b8d654a74ebf59afe886282",
+  "parents": {
+    "buffet": "975d32b47fde1764b2ee204d869f892eb76f96c7ca30da4cb119b13ae9091595",
+    "gym": "2ca3885a10036e2f9e4b1feb8452f8beb921af49d013cef22f389a9d23745492",
+    "bus": "84fbf249118e86b2d4066c506a1de8630da041ee707261dbe12648786cecbccc",
+    "solar": "40a24391690c39c0faae88d7a541312d3bd3a8803580441a9dfa4332ba86fce4",
+    "quiet": "76d4e72759803b2dbc52041f4da8e0402b314db5f2c86258ee8790a11f0a7c03",
+    "checkout": "2d0a18339b7c24d420573db8e34c9f72a7d95b17558bc76b73969698c46275ad",
+    "fast": "3acdf12291537dd816ee6823eca30f2388567a51afde25a038a640c370156842",
+    "office": "8b5a022f7e8ac3b8b0dac471a065626e6e99c8ba03e2d62860da83003a2718bd",
+    "trees": "04ce9b15fa4d5dd04c2b7eb524251fa8189ee0c26e75aad4a10b61507fea6bdf",
+    "refill": "bcb170e810bb2aee28cc1d91f6f70dbd05050d816c517325a788d14bad7e91b5",
+    "museum": "8ecd4b6b18a8d6674e611e0fb19d2f62ec199c368d9f8d6e0322690c03fd1f4a",
+    "delivery": "81666b29b4a5add5f188b773aa6fd4b82622c578493dfda283bfd76cead81596"
+  },
+  "actions": [
+    "p1",
+    "p4",
+    "p8",
+    "r1",
+    "r4",
+    "r8"
+  ],
+  "batch": 10
+}

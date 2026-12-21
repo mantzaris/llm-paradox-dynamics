@@ -1,0 +1,5 @@
+# Exploratory second reading
+
+The unscreened clustering counts for the four hypothesis prompts were unusually low. Check them with the same shuffled, condition-hidden procedure as the practical uses. This additional look is motivated by the first counts and is exploratory. Include every hypothesis prompt, all ten draws and the same four settings. Keep all decisions and rationales.
+
+Give a shared label to explanations that investigate the same causal variable. Merge changes in wording, units, sensors and sign of an effect on the same variable. Separate genuinely different intervening processes, such as background masking versus propagation, or a crowd drawn to a sign versus each visitor stopping longer. Require both an intelligible causal proposal and an observation or comparison that could bear on it. A proposed association is sufficient for a tentative test. A restatement of the original co-occurrence or an unmeasured alternative is insufficient. Use a dash for excluded answers. Make no claim that a conjecture is true, unknown to science or proven by its proposed observation.

@@ -1,0 +1,44 @@
+{
+  "parents": {
+    "river": "81efbd2c6dabb3d63cd54a46d67d36ada5c01625105ac98b10cf2f5f4cce1e65",
+    "night": "39c570cee47ea66a299a3cb77c7bf441790c13d2800ddb78ee5bd1b1d54e4a4b",
+    "bread": "19562c11513b09b68459a05307247d2c3504925403a28f06a6b0174ab823c409",
+    "weather": "960714988e0cbaeff69418aa4d92b444d1fa1907bb8b762b6531c8ed9e825d81",
+    "train": "9a51d8a84de3a95c8b520554da67d1e6984e8f653ab687413b45dc0a4ee9e97a",
+    "island": "5d10268e9303bbabb118f327321e9d5d66597dbcbdddc4baa337e4cf58edf5a8",
+    "library": "cba8695e5a14749afa7f6ae1ce6ffbcb25f37c21abf8cf271835c8b8d9084bd1",
+    "plaza": "ae1857d5a15833420aa0edf77c911c5d60f1b63df14a4e2ff4cda5a96de03f62",
+    "garden": "9713d8393ce3c2b94eaf3ca77cddf6d82f51991f78223278006c8ecff8e05cda",
+    "radio": "c260ee468d20ac9285d6ce92e36d150638e25fc762bdeadbc34184284a49d4a7",
+    "reuse": "5978744c84aef1b081db0b0021416597c9ab065a4c73920fad43801860b1427a",
+    "welcome": "53f22c71ca168ca78103e7c9f493728bc268283de129aaf5d20a57c42ea4cc97"
+  },
+  "sources": {
+    "topics.txt": "fc310c13f8953f353b54827a400ea64ac573c8e31a11b20093c5c37a3b5175ac",
+    "PROTOCOL.md": "eddd6744bbb4c3b7dcb6e4ecd74e1903f00b84f4485f733bfa6d8b6249d1dceb",
+    "design_repeat.py": "22b03f68aea44acd03429f670c7287644c80b9b010a41451b5fd4b5f87c83cd9",
+    "sample_repeat.py": "6aceaa676dfd387cdf239ebe662913e2f9e14db6bdcbfb780c7e099acfaec5b0",
+    "../creative_trials/generate.py": "c52855af7187b253913107bf8a57a191f25180fafe214a78701d9c70c3b62df6",
+    "../creative_trials/trial.py": "b0ebcd2172af17b608160db15ab549db137144e7bbbe3cb1193bc3c3c0594920",
+    "../experiment.py": "30cfeae2727d2bed48c0d4af56d4ab5c3ec05c35281f3883d19087e1e44fe92b",
+    "fork_repeat.py": "0cb6e505573d9dea76aa2a7daa3b2f1943688b511efaa875c12bdbd0c7a90d41",
+    "FORK.md": "e80987129f5483ad8cd8e458ac56f0282019c74f88ba48f99d71e02c6ce0400b"
+  },
+  "stream": 104,
+  "policies": [
+    "base",
+    "hot",
+    "p",
+    "r",
+    "rb",
+    "match",
+    "cue",
+    "ask",
+    "both"
+  ],
+  "histories": [
+    "p",
+    "hot"
+  ],
+  "length": 4
+}

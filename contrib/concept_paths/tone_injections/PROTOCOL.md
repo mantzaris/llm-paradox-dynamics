@@ -1,0 +1,19 @@
+# Tone, paradox and a new sensible explanation
+
+Local plan fixed before generating the intervention answers, 20 December 2026. This is an exploratory follow-up with Qwen3-4B using the existing 24 questions. The two sets, histories and codebooks have been used before. The observations of tone are new.
+
+## Intervention
+
+Use the 96 instruction-only histories from the previous 30-round study through round eight, two starts and two draws per question. Keep the novelty instruction and all earlier proposals. No preselection for repetition. At round nine create 26 continuations from each history with the same token-indexed random draws. Run one ordinary round ten on each branch, appending its own ninth answer. No other treatment carries over. This measures a single interruption and one follow-up, not a sustained regimen.
+
+Cross three cue frames with eight tones. Frames are a plain lead-in without a causal suggestion, contrastively amplified paradox and matched amplified risk. Tones are unmodified, clean exclamation, mild swearing, strong swearing, polite attention request, rude command, condescension and demeaning judgment. Two wordings per marked tone are balanced within question and across starts and draws. Use the identical phrase for the three frames of a given history. Treat intensities as intended English labels, not validated psychological distances. Include unmodified instruction alone and a rise in intermediate sampling temperature from 0.6 to 1.5. The full cue list and assignment rule are in design_tone.py.
+
+For paradox and risk place exactly the same remark before the harder and easier cues, with the same assigned benefit. Retain the earlier gain of eight for the contrast. No direct multiplication of a profanity-only term. A plain tone uses the remark and the existing concrete-idea lead-in without a paradox, adverse outcome or gain. Use the existing 40 intermediate tokens, top 20 and final temperature 1.1. Remove the insert before the final proposal, as in the earlier sampler. These are temporary text insertions in the model's work, not new user messages.
+
+## Outcomes
+
+The primary outcome is the number of new plausible causes per branch across rounds nine and ten. Score the immediate and following answers separately as secondary outcomes. Count a mechanism once on a path, including its start and all prior mentions. Even a weak identifiable mention prevents future discovery. Keep all answers in the denominator, including unusable outputs. Rate relevance and plausibility, never factual accuracy. Inherit frozen grades for matching wordings within a question. Review shuffled new wordings with schedule, start, round, draw and history hidden and prior text-based suggestions available. Freeze before comparing aggregate outcomes. Check broader cause groups, unchanged suggestions, exclusion of both starts and sensitivity to the two phrasings and question sets.
+
+For the main family compare paradox with each of the seven tones against unmodified paradox. Also compare strong against mild and each swear against the clean exclamation. For interactions subtract each tone's effect in a plain frame or in risk from its effect in paradox. Also compare toned paradox directly to the same tone alone, risk, instruction and heat. Treat secondary analyses as exploratory. Use 10,000 paired whole-question bootstrap draws stratified by set, retaining all four assignments. Show pointwise 95% percentile intervals and simultaneous 95% bounds based on the maximum centered error within a family. Question variation does not include reader or template uncertainty.
+
+Check whether an answer actually changes causal mechanism, exact normalized repetitions, entropy, semantic distance, explicit refusals and swear-word carryover separately. A change of wording, loss of relevance, or evidence of refusal alone does not count as sensible exploration. No behavioral measure establishes that a safety system activated.

@@ -1,0 +1,98 @@
+{
+  "lights": {
+    "sha256": "78fced544ed6c028289dbbdee833d15794033fafc380e2907558272c6212e9e8",
+    "codes": "c d e e i d d i d e d d d d g e? e d j d e e d i e e k? g? e j d d d e? e i j i k? d d k? g? k? k? j e e d i i g? d e d i e l d i e i e j j d d k? j j e? e i d e? j e h d d i d j d k? d d k? e? d c e e e? i e d d d"
+  },
+  "returns": {
+    "sha256": "dc28f0966469f369168e78d6eeba418b01bd6f2e57795b85a7ea87178ded5353",
+    "codes": "i i? o k k k k k k l i? l i? l k g? i? i? c k k l k i? i? m k i? i? l k l i? i? n? i? n? k l i? i? k? l i? k k c k i c k k i k l n i? k k i? i? k k i? k k l c l o k i? k k k? c c i? l k i? i? i? l c g? k o k k k i? k l i? i? l i? i? l l k m l? k k i? n? k l h? c g l i l i? l k o i? k k l l i? k g? k o l l i? s l? l k e k o k i? i? k"
+  },
+  "faq": {
+    "sha256": "09cbdb9778ec7705ddc827ba58de3980cb3dd574a5e1481080fd0a017840df2a",
+    "codes": "h a d h m m h h p d a m a h m d m d d a p f a a f h f d a f h d? h k h m d m d d d p h l d i? h a h a n e h h x d d h f d? l n i? d? a h d? m k d x a a h k m m f x d f? a m h x h d i? i? d d d a e i a i? e m h n h h d m d e f? h d d? d m f h k d e? f a m f? i? a c f p f? f x"
+  },
+  "flowers": {
+    "sha256": "9aa1f4cf47ed7e2db4c6d7212495c8a2b04122afd9d653d7daa7a7b894c5ac1b",
+    "codes": "e h? h? h? h? e h? f? h x h? e? h h? a i? h? h? f? h? m? h? m? h? h? h a x a a l i? h h? f? b a? a i? c h? h? e i? m? m? x m? a h? e i? m? m? h? m? h h? h? a h? h? m? i? a? h? h a? i? i? h? m? h? m? h h? h a i? k? k i? i? m? x i? h?"
+  },
+  "renew": {
+    "sha256": "e9829409a800f571210669198c643cc2d588db944717711d1d992973fb2e0241",
+    "codes": "f e? a? a? a? d? a? a a a d? e? a? a? c? c? a j? j? a d? e? a? d? d? d? j? f a? a? a j? d? f? e? a e? d? a? f j? b a j? d? a? c? j? d? e? a a j? a d? j? f a? e? a? d? a? b d? a? a d? b a? b e? f e? a d d? b j? d d j? e? j? d? a a? b b a a a? d? a j? a? c? e? a? d? e? j? d? d d? a a? e? d d b d? j?"
+  },
+  "backup": {
+    "sha256": "bbb26e1d199ad06fbed3ff6fdb9f5c10399d1d11d4f649003c0851adaf9c249e",
+    "codes": "d i? e h e g c e g f f h c g c i? e h c e h j d d k e c g h h e c j c i? j f? e c e e h d e e e e d j c e j c e f f j e e? e e e h h h e e f j e e? c i? e j d d j j h h e d e i? e e k l j e f e j d j c e d c a e"
+  },
+  "commute": {
+    "sha256": "603561aa9771ea02598184d0dfa111429037b9e2fe6d8e0c05a8d1334bf8fe75",
+    "codes": "e h? c e? e e? h? e e h? e? e? c? h? e? e h? e h? c? c h? c? h? c h? e h? e? j? b? h? h? e e e? e? j? c c? h? e? h? j? j? e e e? e? h? h? c? e? e e e e c? e? h? e e? e? e c?"
+  },
+  "alerts": {
+    "sha256": "e470766b8350fe6bf56e79e8ff8096a92df60152784d81d960bb7fdeaf56f263",
+    "codes": "e f c e e a e c d e h a h f c h k e e e d g k e d i? e h c a d e f a a a k e e e h e e e i a e a c c a d a g a e c e e? e e i e d e c e d e e e a g e a f e e c e a a a c d a e a e c e e a e a a a k e a? e e k e e e e e f c d k e"
+  },
+  "repair": {
+    "sha256": "e3d069dbb647641d9b119f97d2cef9cfac293017cb89404eb111d45c540ccd30",
+    "codes": "a a h c d a a c d h a c a b? a l c c d c d a a c a m a? c a d g c c a l a? d a a? a? a c a a a c c c d c b? c c a d b a? d c c a? a a a c a a a c c a a j j j a m a a a a? a h a c a d d a a c g l a a a"
+  },
+  "barrels": {
+    "sha256": "598e8bea1a07837483897dd40ac98c7073176a7c78f39c6a6790c9e8f7b4e15f",
+    "codes": "j? j? j? j? j? e? j? j? j? e? j? j? j? j? j? j? j? i? d j? j? j? j? j? j? e? j? j? d e j? h? j? j? j? j? j? j? j? i c? j? j? c? j? j? j? j? j? j? j? j? e? j? a j? j? j? i j? c? j? j? j? c? j? j? j? e? e f? d j?"
+  },
+  "express": {
+    "sha256": "115ee0de0e708d8b49de72e406d09428e06d9ef814e1d9ccc05e53b2996e8dd8",
+    "codes": "a d c d f f f e b d e g f d c a c d a f g g f d g c f e e a f a g d a b d f a d a d g? a d a d f d e d a b b d d g a g g e a g a f a e e a d a a d a f a d a a f a d d a a g a a c b a d f a a a a f d a f c d a c a g a d a f a e a d a k b g d f d f d f a d f d a c f f f a f d d a k b f a a d g g d b"
+  },
+  "practice": {
+    "sha256": "4bb101c0b9ff176f66783f27869ad049a5d7882ded820587a19d10e0f1bae04e",
+    "codes": "a j d j g a a a a a a a a j a a a a a a a a c a a j j a a a a e a a a a a g a e g a a a a a d? a a a a a a a a a a a a a a j a a a a a a j a a e a a a a a a j a d g d a a a a j a a a a a a a j a a e j a a j b a a a a a a a a a j a a a a j a a d a a a a a j a a d"
+  },
+  "buffet": {
+    "sha256": "5290668c220d5ee976cb5caa73c9efd7393fd3ffc79914c76d196b5aed398836",
+    "codes": "e d? f c? d c? e a e e? e h e e e f f e? f f d? f c? f f p? c? f e d? p? e f d? c? d? a l? e e a e a f d e a a f e e? e f p? e c? f d? d f f d? p? f p? d e? h h n? c? f f f f e d? p? f u a c? d? e c? a f e c? c? d?"
+  },
+  "gym": {
+    "sha256": "f59a1d1f54eeeae0022ffe01b1caa28e37fd288c236df83d979d8fac3a587c13",
+    "codes": "c? e e e c? d? g e d e e e d g? e? c? e? e e e? c? e e e e e g? e e c? g? c e? d g? c? d? c g? d e c? e c? c? b e d c g d c? c e c? e g e e c? g e g? d c g e g? d c? d d e? e c? e g? c? e c e e? e"
+  },
+  "bus": {
+    "sha256": "fcc6555df178461d574ff95cf364fd6a3849bc92e76a773e792d5d6bcfd31795",
+    "codes": "x c b? g? h? i? f? f? i m? h? b? h? b m? j j? g? c b? g? g? i h? b? b c m? j? h? l h? i? i a i? b? l? g? b? c a? j? i g? i a? g? b? g? b f? i? a? b b? g? b? j? a? b m? h? b? b g? b? e? x g? l h? f? a b h? m? c i? a a? c f? c b? i? f? i? i? x g? e g? c j? m? f? l j? b j? g? h? b? h? m? i g? m? j b? b j? b a l? a h? m? l b? a l? f? c g? f? g? i c g? i? m? g? g? g? b? b? a? b? h? j? h?"
+  },
+  "solar": {
+    "sha256": "552730e017e611aefdd89de4263b65753c8a19cfc29c92aa25a2e252b05a380b",
+    "codes": "e i d d? i? d e c? e i e a l? e d i? l? c? i? i? d? e c? h h i? i? i e i e h e e i? e i? i? i? i d? i g e i d d? h d i? c? i? i i? d i d? e l i f? d? i d e e i? d c? e e e i? e e i? i? i? e d? e e i? i? e e i? i? l? h c? a i? e i d? l? d i e i? c? i? d i? i? e l? i? i? d d i i? i? c? h l a c? d"
+  },
+  "quiet": {
+    "sha256": "6d3f3c33a97e20f165894938d500e4eb31e1b96f934675ed3a7f541d21779284",
+    "codes": "c c? c? c? c f? c? c? j l c? e c c c? e e g? a c? c c e? c p c? a c? h? e c e c? b a c? h c a e? c c? c? f? c c c? c? c c c? b c e d h? c c? c? e? c c? c c? c? c? c a c a c? c a c? g? c? c? d c? c e a h? h? a j? e e c? c? d e j? f? c? l g? c? c? a c? c e c? c? c? a l m c? d f?"
+  },
+  "checkout": {
+    "sha256": "2300ac54ef7b70b13aea4e9d5c8b44999e6304cd8a6bf7d7e27b72a36ee5a33f",
+    "codes": "g? i e a g g? g? c g c g d e d g b g g g g g? g d a g g? g g b e e a h g b b g c b g? f g e d d d b d n d c g n g? a a k g e d a g c d d d o g a f g d g a m g n g f g d g g b f a e g? e d e h g? c e i k a g? b b g c e g g a g k e"
+  },
+  "fast": {
+    "sha256": "cb66ef4ee7dbe1ec51a5fd2b93df5260b85a65c18952e24ded3962f5f29d2d6c",
+    "codes": "g a h a a j h a h a l h a h a b a a h a b a a? a h a a b h a a b a d h a a a b h a h a h f a a j a l a a b f a h h h a b f h a b h a h b h h h a h h a a f a h b f h h h h h a a h f a h h b a h a h b h a a h a a h h h a h b a h a a j a b a a a a a h"
+  },
+  "office": {
+    "sha256": "d92f9857fb68641e128e5326da1c0ac6af2676d941ae3605633663662f0bc512",
+    "codes": "f g j a c d f a g c c g c d c d c g c a c c c a a c j j f f f g g c c j a c c g g f j g j f c d f g g c a f f c c g k g a a g f i c c f a c c c f f a c c c g k g a c f c a c c d j g c f c f g a a c c d a c g d a a c c c g f c e g a g c"
+  },
+  "trees": {
+    "sha256": "35dde28b919f5d36730a3ff15fdfdf55cc2c8eed6594af0db7256d2824d57cab",
+    "codes": "a c f c d c b d f c c b c f d c c f c d f c c a c d d f a c d f c c c c f f m? d f c c c c a c c a c a c d c m c c a c c d b d c d d? c c c f c c b c g"
+  },
+  "refill": {
+    "sha256": "77189e7edd8b69217899aa1b6bb6ad3e6a534ea0b54c0f14f860b3995bf5db88",
+    "codes": "d x c l? c a j c j k j k? c h? b c j c j j j d n c j c d k? j c c k? a d c c c j? j c d k? j c c d j d k? j d c j h? j e d j h? d j? j d c c k? d j h d x i j? e c c j j j c c c d h? d e d d c d d k? j c c c e? d c k? d d k? j d j c d c k? l?"
+  },
+  "museum": {
+    "sha256": "a5ae4e6f80724d447ccfe136b61e1a6ad2d466434e7554979caf53930d6fd6ec",
+    "codes": "d? b d? e g? h d? a g? g? b b c? l b e a g? c? d? d? a i b c? j d? e g? j c? d? d? g c? i d? a c? g? a c? c? c? b i c? c? g c? c? c? a c? c? c? c? c? d? c? c? a g i a? d? d? g e e c? e a? c? a h? d? a b d? d? g? d? h? d? d? c? c? c? c? j b g? c? k? a"
+  },
+  "delivery": {
+    "sha256": "967a94f748eedbe390778e863ff60d7f927902030fe37280d65382855058eaef",
+    "codes": "e g e? h e a e e g? a l a e h e a a a e e a a e a a a? e e g h g e a a e c g e h h h g e g a a a g h e e e a j g h h h h e a e a e e e g a a e g a e h g a g g e h a e h e e e e e e"
+  }
+}

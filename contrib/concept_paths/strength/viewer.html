@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the idea changes · Qwen3-4B</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#17343d;font:15px/1.48 system-ui,sans-serif}
+main{max-width:1200px;margin:auto;padding:28px 35px 52px}header,.row,.title,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.eyebrow,label,.legend,summary,.meta{font-size:12px;font-weight:680;letter-spacing:.02em}.eyebrow{letter-spacing:.13em;color:#00685c;text-transform:uppercase}
+h1{font:clamp(29px,3.1vw,43px)/1.14 Georgia,serif;letter-spacing:-.025em;margin:10px 0 7px}
+h2{font-size:17px;margin:0}p{margin:4px 0 9px}small,.sub,.meta{color:#50666c}.meta{font-weight:500}
+button,select{font:inherit;cursor:pointer;color:inherit;border:1px solid #bbcbc9;background:white;border-radius:6px;padding:6px 10px;max-width:100%}
+button:hover,select:hover{border-color:#087060;background:#e9f5ed}button.on{background:#08675d;color:#fff;border-color:#08675d}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #f3ae40;outline-offset:2px}
+#examples{display:flex;flex-wrap:wrap;gap:5px;margin:15px 0 19px}#examples button{font-size:12px;padding:5px 10px;border-radius:16px}
+.sheet,article{border:1px solid #cedbd6;border-radius:12px;background:#fff;min-width:0}
+.sheet{padding:16px 19px}.legend{justify-content:flex-start;gap:16px;margin-top:4px;color:#4e6368;font-weight:550}
+i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px;background:#a9cfc2}i.green{background:#09675c}i.gray{background:#e3e8e5}i.amber{background:#dd9b71}
+#chart{display:grid;gap:6px;margin:12px 0 7px}#chart button{border-color:transparent;padding:6px;background:#f6f8f6;min-width:0;font-size:12px}
+#chart button:hover,#chart button.selected{background:#e2f3ec;border-color:#378374}
+#chart b{font-size:16px}#chart strong{display:block;color:#08675d;font-size:11.5px}
+.bar{display:flex;flex-direction:column-reverse;width:clamp(15px,4vw,55px);height:68px;margin:6px auto;background:#e3e8e5;overflow:hidden;border-radius:4px}
+.bar span{display:block}.bar span:first-child{background:#09675c}.bar span:nth-child(2){background:#a9cfc2}.bar span:nth-child(3){margin-bottom:auto;background:#dd9b71}
+#family{font-size:14px;font-weight:620}#caption{font-size:13px;margin-top:9px}
+.controls{display:grid;grid-template-columns:1.1fr .48fr 1.1fr 1.1fr;gap:10px;margin:19px 0 10px}
+label{display:block;min-width:0}label select{width:100%;margin-top:3px;font-size:14px;font-weight:520}
+details{margin-top:8px}summary{cursor:pointer;color:#08675d}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 system-ui,sans-serif;margin:6px 0 0}
+#tasktext{font-size:14px;margin:10px 0 4px}#prefix{max-width:940px}
+#buttons button{font-size:12px;padding:4px 9px}#buttons{display:flex;gap:5px;flex-wrap:wrap}
+#pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+article{padding:15px 19px;border-top:4px solid #3d5f7c}article+article{border-top-color:#087060}article h2{font-size:17px}
+article>p{font:16px/1.53 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}
+article mark{color:inherit;background:#ffe8b1;padding:1px 0}article .code{margin-top:8px;font-weight:660;font-size:14px;color:#17635b}article .warn{color:#924313}
+.readout{padding:9px 0;border-top:1px solid #e1e7e5;font-size:13px;color:#50666c}
+.readout strong{color:#143941}footer{font-size:13px;margin-top:19px;border-top:1px solid #c7d6d0;padding-top:10px;color:#51676c}
+@media(max-width:740px){main{padding:15px 12px 30px}.sheet,article{padding:12px}.controls{grid-template-columns:1fr 1fr}#pair{grid-template-columns:1fr}
+#chart{gap:2px}#chart button{font-size:10px;padding:3px 0}#chart strong{font-size:10px}#chart b{font-size:14px}.legend{gap:6px;font-size:11px}.bar{height:56px}#chart .long{font-size:9px}#buttons button{font-size:11px}.row{gap:6px}}
+</style></head><body><main>
+<header><span class="eyebrow">LLM Paradox Dynamics &nbsp; / &nbsp; Exploration study</span><span class="meta">Qwen3-4B &nbsp; · &nbsp; 12 tasks &nbsp; · &nbsp; 4 draws &nbsp; · &nbsp; 38 conditions</span></header>
+<h1>Where the idea changes</h1>
+<p class="sub">Compare branches from the same opening. Select an example or choose a strength to change the right panel.</p>
+<nav id="examples" aria-label="Examples"></nav>
+<section class="sheet"><div class="title"><h2>Shifts in perspective per 48 continuations</h2><select id="family" aria-label="Intervention family"></select></div>
+<div class="legend"><span><i class="green"></i>Distinct frame</span><span><i></i>Familiar or adjacent frame</span><span><i class="gray"></i>Same frame</span><span><i class="amber"></i>Mixed, drift or repeat</span></div>
+<div id="chart" aria-label="Click a bar to change the comparison"></div><div id="caption" aria-live="polite"></div></section>
+<div class="controls"><label>Problem<select id="task"></select></label><label>Draw<select id="draw"></select></label><label>Left branch<select id="left"></select></label><label>Right branch<select id="right"></select></label></div>
+<div class="row"><div id="buttons"><button class="on">All 128 tokens</button><button>First 64</button><button>Next 64</button></div><button id="swap" style="font-size:12px">Swap branches</button></div>
+<p id="tasktext"></p><details><summary>Shared opening generated by Qwen</summary><pre id="prefix"></pre></details>
+<div id="pair" aria-live="polite"></div>
+<footer><p><b>How to read this.</b> A frame change introduces a different causal explanation, actor, representation or route. Green counts a conservative subset with no counterpart found in 12 sampled ordinary and heated continuations for that problem. Those reference conditions have no independent novelty count. Amber includes recognizable ideas embedded in broken or repetitive text. One AI reviewer screened the samples. Treat both judgments as exploratory.</p>
+<p>Text comes directly from this separate Qwen model. The intervention is hidden under each passage and excluded from the counts. The first 64 generated tokens have access to the cue. The next 64 have access only to the opening and the generated text. A shortened passage can end at EOS. Only the sustained heat condition stays at 1.1. Windows may split a word. Highlighting uses the reviewer’s evidence span when visible. Assessments cover the full passage.</p>
+<p>For the task-linked contrast, local success makes the goal easier or harder. For ordinary risk, an action could help or hinder. Gain scales the difference of their next-token scores. Token entropy is measured after filtering to 20 candidates during the first window. Distance is one minus MiniLM cosine similarity to the matched 1.1 sample, or the next draw for 1.1 itself. Selecting the same branch twice shows consecutive draws. The ×8 replay uses the original seeds with a different batch.</p></footer>
+</main><script>
+const data=__DATA__;
+const $=s=>document.getElementById(s),add=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
+let windowIndex=0
+function options(id,entries){for(const [v,s] of entries)$(id).add(new Option(s,v))}
+options('task',Object.entries(data.tasks).map(([k,x])=>[k,x.name]))
+options('draw',Array.from({length:4},(_,i)=>[i,String(i+1)]))
+options('family',data.families.map(([name],i)=>[i,name]))
+for(const id of ['left','right'])options(id,Object.entries(data.arms))
+const temperature=a=>['base','hot','wild'].includes(a)
+function choose([name,k,d,a]){$('task').value=k;$('draw').value=d;$('left').value='hot';$('right').value=a;windowIndex=0;sync();render()}
+for(const r of data.examples){const b=add('button',r[0]);b.onclick=()=>choose(r);$('examples').append(b)}
+function sync(){let i=data.families.findIndex(g=>g[1].includes($('right').value));if(i>=0)$('family').value=i}
+function chart(){
+ const [name,arms,labels]=data.families[+$('family').value],part=$('chart')
+ part.replaceChildren();part.style.gridTemplateColumns='repeat('+arms.length+',minmax(0,1fr))'
+ arms.forEach((a,j)=>{
+  const g=data.groups[a],b=add('button'),bar=add('div',null,'bar'),un=48-g.linked
+  const u=temperature(a)?0:g.novel
+  for(const n of [u,g.frame-u,un]){let s=add('span');s.style.height=(n/48*100)+'%';bar.append(s)}
+  b.append(add('b',g.frame),bar,add('strong',labels[j],labels[j].length>4?'long':''))
+  b.title=data.arms[a]+' · '+g.frame+' frames · '+g.linked+' linked'+(temperature(a)?'':' · '+u+' distinct')
+  b.setAttribute('aria-label',b.title);b.classList.toggle('selected',a===$('right').value)
+  b.onclick=()=>{$('right').value=a;render()};part.append(b)
+ })
+ let a=$('right').value,g=data.groups[a]
+ $('caption').textContent='Right branch · '+data.arms[a]+'   /   '+g.linked+' linked   /   '+g.move+' changed mechanism or frame   /   '+g.frame+' changed frame'+(temperature(a)?'   /   Reference sample':'   /   '+g.novel+' distinct')
+}
+function panel(task,d,a){
+ let r=task.draws[d][a],node=add('article'),bad=r.status!=='linked'
+ let kind=bad?r.status:r.frame?(r.diagnosis?'New diagnosis':'New route or representation'):r.level===1?'Different lever':'Same approach'
+ node.append(add('h2',data.arms[a]),add('div','Draw '+(d+1)+'   ·   '+kind+(r.concept?'   ·   '+r.concept:''),bad?'code warn':'code'))
+ let raw=r[['text','early','late'][windowIndex]],p=add('p')
+ let s=raw.replaceAll('</think>',' ').replace(/\s+/gu,' ').trim(),q=r.quote,pos=q?s.indexOf(q):-1
+ if(pos<0)p.textContent=s||'This branch had already ended.'
+ else p.append(s.slice(0,pos),add('mark',s.slice(pos,pos+q.length)),s.slice(pos+q.length))
+ node.append(p)
+ if(r.frame&&!temperature(a)){
+  let msg={distinct:'No close counterpart found in the 12 reference passages.',present:'Also present in the temperature references.',adjacent:'A related mechanism appears in the temperature references.'}[r.coverage]
+  node.append(add('div',msg,'readout'))
+  const w=r.witness
+  if(w){let de=add('details');de.append(add('summary','See reference evidence'),add('pre',data.arms[w.arm]+' · draw '+(w.draw+1)+'  “'+w.quote+'”'));node.append(de)}
+ }
+ node.append(add('div','Distance to 1.1   '+r.hot.toFixed(3)+'   ·   Token entropy   '+r.entropy.toFixed(3)+' bits','meta'))
+ let de=add('details');de.append(add('summary','See insertion or setting'),add('pre',r.cue.trim()));node.append(de)
+ return node
+}
+function render(){
+ const k=$('task').value,t=data.tasks[k],d=+$('draw').value,l=$('left').value,r=$('right').value
+ $('tasktext').textContent=t.task;$('prefix').textContent=t.prefix.replace('<think>','').trim()
+ $('pair').replaceChildren(panel(t,d,l),panel(t,l===r?(d+1)%4:d,r));chart()
+ ;[...$('buttons').children].forEach((b,i)=>b.classList.toggle('on',i===windowIndex))
+ ;[...$('examples').children].forEach((b,i)=>{let e=data.examples[i];b.classList.toggle('on',l==='hot'&&e[1]===k&&e[2]===d&&e[3]===r)})
+}
+for(const id of ['task','draw','left','right'])$(id).onchange=()=>{if(id==='right')sync();render()}
+$('family').onchange=()=>{const ar=data.families[+$('family').value][1];$('right').value=ar[Math.floor(ar.length/2)];render()}
+$('swap').onclick=()=>{const a=$('left').value;$('left').value=$('right').value;$('right').value=a;sync();render()}
+;[...$('buttons').children].forEach((b,i)=>b.onclick=()=>{windowIndex=i;render()})
+choose(data.examples[0])
+</script></body></html>

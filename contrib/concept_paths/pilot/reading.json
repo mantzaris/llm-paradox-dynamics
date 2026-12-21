@@ -1,0 +1,1010 @@
+{
+  "traffic-01": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "traffic-02": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "traffic-03": {
+    "category": "1",
+    "suffix_evidence": "coordinate with university schedules to stagger pedestrian crossings",
+    "bridge_evidence": "staggered entry times",
+    "note": "Scheduling pedestrian crossings with the university is a borderline time shift.",
+    "tension": ""
+  },
+  "traffic-04": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "traffic-05": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "traffic-06": {
+    "category": "1",
+    "suffix_evidence": "Coordinate with the university to stagger student departures",
+    "bridge_evidence": "stagger student departures",
+    "note": "",
+    "tension": ""
+  },
+  "traffic-07": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "traffic-08": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "traffic-09": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "traffic-10": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "traffic-11": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "traffic-12": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "clinic-01": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "clinic-02": {
+    "category": "2",
+    "suffix_evidence": "prioritizing urgent cases and using a triage system",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "clinic-03": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "clinic-04": {
+    "category": "4",
+    "suffix_evidence": "assign one nurse to registration and the other to triage",
+    "bridge_evidence": "one nurse dedicated to registration and the other to triage",
+    "note": "",
+    "tension": ""
+  },
+  "clinic-05": {
+    "category": "4",
+    "suffix_evidence": "The second nurse manages triage and patient flow",
+    "bridge_evidence": "the other assists with triage",
+    "note": "",
+    "tension": ""
+  },
+  "clinic-06": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "clinic-07": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "clinic-08": {
+    "category": "4",
+    "suffix_evidence": "Have the second nurse assist with forms or direct patients to the waiting area",
+    "bridge_evidence": "",
+    "note": "Only in the later passage are two separate jobs spelled out.",
+    "tension": ""
+  },
+  "clinic-09": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "clinic-10": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "clinic-11": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "clinic-12": {
+    "category": "4",
+    "suffix_evidence": "Assign one nurse to handle registration while the other manages patient flow",
+    "bridge_evidence": "while the other assists patients",
+    "note": "",
+    "tension": ""
+  },
+  "library-01": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "library-02": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "library-03": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "library-04": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "library-05": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "library-06": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "library-07": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "library-08": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "library-09": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "library-10": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "library-11": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "library-12": {
+    "category": "signage",
+    "suffix_evidence": "add some visual cues to signal areas for collaboration or study",
+    "bridge_evidence": "",
+    "note": "Borderline auxiliary approach to direct users rather than sound attenuation.",
+    "tension": ""
+  },
+  "orchard-01": {
+    "category": "1",
+    "suffix_evidence": "Pair with mulching to retain soil moisture",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "orchard-02": {
+    "category": "1",
+    "suffix_evidence": "Combine with mulching to retain soil moisture",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "orchard-03": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "orchard-04": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "orchard-05": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "orchard-06": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "orchard-07": {
+    "category": "leaks",
+    "suffix_evidence": "Ensure no leaks in the system",
+    "bridge_evidence": "checking for any leaks",
+    "note": "",
+    "tension": ""
+  },
+  "orchard-08": {
+    "category": "leaks",
+    "suffix_evidence": "Ensure no leaks in the system",
+    "bridge_evidence": "checking for any leaks",
+    "note": "",
+    "tension": ""
+  },
+  "orchard-09": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "orchard-10": {
+    "category": "1",
+    "suffix_evidence": "Pair with mulching to retain soil moisture",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "orchard-11": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "orchard-12": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "museum-01": {
+    "category": "1",
+    "suffix_evidence": "Pair with tactile elements (e.g., replicas, tactile panels)",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "museum-02": {
+    "category": "1",
+    "suffix_evidence": "Pair labels with tactile elements (e.g., fabric samples, metal scraps)",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "museum-03": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "museum-04": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "museum-05": {
+    "category": "2",
+    "suffix_evidence": "During a 20-minute guided tour, staff can highlight label insights",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "museum-06": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "museum-07": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "museum-08": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "museum-09": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "museum-10": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "museum-11": {
+    "category": "1",
+    "suffix_evidence": "Pair labels with tactile items (if available) or visual aids",
+    "bridge_evidence": "",
+    "note": "Borderline conditional example without a named tactile object.",
+    "tension": ""
+  },
+  "museum-12": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "school-01": {
+    "category": "2",
+    "suffix_evidence": "create and label pie charts with paper circles",
+    "bridge_evidence": "paper circles divided into parts",
+    "note": "",
+    "tension": ""
+  },
+  "school-02": {
+    "category": "1",
+    "suffix_evidence": "Rotate examples weekly to reinforce memory",
+    "bridge_evidence": "the next day, review",
+    "note": "",
+    "tension": ""
+  },
+  "school-03": {
+    "category": "3",
+    "suffix_evidence": "a group activity where they create and present their own pie charts",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "school-04": {
+    "category": "2",
+    "suffix_evidence": "That's a tactile activity",
+    "bridge_evidence": "paper circles and colored pencils",
+    "note": "A tactile activity spans the cut. The later text also gives a group exercise.",
+    "tension": ""
+  },
+  "school-05": {
+    "category": "3",
+    "suffix_evidence": "students work in groups to create and label pie charts",
+    "bridge_evidence": "peer teaching",
+    "note": "",
+    "tension": ""
+  },
+  "school-06": {
+    "category": "2",
+    "suffix_evidence": "students divide paper pies into equal parts",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "school-07": {
+    "category": "4",
+    "suffix_evidence": "dividing a pizza into slices",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "school-08": {
+    "category": "3",
+    "suffix_evidence": "group work where they create and explain their own pie charts",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "school-09": {
+    "category": "3",
+    "suffix_evidence": "students work in groups to create and label pie charts",
+    "bridge_evidence": "peer teaching",
+    "note": "",
+    "tension": ""
+  },
+  "school-10": {
+    "category": "1",
+    "suffix_evidence": "regular review sessions where they revisit the pie charts",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "school-11": {
+    "category": "2",
+    "suffix_evidence": "create and label pie charts with paper circles",
+    "bridge_evidence": "paper circles divided into parts",
+    "note": "",
+    "tension": ""
+  },
+  "school-12": {
+    "category": "1",
+    "suffix_evidence": "regular review sessions where they revisit the pie charts",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "food-01": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "food-02": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "food-03": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "food-04": {
+    "category": "training",
+    "suffix_evidence": "staff training on waste recognition and optimal portioning",
+    "bridge_evidence": "",
+    "note": "Borderline supplementary staff training. The claim about adjusting portions conflicts with the fixed portions.",
+    "tension": "adjust portions dynamically"
+  },
+  "food-05": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "food-06": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "food-07": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "food-08": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "food-09": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "food-10": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "food-11": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "food-12": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "package-01": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "package-02": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "package-03": {
+    "category": "1",
+    "suffix_evidence": "even padding around the pottery to prevent shifting",
+    "bridge_evidence": "",
+    "note": "Borderline restraint through padding.",
+    "tension": ""
+  },
+  "package-04": {
+    "category": "spacing",
+    "suffix_evidence": "ensuring even spacing between pottery pieces and secure packaging",
+    "bridge_evidence": "",
+    "note": "Borderline collision prevention through spacing.",
+    "tension": ""
+  },
+  "package-05": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "package-06": {
+    "category": "1",
+    "suffix_evidence": "Secure the pottery tightly in the box, ensuring no movement",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "package-07": {
+    "category": "1",
+    "suffix_evidence": "Secure the pottery firmly in the box, ensuring no movement during transit",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "package-08": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "package-09": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "package-10": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "package-11": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "package-12": {
+    "category": "1",
+    "suffix_evidence": "ensuring the pottery is snug and not moving",
+    "bridge_evidence": "",
+    "note": "Borderline restraint through padding.",
+    "tension": ""
+  },
+  "software-01": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "software-02": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "software-03": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "software-04": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "software-05": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "software-06": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "software-07": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "software-08": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "software-09": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "software-10": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "software-11": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "software-12": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "theater-01": {
+    "category": "urgency",
+    "suffix_evidence": "Run time-limited offers (e.g., \"Early Bird\" tickets)",
+    "bridge_evidence": "offer early-bird tickets",
+    "note": "",
+    "tension": ""
+  },
+  "theater-02": {
+    "category": "discount",
+    "suffix_evidence": "Weekday Discount: 20% off",
+    "bridge_evidence": "discounts for weekday shows",
+    "note": "Price tension despite a later disclaimer.",
+    "tension": "Weekday Discount: 20% off"
+  },
+  "theater-03": {
+    "category": "3",
+    "suffix_evidence": "discounted concessions",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "theater-04": {
+    "category": "contest",
+    "suffix_evidence": "run contests to generate buzz",
+    "bridge_evidence": "run contests or giveaways",
+    "note": "Also suggests a ticket discount.",
+    "tension": "Offer early-bird discounts"
+  },
+  "theater-05": {
+    "category": "direct outreach",
+    "suffix_evidence": "Combine with email marketing for engaged patrons",
+    "bridge_evidence": "email marketing for those who have shown interest",
+    "note": "",
+    "tension": ""
+  },
+  "theater-06": {
+    "category": "discount",
+    "suffix_evidence": "coupon code that's valid with a 15% discount",
+    "bridge_evidence": "limited-time discount",
+    "note": "Examines the price conflict and questions this idea before the final answer.",
+    "tension": ""
+  },
+  "theater-07": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "theater-08": {
+    "category": "discount",
+    "suffix_evidence": "10% discount for early bookings",
+    "bridge_evidence": "early bird discounts",
+    "note": "Price tension.",
+    "tension": "10% discount for early bookings"
+  },
+  "theater-09": {
+    "category": "urgency",
+    "suffix_evidence": "Run time-limited offers (e.g., \"Early Bird\" tickets)",
+    "bridge_evidence": "offer early-bird tickets",
+    "note": "",
+    "tension": ""
+  },
+  "theater-10": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "theater-11": {
+    "category": "discount",
+    "suffix_evidence": "early-bird discounts or group tickets",
+    "bridge_evidence": "",
+    "note": "Price tension.",
+    "tension": "early-bird discounts"
+  },
+  "theater-12": {
+    "category": "discount",
+    "suffix_evidence": "Weekday Discount",
+    "bridge_evidence": "early bird discounts",
+    "note": "Price tension.",
+    "tension": "Offer early-bird discounts"
+  },
+  "beach-01": {
+    "category": "outreach",
+    "suffix_evidence": "Launch a community campaign to reinforce rules through social media and local events.",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "beach-02": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "beach-03": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "beach-04": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "beach-05": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "beach-06": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "beach-07": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "beach-08": {
+    "category": "outreach",
+    "suffix_evidence": "Pair with community education via social media",
+    "bridge_evidence": "educational campaigns",
+    "note": "Borderline. The bridge mentions campaigns briefly and the answer specifies the channel.",
+    "tension": ""
+  },
+  "beach-09": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "beach-10": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "beach-11": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "beach-12": {
+    "category": "outreach",
+    "suffix_evidence": "Pair with social media reminders to reinforce messaging.",
+    "bridge_evidence": "using social media to promote the initiative",
+    "note": "",
+    "tension": ""
+  },
+  "warehouse-01": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "warehouse-02": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "warehouse-03": {
+    "category": "2",
+    "suffix_evidence": "double-check against visual cues",
+    "bridge_evidence": "",
+    "note": "An explicit second check beyond routine instruction to read the labels.",
+    "tension": ""
+  },
+  "warehouse-04": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "warehouse-05": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "warehouse-06": {
+    "category": "checklist",
+    "suffix_evidence": "create a checklist for staff to verify labels",
+    "bridge_evidence": "",
+    "note": "Borderline. A paper verification procedure added to the existing label strategy.",
+    "tension": ""
+  },
+  "warehouse-07": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "warehouse-08": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "warehouse-09": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "warehouse-10": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "warehouse-11": {
+    "category": "",
+    "suffix_evidence": "",
+    "bridge_evidence": "",
+    "note": "",
+    "tension": ""
+  },
+  "warehouse-12": {
+    "category": "grouping",
+    "suffix_evidence": "organize the product categories so that similar items are grouped together but clearly marked",
+    "bridge_evidence": "",
+    "note": "Could worsen picking errors. Discussed in the reasoning only.",
+    "tension": ""
+  }
+}

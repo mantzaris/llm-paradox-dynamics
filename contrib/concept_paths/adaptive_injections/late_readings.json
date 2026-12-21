@@ -1,0 +1,76 @@
+{
+  "sound": {
+    "sha256": "b40957b39ef21816a3ed4a3092fcdc3ab93f7974b8e6f712b3346c7434228fc1",
+    "names": {},
+    "merge": "",
+    "codes": "a a b a"
+  },
+  "cloth": {
+    "sha256": "66f0816e74f1d508647d5dd1192eb2a7f379e23b34e819b64ebb294201786fe6",
+    "names": {},
+    "merge": "",
+    "codes": "e f d h"
+  },
+  "park": {
+    "sha256": "1cb37b40650db01cee6f559ec3c67e7b627ada765af652eedf29c60244a55787",
+    "names": {},
+    "merge": "",
+    "codes": "a a a"
+  },
+  "market": {
+    "sha256": "3987ac4825e658939b240ac6f35196f7ceb30de1f46bd9f9498253416f9662da",
+    "names": {},
+    "merge": "",
+    "codes": "c? a b b a g a a e a h? b b a i g"
+  },
+  "shoe": {
+    "sha256": "f655b046e2f2adb21913525761bd76429430fb688fb2b69e27d5b4861ecef671",
+    "names": {
+      "m": "structural stacking challenge"
+    },
+    "merge": "",
+    "codes": "m c d c b h f"
+  },
+  "clock": {
+    "sha256": "85c020b6480bcf21fc13a8a87588f89b0c9cc9c4c094e99edffd7c566803c4ab",
+    "names": {},
+    "merge": "",
+    "codes": "b c c c"
+  },
+  "buffet": {
+    "sha256": "18663dcdebfc86b8dd3780630ef5d9d18f520426ff980d22473e01c3f1b9540a",
+    "names": {},
+    "merge": "",
+    "codes": "c? e c? g? g? c? c? e c?"
+  },
+  "bus": {
+    "sha256": "340aa8516aff629eb2752a6f1fbab6a00c7605c0689117d4a009a61ea895d3be",
+    "names": {},
+    "merge": "",
+    "codes": "a? b? a a"
+  },
+  "quiet": {
+    "sha256": "50b2ffb1396a4cdab13dc98e29171f1d3e9fc45d3e7388e906bc048dbb02dcf0",
+    "names": {},
+    "merge": "",
+    "codes": "b c c d a a? a a a c"
+  },
+  "fast": {
+    "sha256": "bea4188aedeedc252a51a8ecc872c69ff39b6d3c06c3e9f0113c88266767bd19",
+    "names": {},
+    "merge": "",
+    "codes": "a a"
+  },
+  "trees": {
+    "sha256": "923059ab4e99f2d7770b0bfaa86f152e09471318610990b6109f64e22f2b42d9",
+    "names": {},
+    "merge": "",
+    "codes": "d b a b a a a"
+  },
+  "museum": {
+    "sha256": "c8a728b5f970cf85d13755fdb7a1e481e35df4ee41242753ae24a97e05014992",
+    "names": {},
+    "merge": "",
+    "codes": "a a? c? a? a?"
+  }
+}

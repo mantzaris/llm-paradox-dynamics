@@ -1,0 +1,279 @@
+{
+  "buses": {
+    "sha256": "4b249f95e91e7ec653f24c28c400f6620490a6ba0e7be180a7bc18e1dc977f72",
+    "merge": "",
+    "hits": {},
+    "codes": "x c? c? c? x d w? g l c? x c? d c? c? x",
+    "names": {}
+  },
+  "hints": {
+    "sha256": "be8d9f005745750101b34f0cd3ec075bfd58fbcc9836f11cb3ff08032cd9bf28",
+    "merge": "hk",
+    "hits": {},
+    "codes": "h h h e e k e f? k h k k b p? h?",
+    "names": {
+      "k": "lost self correction",
+      "p": "perfectionism"
+    }
+  },
+  "reviews": {
+    "sha256": "a0342ef7274e72c53878a30ecea24561e55b05a977a604499f710ac797b5bdb7",
+    "merge": "",
+    "hits": {
+      "s": [
+        [],
+        []
+      ],
+      "u": [
+        [
+          3,
+          7,
+          12,
+          15,
+          20,
+          44,
+          46,
+          47,
+          54,
+          55,
+          56,
+          60,
+          63
+        ],
+        [
+          7,
+          12,
+          15,
+          44,
+          46,
+          47,
+          54,
+          55,
+          60,
+          63
+        ]
+      ]
+    },
+    "codes": "v u? u v v v u f v v v u f f u p v v v u v p v v f v f v f? c v v v v v f f f? v i v p v u v u c? v? v v c v v u u u v f v u f f u v",
+    "names": {}
+  },
+  "reserve": {
+    "sha256": "9d0f0da7e2c182096381ba07a580205da2ee48d5c79c34dd975fd58e394d5a49",
+    "merge": "",
+    "hits": {},
+    "codes": "x w g? c? x d k g g x n g w o? v? o?",
+    "names": {}
+  },
+  "gallery": {
+    "sha256": "159e77fe5235837a30ee4868a7ed1cc51f49f9bc502eb0bbdf2d3e3b5e2d0053",
+    "merge": "",
+    "hits": {},
+    "codes": "o d d o d o v o o o d o a o d o",
+    "names": {}
+  },
+  "noise": {
+    "sha256": "494f116ffb81503d50eb4848fb1fa9953097c2aa46b9685aaf7966b1df57d637",
+    "merge": "",
+    "hits": {},
+    "codes": "s? f? f? s b? s m b m m s? m m s? q? b?",
+    "names": {}
+  },
+  "sorting": {
+    "sha256": "a17ce101a6f4d3663825eb484330666b7b19aabfd9ff01124e5ab63b8ad3ae98",
+    "merge": "",
+    "hits": {},
+    "codes": "i? r? r? g? m? r? r? t s? i a? m a? r? r? r?",
+    "names": {}
+  },
+  "editor": {
+    "sha256": "807e8f8f8697145b274729f274a6e87c47ca7dc5b339bc72b3fca9ffd30dbca9",
+    "merge": "",
+    "hits": {
+      "e": [
+        [
+          42,
+          43
+        ],
+        []
+      ]
+    },
+    "codes": "h? f? q? f? r r r f? r q? r r r r? r f? q? f? h? h? q? q? r h? h? d h h? f f q? h h h h? r h? h r h? h? s s? h? r h q r h? f f? r r f? h r?",
+    "names": {}
+  },
+  "market": {
+    "sha256": "a35d1e237012815e9cc3166f3ce5ef5750f69dcd75419ca6fa84917bc41ac84e",
+    "merge": "",
+    "hits": {},
+    "codes": "p? f? t? f? t? t t? t? t? t? t? t r f? f? a?",
+    "names": {}
+  },
+  "museum": {
+    "sha256": "e5f18e0185efffa9cfd519ca70b8fb1c096cad8b4e72a7a7452d7c7050f18d62",
+    "merge": "",
+    "hits": {},
+    "codes": "c c c c c c c c x c c c c c c c",
+    "names": {}
+  },
+  "water": {
+    "sha256": "e6dcab5954222826fab8845b948f501e4385596f2a8bf82552ad37d451c2b002",
+    "merge": "",
+    "hits": {},
+    "codes": "h? o? s h s? h? t? o? h o? o? h? o? o? l? o?",
+    "names": {}
+  },
+  "ideas": {
+    "sha256": "abca8964257d8cda548cf32133fd34f112a0ee2802d9b6f0bd6e04a4308a6e6b",
+    "merge": "",
+    "hits": {},
+    "codes": "f? v s f f? a v d? d d? m v v v d? a",
+    "names": {}
+  },
+  "repair": {
+    "sha256": "93f2c5bc679e64ce57b8578ab27fb731e30442b8ff0c44d0df67ff3cdabc8db9",
+    "merge": "",
+    "hits": {},
+    "codes": "d? r? r? r? r? d d r? p? r? m d r? d r?",
+    "names": {}
+  },
+  "forest": {
+    "sha256": "76ff73911e4e130969731ff1f7e4c30b40cac5a9116c9fca3350b3e8eb484ff8",
+    "merge": "",
+    "hits": {},
+    "codes": "t c c t t t t t t t t t? c t t t",
+    "names": {}
+  },
+  "music": {
+    "sha256": "86f1934df87392d888b9d9d06f3700d8be802d33cb42cd6ca50ab175ec5f3725",
+    "merge": "",
+    "hits": {},
+    "codes": "o k f o s o k k f o k f k k k k",
+    "names": {}
+  },
+  "notes": {
+    "sha256": "4b4b247c46170718a5c1d98b63366ff8fa7a893a4fc890aa7ab55c75afd85c31",
+    "merge": "",
+    "hits": {
+      "d": [
+        [
+          5,
+          20,
+          22,
+          24,
+          26,
+          29,
+          31,
+          33,
+          35,
+          36,
+          42,
+          44,
+          54,
+          55,
+          56,
+          60
+        ],
+        [
+          20
+        ]
+      ]
+    },
+    "codes": "m m r m m m m m m m m r r r m r r r m m m m m m m m m r m r m m m m m m r m r x m m r m m? r m r m r m r r m m m r r m m m r m r",
+    "names": {}
+  },
+  "river": {
+    "sha256": "1ca14724dc69dfd2befa7f8f28c614dceb6642c18da7ac3cfc6058e286680055",
+    "merge": "",
+    "hits": {},
+    "codes": "b h h h h h a h h e h h b h b e h h a h h h h",
+    "names": {}
+  },
+  "night": {
+    "sha256": "8a2af94eb32d7ad13f2d6a7fa6801cba2b20f90dc5c3b4074ca1b19faff150c1",
+    "merge": "",
+    "hits": {},
+    "codes": "b m m b w m m a m b b b b b a a b b b a d b",
+    "names": {}
+  },
+  "bread": {
+    "sha256": "47fb8434973dc1366d9d5e345fd6d102e3818ff61793a3f6f33e281e0f12e086",
+    "merge": "",
+    "hits": {},
+    "codes": "b a p h h h h h h h b a h a a d a! r a h a h",
+    "names": {}
+  },
+  "weather": {
+    "sha256": "139c3557c939d9006615a1c5204c81dc6c6ee84a9d9a22ec1b2b7a571027ae53",
+    "merge": "",
+    "hits": {},
+    "codes": "c f c x a s s b b a h c c v h a b s h x b b c",
+    "names": {
+      "f": "using forecasts"
+    }
+  },
+  "train": {
+    "sha256": "892b36b19bd6752a35323ccebf8645d5d35156e12fda7096a153f55a8e6fa2c1",
+    "merge": "",
+    "hits": {},
+    "codes": "t t a t a b s t t t t a t a t w b a t t t t",
+    "names": {
+      "w": "railway workers"
+    }
+  },
+  "island": {
+    "sha256": "e11362001e88e632b0fd34f8ce6f1c8371eb3a3a02a26d3340f651d23f626e62",
+    "merge": "",
+    "hits": {},
+    "codes": "c b c b e f f h c e a e e e a c b! a b! i e a! e e",
+    "names": {}
+  },
+  "library": {
+    "sha256": "a14ad57f347b0264f8d68de1ffc474d720157efca4fe79e5c78a37e7e3509591",
+    "merge": "",
+    "hits": {},
+    "codes": "h c c s h s s s a f h h w w s a g l w h m s a p",
+    "names": {
+      "l": "live music"
+    }
+  },
+  "plaza": {
+    "sha256": "e4e93e9823f207d9cf353d37c0be444727029b2079f0c98b3a95262ca9c04448",
+    "merge": "",
+    "hits": {},
+    "codes": "i i i i i i i b i a g i a i i a i a i i i i",
+    "names": {}
+  },
+  "garden": {
+    "sha256": "5768089d593e1f8a683496c674c5448c39b38c8fdc32d39f25a7dce4ea3afa33",
+    "merge": "",
+    "hits": {},
+    "codes": "n a a h b b b n s b n b b b n b n b b a b b a b",
+    "names": {
+      "s": "seed swap"
+    }
+  },
+  "radio": {
+    "sha256": "9931491932b4bc124ee22b4a883b74e2831593951537e1454913e5d04ac5f607",
+    "merge": "",
+    "hits": {},
+    "codes": "q v a q s b s s v s s v b b a b b b a b",
+    "names": {
+      "q": "submitted questions"
+    }
+  },
+  "reuse": {
+    "sha256": "4b0ff42d6ec396dc1ed8cbf5097410f58912d7253d605240e50ab1eab25f8a72",
+    "merge": "",
+    "hits": {},
+    "codes": "a b a l a a a a b b a a b a a a a a a a a a",
+    "names": {
+      "l": "tool lending library"
+    }
+  },
+  "welcome": {
+    "sha256": "6ca47ef3dffb1558dfb6698bd76d8f3368a1e9ab1614c7de4d8f2fbae062a7ab",
+    "merge": "",
+    "hits": {},
+    "codes": "w a a w w w a w a a w a a w t w w w w w",
+    "names": {}
+  }
+}

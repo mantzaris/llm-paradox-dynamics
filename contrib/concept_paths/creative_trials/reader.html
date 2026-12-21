@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ten ways to answer • Qwen3-4B</title>
+<style>
+:root{--ink:#14333b;--muted:#4c6269;--green:#07685f;--blue:#34577b;--copper:#a94d21;--line:#d1deda;--mint:#e7f3ed;--sand:#faf1e7}
+*{box-sizing:border-box}body{margin:0;background:#fafbf8;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1140px;margin:auto;padding:34px 38px 80px}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.16}
+h1{font-size:clamp(31px,4.5vw,50px);letter-spacing:-.02em;margin:6px 0 10px}h2{font-size:clamp(23px,3vw,30px);margin:6px 0 10px;max-width:960px}
+small,.small,details{font-size:13px;color:var(--muted)}summary{cursor:pointer;color:var(--green);font-weight:650}
+.top,.kicker,label,.tag{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.11em;color:var(--green)}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+.intro{max-width:855px;color:var(--muted);font-size:16px}.row{display:flex;gap:10px;flex-wrap:wrap}
+button,select{background:white;border:1px solid #b4c9c3;color:var(--ink);border-radius:5px;min-height:40px;padding:8px 11px;max-width:100%;font:600 14px system-ui;cursor:pointer}
+button:hover,button.active{color:white;background:var(--green);border-color:var(--green)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+#picks{margin:18px 0 25px;gap:6px}#picks button{font-size:13px;min-height:34px}
+.controls{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;border-block:1px solid var(--line);padding:18px 0}
+label{display:block;min-width:0}select{width:100%;display:block;margin:6px 0 0}.context{padding:22px 0 19px}
+#anchor{color:var(--muted)}#inventory{margin-top:9px;white-space:pre-line}
+.compare{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}#swap{margin-top:20px}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0 12px}
+.stat{padding:14px 18px;background:var(--mint);border-left:4px solid var(--green)}
+.stat.alt{background:var(--sand);border-color:var(--copper)}
+.stat strong{font-size:23px;line-height:1.1;font-weight:700;margin-right:6px}.stat .tot{font-size:14px}.stat small{display:block;margin-top:4px}
+.stat .bar{height:4px;background:white;width:100%;margin:10px 0}.bar div{height:4px;background:var(--green)}.alt .bar div{background:var(--copper)}
+.subhead{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin:22px 0 6px}
+.subhead label{display:flex;align-items:center;gap:10px}#draw{width:108px;margin:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--line);padding:12px 0;position:relative}
+article{background:white;padding:14px 16px 16px;overflow-wrap:anywhere;border:1px solid #e0e9e6;border-radius:4px}
+article p{white-space:pre-wrap;font-size:16px;line-height:1.55;margin:7px 0}
+article:nth-child(2) .tag{color:var(--copper)}
+article details{margin-top:4px}#method{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:14px}
+#method p{margin:7px 0}#legend{max-width:960px}
+@media(max-width:650px){main{padding:20px 15px 45px}.controls,.pair{grid-template-columns:1fr;gap:8px}#stats{gap:6px}.stat{padding:10px}.stat strong{font-size:20px}.stat .tot{font-size:13px}.compare{gap:6px}.compare select{font-size:13px;padding-left:5px}#swap{padding:6px}.top{font-size:10px}article p{font-size:15px}}
+</style></head>
+<body><main>
+<div class="top"><span>LLM Paradox Dynamics &nbsp; / &nbsp; Qwen3-4B</span><span>19 December 2026 &nbsp; • &nbsp; Local study</span></div>
+<h1>Ten ways to answer</h1>
+<p class="intro">Does a change of perspective lead to a different idea? Compare ten paired attempts from the same starting point. Try the museum queue first, then see how often the change survives across draws.</p>
+<div id="picks" class="row"></div>
+<div class="controls">
+<label>Experiment<select id="mode"><option value="open">Original answer settings</option><option value="cool">All answers at 0.6</option><option value="warm">All answers at 1.1</option><option value="blocked">Machines · usual input removed</option><option value="stock">Machines · all parts available</option></select></label>
+<label>Problem<select id="task"></select></label>
+</div>
+<section class="context"><div class="kicker" id="family"></div><h2 id="question"></h2><p id="anchor"></p>
+<details id="inventory"><summary>Inspect available parts and couplings</summary><p></p></details></section>
+<div class="compare"><label>Left condition<select id="left"></select></label><button aria-label="Swap conditions" id="swap">⇄</button><label>Right condition<select id="right"></select></label></div>
+<div id="stats" aria-live="polite"></div>
+<p class="small" id="legend"></p>
+<div class="subhead"><strong id="caption">Paired answers</strong><label>Show<select id="draw"><option value="-1">All ten</option></select></label></div>
+<div id="rows"></div>
+<section id="method"><strong>How to read this comparison</strong>
+<p>Each draw starts from one common passage and a supplied idea. Tension asks how succeeding at that idea could make the goal harder. The 4× and 8× settings amplify the logit difference between “harder” and “easier” for 40 tokens. Risk uses an ordinary warning. The fitted mix uses 20 vectors interpolated 40% toward Mehdi’s copying prompt.</p>
+<p>Heat 1.1 normally runs through the reasoning and the answer. The 1.5 pulse ends before the answer. In the two fixed-temperature views the names describe the reasoning condition, and the selected temperature applies to all answers. The independent heat pool always uses 1.1 and a different random seed. The comparison uses common random numbers for all other settings.</p>
+<p>The relevance screen uses two label orders of the same generator. A split vote signals ambiguity. Function and cause labels are a separate, condition-hidden assistant reading, covering four original conditions and two additional warm-answer conditions on eight problems. Neither check establishes factual truth. A close paraphrase can still form its own group, and a change of cause can disappear inside a group.</p>
+<p>Machine programs select three compatible parts. The decoder enforces the couplings and the simulator replays them. Removing an input forces a change. Diversity measures how many different routes remain in use. All data shown here are stored locally in this file.</p>
+</section></main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const at=id=>$(id).value;
+const make=(tag,s,cls)=>{const el=document.createElement(tag);if(s!==undefined)el.textContent=s;if(cls)el.className=cls;return el};
+const choices=(el,items,selected)=>{el.replaceChildren();for(const [k,label] of items)el.add(new Option(label,k));if(items.some(t=>t[0]===selected))el.value=selected};
+const isMachine=()=>['stock','blocked'].includes(at('mode'));
+const table=()=>isMachine()?data.machines:data.tasks;
+const names=a=>data.arms[a];
+const clean=s=>s.replaceAll('_',' ');
+const examples=[['Queue · new arrivals','open','queues','hot','p8',1],['Bell · where people stand','open','bells','hot','p4',9],['Sock · a light diffuser','open','sock','hot','p4',5],['Rain · public works','open','rain','hot','p4',5],['Warm answers · arrivals','warm','queues','base','p8',-1],['Machine · new input','blocked','machine-01','hot','p8',-1]];
+function initialise(k=at('task'),left=at('left'),right=at('right')){
+ const arms=Object.keys(data.modes[at('mode')].macro).map(a=>[a,names(a)]);
+ choices($('task'),Object.entries(table()).map(([id,t])=>[id,t.sub+(isMachine()?' · '+t.title:'')]),k);
+ choices($('left'),arms,left);choices($('right'),arms,right);
+}
+function values(t,a,mode){
+ if(isMachine())return t[mode][a];
+ const old=mode==='open'||(mode==='warm'&&a==='hot')||(mode==='cool'&&a!=='hot');
+ return old?t.primary[a]:t.extra[a]
+}
+function display(){
+ const mode=at('mode'),model=data.modes[mode],k=at('task'),t=table()[k],ab=[at('left'),at('right')],mach=isMachine(),d=+at('draw');
+ $('family').textContent=t.sub;$('question').textContent=t.title;
+ $('anchor').textContent=mach?'Usual route · '+t.anchor+(mode==='blocked'?'  (first part removed)':''):'Starting idea · '+t.anchor;
+ $('inventory').hidden=!mach;$('inventory').querySelector('p').textContent=t.info||'';
+ $('stats').replaceChildren();
+ for(const [i,a] of ab.entries()){
+  const [g,n]=model.detail[k][a],mean=model.macro[a],card=make('div',undefined,'stat'+(i?' alt':''));
+  const line=make('div',undefined,'tot');line.append(make('strong',String(g)),(mach?'alternative route':'linked group')+(g===1?'':'s'),n===null?' · reference':' · '+n+' new');
+  const bar=make('div',undefined,'bar'),fill=make('div');fill.style.width=(g*10)+'%';bar.append(fill);card.append(line,bar);
+  const r=mach?null:(values(t,a,mode)===t.primary[a]?t.review[a]:(mode==='warm'?t.warm[a]:null));
+  if(r){const number=r.count??r.groups;card.append(make('small','Separate reading · '+number+(t.sub.includes('Uses')?' function':' cause')+(number===1?'':'s')+' in '+r.linked+' linked answers'))}
+  card.append(make('small','Mean over '+(mach?16:20)+' problems · '+(Math.round(mean[0]*100)/100).toFixed(2)+(mean[1]===null?'':' groups · '+(Math.round(mean[1]*100)/100).toFixed(2)+' new')));
+  $('stats').append(card)
+ }
+ $('legend').textContent=mach?'Bars count distinct nondefault routes per ten draws. New routes are absent from ten independent heated samples under the same inventory.':'Bars count linked groups per ten draws at cosine similarity 0.75. A new group differs from all ten independent heated answers. The separate reading counts ideas by meaning.';
+ $('caption').textContent=(mach?'Machine programs':'Generated answers')+(d<0?' · ten draws':' · draw '+(d+1));
+ $('rows').replaceChildren();
+ for(let j=0;j<10;j++){
+  if(d>=0&&d!==j)continue;
+  const pair=make('div',undefined,'pair');
+  for(const a of ab){
+   const x=values(t,a,mode)[j],card=make('article');
+   card.append(make('div',String(j+1).padStart(2,'0')+'   /   '+names(a),'tag'),make('p',x[0]||'[empty]'));
+   if(mach){card.append(make('small',x[2]+'   ·   '+x[1]))}
+   else{
+    card.append(make('small',(x[1]?'Screen linked':'Screen excluded')+(x[3]?' · split vote':'')));
+    if(x[2]){
+     const detail=make('details');detail.append(make('summary','Separate reading · '+(x[2][0]==='-'?'excluded':clean(x[2][0]))),make('div',x[2][1]));card.append(detail)
+    }
+   }
+   pair.append(card)
+  }
+  $('rows').append(pair)
+ }
+ for(const [i,button] of [...$('picks').children].entries()){
+  const [label,view,key,l,r,draw]=examples[i];button.classList.toggle('active',mode===view&&k===key&&ab[0]===l&&ab[1]===r&&d===draw)
+ }
+}
+function choose([,mode,k,l,r,d]){$('mode').value=mode;initialise(k,l,r);$('draw').value=d;display()}
+for(let j=0;j<10;j++)$('draw').add(new Option('Draw '+(j+1),String(j)));
+for(const row of examples){const b=make('button',row[0]);b.onclick=()=>choose(row);$('picks').append(b)}
+$('mode').onchange=()=>{initialise();$('draw').value=-1;display()};
+$('task').onchange=()=>{$('draw').value=-1;display()};
+for(const id of ['left','right','draw'])$(id).onchange=display;
+$('swap').onclick=()=>{const left=at('left');$('left').value=at('right');$('right').value=left;display()};
+choose(examples[0]);
+</script></body></html>

@@ -1,0 +1,242 @@
+"""Offline trajectory comparison, including all immediate no-cue forks."""
+from pathlib import Path
+import json
+import sys
+import design_adaptive as cfg
+from analyze_adaptive import mean, trace
+from read_adaptive import joined
+from analyze_late import joined as late_joined
+
+TITLES=("Harbor sound walk","Cloth exhibition","Winter park","Street market",
+        "Shoe workshop","Keeping time","Smaller plates","Free buses","Silent rooms",
+        "Mobile orders","Tree prizes","Free admission")
+
+
+def entry(r,z,i):
+    status="Unclear" if not r["valid"] else "New" if z["new"][i] else "Stayed" if z["stay"][i] else "Revisited"
+    return [r["text"],r["name"],status,round(mean(r["H"]),3),round(mean(r["answer_H"]),3),
+            r["stop"]=="budget",r["raw"],r["action"],r.get("score"),r.get("nearest")]
+
+
+def payload(data):
+    bundle={}
+    for (b,_),title in zip(joined(data),TITLES,strict=True):
+        t=b["task"]
+        task={**t,"title":title,"paths":{}}
+        for p in b["paths"]:
+            s=p["start"]
+            z=trace(s,p["steps"])
+            key=s+str(p["draw"])
+            rows=[]
+            for i,r in enumerate(p["steps"]):
+                item=entry(r,z,i)
+                if "off" in r:
+                    alt=trace(s,p["steps"][:i]+[r["off"]])
+                    item.append(entry(r["off"],alt,i))
+                rows.append(item)
+            task["paths"].setdefault(key,{})[p["arm"]]=rows
+        bundle[t["id"]]=task
+    for task,records in late_joined(data):
+        t=bundle[task["id"]]
+        t["late"]={}
+        for u in records:
+            key=u["s"]+str(u["d"])
+            slot=t["late"].setdefault(key,dict(j=u["j"],reps=[]))
+            slot["reps"].append({a:entry(dict(r,action=a),{k:[v] for k,v in r["outcome"].items()},0)
+                                  for a,r in u["choices"].items()})
+    summary=json.loads((data/"summary.json").read_text())
+    stats={a:dict(coverage=[sum(r["new"][:i+1])/48 for i in range(12)],H=r["H"],
+                  new=r["new"],on=r["on"]) for a,r in summary["curves"].items()}
+    return dict(labels=cfg.LABELS,items=bundle,stats=stats,cuts=cfg.CUTS)
+
+HTML=r"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Adaptive exploration · Qwen3-4B</title>
+<style>
+:root{--ink:#17323d;--teal:#036759;--rust:#a34b1d;--faint:#d4e0dc;--muted:#47616d}
+*{box-sizing:border-box}body{font:15px/1.48 system-ui,sans-serif;margin:0;background:#f8f9f5;color:var(--ink)}
+main{max-width:1160px;margin:0 auto;padding:30px 26px 46px}header{border-top:4px solid var(--teal);padding-top:17px}
+.over{font-size:12px;color:var(--teal);letter-spacing:1.4px;text-transform:uppercase;font-weight:700}
+h1,h2{font:clamp(32px,5vw,47px)/1.2 Georgia,serif;margin:9px 0}h2{font-size:23px;margin:18px 0 6px}
+p{margin:0 0 10px}.small,details,footer{font-size:13px;color:var(--muted)}
+button,select{font:inherit;color:var(--ink);background:white;border:1px solid #adc4bc;padding:8px 11px;border-radius:5px;cursor:pointer;max-width:100%}
+button:hover,button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+button:focus-visible,select:focus-visible{outline:3px solid #d99d44}label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-weight:600;min-width:0;font-size:13px}
+.controls,nav,.settings{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+nav{margin:17px 0}.controls{padding:14px;background:#edf3ef;border-radius:6px;border:1px solid var(--faint)}
+#start{max-width:min(100%,440px);text-overflow:ellipsis}.settings{margin-top:17px;border-top:1px solid var(--faint);padding-top:13px}
+.settings label{flex:1}.settings button{font-size:14px}.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+article,.chart{margin:13px 0 0;background:white;border:1px solid var(--faint);padding:14px 16px;border-radius:6px;border-top:3px solid var(--teal)}
+article+article{border-top-color:var(--rust)}.top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+h3{font-size:16px;margin:0;color:var(--teal)}article+article h3{color:var(--rust)}.score{font-weight:650}
+.round{display:grid;grid-template-columns:25px minmax(0,1fr);border-top:1px solid var(--faint);padding-top:10px;margin-top:10px}
+.round b{color:var(--muted);font-size:13px}.answer{white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 7px;border-radius:4px;margin-right:7px;background:#f0f1ef;color:var(--muted)}
+.New{background:#ddf4eb;color:#005c51}.Revisited{background:#fbe9d9;color:#934317}.Unclear{background:#eee6f5;color:#67457d}
+.theme{color:var(--muted);font-size:13px}.bar{display:flex;gap:5px;align-items:center;padding:7px 0 0}
+.bar span{height:7px;flex:1;border-radius:2px}.bar .New{background:#148172}.bar .Revisited{background:#d7945d}.bar .Stayed{background:#d7e1de}.bar .Unclear{background:#aa93bd}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}svg{display:block;width:100%;height:auto}
+.chart{padding:10px 14px 4px;border-top-width:1px}.chart strong{font-size:13px}.key{color:var(--teal);font-weight:bold}
+.two{color:var(--rust)}summary{cursor:pointer;font-weight:650}details{margin-top:12px}details p{margin:8px 0}
+footer{margin-top:20px;border-top:1px solid var(--faint);padding-top:12px}.hide .judgment{display:none!important}
+[hidden]{display:none!important}#shared{background:#edf3ef;padding:12px 17px;border-radius:6px;margin-top:14px}
+#shared li{margin-bottom:4px}#shared ol{margin:8px 0 0}input{accent-color:var(--teal)}
+@media(max-width:710px){main{padding:14px}.panels,.charts{grid-template-columns:1fr}label{max-width:100%}
+.settings label{flex:1 0 44%}.controls label{flex:auto}nav button{font-size:13px}button,select{font-size:14px}h2{font-size:20px}.top{flex-wrap:wrap}}
+
+.trigger{display:inline-block;font-size:12px;margin:0 7px 3px 0;color:#244965;font-weight:700}
+.action{background:#e9effb;padding:2px 6px;border-radius:4px}
+summary{color:var(--teal)}.compare{font-size:12px;padding:4px 9px;margin:6px 0 0}
+#explain{max-width:850px}#focus{border-left:3px solid #518c82;margin-top:12px;background:#eef5f1;padding:12px 16px}
+#focus ol{margin:5px 0 8px;overflow-wrap:anywhere}#focus li{margin:4px 0}
+#focus label{flex-direction:row;align-items:center;flex-wrap:wrap}
+.bar span{height:9px}.bar span.on{box-shadow:0 -3px 0 #435e7e}
+.bar{margin-top:7px}.muted{color:var(--muted);font-size:12px}.settings .key{display:block}
+#focus select{max-width:100%}.alternatives article{margin-top:9px;border-top:1px solid var(--faint)}
+.alternatives .round{min-height:0;margin-top:3px;padding-top:4px;border-top:0}
+.alternatives article h3{color:var(--teal)}.alternatives{grid-template-columns:1fr}
+@media(min-width:711px){.round{min-height:138px}.answer{font-size:15.5px}}
+</style></head><body><main><header><div class="over">LLM paradox dynamics &nbsp; / &nbsp; Qwen3-4B &nbsp; / &nbsp; 12 rounds</div>
+<h1>When an idea repeats</h1>
+<p id="explain">Follow two paths from the same starting idea. To isolate the effect of one intervention, choose <strong>Same history</strong> and see what the model proposed with the pulse switched off.</p></header>
+<nav aria-label="Examples">__DEMOS__</nav>
+<div class="controls">
+<label>Question<select id="key"></select></label><label>Starting idea<select id="start"></select></label>
+<label>Draw<select id="draw"><option value="0">1</option><option value="1">2</option></select></label>
+<label>View<select id="view"><option value="path">Full paths</option><option value="fork">Same history</option><option value="late">Five late alternatives</option></select></label>
+<label id="repbox" hidden>Fresh sample<select id="rep"><option value="0">1</option><option value="1">2</option></select></label>
+</div>
+<h2 id="question"></h2><p id="where" class="small"></p>
+<div class="settings"><label class="paths"><span class="key">First policy · solid</span><select id="left"></select></label><label class="paths">
+<span class="key two">Second policy · dashed</span><select id="right"></select></label>
+<button class="paths" id="swap">Swap sides</button><button id="show" aria-pressed="true">Show judgments</button></div>
+<div id="aggregate" class="judgment"><div class="charts"><div class="chart"><strong>Cumulative new ideas per path · all 48 starts and draws</strong><div id="coverage"></div></div>
+<div class="chart"><strong>Intermediate entropy · mean bits per token over 48 paths</strong><div id="H"></div></div></div></div>
+<section id="focus" hidden><label>Adaptive paradox intervention<select id="pulse"></select></label><div id="past"></div></section>
+<p id="guide" class="small" style="margin:15px 0 0"></p>
+<section class="panels" id="panels" aria-live="polite"></section>
+<details><summary>How the detector and the scoring work</summary><p>After each answer, a frozen sentence encoder compares the text with all earlier answers and the starting phrase. The largest cosine similarity triggers a pulse next round at 0.45 after the first answer and 0.85 thereafter. The pause policy skips the round after each intervention. The replay policy follows the other draw’s adaptive paradox schedule. The detector has no access to topic labels.</p>
+<p>One AI reader grouped shuffled final answers with settings and path positions hidden. A new idea must be intelligible, relevant and absent from the whole earlier path, including the starting idea. A weak recognizable earlier mention still counts as seen. Revisited includes returns after an unclear answer. A stay repeats the immediately preceding usable topic.</p>
+<p>Paradox and risk use 8× contrastive guidance. The risk control uses “while” in place of “because” and a separate risk control keeps “because”. Heat raises intermediate temperature from 0.6 to 1.5 for 40 tokens. All final proposals use 1.1. Each round retains all preceding public ideas. Same-history comparisons share the adaptive path’s prior answers and token sampling draws. Only the intervention branch continues. The five-way comparison uses new paired draws at the first alarm in rounds 9–12. These draws end after a single proposal. All answer text is verbatim.</p></details>
+<footer>19 December 2026 &nbsp; / &nbsp; RTX 5000 Ada &nbsp; / &nbsp; Offline reader · 5,760 path entries · __N__ matched comparisons · __LATE__ fresh proposals</footer></main>
+<script>
+const db=__DATA__, $=id=>document.getElementById(id),el=(tag,s,cls='')=>{const z=document.createElement(tag);z.textContent=s;z.className=cls;return z}
+for(const t of Object.values(db.items))$('key').add(new Option(t.title,t.id))
+const get=() => db.items[$('key').value]
+for(const id of ['left','right']) for(const [a,name] of Object.entries(db.labels))$(id).add(new Option(name,a))
+function starts(){
+ const s=$('start').value||'a';$('start').replaceChildren()
+ for(const k of ['a','b'])$('start').add(new Option(k.toUpperCase()+" · "+get()[k],k));$('start').value=s
+}
+function graph(id,l,r){
+ const series=[l,r].map(a=>db.stats[a][id]),max=Math.max(...series.flat())
+ const limit=Math.max(.5,Math.ceil(max*2)/2),X=i=>33+392*i/11,Y=y=>115-96*y/limit
+ let svg='<svg viewBox="0 0 456 142" role="img" aria-label="'+id+' by round">'
+ for(const y of [0,limit/2,limit])svg+='<path d="M33 '+Y(y)+'H425" stroke="#d6e2de"/><text x="25" text-anchor="end" font-size="11" y="'+(Y(y)+4)+'">'+y+'</text>'
+ for(let i=0;i<12;i++)svg+='<text x="'+X(i)+'" text-anchor="middle" font-size="11" y="134">'+(i+1)+'</text>'
+ for(const [j,v] of series.entries()){
+  const color=j?'#aa4e24':'#007265'
+  svg+='<polyline fill="none" stroke="'+color+'" stroke-width="2.5" '+(j?'stroke-dasharray="6 4"':'')+' points="'+v.map((y,i)=>X(i)+','+Y(y)).join(' ')+'"/>'
+  for(let i=0;i<12;i++)svg+='<circle cx="'+X(i)+'" cy="'+Y(v[i])+'" r="'+(j?2.8:4.2)+'" fill="'+color+'"><title>'+db.labels[[l,r][j]]+' · round '+(i+1)+' · '+v[i].toFixed(3)+'</title></circle>'
+ }
+ $(id).innerHTML=svg+'</svg>'
+}
+const actions={base:'No pulse',p:'Paradox 8×',r:'Risk 8×',rb:'Risk / because 8×',hot:'Heat 1.5'}
+function display(focusRound=null){
+ const t=get(),s=$('start').value,d=$('draw').value,k=s+d,v=$('view').value,l=$('left').value,r=$('right').value
+ const late=v==="late";$("repbox").hidden=!late;$("panels").classList.toggle("alternatives",late)
+ const path=v==='path',ap=t.paths[k].ap;$('question').textContent=t.question
+ $('where').textContent='Start '+s.toUpperCase()+' · '+t[s]+'   /   Draw '+(+d+1)+'   /   '+(path?'Each policy follows its own history.':late?'All five alternatives use the same history and random draws.':'Identical history and paired random draws for both branches.')
+ $('aggregate').hidden=!path;$('focus').hidden=path
+ for(const x of document.querySelectorAll('.paths'))x.hidden=!path
+ for(const b of document.querySelectorAll('[data-demo]'))b.setAttribute('aria-pressed',String(b.dataset.demo===[t.id,s,d,v,l,r].join(',')))
+ $('panels').replaceChildren()
+ let idx=-1
+ $('pulse').parentElement.hidden=late
+ if(late){
+  const u=t.late[k]
+  if(!u){$('past').textContent='This path had no alarm in rounds 9–12.';$('guide').textContent='Choose another path to inspect a late alarm.';return}
+  idx=u.j
+  const list=el('ol','')
+  for(const x of ap.slice(0,idx))list.append(el('li',x[0]))
+  $('past').replaceChildren(el('strong','First late intervention · round '+(idx+1)+' · earlier adaptive answers'),list)
+  $('guide').textContent='All five alternatives share the earlier answers and a fresh random draw. None enters the original path.'
+ }else if(path){
+  graph('coverage',l,r);graph('H',l,r)
+  $('guide').textContent='Selected path below. A dark mark above a round means a pulse fired. Similarity is measured after the answer and can affect the next round.'
+ }else{
+  const select=$('pulse');select.replaceChildren()
+  ap.forEach((x,j)=>{if(x[10])select.add(new Option('Round '+(j+1)+' · previous similarity '+ap[j-1][8].toFixed(3),j))})
+  select.disabled=!select.length
+  if(!select.length){$('past').textContent='No alarm fired on this path.';$('guide').textContent='Select a different starting idea or draw to inspect an intervention.';return}
+  if(focusRound!==null&&ap[focusRound]?.[10])select.value=focusRound
+  idx=Number(select.value)
+  const list=el('ol','')
+  for(const x of ap.slice(0,idx))list.append(el('li',x[0]))
+  $('past').replaceChildren(el('strong','Earlier answers on the adaptive path'),list)
+  $('guide').textContent='The left answer enters the next round. The right answer is a one-step comparison only. Both are scored against the history above.'
+ }
+ for(const a of (late?Object.keys(t.late[k].reps[0]):path?[l,r]:['ap','off'])){
+  const steps=late?[t.late[k].reps[Number($('rep').value)][a]]:path?t.paths[k][a]:[a==='ap'?ap[idx]:ap[idx][10]],n=steps.filter(x=>x[2]==='New').length
+  const card=el('article',''),h=el('div','','top'),bar=el('div','','bar judgment')
+  card.dataset.arm=a
+  h.append(el('h3',late?actions[a]:a==='off'?'Without this pulse':db.labels[a]),el('span',path?n+' new · '+steps.filter(x=>x[7]!=='base').length+' pulses':'Round '+(idx+1),'score judgment'))
+  card.append(h);if(path)card.append(bar)
+  steps.forEach(([text,topic,status,entropy,answer,cap,code,act,score,near,off],i)=>{
+   const j=path?i:idx,item=el('div','','round'),content=el('div',''),type=el('div','')
+   type.append(el('span',actions[act],'trigger'+(act==='base'?'':' action')),el('span',status,'judgment pill '+status),el('span',topic,'judgment theme'))
+   const sim=late?'Final '+answer.toFixed(2)+' bits':'Similarity '+score.toFixed(3)+' to '+(near?'round '+near:'the start')
+   content.append(type,el('p',text,'answer'),el('div',sim+' · '+entropy.toFixed(2)+' intermediate bits'+(cap?' · Token cap':''),'muted'))
+   if(path&&off){
+    const button=el('button','Compare without this pulse','compare')
+    button.onclick=()=>{$('view').value='fork';display(j);$('focus').scrollIntoView({block:'start'})}
+    content.append(button)
+   }
+   item.append(el('b',j+1),content);card.append(item)
+   const mark=el('span','',status+(act==='base'?'':' on'));mark.title='Round '+(j+1)+' · '+status+' · '+actions[act];bar.append(mark)
+  });$('panels').append(card)
+ }
+ alignRows()
+}
+function alignRows(){
+ const cards=[...$('panels').children]
+ if(cards.length!==2)return
+ const sets=cards.map(el=>[...el.querySelectorAll('.round')])
+ for(const list of sets)for(const item of list)item.style.minHeight=''
+ if(innerWidth>710){
+   const heights=sets[0].map((x,i)=>Math.ceil(Math.max(x.getBoundingClientRect().height,sets[1][i].getBoundingClientRect().height)))
+   for(const list of sets)list.forEach((x,i)=>x.style.minHeight=heights[i]+'px')
+ }
+}
+window.addEventListener('resize',alignRows)
+function choose(id,s,d,v,l,r){
+ $('rep').value=0;$('key').value=id;starts();$('start').value=s;$('draw').value=d;$('view').value=v
+ $('left').value=l;$('right').value=r;display()
+}
+$('key').onchange=()=>{starts();display()}
+$('pulse').onchange=()=>display(Number($('pulse').value))
+for(const k of ['start','draw','view','left','right','rep'])$(k).onchange=()=>display()
+$('swap').onclick=()=>{const l=$('left').value;$('left').value=$('right').value;$('right').value=l;display()}
+$('show').onclick=()=>{const hide=document.body.classList.toggle('hide');$('show').setAttribute('aria-pressed',String(!hide));alignRows()}
+for(const b of document.querySelectorAll('[data-demo]'))b.onclick=()=>choose(...b.dataset.demo.split(','))
+document.querySelector('[data-demo]').click()
+</script></body></html>"""
+
+
+DEMOS=[
+    ("trees,b,0,path,ap,hot","A late change of cause"),
+    ("cloth,a,1,path,ap,p","Two shifts, then a plateau"),
+    ("quiet,b,1,path,ap,ar","Risk vs paradox"),
+    ("fast,a,0,path,ap,r","Stuck on one cause"),
+    ("shoe,b,0,fork,ap,base","With and without a pulse"),
+    ("trees,b,0,late,ap,hot","Five late alternatives")
+]
+
+if __name__=="__main__":
+    db=payload(cfg.HERE/"data")
+    content=json.dumps(db,ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")
+    demos="".join(f'<button data-demo="{key}">{name}</button>' for key,name in DEMOS)
+    n=sum(db["stats"]["ap"]["on"])
+    total=sum(len(u["reps"])*5 for t in db["items"].values() for u in t["late"].values())
+    Path(sys.argv[1]).write_text(HTML.replace("__LATE__",str(total)).replace("__DEMOS__",demos).replace("__N__",str(n)).replace("__DATA__",content))

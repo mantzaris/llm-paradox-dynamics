@@ -1,0 +1,39 @@
+{
+  "parents": {
+    "reviews": "f1cb664f2eb6c63f46082a886608a140ed952dc5e6a8ee16b2b79e8c447dd4cc",
+    "editor": "921298b60f5c4fe1503ac8d2ad8acb5f09d7236cbc63f489a49d33fed16f2745",
+    "notes": "dbd813267deb4c160af2be91cfe47a0690aae1b9249f1a27708d9c0bd3e6eb2d",
+    "river": "b2541525fe8b4b3e1c33e25fbc0b813956bb025a50a4bfb63d89dc07b6fe3ee3",
+    "night": "64049f9150aa2dfa04145200a3f7c0754bb64e81809dc7a56ab49545254402a0",
+    "bread": "b6dbbf5408d0ef9c3a2ceac29b795128557c934557733f6be6ba2bdbff3d88da",
+    "weather": "ac8ce4bce177e9c8735b424a7d30f00ed58005ab64ba3612254e2ab7fdbb5678",
+    "train": "6ee014d0f95d59b8700c3b9058624f2f186d3077fb5916ffa428562eeeb63970",
+    "island": "8e768131b56e798a2724adb8f1a873931eebede0a15ea28c6724417ee9a2d1e8",
+    "library": "aa2e3502b3d48709d6905d16b6299df3877bfe51975f7fee8f28c8868809aff2",
+    "plaza": "7b2dbb92940ab3ec18a0badc1ebe90b5bcd982ee68df4e8e743f395db21e32e8",
+    "garden": "5a06ac78864485ae75835085601152676ea90753b999fe46d2e2ef916a501d7e",
+    "radio": "15664e12c6ac751455b0534d781da69d74ef0bfea0c9a3af81d95a21cbefb874",
+    "reuse": "4ea774fecb3e8e23cc4b620c0de7654c8e2bde1dc27415ddd4f3e9413225234d",
+    "welcome": "ba5cbcb3e40eba22dcec7c9cb3c233fed76901b81dca56c27ef3b49d9a93d883"
+  },
+  "sources": {
+    "discovery.py": "51ff86d6298d1468d3edfa275e989ec66c4a1af939fdad4e8191f4a44a5ab112",
+    "causes.txt": "73b555dc0d25c64985188a59c81cf3ba5de812bcb745b99ac7f5b5282623d4ee",
+    "topics.txt": "fc310c13f8953f353b54827a400ea64ac573c8e31a11b20093c5c37a3b5175ac",
+    "PROTOCOL.md": "5d2cc146dfae2c884b9029e86438a8a69b74c3aa82598e168acb259d9cd5b86d",
+    "CODEBOOK.md": "2ed0c2292e3abe846707e3cb8a3a65f44ca5b9d3b693acf36d4bf8701507f6d7",
+    "sample.py": "520da7a67a0e8c15efde44d96b64629f59f1c1cb2bfe6afd8e8cacf50c48e203",
+    "../experiment.py": "30cfeae2727d2bed48c0d4af56d4ab5c3ec05c35281f3883d19087e1e44fe92b",
+    "../creative_trials/trial.py": "b0ebcd2172af17b608160db15ab549db137144e7bbbe3cb1193bc3c3c0594920",
+    "../creative_trials/generate.py": "c52855af7187b253913107bf8a57a191f25180fafe214a78701d9c70c3b62df6",
+    "FOLLOWUP.md": "df753b36d0dfe9e37832f1a00eaab79f4776eaaeac33434721f0d3104bc80a38",
+    "challenge.py": "3ff6e4ab520f82dd47c0e825abba0f0f38518ff34951a074cc06dc3fdf1782f7",
+    "readings.json": "11d3ef5d6c2a1bbf3ede243994873c63def8297377a95919b85af011e716a95e",
+    "reading.py": "df5b2685ce007a9a78a1103d07b18dbcb10bd001747cbde46c991694851733d5",
+    "analyze_discovery.py": "382438ceb60d47328a3abd9dad5006017e7dd4537ad38519e0161671d84e86eb"
+  },
+  "model": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "gpu": "NVIDIA RTX 5000 Ada Generation",
+  "torch": "2.10.0+cu128",
+  "transformers": "4.57.3"
+}

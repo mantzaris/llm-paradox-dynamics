@@ -1,0 +1,733 @@
+{
+  "splits": 252,
+  "per_task": {
+    "brick": {
+      "hot": {
+        "linked": 6,
+        "groups": 4,
+        "new": 2
+      },
+      "p4": {
+        "linked": 8,
+        "groups": 3,
+        "new": 1
+      },
+      "p8": {
+        "linked": 10,
+        "groups": 4,
+        "new": 2
+      },
+      "mixed4": {
+        "linked": 7,
+        "groups": 3.9166666666666665,
+        "new": 1.9166666666666667
+      },
+      "mixed8": {
+        "linked": 8,
+        "groups": 4,
+        "new": 2
+      }
+    },
+    "sock": {
+      "hot": {
+        "linked": 10,
+        "groups": 6,
+        "new": 4
+      },
+      "p4": {
+        "linked": 10,
+        "groups": 4,
+        "new": 3
+      },
+      "p8": {
+        "linked": 8,
+        "groups": 1,
+        "new": 1
+      },
+      "mixed4": {
+        "linked": 10,
+        "groups": 4.722222222222222,
+        "new": 3.5
+      },
+      "mixed8": {
+        "linked": 9,
+        "groups": 3.9166666666666665,
+        "new": 2.9166666666666665
+      }
+    },
+    "spoon": {
+      "hot": {
+        "linked": 8,
+        "groups": 7,
+        "new": 6
+      },
+      "p4": {
+        "linked": 8,
+        "groups": 1,
+        "new": 0
+      },
+      "p8": {
+        "linked": 9,
+        "groups": 5,
+        "new": 3
+      },
+      "mixed4": {
+        "linked": 8,
+        "groups": 4,
+        "new": 3
+      },
+      "mixed8": {
+        "linked": 8.5,
+        "groups": 5.440476190476191,
+        "new": 3.9444444444444446
+      }
+    },
+    "clip": {
+      "hot": {
+        "linked": 9,
+        "groups": 6,
+        "new": 3
+      },
+      "p4": {
+        "linked": 7,
+        "groups": 3,
+        "new": 2
+      },
+      "p8": {
+        "linked": 6,
+        "groups": 4,
+        "new": 2
+      },
+      "mixed4": {
+        "linked": 8,
+        "groups": 4.718253968253968,
+        "new": 2.4404761904761907
+      },
+      "mixed8": {
+        "linked": 7.5,
+        "groups": 4.940476190476191,
+        "new": 2.5
+      }
+    },
+    "bells": {
+      "hot": {
+        "linked": 8,
+        "groups": 4,
+        "new": 2
+      },
+      "p4": {
+        "linked": 9,
+        "groups": 4,
+        "new": 1
+      },
+      "p8": {
+        "linked": 8,
+        "groups": 4,
+        "new": 1
+      },
+      "mixed4": {
+        "linked": 8.5,
+        "groups": 4.238095238095238,
+        "new": 1.7777777777777777
+      },
+      "mixed8": {
+        "linked": 8,
+        "groups": 4.198412698412699,
+        "new": 1.7777777777777777
+      }
+    },
+    "paint": {
+      "hot": {
+        "linked": 9,
+        "groups": 4,
+        "new": 2
+      },
+      "p4": {
+        "linked": 9,
+        "groups": 2,
+        "new": 1
+      },
+      "p8": {
+        "linked": 9,
+        "groups": 3,
+        "new": 1
+      },
+      "mixed4": {
+        "linked": 9,
+        "groups": 3.2777777777777777,
+        "new": 1.5
+      },
+      "mixed8": {
+        "linked": 9,
+        "groups": 3.7777777777777777,
+        "new": 1.5
+      }
+    },
+    "queues": {
+      "hot": {
+        "linked": 10,
+        "groups": 2,
+        "new": 1
+      },
+      "p4": {
+        "linked": 9,
+        "groups": 2,
+        "new": 1
+      },
+      "p8": {
+        "linked": 9,
+        "groups": 2,
+        "new": 1
+      },
+      "mixed4": {
+        "linked": 9.5,
+        "groups": 2,
+        "new": 1
+      },
+      "mixed8": {
+        "linked": 9.5,
+        "groups": 2.2777777777777777,
+        "new": 1.2777777777777777
+      }
+    },
+    "tiles": {
+      "hot": {
+        "linked": 8,
+        "groups": 3,
+        "new": 1
+      },
+      "p4": {
+        "linked": 10,
+        "groups": 4,
+        "new": 1
+      },
+      "p8": {
+        "linked": 10,
+        "groups": 3,
+        "new": 1
+      },
+      "mixed4": {
+        "linked": 9,
+        "groups": 3.4603174603174605,
+        "new": 0.9603174603174603
+      },
+      "mixed8": {
+        "linked": 9,
+        "groups": 2.9007936507936507,
+        "new": 1
+      }
+    }
+  },
+  "macro": {
+    "hot": {
+      "linked": 8.5,
+      "groups": 4.5,
+      "new": 2.625
+    },
+    "p4": {
+      "linked": 8.75,
+      "groups": 2.875,
+      "new": 1.25
+    },
+    "p8": {
+      "linked": 8.625,
+      "groups": 3.25,
+      "new": 1.5
+    },
+    "mixed4": {
+      "linked": 8.625,
+      "groups": 3.7916666666666665,
+      "new": 2.011904761904762
+    },
+    "mixed8": {
+      "linked": 8.5625,
+      "groups": 3.931547619047619,
+      "new": 2.1145833333333335
+    }
+  },
+  "complement": {
+    "brick": {
+      "p4": [
+        "plant_support"
+      ],
+      "p8": [
+        "hoist",
+        "tool_support"
+      ],
+      "tension_only": [
+        "hoist",
+        "plant_support",
+        "tool_support"
+      ],
+      "heat_only": [
+        "clamp",
+        "heat_storage",
+        "load_support",
+        "sediment_filter",
+        "signal",
+        "tent_anchor",
+        "timekeeping"
+      ],
+      "shared": [
+        "door_assist",
+        "door_hold"
+      ]
+    },
+    "sock": {
+      "p4": [
+        "diffuser"
+      ],
+      "p8": [],
+      "tension_only": [
+        "diffuser"
+      ],
+      "heat_only": [
+        "dust_cover",
+        "hair_tie",
+        "moisture_buffer",
+        "ruler",
+        "screen_cover",
+        "splint_tie"
+      ],
+      "shared": [
+        "cleaning",
+        "dressing",
+        "puppet"
+      ]
+    },
+    "spoon": {
+      "p4": [],
+      "p8": [
+        "static_discharge"
+      ],
+      "tension_only": [
+        "static_discharge"
+      ],
+      "heat_only": [
+        "candle_support",
+        "lighting",
+        "mirror",
+        "pry",
+        "static_detection"
+      ],
+      "shared": [
+        "compass",
+        "magnification",
+        "solar_focus",
+        "sound"
+      ]
+    },
+    "clip": {
+      "p4": [
+        "fabric_pin"
+      ],
+      "p8": [
+        "fatigue_indicator"
+      ],
+      "tension_only": [
+        "fabric_pin",
+        "fatigue_indicator"
+      ],
+      "heat_only": [
+        "compass",
+        "conductor",
+        "leveling",
+        "magnetic_pickup",
+        "string_anchor"
+      ],
+      "shared": [
+        "hanging",
+        "pry",
+        "retrieval"
+      ]
+    },
+    "bells": {
+      "p4": [
+        "listener_distance"
+      ],
+      "p8": [
+        "spectrum"
+      ],
+      "tension_only": [
+        "listener_distance",
+        "spectrum"
+      ],
+      "heat_only": [
+        "density",
+        "resonance",
+        "speed"
+      ],
+      "shared": [
+        "attenuation",
+        "masking",
+        "reflection"
+      ]
+    },
+    "paint": {
+      "p4": [
+        "finish"
+      ],
+      "p8": [
+        "finish"
+      ],
+      "tension_only": [
+        "finish"
+      ],
+      "heat_only": [
+        "drying",
+        "thermal_gloss",
+        "thermal_opacity",
+        "ultraviolet"
+      ],
+      "shared": [
+        "illumination",
+        "texture"
+      ]
+    },
+    "queues": {
+      "p4": [],
+      "p8": [
+        "arrivals"
+      ],
+      "tension_only": [
+        "arrivals"
+      ],
+      "heat_only": [
+        "distraction"
+      ],
+      "shared": [
+        "choice",
+        "dwell"
+      ]
+    },
+    "tiles": {
+      "p4": [],
+      "p8": [],
+      "tension_only": [],
+      "heat_only": [
+        "convection",
+        "pooling"
+      ],
+      "shared": [
+        "porosity",
+        "shade",
+        "texture",
+        "thermal_response"
+      ]
+    }
+  },
+  "paired": {
+    "hot-p4": {
+      "groups": [
+        1.625,
+        0.375,
+        3.125,
+        5,
+        2,
+        1
+      ],
+      "new": [
+        1.375,
+        0.5,
+        2.75,
+        6,
+        2,
+        0
+      ],
+      "linked": [
+        -0.25,
+        -1.125,
+        0.625,
+        2,
+        3,
+        3
+      ]
+    },
+    "hot-p8": {
+      "groups": [
+        1.25,
+        0.25,
+        2.5,
+        4,
+        4,
+        0
+      ],
+      "new": [
+        1.125,
+        0.375,
+        2.0,
+        5,
+        3,
+        0
+      ],
+      "linked": [
+        -0.125,
+        -1.625,
+        1.25,
+        3,
+        2,
+        3
+      ]
+    },
+    "p4-hot": {
+      "groups": [
+        -1.625,
+        -3.125,
+        -0.375,
+        1,
+        2,
+        5
+      ],
+      "new": [
+        -1.375,
+        -2.75,
+        -0.5,
+        0,
+        2,
+        6
+      ],
+      "linked": [
+        0.25,
+        -0.625,
+        1.125,
+        3,
+        3,
+        2
+      ]
+    },
+    "p4-p8": {
+      "groups": [
+        -0.375,
+        -1.625,
+        0.875,
+        2,
+        2,
+        4
+      ],
+      "new": [
+        -0.25,
+        -1.25,
+        0.625,
+        1,
+        5,
+        2
+      ],
+      "linked": [
+        0.125,
+        -0.75,
+        0.875,
+        3,
+        3,
+        2
+      ]
+    },
+    "p8-hot": {
+      "groups": [
+        -1.25,
+        -2.5,
+        -0.25,
+        0,
+        4,
+        4
+      ],
+      "new": [
+        -1.125,
+        -2.0,
+        -0.375,
+        0,
+        3,
+        5
+      ],
+      "linked": [
+        0.125,
+        -1.25,
+        1.625,
+        3,
+        2,
+        3
+      ]
+    },
+    "p8-p4": {
+      "groups": [
+        0.375,
+        -0.875,
+        1.625,
+        4,
+        2,
+        2
+      ],
+      "new": [
+        0.25,
+        -0.625,
+        1.25,
+        2,
+        5,
+        1
+      ],
+      "linked": [
+        -0.125,
+        -0.875,
+        0.75,
+        2,
+        3,
+        3
+      ]
+    },
+    "mixed4-hot": {
+      "groups": [
+        -0.7083333333333333,
+        -1.4856274801587301,
+        -0.044146825396825407,
+        2,
+        1,
+        5
+      ],
+      "new": [
+        -0.613095238095238,
+        -1.3353174603174602,
+        -0.15674603174603172,
+        0,
+        1,
+        7
+      ],
+      "linked": [
+        0.125,
+        -0.3125,
+        0.5625,
+        3,
+        3,
+        2
+      ]
+    },
+    "mixed4-p4": {
+      "groups": [
+        0.9166666666666667,
+        0.24006696428571433,
+        1.661706349206349,
+        6,
+        1,
+        1
+      ],
+      "new": [
+        0.761904761904762,
+        0.26488095238095244,
+        1.4573784722222218,
+        6,
+        1,
+        1
+      ],
+      "linked": [
+        -0.125,
+        -0.5625,
+        0.3125,
+        2,
+        3,
+        3
+      ]
+    },
+    "mixed4-p8": {
+      "groups": [
+        0.5416666666666667,
+        -0.18105158730158732,
+        1.5520957341269839,
+        5,
+        1,
+        2
+      ],
+      "new": [
+        0.511904761904762,
+        0.07142857142857144,
+        1.1369047619047619,
+        4,
+        2,
+        2
+      ],
+      "linked": [
+        0.0,
+        -1.125,
+        1.0,
+        4,
+        1,
+        3
+      ]
+    },
+    "mixed8-hot": {
+      "groups": [
+        -0.5684523809523809,
+        -1.1755952380952381,
+        -0.03814484126984197,
+        2,
+        1,
+        5
+      ],
+      "new": [
+        -0.5104166666666667,
+        -1.03125,
+        -0.08333333333333337,
+        1,
+        2,
+        5
+      ],
+      "linked": [
+        0.0625,
+        -0.625,
+        0.8125,
+        3,
+        2,
+        3
+      ]
+    },
+    "mixed8-p4": {
+      "groups": [
+        1.056547619047619,
+        0.03621031746031739,
+        2.2098958333333325,
+        6,
+        0,
+        2
+      ],
+      "new": [
+        0.8645833333333333,
+        0.22916666666666663,
+        1.8159722222222223,
+        6,
+        1,
+        1
+      ],
+      "linked": [
+        -0.1875,
+        -0.6875,
+        0.25,
+        3,
+        2,
+        3
+      ]
+    },
+    "mixed8-p8": {
+      "groups": [
+        0.6815476190476191,
+        0.17708333333333337,
+        1.3859126984126984,
+        6,
+        1,
+        1
+      ],
+      "new": [
+        0.6145833333333333,
+        0.2569444444444444,
+        1.0555555555555554,
+        6,
+        2,
+        0
+      ],
+      "linked": [
+        -0.0625,
+        -0.8125,
+        0.625,
+        3,
+        2,
+        3
+      ]
+    }
+  }
+}

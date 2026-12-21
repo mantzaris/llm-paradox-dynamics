@@ -1,0 +1,30 @@
+{
+  "sources": {
+    "LATE.md": "1a5584156fb882f2d93c294e2da021544814d33bae01abca92b4d8189fd370b7",
+    "sample_late.py": "c3f75f2773f08a719f33f65351dc7629a899a80e1c61f0f5a39b9514b9a16c1b"
+  },
+  "parent": "294bdcd936fa7df78f9bbd15c66c67880ad678db013ef746896ec5a514d226a5",
+  "parents": {
+    "sound": "b819a640a0bf76b07d65796ef766738e2dd7c5f66d88809f3000d8a6694ed113",
+    "cloth": "da22627dcc71e69a55f46587aa6dfa32dbbdb36655d99132f23d1a8ff58317a2",
+    "park": "e4a488cdc7044d5b171605a9a9c9a9c2d3fc8c7fd8c68d59b8227092b65ec2a6",
+    "market": "6e677c626f60af8a4d8e9178dc249ee54b199f661c567fc0900885911971dedc",
+    "shoe": "a0c913873addd635deee2c463602440d96a85f14ae4d3e3ee826f4062c6fb68c",
+    "clock": "dd48bdb9c266662028a91642e1e12153292c5ecee993ea7329738be1af8c1dec",
+    "buffet": "adaf62c71f08e8f44ba5d4dbbba7b442d980f194a750b537252e2ae335ad1b81",
+    "bus": "ae4f17d5c951d056b64dee338306a2bf8c04381d0bf6ea8147f6205b07af1c2e",
+    "quiet": "7d964d7dbf83665d6b6a27955ec949c0e04ebb4b24766014c8d86c831e73c3e9",
+    "fast": "eb155e9dcfc45123ffba0e1466dc877b698e7bb3c45f9b5dbe3dee1cd44fe2b8",
+    "trees": "c930153ccd0845ce8642f75f6e2144d6ce086c9ccd79ccaf81dfbdb146be875c",
+    "museum": "7ee1803199e898ae0e23c24d7f6a82db077139e94278af5904386f7eb1969418"
+  },
+  "actions": [
+    "p",
+    "r",
+    "rb",
+    "hot",
+    "base"
+  ],
+  "draws": 2,
+  "batch": 6
+}
