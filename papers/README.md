@@ -1,3 +1,9 @@
+# Research papers
+
+## Conceptual exploration in language models
+
+**[When Does Steering a Language Model Yield a New Idea?](icml/main.pdf)** examines how temporary guidance changes the timing and coverage of plausible ideas. The ICML-format research draft includes an eight-page main text, references and six pages of appendices. [Source and evidence map](icml/README.md) · [Analysis supplement](icml/supplement.zip) · [Sixteen study reports](../reports/README.md)
+
 # Decision cues for ranked, resource-constrained requests
 
 | Draft | Audience and scope | Length including references | Files |

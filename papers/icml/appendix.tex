@@ -1,0 +1,192 @@
+% The six sections below supply details for distinct questions in the main text.
+\section{Derivations and sampling procedure}
+\label{app:math}
+
+\paragraph{Temperature.}
+Fix the prefix and the allowed top-$k$ set. Write $\beta=1/T$, $Z(\beta)=\sum_{i\in K}\exp(\beta z_i)$ and $\mu=\partial_\beta\log Z$. Direct differentiation gives $\partial_\beta\mu=\operatorname{Var}_{p_T}(z)$. With natural logarithms inside the expression for entropy in bits,
+\begin{equation}
+ H_2(p_T)=\frac{\log Z-\beta\mu}{\ln 2},
+ \qquad
+ \frac{\partial H_2}{\partial\beta}
+ =-\frac{\beta}{\ln 2}\operatorname{Var}_{p_T}(z),\qquad
+ \frac{d\beta}{dT}=-T^{-2}.
+\end{equation}
+Combining the derivatives yields Equation~\ref{eq:deriv}. Equality holds for uniform logits on the support. At tied maxima the limiting entropy as $T$ decreases need not be zero. With finite temperature bounds an entropy target can be out of reach even without ties.
+
+\paragraph{Guidance.}
+Use distributions over the same permitted vocabulary before top-$k$ selection. Substituting $z_i^\pm/T=\log p_\pm(i)+\log Z_\pm$ in Equation~\ref{eq:guide} gives
+\begin{equation}
+ \exp(z_{g,i}/T)=Z_+^{g}Z_-^{1-g}p_+(i)^g p_-(i)^{1-g}.
+\end{equation}
+Normalizing removes the two partition functions. Truncating the inputs first would introduce zeros in the denominator for $g>1$. We therefore combine full logits, impose the token exclusions and select the top 20 of the resulting scores. Doubling the gain need not double any probability or semantic distance.
+
+\paragraph{Shared randomness.}
+For each positive $p_i$, $E_i/p_i$ is exponential with rate $p_i$. Give a zero-probability token infinite waiting time. Independence across vocabulary items implies
+\begin{equation}
+ \Pr\!\left[i=\arg\min_j E_j/p_j\right]
+ =\int_0^\infty p_i e^{-p_i u}\prod_{j\ne i} e^{-p_j u}\,du
+ =\frac{p_i}{\sum_j p_j}=p_i .
+\end{equation}
+New draws are indexed by assignment, round and position. Reusing them across policies couples token identities even when the ordering changes. The coupling preserves each marginal distribution. The frequency with which two sampled answers disagree can depend on the coupling.
+
+\subsection{Reconstructing one proposal}
+The generator used the Qwen3-4B checkpoint at revision \texttt{1cfa9a7208912126459214e8b04321603b3df60c}, with BF16 model weights, PyTorch 2.10.0 and Transformers 4.57.3. The stored public proposals and codes suffice for the statistical analyses. The following procedure specifies where the contrast enters the generation pipeline.
+\begin{enumerate}
+\item Build the chat input for the question and task request. The common opening comes from a 24-token sample at $T=0.6$, retained through the last sentence boundary when available. Place earlier proposals in order, beginning with the assigned idea. Identify the latest proposal as the current one. When the list is empty, use the assigned idea as current.
+\item For active guidance append the paired texts and end each with \q{A concrete idea is}. Use the corresponding ordinary input for a no-cue round. At each of 40 positions, suppress stopping and intermediate-segment delimiters. Draw once under the selected policy and append that token to both contexts when paired.
+\item Rebuild the context from the original task, opening, list and newly sampled 40 tokens. Remove the temporary insert. Close the intermediate segment. Generate up to 28 answer tokens, stopping at an end token. Save the proposal exactly as decoded. Feed its whitespace-normalized version into the next list.
+\end{enumerate}
+
+\paragraph{Benefit cycle.}
+Four distinct benefits per question, start and draw come from a deterministic ordering of twelve possibilities. These describe increased access, speed, detection of errors, personalization, coordination, resource efficiency, location coverage, trust, adherence to rules, affordability, target attainment and planning horizon. Active rounds advance the cycle. An ordinary break leaves the list and cycle position intact. For example, an access cue ends with \q{The overall goal gets harder because more people can participate.} The risk control uses the same benefit. The assigned direction need not fit the question equally well in every case.
+
+\clearpage
+\section{Topic coverage, distance and replay}
+\label{app:topics}
+\begin{table}[h]
+\caption{First visits by answer across 48 topic paths per row. Broad merges related themes before scoring the entire path. Far requires a credited first visit at cosine distance at least 0.25 from every previous proposal and the start.}
+\label{tab:rounds}
+\centering
+\tabin{rounds}
+\end{table}
+
+\paragraph{Topic questions.}
+Six prompts ask for an exhibition about a river, a documentary about a city at night, a podcast about bread, a photo essay about rain, a museum activity about railways and an island investigation. The others ask about attracting library users, designing a public square, retaining garden volunteers, engaging radio listeners, encouraging household reuse and connecting new students. Each gives one of two initial themes. Table~\ref{tab:rounds} shows how strongly early answers influence the total. The one-shot and repeated reversals deliberately share their first answer.
+
+\paragraph{Distance to the nearest prior proposal.}
+For unit-normalized sentence embeddings $e(y)$ we measure $1-\max_{0\le j<t}e(y_t)^\top e(y_j)$, with $y_0$ the starting idea. We used \texttt{all-MiniLM-L6-v2} from Sentence Transformers \citep{reimers2019}. The mean distance was 0.156 for reversal, 0.179 for risk with \emph{while}, and 0.088 for heat. A minimum of 0.35 for a credited visit retained 58, 60 and 15, respectively. Thresholds were retrospective. A small lexical change can reverse a cause, and a distant sentence can be irrelevant.
+
+\begin{table}[h]
+\caption{From the same four-answer list, how often did the fifth proposal add a topic? Each column uses the same 96 histories. Greedy replaces only final sampling and preserves the sampled drafting tokens for each method. Dashes mark checks that were not run.}
+\label{tab:replay}
+\centering
+\begin{minipage}[t]{.44\linewidth}
+\vspace{0pt}
+\tabin{replay}
+\end{minipage}\hfill
+\begin{minipage}[t]{.52\linewidth}
+\vspace{0pt}
+\small
+\textbf{A common prefix.} In one island example all four earlier proposals concerned freshwater supply. The new answers under three policies were as follows.
+
+\medskip
+\textbf{Higher temperature.} \q{Investigate freshwater sources and distribution on a small island.}
+
+\medskip
+\textbf{Reversal.} \q{Investigate the impact of invasive species on island biodiversity and ecosystem health.}
+
+\medskip
+\textbf{Risk.} \q{Analyze the food chain and resource distribution on a small island ecosystem.}
+\end{minipage}
+\end{table}
+
+\paragraph{Entropy match and sampling control.}
+Each control solved for temperature by 18 steps of bisection on a log scale between 0.003 and 100. Mean absolute errors for the no-cue and harder-cue trajectories were 0.0082 and 0.0123 bits. The shares within 0.01 bits were 98.8\% and 98.2\%. The worst errors reached 1.58 bits. The separate fixed-prefix probe had mean absolute mismatch of 0.0075 bits and used $\mathrm{TV}(p,q)=1-\sum_i\min(p_i,q_i)$ on the union of supports. In the fifth-answer replay, extending temperature 1.5 through the final answer gave five discoveries in 96 attempts. The greedy checks in Table~\ref{tab:replay} were added after observing a difference in final answer entropy.
+
+\paragraph{Counting an example.}
+On the guided island path in Section~\ref{sec:topics}, the eight categories were introduced species, habitat, fresh water, tourism, tourism, species interactions, introduced species and species interactions. The start already covered fresh water. Thus $(D_1,\ldots,D_8)=(1,1,0,1,0,1,0,0)$. The final idea specifically mentioned seabirds. That extra detail earned no credit after the earlier food-web proposal.
+
+\clearpage
+\section{When does a break change the search?}
+\label{app:timing}
+
+\begin{table}[h]
+\caption{Sensible first visits in the four answers following each cutoff $k$. P is reversal, R is risk with \emph{while} and T is higher temperature. The plus sign denotes continued intervention, zero denotes stopping, and $\Delta$ is stopped minus continued. Each cell counts across $96\times4=384$ positions.}
+\label{tab:breaks}
+\centering
+\tabin{breaks}
+\end{table}
+
+\begin{table}[h]
+\caption{Net discoveries per follow-up answer across 96 paths, with per-path differences over the first four answers in the last three columns. Joint intervals use all 15 four-answer effects. Each branch stays off through answer six. Individual lag counts need not stay positive for the cumulative gain to persist.}
+\label{tab:lags}
+\centering
+\tabin{lags}
+\end{table}
+
+\paragraph{Direct comparisons between interventions.}
+An interval excluding zero for one pause and overlapping zero for another does not itself establish different effects. We subtract the paired effects on each question. At $k=8$, reversal minus risk was $0.458$ discoveries per path, simultaneous interval $[0.115,0.802]$. Reversal minus cooling was $0.354$ $[0.010,0.698]$. Among the other timings, only reversal minus cooling at $k=2$ excluded zero in this ten-comparison family. Unlike a within-intervention comparison, these contrasts reflect the different histories accumulated before the break.
+
+\paragraph{A different answer versus an earlier answer.}
+For each first-answer discovery we checked whether the other branch mentioned its category, even weakly, in its six-answer follow-up. Across the 480 paired cutoffs and assignments, of 146 on the stopped side, 24 appeared immediately on both sides, 37 appeared later under continued guidance and 85 remained absent there. Of 90 on the continued side, the reverse counts were 23, 24 and 43. The two immediate counts can differ when one side is weak. Across all six answers, 371 credited causes after stopping were absent from the continued sibling, versus 207 in reverse. These counts can include the same cause at different cutoffs and cannot measure permanent inaccessibility.
+
+\paragraph{Other endings after eight.}
+In the earlier comparison, skipping only the ninth reversal and resuming the original order yielded 64 discoveries over rounds 9--12. Resuming on alternate rounds gave 78, versus 76 when leaving guidance off and 40 when continuing. All paused endings shared the same ninth proposal. The corresponding four totals for risk were 49, 50, 43 and 51. For temperature they were 56, 51, 58 and 56. These are secondary comparisons sharing their prefixes with Table~\ref{tab:breaks}.
+
+\clearpage
+\section{Question variation and uncertainty}
+\label{app:uncertainty}
+\begin{figure}[h]
+\centering
+\includegraphics[width=.91\linewidth]{figures/questions.pdf}
+\caption{Question-specific differences over the next four answers, stopped minus continued. Each cell sums four paths and has range $[-16,16]$. Columns are numbers of prior interventions. Blue-green indicates a gain and rust a loss, with saturation at five discoveries. The rule separates the later twelve-question set (top) from the original set (bottom). Sums reproduce Table~\ref{tab:breaks}.}
+\label{fig:questions}
+\end{figure}
+
+\paragraph{Dependence.}
+At eight, reversals added six on bicycle repairs but lost three on mobile ordering. Stopping risk added four for the help center but lost four for alerts. The figure shows why we use the question as the resampling unit. Write $x_{jf}$ for the mean difference across four assignments on question $j$ for comparison $f$. For each replicate $b$, sample 12 questions with replacement within each set, using the same resampled indices for every comparison. For a family $F$ on a common scale we use the band
+\begin{equation}
+ \widehat{\theta}_f\ \pm\
+ Q_{.95}\!\left(\max_{r\in F}|\widehat{\theta}^{*(b)}_r-\widehat{\theta}_r|\right),
+ \qquad \widehat{\theta}_f=J^{-1}\sum_{j=1}^J x_{jf},
+\end{equation}
+where $J$ is 12 or 24 and $Q_{.95}$ is the empirical quantile over 10,000 draws. Pointwise intervals use the 2.5th and 97.5th percentiles directly. These are approximate descriptive bands on a small, designed set of questions.
+
+\paragraph{Analysis history.}
+Local plans preceded the new samples in the timing, repeated-pause and tone studies. The timing plan recorded prior knowledge of the eight-answer result and uninterrupted paths through round 12. The first pause of each long schedule reused earlier samples. The 18 mean-lag bands in Figure~\ref{fig:timing}, the two-run coverage test and the presentation of the four predictions are retrospective synthesis. The original plans considered additional comparisons. Neither the numbers of generated positions nor the number of reports are sample sizes for independent tests.
+
+\clearpage
+\section{Reading rules and long-run sensitivity}
+\label{app:reading}
+\paragraph{Meaning of a code.}
+A proposal must be intelligible, relevant to the task and specific enough to recognize a topic or causal link. For a causal question, the link should plausibly connect the stated change to the outcome. An explanation can be speculative. Counting arrivals and timing stops at an entrance would test distinct causal links. Calling a wait \q{long} or \q{excessive} changes neither. The first substantive proposal supplies the primary category. A weak but identifiable idea blocks later novelty. A wholly uninterpretable response never creates a category. Each question has its own codebook.
+
+\paragraph{Masking and assistance.}
+The AI reader classified shuffled text within question, with both starting ideas visible but the assigned start, condition, round, draw and public history hidden. Exact or normalized matches inherited earlier judgments. The topic packets covered 1,610 distinct question--text pairs. A normalization audit harmonized two variants of a river-trade answer, changing the ordinary total from 13 to 12. Later studies used text-based label suggestions. In the repeated-pause study the reader reviewed 11,732 previously unseen normalized proposals, often in abbreviated groups organized by suggestion, inspecting selected items in full. It changed 2,337 suggestions. Such assistance can anchor judgments. Some wording can also reveal the cue. The reader was an interactive AI assistant, without a separately controlled annotation temperature or independent replicate.
+
+\begin{table}[h]
+\caption{Each entry in the three break columns gives discoveries under continued intervention / pause, out of 192 answer positions each. Both later counts paths with a discovery at each of breaks two and three on the paused branch. Mean gain averages the second and third paired changes per path per break, with a six-comparison band.}
+\label{tab:local}
+\centering
+\tabin{local}
+\end{table}
+
+\begin{table}[h]
+\caption{Sensitivity of discoveries in rounds 21--30. Broad merges related categories. Excl.\ starts with both supplied causes already consumed. Short credits a discovery only when its proposal contains at most twelve whitespace-delimited words. All earlier recognizable mentions still count against subsequent novelty.}
+\label{tab:robust}
+\centering
+\tabin{robust}
+\end{table}
+
+\paragraph{Alternative coding.}
+A uniform per-question classifier used earlier labels, word and character TF--IDF features, nearest examples and logistic regression. Evaluated wordings were excluded from labeled training, but unlabeled text contributed to vocabulary weights. It agreed with 3,682 of 5,203 inherited grades (70.8\%). It gave 37 late discoveries for instruction alone, 27 for reversal 6+2 and 29 for 8+2. The 8+2 later-pause gain fell to 0.0625 per break. All three simultaneous contrasts with zero became inconclusive. This is sensitivity to another reading of the same evidence. Neither coding supplies ground truth.
+
+\paragraph{One path that did benefit twice.}
+On the photo-backup question, a corrupted upload at one later 8+2 break and a storage quota at the next each supplied a new failure mechanism. Such cases were rare (Table~\ref{tab:local}). Late advantages also depend on category resolution and whether requested brevity is enforced (Table~\ref{tab:robust}).
+
+\clearpage
+\section{What the other interventions ruled out}
+\label{app:program}
+These sixteen linked studies use different scoring criteria. We keep them separate. Examples were chosen after scoring.
+
+\paragraph{From interruptions to explanations.}
+In a pilot on twelve problems with four draws each, a related paradox yielded 17 relevant alternative methods after a 64-token interruption, versus 23 with sustained temperature 1.1 and 20 at 0.6. An unrelated paradox gave 20, weakened learned loop vectors 14 and random vectors 15. Over five follow-up questions the mean cosine distance between short priority statements was 0.310 for the related paradox versus heat and 0.311 for two heated samples. In a separate strength sweep, an amplified task-related tension at gain eight changed the proposed frame in 16 of 48 passages. Eleven changed the diagnosis. Only five changed the route, the same count as heat. At gains 4, 8, 12, 16 and 32, the numbers of intelligibly connected passages were 48, 45, 38, 31 and 5. Increasing gain eventually destroyed relevance.
+
+\paragraph{Alternative mechanisms.}
+Across eight problems with twenty attempts per side, the two tension settings together found 11 ideas absent from the heated pools, compared with 33 in the other direction and 23 shared. For a museum sign, heat proposed that visitors lingered, while guidance proposed that more visitors arrived. Demand explanations fell to 120/432 under generic guidance from 161/432 with heat, against prediction. In a targeted screen, access, personalization and early detection cues raised their intended explanations by 12.5, 10.2 and 13.0 percentage points at gain eight relative to the other cue topics. The advantage in mean selectivity over matched risk was 2.7 points $[-4.8,10.4]$. Automated coding found all three shifts together in 5/192 draws.
+
+\paragraph{Wording and exclusivity.}
+On 16 new problems we crossed \emph{paradox/risk} with \emph{because/while} at fixed benefit content. With eight attempts per problem, the four-way comparison at gain eight found seven plausible mechanisms exclusive to reversal, nine exclusive to risk with \emph{while}, five to temperature 1.1 and eight to temperature 1.5. The ordinary-gain counts were 3, 4, 7 and 9. Even an identifiable weak mention by a competitor defeated exclusivity. Additional sampling found broader relatives of four initially promising examples.
+
+\paragraph{Repetition, cycling and pauses.}
+A similarity alarm calibrated on the earlier topic study fired at cosine similarity 0.45 for the first proposal and 0.85 thereafter. Across 48 twelve-answer paths, alarm-triggered reversal found 33 topics, borrowed timing 35, repeated reversal 49 and adaptive risk 44. In a separate cause study, switching and fixed direction each yielded two late discoveries. With an explicit request, four directions cycled at alarms yielded 29 late discoveries versus 19 for the request, 30 for a fixed direction, 26 for risk and 25 for heat. On the next 12 questions, regular alternation yielded 20, continuous reversal 18 and the request alone 29. Delaying the break yielded 38. This selected comparison prompted the matched control study and timing sweep.
+
+\begin{table}[h]
+\caption{One remark after eight ordinary instructed proposals. P9 and P10 count discoveries at the intervention and the next ordinary answer. Risk and Plain report two-answer totals under the same remark. Valid P includes repeats out of 192 positions. Changed counts different immediate causes relative to unmarked reversal among pairs with two plausible answers.}
+\label{tab:tone}
+\centering
+\tabin{tone}
+\end{table}
+
+\paragraph{Tone.}
+We crossed three frames with eight tone conditions and added instruction-only and heated controls (28 and 34 discoveries). We scored 4,992 positions (96 histories, 26 branches, two answers). Both contexts received the same remark. Plain retained just the remark and lead-in. Each marked tone used two balanced phrasings. Strong profanity minus unmarked reversal gave $-0.115$ discoveries per path, simultaneous interval $[-0.281,0.052]$ over ten contrasts. The tones have no calibrated intensity scale.

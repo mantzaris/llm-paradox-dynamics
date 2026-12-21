@@ -1,0 +1,304 @@
+% Public research draft. review.tex restores the unmodified blind-review notice.
+\documentclass{article}
+\usepackage{microtype,graphicx,booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2027}
+\usepackage{amsmath,amssymb,mathtools,amsthm,array,tabularx}
+\ifdefined\ReviewVersion\else
+  \makeatletter
+  \renewcommand{\Notice@String}{\textit{Research draft. December 2026.}}
+  \makeatother
+  \hypersetup{pdfsubject={Research draft on conceptual exploration in language models}}
+\fi
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\q}[1]{\textquotedblleft{}#1\textquotedblright{}}
+\newcommand{\tabin}[1]{{\small\setlength{\tabcolsep}{2pt}\input{tables/#1}}}
+\newcommand{\plotin}[1]{\includegraphics[width=\linewidth]{figures/#1.pdf}}
+\icmltitlerunning{When Does Steering a Language Model Yield a New Idea?}
+
+\begin{document}
+\twocolumn[
+\icmltitle{When Does Steering a Language Model Yield a New Idea?}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Author}{anon.email@domain.com}
+\icmlkeywords{language models, decoding, diversity, conceptual exploration, negative results}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Can a temporary prompt help a language model explore a plausible idea it has yet to consider?
+We test a simple reversal of expectations, in which local success makes the overall goal harder, by amplifying its effect on a frozen Qwen3-4B model.
+Across 48 eight-answer paths, repeated guidance yielded 75 first visits to relevant topics, compared with 20 at higher temperature and 21 when matching intermediate token entropy, but a matched risk prompt yielded 76.
+On 24 causal questions, stopping guidance after eight answers yielded 76 new mechanisms over the next four answers versus 40 with continued guidance, yet the full twelve-answer totals were 265 with the pause and 264 with a novelty instruction alone.
+Repeated pauses failed to sustain an advantage over 30 answers.
+These exploratory results, based on one AI reader, distinguish which ideas appear, when they appear and how many a fixed search budget finds.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+A city offers free bicycle tune-ups. How could roadside breakdowns \emph{increase}? A model proposes that hurried mechanics miss faults. It could elaborate on missed faults for many turns. A different answer would suggest that riders load more weight onto bikes they have come to trust. The distinction matters to an investigator. Inspecting the workshop might reveal the first problem, while weighing what riders carry could reveal the second.
+
+We study this kind of conceptual movement in a sequence of public proposals. An answer earns credit the first time it offers a plausible, relevant explanation that has not appeared on its path. Even incompatible hypotheses can be useful. Their truth is a separate empirical question. Likewise, a vivid paraphrase, an irrelevant surprise and a return to an old favorite all earn zero new credit.
+
+Our motivating conjecture was that a mild conflict inserted while the model drafts its next idea could loosen its attachment to a familiar explanation. Our cue says that the overall goal becomes harder \emph{because} something works well. We call this a \emph{reversal}. The prompt labels it a paradox, although the premise is logically consistent. We compare it with ordinary risk wording, instructions to avoid past ideas and changes in sampling temperature. We also test what happens when the cue is removed while the list of earlier proposals remains visible.
+
+\begin{figure}[t]
+\centering
+\plotin{split}
+\caption{New plausible causes across 96 paths per policy. Dark segments count the last four answers. The top two policies share the first eight. Stopping yielded 36 more discoveries than continuing. Relative to the instruction alone, an early deficit of 27 almost exactly canceled a late gain of 28.}
+\label{fig:split}
+\end{figure}
+
+Figure~\ref{fig:split} shows why the comparison matters. A large gain immediately after a change of policy can make the change look like an effective tool for exploration. A user paying for the entire sequence would have found nearly the same number of causes by requesting a new one every time. This raises a more demanding question. Could the intervention at least find different causes that would complement an ordinary run?
+
+We organize a sequence of exploratory studies around four predictions. Each has a comparison that could count against it.
+\begin{enumerate}
+\item \textbf{Direction.} Guidance should yield more first visits than increasing temperature, even when a second temperature control tracks its token entropy.
+\item \textbf{Specificity.} If the paradox framing matters, replacing it with matched risk language should reduce that advantage. We vary the label and connective.
+\item \textbf{Timing.} If sustained guidance narrows subsequent search, switching it off should add discoveries relative to continuing from the identical history. Cooling a heated run tests a more general switching effect.
+\item \textbf{Sustained value.} A useful schedule should increase late discoveries and total coverage, or add causes a second ordinary run typically misses.
+\end{enumerate}
+We find directional changes and a short response to stopping. Specificity remains uncertain, and the long schedules failed the sustained-value test.
+
+\section{Related work}
+\label{sec:related}
+\paragraph{Changing a distribution.}
+Sampling methods alter which continuations a generator visits \citep{holtzman2020}. Combining logits can also steer attributes \citep{liu2021dexperts}, increase adherence to an input \citep{sanchez2023}, or give greater weight to contextual evidence \citep{shi2024}. Our decoder belongs to this family. Its two contexts differ by one word. We use the contrast as a controlled perturbation during a short intermediate segment and remove the cue before eliciting the public answer. Prompt tuning learns continuous vectors \citep{lester2021}. Recent exploratory decoding extrapolates between learned soft-prompt prototypes \citep{tang2026}. Our manipulation extrapolates between logits computed from readable text at the current step. We use the same model for both distributions.
+
+\paragraph{Changing a set of ideas.}
+Guided decoding for diversity \citep{ruan2025} and iterative requests for different responses \citep{troshin2025} make active alternatives to independent sampling important controls. Work on sustained creativity studies how an evolving search can elicit additional ideas \citep{luo2026}. NoveltyBench groups equivalent outputs and evaluates their utility \citep{zhang2025}. GENIE measures novelty at the level of finer features \citep{namuduri2026}. Our design connects these two lines of work by varying both the text directing a search and the time at which the direction changes. We ask a within-history question. Given the same list of prior causes, how often does the next answer introduce one that the list lacks? We then count the cost of building that list. A common cause can be new to a particular list. The experiment cannot establish originality relative to training data, human experts or a population of solutions.
+
+\section{From token selection to idea discovery}
+\label{sec:theory}
+\subsection{Temperature and directional guidance}
+Let $z$ be the permitted next-token logits at a fixed prefix, and $K(z)$ its top 20 indices with a fixed rule for ties. At temperature $T>0$ the sampled distribution is
+\begin{equation}
+ p_T(i;z)=\frac{\ind\{i\in K(z)\}\exp(z_i/T)}
+ {\sum_{j\in K(z)}\exp(z_j/T)}.
+ \label{eq:temp}
+\end{equation}
+The score order is invariant to $T$. On this support the entropy in bits satisfies
+\begin{equation}
+ \frac{d H_2(p_T)}{dT}
+ = \frac{\operatorname{Var}_{p_T}(z)}{T^3\ln 2}\ \geq\ 0 .
+ \label{eq:deriv}
+\end{equation}
+This describes one step. An early random draw can change every later prefix and hence the content of a heated answer.
+
+Let $z^+$ and $z^-$ be logits under the \emph{harder} and \emph{easier} versions of the same cue, conditioning on the same intermediate tokens so far. At each step we use
+\begin{equation}
+ z_g=z^-+g(z^+-z^-),\qquad i\sim p_T(\cdot;z_g).
+ \label{eq:guide}
+\end{equation}
+At $g=1$ we sample from the harder cue. At $g=8$, the main setting, a token favored by the contrast can overtake one that was initially more likely. For a pair $i,j$, write $d^\pm=z_i^\pm-z_j^\pm$. If $d^-<0$ and $d^+>d^-$, the ordering flips for $g>-d^-/(d^+-d^-)$. The support can change too. Before truncation, guidance multiplies the harder-cue distribution by a power of a likelihood ratio,
+\begin{equation}
+ p_g(i)\ \propto\ p_+(i)\left(\frac{p_+(i)}{p_-(i)}\right)^{g-1},
+ \label{eq:ratio}
+\end{equation}
+where $p_\pm$ use the same $T$ and full permitted support. A high ratio can concentrate mass on a previously unlikely continuation. Appendix~\ref{app:math} gives derivations.
+
+\subsection{What counts as a new idea?}
+\label{sec:score}
+Let $h_t$ contain the question, assigned starting idea and public answers before round $t$. A reader assigns the new answer a primary category $c_t$ and a validity indicator $v_t$. Validity requires a relevant, plausible proposal. A weak mention may identify a category without explaining it plausibly. An unidentifiable answer receives $\bot$ and $v_t=0$. Starting with the assigned category in $S_0$, define
+\begin{align}
+ D_t &= v_t \ind\{c_t\notin S_{t-1}\}, \nonumber\\
+ S_t &= S_{t-1}\cup(\{c_t\}\setminus\{\bot\}), \qquad
+ N_{l:r}=\sum_{t=l}^r D_t .
+ \label{eq:visit}
+\end{align}
+A weak but identifiable mention consumes the category. The same code can earn credit on multiple paths. We use \emph{discovery} as shorthand for this path-specific first visit.
+
+For a policy $a$, let $q_a(c\mid h)$ be the probability that a complete answer is valid and assigned to $c$, with all remaining probability assigned to a failure symbol. Conditional on $h$, the unseen set $U$ of substantive categories is fixed. Thus
+\begin{equation}
+ \E_a[D_t\mid h]=\sum_{c\in U}q_a(c\mid h)=q_a(U\mid h).
+ \label{eq:unseen}
+\end{equation}
+\begin{proposition}
+At a common history, the absolute change in expected discovery is bounded by the total variation distance between the answer-category distributions. Equal entropy can coexist with arbitrarily different discovery probabilities.
+\end{proposition}
+\begin{proof}
+Total variation is the supremum of the absolute difference over events, including $U$. Give one seen and one unseen category probabilities $(1-\epsilon,\epsilon)$ and swap them in the second distribution. Entropy is unchanged, yet discovery differs by $1-2\epsilon$ for $0<\epsilon<1/2$. Conversely, moving mass solely among old ideas can change the leading category while leaving discovery unchanged.
+\end{proof}
+Even entropy of the \emph{answer categories} misses this distinction. Next-token entropy is farther removed. Our diagnostics measure movement in token distributions and first visits separately. We never substitute token distance into this bound on answer categories.
+
+\section{Experimental design}
+\label{sec:design}
+We used frozen Qwen3-4B \citep{yang2025qwen3} on a single 32\,GB RTX 5000 Ada GPU. We distinguish two tasks with different questions, instructions and criteria. Their discovery rates should be compared \emph{within} task.
+
+\paragraph{Topics.}
+Twelve open questions ask for concrete proposals, such as what to study on a small island. Each has two supplied starting ideas and two random draws per start, giving 48 paths per policy. We generate eight answers per path. A change of relevant theme counts. We ask for at most nine words. The two request conditions add \q{Choose a different relevant theme. Avoid every theme already listed.}
+
+\paragraph{Causes.}
+Twenty-four questions ask why a particular intervention might have an unintended consequence. The questions come from two sets of twelve. Again there are two starts and two draws, now giving 96 paths per policy. Each answer should explain how the proposed change could produce the outcome. Merely naming a different object or repeating the consequence is insufficient. Every round in the timing and long-run comparisons asks for at most twelve words and keeps the same instruction, \q{Use a different causal mechanism from every idea listed so far, including the current idea.} We retain answers exceeding the requested length in both tasks and examine sensitivity to that choice.
+
+\paragraph{One round.}
+Each question has a short model-generated opening. We reconstruct the context from that opening, the supplied start and the previous public proposals in order, identifying the latest as the current idea. We insert a temporary text cue using ordinary token embeddings. The main comparisons fit no soft prompt or model weights. The cue guides 40 intermediate tokens $B$ at $T=0.6$ unless otherwise specified. Both contexts in Equation~\ref{eq:guide} receive the same unfolding $B$. We then rebuild the input \emph{without} the cue, keep $B$, close the intermediate segment and sample the public proposal $Y$ at $T=1.1$ with a 28-token cap. Only the public proposal joins the list for the next round. A pause retains every previous proposal. This procedure intervenes during drafting each answer in a sequence, without editing an uninterrupted private reasoning trace.
+
+\paragraph{What changes.}
+The topic cue reads \q{Consider this paradox. The overall goal gets harder because my current approach works well.} The reference replaces \emph{harder} with \emph{easier}. One control replaces \emph{paradox} with \emph{risk}, preserving the causal claim. Another also replaces \emph{because} with \emph{while}. This second control retains the adverse outcome and favorable circumstance while weakening their asserted link. For causal questions we substitute specific benefits, such as \q{each step takes less time}, for the generic success clause. Guided policies cycle through the same four benefits assigned to each path. The main risk comparator on these questions uses \emph{while}. Ordinary generation omits the cue. The hotter policy raises only the intermediate temperature to 1.5.
+
+\paragraph{Pairing.}
+At each position the policies share independent unit exponential draws $E_i$ indexed by vocabulary item, sampling the token minimizing $E_i/p_i$ on their respective supports. This pairs identical probabilities exactly and gives each policy the required marginal law (Appendix~\ref{app:math}). The design matches proposal counts and token caps. Guided sampling processes two intermediate contexts, so equal counts allow it more computation. Additional experiments branch several policies from the same recorded list to separate an immediate change from the consequences of earlier decisions.
+
+\paragraph{Coding and uncertainty.}
+A single AI reader assigned question-specific primary categories with the policy and round masked. It saw both possible starts. Some later readings inherited labels for normalized matches and used text-based suggestions. We describe omissions and alternate codings in Appendix~\ref{app:reading}. We average the four assignments within each question and resample whole questions 10,000 times, retaining both sets separately in the causal task. Brackets are paired 95\% percentile intervals unless labeled simultaneous. Simultaneous bands use the largest absolute centered bootstrap error in a stated family. These intervals describe sensitivity to the questions under fixed coding. They omit reader uncertainty, model variation and selection across studies.
+
+\section{More topics at lower intermediate entropy}
+\label{sec:topics}
+\begin{table}[t]
+\caption{Eight-answer topic task. Each row has 384 opportunities on 48 paths. $H_B$ and $H_Y$ are mean bits per token during drafting and final generation. New counts first visits, Late counts those in rounds 5--8, and Valid includes plausible repeats.}
+\label{tab:topics}
+\centering
+\tabin{topics}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\plotin{entropy}
+\caption{Intermediate entropy and topic coverage for selected policies in Table~\ref{tab:topics}. The two matched controls follow the reversal's entropy target at every drafting step. The ordinary cue alone recovers part of the difference.}
+\label{fig:entropy}
+\end{figure}
+
+Repeated reversal guidance produced 75 discoveries versus 20 with higher temperature (Table~\ref{tab:topics}). This corresponds to 1.15 extra topics per path $[0.88,1.46]$. Usable answers were similarly frequent (379 and 374). For instance, one heated path repeatedly proposed investigating freshwater sources on a small island. Starting from the same theme, the guided path visited invasive species, habitat, tourism and food webs. This was an unusually successful path. Only two of 48 guided paths found four new themes.
+
+\subsection{Which entropy was lower?}
+We measure Shannon entropy on the actual truncated distribution at each draw. We average inside a proposal first, including the final stop decision when observed, then across proposals. Reversal had lower $H_B$ than heat, 0.929 versus 1.653 bits per token, and \emph{higher} $H_Y$, 0.319 versus 0.157. The reversal in ordering between stages matters. We make no claim about lower uncertainty throughout generation.
+
+We matched the guided $H_B$ at each step by adjusting temperature on two other trajectories, one without a cue and one with the harder cue alone. Each control followed its own earlier samples. We call these matched temperature and matched cue in Table~\ref{tab:topics}. The no-cue control came within 0.01 bits at 98.8\% of steps. It found 21 topics. The matched single cue found 40. Repeated guidance exceeded them by 1.13 $[0.83,1.42]$ and 0.73 $[0.44,1.04]$ topics per path, respectively (Figure~\ref{fig:entropy}). A scalar temperature chosen to reproduce this intermediate statistic left a substantial gap.
+
+\paragraph{An identical-prefix check.}
+On each of 15,360 guided drafting positions we also computed the unamplified harder-cue distribution at the exact same prefix, matching its entropy to guidance. The guided winner ranked strictly below the original winner at 98.4\% of first positions and 28.8\% of later positions. Guided mass below the old top-20 threshold fell from 89.5\% to 0.8\% across those groups. Mean total variation was 0.268. The largest change occurred immediately after the fixed cue ending. Punctuation or formatting can change here too. This check establishes a token-level difference and cannot identify which particular changes led to new topics.
+
+\paragraph{An identical-history check.}
+We froze the first four proposals of 48 guided and 48 heated paths and generated a fifth from each list. Reversal found 19 new topics, higher temperature one, and matched temperature two. Keeping each intermediate segment but decoding the answer greedily gave 16, two and two, respectively. Sampling noise in the final answer alone cannot explain the observed advantage. The prefix matters too. Reversal yielded 16 discoveries after four heated answers and only three after four reversals. The histories differ in both content and how much they have already covered.
+
+\begin{figure*}[t]
+\centering
+\plotin{timing}
+\caption{Stopping an intervention while keeping the novelty instruction. (a) Count difference over four answers per path, stopped minus continued from the same history. (b) Difference in the probability of a new plausible cause at each subsequent answer, averaged equally over all five stopping times. Bars are simultaneous 95\% bands within each panel (15 and 18 estimates). All points reuse the same 24 questions.}
+\label{fig:timing}
+\end{figure*}
+
+\subsection{How much is specific to paradox?}
+Replacing only the label with \emph{risk} yielded 76 discoveries. The reversal difference was $-0.02$ per path $[-0.38,0.29]$. Replacing the connective as well yielded 80, a difference of $-0.10$ $[-0.29,0.08]$. The comparisons fail to establish an advantage for paradox wording. Their uncertainty also precludes a claim of equivalence. Both risk prompts still juxtapose a local benefit with overall harm.
+
+Simply requesting a different theme yielded 62 discoveries. Adding reversal produced the largest observed total, 82. The combination exceeded the request alone by 0.42 topics per path $[0.06,0.77]$ in an exploratory comparison. We did not combine the request with risk on these questions. That missing control motivated keeping the novelty instruction active for every main causal comparison.
+
+The way a path moves can differ even when its yield is similar. Risk with \emph{while} made 140 switches between consecutive usable themes versus 94 for reversal. Of its 46 extra switches, 41 were returns to an earlier theme. On the community garden question it alternated between themed challenges and rotating leadership. Reversal moved from leadership to recognition and stayed there. Both paths stopped discovering. Under repeated reversal the aggregate count fell from 36 new topics in round one to one in round eight, while $H_B$ moved only from 0.965 to 0.916 bits.
+
+\section{When stopping helps}
+\label{sec:timing}
+
+We next ask whether a change in guidance can help after several answers. We switch to causal explanations and give \emph{every} policy the explicit novelty instruction. For intervention $a$ and cutoff $k$, the stopped and continued versions share their first $k$ answers. Define the four-answer effect
+\begin{equation}
+ \tau_{a,k}=\E\!\left[N^{\rm stop}_{k+1:k+4}-N^{\rm keep}_{k+1:k+4}\right].
+ \label{eq:fork}
+\end{equation}
+The first comparison holds public text fixed. Later answers depend on how the branches diverged. Different interventions generally reach different lists by round $k$.
+
+\subsection{A large local change and a small total change}
+After eight reversals, stopping added 36 discoveries over the next four answers, from 40 to 76. The gain was $0.375$ per path with simultaneous interval $[0.094,0.656]$ across the 15 cutoffs and interventions. On the very next answer, 27 paths found a new cause only when stopped and seven only when continued. Five succeeded both ways. These pairs account for 20 of the 36 extra discoveries. The share of plausible answers over all four rounds increased only from 62.2\% to 64.1\%.
+
+Of the 384 opportunities, plausible repeats fell from 199 to 170 and invalid answers from 145 to 138. Thus 29 of the 36 net additional discoveries correspond to fewer plausible repeats in the aggregate.
+
+Consider the bicycle question. After eight guided answers, pausing produced \q{Cyclists misuse bikes for heavy loads, overwhelming components and causing breakdowns despite maintenance.} The next two proposals blamed defects introduced by frequent replacement and neglected checks. Continued guidance found no new valid cause on this path in those rounds. Conversely, for news alerts, continuing risk introduced habituation and an excessive focus on urgency. Stopping risk returned to overload and distraction, both already mentioned.
+
+Compare the same stopping policy with a user who simply requests another cause. Let $I$ denote instruction alone and let $G_{a,k}$ be the full difference through $k+4$. Since the first $k$ answers are shared within $a$,
+\begin{align}
+ G_{a,k} &= \E[N^{\rm stop}_{1:k+4}-N^I_{1:k+4}] \nonumber\\
+ &=\tau_{a,k}+\E[N^{\rm keep}_{1:k+4}-N^I_{1:k+4}].
+ \label{eq:account}
+\end{align}
+Here $96G_{a,8}=36+(229-264)=1$ for reversal. The estimated difference per path is $0.010$ $[-0.427,0.448]$. Figure~\ref{fig:split} shows the same calculation by phase. The paused policy found 27 fewer causes before the switch and 28 more afterward. Continuous and cooled high temperature yielded 284 and 286 overall, despite cooling adding only two.
+
+\subsection{Is eight a special cutoff?}
+The eight-answer result motivated the timing study and was already known. We reused its observations and branched again after 2, 4, 6 and 10 interventions, following each branch for six ordinary answers. Figure~\ref{fig:timing} shows all timings. Four-answer gains from stopping reversal were positive at all five cutoffs. Simultaneous intervals excluded zero at 2, 6 and 8. The estimates overlap substantially. The data provide little basis for optimizing the cutoff. Timing also changes which of four benefits would have been presented next and how many causes have already been seen.
+
+Stopping risk after eight yielded eight fewer discoveries. At the other four cutoffs, however, stopping risk yielded 26, 14, 20 and 11 more. Averaging over all timings, the reversal pause exceeded the risk pause by $0.158$ per path $[0.035,0.283]$. Removing the previously selected eight gives $0.083$ $[-0.042,0.208]$. The corresponding advantage over cooling remained $0.302$ $[0.169,0.435]$ after removing eight. A distinctive response to the paradox label remains an open question.
+
+Across the five cutoffs, 96 of 139 extra discoveries in the four-answer windows occurred in the first two answers. The gains at these lags were 11.7 and 8.3 percentage points. Only their simultaneous intervals excluded zero for reversal. The remaining point estimates were positive. We cannot determine a precise expiration time. Of 146 immediate discoveries after stopping, 85 went unmentioned by the continued sibling over six answers. In the opposite direction, 43 of 90 remained unmentioned. Thus the switch sometimes altered which explanations appeared within the observation window.
+
+\section{Repeated pauses and complementary search}
+\label{sec:long}
+\begin{figure*}[t]
+\centering
+\plotin{cycles}
+\caption{Cumulative discoveries minus instruction alone, summed across the same 96 assignments. Each schedule uses 24 active and six ordinary answers. Shading marks the ordinary rounds. A rising line during a pause can still end below zero. The early lead of the higher-temperature 6+2 schedule disappears by round 30.}
+\label{fig:cycles}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Discoveries by ten-answer block over 96 causal paths. Paths counts those with at least one discovery in rounds 21--30. The seen set persists across all blocks.}
+\label{tab:cycles}
+\centering
+\tabin{cycles}
+\end{table}
+
+\subsection{Can a useful break be repeated?}
+We repeated either six or eight interventions followed by two ordinary answers. Each schedule contains three breaks in 30 rounds, with six extra active rounds at the end of the 6+2 schedule. The instruction alone produced 57 new plausible causes in rounds 21--30 (Table~\ref{tab:cycles}). Reversal 6+2 produced 39 and reversal 8+2 produced 34. Matched risk and temperature schedules were within two of these counts. Reversal 8+2 trailed the instruction by 0.240 discoveries per path late and 0.500 overall, with simultaneous 95\% intervals $[-0.458,-0.021]$ and $[-0.990,-0.010]$ in the respective seven-comparison families. The corresponding intervals for 6+2 included zero.
+
+Figure~\ref{fig:cycles} shows how a useful break can coexist with a poor schedule. Across the six pause positions, reversal 8+2 found 31 more causes than the instruction alone. Across the other 24 positions it found 79 fewer. These calendar comparisons include different histories. To isolate the local choice, we also branched at the onset of each break and generated two \emph{additional guided} answers instead of pausing. At the second and third breaks combined, pausing yielded 30 discoveries versus 12 with continued reversal. The difference averaged 0.094 per path per break, simultaneous interval $[0.005,0.182]$ across six schedules. Just one of 96 paths discovered something at both later pauses. Different paths benefited at different times.
+
+\paragraph{Where did the late budget go?}
+The instruction-only policy spent 613 of its 960 late answers on plausible repeats and 290 on invalid proposals. Reversal 8+2 spent 607 and 319, respectively. Its 23-discovery deficit coexisted with six \emph{fewer} plausible repeats. Risk 6+2 generated the most plausible answers of any late schedule, 709, but 670 revisited an old explanation. Merely reducing repeats or increasing plausibility can therefore leave the search with fewer discoveries. We retain capped and weak outputs throughout.
+
+\subsection{Does a second run add different causes?}
+\label{sec:complement}
+\begin{table}[t]
+\caption{Exploratory two-run coverage. Added is the mean number of discoveries beyond a first instruction-only run. Diff.\ compares the second policy with another instruction-only run. Intervals cover the six differences jointly. Stop means ordinary generation after eight active answers.}
+\label{tab:coverage}
+\centering
+\tabin{coverage}
+\end{table}
+
+We tested \emph{complementarity} retrospectively. For each question and start, one instruction-only draw anchors the comparison. Each alternative uses the other draw for twelve answers. Let $C_{a,j}$ contain the credited categories under policy $a$ on draw $j$. For the two draws we compute
+\begin{equation}
+ A(a)=\tfrac12\sum_{(i,j)\in\{(1,2),(2,1)\}}
+       |C_{a,j}\setminus C_{I,i}|.
+ \label{eq:add}
+\end{equation}
+We average over starts and questions. Swapping draws avoids favoring one anchor. A positive $A(a)-A(I)$ favors mixing policies even when single-run totals tie.
+
+A second instructed run added 1.375 causes on average (Table~\ref{tab:coverage}). Paused reversal added 1.510 and continuous higher temperature added 1.542. The estimated benefit of using paused reversal as the second policy was 0.135, with simultaneous interval $[-0.302,0.573]$. Two draws cannot characterize the long tail of accessible ideas. We cannot establish a gain over drawing again.
+
+\section{What limits the effect?}
+\label{sec:limits}
+\paragraph{Other attempts to induce movement.}
+In earlier screens a stronger contrast sometimes redirected the model toward a specified cause. Matched risk wording often did the same. An intervention triggered by repeated ideas found 33 new topics versus 35 when the timing was borrowed from another draw. Changing the direction at each alarm tied a fixed cue at two late discoveries. Adding an explicit request for novelty substantially increased coverage, and four rotating cues then showed a modest late gain on one set of questions. Alternating from the beginning did worse than the request alone on the next set. This sequence motivated the delayed pauses. Appendix~\ref{app:program} reports the comparisons and their differing denominators.
+
+\paragraph{A stronger reaction need not be a new idea.}
+In a separate check, we inserted one remark on 96 ordinary instructed histories and observed two answers. Rude wording changed the immediate cause in 37 of the 59 pairs where both proposals were plausible. In just two of those pairs did both sides find distinct \emph{new} causes. Adding strong profanity to reversal yielded 19 discoveries versus 30 without it. No tested tone reliably improved yield. These outcomes concern proposed explanations. We did not measure safety-system activation.
+
+\paragraph{How finely should ideas be separated?}
+Counting broader categories preserves the topic contrast (52 for reversal, 11 for higher temperature), but reduces the 30-round late counts to eight for instruction alone, eight for reversal 6+2 and five for 8+2. Automated coding from earlier labels weakened evidence for both long-run deficits and the later-pause gain. The single AI reading, occasional abbreviated text and one-category rule make small effects especially fragile. A cause mentioned secondarily can receive credit later as the primary cause.
+
+\paragraph{Scope and selection.}
+These are linked explorations of one model, short responses and hand-written English questions. The causal questions themselves invite reversals. The list format encourages copying and the number of accessible categories may be small. Some endpoints were fixed in local plans before new sampling, but earlier findings shaped later designs. Reused questions and common prefixes do not supply independent replications. No adjustment within a figure accounts for every exploratory choice. Real systems may also prefer fewer, more developed ideas or value them differently. We measured neither downstream usefulness nor verified causal truth.
+
+\paragraph{Separating two explanations.}
+The current evidence cannot separate relief from a restrictive cue from a general ability to broaden an already stagnant search. A direct test would start with ordinary instructed histories on new questions, identify stagnation before assignment, and randomize a single reversal, matched risk, heating or continued ordinary sampling. Give every branch the same ordinary follow-up and compare additional coverage against a second independent run at matched computation. Independent readers should judge multiple mechanisms per answer and record which would motivate a different observation or intervention.
+
+\section{Conclusion}
+Repeated guidance yielded more topics than heating, even at lower intermediate token entropy. Matched risk wording yielded a similar count. On causal questions, stopping guidance often helped immediately. After eight interventions the early deficit nearly offset the gain, and neither repeated schedule beat an explicit novelty request over 30 answers. We recommend comparing policies both from the same history and over the full search budget.
+
+\section*{AI Disclosure Statement}
+OpenAI Codex assisted with study design, experimental and analysis code, interpretation, mathematical exposition, literature searches, figures and drafting. Qwen3-4B generated the experimental proposals. An AI assistant performed the masked primary coding, with inherited labels and automated suggestions in later studies. Programmatic checks reproduced the central summaries from scored records. Human validation of the judgments and author verification of the draft remain outstanding.
+
+\section*{Impact Statement}
+A plausible explanation can be false. Treating a longer list as stronger evidence risks misplaced confidence in speculative mechanisms. We separate coverage from plausibility and make no claim that suggested causes are true. The tone experiment includes insults directed at the model and gives no reason to encourage their use.
+
+\bibliography{references}
+\bibliographystyle{icml2027}
+
+\clearpage
+\appendix
+\onecolumn
+\input{appendix}
+\end{document}

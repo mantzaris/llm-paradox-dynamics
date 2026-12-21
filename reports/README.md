@@ -2,6 +2,8 @@
 
 The studies ask when a language model reaches a different, sensible idea. Each study links to the detailed findings and examples. For offline interaction, download the HTML file and open it locally. The report on tone includes profanity and insults directed at the model.
 
+[Read the ICML-format research draft](../papers/icml/main.pdf) · [Paper source and evidence map](../papers/icml/README.md) · [Reproduce its figures and tables](../papers/icml/analysis/README.md)
+
 [Methods and replication](../contrib/concept_paths/README.md) · [Pilot scoring audit](../contrib/concept_paths/pilot/audit.csv)
 
 | No. | Question or experiment | Illustrated report | Interactive viewer |
